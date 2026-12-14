@@ -19,15 +19,11 @@ jobs:
             local path=$1 out=$2; shift 2; local args=(); for f in "$@"; do args+=(--data-urlencode "$f"); done
             code=$(curl -s -A "$UA" -e "$K$path" -o "out/kind/$out" -w "%{http_code}" "${args[@]}" "$K$path"); echo "$code $out $(wc -c < out/kind/$out)B"; sleep 2
           }
-          LT='01|02|03|04|05|06|07|'; RS='01|02|03|04|05|08|07|06|'
-          for range in "2026-06-01 2026-12-14" "2016-01-01 2016-06-30"; do set -- $range
-            post /listinvstg/listinvstgcom.do "listinvstg-$1.html" method=searchListInvstgCorpSub forward=listinvstgcom_sub currentPageSize=100 pageIndex=1 orderMode=2 orderStat=D marketType= listTypeArrStr=$LT invstgRsltArrStr=$RS fromDate=$1 toDate=$2 searchCorpName=
-            post /listinvstg/pubofrprogcom.do "pubofrprog-$1.html" method=searchPubofrProgComSub forward=pubofrprogcom_sub currentPageSize=100 pageIndex=1 orderMode=1 orderStat=D marketType= fromDate=$1 toDate=$2 searchCorpName=
-          done
-          for m in "listinvstg/pubprcCmpStkprcByIssue.do?method=pubprcCmpStkprcByIssueMain" "listinvstg/advseripoprfm.do?method=searchAdvserIpoPrfmMain"; do
-            f=$(echo "$m" | sed 's/.*method=//').html; curl -s -A "$UA" -o "out/kind/$f" "$K/$m"; echo "$f $(wc -c < out/kind/$f)B"; sleep 2
-          done
-          grep -rhoE '/[a-z]+/[a-z]+\.do\?method=pubprcCmpStkprcByIssueMain|/[a-z]+/[a-z]+\.do\?method=searchAdvserIpoPrfmMain' out/kind/*main*.html 2>/dev/null | sort -u || true
+          get() { code=$(curl -s -A "$UA" -o "out/kind/$2" -w "%{http_code}" "$K$1"); echo "$code $2 $(wc -c < out/kind/$2)B"; sleep 2; }
+          get "/listinvstg/pubofrprogcomdetail.do?method=searchProgComDetailMain&bzProcsNo=20251125000174" detail-pubofr-pgt.html
+          get "/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260326000236" detail-listinvstg-prg.html
+          post /listinvstg/pubprcCmpStkprcByIssue.do pubprc-2026.html method=pubprcCmpStkprcByIssueSub forward=pubprcCmpStkprcByIssue_sub currentPageSize=100 pageIndex=1 orderMode=1 orderStat=D marketType= fromDate=2026-01-01 toDate=2026-12-14 searchCorpName=
+          grep -oE "(ajaxUrl|\.do\?method=)[^\"' ]+" out/kind/detail-pubofr-pgt.html | sort -u | head -20
       - name: DART
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
