@@ -10,15 +10,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART documents whose price band was not read
+      - name: DART documents marked missing in the 2016-2019 backfill
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/dart-doc3 && cd out/dart-doc3
+          mkdir -p out/dart-missing && cd out/dart-missing
           B=https://opendart.fss.or.kr/api
-          for R in 20191023000306 20220315000732 20240923000369 20180405002249; do
-            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.zip; unzip -o -q $R.zip -d $R || echo "unzip failed $R"; rm -f $R.zip; sleep 1
+          # 최초 신고서와 발행조건확정 문서를 짝으로 받아 본다. zip이 아니면 응답 앞부분을 남긴다.
+          for R in 20160105000511 20160129000145 20170628000322 20170725000074 20191015000196 20191112000115 20200129000073 20200225001767; do
+            curl -s -D $R.headers "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
+            if unzip -l $R.bin >/dev/null 2>&1; then echo "$R zip $(unzip -l $R.bin | tail -1)"; unzip -l $R.bin > $R.list; else echo "$R NOT zip: $(head -c 300 $R.bin)"; head -c 2000 $R.bin > $R.body; fi
+            rm -f $R.bin; sleep 2
           done
-          find . -type f | head -40; du -sh .
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
