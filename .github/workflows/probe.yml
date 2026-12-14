@@ -10,20 +10,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART filings around old offerings (looking for a prospectus that still exists)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+      - name: KIND new-listing company page (listing dates for SPAC mergers and re-listings)
         run: |
-          mkdir -p out/dart-old && cd out/dart-old
-          B=https://opendart.fss.or.kr/api
-          for C in "00631837 20160101 20160331" "00876908 20170601 20170831"; do set -- $C
-            curl -s "$B/list.json?crtfc_key=$DART_API_KEY&corp_code=$1&bgn_de=$2&end_de=$3&page_count=100" -o list-$1.json
-            python3 -c "import json,sys;[print(r['rcept_no'],r['rcept_dt'],r['report_nm']) for r in json.load(open('list-$1.json')).get('list',[])]"
-            sleep 1
-          done
-          for R in $(python3 -c "import json,glob;[print(r['rcept_no']) for f in glob.glob('list-*.json') for r in json.load(open(f)).get('list',[]) if '투자설명서' in r['report_nm'] or '발행조건' in r['report_nm']]"); do
-            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
-            if unzip -o -q $R.bin -d $R 2>/dev/null; then echo "$R zip"; else echo "$R NOT zip: $(head -c 200 $R.bin)"; fi; rm -f $R.bin; sleep 2
-          done
+          mkdir -p out/kind-newlist && cd out/kind-newlist
+          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
+          curl -s -A "$UA" -o main.html -w "%{http_code} main\n" "https://kind.krx.co.kr/listinvstg/listingcompany.do?method=searchListingTypeMain"
+          grep -oE '(name|id)="[A-Za-z]+"|method=[A-Za-z]+|forward[^,;]{0,60}|listingcompany[^"]{0,80}' main.html | sort -u | head -80
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
