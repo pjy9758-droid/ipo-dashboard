@@ -1,3 +1,7 @@
+import { Dashboard } from '@/components/Dashboard';
+import { loadMeta, loadRecords } from '@/lib/data';
+import { todayKst } from '@/lib/dates';
+
 export default function Home() {
-  return <main>IPO 현황</main>;
+  return <Dashboard records={loadRecords()} meta={loadMeta()} today={todayKst()} />;
 }

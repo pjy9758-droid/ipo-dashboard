@@ -1,0 +1,35 @@
+import type { IpoRecord, ListingType, Market, Stage } from './types';
+
+export const DASH = '—';
+export const MARKET_LABEL: Record<Market, string> = { KOSPI: '코스피', KOSDAQ: '코스닥', KONEX: '코넥스' };
+export const TYPE_LABEL: Record<ListingType, string> = { general: '일반', spac: '스팩', reit: '리츠', transfer: '이전상장', spac_merger: '스팩합병' };
+export const STAGE_LABEL: Record<Stage, string> = {
+  pre_review: '예비심사 중', approved: '심사 승인', filed: '신고서 제출', demand_forecast: '수요예측',
+  subscription: '청약', listing_scheduled: '상장 예정', listed: '상장', rejected: '미승인', withdrawn: '철회',
+};
+
+const n1 = new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const n0 = new Intl.NumberFormat('ko-KR');
+
+export const fmtComp = (x?: number | null) => (x == null ? DASH : `${n1.format(x)}:1`);
+export const fmtPct = (x?: number | null, digits = 1) => (x == null ? DASH : `${(x * 100).toFixed(digits)}%`);
+export const fmtSignedPct = (x?: number | null) => (x == null ? DASH : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
+export const fmtWon = (x?: number | null) => (x == null ? DASH : `${n0.format(x)}원`);
+export const fmtMD = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}` : DASH);
+
+/** 큰 금액: 1조 이상 '4.8조원', 아니면 '3,200억원' */
+export function fmtKrwBig(x: number): string {
+  if (x >= 1e12) return `${(x / 1e12).toFixed(1)}조원`;
+  return `${n0.format(Math.round(x / 1e8))}억원`;
+}
+
+/** 확정공모가의 희망밴드 안 위치 */
+export function bandPosition(r: IpoRecord): string | undefined {
+  const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
+  if (p == null || lo == null || hi == null) return undefined;
+  if (p > hi) return '밴드 상단 초과';
+  if (p === hi) return '밴드 상단';
+  if (p > lo) return '밴드 내';
+  if (p === lo) return '밴드 하단';
+  return '밴드 하단 미만';
+}
