@@ -149,23 +149,37 @@ async function fetchDocument(rceptNo: string, key: string): Promise<string> {
   return decodeDartXml(files[main]);
 }
 
-export async function fetchDartData(from: string, to: string, key: string): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }> {
+export async function fetchDartData(from: string, to: string, key: string,
+  prev: { dart: DartOffering[]; results: DartDemandResult[] } = { dart: [], results: [] },
+): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }> {
   const groups = groupDartFilings(await fetchDartList(from, to, key));
   const offerings: DartOffering[] = [];
   const results: DartDemandResult[] = [];
+  const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);
   for (const g of groups) {
     if (!g.initial) continue;
-    const estk = parseDartEstk(JSON.parse(await fetchText(
-      `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
-    // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
-    const bandDoc = await fetchDocument((g.final ?? g.initial).rceptNo, key);
-    const band = parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' '));
-    offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
-      priceBandLow: band.low ?? estk.priceAtFiling, priceBandHigh: band.high, shares: estk.shares, underwriters: estk.underwriters });
-    if (g.final) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
+    const bandRceptNo = (g.final ?? g.initial).rceptNo;
+    // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
+    const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo);
+    if (cached) {
+      offerings.push(cached);
+      const r = g.final && prevResult(g.final.rceptNo);
+      if (r) results.push(r);
+    } else {
+      const estk = parseDartEstk(JSON.parse(await fetchText(
+        `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
+      // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
+      const bandDoc = await fetchDocument(bandRceptNo, key);
+      const band = parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' '));
+      offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
+        priceBandLow: band.low ?? estk.priceAtFiling, priceBandHigh: band.high, shares: estk.shares,
+        underwriters: estk.underwriters, bandRceptNo });
+      if (g.final) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
+    }
     if (g.issuance) {
-      const r = parseDartIssuanceResult(await fetchDocument(g.issuance.rceptNo, key));
-      results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.issuance.rceptNo, filed: g.issuance.filed, ...r });
+      const r = prevResult(g.issuance.rceptNo) ?? { corpCode: g.corpCode, name: g.name, rceptNo: g.issuance.rceptNo,
+        filed: g.issuance.filed, ...parseDartIssuanceResult(await fetchDocument(g.issuance.rceptNo, key)) };
+      results.push(r);
     }
   }
   return { offerings, results };

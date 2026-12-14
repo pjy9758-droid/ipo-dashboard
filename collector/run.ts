@@ -1,0 +1,124 @@
+import type { IpoRecord, Meta } from '../src/lib/types';
+import { todayKst, addDays } from '../src/lib/dates';
+import { mergeSources, type Unmatched } from './merge';
+import { validateRecords } from './validate';
+import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult } from './sources/types';
+
+/** 출처별로 파싱한 행 전체. data/raw.json 에 보관해 매 수집 때 최근 구간만 다시 받는다 */
+export interface RawData {
+  preReviews: KindPreReview[]; offerings: KindOffering[]; prices: KindPriceResult[];
+  dart: DartOffering[]; results: DartDemandResult[];
+}
+
+export interface CollectDeps {
+  fetch: {
+    kindPreReviews(from: string, to: string): Promise<KindPreReview[]>;
+    kindOfferings(from: string, to: string): Promise<KindOffering[]>;
+    kindPrices(from: string, to: string): Promise<KindPriceResult[]>;
+    dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
+  };
+  readPrev(): RawData | null;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData }): void;
+  now(): Date;
+  /** 다시 받을 구간의 시작일. 정기 수집은 최근 1년, 일괄 수집은 2016-01-01 */
+  from: string;
+}
+
+/** from~to 를 달력 연도 단위 구간으로 나눈다 (KIND 한 번 조회를 작게 유지) */
+export function yearWindows(from: string, to: string): [string, string][] {
+  const out: [string, string][] = [];
+  for (let s = from; s <= to; ) {
+    const yearEnd = `${s.slice(0, 4)}-12-31`;
+    const e = yearEnd < to ? yearEnd : to;
+    out.push([s, e]);
+    s = addDays(e, 1);
+  }
+  return out;
+}
+
+async function inWindows<T>(from: string, to: string, f: (a: string, b: string) => Promise<T[]>): Promise<T[]> {
+  const out: T[] = [];
+  for (const [a, b] of yearWindows(from, to)) out.push(...await f(a, b));
+  return out;
+}
+
+/** 구간 안의 이전 행은 버리고 새로 받은 행으로 바꾼다. 같은 회사·같은 날짜 행은 하나만 남긴다
+ *  (조회 중 목록이 밀려 같은 행이 두 쪽에 걸쳐 올 수 있다) */
+function replaceWindow<T extends { name: string }>(prev: T[], next: T[], from: string, dateOf: (x: T) => string): T[] {
+  const by = new Map<string, T>();
+  for (const x of [...prev.filter(x => dateOf(x) < from), ...next]) by.set(`${x.name}|${dateOf(x)}`, x);
+  return [...by.values()];
+}
+
+/** 정기 수집. 반환값은 프로세스 종료 코드 (0 성공, 1 실패: 이전 파일 유지) */
+export async function runCollect(deps: CollectDeps): Promise<number> {
+  const now = deps.now();
+  const today = todayKst(now);
+  const prevRaw = deps.readPrev();
+  const prev: RawData = prevRaw ?? { preReviews: [], offerings: [], prices: [], dart: [], results: [] };
+  try {
+    const [preReviews, offerings, prices] = [
+      await inWindows(deps.from, today, deps.fetch.kindPreReviews),
+      await inWindows(deps.from, today, deps.fetch.kindOfferings),
+      await inWindows(deps.from, today, deps.fetch.kindPrices),
+    ];
+    const dart = await deps.fetch.dart(deps.from, today, prev);
+    const raw: RawData = {
+      preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
+      offerings: replaceWindow(prev.offerings, offerings, deps.from, x => x.registrationFiled),
+      prices: replaceWindow(prev.prices, prices, deps.from, x => x.listing),
+      dart: replaceWindow(prev.dart, dart.offerings, deps.from, x => x.registrationFiled),
+      results: replaceWindow(prev.results, dart.results, deps.from, x => x.filed),
+    };
+    const { records, unmatched } = mergeSources(raw);
+    validateRecords(records, mergeSources(prev).records);
+    const meta: Meta = {
+      updatedAt: now.toISOString(),
+      sources: {
+        kind: { ok: true, count: raw.preReviews.filter(x => x.preReviewFiled >= deps.from).length
+          + raw.offerings.filter(x => x.registrationFiled >= deps.from).length + raw.prices.filter(x => x.listing >= deps.from).length },
+        dart: { ok: true, count: raw.dart.filter(x => x.registrationFiled >= deps.from).length
+          + raw.results.filter(x => x.filed >= deps.from).length },
+      },
+    };
+    deps.write({ ipo: records, meta, unmatched, raw });
+    return 0;
+  } catch (e) {
+    console.error(`collect failed: ${(e as Error).message}`);
+    return 1;
+  }
+}
+
+// ---- 진입점: npm run collect (최근 1년 다시 받기) ----
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices } from './sources/kind';
+import { fetchDartData } from './sources/dart';
+
+export function fileDeps(from: string): CollectDeps {
+  const key = process.env.DART_API_KEY;
+  if (!key) throw new Error('DART_API_KEY is not set');
+  const json = (v: unknown) => JSON.stringify(v, null, 1) + '\n';
+  return {
+    fetch: {
+      kindPreReviews: fetchKindPreReviews, kindOfferings: fetchKindOfferings,
+      // 공모가 대비 주가는 상장일 기준이라 신고서보다 늦다. 구간 시작을 그대로 쓴다
+      kindPrices: fetchKindPrices,
+      dart: (f, t, prev) => fetchDartData(f, t, key, prev),
+    },
+    readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
+    write: ({ ipo, meta, unmatched, raw }) => {
+      writeFileSync('data/raw.json', json(raw));
+      writeFileSync('data/unmatched.json', json(unmatched));
+      writeFileSync('data/ipo.json', json(ipo));
+      writeFileSync('data/meta.json', json(meta));   // 마지막에 써서, 중간에 멈추면 갱신 시각이 바뀌지 않는다
+    },
+    now: () => new Date(),
+    from,
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const from = addDays(todayKst(), -365);
+  process.exitCode = await runCollect(fileDeps(from));
+}

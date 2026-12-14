@@ -1,0 +1,34 @@
+name: backfill
+# 1회 실행: 2016-01-01부터 오늘까지 KIND·DART 데이터를 모아 data/*.json 을 커밋한다.
+on:
+  push:
+    paths: ['.github/workflows/backfill.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vitest run
+      - name: Collect 2016 → today
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run backfill
+      - name: Check no key in data
+        run: |
+          if grep -rqF "${{ secrets.DART_API_KEY }}" data; then echo "key found in data"; exit 1; fi
+          node -e "const d=require('./data/ipo.json');const u=require('./data/unmatched.json');console.log('records',d.length,'unmatched',u.length)"
+      - name: Commit data
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -m "data: backfill 2016 → $(TZ=Asia/Seoul date +%F)"
+          git push

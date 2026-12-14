@@ -27,7 +27,7 @@ export interface IpoRecord {
   links: { dart?: string; kind?: string };
 }
 
-export type SourceName = 'dart' | 'krx' | 'kind';
+export type SourceName = 'dart' | 'kind';
 export interface Meta {
   updatedAt: string;
   sources: Record<SourceName, { ok: boolean; count: number; error?: string }>;

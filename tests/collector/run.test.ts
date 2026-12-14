@@ -1,0 +1,64 @@
+import { describe, it, expect } from 'vitest';
+import { runCollect, type RawData, type CollectDeps } from '../../collector/run';
+import type { KindPreReview } from '../../collector/sources/types';
+
+const pr = (name: string, filed: string): KindPreReview =>
+  ({ name, market: 'KOSDAQ', preReviewFiled: filed, typeHint: '신규상장', underwriters: [] });
+const emptyRaw = (): RawData => ({ preReviews: [], offerings: [], prices: [], dart: [], results: [] });
+
+function deps(over: Partial<CollectDeps> = {}, prev: RawData | null = null) {
+  const written: Parameters<CollectDeps['write']>[0][] = [];
+  const calls: string[] = [];
+  const d: CollectDeps = {
+    fetch: {
+      kindPreReviews: async (f, t) => { calls.push(`pre ${f} ${t}`); return [pr('신규', '2026-12-01')]; },
+      kindOfferings: async () => [], kindPrices: async () => [],
+      dart: async () => ({ offerings: [], results: [] }),
+    },
+    readPrev: () => prev,
+    write: files => { written.push(files); },
+    now: () => new Date('2026-12-14T22:30:00Z'),   // KST 2026-12-15 07:30
+    from: '2025-12-15',
+    ...over,
+  };
+  return { d, written, calls };
+}
+
+describe('runCollect', () => {
+  it('writes records and meta when every source succeeds', async () => {
+    const { d, written } = deps();
+    expect(await runCollect(d)).toBe(0);
+    expect(written).toHaveLength(1);
+    expect(written[0].ipo).toHaveLength(1);
+    expect(written[0].meta.updatedAt).toBe('2026-12-14T22:30:00.000Z');
+    expect(written[0].meta.sources.kind).toEqual({ ok: true, count: 1 });
+    expect(written[0].meta.sources.dart).toEqual({ ok: true, count: 0 });
+  });
+
+  it('a failing source → nothing written, exit code 1', async () => {
+    const { d, written } = deps({ fetch: { ...deps().d.fetch, kindOfferings: async () => { throw new Error('KIND layout changed: x'); } } });
+    expect(await runCollect(d)).toBe(1);
+    expect(written).toHaveLength(0);
+  });
+
+  it('keeps previous rows outside the window and replaces rows inside it', async () => {
+    const prev = { ...emptyRaw(), preReviews: [pr('옛회사', '2020-03-01'), pr('창안옛값', '2026-11-01')] };
+    const { d, written } = deps({}, prev);
+    await runCollect(d);
+    expect(written[0].raw.preReviews.map(p => p.name).sort()).toEqual(['신규', '옛회사']);
+  });
+
+  it('collects KIND in windows of at most one year (price page allows 3 years)', async () => {
+    const { d, calls } = deps({ from: '2016-01-01' });
+    await runCollect(d);
+    expect(calls[0]).toBe('pre 2016-01-01 2016-12-31');
+    expect(calls.at(-1)).toBe('pre 2026-01-01 2026-12-15');
+  });
+
+  it('validation failure (all records gone) → nothing written', async () => {
+    const prev = { ...emptyRaw(), preReviews: Array.from({ length: 10 }, (_, i) => pr(`회사${i}`, '2026-06-01')) };
+    const { d, written } = deps({ fetch: { ...deps().d.fetch, kindPreReviews: async () => [] } }, prev);
+    expect(await runCollect(d)).toBe(1);
+    expect(written).toHaveLength(0);
+  });
+});
