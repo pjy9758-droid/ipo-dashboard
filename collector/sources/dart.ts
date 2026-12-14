@@ -1,3 +1,4 @@
+import { normalizeName } from '../normalize';
 import * as cheerio from 'cheerio';
 import { parseNumber } from '../parse';
 
@@ -101,20 +102,37 @@ export interface DartCompanyFilings {
   initial?: DartListRow; final?: DartListRow; issuance?: DartListRow; withdrawn: boolean;
 }
 
-/** 공시 목록을 회사별로 묶는다. 비상장(E)·코넥스(N) 발행사만 (상장사 유상증자 제외) */
-export function groupDartFilings(rows: DartListRow[]): DartCompanyFilings[] {
-  const by = new Map<string, DartCompanyFilings>();
-  const sorted = [...rows].filter(r => r.corpCls === 'E' || r.corpCls === 'N').sort((a, b) => a.rceptNo.localeCompare(b.rceptNo));
-  for (const r of sorted) {
-    const g = by.get(r.corpCode) ?? { corpCode: r.corpCode, name: r.name, corpCls: r.corpCls, withdrawn: false };
-    by.set(r.corpCode, g);
+const CYCLE_DAYS = 365;   // 최초 신고서 후 이 기간 안의 정정·확정·실적보고서만 같은 공모로 본다
+const KIND_MATCH_DAYS = 45; // KIND 공모기업의 신고서 제출일과 이만큼 가까우면 같은 공모
+
+/**
+ * 공시 목록을 공모 한 건씩 묶는다.
+ * DART의 corp_cls는 "지금" 기준이라 이미 상장한 회사의 IPO도 상장사로 나온다.
+ * 그래서 KIND 공모기업 목록이 주어지면 이름과 신고서 제출일이 맞는 공모만 남긴다.
+ * 목록이 없으면 비상장(E)·코넥스(N) 발행사만 남긴다.
+ */
+export function groupDartFilings(rows: DartListRow[],
+  kindOfferings?: { name: string; registrationFiled: string }[]): DartCompanyFilings[] {
+  const cycles: DartCompanyFilings[] = [];
+  const current = new Map<string, DartCompanyFilings>();
+  for (const r of [...rows].sort((a, b) => a.rceptNo.localeCompare(b.rceptNo))) {
     const n = r.reportName.replace(/\s/g, '');
-    if (n === '증권신고서(지분증권)' && !g.initial) g.initial = r;
+    let g = current.get(r.corpCode);
+    const inCycle = !!g?.initial && r.filed <= addDays(g.initial.filed, CYCLE_DAYS);
+    if (n === '증권신고서(지분증권)') {
+      if (g && inCycle && !g.withdrawn) continue;
+      g = { corpCode: r.corpCode, name: r.name, corpCls: r.corpCls, initial: r, withdrawn: false };
+      current.set(r.corpCode, g); cycles.push(g);
+    } else if (!g || !inCycle) continue;
     else if (n.startsWith('[발행조건확정]')) g.final = r;
     else if (n.endsWith('증권발행실적보고서')) g.issuance = r;
     else if (n.startsWith('철회신고서')) g.withdrawn = true;
   }
-  return [...by.values()];
+  if (!kindOfferings) return cycles.filter(g => g.corpCls === 'E' || g.corpCls === 'N');
+  const kind = new Map<string, string[]>();
+  for (const k of kindOfferings) kind.set(normalizeName(k.name), [...(kind.get(normalizeName(k.name)) ?? []), k.registrationFiled]);
+  return cycles.filter(g => (kind.get(normalizeName(g.name)) ?? []).some(d =>
+    d >= addDays(g.initial!.filed, -KIND_MATCH_DAYS) && d <= addDays(g.initial!.filed, KIND_MATCH_DAYS)));
 }
 
 // ---- 네트워크 (얇게). 키는 쿼리에 들어가므로 오류 메시지는 http.ts가 가린다 ----
@@ -156,8 +174,9 @@ async function fetchDocument(rceptNo: string, key: string): Promise<string | und
 
 export async function fetchDartData(from: string, to: string, key: string,
   prev: { dart: DartOffering[]; results: DartDemandResult[] } = { dart: [], results: [] },
+  kindOfferings?: { name: string; registrationFiled: string }[],
 ): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }> {
-  const groups = groupDartFilings(await fetchDartList(from, to, key));
+  const groups = groupDartFilings(await fetchDartList(from, to, key), kindOfferings);
   const offerings: DartOffering[] = [];
   const results: DartDemandResult[] = [];
   const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);

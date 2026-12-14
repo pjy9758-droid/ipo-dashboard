@@ -25,6 +25,16 @@ function deps(over: Partial<CollectDeps> = {}, prev: RawData | null = null) {
 }
 
 describe('runCollect', () => {
+  it('gives DART the KIND offerings so it can pick out IPO filings', async () => {
+    let got: { name: string; registrationFiled: string }[] | undefined;
+    const ko = { name: '가나다', registrationFiled: '2026-11-01', underwriters: [] };
+    const { d } = deps();
+    d.fetch.kindOfferings = async () => [ko as never];
+    d.fetch.dart = async (_f, _t, _p, kind) => { got = kind; return { offerings: [], results: [] }; };
+    await runCollect(d);
+    expect(got?.map(x => x.name)).toContain('가나다');
+  });
+
   it('writes records and meta when every source succeeds', async () => {
     const { d, written } = deps();
     expect(await runCollect(d)).toBe(0);

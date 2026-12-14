@@ -15,7 +15,8 @@ export interface CollectDeps {
     kindPreReviews(from: string, to: string): Promise<KindPreReview[]>;
     kindOfferings(from: string, to: string): Promise<KindOffering[]>;
     kindPrices(from: string, to: string): Promise<KindPriceResult[]>;
-    dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
+    dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
+      kindOfferings: { name: string; registrationFiled: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
   };
   readPrev(): RawData | null;
   write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData }): void;
@@ -62,7 +63,8 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       await inWindows(deps.from, today, deps.fetch.kindOfferings),
       await inWindows(deps.from, today, deps.fetch.kindPrices),
     ];
-    const dart = await deps.fetch.dart(deps.from, today, prev);
+    // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
+    const dart = await deps.fetch.dart(deps.from, today, prev, [...prev.offerings, ...offerings]);
     const raw: RawData = {
       preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
       offerings: replaceWindow(prev.offerings, offerings, deps.from, x => x.registrationFiled),
@@ -104,7 +106,7 @@ export function fileDeps(from: string): CollectDeps {
       kindPreReviews: fetchKindPreReviews, kindOfferings: fetchKindOfferings,
       // 공모가 대비 주가는 상장일 기준이라 신고서보다 늦다. 구간 시작을 그대로 쓴다
       kindPrices: fetchKindPrices,
-      dart: (f, t, prev) => fetchDartData(f, t, key, prev),
+      dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
     write: ({ ipo, meta, unmatched, raw }) => {

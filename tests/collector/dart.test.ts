@@ -72,5 +72,40 @@ describe('groupDartFilings', () => {
     expect(m.final?.rceptNo).toBe('20261211000512');
     expect(m.issuance).toBeUndefined();
   });
-  it('marks withdrawn issuers', () => expect(groups.find(g => g.name === 'KTE')?.withdrawn).toBe(true));
+  it('marks withdrawn issuers', () => expect(groups.find(g => g.name === '마더스제약')?.withdrawn).toBe(true));
+  it('a withdrawal whose first filing is outside the list makes no group (nothing to fetch)', () =>
+    expect(groups.find(g => g.name === 'KTE')).toBeUndefined());
+});
+
+describe('groupDartFilings with KIND offerings', () => {
+  const row = (corpCode: string, name: string, rceptNo: string, reportName: string, corpCls = 'K') =>
+    ({ corpCode, name, rceptNo, reportName, corpCls, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}` });
+  it('keeps a now-listed issuer whose filing matches a KIND offering', () => {
+    const g = groupDartFilings([row('1', '가나다', '20180110000001', '증권신고서(지분증권)', 'K')],
+      [{ name: '(주)가나다', registrationFiled: '2018-01-10' }]);
+    expect(g.map(x => x.initial?.rceptNo)).toEqual(['20180110000001']);
+  });
+  it('drops an issuer with no KIND offering near the filing', () => {
+    const g = groupDartFilings([row('2', '라마바', '20200110000001', '증권신고서(지분증권)', 'E')],
+      [{ name: '가나다', registrationFiled: '2020-01-10' }]);
+    expect(g).toEqual([]);
+  });
+  it('a later rights offering does not replace the IPO final terms', () => {
+    const g = groupDartFilings([
+      row('1', '가나다', '20180110000001', '증권신고서(지분증권)'),
+      row('1', '가나다', '20180201000001', '[발행조건확정]증권신고서(지분증권)'),
+      row('1', '가나다', '20210301000001', '증권신고서(지분증권)'),
+      row('1', '가나다', '20210401000001', '[발행조건확정]증권신고서(지분증권)'),
+    ], [{ name: '가나다', registrationFiled: '2018-01-10' }]);
+    expect(g).toHaveLength(1);
+    expect(g[0].final?.rceptNo).toBe('20180201000001');
+  });
+  it('a second IPO attempt after a withdrawal is its own group', () => {
+    const g = groupDartFilings([
+      row('1', '가나다', '20180110000001', '증권신고서(지분증권)', 'E'),
+      row('1', '가나다', '20180301000001', '철회신고서', 'E'),
+      row('1', '가나다', '20190601000001', '증권신고서(지분증권)', 'K'),
+    ], [{ name: '가나다', registrationFiled: '2018-01-10' }, { name: '가나다', registrationFiled: '2019-06-01' }]);
+    expect(g.map(x => [x.initial?.rceptNo, x.withdrawn])).toEqual([['20180110000001', true], ['20190601000001', false]]);
+  });
 });
