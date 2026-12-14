@@ -63,6 +63,20 @@ describe('mergeSources', () => {
     expect(unmatched).toEqual([]);
   });
 
+  it('the actual listing date from the price list replaces the planned one from the offering', () => {
+    const { records } = mergeSources({ ...empty,
+      offerings: [off('넥스트바이오메디컬', '2024-05-01', { listing: '2024-07-19' })],
+      prices: [{ name: '넥스트바이오메디컬', listing: '2024-08-20', firstDayClose: 40000 }] });
+    expect(records[0].dates.listing).toBe('2024-08-20');
+  });
+
+  it('a planned listing date after the last day the price list covers is kept (still scheduled)', () => {
+    const { records } = mergeSources({ ...empty,
+      offerings: [off('예정회사', '2024-05-01', { listing: '2024-07-10' })],
+      prices: [{ name: '다른회사', listing: '2024-06-30' }] });
+    expect(records.find(r => r.name === '예정회사')!.dates.listing).toBe('2024-07-10');
+  });
+
   it('reports DART and price rows with no record as unmatched', () => {
     const { unmatched } = mergeSources({ ...empty,
       prices: [{ name: '없는회사', listing: '2026-01-05', firstDayClose: 1 }] });

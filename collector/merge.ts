@@ -86,10 +86,11 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     if (x.retailCompetition !== undefined) r.results.retailCompetition = x.retailCompetition;
   }
 
+  // 공모 목록의 상장일은 '예정일'이다. 공모가 대비 주가 목록에 실린 날이 실제 상장일이다
   for (const p of input.prices) {
     const r = findRecord(byName, p.name, p.listing);
     if (!r) { unmatched.push({ source: 'kind-price', name: p.name, date: p.listing }); continue; }
-    r.dates.listing ??= p.listing;
+    r.dates.listing = p.listing;
     if (p.firstDayClose !== undefined) r.prices.firstDayClose = p.firstDayClose;
   }
 
