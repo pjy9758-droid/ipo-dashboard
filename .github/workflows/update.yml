@@ -1,0 +1,57 @@
+name: update
+# 하루 2회(한국시간 07:00, 19:00) 수집 → 테스트 → 빌드 → GitHub Pages 배포.
+# main에 올라오는 커밋은 수집 없이 다시 배포한다.
+on:
+  schedule:
+    - cron: '0 22 * * *'   # KST 07:00
+    - cron: '0 10 * * *'   # KST 19:00
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['data/**']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Collect last 12 months
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
+      - name: Check no key in data
+        run: if grep -rqF "${{ secrets.DART_API_KEY }}" data; then echo "key found in data"; exit 1; fi
+      - name: Commit data
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -qm "data: update $(TZ=Asia/Seoul date '+%F %H:%M') KST"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i*10)); done
+          exit 1
+  deploy:
+    needs: collect
+    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }   # 방금 커밋한 데이터를 포함한 최신 상태
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vitest run
+      - run: npx next build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: out }
+      - id: pages
+        uses: actions/deploy-pages@v4
