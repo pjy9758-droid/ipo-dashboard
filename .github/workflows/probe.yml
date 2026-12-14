@@ -10,16 +10,19 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART documents marked missing in the 2016-2019 backfill
+      - name: DART filings around old offerings (looking for a prospectus that still exists)
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/dart-missing && cd out/dart-missing
+          mkdir -p out/dart-old && cd out/dart-old
           B=https://opendart.fss.or.kr/api
-          # 최초 신고서와 발행조건확정 문서를 짝으로 받아 본다. zip이 아니면 응답 앞부분을 남긴다.
-          for R in 20160105000511 20160129000145 20170628000322 20170725000074 20191015000196 20191112000115 20200129000073 20200225001767; do
-            curl -s -D $R.headers "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
-            if unzip -l $R.bin >/dev/null 2>&1; then echo "$R zip $(unzip -l $R.bin | tail -1)"; unzip -l $R.bin > $R.list; else echo "$R NOT zip: $(head -c 300 $R.bin)"; head -c 2000 $R.bin > $R.body; fi
-            rm -f $R.bin; sleep 2
+          for C in "00631837 20160101 20160331" "00876908 20170601 20170831"; do set -- $C
+            curl -s "$B/list.json?crtfc_key=$DART_API_KEY&corp_code=$1&bgn_de=$2&end_de=$3&page_count=100" -o list-$1.json
+            python3 -c "import json,sys;[print(r['rcept_no'],r['rcept_dt'],r['report_nm']) for r in json.load(open('list-$1.json')).get('list',[])]"
+            sleep 1
+          done
+          for R in $(python3 -c "import json,glob;[print(r['rcept_no']) for f in glob.glob('list-*.json') for r in json.load(open(f)).get('list',[]) if '투자설명서' in r['report_nm'] or '발행조건' in r['report_nm']]"); do
+            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
+            if unzip -o -q $R.bin -d $R 2>/dev/null; then echo "$R zip"; else echo "$R NOT zip: $(head -c 200 $R.bin)"; fi; rm -f $R.bin; sleep 2
           done
       - name: Save responses to probe-data branch
         run: |
