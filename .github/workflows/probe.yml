@@ -14,10 +14,20 @@ jobs:
         run: |
           mkdir -p out/kind out/dart out/krx
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-          curl -s -A "$UA" -o out/kind/listinvstg-main.html "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain"
-          curl -s -A "$UA" -o out/kind/pubofrprog-main.html "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"
-          curl -s -A "$UA" -D out/kind/robots.headers -o out/kind/robots.txt -L "https://kind.krx.co.kr/robots.txt"
-          ls -la out/kind
+          K=https://kind.krx.co.kr
+          post() { # $1=path $2=outfile $3...=form fields
+            local path=$1 out=$2; shift 2; local args=(); for f in "$@"; do args+=(--data-urlencode "$f"); done
+            code=$(curl -s -A "$UA" -e "$K$path" -o "out/kind/$out" -w "%{http_code}" "${args[@]}" "$K$path"); echo "$code $out $(wc -c < out/kind/$out)B"; sleep 2
+          }
+          LT='01|02|03|04|05|06|07|'; RS='01|02|03|04|05|08|07|06|'
+          for range in "2026-06-01 2026-12-14" "2016-01-01 2016-06-30"; do set -- $range
+            post /listinvstg/listinvstgcom.do "listinvstg-$1.html" method=searchListInvstgCorpSub forward=listinvstgcom_sub currentPageSize=100 pageIndex=1 orderMode=2 orderStat=D marketType= listTypeArrStr=$LT invstgRsltArrStr=$RS fromDate=$1 toDate=$2 searchCorpName=
+            post /listinvstg/pubofrprogcom.do "pubofrprog-$1.html" method=searchPubofrProgComSub forward=pubofrprogcom_sub currentPageSize=100 pageIndex=1 orderMode=1 orderStat=D marketType= fromDate=$1 toDate=$2 searchCorpName=
+          done
+          for m in "listinvstg/pubprcCmpStkprcByIssue.do?method=pubprcCmpStkprcByIssueMain" "listinvstg/advseripoprfm.do?method=searchAdvserIpoPrfmMain"; do
+            f=$(echo "$m" | sed 's/.*method=//').html; curl -s -A "$UA" -o "out/kind/$f" "$K/$m"; echo "$f $(wc -c < out/kind/$f)B"; sleep 2
+          done
+          grep -rhoE '/[a-z]+/[a-z]+\.do\?method=pubprcCmpStkprcByIssueMain|/[a-z]+/[a-z]+\.do\?method=searchAdvserIpoPrfmMain' out/kind/*main*.html 2>/dev/null | sort -u || true
       - name: DART
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
@@ -37,8 +47,6 @@ jobs:
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: |
           [ -n "$KRX_API_KEY" ] && echo "KRX key set" || echo "KRX key MISSING"
-          curl -s -o out/krx/service-stock.html https://openapi.krx.co.kr/contents/OPP/USES/service/OPPUSES002_S1.cmd
-          curl -s -o out/krx/service-info.html https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd
           B=https://data-dbg.krx.co.kr/svc/apis
           for ep in sto/stk_bydd_trd sto/ksq_bydd_trd sto/stk_isu_base_info sto/ksq_isu_base_info; do
             f=out/krx/$(echo $ep | tr / _).json
