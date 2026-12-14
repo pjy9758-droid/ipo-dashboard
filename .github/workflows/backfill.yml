@@ -18,6 +18,7 @@ jobs:
       - run: npm ci
       - run: npx vitest run
       - name: Collect 2016 → today
+        # 진행 상황을 보려고 출처별 건수를 찍는다 (키는 찍지 않음)
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run backfill
       - name: Check no key in data
@@ -31,4 +32,6 @@ jobs:
           git add data
           git diff --cached --quiet && { echo "no change"; exit 0; }
           git commit -m "data: backfill 2016 → $(TZ=Asia/Seoul date +%F)"
-          git push
+          # 수집 중에 다른 커밋이 올라왔을 수 있으므로 위에 다시 얹어서 올린다 (data/ 만 바뀌므로 충돌 없음)
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i*10)); done
+          exit 1
