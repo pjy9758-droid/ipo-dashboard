@@ -1,0 +1,32 @@
+import { describe, it, expect } from 'vitest';
+import { normalizeName, classifyListingType, makeRecordId } from '../../collector/normalize';
+
+describe('normalizeName', () => {
+  it('ignores ㈜, 주식회사 and spaces', () =>
+    expect(normalizeName('㈜에이비씨 ')).toBe(normalizeName('주식회사 에이비씨')));
+  it('ignores (주) and letter case', () => expect(normalizeName('(주)ABC')).toBe(normalizeName('abc')));
+  it('keeps different companies apart', () =>
+    expect(normalizeName('에이비씨')).not.toBe(normalizeName('에이비씨디')));
+});
+
+describe('classifyListingType', () => {
+  it('spac by name', () => expect(classifyListingType('엔에이치스팩30호')).toBe('spac'));
+  it('spac by 기업인수목적', () => expect(classifyListingType('하나기업인수목적10호')).toBe('spac'));
+  it('reit by name', () => expect(classifyListingType('제이알글로벌리츠')).toBe('reit'));
+  it('reit by 부동산투자회사', () => expect(classifyListingType('케이비부동산투자회사')).toBe('reit'));
+  it('transfer from KIND hint', () => expect(classifyListingType('에이비씨', '이전상장')).toBe('transfer'));
+  it('spac merger from KIND hint', () => {
+    expect(classifyListingType('에이비씨', '스팩 소멸합병')).toBe('spac_merger');
+    expect(classifyListingType('에이비씨', '스팩 존속합병')).toBe('spac_merger');
+  });
+  it('spac merger hint wins over spac-like name', () =>
+    expect(classifyListingType('엔에이치스팩30호', '스팩 존속합병')).toBe('spac_merger'));
+  it('general otherwise', () => {
+    expect(classifyListingType('에이비씨', '신규상장')).toBe('general');
+    expect(classifyListingType('에이비씨', '재상장')).toBe('general');
+  });
+});
+
+describe('makeRecordId', () => {
+  it('joins key and compact date', () => expect(makeRecordId('00566418', '2026-06-01')).toBe('00566418-20260601'));
+});

@@ -1,0 +1,82 @@
+import { describe, it, expect } from 'vitest';
+import { mergeSources } from '../../collector/merge';
+import type { KindPreReview, KindOffering, DartOffering, KindPriceResult, DartDemandResult } from '../../collector/sources/types';
+import type { ReviewOutcome } from '../../src/lib/types';
+
+const pr = (name: string, filed: string, outcome?: ReviewOutcome, typeHint = '신규상장'): KindPreReview =>
+  ({ name, market: 'KOSDAQ', preReviewFiled: filed, outcome, typeHint, underwriters: ['미래에셋증권'] });
+const off = (name: string, filed: string, extra: Partial<KindOffering> = {}): KindOffering =>
+  ({ name, registrationFiled: filed, underwriters: ['미래에셋증권'], ...extra });
+const empty = { preReviews: [], offerings: [], dart: [], prices: [], results: [] };
+
+describe('mergeSources', () => {
+  it('keeps a re-filing after withdrawal as a separate record, offering joins the later filing', () => {
+    const { records } = mergeSources({ ...empty,
+      preReviews: [pr('에이비씨', '2024-03-01', 'withdrawn'), pr('에이비씨', '2025-06-01', 'approved')],
+      offerings: [off('에이비씨', '2025-09-01')] });
+    expect(records).toHaveLength(2);
+    expect(records.find(r => r.dates.preReviewFiled === '2025-06-01')!.dates.registrationFiled).toBe('2025-09-01');
+    expect(records.find(r => r.dates.preReviewFiled === '2024-03-01')!.dates.registrationFiled).toBeUndefined();
+  });
+
+  it('matches across name spellings', () => {
+    const { records } = mergeSources({ ...empty,
+      preReviews: [pr('㈜에이비씨', '2025-06-01', 'approved')],
+      offerings: [off('주식회사 에이비씨', '2025-09-01', { finalPrice: 11500, listing: '2025-10-20' })] });
+    expect(records).toHaveLength(1);
+    expect(records[0].offer.finalPrice).toBe(11500);
+    expect(records[0].dates.listing).toBe('2025-10-20');
+  });
+
+  it('does not attach an offering filed more than 2 years after the pre-review', () => {
+    const { records } = mergeSources({ ...empty,
+      preReviews: [pr('에이비씨', '2020-01-01', 'approved')], offerings: [off('에이비씨', '2023-01-02')] });
+    expect(records).toHaveLength(2);
+  });
+
+  it('an offering without a pre-review in range becomes its own record', () => {
+    const { records, unmatched } = mergeSources({ ...empty, offerings: [off('디이에프', '2016-02-01', { market: 'KOSPI' })] });
+    expect(records).toHaveLength(1);
+    expect(records[0].dates.registrationFiled).toBe('2016-02-01');
+    expect(records[0].market).toBe('KOSPI');
+    expect(unmatched).toEqual([]);
+  });
+
+  it('attaches DART details, demand results and first-day close', () => {
+    const dart: DartOffering = { corpCode: '00566418', name: '엠디에스코리아', rceptNo: '20261120000001',
+      registrationFiled: '2026-11-20', priceBandLow: 9500, priceBandHigh: 11500, shares: 2250000, underwriters: ['미래에셋증권'] };
+    const result: DartDemandResult = { corpCode: '00566418', name: '엠디에스코리아', rceptNo: '20261211000512',
+      filed: '2026-12-11', institutionalCompetition: 879.92, lockupRatio: 0.0109 };
+    const price: KindPriceResult = { name: '엠디에스코리아', listing: '2026-12-23', firstDayClose: 20000 };
+    const { records, unmatched } = mergeSources({ ...empty,
+      preReviews: [pr('엠디에스코리아', '2026-07-01', 'approved')],
+      offerings: [off('엠디에스코리아', '2026-11-20')], dart: [dart], results: [result], prices: [price] });
+    const r = records[0];
+    expect(r.id).toBe('00566418-20260701');
+    expect(r.corpCode).toBe('00566418');
+    expect(r.offer.priceBandHigh).toBe(11500);
+    expect(r.offer.shares).toBe(2250000);
+    expect(r.results.institutionalCompetition).toBe(879.92);
+    expect(r.results.lockupRatio).toBe(0.0109);
+    expect(r.prices.firstDayClose).toBe(20000);
+    expect(r.links.dart).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000001');
+    expect(unmatched).toEqual([]);
+  });
+
+  it('reports DART and price rows with no record as unmatched', () => {
+    const { unmatched } = mergeSources({ ...empty,
+      prices: [{ name: '없는회사', listing: '2026-01-05', firstDayClose: 1 }] });
+    expect(unmatched).toEqual([{ source: 'kind-price', name: '없는회사', date: '2026-01-05' }]);
+  });
+
+  it('classifies listing type from KIND hint', () => {
+    const { records } = mergeSources({ ...empty, preReviews: [pr('에이비씨', '2025-06-01', undefined, '이전상장')] });
+    expect(records[0].listingType).toBe('transfer');
+  });
+
+  it('record ids are unique for same-name filings', () => {
+    const { records } = mergeSources({ ...empty,
+      preReviews: [pr('에이비씨', '2024-03-01', 'withdrawn'), pr('에이비씨', '2025-06-01')] });
+    expect(new Set(records.map(r => r.id)).size).toBe(2);
+  });
+});

@@ -1,0 +1,97 @@
+import type { IpoRecord } from '../src/lib/types';
+import { daysBetween } from '../src/lib/dates';
+import { anchorDate } from '../src/lib/stats';
+import { normalizeName, classifyListingType, makeRecordId, nameKey } from './normalize';
+import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult } from './sources/types';
+
+export interface MergeInput {
+  preReviews: KindPreReview[]; offerings: KindOffering[]; dart: DartOffering[];
+  prices: KindPriceResult[]; results: DartDemandResult[];
+}
+export interface Unmatched { source: string; name: string; date: string }
+
+const MAX_GAP_DAYS = 730; // 청구 후 2년 이내
+
+function blank(name: string, typeHint?: string): IpoRecord {
+  return { id: '', name, market: 'KOSDAQ', listingType: classifyListingType(name, typeHint),
+    dates: {}, offer: { underwriters: [] }, results: {}, prices: {}, links: {} };
+}
+
+/** 같은 이름의 기록 중 anchor ≤ date 이고 2년 이내인 가장 최근 기록 */
+function findRecord(byName: Map<string, IpoRecord[]>, name: string, date: string): IpoRecord | undefined {
+  let best: IpoRecord | undefined;
+  for (const r of byName.get(normalizeName(name)) ?? []) {
+    const a = anchorDate(r);
+    if (!a || a > date || daysBetween(a, date) > MAX_GAP_DAYS) continue;
+    if (!best || a > anchorDate(best)!) best = r;
+  }
+  return best;
+}
+
+export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatched: Unmatched[] } {
+  const records: IpoRecord[] = [];
+  const byName = new Map<string, IpoRecord[]>();
+  const add = (r: IpoRecord) => {
+    records.push(r);
+    const k = normalizeName(r.name);
+    byName.set(k, [...(byName.get(k) ?? []), r]);
+  };
+  const unmatched: Unmatched[] = [];
+
+  for (const p of [...input.preReviews].sort((a, b) => a.preReviewFiled.localeCompare(b.preReviewFiled))) {
+    const r = blank(p.name, p.typeHint);
+    r.market = p.market;
+    r.dates.preReviewFiled = p.preReviewFiled;
+    r.dates.reviewResult = p.reviewResult;
+    r.reviewOutcome = p.outcome;
+    r.offer.underwriters = p.underwriters;
+    r.links.kind = p.kindUrl;
+    add(r);
+  }
+
+  for (const o of [...input.offerings].sort((a, b) => a.registrationFiled.localeCompare(b.registrationFiled))) {
+    let r = findRecord(byName, o.name, o.registrationFiled);
+    if (!r || r.dates.registrationFiled) {
+      r = blank(o.name);
+      if (o.market) r.market = o.market;
+      add(r);
+    }
+    Object.assign(r.dates, {
+      registrationFiled: o.registrationFiled,
+      demandForecastStart: o.demandForecastStart, demandForecastEnd: o.demandForecastEnd,
+      subscriptionStart: o.subscriptionStart, subscriptionEnd: o.subscriptionEnd, listing: o.listing,
+    });
+    if (o.finalPrice !== undefined) r.offer.finalPrice = o.finalPrice;
+    if (o.amountKrw !== undefined) r.offer.amountKrw = o.amountKrw;
+    if (o.underwriters.length) r.offer.underwriters = o.underwriters;
+  }
+
+  for (const d of input.dart) {
+    const r = findRecord(byName, d.name, d.registrationFiled);
+    if (!r) { unmatched.push({ source: 'dart', name: d.name, date: d.registrationFiled }); continue; }
+    r.corpCode = d.corpCode;
+    r.offer.priceBandLow = d.priceBandLow ?? r.offer.priceBandLow;
+    r.offer.priceBandHigh = d.priceBandHigh ?? r.offer.priceBandHigh;
+    r.offer.shares = d.shares ?? r.offer.shares;
+    if (!r.offer.underwriters.length) r.offer.underwriters = d.underwriters;
+    r.links.dart = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`;
+  }
+
+  for (const x of input.results) {
+    const r = findRecord(byName, x.name, x.filed);
+    if (!r) { unmatched.push({ source: 'dart-result', name: x.name, date: x.filed }); continue; }
+    if (x.institutionalCompetition !== undefined) r.results.institutionalCompetition = x.institutionalCompetition;
+    if (x.lockupRatio !== undefined) r.results.lockupRatio = x.lockupRatio;
+    if (x.retailCompetition !== undefined) r.results.retailCompetition = x.retailCompetition;
+  }
+
+  for (const p of input.prices) {
+    const r = findRecord(byName, p.name, p.listing);
+    if (!r) { unmatched.push({ source: 'kind-price', name: p.name, date: p.listing }); continue; }
+    r.dates.listing ??= p.listing;
+    if (p.firstDayClose !== undefined) r.prices.firstDayClose = p.firstDayClose;
+  }
+
+  for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);
+  return { records, unmatched };
+}
