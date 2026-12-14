@@ -10,45 +10,24 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: KIND pages
-        run: |
-          mkdir -p out/kind out/dart out/krx
-          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-          K=https://kind.krx.co.kr
-          post() { # $1=path $2=outfile $3...=form fields
-            local path=$1 out=$2; shift 2; local args=(); for f in "$@"; do args+=(--data-urlencode "$f"); done
-            code=$(curl -s -A "$UA" -e "$K$path" -o "out/kind/$out" -w "%{http_code}" "${args[@]}" "$K$path"); echo "$code $out $(wc -c < out/kind/$out)B"; sleep 2
-          }
-          get() { code=$(curl -s -A "$UA" -o "out/kind/$2" -w "%{http_code}" "$K$1"); echo "$code $2 $(wc -c < out/kind/$2)B"; sleep 2; }
-          get "/listinvstg/pubofrprogcomdetail.do?method=searchProgComDetailMain&bzProcsNo=20251125000174" detail-pubofr-pgt.html
-          get "/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260326000236" detail-listinvstg-prg.html
-          post /listinvstg/pubprcCmpStkprcByIssue.do pubprc-2026.html method=pubprcCmpStkprcByIssueSub forward=pubprcCmpStkprcByIssue_sub currentPageSize=100 pageIndex=1 orderMode=1 orderStat=D marketType= fromDate=2026-01-01 toDate=2026-12-14 searchCorpName=
-          grep -oE "(ajaxUrl|\.do\?method=)[^\"' ]+" out/kind/detail-pubofr-pgt.html | sort -u | head -20
-      - name: DART
+      - name: DART documents (competition ratio / lock-up)
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          [ -n "$DART_API_KEY" ] && echo "DART key set" || echo "DART key MISSING"
+          mkdir -p out/dart-doc && cd out/dart-doc
           B=https://opendart.fss.or.kr/api
-          curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=20261101&end_de=20261212&pblntf_ty=C&page_count=100" -o out/dart/list-C.json
-          curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=20261101&end_de=20261212&pblntf_detail_ty=C001&page_count=100" -o out/dart/list-C001.json
-          head -c 400 out/dart/list-C001.json; echo
-          CORP=$(python3 -c "import json;d=json.load(open('out/dart/list-C001.json'));print(d['list'][0]['corp_code'] if d.get('list') else '')")
-          echo "sample corp_code=$CORP"
-          if [ -n "$CORP" ]; then
-            curl -s "$B/estkRs.json?crtfc_key=$DART_API_KEY&corp_code=$CORP&bgn_de=20260101&end_de=20261212" -o out/dart/estkRs-sample.json
-            head -c 600 out/dart/estkRs-sample.json; echo
-          fi
-          ls -la out/dart
-      - name: KRX
-        env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
-        run: |
-          [ -n "$KRX_API_KEY" ] && echo "KRX key set" || echo "KRX key MISSING"
-          B=https://data-dbg.krx.co.kr/svc/apis
-          for ep in sto/stk_bydd_trd sto/ksq_bydd_trd sto/stk_isu_base_info sto/ksq_isu_base_info; do
-            f=out/krx/$(echo $ep | tr / _).json
-            code=$(curl -s -o "$f" -w "%{http_code}" -H "AUTH_KEY: $KRX_API_KEY" "$B/$ep?basDd=20261211")
-            echo "$code $ep $(head -c 200 "$f")"
+          for CORP in 00566418; do
+            curl -s "$B/list.json?crtfc_key=$DART_API_KEY&corp_code=$CORP&bgn_de=20260101&end_de=20261214&pblntf_ty=C&page_count=100" -o list-$CORP.json
+            python3 - "$CORP" > targets.txt <<'PY'
+          import json,sys
+          d=json.load(open(f"list-{sys.argv[1]}.json"))
+          for x in d.get("list",[]):
+              n=x["report_nm"]
+              if any(k in n for k in ["발행조건확정","증권발행실적보고서","투자설명서"]): print(x["rcept_no"], n.replace(" ","_"))
+          PY
+            cat targets.txt
+            while read R N; do curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.zip; unzip -o -q $R.zip -d $R || echo "unzip failed $R"; rm -f $R.zip; sleep 1; done < targets.txt
           done
+          find . -type f | head -30; du -sh .
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
