@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Collect last 12 months
+      - name: Collect last 2 years
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
       - name: Check no key in data

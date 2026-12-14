@@ -20,7 +20,7 @@ export interface CollectDeps {
   readPrev(): RawData | null;
   write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData }): void;
   now(): Date;
-  /** 다시 받을 구간의 시작일. 정기 수집은 최근 1년, 일괄 수집은 2016-01-01 */
+  /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
 }
 
@@ -89,7 +89,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
   }
 }
 
-// ---- 진입점: npm run collect (최근 1년 다시 받기) ----
+// ---- 진입점: npm run collect (최근 2년 다시 받기: 예비심사 결과는 청구 후 1년이 넘어 바뀌기도 한다) ----
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices } from './sources/kind';
@@ -119,6 +119,6 @@ export function fileDeps(from: string): CollectDeps {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const from = addDays(todayKst(), -365);
+  const from = addDays(todayKst(), -730);
   process.exitCode = await runCollect(fileDeps(from));
 }
