@@ -6,6 +6,7 @@ export function normalizeName(name: string): string {
   return name
     .normalize('NFKC')            // ㈜ → (주), 전각 → 반각
     .replace(/\(주\)|주식회사|\(유\)|유한회사/g, '')
+    .replace(/기업인수목적/g, '스팩')
     .replace(/[\s.·,]/g, '')
     .toLowerCase();
 }

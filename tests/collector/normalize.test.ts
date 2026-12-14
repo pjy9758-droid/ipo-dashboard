@@ -5,6 +5,8 @@ describe('normalizeName', () => {
   it('ignores ㈜, 주식회사 and spaces', () =>
     expect(normalizeName('㈜에이비씨 ')).toBe(normalizeName('주식회사 에이비씨')));
   it('ignores (주) and letter case', () => expect(normalizeName('(주)ABC')).toBe(normalizeName('abc')));
+  it('treats 기업인수목적 and 스팩 as the same word (DART vs KIND)', () =>
+    expect(normalizeName('비엔케이제4호기업인수목적')).toBe(normalizeName('비엔케이제4호스팩')));
   it('keeps different companies apart', () =>
     expect(normalizeName('에이비씨')).not.toBe(normalizeName('에이비씨디')));
 });
