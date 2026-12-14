@@ -1,0 +1,31 @@
+name: probe-sources
+# 데이터 출처 접속 시험 (KIND / DART / KRX). 응답 코드와 앞부분만 출력하고, 키는 출력하지 않는다.
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Runner location
+        run: curl -s https://ipinfo.io/country || true
+      - name: KIND
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+          for u in "https://kind.krx.co.kr/" \
+                   "https://kind.krx.co.kr/robots.txt" \
+                   "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain" \
+                   "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"; do
+            code=$(curl -s -A "$UA" -o out.html -w "%{http_code}" "$u"); echo "$code $u"; head -c 300 out.html | tr '\n' ' '; echo; echo
+          done
+      - name: DART
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: |
+          if [ -z "$DART_API_KEY" ]; then echo "DART_API_KEY secret not set"; K=dummy; else echo "DART_API_KEY is set"; K="$DART_API_KEY"; fi
+          curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&bgn_de=20261201&end_de=20261212&pblntf_ty=C&page_count=3" | head -c 600; echo
+      - name: KRX
+        env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
+        run: |
+          code=$(curl -s -o k.html -w "%{http_code}" https://openapi.krx.co.kr/contents/OPP/USES/service/OPPUSES002_S1.cmd); echo "$code KRX service page"
+          if [ -n "$KRX_API_KEY" ]; then echo "KRX_API_KEY is set"; curl -s -H "AUTH_KEY: $KRX_API_KEY" "https://data-dbg.krx.co.kr/svc/apis/sto/stk_bydd_trd?basDd=20261211" | head -c 300; echo; else echo "KRX_API_KEY secret not set"; fi
