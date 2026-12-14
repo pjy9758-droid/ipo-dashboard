@@ -1,0 +1,26 @@
+import { notFound } from 'next/navigation';
+import { CompanyDetail } from '@/components/CompanyDetail';
+import { loadRecords } from '@/lib/data';
+import { todayKst } from '@/lib/dates';
+
+// 정적 내보내기는 빈 목록을 허용하지 않으므로, 데이터가 없을 때는 자리표시 페이지 하나를 만든다
+const PLACEHOLDER = '_';
+
+export function generateStaticParams() {
+  const ids = loadRecords().map(r => ({ id: r.id }));
+  return ids.length ? ids : [{ id: PLACEHOLDER }];
+}
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const r = loadRecords().find(x => x.id === id);
+  return { title: r ? `${r.name} · IPO 현황` : 'IPO 현황' };
+}
+
+export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const r = loadRecords().find(x => x.id === id);
+  if (!r) notFound();
+  return <CompanyDetail record={r} today={todayKst()} />;
+}
