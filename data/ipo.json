@@ -51153,6 +51153,7 @@
     "KB증권(주)"
    ],
    "priceBandLow": 11500,
+   "priceBandHigh": 13500,
    "shares": 14944322
   },
   "results": {},
@@ -59848,7 +59849,7 @@
   }
  },
  {
-  "id": "n0598aed3-20260825",
+  "id": "01136597-20260825",
   "name": "마더스제약",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -59860,12 +59861,16 @@
    "underwriters": [
     "엔에이치투자증권(주)",
     "KB증권(주)"
-   ]
+   ],
+   "priceBandLow": 11000,
+   "priceBandHigh": 14500,
+   "shares": 2400000
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260128000161"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260128000161",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000330"
   },
   "reviewOutcome": "withdrawn",
   "preReview": {
@@ -59875,7 +59880,8 @@
    ],
    "result": "공모 철회",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01136597"
  },
  {
   "id": "nf167359c-20260825",

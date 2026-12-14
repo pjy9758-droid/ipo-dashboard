@@ -17559,58 +17559,6 @@
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221123000115"
   },
   {
-   "name": "피라인모터스",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-27",
-   "reviewResult": "2025-04-07",
-   "outcome": "withdrawn",
-   "resultRaw": "심사 철회",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
-  },
-  {
-   "name": "아이티켐",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-24",
-   "reviewResult": "2025-05-27",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
-  },
-  {
-   "name": "지에프씨생명과학",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-23",
-   "reviewResult": "2025-04-04",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "이전상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
-  },
-  {
-   "name": "오아",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-17",
-   "reviewResult": "2025-04-29",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "스팩 소멸합병",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
-  },
-  {
    "name": "프로티나",
    "market": "KOSDAQ",
    "preReviewFiled": "2024-12-09",
@@ -20068,6 +20016,58 @@
     "미래에셋증권 주식회사"
    ],
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230728000150"
+  },
+  {
+   "name": "피라인모터스",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-27",
+   "reviewResult": "2025-04-07",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
+  },
+  {
+   "name": "아이티켐",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-24",
+   "reviewResult": "2025-05-27",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "KB증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
+  },
+  {
+   "name": "지에프씨생명과학",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-23",
+   "reviewResult": "2025-04-04",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "이전상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
+  },
+  {
+   "name": "오아",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-17",
+   "reviewResult": "2025-04-29",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "스팩 소멸합병",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
   },
   {
    "name": "넥스트젠바이오",
@@ -36172,52 +36172,6 @@
    ]
   },
   {
-   "name": "대진첨단소재",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-27",
-   "demandForecastStart": "2025-02-11",
-   "demandForecastEnd": "2025-02-17",
-   "subscriptionStart": "2025-02-20",
-   "subscriptionEnd": "2025-02-21",
-   "finalPrice": 9000,
-   "amountKrw": 27000000000,
-   "listing": "2025-03-06",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ]
-  },
-  {
-   "name": "오름테라퓨틱",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-23",
-   "demandForecastStart": "2025-01-17",
-   "demandForecastEnd": "2025-01-23",
-   "subscriptionStart": "2025-02-04",
-   "subscriptionEnd": "2025-02-05",
-   "finalPrice": 20000,
-   "amountKrw": 50000000000,
-   "listing": "2025-02-14",
-   "underwriters": [
-    "한국투자증권(주)"
-   ]
-  },
-  {
-   "name": "동국생명과학",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-16",
-   "demandForecastStart": "2025-01-20",
-   "demandForecastEnd": "2025-01-24",
-   "subscriptionStart": "2025-02-05",
-   "subscriptionEnd": "2025-02-06",
-   "finalPrice": 9000,
-   "amountKrw": 18000000000,
-   "listing": "2025-02-17",
-   "underwriters": [
-    "엔에이치투자증권(주)",
-    "KB증권(주)"
-   ]
-  },
-  {
    "name": "위너스일렉",
    "market": "KOSDAQ",
    "registrationFiled": "2024-12-13",
@@ -38013,6 +37967,52 @@
    "listing": "2024-02-23",
    "underwriters": [
     "한화투자증권(주)"
+   ]
+  },
+  {
+   "name": "대진첨단소재",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-27",
+   "demandForecastStart": "2025-02-11",
+   "demandForecastEnd": "2025-02-17",
+   "subscriptionStart": "2025-02-20",
+   "subscriptionEnd": "2025-02-21",
+   "finalPrice": 9000,
+   "amountKrw": 27000000000,
+   "listing": "2025-03-06",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ]
+  },
+  {
+   "name": "오름테라퓨틱",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-23",
+   "demandForecastStart": "2025-01-17",
+   "demandForecastEnd": "2025-01-23",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
+   "finalPrice": 20000,
+   "amountKrw": 50000000000,
+   "listing": "2025-02-14",
+   "underwriters": [
+    "한국투자증권(주)"
+   ]
+  },
+  {
+   "name": "동국생명과학",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-16",
+   "demandForecastStart": "2025-01-20",
+   "demandForecastEnd": "2025-01-24",
+   "subscriptionStart": "2025-02-05",
+   "subscriptionEnd": "2025-02-06",
+   "finalPrice": 9000,
+   "amountKrw": 18000000000,
+   "listing": "2025-02-17",
+   "underwriters": [
+    "엔에이치투자증권(주)",
+    "KB증권(주)"
    ]
   },
   {
@@ -44328,11 +44328,6 @@
    "firstDayClose": 51400
   },
   {
-   "name": "엠앤씨솔루션",
-   "listing": "2024-12-16",
-   "firstDayClose": 17267
-  },
-  {
    "name": "오상헬스케어",
    "listing": "2024-03-13",
    "firstDayClose": 29350
@@ -44381,16 +44376,6 @@
    "name": "에어레인",
    "listing": "2024-11-08",
    "firstDayClose": 8795
-  },
-  {
-   "name": "듀켐바이오",
-   "listing": "2024-12-20",
-   "firstDayClose": 9080
-  },
-  {
-   "name": "쓰리에이로직스",
-   "listing": "2024-12-24",
-   "firstDayClose": 9130
   },
   {
    "name": "케이엔알시스템",
@@ -44451,16 +44436,6 @@
    "name": "제닉스",
    "listing": "2024-09-30",
    "firstDayClose": 15339
-  },
-  {
-   "name": "온코크로스",
-   "listing": "2024-12-18",
-   "firstDayClose": 8960
-  },
-  {
-   "name": "파인메딕스",
-   "listing": "2024-12-26",
-   "firstDayClose": 16000
   },
   {
    "name": "넥스트바이오메디컬",
@@ -44551,11 +44526,6 @@
    "name": "우진엔텍",
    "listing": "2024-01-24",
    "firstDayClose": 21200
-  },
-  {
-   "name": "벡트",
-   "listing": "2024-12-16",
-   "firstDayClose": 7730
   },
   {
    "name": "성우",
@@ -44748,11 +44718,6 @@
    "firstDayClose": 10070
   },
   {
-   "name": "온코닉테라퓨틱스",
-   "listing": "2024-12-19",
-   "firstDayClose": 4325
-  },
-  {
    "name": "M83",
    "listing": "2024-08-22",
    "firstDayClose": 22300
@@ -44843,16 +44808,6 @@
    "firstDayClose": 2005
   },
   {
-   "name": "신한제14호스팩",
-   "listing": "2024-12-23",
-   "firstDayClose": 1903
-  },
-  {
-   "name": "키움제10호스팩",
-   "listing": "2024-12-20",
-   "firstDayClose": 1936
-  },
-  {
    "name": "신한제15호스팩",
    "listing": "2024-11-15",
    "firstDayClose": 2000
@@ -44881,6 +44836,51 @@
    "name": "KB제31호스팩",
    "listing": "2024-12-12",
    "firstDayClose": 1926
+  },
+  {
+   "name": "엠앤씨솔루션",
+   "listing": "2024-12-16",
+   "firstDayClose": 17267
+  },
+  {
+   "name": "듀켐바이오",
+   "listing": "2024-12-20",
+   "firstDayClose": 9080
+  },
+  {
+   "name": "쓰리에이로직스",
+   "listing": "2024-12-24",
+   "firstDayClose": 9130
+  },
+  {
+   "name": "온코크로스",
+   "listing": "2024-12-18",
+   "firstDayClose": 8960
+  },
+  {
+   "name": "파인메딕스",
+   "listing": "2024-12-26",
+   "firstDayClose": 16000
+  },
+  {
+   "name": "벡트",
+   "listing": "2024-12-16",
+   "firstDayClose": 7730
+  },
+  {
+   "name": "온코닉테라퓨틱스",
+   "listing": "2024-12-19",
+   "firstDayClose": 4325
+  },
+  {
+   "name": "신한제14호스팩",
+   "listing": "2024-12-23",
+   "firstDayClose": 1903
+  },
+  {
+   "name": "키움제10호스팩",
+   "listing": "2024-12-20",
+   "firstDayClose": 1936
   },
   {
    "name": "서울보증보험",
@@ -45860,18 +45860,6 @@
    "bandRceptNo": "20160120000365"
   },
   {
-   "corpCode": "00683283",
-   "name": "LS전선",
-   "rceptNo": "20251029000297",
-   "registrationFiled": "2025-10-29",
-   "priceBandLow": 88500,
-   "shares": 1780459,
-   "underwriters": [
-    "키움증권"
-   ],
-   "bandRceptNo": "20260305001535"
-  },
-  {
    "corpCode": "00838652",
    "name": "에이플러스라이프",
    "rceptNo": "20180703000344",
@@ -46645,25 +46633,6 @@
    ],
    "bandRceptNo": "20170220000195",
    "docMissing": true
-  },
-  {
-   "corpCode": "00207676",
-   "name": "롯데글로벌로지스",
-   "rceptNo": "20250324000887",
-   "registrationFiled": "2025-03-24",
-   "priceBandLow": 11500,
-   "shares": 14944322,
-   "underwriters": [
-    "삼성증권",
-    "한국투자증권",
-    "케이비증권",
-    "키움증권",
-    "대신증권",
-    "BNK투자증권",
-    "신한투자증권",
-    "하나증권"
-   ],
-   "bandRceptNo": "20240408004045"
   },
   {
    "corpCode": "01197428",
@@ -49646,18 +49615,6 @@
    "bandRceptNo": "20240724000357"
   },
   {
-   "corpCode": "01797291",
-   "name": "사피엔스바이오",
-   "rceptNo": "20250410003229",
-   "registrationFiled": "2025-04-10",
-   "priceBandLow": 5000,
-   "shares": 1000000,
-   "underwriters": [
-    "-"
-   ],
-   "bandRceptNo": "20250410003229"
-  },
-  {
    "corpCode": "00476939",
    "name": "렉스필드컨트리클럽",
    "rceptNo": "20241112000407",
@@ -49682,6 +49639,18 @@
    "bandRceptNo": "20241226000073"
   },
   {
+   "corpCode": "00683283",
+   "name": "LS전선",
+   "rceptNo": "20251029000297",
+   "registrationFiled": "2025-10-29",
+   "priceBandLow": 88500,
+   "shares": 1780459,
+   "underwriters": [
+    "키움증권"
+   ],
+   "bandRceptNo": "20260305001535"
+  },
+  {
    "corpCode": "01217245",
    "name": "디엔솔루션즈",
    "rceptNo": "20250314001121",
@@ -49699,6 +49668,38 @@
    "bandRceptNo": "20250314001121"
   },
   {
+   "corpCode": "00207676",
+   "name": "롯데글로벌로지스",
+   "rceptNo": "20250324000887",
+   "registrationFiled": "2025-03-24",
+   "priceBandLow": 11500,
+   "priceBandHigh": 13500,
+   "shares": 14944322,
+   "underwriters": [
+    "삼성증권",
+    "한국투자증권",
+    "케이비증권",
+    "키움증권",
+    "대신증권",
+    "BNK투자증권",
+    "신한투자증권",
+    "하나증권"
+   ],
+   "bandRceptNo": "20250324000887"
+  },
+  {
+   "corpCode": "01797291",
+   "name": "사피엔스바이오",
+   "rceptNo": "20250410003229",
+   "registrationFiled": "2025-04-10",
+   "priceBandLow": 5000,
+   "shares": 1000000,
+   "underwriters": [
+    "-"
+   ],
+   "bandRceptNo": "20250410003229"
+  },
+  {
    "corpCode": "01623464",
    "name": "파인원",
    "rceptNo": "20250411003491",
@@ -49710,6 +49711,42 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250411003491"
+  },
+  {
+   "corpCode": "00255257",
+   "name": "현대아산",
+   "rceptNo": "20250529000633",
+   "registrationFiled": "2025-05-29",
+   "priceBandLow": 5000,
+   "shares": 2400000,
+   "underwriters": [
+    "-"
+   ],
+   "bandRceptNo": "20250529000633"
+  },
+  {
+   "corpCode": "00807397",
+   "name": "코이즈",
+   "rceptNo": "20251105000215",
+   "registrationFiled": "2025-11-05",
+   "priceBandLow": 5080,
+   "shares": 3000000,
+   "underwriters": [
+    "SK증권"
+   ],
+   "bandRceptNo": "20260122000389"
+  },
+  {
+   "corpCode": "00104069",
+   "name": "케이디비생명보험",
+   "rceptNo": "20251118000168",
+   "registrationFiled": "2025-11-18",
+   "priceBandLow": 5000,
+   "shares": 103000000,
+   "underwriters": [
+    "한국투자증권"
+   ],
+   "bandRceptNo": "20251118000168"
   },
   {
    "corpCode": "01880139",
@@ -49777,6 +49814,20 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261019000368"
+  },
+  {
+   "corpCode": "01136597",
+   "name": "마더스제약",
+   "rceptNo": "20261110000330",
+   "registrationFiled": "2026-11-10",
+   "priceBandLow": 11000,
+   "priceBandHigh": 14500,
+   "shares": 2400000,
+   "underwriters": [
+    "케이비증권",
+    "NH투자증권"
+   ],
+   "bandRceptNo": "20261110000330"
   },
   {
    "corpCode": "01912128",
@@ -49855,12 +49906,6 @@
    "filed": "2024-03-07"
   },
   {
-   "corpCode": "00148665",
-   "name": "아이엠증권",
-   "rceptNo": "20261214000324",
-   "filed": "2026-12-14"
-  },
-  {
    "corpCode": "00586120",
    "name": "푸르덴셜파이낸셜인크",
    "rceptNo": "20201005000365",
@@ -49918,18 +49963,6 @@
    "retailCompetition": 23.768914285714285
   },
   {
-   "corpCode": "00683283",
-   "name": "LS전선",
-   "rceptNo": "20260305001535",
-   "filed": "2026-03-05"
-  },
-  {
-   "corpCode": "00683283",
-   "name": "LS전선",
-   "rceptNo": "20260306000913",
-   "filed": "2026-03-06"
-  },
-  {
    "corpCode": "00838652",
    "name": "에이플러스라이프",
    "rceptNo": "20180918000053",
@@ -49946,12 +49979,6 @@
    "name": "한국증권금융",
    "rceptNo": "20210908000493",
    "filed": "2021-09-08"
-  },
-  {
-   "corpCode": "00159643",
-   "name": "한국증권금융",
-   "rceptNo": "20261019000304",
-   "filed": "2026-10-19"
   },
   {
    "corpCode": "00480950",
@@ -49983,12 +50010,6 @@
    "name": "한프",
    "rceptNo": "20180724000319",
    "filed": "2018-07-24"
-  },
-  {
-   "corpCode": "00248938",
-   "name": "엠지캐피탈",
-   "rceptNo": "20261211000485",
-   "filed": "2026-12-11"
   },
   {
    "corpCode": "00159768",
@@ -50058,18 +50079,6 @@
    "retailCompetition": 0.37427
   },
   {
-   "corpCode": "00165653",
-   "name": "호텔롯데",
-   "rceptNo": "20260630001072",
-   "filed": "2026-06-30"
-  },
-  {
-   "corpCode": "00165653",
-   "name": "호텔롯데",
-   "rceptNo": "20260701000630",
-   "filed": "2026-07-01"
-  },
-  {
    "corpCode": "00389387",
    "name": "라임",
    "rceptNo": "20171208000234",
@@ -50134,18 +50143,6 @@
    "name": "팍스넷",
    "rceptNo": "20160726000416",
    "filed": "2016-07-26"
-  },
-  {
-   "corpCode": "00170442",
-   "name": "하나에프앤아이",
-   "rceptNo": "20260803000474",
-   "filed": "2026-08-03"
-  },
-  {
-   "corpCode": "00170442",
-   "name": "하나에프앤아이",
-   "rceptNo": "20260804000505",
-   "filed": "2026-08-04"
   },
   {
    "corpCode": "01029394",
@@ -50398,18 +50395,6 @@
    "filed": "2017-10-31"
   },
   {
-   "corpCode": "00344287",
-   "name": "에이치디현대인프라코어",
-   "rceptNo": "20250312001056",
-   "filed": "2025-03-12"
-  },
-  {
-   "corpCode": "00344287",
-   "name": "에이치디현대인프라코어",
-   "rceptNo": "20250313000865",
-   "filed": "2025-03-13"
-  },
-  {
    "corpCode": "00790121",
    "name": "차이나하오란리사이클링유한공사",
    "rceptNo": "20170817000064",
@@ -50547,12 +50532,6 @@
    "institutionalCompetition": 1.52
   },
   {
-   "corpCode": "00104069",
-   "name": "케이디비생명보험",
-   "rceptNo": "20251230000600",
-   "filed": "2025-12-30"
-  },
-  {
    "corpCode": "00188715",
    "name": "현진소재",
    "rceptNo": "20181106000359",
@@ -50571,18 +50550,6 @@
    "rceptNo": "20180508002220",
    "filed": "2018-05-08",
    "retailCompetition": 0.15596470588235295
-  },
-  {
-   "corpCode": "00786711",
-   "name": "에스케이엔무브",
-   "rceptNo": "20250228006630",
-   "filed": "2025-02-28"
-  },
-  {
-   "corpCode": "00786711",
-   "name": "에스케이엔무브",
-   "rceptNo": "20250304000606",
-   "filed": "2025-03-04"
   },
   {
    "corpCode": "00491336",
@@ -50676,12 +50643,6 @@
    "retailCompetition": 2.0423714285714287
   },
   {
-   "corpCode": "00255257",
-   "name": "현대아산",
-   "rceptNo": "20250808000287",
-   "filed": "2025-08-08"
-  },
-  {
    "corpCode": "01343920",
    "name": "유안타제4호기업인수목적",
    "rceptNo": "20190314000487",
@@ -50707,18 +50668,6 @@
    "name": "지스마트글로벌",
    "rceptNo": "20191209000389",
    "filed": "2019-12-09"
-  },
-  {
-   "corpCode": "00254948",
-   "name": "한화호텔앤드리조트",
-   "rceptNo": "20260408003365",
-   "filed": "2026-04-08"
-  },
-  {
-   "corpCode": "00254948",
-   "name": "한화호텔앤드리조트",
-   "rceptNo": "20260409002654",
-   "filed": "2026-04-09"
   },
   {
    "corpCode": "00244419",
@@ -50751,18 +50700,6 @@
    "rceptNo": "20190708000216",
    "filed": "2019-07-08",
    "retailCompetition": 1431.055
-  },
-  {
-   "corpCode": "00807397",
-   "name": "코이즈",
-   "rceptNo": "20260122000389",
-   "filed": "2026-01-22"
-  },
-  {
-   "corpCode": "00807397",
-   "name": "코이즈",
-   "rceptNo": "20260129000503",
-   "filed": "2026-01-29"
   },
   {
    "corpCode": "01344840",
@@ -51023,19 +50960,6 @@
    "name": "로아앤코홀딩스",
    "rceptNo": "20230619000206",
    "filed": "2023-06-19"
-  },
-  {
-   "corpCode": "00168933",
-   "name": "DB생명보험",
-   "rceptNo": "20250210000755",
-   "filed": "2025-02-10",
-   "institutionalCompetition": 2.49
-  },
-  {
-   "corpCode": "00168933",
-   "name": "DB생명보험",
-   "rceptNo": "20250214002231",
-   "filed": "2025-02-14"
   },
   {
    "corpCode": "01505450",
@@ -52678,16 +52602,46 @@
    "filed": "2024-08-30"
   },
   {
-   "corpCode": "00476939",
-   "name": "렉스필드컨트리클럽",
-   "rceptNo": "20250131000552",
-   "filed": "2025-01-31"
-  },
-  {
    "corpCode": "01723366",
    "name": "오스템바스큘라",
    "rceptNo": "20250207000371",
    "filed": "2025-02-07"
+  },
+  {
+   "corpCode": "00683283",
+   "name": "LS전선",
+   "rceptNo": "20260305001535",
+   "filed": "2026-03-05"
+  },
+  {
+   "corpCode": "00683283",
+   "name": "LS전선",
+   "rceptNo": "20260306000913",
+   "filed": "2026-03-06"
+  },
+  {
+   "corpCode": "00255257",
+   "name": "현대아산",
+   "rceptNo": "20250808000287",
+   "filed": "2025-08-08"
+  },
+  {
+   "corpCode": "00807397",
+   "name": "코이즈",
+   "rceptNo": "20260122000389",
+   "filed": "2026-01-22"
+  },
+  {
+   "corpCode": "00807397",
+   "name": "코이즈",
+   "rceptNo": "20260129000503",
+   "filed": "2026-01-29"
+  },
+  {
+   "corpCode": "00104069",
+   "name": "케이디비생명보험",
+   "rceptNo": "20251230000600",
+   "filed": "2025-12-30"
   },
   {
    "corpCode": "00566418",
