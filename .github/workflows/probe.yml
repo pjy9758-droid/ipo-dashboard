@@ -10,35 +10,14 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART documents (retail competition + old format)
+      - name: DART documents whose price band was not read
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/dart-doc2 && cd out/dart-doc2
+          mkdir -p out/dart-doc3 && cd out/dart-doc3
           B=https://opendart.fss.or.kr/api
-          curl -s "$B/corpCode.xml?crtfc_key=$DART_API_KEY" -o cc.zip && unzip -o -q cc.zip && rm cc.zip
-          python3 - > corps.txt <<'PY'
-          import re
-          s=open("CORPCODE.xml",encoding="utf-8").read()
-          want={"엔키화이트햇":"20260101","두산밥캣":"20160901","에이비프로바이오":"20160101"}
-          for m in re.finditer(r"<list>(.*?)</list>",s,re.S):
-              x=m.group(1); n=re.search(r"<corp_name>(.*?)</corp_name>",x).group(1).strip()
-              if n in want: print(re.search(r"<corp_code>(.*?)</corp_code>",x).group(1),want[n],n)
-          PY
-          rm -f CORPCODE.xml; cat corps.txt
-          while read CORP BGN NAME; do
-            E=$(python3 -c "print(str(int('$BGN'[:4])+1)+'1231')")
-            curl -s "$B/list.json?crtfc_key=$DART_API_KEY&corp_code=$CORP&bgn_de=$BGN&end_de=$E&pblntf_ty=C&page_count=100" -o list-$CORP.json
-            python3 - "$CORP" >> targets.txt <<'PY'
-          import json,sys
-          d=json.load(open(f"list-{sys.argv[1]}.json"))
-          for x in d.get("list",[]):
-              n=x["report_nm"]
-              if "발행조건확정" in n or "증권발행실적보고서" in n: print(x["rcept_no"], n.replace(" ","_"))
-          PY
-            sleep 1
-          done < corps.txt
-          cat targets.txt
-          while read R N; do curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.zip; unzip -o -q $R.zip -d $R || echo "unzip failed $R"; rm -f $R.zip; sleep 1; done < targets.txt
+          for R in 20191023000306 20220315000732 20240923000369 20180405002249; do
+            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.zip; unzip -o -q $R.zip -d $R || echo "unzip failed $R"; rm -f $R.zip; sleep 1
+          done
           find . -type f | head -40; du -sh .
       - name: Save responses to probe-data branch
         run: |
