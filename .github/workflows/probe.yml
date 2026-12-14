@@ -1,5 +1,5 @@
 name: probe-sources
-# 데이터 출처 접속 시험 (KIND / DART / KRX). 응답 코드와 앞부분만 출력하고, 키는 출력하지 않는다.
+# 데이터 출처 응답 수집 (KIND / DART / KRX). 응답 본문을 산출물로 저장한다. 키는 출력·저장하지 않는다.
 on:
   push:
     paths: ['.github/workflows/probe.yml']
@@ -8,24 +8,40 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Runner location
-        run: curl -s https://ipinfo.io/country || true
-      - name: KIND
+      - name: KIND pages
         run: |
+          mkdir -p out/kind out/dart out/krx
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
-          for u in "https://kind.krx.co.kr/" \
-                   "https://kind.krx.co.kr/robots.txt" \
-                   "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain" \
-                   "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"; do
-            code=$(curl -s -A "$UA" -o out.html -w "%{http_code}" "$u"); echo "$code $u"; head -c 300 out.html | tr '\n' ' '; echo; echo
-          done
+          curl -s -A "$UA" -o out/kind/listinvstg-main.html "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain"
+          curl -s -A "$UA" -o out/kind/pubofrprog-main.html "https://kind.krx.co.kr/listinvstg/pubofrprogcom.do?method=searchPubofrProgComMain"
+          curl -s -A "$UA" -D out/kind/robots.headers -o out/kind/robots.txt -L "https://kind.krx.co.kr/robots.txt"
+          ls -la out/kind
       - name: DART
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          if [ -z "$DART_API_KEY" ]; then echo "DART_API_KEY secret not set"; K=dummy; else echo "DART_API_KEY is set"; K="$DART_API_KEY"; fi
-          curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&bgn_de=20261201&end_de=20261212&pblntf_ty=C&page_count=3" | head -c 600; echo
+          [ -n "$DART_API_KEY" ] && echo "DART key set" || echo "DART key MISSING"
+          B=https://opendart.fss.or.kr/api
+          curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=20261101&end_de=20261212&pblntf_ty=C&page_count=100" -o out/dart/list-C.json
+          curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=20261101&end_de=20261212&pblntf_detail_ty=C001&page_count=100" -o out/dart/list-C001.json
+          head -c 400 out/dart/list-C001.json; echo
+          CORP=$(python3 -c "import json;d=json.load(open('out/dart/list-C001.json'));print(d['list'][0]['corp_code'] if d.get('list') else '')")
+          echo "sample corp_code=$CORP"
+          if [ -n "$CORP" ]; then
+            curl -s "$B/estkRs.json?crtfc_key=$DART_API_KEY&corp_code=$CORP&bgn_de=20260101&end_de=20261212" -o out/dart/estkRs-sample.json
+            head -c 600 out/dart/estkRs-sample.json; echo
+          fi
+          curl -s "$B/corpCode.xml?crtfc_key=$DART_API_KEY" -o out/dart/corpCode.zip; ls -la out/dart
       - name: KRX
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: |
-          code=$(curl -s -o k.html -w "%{http_code}" https://openapi.krx.co.kr/contents/OPP/USES/service/OPPUSES002_S1.cmd); echo "$code KRX service page"
-          if [ -n "$KRX_API_KEY" ]; then echo "KRX_API_KEY is set"; curl -s -H "AUTH_KEY: $KRX_API_KEY" "https://data-dbg.krx.co.kr/svc/apis/sto/stk_bydd_trd?basDd=20261211" | head -c 300; echo; else echo "KRX_API_KEY secret not set"; fi
+          [ -n "$KRX_API_KEY" ] && echo "KRX key set" || echo "KRX key MISSING"
+          curl -s -o out/krx/service-stock.html https://openapi.krx.co.kr/contents/OPP/USES/service/OPPUSES002_S1.cmd
+          curl -s -o out/krx/service-info.html https://openapi.krx.co.kr/contents/OPP/INFO/service/OPPINFO004.cmd
+          B=https://data-dbg.krx.co.kr/svc/apis
+          for ep in sto/stk_bydd_trd sto/ksq_bydd_trd sto/stk_isu_base_info sto/ksq_isu_base_info; do
+            f=out/krx/$(echo $ep | tr / _).json
+            code=$(curl -s -o "$f" -w "%{http_code}" -H "AUTH_KEY: $KRX_API_KEY" "$B/$ep?basDd=20261211")
+            echo "$code $ep $(head -c 200 "$f")"
+          done
+      - uses: actions/upload-artifact@v4
+        with: { name: probe-out, path: out, retention-days: 3 }
