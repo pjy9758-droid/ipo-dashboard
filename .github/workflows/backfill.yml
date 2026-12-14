@@ -2,6 +2,7 @@ name: backfill
 # 1회 실행: 2016-01-01부터 오늘까지 KIND·DART 데이터를 모아 data/*.json 을 커밋한다.
 on:
   push:
+    branches: [main]
     paths: ['.github/workflows/backfill.yml']
   workflow_dispatch:
 permissions:
@@ -13,6 +14,7 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }   # 실행 시점의 커밋이 아니라 최신 브랜치 (앞 작업이 올린 데이터 포함)
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -31,7 +33,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git diff --cached --quiet && { echo "no change"; exit 0; }
-          git commit -m "data: backfill 2016 → $(TZ=Asia/Seoul date +%F)"
-          # 수집 중에 다른 커밋이 올라왔을 수 있으므로 위에 다시 얹어서 올린다 (data/ 만 바뀌므로 충돌 없음)
-          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep $((i*10)); done
+          MSG="data: backfill 2016 → $(TZ=Asia/Seoul date +%F)"
+          # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
+          cp -r data /tmp/fresh-data
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && rm -rf data && cp -r /tmp/fresh-data data \
+              && git add -A data && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*10))
+          done
           exit 1
