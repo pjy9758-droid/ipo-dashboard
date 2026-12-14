@@ -55,6 +55,21 @@ export function parseDartDemandResult(xml: string): DemandResult {
       const comp = rows.find(r => r[0]?.replace(/\s/g, '') === '경쟁률');
       const nums = comp?.slice(1).map(parseNumber).filter((n): n is number => n !== undefined);
       if (nums?.length) out.institutionalCompetition = nums[nums.length - 1];
+      // 2016년 무렵: 머리줄의 '단순경쟁률'(또는 '경쟁률') 열 아래에 "531.1 : 1"
+      const col = rows[0]?.findIndex(c => c.replace(/\s/g, '').endsWith('경쟁률')) ?? -1;
+      const v = col >= 0 ? parseNumber(rows[1]?.[col]?.replace(/\s/g, '')) : undefined;
+      if (!comp && v !== undefined) out.institutionalCompetition = v;
+    }
+    // 2016년 무렵 확약 표: '총 건수 대비율' 줄의 '신청수량' 열이 확약 비율(%)
+    // 2017년 무렵 확약 표: '미확약'과 '총합계' 줄 (수량 한 열)
+    const unc = rows.find(r => label(r) === '미확약'), all = rows.find(r => label(r) === '총합계');
+    const qtyCol = rows[0]?.[1]?.replace(/\s/g, '').startsWith('신청수량'); // 건수 열을 수량으로 잘못 읽지 않도록
+    const u = qtyCol ? parseNumber(unc?.[1]) : undefined, a = qtyCol ? parseNumber(all?.[1]) : undefined;
+    if (u !== undefined && a) out.lockupRatio = 1 - u / a;
+    if (before.includes('의무보유확약기관수')) {
+      const col = rows[0]?.findIndex(c => c.replace(/\s/g, '').startsWith('신청수량')) ?? -1;
+      const pct = col >= 0 ? parseNumber(rows.find(r => label(r) === '총건수대비율')?.[col]) : undefined;
+      if (pct !== undefined) out.lockupRatio = pct / 100;
     }
     if (before.includes('의무보유확약기간별') && rows.some(r => label(r) === '합계')) lockTables.push(rows);
   }
@@ -100,6 +115,8 @@ export function parseDartIssuanceResult(xml: string): { retailCompetition?: numb
 export interface DartCompanyFilings {
   corpCode: string; name: string; corpCls: string;
   initial?: DartListRow; final?: DartListRow; issuance?: DartListRow; withdrawn: boolean;
+  /** 같은 공모의 마지막 투자설명서. 2016~2020년 초 발행조건확정 문서는 DART에서 받을 수 없어(014) 대신 읽는다 */
+  prospectus?: DartListRow;
 }
 
 const CYCLE_DAYS = 365;   // 최초 신고서 후 이 기간 안의 정정·확정·실적보고서만 같은 공모로 본다
@@ -126,6 +143,7 @@ export function groupDartFilings(rows: DartListRow[],
     } else if (!g || !inCycle) continue;
     else if (n.startsWith('[발행조건확정]')) g.final = r;
     else if (n.endsWith('증권발행실적보고서')) g.issuance = r;
+    else if (n.endsWith('투자설명서')) g.prospectus = r;
     else if (n.startsWith('철회신고서')) g.withdrawn = true;
   }
   if (!kindOfferings) return cycles.filter(g => g.corpCls === 'E' || g.corpCls === 'N');
@@ -193,7 +211,10 @@ export async function fetchDartData(from: string, to: string, key: string,
       const estk = parseDartEstk(JSON.parse(await fetchText(
         `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
-      const bandDoc = await fetchDocument(bandRceptNo, key);
+      // 2016~2020년 초 발행조건확정 문서는 DART에 파일이 없다(014). 그때는 같은 날 이후 낸 투자설명서를 읽는다
+      const bandFiled = (g.final ?? g.initial).filed;
+      const bandDoc = await fetchDocument(bandRceptNo, key)
+        ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
       const band = bandDoc ? parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' ')) : {};
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? estk.priceAtFiling, priceBandHigh: band.high, shares: estk.shares,

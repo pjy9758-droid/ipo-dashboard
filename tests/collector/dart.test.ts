@@ -15,6 +15,22 @@ describe('parseDartDemandResult', () => {
     expect(parseDartDemandResult('<DOCUMENT><P>수요예측 결과를 반영하여 결정할 예정</P></DOCUMENT>')).toEqual({}));
 });
 
+describe('parseDartDemandResult on a 2016 prospectus', () => {
+  // 2016년 무렵: 경쟁률이 '단순경쟁률' 열에 "531.1 : 1"로, 확약은 '총 건수 대비율' 줄에 실린다
+  const r = parseDartDemandResult(fx('prospectus-2016-20160129000151.xml'));
+  it('institutional competition comes from the 단순경쟁률 column', () =>
+    expect(r.institutionalCompetition).toBe(531.1));
+  it('lock-up ratio comes from the 총 건수 대비율 row, 신청수량 column', () =>
+    expect(r.lockupRatio).toBeCloseTo(0.306, 9));
+  it('2017-style lock-up table: 1 − 미확약 / 총합계', () => {
+    const tr = (a: string, b: string) => `<TR><TD>${a}</TD><TD>${b}</TD><TD>-</TD></TR>`;
+    const xml = '<DOCUMENT><P>(14) 수요예측 결과</P><P>(다) 의무보유 확약 기관수</P><TABLE>'
+      + tr('구 분', '신청수량(주)') + tr('15일', '14,078,000') + tr('1개월', '15,318,000') + tr('3개월', '17,196,000')
+      + tr('미확약', '367,924,523') + tr('총합계', '414,516,523') + tr('총 신청수량 대비 비율(%)', '11.24%') + '</TABLE></DOCUMENT>';
+    expect(parseDartDemandResult(xml).lockupRatio).toBeCloseTo(1 - 367_924_523 / 414_516_523, 9);
+  });
+});
+
 describe('parsePriceBand', () => {
   it('reads 희망공모가액 range', () =>
     expect(parsePriceBand('공모희망가액인 9,500원 ~ 11,500원 중 최저가액')).toEqual({ low: 9500, high: 11500 }));
@@ -99,6 +115,15 @@ describe('groupDartFilings with KIND offerings', () => {
     ], [{ name: '가나다', registrationFiled: '2018-01-10' }]);
     expect(g).toHaveLength(1);
     expect(g[0].final?.rceptNo).toBe('20180201000001');
+  });
+  it('keeps the prospectus filed with the final terms (old final-terms files are gone from DART)', () => {
+    const g = groupDartFilings([
+      row('1', '가나다', '20160105000001', '증권신고서(지분증권)'),
+      row('1', '가나다', '20160127000001', '투자설명서'),
+      row('1', '가나다', '20160129000145', '[발행조건확정]증권신고서(지분증권)'),
+      row('1', '가나다', '20160129000151', '[기재정정]투자설명서'),
+    ], [{ name: '가나다', registrationFiled: '2016-01-05' }]);
+    expect(g[0].prospectus?.rceptNo).toBe('20160129000151');
   });
   it('a second IPO attempt after a withdrawal is its own group', () => {
     const g = groupDartFilings([
