@@ -25,6 +25,7 @@ export interface DartOffering {
   corpCode: string; name: string; rceptNo: string; registrationFiled: string;
   priceBandLow?: number; priceBandHigh?: number; shares?: number; underwriters: string[];
   bandRceptNo?: string;         // 밴드를 읽은 문서 (다시 받지 않기 위한 표시)
+  docMissing?: boolean;          // 원문을 못 받음: 다음 수집 때 다시 받는다
 }
 
 /** DART 공시 원문에서 뽑은 수요예측·청약 결과 */

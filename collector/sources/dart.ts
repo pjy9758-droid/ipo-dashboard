@@ -142,11 +142,16 @@ export async function fetchDartList(from: string, to: string, key: string): Prom
   return out;
 }
 
-async function fetchDocument(rceptNo: string, key: string): Promise<string> {
-  const files = unzipSync(await fetchBytes(`${DART}/document.xml?crtfc_key=${key}&rcept_no=${rceptNo}`, { minIntervalMs: 300 }));
-  const main = Object.keys(files).find(f => f.startsWith(rceptNo)) ?? Object.keys(files)[0];
-  if (!main) throw new Error(`DART document ${rceptNo}: empty archive`);
-  return decodeDartXml(files[main]);
+/** 공시 원문. DART가 zip 대신 오류 응답을 주거나 압축이 깨졌으면 undefined (그 문서의 항목만 비운다) */
+async function fetchDocument(rceptNo: string, key: string): Promise<string | undefined> {
+  const bytes = await fetchBytes(`${DART}/document.xml?crtfc_key=${key}&rcept_no=${rceptNo}`, { minIntervalMs: 300 });
+  try {
+    const files = unzipSync(bytes);
+    const main = Object.keys(files).find(f => f.startsWith(rceptNo)) ?? Object.keys(files)[0];
+    if (main) return decodeDartXml(files[main]);
+  } catch { /* not a zip */ }
+  console.warn(`DART document ${rceptNo}: not available, fields left empty`);
+  return undefined;
 }
 
 export async function fetchDartData(from: string, to: string, key: string,
@@ -160,7 +165,7 @@ export async function fetchDartData(from: string, to: string, key: string,
     if (!g.initial) continue;
     const bandRceptNo = (g.final ?? g.initial).rceptNo;
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
-    const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo);
+    const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing);
     if (cached) {
       offerings.push(cached);
       const r = g.final && prevResult(g.final.rceptNo);
@@ -170,16 +175,18 @@ export async function fetchDartData(from: string, to: string, key: string,
         `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
       const bandDoc = await fetchDocument(bandRceptNo, key);
-      const band = parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' '));
+      const band = bandDoc ? parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' ')) : {};
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? estk.priceAtFiling, priceBandHigh: band.high, shares: estk.shares,
-        underwriters: estk.underwriters, bandRceptNo });
-      if (g.final) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
+        underwriters: estk.underwriters, bandRceptNo, ...(bandDoc ? {} : { docMissing: true }) });
+      if (g.final && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
     }
     if (g.issuance) {
-      const r = prevResult(g.issuance.rceptNo) ?? { corpCode: g.corpCode, name: g.name, rceptNo: g.issuance.rceptNo,
-        filed: g.issuance.filed, ...parseDartIssuanceResult(await fetchDocument(g.issuance.rceptNo, key)) };
-      results.push(r);
+      const cachedIssuance = prevResult(g.issuance.rceptNo);
+      const doc = cachedIssuance ? undefined : await fetchDocument(g.issuance.rceptNo, key);
+      const r = cachedIssuance ?? (doc && { corpCode: g.corpCode, name: g.name, rceptNo: g.issuance.rceptNo,
+        filed: g.issuance.filed, ...parseDartIssuanceResult(doc) });
+      if (r) results.push(r);
     }
   }
   return { offerings, results };
