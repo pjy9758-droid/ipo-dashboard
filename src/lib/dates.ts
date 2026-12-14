@@ -26,3 +26,10 @@ export function normalizeDate(raw: string): string {
   const [, y, mo, d] = m;
   return `${y}-${mo.padStart(2, '0')}-${d.padStart(2, '0')}`;
 }
+
+/** YYYY-MM-DD 에 n일을 더한다 (달력 날짜 계산, 시간대 무관) */
+export function addDays(d: string, n: number): string {
+  const t = new Date(`${d}T00:00:00Z`);
+  t.setUTCDate(t.getUTCDate() + n);
+  return t.toISOString().slice(0, 10);
+}

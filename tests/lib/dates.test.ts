@@ -34,3 +34,10 @@ describe('daysBetween', () => {
     expect(daysBetween('2026-01-01', '2026-03-01')).toBe(59);
   });
 });
+
+import { addDays } from '../../src/lib/dates';
+describe('addDays', () => {
+  it('crosses month and year', () => expect(addDays('2025-12-31', 1)).toBe('2026-01-01'));
+  it('handles leap day', () => expect(addDays('2024-02-28', 1)).toBe('2024-02-29'));
+  it('negative', () => expect(addDays('2026-03-01', -1)).toBe('2026-02-28'));
+});

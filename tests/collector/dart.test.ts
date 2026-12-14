@@ -1,0 +1,76 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { parseDartDemandResult, parsePriceBand, parseDartList, parseDartEstk } from '../../collector/sources/dart';
+
+const fx = (f: string) => readFileSync(`tests/fixtures/dart/${f}`, 'utf-8');
+
+describe('parseDartDemandResult', () => {
+  const r = parseDartDemandResult(fx('demand-20261211000512.xml'));
+  it('institutional competition is the total column of the 경쟁률 row', () =>
+    expect(r.institutionalCompetition).toBe(879.92));
+  it('lock-up ratio uses the grand-total column of the split lock-up table', () =>
+    // 표가 국내 기관 / 외국 기관·합계 두 개로 나뉨. 합계 열: 확약 10,814,000+2,000+5,082,100 = 15,898,100, 전체 1,484,868,900
+    expect(r.lockupRatio).toBeCloseTo(15_898_100 / 1_484_868_900, 9));
+  it('document without the result section → nothing', () =>
+    expect(parseDartDemandResult('<DOCUMENT><P>수요예측 결과를 반영하여 결정할 예정</P></DOCUMENT>')).toEqual({}));
+});
+
+describe('parsePriceBand', () => {
+  it('reads 희망공모가액 range', () =>
+    expect(parsePriceBand('공모희망가액인 9,500원 ~ 11,500원 중 최저가액')).toEqual({ low: 9500, high: 11500 }));
+  it('none → {}', () => expect(parsePriceBand('없음')).toEqual({}));
+});
+
+describe('parseDartList', () => {
+  const rows = parseDartList(JSON.parse(fx('list-C001.json')));
+  it('reads rows with dates', () => {
+    expect(rows).toHaveLength(100);
+    expect(rows[0]).toMatchObject({ corpCode: '00566418', name: '엠디에스코리아', rceptNo: '20261211000519',
+      reportName: '[기재정정]투자설명서', filed: '2026-12-11', corpCls: 'E' });
+  });
+  it('status 013 (no data) → []', () => expect(parseDartList({ status: '013', message: '조회된 데이타가 없습니다.' })).toEqual([]));
+  it('other error status throws without leaking anything', () =>
+    expect(() => parseDartList({ status: '020', message: '요청 제한을 초과하였습니다.' })).toThrow('DART 020'));
+});
+
+describe('parseDartEstk', () => {
+  it('offering details', () => expect(parseDartEstk(JSON.parse(fx('estkRs-sample.json')))).toEqual({
+    shares: 2250000, underwriters: ['미래에셋증권'], priceAtFiling: 9500 }));
+});
+
+import { parseDartIssuanceResult, decodeDartXml } from '../../collector/sources/dart';
+
+describe('parseDartIssuanceResult', () => {
+  it('retail competition = 일반투자자 청약수량 / 최초 배정수량', () =>
+    expect(parseDartIssuanceResult(fx('issuance-20261204000207.xml')).retailCompetition)
+      .toBeCloseTo(222_541_540 / 425_000, 6));
+  it('2016 form with only 일반공모 (기관+일반 합산) → no retail figure', () => {
+    const xml = decodeDartXml(readFileSync('tests/fixtures/dart/issuance-2016-euckr-20161114000500.xml'));
+    expect(xml).toContain('청약 및 배정현황');
+    expect(parseDartIssuanceResult(xml)).toEqual({});
+  });
+});
+
+describe('decodeDartXml', () => {
+  it('utf-8 stays utf-8', () => expect(decodeDartXml(new TextEncoder().encode('<A>한글</A>'))).toBe('<A>한글</A>'));
+});
+
+describe('parseDartIssuanceResult scope', () => {
+  it('ignores 일반청약자 rows outside the 청약 및 배정현황 section', () =>
+    expect(parseDartIssuanceResult('<DOCUMENT><SECTION-2><TITLE>배정 방법</TITLE><TABLE><TR><TD>일반청약자</TD><TD>11,500</TD><TD>1</TD><TD>2</TD><TD>11,500</TD></TR></TABLE></SECTION-2></DOCUMENT>')).toEqual({}));
+});
+
+import { groupDartFilings } from '../../collector/sources/dart';
+
+describe('groupDartFilings', () => {
+  const groups = groupDartFilings(parseDartList(JSON.parse(fx('list-C001.json'))));
+  it('keeps only unlisted (E) and KONEX (N) issuers', () =>
+    expect(groups.every(g => ['E', 'N'].includes(g.corpCls))).toBe(true));
+  it('picks the first plain filing and the latest final-terms filing', () => {
+    const m = groups.find(g => g.corpCode === '00566418')!;
+    expect(m.initial).toMatchObject({ rceptNo: expect.stringMatching(/^20261117/), filed: '2026-11-17' });
+    expect(m.final?.rceptNo).toBe('20261211000512');
+    expect(m.issuance).toBeUndefined();
+  });
+  it('marks withdrawn issuers', () => expect(groups.find(g => g.name === 'KTE')?.withdrawn).toBe(true));
+});
