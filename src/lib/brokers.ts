@@ -1,0 +1,84 @@
+import type { IpoRecord } from './types';
+
+/** 증권사 정식 이름 → 짧은 이름. 옛 이름(신한금융투자, 하나금융투자, KB투자증권, 동부증권 등)도 같은 회사로 묶는다 */
+const ALIASES: [RegExp, string][] = [
+  [/NH투자|엔에이치투자|NH농협/i, 'NH'],
+  [/미래에셋/, '미래'], [/KB|케이비/i, 'KB'], [/한국투자증권/, '한투'], [/대신증권/, '대신'], [/삼성증권/, '삼성'],
+  [/신한(투자|금융투자)/, '신한'], [/하나(증권|금융투자|대투)/, '하나'], [/유진투자/, '유진'], [/신영증권/, '신영'],
+  [/키움/, '키움'], [/IBK|아이비케이/i, 'IBK'], [/교보증권/, '교보'], [/한화(투자)?증권/, '한화'],
+  [/DB(금융투자|증권)|디비(금융투자|증권)|동부증권/i, 'DB'],
+];
+
+export function brokerShort(raw: string): string {
+  const s = raw.normalize('NFKC').trim();
+  for (const [re, short] of ALIASES) if (re.test(s)) return short;
+  return s.replace(/\(주\)|주식회사|\s|서울지점/g, '').replace(/(금융투자|투자증권|증권(회사)?)$/, '') || s;
+}
+
+/** 화면에 고정으로 보여 줄 증권사와 등급 (사용자 제공 표 기준) */
+export const BROKER_TIERS: { tier: number; brokers: string[] }[] = [
+  { tier: 1, brokers: ['NH', '미래', 'KB', '한투'] },
+  { tier: 2, brokers: ['대신', '삼성', '신한', '하나'] },
+  { tier: 3, brokers: ['유진', '신영', '키움', 'IBK'] },
+  { tier: 4, brokers: ['교보', '한화', 'DB'] },
+];
+export const HOME_BROKER = '유진';
+
+type Bucket = 'approved' | 'rejected' | 'withdrawn' | 'pending';
+/** 공모철회(및 상장철회·승인효력기간만료)는 심사에서는 승인받았으므로 승인으로 센다 */
+function bucket(r: IpoRecord): Bucket {
+  const res = r.preReview?.result?.replace(/\s/g, '');
+  if (res) {
+    if (/^(심사승인|상장승인|공모철회|상장철회|승인효력기간만료)$/.test(res)) return 'approved';
+    if (res === '심사미승인') return 'rejected';
+    if (res === '심사철회') return 'withdrawn';
+    return 'pending';
+  }
+  return r.reviewOutcome ?? 'pending';
+}
+
+/** 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 */
+function included(r: IpoRecord): boolean {
+  const type = (r.preReview?.type ?? '').replace(/\s/g, '');
+  if (type === '재상장' || type === '이전상장' || r.listingType === 'transfer') return false;
+  if (r.listingType === 'spac') return false;
+  return true;
+}
+
+export interface Rank { rank: number; tied: boolean }
+export interface BrokerRow {
+  broker: string; filed: number; approved: number; rejected: number; withdrawn: number; pending: number;
+  approvalRate: number | null; filedRank: Rank; approvedRank: Rank; approvedNames: string[];
+}
+
+function ranks(values: Map<string, number>): Map<string, Rank> {
+  const out = new Map<string, Rank>();
+  const all = [...values.values()];
+  for (const [k, v] of values) out.set(k, { rank: all.filter(x => x > v).length + 1, tied: all.filter(x => x === v).length > 1 });
+  return out;
+}
+
+/** 예비심사 청구일이 그 해인 건을 증권사별로 센다. 공동주관은 각 증권사에 하나씩 */
+export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerRow[] } {
+  const by = new Map<string, BrokerRow>();
+  for (const r of records) {
+    if (!r.preReview || !r.dates.preReviewFiled?.startsWith(String(year)) || !included(r)) continue;
+    const b = bucket(r);
+    for (const sp of new Set(r.preReview.sponsors.map(brokerShort))) {
+      const row = by.get(sp) ?? { broker: sp, filed: 0, approved: 0, rejected: 0, withdrawn: 0, pending: 0, approvalRate: null,
+        filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false }, approvedNames: [] };
+      row.filed++; row[b]++;
+      if (b === 'approved') row.approvedNames.push(r.name);
+      by.set(sp, row);
+    }
+  }
+  const fr = ranks(new Map([...by].map(([k, v]) => [k, v.filed])));
+  const ar = ranks(new Map([...by].map(([k, v]) => [k, v.approved])));
+  for (const row of by.values()) {
+    const decided = row.filed - row.pending;
+    row.approvalRate = decided ? row.approved / decided : null;
+    row.filedRank = fr.get(row.broker)!;
+    row.approvedRank = ar.get(row.broker)!;
+  }
+  return { rows: [...by.values()].sort((a, b) => b.filed - a.filed || a.broker.localeCompare(b.broker)) };
+}

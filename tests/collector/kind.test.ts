@@ -13,7 +13,7 @@ describe('parseKindPreReviews', () => {
   it('reads every row', () => expect(rows).toHaveLength(83));
   it('first row fields', () => expect(rows[0]).toEqual({
     name: '피알지에스앤텍', market: 'KOSDAQ', preReviewFiled: '2026-12-11', reviewResult: undefined,
-    outcome: undefined, typeHint: '신규상장', underwriters: ['신한투자증권 주식회사', '유안타증권(주)'],
+    outcome: undefined, resultRaw: '청구서 접수', typeHint: '신규상장', underwriters: ['신한투자증권 주식회사', '유안타증권(주)'],
     kindUrl: 'https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260326000236',
   }));
   it('2016 rows include KOSPI and spac mergers', () => {

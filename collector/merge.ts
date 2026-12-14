@@ -46,6 +46,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     r.reviewOutcome = p.outcome;
     r.offer.underwriters = p.underwriters;
     r.links.kind = p.kindUrl;
+    r.preReview = { sponsors: p.underwriters, result: p.resultRaw, type: p.typeHint };
     add(r);
   }
 

@@ -56,7 +56,7 @@ export function parseKindPreReviews(html: string): KindPreReview[] {
     const bizProcNo = /fnDetailView\('(\d+)'\)/.exec($(tr).attr('onclick') ?? '')?.[1];
     return {
       name: nameOf($, tr), market, preReviewFiled: parseDateOpt(c[2]) ?? fail('missing 청구일'),
-      reviewResult: parseDateOpt(c[3]), outcome: OUTCOME[resultKey], typeHint: c[1],
+      reviewResult: parseDateOpt(c[3]), outcome: OUTCOME[resultKey], resultRaw: c[4], typeHint: c[1],
       underwriters: splitList(c[5]),
       kindUrl: bizProcNo ? `${KIND_BASE}/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=${bizProcNo}` : undefined,
     };

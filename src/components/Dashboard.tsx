@@ -8,6 +8,7 @@ import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
 import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, bandPosition } from '@/lib/format';
 import { toKstDate } from '@/lib/dates';
+import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -54,7 +55,7 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
 
   return (
     <>
-      <nav className={s.nav}><div className={s.logo}>IPO<b>.</b>현황</div><span className={s.navOn}>홈</span></nav>
+      <SiteNav current="home" />
       <div className={s.wrap}>
         <section className={s.hero}>
           <LastUpdated meta={meta} />

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { IpoRecord, Stage } from '@/lib/types';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, bandPosition } from '@/lib/format';
+import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 
 const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
@@ -26,7 +27,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
   const stopped = st === 'rejected' || st === 'withdrawn';
   return (
     <>
-      <nav className={s.nav}><Link href="/" className={s.logo}>IPO<b>.</b>현황</Link><Link href="/" className={s.back}>← 대시보드</Link></nav>
+      <SiteNav current="company" />
       <main className={s.wrap}>
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>

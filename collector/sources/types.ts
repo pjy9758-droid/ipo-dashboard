@@ -4,6 +4,7 @@ import type { Market, ReviewOutcome } from '../../src/lib/types';
 export interface KindPreReview {
   name: string; market: Market; preReviewFiled: string;
   reviewResult?: string; outcome?: ReviewOutcome;
+  resultRaw?: string;           // 심사결과 원문: 청구서 접수, 심사 승인, 공모 철회 …
   typeHint?: string;            // 상장유형 원문: 신규상장, 이전상장, 재상장, 스팩 존속합병, 스팩 소멸합병
   underwriters: string[]; kindUrl?: string;
 }

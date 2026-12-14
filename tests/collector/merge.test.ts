@@ -69,6 +69,12 @@ describe('mergeSources', () => {
     expect(unmatched).toEqual([{ source: 'kind-price', name: '없는회사', date: '2026-01-05' }]);
   });
 
+  it('keeps KIND pre-review sponsors, result text and type text on the record', () => {
+    const p = { ...pr('에이비씨', '2025-06-01', 'withdrawn'), resultRaw: '공모 철회', underwriters: ['유진투자증권(주)', '미래에셋증권 주식회사'] };
+    const { records } = mergeSources({ ...empty, preReviews: [p], offerings: [off('에이비씨', '2025-09-01')] });
+    expect(records[0].preReview).toEqual({ sponsors: ['유진투자증권(주)', '미래에셋증권 주식회사'], result: '공모 철회', type: '신규상장' });
+  });
+
   it('classifies listing type from KIND hint', () => {
     const { records } = mergeSources({ ...empty, preReviews: [pr('에이비씨', '2025-06-01', undefined, '이전상장')] });
     expect(records[0].listingType).toBe('transfer');

@@ -25,6 +25,8 @@ export interface IpoRecord {
   results: { institutionalCompetition?: number; retailCompetition?: number; lockupRatio?: number };
   prices: { firstDayClose?: number };
   links: { dart?: string; kind?: string };
+  /** KIND 예비심사 원문 값: 상장주선인, 심사결과 문구, 상장유형 문구 */
+  preReview?: { sponsors: string[]; result?: string; type?: string };
 }
 
 export type SourceName = 'dart' | 'kind';
