@@ -1,0 +1,9 @@
+:root {
+  --g900:#191f28; --g800:#333d4b; --g700:#4e5968; --g600:#6b7684; --g500:#8b95a1;
+  --g400:#b0b8c1; --g300:#d1d6db; --g200:#e5e8eb; --g100:#f2f4f6; --g50:#f9fafb;
+  --accent:#c8283e; --accent-weak:#fcecee; --up:#f04452; --down:#3182f6; --ok:#03b26c; --ok-weak:#e5f8ef;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Pretendard Variable', system-ui, sans-serif; color: var(--g900); background: #fff;
+  -webkit-font-smoothing: antialiased; font-feature-settings: 'tnum'; }
+a { color: inherit; text-decoration: none; }
