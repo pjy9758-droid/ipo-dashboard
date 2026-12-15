@@ -1,0 +1,65 @@
+[
+ {
+  "recordId": "01869710-20250717",
+  "company": "인벤테라",
+  "listing": "2026-04-02",
+  "kind": "obligation",
+  "shares": 10620,
+  "amountKrw": 176292000,
+  "pricePerShare": 16600,
+  "sellableFrom": "2027-04-02",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000436"
+ },
+ {
+  "recordId": "01802928-20250912",
+  "company": "코스모로보틱스",
+  "listing": "2026-05-11",
+  "kind": "obligation",
+  "shares": 62550,
+  "amountKrw": 375300000,
+  "pricePerShare": 6000,
+  "sellableFrom": "2027-05-11",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260424000527"
+ },
+ {
+  "recordId": "01802928-20250912",
+  "company": "코스모로보틱스",
+  "listing": "2026-05-11",
+  "kind": "conditional",
+  "shares": 20850,
+  "amountKrw": 125100000,
+  "sellableFrom": "2026-11-11",
+  "note": "의무배정 미달 시에만 취득",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260424000527"
+ },
+ {
+  "recordId": "01705573-20260529",
+  "company": "유캐스트",
+  "listing": "2026-11-30",
+  "kind": "investment",
+  "shares": 76923,
+  "sellableFrom": "2027-05-30",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000109"
+ },
+ {
+  "recordId": "01705573-20260529",
+  "company": "유캐스트",
+  "listing": "2026-11-30",
+  "kind": "warrant",
+  "shares": 40000,
+  "pricePerShare": 19000,
+  "sellableFrom": "2027-02-28",
+  "until": "2028-05-30",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000109"
+ },
+ {
+  "recordId": "01705573-20260529",
+  "company": "유캐스트",
+  "listing": "2026-11-30",
+  "kind": "unsubscribed",
+  "shares": 111447,
+  "sellableFrom": "2026-11-30",
+  "note": "유진투자증권·신영증권 공동 인수 (회사별 수량은 공시에 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000109"
+ }
+]
