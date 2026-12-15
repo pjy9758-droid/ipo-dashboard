@@ -54,6 +54,8 @@ describe('valueHolding', () => {
     expect(valueHolding(base, { latest: 15_000, latestDate: '2026-12-12' })).toEqual({ cost: 10_000, price: 15_000, priceDate: '2026-12-12', ret: 0.5, gain: 5_000_000 }));
   it('derives cost from the amount when no per-share price', () =>
     expect(valueHolding({ ...base, pricePerShare: undefined, amountKrw: 125_100_000, shares: 20_850 }, { latest: 5_000 }).cost).toBe(6_000));
+  it('실권주 without a price is bought at the offer price', () =>
+    expect(valueHolding({ ...base, kind: 'unsubscribed', pricePerShare: undefined }, { latest: 9_300, offerPrice: 18_000 }).cost).toBe(18_000));
   it('no price yet → cost only', () =>
     expect(valueHolding(base, undefined)).toEqual({ cost: 10_000 }));
   it('no cost known → price only, no return', () =>

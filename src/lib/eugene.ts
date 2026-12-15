@@ -70,8 +70,9 @@ export function visibleHoldings(rows: EugeneHolding[], today: string): EugeneHol
 
 export interface HoldingValue { cost?: number; price?: number; priceDate?: string; ret?: number; gain?: number }
 /** 취득가(주당) · 현재가 · 수익률 · 평가손익. 신주인수권은 행사가를 취득가로 본다 */
-export function valueHolding(h: EugeneHolding, p?: { latest?: number; latestDate?: string }): HoldingValue {
-  const cost = h.pricePerShare ?? (h.amountKrw && h.shares ? Math.round(h.amountKrw / h.shares) : undefined);
+export function valueHolding(h: EugeneHolding, p?: { latest?: number; latestDate?: string; offerPrice?: number }): HoldingValue {
+  const cost = h.pricePerShare ?? (h.amountKrw && h.shares ? Math.round(h.amountKrw / h.shares) : undefined)
+    ?? (h.kind === 'unsubscribed' ? p?.offerPrice : undefined);   // 실권주는 공모가로 인수
   const price = p?.latest;
   return {
     ...(cost ? { cost } : {}),

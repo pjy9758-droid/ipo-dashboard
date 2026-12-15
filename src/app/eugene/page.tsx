@@ -7,7 +7,7 @@ export const metadata = { title: '유진 물량 · IPO 현황' };
 
 export default function EugenePage() {
   const meta = loadMeta();
-  const prices = Object.fromEntries(loadRecords().map(r => [r.id, { latest: r.prices.latest, latestDate: r.prices.latestDate }]));
+  const prices = Object.fromEntries(loadRecords().map(r => [r.id, { latest: r.prices.latest, latestDate: r.prices.latestDate, offerPrice: r.offer.finalPrice }]));
   return (
     <>
       <SiteNav current="eugene" />

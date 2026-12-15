@@ -17,7 +17,7 @@ function When({ h, today }: { h: EugeneHolding; today: string }) {
 }
 
 /** 유진투자증권 보유 물량과 매도(행사) 가능일 */
-export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: EugeneHolding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string }> }) {
+export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: EugeneHolding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
   const rows = visibleHoldings(holdings, today);
   const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
