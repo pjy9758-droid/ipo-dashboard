@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { isPolicyNews, parseNewsRss } from '../../collector/sources/news';
+import { isPolicyNews, parseNewsRss, aboutCompany } from '../../collector/sources/news';
 
 const xml = readFileSync('tests/fixtures/news/google-2026-12-15.xml', 'utf-8');
 
@@ -50,5 +50,13 @@ describe('news cleanup', () => {
       item('케이뱅크 코스피 상장 첫날 강세', '매일경제', 5),
     ));
     expect(got.map(x => x.source)).toEqual(['매일경제', '이데일리', '연합뉴스']);
+  });
+});
+
+describe('company news filter', () => {
+  it('keeps headlines that name the company', () => {
+    expect(aboutCompany('피지티')('[IPO] 피지티, 이달 상장')).toBe(true);
+    expect(aboutCompany('피지티')('공모주 청약 일정 총정리')).toBe(false);
+    expect(aboutCompany('(주)엠디에스코리아')('엠디에스코리아 수요예측 흥행')).toBe(true);
   });
 });

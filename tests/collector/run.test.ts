@@ -156,4 +156,17 @@ describe('runCollect', () => {
     expect(await runCollect(bad.d)).toBe(0);
     expect(bad.written[0].policyNews).toBeUndefined();
   });
+  it('collects recent articles per active company, keyed by record id; one failure skips only that company', async () => {
+    const ok = deps();
+    const asked: string[] = [];
+    ok.d.fetch.companyNews = async name => { asked.push(name); return [{ title: `${name} 상장 추진`, url: 'https://n/3', published: '2026-12-14T00:00:00.000Z' }]; };
+    expect(await runCollect(ok.d)).toBe(0);
+    expect(asked).toEqual(['신규']);
+    const byId = ok.written[0].companyNews!;
+    expect(Object.values(byId)).toEqual([[expect.objectContaining({ title: '신규 상장 추진' })]]);
+    const bad = deps();
+    bad.d.fetch.companyNews = async () => { throw new Error('429'); };
+    expect(await runCollect(bad.d)).toBe(0);
+    expect(bad.written[0].companyNews).toBeUndefined();   // 모두 실패하면 이전 파일을 그대로 둔다
+  });
 });

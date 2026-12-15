@@ -74,6 +74,20 @@ describe('CompanyDetail', () => {
     expect(sc.textContent).toContain('562,500~675,000주 (25~30%)');
     expect(sc.textContent).toContain('기관 0% · 일반 50%');
   });
+  it('최근 기사 lists the company articles with outlet and date, opening in a new tab', () => {
+    const news = [{ title: '엠디에스코리아 수요예측 흥행', source: '연합뉴스', url: 'https://news.google.com/rss/articles/1', published: '2026-12-12T01:00:00.000Z' }];
+    render(<CompanyDetail record={full} today="2026-12-24" news={news} />);
+    const box = screen.getByTestId('company-news');
+    const a = within(box).getByRole('link', { name: /수요예측 흥행/ });
+    expect(a.getAttribute('href')).toBe('https://news.google.com/rss/articles/1');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(box.textContent).toContain('연합뉴스');
+    expect(box.textContent).toContain('12.12');
+  });
+  it('no articles → no 최근 기사 section', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    expect(screen.queryByTestId('company-news')).toBeNull();
+  });
   it('no 본질가치 분석 section (removed at user request)', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     expect(screen.queryByTestId('valuation')).toBeNull();

@@ -52,3 +52,10 @@
 .tbl tbody th { color: var(--g600); font-weight: 600; vertical-align: middle; width: 80px; }
 .tbl td { font-weight: 600; }
 .tbl td.lbl { text-align: left; color: var(--g700); font-weight: 500; }
+
+.news { list-style: none; border-top: 1px solid var(--g200); }
+.news li { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--g100); }
+.news a { font-size: 15.5px; font-weight: 600; color: var(--g900); }
+.news a:hover { text-decoration: underline; }
+.news span { font-size: 13px; color: var(--g500); white-space: nowrap; }
+@media (max-width: 960px) { .news li { flex-direction: column; gap: 4px; } }

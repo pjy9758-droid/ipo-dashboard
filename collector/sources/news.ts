@@ -81,3 +81,17 @@ export async function fetchPolicyNews(limit = 20): Promise<NewsItem[]> {
   const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 3, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
   return parseNewsRss(xml, isPolicyNews).slice(0, limit);
 }
+
+/** 회사 이름이 제목에 들어간 기사만. (주)·주식회사·띄어쓰기는 무시 */
+export function aboutCompany(name: string): (title: string) => boolean {
+  const n = name.replace(/\(주\)|㈜|주식회사/g, '').replace(/\s/g, '');
+  return title => n.length > 0 && title.replace(/\s/g, '').includes(n);
+}
+
+/** 회사 한 곳의 최근 180일 기사 (주요 언론사, 중복 제외) */
+export async function fetchCompanyNews(name: string, limit = 6): Promise<NewsItem[]> {
+  const clean = name.replace(/\(주\)|㈜|주식회사/g, '').trim();
+  const q = new URLSearchParams({ q: `"${clean}" when:180d`, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
+  const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 2, minIntervalMs: 1500, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
+  return parseNewsRss(xml, aboutCompany(clean)).slice(0, limit);
+}

@@ -32,9 +32,11 @@ export interface CollectDeps {
     news?(): Promise<NewsItem[]>;
     /** 금융위·금감원·거래소 IPO 관련 보도. 실패하면 data/policy-news.json 은 그대로 둔다 */
     policyNews?(): Promise<NewsItem[]>;
+    /** 회사 한 곳의 최근 기사. 실패한 회사는 건너뛴다 */
+    companyNews?(name: string): Promise<NewsItem[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[] }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; companyNews?: Record<string, NewsItem[]> }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -77,6 +79,16 @@ async function collectFinancials(preReviews: KindPreReview[], prev: Record<strin
     catch (e) { console.error(`financials skipped for ${p.name}: ${(e as Error).message}`); }
   }
   return out;
+}
+
+/** 기사를 모을 회사: 스팩 제외, 최근 2년 안에 청구·신고했고 아직 상장 전이거나 상장한 지 180일 이내. 최대 200곳 */
+export function newsTargets(records: IpoRecord[], today: string): IpoRecord[] {
+  const since = addDays(today, -730), listedSince = addDays(today, -180);
+  return records
+    .filter(r => r.listingType !== 'spac' && (r.dates.preReviewFiled ?? r.dates.registrationFiled ?? r.dates.listing ?? '') >= since
+      && (!r.dates.listing || r.dates.listing >= listedSince))
+    .sort((a, b) => (b.dates.listing ?? b.dates.registrationFiled ?? b.dates.preReviewFiled ?? '').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? a.dates.preReviewFiled ?? ''))
+    .slice(0, 200);
 }
 
 /** 정기 수집. 반환값은 프로세스 종료 코드 (0 성공, 1 실패: 이전 파일 유지) */
@@ -140,7 +152,18 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     let policyNews: NewsItem[] | undefined;
     try { policyNews = await deps.fetch.policyNews?.(); }
     catch (e) { console.error(`policy news skipped: ${(e as Error).message}`); }
-    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}) });
+    let companyNews: Record<string, NewsItem[]> | undefined;
+    if (deps.fetch.companyNews) {
+      const got: Record<string, NewsItem[]> = {};
+      let okCount = 0;
+      for (const r of newsTargets(records, today)) {
+        try { const items = await deps.fetch.companyNews(r.name); okCount++; if (items.length) got[r.id] = items; }
+        catch (e) { console.error(`company news skipped (${r.name}): ${(e as Error).message}`); }
+      }
+      if (okCount) companyNews = got;   // 모두 실패하면 이전 파일을 그대로 둔다
+    }
+    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}),
+      ...(companyNews ? { companyNews } : {}) });
     return 0;
   } catch (e) {
     console.error(`collect failed: ${(e as Error).message}`);
@@ -154,7 +177,7 @@ import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument, fetchDartCorpCodes } from './sources/dart';
 import { collectEugene } from './eugene';
-import { fetchNews, fetchPolicyNews } from './sources/news';
+import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
 
 export function fileDeps(from: string): CollectDeps {
   const key = process.env.DART_API_KEY;
@@ -171,12 +194,14 @@ export function fileDeps(from: string): CollectDeps {
       eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
       news: () => fetchNews(),
       policyNews: () => fetchPolicyNews(),
+      companyNews: name => fetchCompanyNews(name),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews }) => {
+    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, companyNews }) => {
       if (eugene) writeFileSync('data/eugene.json', json(eugene));
       if (news) writeFileSync('data/news.json', json(news));
       if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
+      if (companyNews) writeFileSync('data/company-news.json', json(companyNews));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));
       writeFileSync('data/ipo.json', json(ipo));

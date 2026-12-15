@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import type { IpoRecord, Stage, AllotmentGroup } from '@/lib/types';
+import type { IpoRecord, Stage, AllotmentGroup, NewsItem } from '@/lib/types';
+import { toKstDate } from '@/lib/dates';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { SiteNav } from './SiteNav';
@@ -27,7 +28,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: string }) {
+export function CompanyDetail({ record: r, today, news = [] }: { record: IpoRecord; today: string; news?: NewsItem[] }) {
   const st = currentStage(r, today);
   const ret = r.offer.finalPrice && r.prices.firstDayClose != null ? r.prices.firstDayClose / r.offer.finalPrice - 1 : null;
   const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
@@ -153,6 +154,19 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
           {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : <span>KIND 예비심사 상세 {DASH}</span>}
           <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
         </section>
+        {news.length > 0 && (
+          <section className={s.full} data-testid="company-news">
+            <h2>최근 기사 <small className={s.unit}>주요 언론사, 최근 180일</small></h2>
+            <ul className={s.news}>
+              {news.map(n => (
+                <li key={n.url}>
+                  <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
+                  <span>{[n.source, toKstDate(n.published).slice(5).replace('-', '.')].filter(Boolean).join(' · ')}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
     </>
   );
