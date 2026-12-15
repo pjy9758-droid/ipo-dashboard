@@ -187,7 +187,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
           <h2>원문</h2>
           {r.links.dart ? <a href={r.links.dart} target="_blank" rel="noreferrer">DART 증권신고서 ↗</a> : <span>DART 증권신고서 {DASH}</span>}
           {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : <span>KIND 예비심사 상세 {DASH}</span>}
-          <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값이에요. 투자 판단 전에 원문을 확인하세요.</p>
+          <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
         </section>
       </main>
     </>

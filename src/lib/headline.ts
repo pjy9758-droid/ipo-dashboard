@@ -38,10 +38,10 @@ const md = (d: string) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}
 /** 맨 위 한 문장. parts 중 강조할 조각은 'N곳'으로 끝나는 것 */
 export function makeHeadline(counts: { demand_forecast: number; subscription: number }, upcoming: IpoEvent[]): { parts: string[] } {
   const { demand_forecast: d, subscription: s } = counts;
-  if (d && s) return { parts: ['이번 주 ', `수요예측 ${d}곳`, ', ', `청약 ${s}곳`, '이 진행 중이에요'] };
-  if (d) return { parts: ['지금 ', `수요예측 ${d}곳`, '이 진행 중이에요'] };
-  if (s) return { parts: ['지금 ', `청약 ${s}곳`, '이 진행 중이에요'] };
+  if (d && s) return { parts: ['이번 주 ', `수요예측 ${d}곳`, ', ', `청약 ${s}곳`, ' 진행 중'] };
+  if (d) return { parts: ['지금 ', `수요예측 ${d}곳`, ' 진행 중'] };
+  if (s) return { parts: ['지금 ', `청약 ${s}곳`, ' 진행 중'] };
   const next = upcoming[0];
-  if (next) return { parts: [`${md(next.date)} ${next.name} `, next.kind, '이 다음 일정이에요'] };
-  return { parts: ['진행 중인 공모 일정이 없어요'] };
+  if (next) return { parts: [`다음 일정: ${md(next.date)} ${next.name} `, next.kind] };
+  return { parts: ['진행 중인 공모 일정 없음'] };
 }

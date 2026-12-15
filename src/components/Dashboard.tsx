@@ -90,7 +90,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
   return (
     <div className={s.eyebrow}>
       마지막 갱신 {kst} (KST)
-      {failed.length > 0 && <span className={s.warn}> · 일부 출처 수집 실패({failed.join(', ')}) — 이전 데이터를 보여주고 있어요</span>}
+      {failed.length > 0 && <span className={s.warn}> · 일부 출처 수집 실패({failed.join(', ')}) — 이전 데이터 표시 중</span>}
     </div>
   );
 }
@@ -166,7 +166,7 @@ function CompanyList({ rows: periodRows, live, today }: { rows: IpoRecord[]; liv
         ))}
       </div>
       <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
-      {list.length === 0 && <p className={s.empty}>해당하는 회사가 없어요</p>}
+      {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list}>
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
@@ -205,7 +205,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const approved = months.map(m => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length);
   const max = Math.max(1, ...filed);
   const recent = (filed[9] + filed[10] + filed[11]) / 3, before = (filed[6] + filed[7] + filed[8]) / 3;
-  const title = recent > before * 1.15 ? '예비심사 청구가 늘고 있어요' : recent < before * 0.85 ? '예비심사 청구가 줄고 있어요' : '예비심사 청구가 비슷하게 이어지고 있어요';
+  const title = recent > before * 1.15 ? '예비심사 청구 증가 추세' : recent < before * 0.85 ? '예비심사 청구 감소 추세' : '예비심사 청구 예년 수준 유지';
   return (
     <div className={s.trend}>
       <h3>{title}</h3>
@@ -262,7 +262,7 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
       <div className={s.fact}><span>공모금액 합계</span><b>{fmtKrwBig(totalOfferAmount(rows))}</b></div>
       <div className={s.fact}><span>상장 첫날 평균 (종가)</span><b className={ret != null && ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</b></div>
       <div className={s.fact}><span>상장</span><b>{listed.length}<small>곳</small></b></div>
-      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중앙값에서 빼고 계산해요.</p>
+      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중앙값 계산에서 제외.</p>
     </div>
   );
 }
