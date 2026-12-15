@@ -45755,12 +45755,12 @@
    "rceptNo": "20160105000511",
    "registrationFiled": "2016-01-05",
    "priceBandLow": 17000,
+   "priceBandHigh": 22000,
    "shares": 600000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20160129000145",
-   "docMissing": true
+   "bandRceptNo": "20160129000145"
   },
   {
    "corpCode": "01111020",
@@ -45785,23 +45785,22 @@
    "underwriters": [
     "현대증권"
    ],
-   "bandRceptNo": "20160218000285",
-   "docMissing": true
+   "bandRceptNo": "20160218000285"
   },
   {
    "corpCode": "01042650",
    "name": "큐리언트",
    "rceptNo": "20160119000150",
    "registrationFiled": "2016-01-19",
-   "priceBandLow": 3685,
+   "priceBandLow": 18000,
+   "priceBandHigh": 21000,
    "shares": 8000000,
    "underwriters": [
     "케이비증권",
     "한국투자증권",
     "유안타증권"
    ],
-   "bandRceptNo": "20160217000146",
-   "docMissing": true
+   "bandRceptNo": "20160217000146"
   },
   {
    "corpCode": "01117103",
@@ -45826,8 +45825,7 @@
    "underwriters": [
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20160218000067",
-   "docMissing": true
+   "bandRceptNo": "20160218000067"
   },
   {
    "corpCode": "00962922",
@@ -45835,12 +45833,12 @@
    "rceptNo": "20160122000265",
    "registrationFiled": "2016-01-22",
    "priceBandLow": 12500,
+   "priceBandHigh": 16500,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20160226001239",
-   "docMissing": true
+   "bandRceptNo": "20160226001239"
   },
   {
    "corpCode": "00109806",
@@ -45848,14 +45846,14 @@
    "rceptNo": "20160219000357",
    "registrationFiled": "2016-02-19",
    "priceBandLow": 23500,
+   "priceBandHigh": 27700,
    "shares": 4456181,
    "underwriters": [
     "대우증권",
     "동부증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20160318000673",
-   "docMissing": true
+   "bandRceptNo": "20160318000673"
   },
   {
    "corpCode": "00899459",
@@ -45863,13 +45861,13 @@
    "rceptNo": "20160225000436",
    "registrationFiled": "2016-02-25",
    "priceBandLow": 22000,
+   "priceBandHigh": 25000,
    "shares": 4000000,
    "underwriters": [
     "대신증권",
     "동부증권"
    ],
-   "bandRceptNo": "20160329001031",
-   "docMissing": true
+   "bandRceptNo": "20160329001031"
   },
   {
    "corpCode": "00993931",
@@ -45877,13 +45875,13 @@
    "rceptNo": "20160229001307",
    "registrationFiled": "2016-02-29",
    "priceBandLow": 10000,
+   "priceBandHigh": 11600,
    "shares": 8000000,
    "underwriters": [
     "대신증권",
     "-"
    ],
-   "bandRceptNo": "20160325000942",
-   "docMissing": true
+   "bandRceptNo": "20160325000942"
   },
   {
    "corpCode": "00914040",
@@ -45891,13 +45889,13 @@
    "rceptNo": "20160302000536",
    "registrationFiled": "2016-03-02",
    "priceBandLow": 19000,
+   "priceBandHigh": 23200,
    "shares": 1240000,
    "underwriters": [
     "삼성증권",
     "유안타증권"
    ],
-   "bandRceptNo": "20160328000298",
-   "docMissing": true
+   "bandRceptNo": "20160328000298"
   },
   {
    "corpCode": "00428321",
@@ -45905,13 +45903,13 @@
    "rceptNo": "20160329001061",
    "registrationFiled": "2016-03-29",
    "priceBandLow": 12300,
+   "priceBandHigh": 15100,
    "shares": 5830000,
    "underwriters": [
     "NH투자증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20160426000421",
-   "docMissing": true
+   "bandRceptNo": "20160426000421"
   },
   {
    "corpCode": "00365989",
@@ -45919,6 +45917,7 @@
    "rceptNo": "20160407001026",
    "registrationFiled": "2016-04-07",
    "priceBandLow": 8100,
+   "priceBandHigh": 9200,
    "shares": 16720000,
    "underwriters": [
     "대우증권",
@@ -45926,8 +45925,7 @@
     "한화투자증권",
     "HMC투자증권"
    ],
-   "bandRceptNo": "20160513004219",
-   "docMissing": true
+   "bandRceptNo": "20160513004219"
   },
   {
    "corpCode": "01128622",
@@ -45944,13 +45942,13 @@
    "rceptNo": "20160516002192",
    "registrationFiled": "2016-05-16",
    "priceBandLow": 13600,
+   "priceBandHigh": 15900,
    "shares": 2000000,
    "underwriters": [
     "하나금융투자",
     "엘아이지투자증권"
    ],
-   "bandRceptNo": "20160613000043",
-   "docMissing": true
+   "bandRceptNo": "20160613000043"
   },
   {
    "corpCode": "01032413",
@@ -45958,12 +45956,12 @@
    "rceptNo": "20160517000048",
    "registrationFiled": "2016-05-17",
    "priceBandLow": 12000,
+   "priceBandHigh": 15000,
    "shares": 4000000,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20160614000284",
-   "docMissing": true
+   "bandRceptNo": "20160614000284"
   },
   {
    "corpCode": "00915508",
@@ -45971,12 +45969,12 @@
    "rceptNo": "20160519000254",
    "registrationFiled": "2016-05-19",
    "priceBandLow": 5100,
+   "priceBandHigh": 5800,
    "shares": 670000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20160610000144",
-   "docMissing": true
+   "bandRceptNo": "20160610000144"
   },
   {
    "corpCode": "00525864",
@@ -45984,12 +45982,12 @@
    "rceptNo": "20160524000258",
    "registrationFiled": "2016-05-24",
    "priceBandLow": 9000,
+   "priceBandHigh": 10200,
    "shares": 2650000,
    "underwriters": [
     "케이비투자증권"
    ],
-   "bandRceptNo": "20160620000297",
-   "docMissing": true
+   "bandRceptNo": "20160620000297"
   },
   {
    "corpCode": "00404701",
@@ -45997,6 +45995,7 @@
    "rceptNo": "20160531001884",
    "registrationFiled": "2016-05-31",
    "priceBandLow": 9100,
+   "priceBandHigh": 10300,
    "shares": 27297345,
    "underwriters": [
     "대신증권",
@@ -46007,8 +46006,7 @@
     "케이비투자증권",
     "한양증권"
    ],
-   "bandRceptNo": "20160629000158",
-   "docMissing": true
+   "bandRceptNo": "20160629000158"
   },
   {
    "corpCode": "00300557",
@@ -46016,14 +46014,14 @@
    "rceptNo": "20160601000425",
    "registrationFiled": "2016-06-01",
    "priceBandLow": 6800,
+   "priceBandHigh": 8300,
    "shares": 7500000,
    "underwriters": [
     "신영증권",
     "SK증권",
     "HMC투자증권"
    ],
-   "bandRceptNo": "20160630000695",
-   "docMissing": true
+   "bandRceptNo": "20160630000695"
   },
   {
    "corpCode": "00587925",
@@ -46045,27 +46043,27 @@
    "rceptNo": "20160609000334",
    "registrationFiled": "2016-06-09",
    "priceBandLow": 15000,
+   "priceBandHigh": 17500,
    "shares": 1500000,
    "underwriters": [
     "신한금융투자",
     "한국투자증권"
    ],
-   "bandRceptNo": "20160706000109",
-   "docMissing": true
+   "bandRceptNo": "20160706000109"
   },
   {
    "corpCode": "00615723",
    "name": "MSDI",
    "rceptNo": "20160615000137",
    "registrationFiled": "2016-06-15",
-   "priceBandLow": 713,
+   "priceBandLow": 5000,
+   "priceBandHigh": 5900,
    "shares": 59000000,
    "underwriters": [
     "유진증권",
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20160708000068",
-   "docMissing": true
+   "bandRceptNo": "20160708000068"
   },
   {
    "corpCode": "01084364",
@@ -46073,13 +46071,13 @@
    "rceptNo": "20160617000223",
    "registrationFiled": "2016-06-17",
    "priceBandLow": 8900,
+   "priceBandHigh": 10000,
    "shares": 467000,
    "underwriters": [
     "교보증권",
     "엘아이지투자증권"
    ],
-   "bandRceptNo": "20160718000119",
-   "docMissing": true
+   "bandRceptNo": "20160718000119"
   },
   {
    "corpCode": "00334624",
@@ -46087,12 +46085,12 @@
    "rceptNo": "20160617000258",
    "registrationFiled": "2016-06-17",
    "priceBandLow": 4600,
+   "priceBandHigh": 5200,
    "shares": 2769000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20160714000302",
-   "docMissing": true
+   "bandRceptNo": "20160714000302"
   },
   {
    "corpCode": "00119672",
@@ -46100,13 +46098,13 @@
    "rceptNo": "20160621000202",
    "registrationFiled": "2016-06-21",
    "priceBandLow": 7500,
+   "priceBandHigh": 9000,
    "shares": 7300000,
    "underwriters": [
     "미래에셋증권",
     "HMC투자증권"
    ],
-   "bandRceptNo": "20160715000243",
-   "docMissing": true
+   "bandRceptNo": "20160715000243"
   },
   {
    "corpCode": "01029394",
@@ -46114,12 +46112,12 @@
    "rceptNo": "20160624000997",
    "registrationFiled": "2016-06-24",
    "priceBandLow": 27000,
+   "priceBandHigh": 31000,
    "shares": 1100000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20160721000223",
-   "docMissing": true
+   "bandRceptNo": "20160721000223"
   },
   {
    "corpCode": "00250599",
@@ -46160,8 +46158,7 @@
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20160825000212",
-   "docMissing": true
+   "bandRceptNo": "20160825000212"
   },
   {
    "corpCode": "00531865",
@@ -46169,12 +46166,12 @@
    "rceptNo": "20160808000177",
    "registrationFiled": "2016-08-08",
    "priceBandLow": 10300,
+   "priceBandHigh": 11500,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20160902000082",
-   "docMissing": true
+   "bandRceptNo": "20160902000082"
   },
   {
    "corpCode": "01093007",
@@ -46182,6 +46179,7 @@
    "rceptNo": "20160811000463",
    "registrationFiled": "2016-08-11",
    "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 12650140,
    "underwriters": [
     "한국투자증권",
@@ -46189,8 +46187,7 @@
     "이베스트투자증권",
     "다이와증권캐피탈마켓 서울지점"
    ],
-   "bandRceptNo": "20160907000308",
-   "docMissing": true
+   "bandRceptNo": "20160907000308"
   },
   {
    "corpCode": "01166109",
@@ -46202,8 +46199,7 @@
    "underwriters": [
     "케이비투자증권"
    ],
-   "bandRceptNo": "20160912000289",
-   "docMissing": true
+   "bandRceptNo": "20160912000289"
   },
   {
    "corpCode": "00965813",
@@ -46211,12 +46207,12 @@
    "rceptNo": "20160818000132",
    "registrationFiled": "2016-08-18",
    "priceBandLow": 3800,
+   "priceBandHigh": 4300,
    "shares": 7160708,
    "underwriters": [
     "미래에셋증권"
    ],
-   "bandRceptNo": "20160923000059",
-   "docMissing": true
+   "bandRceptNo": "20160923000059"
   },
   {
    "corpCode": "00664181",
@@ -46228,8 +46224,7 @@
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20161004000138",
-   "docMissing": true
+   "bandRceptNo": "20161004000138"
   },
   {
    "corpCode": "00577016",
@@ -46237,12 +46232,12 @@
    "rceptNo": "20160826000130",
    "registrationFiled": "2016-08-26",
    "priceBandLow": 10500,
+   "priceBandHigh": 11500,
    "shares": 1700000,
    "underwriters": [
     "삼성증권"
    ],
-   "bandRceptNo": "20160928000069",
-   "docMissing": true
+   "bandRceptNo": "20160928000069"
   },
   {
    "corpCode": "00942131",
@@ -46250,12 +46245,12 @@
    "rceptNo": "20160826000389",
    "registrationFiled": "2016-08-26",
    "priceBandLow": 13000,
+   "priceBandHigh": 14500,
    "shares": 4200000,
    "underwriters": [
     "대우증권"
    ],
-   "bandRceptNo": "20160929000450",
-   "docMissing": true
+   "bandRceptNo": "20160929000450"
   },
   {
    "corpCode": "00527464",
@@ -46263,12 +46258,12 @@
    "rceptNo": "20160901000472",
    "registrationFiled": "2016-09-01",
    "priceBandLow": 19200,
+   "priceBandHigh": 22500,
    "shares": 1136460,
    "underwriters": [
     "대우증권"
    ],
-   "bandRceptNo": "20161004000314",
-   "docMissing": true
+   "bandRceptNo": "20161004000314"
   },
   {
    "corpCode": "01032486",
@@ -46294,13 +46289,13 @@
    "rceptNo": "20160909000298",
    "registrationFiled": "2016-09-09",
    "priceBandLow": 48000,
+   "priceBandHigh": 54000,
    "shares": 1340000,
    "underwriters": [
     "삼성증권",
     "이베스트투자증권"
    ],
-   "bandRceptNo": "20161014000118",
-   "docMissing": true
+   "bandRceptNo": "20161014000118"
   },
   {
    "corpCode": "00225706",
@@ -46308,13 +46303,13 @@
    "rceptNo": "20160909000484",
    "registrationFiled": "2016-09-09",
    "priceBandLow": 27000,
+   "priceBandHigh": 32500,
    "shares": 2400000,
    "underwriters": [
     "케이비투자증권",
     "유안타증권"
    ],
-   "bandRceptNo": "20161014000291",
-   "docMissing": true
+   "bandRceptNo": "20161014000291"
   },
   {
    "corpCode": "01170962",
@@ -46322,12 +46317,12 @@
    "rceptNo": "20160912000534",
    "registrationFiled": "2016-09-12",
    "priceBandLow": 4000,
+   "priceBandHigh": 6000,
    "shares": 16875000,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20161014000007",
-   "docMissing": true
+   "bandRceptNo": "20161014000007"
   },
   {
    "corpCode": "01011438",
@@ -46335,13 +46330,13 @@
    "rceptNo": "20160912000559",
    "registrationFiled": "2016-09-12",
    "priceBandLow": 23900,
+   "priceBandHigh": 30700,
    "shares": 1511125,
    "underwriters": [
     "대우증권",
     "케이비투자증권"
    ],
-   "bandRceptNo": "20161017000400",
-   "docMissing": true
+   "bandRceptNo": "20161017000400"
   },
   {
    "corpCode": "00819073",
@@ -46349,12 +46344,12 @@
    "rceptNo": "20160919000244",
    "registrationFiled": "2016-09-19",
    "priceBandLow": 38000,
+   "priceBandHigh": 43000,
    "shares": 471500,
    "underwriters": [
     "신한금융투자"
    ],
-   "bandRceptNo": "20161018000158",
-   "docMissing": true
+   "bandRceptNo": "20161018000158"
   },
   {
    "corpCode": "01073678",
@@ -46362,12 +46357,12 @@
    "rceptNo": "20160921000129",
    "registrationFiled": "2016-09-21",
    "priceBandLow": 22200,
+   "priceBandHigh": 25500,
    "shares": 708096,
    "underwriters": [
     "신한금융투자"
    ],
-   "bandRceptNo": "20161025000031",
-   "docMissing": true
+   "bandRceptNo": "20161025000031"
   },
   {
    "corpCode": "01169267",
@@ -46379,8 +46374,7 @@
    "underwriters": [
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20161021000031",
-   "docMissing": true
+   "bandRceptNo": "20161021000031"
   },
   {
    "corpCode": "00957735",
@@ -46388,19 +46382,20 @@
    "rceptNo": "20160930000799",
    "registrationFiled": "2016-09-30",
    "priceBandLow": 36400,
+   "priceBandHigh": 41000,
    "shares": 4497600,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20161027000358",
-   "docMissing": true
+   "bandRceptNo": "20161027000358"
   },
   {
    "corpCode": "00877059",
    "name": "삼성바이오로직스",
    "rceptNo": "20161004000039",
    "registrationFiled": "2016-10-04",
-   "priceBandLow": 639000,
+   "priceBandLow": 1136000,
+   "priceBandHigh": 136000,
    "shares": 5009000,
    "underwriters": [
     "신한투자증권",
@@ -46415,8 +46410,7 @@
     "케이비투자증권",
     "하나금융투자"
    ],
-   "bandRceptNo": "20161028000330",
-   "docMissing": true
+   "bandRceptNo": "20161028000330"
   },
   {
    "corpCode": "01032486",
@@ -46424,6 +46418,7 @@
    "rceptNo": "20161013000388",
    "registrationFiled": "2016-10-13",
    "priceBandLow": 29000,
+   "priceBandHigh": 33000,
    "shares": 30028180,
    "underwriters": [
     "한국투자증권",
@@ -46433,8 +46428,7 @@
     "크레디트스위스퍼스트보스톤증권 서울지점",
     "홍콩상하이증권 서울지점"
    ],
-   "bandRceptNo": "20161107000001",
-   "docMissing": true
+   "bandRceptNo": "20161107000001"
   },
   {
    "corpCode": "00119140",
@@ -46442,13 +46436,13 @@
    "rceptNo": "20161021000221",
    "registrationFiled": "2016-10-21",
    "priceBandLow": 12000,
+   "priceBandHigh": 14000,
    "shares": 5482000,
    "underwriters": [
     "케이비투자증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20161118000004",
-   "docMissing": true
+   "bandRceptNo": "20161118000004"
   },
   {
    "corpCode": "00793155",
@@ -46456,12 +46450,12 @@
    "rceptNo": "20161021000248",
    "registrationFiled": "2016-10-21",
    "priceBandLow": 4500,
+   "priceBandHigh": 5600,
    "shares": 1900000,
    "underwriters": [
     "케이비투자증권"
    ],
-   "bandRceptNo": "20161111000297",
-   "docMissing": true
+   "bandRceptNo": "20161111000297"
   },
   {
    "corpCode": "00521390",
@@ -46469,12 +46463,12 @@
    "rceptNo": "20161021000278",
    "registrationFiled": "2016-10-21",
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 1700000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20161118000321",
-   "docMissing": true
+   "bandRceptNo": "20161118000321"
   },
   {
    "corpCode": "01113754",
@@ -46482,13 +46476,13 @@
    "rceptNo": "20161021000345",
    "registrationFiled": "2016-10-21",
    "priceBandLow": 5400,
+   "priceBandHigh": 6600,
    "shares": 2265000,
    "underwriters": [
     "대신증권",
     "-"
    ],
-   "bandRceptNo": "20161118000255",
-   "docMissing": true
+   "bandRceptNo": "20161118000255"
   },
   {
    "corpCode": "00808086",
@@ -46496,13 +46490,13 @@
    "rceptNo": "20161024000401",
    "registrationFiled": "2016-10-24",
    "priceBandLow": 22000,
+   "priceBandHigh": 26000,
    "shares": 700000,
    "underwriters": [
     "키움증권",
     "신한투자증권"
    ],
-   "bandRceptNo": "20161125000362",
-   "docMissing": true
+   "bandRceptNo": "20161125000362"
   },
   {
    "corpCode": "01174038",
@@ -46515,8 +46509,7 @@
     "케이비증권",
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20161121000122",
-   "docMissing": true
+   "bandRceptNo": "20161121000122"
   },
   {
    "corpCode": "01053540",
@@ -46541,6 +46534,7 @@
    "rceptNo": "20161028000286",
    "registrationFiled": "2016-10-28",
    "priceBandLow": 14500,
+   "priceBandHigh": 18000,
    "shares": 1023000,
    "underwriters": [
     "BNK투자증권",
@@ -46548,8 +46542,7 @@
     "하이투자증권",
     "유진증권"
    ],
-   "bandRceptNo": "20161118000152",
-   "docMissing": true
+   "bandRceptNo": "20161118000152"
   },
   {
    "corpCode": "00919966",
@@ -46557,6 +46550,7 @@
    "rceptNo": "20161101000395",
    "registrationFiled": "2016-11-01",
    "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 10000000,
    "underwriters": [
     "케이비증권",
@@ -46568,8 +46562,7 @@
     "메리츠종금증권",
     "이베스트투자증권"
    ],
-   "bandRceptNo": "20161125000423",
-   "docMissing": true
+   "bandRceptNo": "20161125000423"
   },
   {
    "corpCode": "00408266",
@@ -46590,14 +46583,14 @@
    "rceptNo": "20161103000170",
    "registrationFiled": "2016-11-03",
    "priceBandLow": 7300,
+   "priceBandHigh": 8500,
    "shares": 3000000,
    "underwriters": [
     "케이비증권",
     "키움증권",
     "유안타증권"
    ],
-   "bandRceptNo": "20161130000800",
-   "docMissing": true
+   "bandRceptNo": "20161130000800"
   },
   {
    "corpCode": "00874195",
@@ -46609,8 +46602,7 @@
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20161129000624",
-   "docMissing": true
+   "bandRceptNo": "20161129000624"
   },
   {
    "corpCode": "00778235",
@@ -46618,12 +46610,12 @@
    "rceptNo": "20161109000391",
    "registrationFiled": "2016-11-09",
    "priceBandLow": 1450,
+   "priceBandHigh": 1550,
    "shares": 5700000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20161206000133",
-   "docMissing": true
+   "bandRceptNo": "20161206000133"
   },
   {
    "corpCode": "01109715",
@@ -46631,39 +46623,39 @@
    "rceptNo": "20161110000217",
    "registrationFiled": "2016-11-10",
    "priceBandLow": 2500,
+   "priceBandHigh": 2800,
    "shares": 4368932,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20161207000339",
-   "docMissing": true
+   "bandRceptNo": "20161207000339"
   },
   {
    "corpCode": "00927558",
    "name": "유바이오로직스",
    "rceptNo": "20161111000333",
    "registrationFiled": "2016-11-11",
-   "priceBandLow": 11350,
+   "priceBandLow": 6000,
+   "priceBandHigh": 6800,
    "shares": 4095570,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170112000088",
-   "docMissing": true
+   "bandRceptNo": "20170112000088"
   },
   {
    "corpCode": "01113949",
    "name": "퓨전",
    "rceptNo": "20161114000363",
    "registrationFiled": "2016-11-14",
-   "priceBandLow": 516,
+   "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 58300000,
    "underwriters": [
     "-",
     "한국투자증권"
    ],
-   "bandRceptNo": "20161209000103",
-   "docMissing": true
+   "bandRceptNo": "20161209000103"
   },
   {
    "corpCode": "01157235",
@@ -46671,13 +46663,13 @@
    "rceptNo": "20161121000269",
    "registrationFiled": "2016-11-21",
    "priceBandLow": 13000,
+   "priceBandHigh": 18000,
    "shares": 1750000,
    "underwriters": [
     "키움증권",
     "한국투자증권"
    ],
-   "bandRceptNo": "20170308000202",
-   "docMissing": true
+   "bandRceptNo": "20170308000202"
   },
   {
    "corpCode": "01179617",
@@ -46689,8 +46681,7 @@
    "underwriters": [
     "SK증권"
    ],
-   "bandRceptNo": "20161216000021",
-   "docMissing": true
+   "bandRceptNo": "20161216000021"
   },
   {
    "corpCode": "00599285",
@@ -46698,12 +46689,12 @@
    "rceptNo": "20161216000189",
    "registrationFiled": "2016-12-16",
    "priceBandLow": 7400,
+   "priceBandHigh": 9400,
    "shares": 4650000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170116000300",
-   "docMissing": true
+   "bandRceptNo": "20170116000300"
   },
   {
    "corpCode": "00226316",
@@ -46711,12 +46702,12 @@
    "rceptNo": "20161221000208",
    "registrationFiled": "2016-12-21",
    "priceBandLow": 30000,
+   "priceBandHigh": 35000,
    "shares": 1664670,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170118000318",
-   "docMissing": true
+   "bandRceptNo": "20170118000318"
   },
   {
    "corpCode": "01179839",
@@ -46736,7 +46727,8 @@
    "name": "에스디생명공학",
    "rceptNo": "20170110000551",
    "registrationFiled": "2017-01-10",
-   "priceBandLow": 1855,
+   "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 19000000,
    "underwriters": [
     "한국투자증권",
@@ -46744,8 +46736,7 @@
     "신한금융투자",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20170217000108",
-   "docMissing": true
+   "bandRceptNo": "20170217000108"
   },
   {
    "corpCode": "00476036",
@@ -46753,12 +46744,12 @@
    "rceptNo": "20170112000104",
    "registrationFiled": "2017-01-12",
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 1000000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170214000333",
-   "docMissing": true
+   "bandRceptNo": "20170214000333"
   },
   {
    "corpCode": "01051092",
@@ -46766,14 +46757,14 @@
    "rceptNo": "20170112000287",
    "registrationFiled": "2017-01-12",
    "priceBandLow": 10500,
+   "priceBandHigh": 13000,
    "shares": 1500000,
    "underwriters": [
     "교보증권",
     "한국투자증권",
     "하이투자증권"
    ],
-   "bandRceptNo": "20170210000504",
-   "docMissing": true
+   "bandRceptNo": "20170210000504"
   },
   {
    "corpCode": "00136448",
@@ -46781,12 +46772,12 @@
    "rceptNo": "20170112000338",
    "registrationFiled": "2017-01-12",
    "priceBandLow": 5900,
+   "priceBandHigh": 6700,
    "shares": 3250000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20170214000580",
-   "docMissing": true
+   "bandRceptNo": "20170214000580"
   },
   {
    "corpCode": "00556615",
@@ -46794,12 +46785,12 @@
    "rceptNo": "20170117000075",
    "registrationFiled": "2017-01-17",
    "priceBandLow": 3000,
+   "priceBandHigh": 3500,
    "shares": 3766285,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170215000062",
-   "docMissing": true
+   "bandRceptNo": "20170215000062"
   },
   {
    "corpCode": "01194759",
@@ -46820,12 +46811,12 @@
    "rceptNo": "20170125000443",
    "registrationFiled": "2017-01-25",
    "priceBandLow": 45000,
+   "priceBandHigh": 50000,
    "shares": 2545831,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170302000288",
-   "docMissing": true
+   "bandRceptNo": "20170302000288"
   },
   {
    "corpCode": "00997812",
@@ -46833,12 +46824,12 @@
    "rceptNo": "20170210000248",
    "registrationFiled": "2017-02-10",
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 2500000,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170310000348",
-   "docMissing": true
+   "bandRceptNo": "20170310000348"
   },
   {
    "corpCode": "01196313",
@@ -46850,8 +46841,7 @@
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20170327000481",
-   "docMissing": true
+   "bandRceptNo": "20170327000481"
   },
   {
    "corpCode": "01197428",
@@ -46876,17 +46866,17 @@
     "씨티그룹글로벌마켓증권",
     "SK증권"
    ],
-   "bandRceptNo": "20170421000431",
-   "docMissing": true
+   "bandRceptNo": "20170421000431"
   },
   {
    "corpCode": "00602172",
    "name": "와이엠티",
    "rceptNo": "20170320000462",
    "registrationFiled": "2017-03-20",
+   "priceBandLow": 16500,
+   "priceBandHigh": 18500,
    "underwriters": [],
-   "bandRceptNo": "20170414001538",
-   "docMissing": true
+   "bandRceptNo": "20170414001538"
   },
   {
    "corpCode": "00660750",
@@ -46894,13 +46884,13 @@
    "rceptNo": "20170321000602",
    "registrationFiled": "2017-03-21",
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 1940000,
    "underwriters": [
     "NH투자증권",
     "대신증권"
    ],
-   "bandRceptNo": "20170414001422",
-   "docMissing": true
+   "bandRceptNo": "20170414001422"
   },
   {
    "corpCode": "01182408",
@@ -46912,8 +46902,7 @@
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20170417000049",
-   "docMissing": true
+   "bandRceptNo": "20170417000049"
   },
   {
    "corpCode": "01179608",
@@ -46925,8 +46914,7 @@
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170419000073",
-   "docMissing": true
+   "bandRceptNo": "20170419000073"
   },
   {
    "corpCode": "01199189",
@@ -46938,8 +46926,7 @@
    "underwriters": [
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20170518000070",
-   "docMissing": true
+   "bandRceptNo": "20170518000070"
   },
   {
    "corpCode": "01199985",
@@ -46965,22 +46952,21 @@
     "신한금융투자",
     "삼성증권"
    ],
-   "bandRceptNo": "20170522000047",
-   "docMissing": true
+   "bandRceptNo": "20170522000047"
   },
   {
    "corpCode": "00992543",
    "name": "LK삼양",
    "rceptNo": "20170418000443",
    "registrationFiled": "2017-04-18",
-   "priceBandLow": 1217,
+   "priceBandLow": 16700,
+   "priceBandHigh": 20600,
    "shares": 19720000,
    "underwriters": [
     "대신증권",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20170522000146",
-   "docMissing": true
+   "bandRceptNo": "20170522000146"
   },
   {
    "corpCode": "01201581",
@@ -47001,12 +46987,12 @@
    "rceptNo": "20170425000738",
    "registrationFiled": "2017-04-25",
    "priceBandLow": 12500,
+   "priceBandHigh": 14300,
    "shares": 1687700,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20170526000341",
-   "docMissing": true
+   "bandRceptNo": "20170526000341"
   },
   {
    "corpCode": "00148364",
@@ -47028,8 +47014,7 @@
    "rceptNo": "20170518000130",
    "registrationFiled": "2017-05-18",
    "underwriters": [],
-   "bandRceptNo": "20170614000400",
-   "docMissing": true
+   "bandRceptNo": "20170614000400"
   },
   {
    "corpCode": "01080687",
@@ -47037,12 +47022,12 @@
    "rceptNo": "20170530000532",
    "registrationFiled": "2017-05-30",
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 1000000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20170630000056",
-   "docMissing": true
+   "bandRceptNo": "20170630000056"
   },
   {
    "corpCode": "01027794",
@@ -47050,21 +47035,22 @@
    "rceptNo": "20170601000308",
    "registrationFiled": "2017-06-01",
    "priceBandLow": 15200,
+   "priceBandHigh": 17700,
    "shares": 1829000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20170629000309",
-   "docMissing": true
+   "bandRceptNo": "20170629000309"
   },
   {
    "corpCode": "00554024",
    "name": "셀트리온헬스케어",
    "rceptNo": "20170607000284",
    "registrationFiled": "2017-06-07",
+   "priceBandLow": 32500,
+   "priceBandHigh": 41000,
    "underwriters": [],
-   "bandRceptNo": "20170717000339",
-   "docMissing": true
+   "bandRceptNo": "20170717000339"
   },
   {
    "corpCode": "00556712",
@@ -47077,8 +47063,7 @@
     "케이비증권",
     "SK증권"
    ],
-   "bandRceptNo": "20170707000203",
-   "docMissing": true
+   "bandRceptNo": "20170707000203"
   },
   {
    "corpCode": "01236286",
@@ -47086,12 +47071,12 @@
    "rceptNo": "20170609000468",
    "registrationFiled": "2017-06-09",
    "priceBandLow": 3800,
+   "priceBandHigh": 5800,
    "shares": 14000000,
    "underwriters": [
     "신한금융투자"
    ],
-   "bandRceptNo": "20170728000438",
-   "docMissing": true
+   "bandRceptNo": "20170728000438"
   },
   {
    "corpCode": "00861720",
@@ -47099,12 +47084,12 @@
    "rceptNo": "20170615000337",
    "registrationFiled": "2017-06-15",
    "priceBandLow": 7500,
+   "priceBandHigh": 10000,
    "shares": 1520000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170714000213",
-   "docMissing": true
+   "bandRceptNo": "20170714000213"
   },
   {
    "corpCode": "01234525",
@@ -47125,12 +47110,12 @@
    "rceptNo": "20170620000132",
    "registrationFiled": "2017-06-20",
    "priceBandLow": 12000,
+   "priceBandHigh": 13500,
    "shares": 830000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20170721000036",
-   "docMissing": true
+   "bandRceptNo": "20170721000036"
   },
   {
    "corpCode": "00877819",
@@ -47138,12 +47123,12 @@
    "rceptNo": "20170622000298",
    "registrationFiled": "2017-06-22",
    "priceBandLow": 2700,
+   "priceBandHigh": 3300,
    "shares": 4600000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20170721000019",
-   "docMissing": true
+   "bandRceptNo": "20170721000019"
   },
   {
    "corpCode": "01186404",
@@ -47151,27 +47136,27 @@
    "rceptNo": "20170626000115",
    "registrationFiled": "2017-06-26",
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 1007000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20170721000125",
-   "docMissing": true
+   "bandRceptNo": "20170721000125"
   },
   {
    "corpCode": "00876908",
    "name": "모트렉스",
    "rceptNo": "20170628000322",
    "registrationFiled": "2017-06-28",
-   "priceBandLow": 2150,
+   "priceBandLow": 31200,
+   "priceBandHigh": 38300,
    "shares": 5440000,
    "underwriters": [
     "미래에셋대우",
     "현대차증권",
     "HMC투자증권"
    ],
-   "bandRceptNo": "20170725000074",
-   "docMissing": true
+   "bandRceptNo": "20170725000074"
   },
   {
    "corpCode": "01236532",
@@ -47192,13 +47177,13 @@
    "rceptNo": "20170630000608",
    "registrationFiled": "2017-06-30",
    "priceBandLow": 5250,
+   "priceBandHigh": 6000,
    "shares": 2438000,
    "underwriters": [
     "미래에셋대우",
     "삼성증권"
    ],
-   "bandRceptNo": "20170727000222",
-   "docMissing": true
+   "bandRceptNo": "20170727000222"
   },
   {
    "corpCode": "00961507",
@@ -47206,12 +47191,12 @@
    "rceptNo": "20170712000321",
    "registrationFiled": "2017-07-12",
    "priceBandLow": 4200,
+   "priceBandHigh": 5000,
    "shares": 2220000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20170808000038",
-   "docMissing": true
+   "bandRceptNo": "20170808000038"
   },
   {
    "corpCode": "01228515",
@@ -47223,8 +47208,7 @@
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20170809000087",
-   "docMissing": true
+   "bandRceptNo": "20170809000087"
   },
   {
    "corpCode": "00571298",
@@ -47232,12 +47216,12 @@
    "rceptNo": "20170718000140",
    "registrationFiled": "2017-07-18",
    "priceBandLow": 13500,
+   "priceBandHigh": 15500,
    "shares": 2500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170814000050",
-   "docMissing": true
+   "bandRceptNo": "20170814000050"
   },
   {
    "corpCode": "01152470",
@@ -47245,12 +47229,12 @@
    "rceptNo": "20170803000359",
    "registrationFiled": "2017-08-03",
    "priceBandLow": 80000,
+   "priceBandHigh": 103000,
    "shares": 1800000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170901000248",
-   "docMissing": true
+   "bandRceptNo": "20170901000248"
   },
   {
    "corpCode": "01037214",
@@ -47271,13 +47255,13 @@
    "rceptNo": "20170808000213",
    "registrationFiled": "2017-08-08",
    "priceBandLow": 14000,
+   "priceBandHigh": 18000,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권",
     "대신증권"
    ],
-   "bandRceptNo": "20170905000304",
-   "docMissing": true
+   "bandRceptNo": "20170905000304"
   },
   {
    "corpCode": "00991191",
@@ -47285,12 +47269,12 @@
    "rceptNo": "20170808000391",
    "registrationFiled": "2017-08-08",
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 680741,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20170906000118",
-   "docMissing": true
+   "bandRceptNo": "20170906000118"
   },
   {
    "corpCode": "00327819",
@@ -47298,12 +47282,12 @@
    "rceptNo": "20170810000357",
    "registrationFiled": "2017-08-10",
    "priceBandLow": 37000,
+   "priceBandHigh": 44000,
    "shares": 1500000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20170907000115",
-   "docMissing": true
+   "bandRceptNo": "20170907000115"
   },
   {
    "corpCode": "00833064",
@@ -47311,12 +47295,12 @@
    "rceptNo": "20170814000574",
    "registrationFiled": "2017-08-14",
    "priceBandLow": 14000,
+   "priceBandHigh": 16000,
    "shares": 1250000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20170908000346",
-   "docMissing": true
+   "bandRceptNo": "20170908000346"
   },
   {
    "corpCode": "00961774",
@@ -47324,12 +47308,12 @@
    "rceptNo": "20170818000158",
    "registrationFiled": "2017-08-18",
    "priceBandLow": 28000,
+   "priceBandHigh": 33000,
    "shares": 1120000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20170914000425",
-   "docMissing": true
+   "bandRceptNo": "20170914000425"
   },
   {
    "corpCode": "00807379",
@@ -47337,12 +47321,12 @@
    "rceptNo": "20170818000357",
    "registrationFiled": "2017-08-18",
    "priceBandLow": 11000,
+   "priceBandHigh": 14000,
    "shares": 2100000,
    "underwriters": [
     "삼성증권"
    ],
-   "bandRceptNo": "20170914000329",
-   "docMissing": true
+   "bandRceptNo": "20170914000329"
   },
   {
    "corpCode": "00875307",
@@ -47363,12 +47347,12 @@
    "rceptNo": "20170823000152",
    "registrationFiled": "2017-08-23",
    "priceBandLow": 4300,
+   "priceBandHigh": 5100,
    "shares": 2000000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20170918000100",
-   "docMissing": true
+   "bandRceptNo": "20170918000100"
   },
   {
    "corpCode": "01243161",
@@ -47380,8 +47364,7 @@
    "underwriters": [
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20170920000139",
-   "docMissing": true
+   "bandRceptNo": "20170920000139"
   },
   {
    "corpCode": "00760999",
@@ -47389,12 +47372,12 @@
    "rceptNo": "20170828000368",
    "registrationFiled": "2017-08-28",
    "priceBandLow": 11600,
+   "priceBandHigh": 13300,
    "shares": 700000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20170925000006",
-   "docMissing": true
+   "bandRceptNo": "20170925000006"
   },
   {
    "corpCode": "00617998",
@@ -47429,22 +47412,23 @@
    "rceptNo": "20170907000246",
    "registrationFiled": "2017-09-07",
    "priceBandLow": 23000,
+   "priceBandHigh": 26000,
    "shares": 1660000,
    "underwriters": [
     "케이비증권",
     "신한금융투자"
    ],
-   "bandRceptNo": "20171020000346",
-   "docMissing": true
+   "bandRceptNo": "20171020000346"
   },
   {
    "corpCode": "00659976",
    "name": "영화테크",
    "rceptNo": "20170908000085",
    "registrationFiled": "2017-09-08",
+   "priceBandLow": 12500,
+   "priceBandHigh": 15500,
    "underwriters": [],
-   "bandRceptNo": "20171016000062",
-   "docMissing": true
+   "bandRceptNo": "20171016000062"
   },
   {
    "corpCode": "00610490",
@@ -47466,13 +47450,13 @@
    "rceptNo": "20171018000214",
    "registrationFiled": "2017-10-18",
    "priceBandLow": 30900,
+   "priceBandHigh": 35000,
    "shares": 6000000,
    "underwriters": [
     "미래에셋대우",
     "하나금융투자"
    ],
-   "bandRceptNo": "20171115000123",
-   "docMissing": true
+   "bandRceptNo": "20171115000123"
   },
   {
    "corpCode": "00111838",
@@ -47480,13 +47464,13 @@
    "rceptNo": "20171020000145",
    "registrationFiled": "2017-10-20",
    "priceBandLow": 13000,
+   "priceBandHigh": 15000,
    "shares": 2000000,
    "underwriters": [
     "신한금융투자",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20171121000233",
-   "docMissing": true
+   "bandRceptNo": "20171121000233"
   },
   {
    "corpCode": "01060814",
@@ -47498,23 +47482,22 @@
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20180906000400",
-   "docMissing": true
+   "bandRceptNo": "20180906000400"
   },
   {
    "corpCode": "00216434",
    "name": "체리부로",
    "rceptNo": "20171026000251",
    "registrationFiled": "2017-10-26",
-   "priceBandLow": 1505,
+   "priceBandLow": 4300,
+   "priceBandHigh": 4700,
    "shares": 19000000,
    "underwriters": [
     "미래에셋대우",
     "케이비증권",
     "KTB투자증권"
    ],
-   "bandRceptNo": "20171120000162",
-   "docMissing": true
+   "bandRceptNo": "20171120000162"
   },
   {
    "corpCode": "00652007",
@@ -47522,12 +47505,12 @@
    "rceptNo": "20171026000359",
    "registrationFiled": "2017-10-26",
    "priceBandLow": 25000,
+   "priceBandHigh": 30000,
    "shares": 2000000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20171124000136",
-   "docMissing": true
+   "bandRceptNo": "20171124000136"
   },
   {
    "corpCode": "00117726",
@@ -47535,13 +47518,13 @@
    "rceptNo": "20171027000237",
    "registrationFiled": "2017-10-27",
    "priceBandLow": 5700,
+   "priceBandHigh": 7300,
    "shares": 3300000,
    "underwriters": [
     "아이비케이투자증권",
     "대신증권"
    ],
-   "bandRceptNo": "20171127000114",
-   "docMissing": true
+   "bandRceptNo": "20171127000114"
   },
   {
    "corpCode": "01014055",
@@ -47549,21 +47532,22 @@
    "rceptNo": "20171027000354",
    "registrationFiled": "2017-10-27",
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 2130000,
    "underwriters": [
     "미래에셋대우",
     "키움증권",
     "한양증권"
    ],
-   "bandRceptNo": "20171122000162",
-   "docMissing": true
+   "bandRceptNo": "20171122000162"
   },
   {
    "corpCode": "00653024",
    "name": "진에어",
    "rceptNo": "20171031000262",
    "registrationFiled": "2017-10-31",
-   "priceBandLow": 7280,
+   "priceBandLow": 26800,
+   "priceBandHigh": 31800,
    "shares": 15000000,
    "underwriters": [
     "한국투자증권",
@@ -47578,8 +47562,7 @@
     "NH투자증권",
     "교보증권"
    ],
-   "bandRceptNo": "20171128000036",
-   "docMissing": true
+   "bandRceptNo": "20171128000036"
   },
   {
    "corpCode": "01255652",
@@ -47600,12 +47583,12 @@
    "rceptNo": "20171110000170",
    "registrationFiled": "2017-11-10",
    "priceBandLow": 15500,
+   "priceBandHigh": 17500,
    "shares": 1750000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20171207000122",
-   "docMissing": true
+   "bandRceptNo": "20171207000122"
   },
   {
    "corpCode": "01257526",
@@ -47626,12 +47609,12 @@
    "rceptNo": "20171116000122",
    "registrationFiled": "2017-11-16",
    "priceBandLow": 3300,
+   "priceBandHigh": 3900,
    "shares": 4468543,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20171213000009",
-   "docMissing": true
+   "bandRceptNo": "20171213000009"
   },
   {
    "corpCode": "01182240",
@@ -47639,12 +47622,12 @@
    "rceptNo": "20171201000168",
    "registrationFiled": "2017-12-01",
    "priceBandLow": 8000,
+   "priceBandHigh": 9500,
    "shares": 1710000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20180119000027",
-   "docMissing": true
+   "bandRceptNo": "20180119000027"
   },
   {
    "corpCode": "00963976",
@@ -47659,8 +47642,7 @@
     "대신증권",
     "KTB투자증권"
    ],
-   "bandRceptNo": "20180122000270",
-   "docMissing": true
+   "bandRceptNo": "20180122000270"
   },
   {
    "corpCode": "00606886",
@@ -47694,9 +47676,10 @@
    "name": "알리코제약",
    "rceptNo": "20171228000246",
    "registrationFiled": "2017-12-28",
+   "priceBandLow": 10000,
+   "priceBandHigh": 13000,
    "underwriters": [],
-   "bandRceptNo": "20180131000080",
-   "docMissing": true
+   "bandRceptNo": "20180131000080"
   },
   {
    "corpCode": "00867478",
@@ -47704,13 +47687,13 @@
    "rceptNo": "20180105000757",
    "registrationFiled": "2018-01-05",
    "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 1000000,
    "underwriters": [
     "대신증권",
     "KTB투자증권"
    ],
-   "bandRceptNo": "20180131000352",
-   "docMissing": true
+   "bandRceptNo": "20180131000352"
   },
   {
    "corpCode": "00114686",
@@ -47718,12 +47701,12 @@
    "rceptNo": "20180108000314",
    "registrationFiled": "2018-01-08",
    "priceBandLow": 12000,
+   "priceBandHigh": 14500,
    "shares": 2069120,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20180202000109",
-   "docMissing": true
+   "bandRceptNo": "20180202000109"
   },
   {
    "corpCode": "01082348",
@@ -47731,12 +47714,12 @@
    "rceptNo": "20180116000358",
    "registrationFiled": "2018-01-16",
    "priceBandLow": 5800,
+   "priceBandHigh": 7500,
    "shares": 1200000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20180206000288",
-   "docMissing": true
+   "bandRceptNo": "20180206000288"
   },
   {
    "corpCode": "00606886",
@@ -47744,13 +47727,13 @@
    "rceptNo": "20180122000172",
    "registrationFiled": "2018-01-22",
    "priceBandLow": 45000,
+   "priceBandHigh": 70000,
    "shares": 770000,
    "underwriters": [
     "한국투자증권",
     "케이비증권"
    ],
-   "bandRceptNo": "20180207000113",
-   "docMissing": true
+   "bandRceptNo": "20180207000113"
   },
   {
    "corpCode": "00616962",
@@ -47758,12 +47741,12 @@
    "rceptNo": "20180126000119",
    "registrationFiled": "2018-01-26",
    "priceBandLow": 5000,
+   "priceBandHigh": 5500,
    "shares": 3398058,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20180302000154",
-   "docMissing": true
+   "bandRceptNo": "20180302000154"
   },
   {
    "corpCode": "01187148",
@@ -47771,12 +47754,12 @@
    "rceptNo": "20180213000371",
    "registrationFiled": "2018-02-13",
    "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 1300000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20180315000112",
-   "docMissing": true
+   "bandRceptNo": "20180315000112"
   },
   {
    "corpCode": "01170865",
@@ -47788,8 +47771,7 @@
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20180323000716",
-   "docMissing": true
+   "bandRceptNo": "20180323000716"
   },
   {
    "corpCode": "01277928",
@@ -47820,8 +47802,7 @@
     "SK증권",
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20180919000375",
-   "docMissing": true
+   "bandRceptNo": "20180919000375"
   },
   {
    "corpCode": "00799539",
@@ -47829,12 +47810,12 @@
    "rceptNo": "20180410001995",
    "registrationFiled": "2018-04-10",
    "priceBandLow": 17500,
+   "priceBandHigh": 20500,
    "shares": 601942,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20180515000468",
-   "docMissing": true
+   "bandRceptNo": "20180515000468"
   },
   {
    "corpCode": "00164618",
@@ -47846,8 +47827,7 @@
    "underwriters": [
     "신한금융투자"
    ],
-   "bandRceptNo": "20180521000238",
-   "docMissing": true
+   "bandRceptNo": "20180521000238"
   },
   {
    "corpCode": "00959229",
@@ -47855,12 +47835,12 @@
    "rceptNo": "20180419000471",
    "registrationFiled": "2018-04-19",
    "priceBandLow": 10800,
+   "priceBandHigh": 13700,
    "shares": 2030000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20180517000231",
-   "docMissing": true
+   "bandRceptNo": "20180517000231"
   },
   {
    "corpCode": "01263527",
@@ -47882,19 +47862,20 @@
    "rceptNo": "20180430001140",
    "registrationFiled": "2018-04-30",
    "priceBandLow": 5500,
+   "priceBandHigh": 6500,
    "shares": 3570748,
    "underwriters": [
     "DB금융투자"
    ],
-   "bandRceptNo": "20180528000154",
-   "docMissing": true
+   "bandRceptNo": "20180528000154"
   },
   {
    "corpCode": "01182550",
    "name": "EDGC",
    "rceptNo": "20180516000140",
    "registrationFiled": "2018-05-16",
-   "priceBandLow": 1208,
+   "priceBandLow": 4700,
+   "priceBandHigh": 5700,
    "shares": 74000000,
    "underwriters": [
     "SK증권",
@@ -47902,15 +47883,15 @@
     "삼성증권",
     "하나금융투자"
    ],
-   "bandRceptNo": "20180614000651",
-   "docMissing": true
+   "bandRceptNo": "20180614000651"
   },
   {
    "corpCode": "00554352",
    "name": "아이큐어",
    "rceptNo": "20180525000260",
    "registrationFiled": "2018-05-25",
-   "priceBandLow": 3270,
+   "priceBandLow": 44000,
+   "priceBandHigh": 55000,
    "shares": 12326650,
    "underwriters": [
     "키움증권",
@@ -47918,8 +47899,7 @@
     "케이비증권",
     "한국투자증권"
    ],
-   "bandRceptNo": "20180703000378",
-   "docMissing": true
+   "bandRceptNo": "20180703000378"
   },
   {
    "corpCode": "00599151",
@@ -47927,12 +47907,12 @@
    "rceptNo": "20180529000244",
    "registrationFiled": "2018-05-29",
    "priceBandLow": 5600,
+   "priceBandHigh": 6300,
    "shares": 3900000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20180625000352",
-   "docMissing": true
+   "bandRceptNo": "20180625000352"
   },
   {
    "corpCode": "01113718",
@@ -47940,12 +47920,12 @@
    "rceptNo": "20180605000415",
    "registrationFiled": "2018-06-05",
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 1200000,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20180706000079",
-   "docMissing": true
+   "bandRceptNo": "20180706000079"
   },
   {
    "corpCode": "00671978",
@@ -47953,12 +47933,12 @@
    "rceptNo": "20180605000465",
    "registrationFiled": "2018-06-05",
    "priceBandLow": 10100,
+   "priceBandHigh": 11500,
    "shares": 2518500,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20180711000140",
-   "docMissing": true
+   "bandRceptNo": "20180711000140"
   },
   {
    "corpCode": "00532855",
@@ -47966,13 +47946,13 @@
    "rceptNo": "20180612000421",
    "registrationFiled": "2018-06-12",
    "priceBandLow": 13500,
+   "priceBandHigh": 16000,
    "shares": 1500000,
    "underwriters": [
     "DB금융투자",
     "한국투자증권"
    ],
-   "bandRceptNo": "20180712000069",
-   "docMissing": true
+   "bandRceptNo": "20180712000069"
   },
   {
    "corpCode": "01309795",
@@ -47980,8 +47960,7 @@
    "rceptNo": "20180612000512",
    "registrationFiled": "2018-06-12",
    "underwriters": [],
-   "bandRceptNo": "20180709000034",
-   "docMissing": true
+   "bandRceptNo": "20180709000034"
   },
   {
    "corpCode": "01262032",
@@ -48005,19 +47984,20 @@
    "rceptNo": "20180625000338",
    "registrationFiled": "2018-06-25",
    "priceBandLow": 6600,
+   "priceBandHigh": 7500,
    "shares": 1420000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20180725000031",
-   "docMissing": true
+   "bandRceptNo": "20180725000031"
   },
   {
    "corpCode": "00671376",
    "name": "트리니티항공",
    "rceptNo": "20180625000446",
    "registrationFiled": "2018-06-25",
-   "priceBandLow": 1137,
+   "priceBandLow": 14600,
+   "priceBandHigh": 16700,
    "shares": 76985450,
    "underwriters": [
     "미래에셋증권",
@@ -48029,8 +48009,7 @@
     "하이투자증권",
     "하나금융투자"
    ],
-   "bandRceptNo": "20180720000384",
-   "docMissing": true
+   "bandRceptNo": "20180720000384"
   },
   {
    "corpCode": "00576798",
@@ -48042,8 +48021,7 @@
    "underwriters": [
     "삼성증권"
    ],
-   "bandRceptNo": "20180723000064",
-   "docMissing": true
+   "bandRceptNo": "20180723000064"
   },
   {
    "corpCode": "01251577",
@@ -48051,12 +48029,12 @@
    "rceptNo": "20180627000454",
    "registrationFiled": "2018-06-27",
    "priceBandLow": 8700,
+   "priceBandHigh": 10000,
    "shares": 1390530,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20180724000060",
-   "docMissing": true
+   "bandRceptNo": "20180724000060"
   },
   {
    "corpCode": "00384948",
@@ -48077,12 +48055,12 @@
    "rceptNo": "20180711000248",
    "registrationFiled": "2018-07-11",
    "priceBandLow": 24000,
+   "priceBandHigh": 29000,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20180807000301",
-   "docMissing": true
+   "bandRceptNo": "20180807000301"
   },
   {
    "corpCode": "00544577",
@@ -48090,12 +48068,12 @@
    "rceptNo": "20180716000440",
    "registrationFiled": "2018-07-16",
    "priceBandLow": 11500,
+   "priceBandHigh": 13000,
    "shares": 2300000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20180810000549",
-   "docMissing": true
+   "bandRceptNo": "20180810000549"
   },
   {
    "corpCode": "01141942",
@@ -48103,12 +48081,12 @@
    "rceptNo": "20180717000128",
    "registrationFiled": "2018-07-17",
    "priceBandLow": 20000,
+   "priceBandHigh": 24000,
    "shares": 1200000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20180814000782",
-   "docMissing": true
+   "bandRceptNo": "20180814000782"
   },
   {
    "corpCode": "00867849",
@@ -48116,12 +48094,12 @@
    "rceptNo": "20180719000276",
    "registrationFiled": "2018-07-19",
    "priceBandLow": 8500,
+   "priceBandHigh": 9700,
    "shares": 1008000,
    "underwriters": [
     "교보증권"
    ],
-   "bandRceptNo": "20180810000044",
-   "docMissing": true
+   "bandRceptNo": "20180810000044"
   },
   {
    "corpCode": "01318933",
@@ -48133,8 +48111,7 @@
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20180820000095",
-   "docMissing": true
+   "bandRceptNo": "20180820000095"
   },
   {
    "corpCode": "01276901",
@@ -48147,8 +48124,7 @@
     "삼성증권",
     "신한금융투자"
    ],
-   "bandRceptNo": "20180830000112",
-   "docMissing": true
+   "bandRceptNo": "20180830000112"
   },
   {
    "corpCode": "00681373",
@@ -48168,14 +48144,14 @@
    "name": "피엔티엠에스",
    "rceptNo": "20180806000294",
    "registrationFiled": "2018-08-06",
-   "priceBandLow": 9320,
+   "priceBandLow": 16100,
+   "priceBandHigh": 18700,
    "shares": 2200000,
    "underwriters": [
     "-",
     "케이비증권"
    ],
-   "bandRceptNo": "20180903000019",
-   "docMissing": true
+   "bandRceptNo": "20180903000019"
   },
   {
    "corpCode": "00143262",
@@ -48183,12 +48159,12 @@
    "rceptNo": "20180808000419",
    "registrationFiled": "2018-08-08",
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 2100000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20180904000070",
-   "docMissing": true
+   "bandRceptNo": "20180904000070"
   },
   {
    "corpCode": "00971726",
@@ -48196,12 +48172,12 @@
    "rceptNo": "20180814002952",
    "registrationFiled": "2018-08-14",
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 2945890,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20181015000179",
-   "docMissing": true
+   "bandRceptNo": "20181015000179"
   },
   {
    "corpCode": "00522007",
@@ -48209,13 +48185,13 @@
    "rceptNo": "20180816000274",
    "registrationFiled": "2018-08-16",
    "priceBandLow": 34000,
+   "priceBandHigh": 38200,
    "shares": 3516000,
    "underwriters": [
     "케이비증권",
     "KTB투자증권"
    ],
-   "bandRceptNo": "20180914000641",
-   "docMissing": true
+   "bandRceptNo": "20180914000641"
   },
   {
    "corpCode": "00651017",
@@ -48223,12 +48199,12 @@
    "rceptNo": "20180817000040",
    "registrationFiled": "2018-08-17",
    "priceBandLow": 9500,
+   "priceBandHigh": 11000,
    "shares": 2500000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20180913000132",
-   "docMissing": true
+   "bandRceptNo": "20180913000132"
   },
   {
    "corpCode": "01318261",
@@ -48240,8 +48216,7 @@
    "underwriters": [
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20180912000465",
-   "docMissing": true
+   "bandRceptNo": "20180912000465"
   },
   {
    "corpCode": "00248974",
@@ -48249,12 +48224,12 @@
    "rceptNo": "20180820000156",
    "registrationFiled": "2018-08-20",
    "priceBandLow": 24500,
+   "priceBandHigh": 28000,
    "shares": 4081460,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20180914000007",
-   "docMissing": true
+   "bandRceptNo": "20180914000007"
   },
   {
    "corpCode": "01031229",
@@ -48262,12 +48237,12 @@
    "rceptNo": "20180820000294",
    "registrationFiled": "2018-08-20",
    "priceBandLow": 9000,
+   "priceBandHigh": 9800,
    "shares": 800000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20180910000257",
-   "docMissing": true
+   "bandRceptNo": "20180910000257"
   },
   {
    "corpCode": "01259311",
@@ -48275,13 +48250,13 @@
    "rceptNo": "20180821000441",
    "registrationFiled": "2018-08-21",
    "priceBandLow": 18700,
+   "priceBandHigh": 22700,
    "shares": 1555810,
    "underwriters": [
     "미래에셋대우",
     "신한금융투자"
    ],
-   "bandRceptNo": "20180914000565",
-   "docMissing": true
+   "bandRceptNo": "20180914000565"
   },
   {
    "corpCode": "01257872",
@@ -48289,14 +48264,14 @@
    "rceptNo": "20180827000244",
    "registrationFiled": "2018-08-27",
    "priceBandLow": 10600,
+   "priceBandHigh": 14000,
    "shares": 1890000,
    "underwriters": [
     "한양증권",
     "한국투자증권",
     "유진증권"
    ],
-   "bandRceptNo": "20180921000107",
-   "docMissing": true
+   "bandRceptNo": "20180921000107"
   },
   {
    "corpCode": "01181515",
@@ -48304,14 +48279,14 @@
    "rceptNo": "20180906000196",
    "registrationFiled": "2018-09-06",
    "priceBandLow": 18000,
+   "priceBandHigh": 20000,
    "shares": 1000000,
    "underwriters": [
     "유진증권",
     "한국투자증권",
     "DB금융투자"
    ],
-   "bandRceptNo": "20181019000238",
-   "docMissing": true
+   "bandRceptNo": "20181019000238"
   },
   {
    "corpCode": "01259232",
@@ -48319,12 +48294,12 @@
    "rceptNo": "20180906000270",
    "registrationFiled": "2018-09-06",
    "priceBandLow": 12500,
+   "priceBandHigh": 16500,
    "shares": 1450000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20181022000096",
-   "docMissing": true
+   "bandRceptNo": "20181022000096"
   },
   {
    "corpCode": "00946030",
@@ -48332,14 +48307,14 @@
    "rceptNo": "20180911000293",
    "registrationFiled": "2018-09-11",
    "priceBandLow": 9200,
+   "priceBandHigh": 11300,
    "shares": 1700000,
    "underwriters": [
     "한국투자증권",
     "미래에셋대우",
     "KTB투자증권"
    ],
-   "bandRceptNo": "20181015000474",
-   "docMissing": true
+   "bandRceptNo": "20181015000474"
   },
   {
    "corpCode": "01325429",
@@ -48351,8 +48326,7 @@
    "underwriters": [
     "DB금융투자"
    ],
-   "bandRceptNo": "20181019000004",
-   "docMissing": true
+   "bandRceptNo": "20181019000004"
   },
   {
    "corpCode": "01259418",
@@ -48360,12 +48334,12 @@
    "rceptNo": "20180919000265",
    "registrationFiled": "2018-09-19",
    "priceBandLow": 22500,
+   "priceBandHigh": 25500,
    "shares": 820000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20181023000168",
-   "docMissing": true
+   "bandRceptNo": "20181023000168"
   },
   {
    "corpCode": "01182444",
@@ -48373,12 +48347,12 @@
    "rceptNo": "20180920000325",
    "registrationFiled": "2018-09-20",
    "priceBandLow": 20000,
+   "priceBandHigh": 25000,
    "shares": 1140000,
    "underwriters": [
     "DB금융투자"
    ],
-   "bandRceptNo": "20181025000029",
-   "docMissing": true
+   "bandRceptNo": "20181025000029"
   },
   {
    "corpCode": "01328639",
@@ -48386,13 +48360,13 @@
    "rceptNo": "20180928000150",
    "registrationFiled": "2018-09-28",
    "priceBandLow": 2000,
+   "priceBandHigh": 3000,
    "shares": 10200000,
    "underwriters": [
     "유진증권",
     "-"
    ],
-   "bandRceptNo": "20181119000016",
-   "docMissing": true
+   "bandRceptNo": "20181119000016"
   },
   {
    "corpCode": "00811372",
@@ -48412,14 +48386,14 @@
    "name": "프로브잇",
    "rceptNo": "20181010000628",
    "registrationFiled": "2018-10-10",
-   "priceBandLow": 6620,
+   "priceBandLow": 9000,
+   "priceBandHigh": 10100,
    "shares": 5400000,
    "underwriters": [
     "-",
     "대신증권"
    ],
-   "bandRceptNo": "20181107000088",
-   "docMissing": true
+   "bandRceptNo": "20181107000088"
   },
   {
    "corpCode": "00892526",
@@ -48427,12 +48401,12 @@
    "rceptNo": "20181011000513",
    "registrationFiled": "2018-10-11",
    "priceBandLow": 5800,
+   "priceBandHigh": 6600,
    "shares": 1800000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20181106000212",
-   "docMissing": true
+   "bandRceptNo": "20181106000212"
   },
   {
    "corpCode": "00966168",
@@ -48440,26 +48414,26 @@
    "rceptNo": "20181012000530",
    "registrationFiled": "2018-10-12",
    "priceBandLow": 5000,
+   "priceBandHigh": 7000,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20181108000218",
-   "docMissing": true
+   "bandRceptNo": "20181108000218"
   },
   {
    "corpCode": "00972293",
    "name": "파멥신",
    "rceptNo": "20181012000817",
    "registrationFiled": "2018-10-12",
-   "priceBandLow": 9370,
+   "priceBandLow": 43000,
+   "priceBandHigh": 55000,
    "shares": 6300000,
    "underwriters": [
     "미래에셋증권",
     "케이비증권"
    ],
-   "bandRceptNo": "20181108000400",
-   "docMissing": true
+   "bandRceptNo": "20181108000400"
   },
   {
    "corpCode": "00156895",
@@ -48467,13 +48441,13 @@
    "rceptNo": "20181016000193",
    "registrationFiled": "2018-10-16",
    "priceBandLow": 2000,
+   "priceBandHigh": 2400,
    "shares": 24400000,
    "underwriters": [
     "미래에셋대우",
     "대신증권"
    ],
-   "bandRceptNo": "20181109000377",
-   "docMissing": true
+   "bandRceptNo": "20181109000377"
   },
   {
    "corpCode": "00458234",
@@ -48481,12 +48455,12 @@
    "rceptNo": "20181016000259",
    "registrationFiled": "2018-10-16",
    "priceBandLow": 19300,
+   "priceBandHigh": 24100,
    "shares": 3300000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20181114000956",
-   "docMissing": true
+   "bandRceptNo": "20181114000956"
   },
   {
    "corpCode": "01046391",
@@ -48494,26 +48468,26 @@
    "rceptNo": "20181017000313",
    "registrationFiled": "2018-10-17",
    "priceBandLow": 13000,
+   "priceBandHigh": 17000,
    "shares": 1200000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20181112000306",
-   "docMissing": true
+   "bandRceptNo": "20181112000306"
   },
   {
    "corpCode": "00870481",
    "name": "에코캡",
    "rceptNo": "20181018000334",
    "registrationFiled": "2018-10-18",
-   "priceBandLow": 6260,
+   "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 5600000,
    "underwriters": [
     "신한금융투자",
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20181115000115",
-   "docMissing": true
+   "bandRceptNo": "20181115000115"
   },
   {
    "corpCode": "00245694",
@@ -48521,26 +48495,26 @@
    "rceptNo": "20181018000341",
    "registrationFiled": "2018-10-18",
    "priceBandLow": 3100,
+   "priceBandHigh": 3700,
    "shares": 3088000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20181113000236",
-   "docMissing": true
+   "bandRceptNo": "20181113000236"
   },
   {
    "corpCode": "01109937",
    "name": "티앤알바이오팹",
    "rceptNo": "20181019000129",
    "registrationFiled": "2018-10-19",
-   "priceBandLow": 1779,
+   "priceBandLow": 18000,
+   "priceBandHigh": 23000,
    "shares": 15904582,
    "underwriters": [
     "한국투자증권",
     "키움증권"
    ],
-   "bandRceptNo": "20181114000731",
-   "docMissing": true
+   "bandRceptNo": "20181114000731"
   },
   {
    "corpCode": "00531829",
@@ -48548,12 +48522,12 @@
    "rceptNo": "20181019000330",
    "registrationFiled": "2018-10-19",
    "priceBandLow": 3900,
+   "priceBandHigh": 4500,
    "shares": 7000000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20181116000017",
-   "docMissing": true
+   "bandRceptNo": "20181116000017"
   },
   {
    "corpCode": "01246034",
@@ -48561,13 +48535,13 @@
    "rceptNo": "20181019000339",
    "registrationFiled": "2018-10-19",
    "priceBandLow": 10000,
+   "priceBandHigh": 12500,
    "shares": 1800000,
    "underwriters": [
     "한국투자증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20181115000030",
-   "docMissing": true
+   "bandRceptNo": "20181115000030"
   },
   {
    "corpCode": "00867098",
@@ -48575,12 +48549,12 @@
    "rceptNo": "20181022000330",
    "registrationFiled": "2018-10-22",
    "priceBandLow": 16000,
+   "priceBandHigh": 18000,
    "shares": 800000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20181116000178",
-   "docMissing": true
+   "bandRceptNo": "20181116000178"
   },
   {
    "corpCode": "01326260",
@@ -48614,13 +48588,13 @@
    "rceptNo": "20181024000162",
    "registrationFiled": "2018-10-24",
    "priceBandLow": 44800,
+   "priceBandHigh": 59700,
    "shares": 1600000,
    "underwriters": [
     "미래에셋대우",
     "교보증권"
    ],
-   "bandRceptNo": "20181119000238",
-   "docMissing": true
+   "bandRceptNo": "20181119000238"
   },
   {
    "corpCode": "01326792",
@@ -48641,25 +48615,25 @@
    "rceptNo": "20181026000360",
    "registrationFiled": "2018-10-26",
    "priceBandLow": 21000,
+   "priceBandHigh": 25000,
    "shares": 1206277,
    "underwriters": [
     "유진증권"
    ],
-   "bandRceptNo": "20181130000304",
-   "docMissing": true
+   "bandRceptNo": "20181130000304"
   },
   {
    "corpCode": "01182578",
    "name": "DH오토리드",
    "rceptNo": "20181030000218",
    "registrationFiled": "2018-10-30",
-   "priceBandLow": 3000,
+   "priceBandLow": 2600,
+   "priceBandHigh": 3300,
    "shares": 2800000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20181126000239",
-   "docMissing": true
+   "bandRceptNo": "20181126000239"
   },
   {
    "corpCode": "00632793",
@@ -48667,13 +48641,13 @@
    "rceptNo": "20181106000223",
    "registrationFiled": "2018-11-06",
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 500000,
    "underwriters": [
     "미래에셋대우",
     "NH투자증권"
    ],
-   "bandRceptNo": "20181203000106",
-   "docMissing": true
+   "bandRceptNo": "20181203000106"
   },
   {
    "corpCode": "01329957",
@@ -48686,8 +48660,7 @@
     "NH투자증권",
     "대신증권"
    ],
-   "bandRceptNo": "20181206000090",
-   "docMissing": true
+   "bandRceptNo": "20181206000090"
   },
   {
    "corpCode": "01326279",
@@ -48699,8 +48672,7 @@
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20181207000192",
-   "docMissing": true
+   "bandRceptNo": "20181207000192"
   },
   {
    "corpCode": "01335578",
@@ -48712,8 +48684,7 @@
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20181210000048",
-   "docMissing": true
+   "bandRceptNo": "20181210000048"
   },
   {
    "corpCode": "01336443",
@@ -48725,8 +48696,7 @@
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20181207000158",
-   "docMissing": true
+   "bandRceptNo": "20181207000158"
   },
   {
    "corpCode": "01335453",
@@ -48739,8 +48709,7 @@
     "삼성증권",
     "신한금융투자"
    ],
-   "bandRceptNo": "20181207000253",
-   "docMissing": true
+   "bandRceptNo": "20181207000253"
   },
   {
    "corpCode": "01137903",
@@ -48748,12 +48717,12 @@
    "rceptNo": "20181114002391",
    "registrationFiled": "2018-11-14",
    "priceBandLow": 6000,
+   "priceBandHigh": 7400,
    "shares": 2019400,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20181211000122",
-   "docMissing": true
+   "bandRceptNo": "20181211000122"
   },
   {
    "corpCode": "01256864",
@@ -48761,26 +48730,26 @@
    "rceptNo": "20181114002792",
    "registrationFiled": "2018-11-14",
    "priceBandLow": 13000,
+   "priceBandHigh": 17000,
    "shares": 6000000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20181210000339",
-   "docMissing": true
+   "bandRceptNo": "20181210000339"
   },
   {
    "corpCode": "01276327",
    "name": "위지윅스튜디오",
    "rceptNo": "20181115000243",
    "registrationFiled": "2018-11-15",
-   "priceBandLow": 11000,
+   "priceBandLow": 9000,
+   "priceBandHigh": 13000,
    "shares": 2199515,
    "underwriters": [
     "삼성증권",
     "NH투자증권"
    ],
-   "bandRceptNo": "20181211000155",
-   "docMissing": true
+   "bandRceptNo": "20181211000155"
   },
   {
    "corpCode": "01336391",
@@ -48800,9 +48769,10 @@
    "name": "비피도",
    "rceptNo": "20181116000265",
    "registrationFiled": "2018-11-16",
+   "priceBandLow": 22100,
+   "priceBandHigh": 28700,
    "underwriters": [],
-   "bandRceptNo": "20181214000420",
-   "docMissing": true
+   "bandRceptNo": "20181214000420"
   },
   {
    "corpCode": "01337220",
@@ -48823,6 +48793,7 @@
    "rceptNo": "20181122000299",
    "registrationFiled": "2018-11-22",
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 5207000,
    "underwriters": [
     "한국투자증권",
@@ -48832,8 +48803,7 @@
     "미래에셋대우",
     "키움증권"
    ],
-   "bandRceptNo": "20181217000214",
-   "docMissing": true
+   "bandRceptNo": "20181217000214"
   },
   {
    "corpCode": "00323868",
@@ -48841,26 +48811,26 @@
    "rceptNo": "20181211000422",
    "registrationFiled": "2018-12-11",
    "priceBandLow": 24000,
+   "priceBandHigh": 26000,
    "shares": 970000,
    "underwriters": [
     "하나금융투자",
     "BNK투자증권"
    ],
-   "bandRceptNo": "20190114000229",
-   "docMissing": true
+   "bandRceptNo": "20190114000229"
   },
   {
    "corpCode": "01110182",
    "name": "SCL사이언스",
    "rceptNo": "20181218000179",
    "registrationFiled": "2018-12-18",
-   "priceBandLow": 18000,
+   "priceBandLow": 20200,
+   "priceBandHigh": 25200,
    "shares": 500000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20190121000310",
-   "docMissing": true
+   "bandRceptNo": "20190121000310"
   },
   {
    "corpCode": "00632845",
@@ -48868,13 +48838,13 @@
    "rceptNo": "20181220000149",
    "registrationFiled": "2018-12-20",
    "priceBandLow": 15500,
+   "priceBandHigh": 19000,
    "shares": 1000000,
    "underwriters": [
     "한국투자증권",
     "케이비증권"
    ],
-   "bandRceptNo": "20190118000014",
-   "docMissing": true
+   "bandRceptNo": "20190118000014"
   },
   {
    "corpCode": "00897752",
@@ -48882,19 +48852,20 @@
    "rceptNo": "20181221000543",
    "registrationFiled": "2018-12-21",
    "priceBandLow": 35000,
+   "priceBandHigh": 40000,
    "shares": 2500000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20190124000437",
-   "docMissing": true
+   "bandRceptNo": "20190124000437"
   },
   {
    "corpCode": "01235296",
    "name": "셀리드",
    "rceptNo": "20190107000180",
    "registrationFiled": "2019-01-07",
-   "priceBandLow": 2415,
+   "priceBandLow": 25000,
+   "priceBandHigh": 31000,
    "shares": 8400000,
    "underwriters": [
     "엘에스증권",
@@ -48902,15 +48873,15 @@
     "NH투자증권",
     "한양증권"
    ],
-   "bandRceptNo": "20190201000197",
-   "docMissing": true
+   "bandRceptNo": "20190201000197"
   },
   {
    "corpCode": "01160363",
    "name": "에코프로비엠",
    "rceptNo": "20190118000078",
    "registrationFiled": "2019-01-18",
-   "priceBandLow": 121200,
+   "priceBandLow": 37500,
+   "priceBandHigh": 42900,
    "shares": 9900990,
    "underwriters": [
     "NH투자증권",
@@ -48923,8 +48894,7 @@
     "메리츠증권",
     "하나증권"
    ],
-   "bandRceptNo": "20190220000785",
-   "docMissing": true
+   "bandRceptNo": "20190220000785"
   },
   {
    "corpCode": "01343920",
@@ -48944,23 +48914,24 @@
    "name": "드림텍",
    "rceptNo": "20190129000274",
    "registrationFiled": "2019-01-29",
-   "priceBandLow": 9100,
+   "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 3725700,
    "underwriters": [
     "미래에셋대우",
     "NH투자증권"
    ],
-   "bandRceptNo": "20190228001999",
-   "docMissing": true
+   "bandRceptNo": "20190228001999"
   },
   {
    "corpCode": "00340096",
    "name": "미래에셋벤처투자",
    "rceptNo": "20190130000439",
    "registrationFiled": "2019-01-30",
+   "priceBandLow": 3700,
+   "priceBandHigh": 4500,
    "underwriters": [],
-   "bandRceptNo": "20190305000682",
-   "docMissing": true
+   "bandRceptNo": "20190305000682"
   },
   {
    "corpCode": "00490090",
@@ -48968,12 +48939,12 @@
    "rceptNo": "20190211000353",
    "registrationFiled": "2019-02-11",
    "priceBandLow": 10100,
+   "priceBandHigh": 12300,
    "shares": 1300000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190308000277",
-   "docMissing": true
+   "bandRceptNo": "20190308000277"
   },
   {
    "corpCode": "00611912",
@@ -48981,12 +48952,12 @@
    "rceptNo": "20190215000349",
    "registrationFiled": "2019-02-15",
    "priceBandLow": 8800,
+   "priceBandHigh": 9900,
    "shares": 4128000,
    "underwriters": [
     "삼성증권"
    ],
-   "bandRceptNo": "20190315000263",
-   "docMissing": true
+   "bandRceptNo": "20190315000263"
   },
   {
    "corpCode": "01108248",
@@ -48994,12 +48965,12 @@
    "rceptNo": "20190218000760",
    "registrationFiled": "2019-02-18",
    "priceBandLow": 17000,
+   "priceBandHigh": 25000,
    "shares": 4000000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20190314000695",
-   "docMissing": true
+   "bandRceptNo": "20190314000695"
   },
   {
    "corpCode": "00362441",
@@ -49007,14 +48978,14 @@
    "rceptNo": "20190218000762",
    "registrationFiled": "2019-02-18",
    "priceBandLow": 40000,
+   "priceBandHigh": 44000,
    "shares": 3510000,
    "underwriters": [
     "NH투자증권",
     "현대차증권",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190318000760",
-   "docMissing": true
+   "bandRceptNo": "20190318000760"
   },
   {
    "corpCode": "01353024",
@@ -49026,8 +48997,7 @@
    "underwriters": [
     "하이투자증권"
    ],
-   "bandRceptNo": "20190416000093",
-   "docMissing": true
+   "bandRceptNo": "20190416000093"
   },
   {
    "corpCode": "01351822",
@@ -49061,12 +49031,12 @@
    "rceptNo": "20190415000401",
    "registrationFiled": "2019-04-15",
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 4000000,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20190510000371",
-   "docMissing": true
+   "bandRceptNo": "20190510000371"
   },
   {
    "corpCode": "01063954",
@@ -49074,12 +49044,12 @@
    "rceptNo": "20190417000480",
    "registrationFiled": "2019-04-17",
    "priceBandLow": 12000,
+   "priceBandHigh": 14000,
    "shares": 1500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190513000723",
-   "docMissing": true
+   "bandRceptNo": "20190513000723"
   },
   {
    "corpCode": "01267967",
@@ -49087,12 +49057,12 @@
    "rceptNo": "20190419000180",
    "registrationFiled": "2019-04-19",
    "priceBandLow": 20000,
+   "priceBandHigh": 23000,
    "shares": 700000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20190523000441",
-   "docMissing": true
+   "bandRceptNo": "20190523000441"
   },
   {
    "corpCode": "01359736",
@@ -49104,8 +49074,7 @@
    "underwriters": [
     "유진증권"
    ],
-   "bandRceptNo": "20190520000061",
-   "docMissing": true
+   "bandRceptNo": "20190520000061"
   },
   {
    "corpCode": "01364297",
@@ -49117,8 +49086,7 @@
    "underwriters": [
     "DB금융투자"
    ],
-   "bandRceptNo": "20190523000148",
-   "docMissing": true
+   "bandRceptNo": "20190523000148"
   },
   {
    "corpCode": "01251595",
@@ -49126,13 +49094,13 @@
    "rceptNo": "20190502000348",
    "registrationFiled": "2019-05-02",
    "priceBandLow": 21000,
+   "priceBandHigh": 25000,
    "shares": 2180000,
    "underwriters": [
     "삼성증권",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190531000797",
-   "docMissing": true
+   "bandRceptNo": "20190531000797"
   },
   {
    "corpCode": "01181807",
@@ -49140,13 +49108,13 @@
    "rceptNo": "20190503000494",
    "registrationFiled": "2019-05-03",
    "priceBandLow": 16000,
+   "priceBandHigh": 19000,
    "shares": 2362500,
    "underwriters": [
     "NH투자증권",
     "SK증권"
    ],
-   "bandRceptNo": "20190529000448",
-   "docMissing": true
+   "bandRceptNo": "20190529000448"
   },
   {
    "corpCode": "01384477",
@@ -49159,8 +49127,7 @@
     "케이비증권",
     "신한금융투자"
    ],
-   "bandRceptNo": "20190607000084",
-   "docMissing": true
+   "bandRceptNo": "20190607000084"
   },
   {
    "corpCode": "01366000",
@@ -49195,12 +49162,12 @@
    "rceptNo": "20190520000166",
    "registrationFiled": "2019-05-20",
    "priceBandLow": 19500,
+   "priceBandHigh": 22500,
    "shares": 3921600,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20190617000173",
-   "docMissing": true
+   "bandRceptNo": "20190617000173"
   },
   {
    "corpCode": "00761059",
@@ -49208,12 +49175,12 @@
    "rceptNo": "20190524000331",
    "registrationFiled": "2019-05-24",
    "priceBandLow": 240000,
+   "priceBandHigh": 270000,
    "shares": 640000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190624000285",
-   "docMissing": true
+   "bandRceptNo": "20190624000285"
   },
   {
    "corpCode": "00913689",
@@ -49221,12 +49188,12 @@
    "rceptNo": "20190530000396",
    "registrationFiled": "2019-05-30",
    "priceBandLow": 46000,
+   "priceBandHigh": 52000,
    "shares": 1000000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20190719000448",
-   "docMissing": true
+   "bandRceptNo": "20190719000448"
   },
   {
    "corpCode": "01366365",
@@ -49247,13 +49214,13 @@
    "rceptNo": "20190531001665",
    "registrationFiled": "2019-05-31",
    "priceBandLow": 15900,
+   "priceBandHigh": 18000,
    "shares": 1450000,
    "underwriters": [
     "대신증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20190628000615",
-   "docMissing": true
+   "bandRceptNo": "20190628000615"
   },
   {
    "corpCode": "00763701",
@@ -49261,13 +49228,13 @@
    "rceptNo": "20190605000102",
    "registrationFiled": "2019-06-05",
    "priceBandLow": 44000,
+   "priceBandHigh": 49000,
    "shares": 1447000,
    "underwriters": [
     "한국투자증권",
     "신한금융투자"
    ],
-   "bandRceptNo": "20190702000351",
-   "docMissing": true
+   "bandRceptNo": "20190702000351"
   },
   {
    "corpCode": "01237434",
@@ -49275,12 +49242,12 @@
    "rceptNo": "20190605000156",
    "registrationFiled": "2019-06-05",
    "priceBandLow": 19000,
+   "priceBandHigh": 23000,
    "shares": 1473486,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190704000160",
-   "docMissing": true
+   "bandRceptNo": "20190704000160"
   },
   {
    "corpCode": "00975290",
@@ -49300,9 +49267,10 @@
    "name": "대모",
    "rceptNo": "20190614000381",
    "registrationFiled": "2019-06-14",
+   "priceBandLow": 4800,
+   "priceBandHigh": 5200,
    "underwriters": [],
-   "bandRceptNo": "20190712000156",
-   "docMissing": true
+   "bandRceptNo": "20190712000156"
   },
   {
    "corpCode": "00863038",
@@ -49310,12 +49278,12 @@
    "rceptNo": "20190618000078",
    "registrationFiled": "2019-06-18",
    "priceBandLow": 10000,
+   "priceBandHigh": 12500,
    "shares": 1382000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20190715000075",
-   "docMissing": true
+   "bandRceptNo": "20190715000075"
   },
   {
    "corpCode": "01231786",
@@ -49323,12 +49291,12 @@
    "rceptNo": "20190625000189",
    "registrationFiled": "2019-06-25",
    "priceBandLow": 23000,
+   "priceBandHigh": 27000,
    "shares": 864000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190719000028",
-   "docMissing": true
+   "bandRceptNo": "20190719000028"
   },
   {
    "corpCode": "00876166",
@@ -49336,12 +49304,12 @@
    "rceptNo": "20190625000356",
    "registrationFiled": "2019-06-25",
    "priceBandLow": 4700,
+   "priceBandHigh": 5700,
    "shares": 1784500,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190722000210",
-   "docMissing": true
+   "bandRceptNo": "20190722000210"
   },
   {
    "corpCode": "01021666",
@@ -49349,12 +49317,12 @@
    "rceptNo": "20190625000370",
    "registrationFiled": "2019-06-25",
    "priceBandLow": 17000,
+   "priceBandHigh": 19000,
    "shares": 4061847,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20190722000076",
-   "docMissing": true
+   "bandRceptNo": "20190722000076"
   },
   {
    "corpCode": "01211232",
@@ -49362,12 +49330,12 @@
    "rceptNo": "20190626000211",
    "registrationFiled": "2019-06-26",
    "priceBandLow": 28400,
+   "priceBandHigh": 34500,
    "shares": 2000000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190723000071",
-   "docMissing": true
+   "bandRceptNo": "20190723000071"
   },
   {
    "corpCode": "00828761",
@@ -49375,13 +49343,13 @@
    "rceptNo": "20190701000187",
    "registrationFiled": "2019-07-01",
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 1000000,
    "underwriters": [
     "한국투자증권",
     "DB금융투자"
    ],
-   "bandRceptNo": "20190725000036",
-   "docMissing": true
+   "bandRceptNo": "20190725000036"
   },
   {
    "corpCode": "00602279",
@@ -49402,12 +49370,12 @@
    "rceptNo": "20190705000321",
    "registrationFiled": "2019-07-05",
    "priceBandLow": 4300,
+   "priceBandHigh": 4900,
    "shares": 2000000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190801000089",
-   "docMissing": true
+   "bandRceptNo": "20190801000089"
   },
   {
    "corpCode": "01390399",
@@ -49419,8 +49387,7 @@
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20190805000085",
-   "docMissing": true
+   "bandRceptNo": "20190805000085"
   },
   {
    "corpCode": "00770312",
@@ -49428,12 +49395,12 @@
    "rceptNo": "20190710000377",
    "registrationFiled": "2019-07-10",
    "priceBandLow": 3400,
+   "priceBandHigh": 4000,
    "shares": 2600000,
    "underwriters": [
     "유진증권"
    ],
-   "bandRceptNo": "20190805000097",
-   "docMissing": true
+   "bandRceptNo": "20190805000097"
   },
   {
    "corpCode": "01136001",
@@ -49441,12 +49408,12 @@
    "rceptNo": "20190710000394",
    "registrationFiled": "2019-07-10",
    "priceBandLow": 18000,
+   "priceBandHigh": 22000,
    "shares": 456000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20190806000210",
-   "docMissing": true
+   "bandRceptNo": "20190806000210"
   },
   {
    "corpCode": "01219155",
@@ -49454,12 +49421,12 @@
    "rceptNo": "20190716000148",
    "registrationFiled": "2019-07-16",
    "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 1550000,
    "underwriters": [
     "키움증권"
    ],
-   "bandRceptNo": "20190809000196",
-   "docMissing": true
+   "bandRceptNo": "20190809000196"
   },
   {
    "corpCode": "01390876",
@@ -49480,12 +49447,12 @@
    "rceptNo": "20190730000104",
    "registrationFiled": "2019-07-30",
    "priceBandLow": 13300,
+   "priceBandHigh": 15100,
    "shares": 700000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190826000182",
-   "docMissing": true
+   "bandRceptNo": "20190826000182"
   },
   {
    "corpCode": "01327092",
@@ -49493,12 +49460,12 @@
    "rceptNo": "20190806000153",
    "registrationFiled": "2019-08-06",
    "priceBandLow": 8000,
+   "priceBandHigh": 10500,
    "shares": 1600000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20190903000122",
-   "docMissing": true
+   "bandRceptNo": "20190903000122"
   },
   {
    "corpCode": "01359815",
@@ -49511,8 +49478,7 @@
     "SK증권",
     "상상인증권"
    ],
-   "bandRceptNo": "20190903000143",
-   "docMissing": true
+   "bandRceptNo": "20190903000143"
   },
   {
    "corpCode": "01070149",
@@ -49520,13 +49486,13 @@
    "rceptNo": "20190808000274",
    "registrationFiled": "2019-08-08",
    "priceBandLow": 37000,
+   "priceBandHigh": 45000,
    "shares": 800000,
    "underwriters": [
     "미래에셋대우",
     "키움증권"
    ],
-   "bandRceptNo": "20190904000188",
-   "docMissing": true
+   "bandRceptNo": "20190904000188"
   },
   {
    "corpCode": "01393299",
@@ -49551,8 +49517,7 @@
    "underwriters": [
     "유진증권"
    ],
-   "bandRceptNo": "20190920000023",
-   "docMissing": true
+   "bandRceptNo": "20190920000023"
   },
   {
    "corpCode": "01394669",
@@ -49573,12 +49538,12 @@
    "rceptNo": "20190829000885",
    "registrationFiled": "2019-08-29",
    "priceBandLow": 9400,
+   "priceBandHigh": 11300,
    "shares": 4500000,
    "underwriters": [
     "하나금융투자"
    ],
-   "bandRceptNo": "20190927000461",
-   "docMissing": true
+   "bandRceptNo": "20190927000461"
   },
   {
    "corpCode": "00595182",
@@ -49591,8 +49556,7 @@
     "NH투자증권",
     "케이비증권"
    ],
-   "bandRceptNo": "20191004000366",
-   "docMissing": true
+   "bandRceptNo": "20191004000366"
   },
   {
    "corpCode": "00986898",
@@ -49600,12 +49564,12 @@
    "rceptNo": "20190905000377",
    "registrationFiled": "2019-09-05",
    "priceBandLow": 11000,
+   "priceBandHigh": 14000,
    "shares": 1811250,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20191007000183",
-   "docMissing": true
+   "bandRceptNo": "20191007000183"
   },
   {
    "corpCode": "01398151",
@@ -49617,8 +49581,7 @@
    "underwriters": [
     "교보증권"
    ],
-   "bandRceptNo": "20191011000128",
-   "docMissing": true
+   "bandRceptNo": "20191011000128"
   },
   {
    "corpCode": "00964595",
@@ -49626,12 +49589,12 @@
    "rceptNo": "20190910000596",
    "registrationFiled": "2019-09-10",
    "priceBandLow": 8200,
+   "priceBandHigh": 10300,
    "shares": 1110000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20191011000195",
-   "docMissing": true
+   "bandRceptNo": "20191011000195"
   },
   {
    "corpCode": "00769158",
@@ -49639,12 +49602,12 @@
    "rceptNo": "20190916001129",
    "registrationFiled": "2019-09-16",
    "priceBandLow": 8400,
+   "priceBandHigh": 11000,
    "shares": 875472,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20191015000134",
-   "docMissing": true
+   "bandRceptNo": "20191015000134"
   },
   {
    "corpCode": "01190124",
@@ -49669,8 +49632,7 @@
    "underwriters": [
     "신한금융투자"
    ],
-   "bandRceptNo": "20191017000015",
-   "docMissing": true
+   "bandRceptNo": "20191017000015"
   },
   {
    "corpCode": "01267222",
@@ -49678,12 +49640,12 @@
    "rceptNo": "20190919000148",
    "registrationFiled": "2019-09-19",
    "priceBandLow": 7000,
+   "priceBandHigh": 9000,
    "shares": 910000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20191017000133",
-   "docMissing": true
+   "bandRceptNo": "20191017000133"
   },
   {
    "corpCode": "01395279",
@@ -49703,9 +49665,10 @@
    "name": "지누스",
    "rceptNo": "20190920000302",
    "registrationFiled": "2019-09-20",
+   "priceBandLow": 80000,
+   "priceBandHigh": 90000,
    "underwriters": [],
-   "bandRceptNo": "20191018000352",
-   "docMissing": true
+   "bandRceptNo": "20191018000352"
   },
   {
    "corpCode": "01309388",
@@ -49713,25 +49676,25 @@
    "rceptNo": "20190920000361",
    "registrationFiled": "2019-09-20",
    "priceBandLow": 10550,
+   "priceBandHigh": 12050,
    "shares": 1125000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20191021000122",
-   "docMissing": true
+   "bandRceptNo": "20191021000122"
   },
   {
    "corpCode": "00367844",
    "name": "자이에스앤디",
    "rceptNo": "20190924000696",
    "registrationFiled": "2019-09-24",
-   "priceBandLow": 9520,
+   "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 12000000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20191024000167",
-   "docMissing": true
+   "bandRceptNo": "20191024000167"
   },
   {
    "corpCode": "01396676",
@@ -49752,12 +49715,12 @@
    "rceptNo": "20190930000148",
    "registrationFiled": "2019-09-30",
    "priceBandLow": 23000,
+   "priceBandHigh": 26000,
    "shares": 5050000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20191029000233",
-   "docMissing": true
+   "bandRceptNo": "20191029000233"
   },
   {
    "corpCode": "01222867",
@@ -49765,22 +49728,23 @@
    "rceptNo": "20191001000168",
    "registrationFiled": "2019-10-01",
    "priceBandLow": 36000,
+   "priceBandHigh": 48000,
    "shares": 1200000,
    "underwriters": [
     "한국투자증권",
     "DB금융투자"
    ],
-   "bandRceptNo": "20191104000265",
-   "docMissing": true
+   "bandRceptNo": "20191104000265"
   },
   {
    "corpCode": "01058101",
    "name": "라파스",
    "rceptNo": "20191001000512",
    "registrationFiled": "2019-10-02",
+   "priceBandLow": 24000,
+   "priceBandHigh": 29000,
    "underwriters": [],
-   "bandRceptNo": "20191030000168",
-   "docMissing": true
+   "bandRceptNo": "20191030000168"
   },
   {
    "corpCode": "00540340",
@@ -49788,14 +49752,14 @@
    "rceptNo": "20191002000299",
    "registrationFiled": "2019-10-02",
    "priceBandLow": 24000,
+   "priceBandHigh": 27200,
    "shares": 2545490,
    "underwriters": [
     "NH투자증권",
     "신한금융투자",
     "삼성증권"
    ],
-   "bandRceptNo": "20191120000493",
-   "docMissing": true
+   "bandRceptNo": "20191120000493"
   },
   {
    "corpCode": "01222432",
@@ -49803,13 +49767,13 @@
    "rceptNo": "20191002000372",
    "registrationFiled": "2019-10-02",
    "priceBandLow": 32000,
+   "priceBandHigh": 38600,
    "shares": 820000,
    "underwriters": [
     "NH투자증권",
     "아이비케이투자증권"
    ],
-   "bandRceptNo": "20191105000198",
-   "docMissing": true
+   "bandRceptNo": "20191105000198"
   },
   {
    "corpCode": "01335930",
@@ -49817,13 +49781,13 @@
    "rceptNo": "20191002000487",
    "registrationFiled": "2019-10-02",
    "priceBandLow": 16000,
+   "priceBandHigh": 20000,
    "shares": 2500000,
    "underwriters": [
     "키움증권",
     "삼성증권"
    ],
-   "bandRceptNo": "20191108000165",
-   "docMissing": true
+   "bandRceptNo": "20191108000165"
   },
   {
    "corpCode": "00304915",
@@ -49831,12 +49795,12 @@
    "rceptNo": "20191010000173",
    "registrationFiled": "2019-10-10",
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 1600000,
    "underwriters": [
     "신영증권"
    ],
-   "bandRceptNo": "20191107000229",
-   "docMissing": true
+   "bandRceptNo": "20191107000229"
   },
   {
    "corpCode": "01199550",
@@ -49844,6 +49808,7 @@
    "rceptNo": "20191010000273",
    "registrationFiled": "2019-10-10",
    "priceBandLow": 24000,
+   "priceBandHigh": 28000,
    "shares": 4000000,
    "underwriters": [
     "한국투자증권",
@@ -49852,8 +49817,7 @@
     "하이투자증권",
     "유안타증권"
    ],
-   "bandRceptNo": "20191106000364",
-   "docMissing": true
+   "bandRceptNo": "20191106000364"
   },
   {
    "corpCode": "00765462",
@@ -49861,13 +49825,13 @@
    "rceptNo": "20191011000455",
    "registrationFiled": "2019-10-11",
    "priceBandLow": 7400,
+   "priceBandHigh": 8400,
    "shares": 2380000,
    "underwriters": [
     "한국투자증권",
     "케이비증권"
    ],
-   "bandRceptNo": "20191107000126",
-   "docMissing": true
+   "bandRceptNo": "20191107000126"
   },
   {
    "corpCode": "00486875",
@@ -49875,12 +49839,12 @@
    "rceptNo": "20191014000182",
    "registrationFiled": "2019-10-14",
    "priceBandLow": 3800,
+   "priceBandHigh": 4200,
    "shares": 3600000,
    "underwriters": [
     "미래에셋대우"
    ],
-   "bandRceptNo": "20191108000063",
-   "docMissing": true
+   "bandRceptNo": "20191108000063"
   },
   {
    "corpCode": "01189438",
@@ -49888,21 +49852,22 @@
    "rceptNo": "20191014000304",
    "registrationFiled": "2019-10-14",
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 500000,
    "underwriters": [
     "대신증권"
    ],
-   "bandRceptNo": "20191113000356",
-   "docMissing": true
+   "bandRceptNo": "20191113000356"
   },
   {
    "corpCode": "00450010",
    "name": "씨티알모빌리티",
    "rceptNo": "20191015000196",
    "registrationFiled": "2019-10-15",
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000,
    "underwriters": [],
-   "bandRceptNo": "20191112000115",
-   "docMissing": true
+   "bandRceptNo": "20191112000115"
   },
   {
    "corpCode": "01408999",
@@ -49914,8 +49879,7 @@
    "underwriters": [
     "유안타증권"
    ],
-   "bandRceptNo": "20191115000310",
-   "docMissing": true
+   "bandRceptNo": "20191115000310"
   },
   {
    "corpCode": "00562245",
@@ -49923,13 +49887,13 @@
    "rceptNo": "20191025000280",
    "registrationFiled": "2019-10-25",
    "priceBandLow": 3700,
+   "priceBandHigh": 4500,
    "shares": 5000000,
    "underwriters": [
     "아이비케이투자증권",
     "BNK투자증권"
    ],
-   "bandRceptNo": "20191125000230",
-   "docMissing": true
+   "bandRceptNo": "20191125000230"
   },
   {
    "corpCode": "01405585",
@@ -49945,7 +49909,8 @@
    "name": "파라택시스코리아",
    "rceptNo": "20191030000449",
    "registrationFiled": "2019-10-30",
-   "priceBandLow": 1705,
+   "priceBandLow": 70000,
+   "priceBandHigh": 80000,
    "shares": 13700000,
    "underwriters": [
     "대신증권",
@@ -49954,8 +49919,7 @@
     "케이비증권",
     "엘에스증권"
    ],
-   "bandRceptNo": "20191211000331",
-   "docMissing": true
+   "bandRceptNo": "20191211000331"
   },
   {
    "corpCode": "01275665",
@@ -49975,28 +49939,28 @@
    "name": "제이엘케이",
    "rceptNo": "20191104000313",
    "registrationFiled": "2019-11-04",
-   "priceBandLow": 9560,
+   "priceBandLow": 11000,
+   "priceBandHigh": 14500,
    "shares": 5133698,
    "underwriters": [
     "한국투자증권",
     "키움증권"
    ],
-   "bandRceptNo": "20191129001523",
-   "docMissing": true
+   "bandRceptNo": "20191129001523"
   },
   {
    "corpCode": "01336373",
    "name": "메드팩토",
    "rceptNo": "20191107000319",
    "registrationFiled": "2019-11-07",
-   "priceBandLow": 6530,
+   "priceBandLow": 34000,
+   "priceBandHigh": 43000,
    "shares": 12500000,
    "underwriters": [
     "삼성증권",
     "한양증권"
    ],
-   "bandRceptNo": "20191209000245",
-   "docMissing": true
+   "bandRceptNo": "20191209000245"
   },
   {
    "corpCode": "01344336",
@@ -50004,6 +49968,7 @@
    "rceptNo": "20191107000352",
    "registrationFiled": "2019-11-07",
    "priceBandLow": 15000,
+   "priceBandHigh": 19000,
    "shares": 1600000,
    "underwriters": [
     "상상인증권",
@@ -50011,8 +49976,7 @@
     "SK증권",
     "한양증권"
    ],
-   "bandRceptNo": "20191206000108",
-   "docMissing": true
+   "bandRceptNo": "20191206000108"
   },
   {
    "corpCode": "01407909",
@@ -50037,8 +50001,7 @@
    "underwriters": [
     "유안타증권"
    ],
-   "bandRceptNo": "20191206000309",
-   "docMissing": true
+   "bandRceptNo": "20191206000309"
   },
   {
    "corpCode": "01414370",
@@ -50059,8 +50022,7 @@
    "rceptNo": "20191114000791",
    "registrationFiled": "2019-11-14",
    "underwriters": [],
-   "bandRceptNo": "20191211000038",
-   "docMissing": true
+   "bandRceptNo": "20191211000038"
   },
   {
    "corpCode": "01416572",
@@ -50072,8 +50034,7 @@
    "underwriters": [
     "한화투자증권"
    ],
-   "bandRceptNo": "20191213000135",
-   "docMissing": true
+   "bandRceptNo": "20191213000135"
   },
   {
    "corpCode": "01343665",
@@ -50081,6 +50042,7 @@
    "rceptNo": "20191118000160",
    "registrationFiled": "2019-11-18",
    "priceBandLow": 10500,
+   "priceBandHigh": 13000,
    "shares": 700000,
    "underwriters": [
     "교보증권",
@@ -50088,22 +50050,21 @@
     "NH투자증권",
     "유진증권"
    ],
-   "bandRceptNo": "20191211000158",
-   "docMissing": true
+   "bandRceptNo": "20191211000158"
   },
   {
    "corpCode": "01071041",
    "name": "CJ 바이오사이언스",
    "rceptNo": "20191121000152",
    "registrationFiled": "2019-11-21",
-   "priceBandLow": 20100,
+   "priceBandLow": 63000,
+   "priceBandHigh": 78000,
    "shares": 3233830,
    "underwriters": [
     "NH투자증권",
     "한국투자증권"
    ],
-   "bandRceptNo": "20191216000195",
-   "docMissing": true
+   "bandRceptNo": "20191216000195"
   },
   {
    "corpCode": "00374738",
@@ -50150,12 +50111,12 @@
    "rceptNo": "20200107000410",
    "registrationFiled": "2020-01-07",
    "priceBandLow": 2700,
+   "priceBandHigh": 3100,
    "shares": 3500000,
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20200207000124",
-   "docMissing": true
+   "bandRceptNo": "20200207000124"
   },
   {
    "corpCode": "00447575",
@@ -50163,13 +50124,13 @@
    "rceptNo": "20200113000455",
    "registrationFiled": "2020-01-13",
    "priceBandLow": 8500,
+   "priceBandHigh": 10500,
    "shares": 11000000,
    "underwriters": [
     "신한금융투자",
     "유진증권"
    ],
-   "bandRceptNo": "20200221001043",
-   "docMissing": true
+   "bandRceptNo": "20200221001043"
   },
   {
    "corpCode": "01011395",
@@ -50177,13 +50138,13 @@
    "rceptNo": "20200117000626",
    "registrationFiled": "2020-01-17",
    "priceBandLow": 6200,
+   "priceBandHigh": 7200,
    "shares": 4100000,
    "underwriters": [
     "현대차증권",
     "미래에셋대우"
    ],
-   "bandRceptNo": "20200218000942",
-   "docMissing": true
+   "bandRceptNo": "20200218000942"
   },
   {
    "corpCode": "01158553",
@@ -50191,12 +50152,12 @@
    "rceptNo": "20200122000558",
    "registrationFiled": "2020-01-22",
    "priceBandLow": 13000,
+   "priceBandHigh": 15000,
    "shares": 1572330,
    "underwriters": [
     "NH투자증권"
    ],
-   "bandRceptNo": "20200219001065",
-   "docMissing": true
+   "bandRceptNo": "20200219001065"
   },
   {
    "corpCode": "00488402",
@@ -50204,12 +50165,12 @@
    "rceptNo": "20200129000073",
    "registrationFiled": "2020-01-29",
    "priceBandLow": 6500,
+   "priceBandHigh": 7500,
    "shares": 2000000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20200225001767",
-   "docMissing": true
+   "bandRceptNo": "20200225001767"
   },
   {
    "corpCode": "00862853",
@@ -50217,12 +50178,12 @@
    "rceptNo": "20200131000355",
    "registrationFiled": "2020-01-31",
    "priceBandLow": 6800,
+   "priceBandHigh": 7700,
    "shares": 3689320,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20200227004233",
-   "docMissing": true
+   "bandRceptNo": "20200227004233"
   },
   {
    "corpCode": "00920555",
@@ -58077,6 +58038,14 @@
   {
    "corpCode": "00631837",
    "name": "안트로젠",
+   "rceptNo": "20160129000145",
+   "filed": "2016-01-29",
+   "institutionalCompetition": 531.1,
+   "lockupRatio": 0.306
+  },
+  {
+   "corpCode": "00631837",
+   "name": "안트로젠",
    "rceptNo": "20160205000007",
    "filed": "2016-02-05",
    "retailCompetition": 316.337984375
@@ -58091,8 +58060,21 @@
   {
    "corpCode": "00874803",
    "name": "AP위성",
+   "rceptNo": "20160218000285",
+   "filed": "2016-02-18"
+  },
+  {
+   "corpCode": "00874803",
+   "name": "AP위성",
    "rceptNo": "20160229000737",
    "filed": "2016-02-29"
+  },
+  {
+   "corpCode": "01042650",
+   "name": "큐리언트",
+   "rceptNo": "20160217000146",
+   "filed": "2016-02-17",
+   "institutionalCompetition": 709.15
   },
   {
    "corpCode": "01042650",
@@ -58110,9 +58092,22 @@
   {
    "corpCode": "01110076",
    "name": "비유테크놀러지",
+   "rceptNo": "20160218000067",
+   "filed": "2016-02-18"
+  },
+  {
+   "corpCode": "01110076",
+   "name": "비유테크놀러지",
    "rceptNo": "20160225000113",
    "filed": "2016-02-25",
    "retailCompetition": 23.768914285714285
+  },
+  {
+   "corpCode": "00962922",
+   "name": "팬젠",
+   "rceptNo": "20160226001239",
+   "filed": "2016-02-26",
+   "institutionalCompetition": 614.46
   },
   {
    "corpCode": "00962922",
@@ -58123,14 +58118,35 @@
   {
    "corpCode": "00109806",
    "name": "삼일씨엔에스",
+   "rceptNo": "20160318000673",
+   "filed": "2016-03-18",
+   "institutionalCompetition": 85.25
+  },
+  {
+   "corpCode": "00109806",
+   "name": "삼일씨엔에스",
    "rceptNo": "20160324000530",
    "filed": "2016-03-24"
   },
   {
    "corpCode": "00899459",
    "name": "레이언스",
+   "rceptNo": "20160329001031",
+   "filed": "2016-03-29",
+   "institutionalCompetition": 430.31
+  },
+  {
+   "corpCode": "00899459",
+   "name": "레이언스",
    "rceptNo": "20160405000946",
    "filed": "2016-04-05"
+  },
+  {
+   "corpCode": "00993931",
+   "name": "동양파일",
+   "rceptNo": "20160325000942",
+   "filed": "2016-03-25",
+   "institutionalCompetition": 12.56
   },
   {
    "corpCode": "00993931",
@@ -58142,14 +58158,35 @@
   {
    "corpCode": "00914040",
    "name": "씨엠에스에듀",
+   "rceptNo": "20160328000298",
+   "filed": "2016-03-28",
+   "institutionalCompetition": 302.17
+  },
+  {
+   "corpCode": "00914040",
+   "name": "씨엠에스에듀",
    "rceptNo": "20160404001077",
    "filed": "2016-04-04"
   },
   {
    "corpCode": "00428321",
    "name": "해태제과식품",
+   "rceptNo": "20160426000421",
+   "filed": "2016-04-26",
+   "institutionalCompetition": 342.99
+  },
+  {
+   "corpCode": "00428321",
+   "name": "해태제과식품",
    "rceptNo": "20160503000761",
    "filed": "2016-05-03"
+  },
+  {
+   "corpCode": "00365989",
+   "name": "모나용평",
+   "rceptNo": "20160513004219",
+   "filed": "2016-05-13",
+   "institutionalCompetition": 28.1
   },
   {
    "corpCode": "00365989",
@@ -58167,8 +58204,22 @@
   {
    "corpCode": "01010642",
    "name": "지씨셀",
+   "rceptNo": "20160613000043",
+   "filed": "2016-06-13",
+   "institutionalCompetition": 733.72
+  },
+  {
+   "corpCode": "01010642",
+   "name": "지씨셀",
    "rceptNo": "20160622000030",
    "filed": "2016-06-22"
+  },
+  {
+   "corpCode": "01032413",
+   "name": "해성디에스",
+   "rceptNo": "20160614000284",
+   "filed": "2016-06-14",
+   "institutionalCompetition": 188.69
   },
   {
    "corpCode": "01032413",
@@ -58180,8 +58231,22 @@
   {
    "corpCode": "00915508",
    "name": "스퀘어텍",
+   "rceptNo": "20160610000144",
+   "filed": "2016-06-10",
+   "institutionalCompetition": 570.26
+  },
+  {
+   "corpCode": "00915508",
+   "name": "스퀘어텍",
    "rceptNo": "20160620000125",
    "filed": "2016-06-20"
+  },
+  {
+   "corpCode": "00525864",
+   "name": "피앤씨테크",
+   "rceptNo": "20160620000297",
+   "filed": "2016-06-20",
+   "institutionalCompetition": 306.39
   },
   {
    "corpCode": "00525864",
@@ -58192,8 +58257,22 @@
   {
    "corpCode": "00404701",
    "name": "한국자산신탁",
+   "rceptNo": "20160629000158",
+   "filed": "2016-06-29",
+   "institutionalCompetition": 149.83
+  },
+  {
+   "corpCode": "00404701",
+   "name": "한국자산신탁",
    "rceptNo": "20160706000060",
    "filed": "2016-07-06"
+  },
+  {
+   "corpCode": "00300557",
+   "name": "위니아",
+   "rceptNo": "20160630000695",
+   "filed": "2016-06-30",
+   "institutionalCompetition": 76.75
   },
   {
    "corpCode": "00300557",
@@ -58210,8 +58289,22 @@
   {
    "corpCode": "00659684",
    "name": "장원테크",
+   "rceptNo": "20160706000109",
+   "filed": "2016-07-06",
+   "institutionalCompetition": 216.32
+  },
+  {
+   "corpCode": "00659684",
+   "name": "장원테크",
    "rceptNo": "20160712000052",
    "filed": "2016-07-12"
+  },
+  {
+   "corpCode": "00615723",
+   "name": "MSDI",
+   "rceptNo": "20160708000068",
+   "filed": "2016-07-08",
+   "institutionalCompetition": 397.4
   },
   {
    "corpCode": "00615723",
@@ -58222,8 +58315,22 @@
   {
    "corpCode": "01084364",
    "name": "다산디엠씨",
+   "rceptNo": "20160718000119",
+   "filed": "2016-07-18",
+   "institutionalCompetition": 475.6
+  },
+  {
+   "corpCode": "01084364",
+   "name": "다산디엠씨",
    "rceptNo": "20160725000001",
    "filed": "2016-07-25"
+  },
+  {
+   "corpCode": "00334624",
+   "name": "팍스넷",
+   "rceptNo": "20160714000302",
+   "filed": "2016-07-14",
+   "institutionalCompetition": 753.07
   },
   {
    "corpCode": "00334624",
@@ -58234,8 +58341,22 @@
   {
    "corpCode": "00119672",
    "name": "두올",
+   "rceptNo": "20160715000243",
+   "filed": "2016-07-15",
+   "institutionalCompetition": 71.69
+  },
+  {
+   "corpCode": "00119672",
+   "name": "두올",
    "rceptNo": "20160722000457",
    "filed": "2016-07-22"
+  },
+  {
+   "corpCode": "01029394",
+   "name": "에코마케팅",
+   "rceptNo": "20160721000223",
+   "filed": "2016-07-21",
+   "institutionalCompetition": 941.86
   },
   {
    "corpCode": "01029394",
@@ -58253,9 +58374,22 @@
   {
    "corpCode": "01165155",
    "name": "모비스",
+   "rceptNo": "20160825000212",
+   "filed": "2016-08-25"
+  },
+  {
+   "corpCode": "01165155",
+   "name": "모비스",
    "rceptNo": "20160913000001",
    "filed": "2016-09-13",
    "retailCompetition": 0.7346975
+  },
+  {
+   "corpCode": "00531865",
+   "name": "유니테크노",
+   "rceptNo": "20160902000082",
+   "filed": "2016-09-02",
+   "institutionalCompetition": 233.84
   },
   {
    "corpCode": "00531865",
@@ -58266,8 +58400,22 @@
   {
    "corpCode": "01093007",
    "name": "LS에코에너지",
+   "rceptNo": "20160907000308",
+   "filed": "2016-09-07",
+   "institutionalCompetition": 30.57
+  },
+  {
+   "corpCode": "01093007",
+   "name": "LS에코에너지",
    "rceptNo": "20160919000358",
    "filed": "2016-09-19"
+  },
+  {
+   "corpCode": "01166109",
+   "name": "예선테크",
+   "rceptNo": "20160912000289",
+   "filed": "2016-09-12",
+   "institutionalCompetition": 4.14
   },
   {
    "corpCode": "01166109",
@@ -58279,8 +58427,22 @@
   {
    "corpCode": "00965813",
    "name": "미투온",
+   "rceptNo": "20160923000059",
+   "filed": "2016-09-23",
+   "institutionalCompetition": 73.1
+  },
+  {
+   "corpCode": "00965813",
+   "name": "미투온",
    "rceptNo": "20161012000031",
    "filed": "2016-10-12"
+  },
+  {
+   "corpCode": "00664181",
+   "name": "인텔리안테크",
+   "rceptNo": "20161004000138",
+   "filed": "2016-10-04",
+   "institutionalCompetition": 319
   },
   {
    "corpCode": "00664181",
@@ -58291,8 +58453,22 @@
   {
    "corpCode": "00577016",
    "name": "수산아이앤티",
+   "rceptNo": "20160928000069",
+   "filed": "2016-09-28",
+   "institutionalCompetition": 157.55
+  },
+  {
+   "corpCode": "00577016",
+   "name": "수산아이앤티",
    "rceptNo": "20161007000133",
    "filed": "2016-10-07"
+  },
+  {
+   "corpCode": "00942131",
+   "name": "앤디포스",
+   "rceptNo": "20160929000450",
+   "filed": "2016-09-29",
+   "institutionalCompetition": 406.09
   },
   {
    "corpCode": "00942131",
@@ -58303,8 +58479,22 @@
   {
    "corpCode": "00527464",
    "name": "에이치시티",
+   "rceptNo": "20161004000314",
+   "filed": "2016-10-04",
+   "institutionalCompetition": 95.67
+  },
+  {
+   "corpCode": "00527464",
+   "name": "에이치시티",
    "rceptNo": "20161011000158",
    "filed": "2016-10-11"
+  },
+  {
+   "corpCode": "00763473",
+   "name": "코스메카코리아",
+   "rceptNo": "20161014000118",
+   "filed": "2016-10-14",
+   "institutionalCompetition": 573
   },
   {
    "corpCode": "00763473",
@@ -58315,8 +58505,23 @@
   {
    "corpCode": "00225706",
    "name": "JW생명과학",
+   "rceptNo": "20161014000291",
+   "filed": "2016-10-14",
+   "institutionalCompetition": 224.57
+  },
+  {
+   "corpCode": "00225706",
+   "name": "JW생명과학",
    "rceptNo": "20161024000228",
    "filed": "2016-10-24"
+  },
+  {
+   "corpCode": "01170962",
+   "name": "GRT",
+   "rceptNo": "20161014000007",
+   "filed": "2016-10-14",
+   "institutionalCompetition": 140.75,
+   "lockupRatio": 0.0432
   },
   {
    "corpCode": "01170962",
@@ -58327,8 +58532,22 @@
   {
    "corpCode": "01011438",
    "name": "에이치엘사이언스",
+   "rceptNo": "20161017000400",
+   "filed": "2016-10-17",
+   "institutionalCompetition": 274.19
+  },
+  {
+   "corpCode": "01011438",
+   "name": "에이치엘사이언스",
    "rceptNo": "20161025000135",
    "filed": "2016-10-25"
+  },
+  {
+   "corpCode": "00819073",
+   "name": "인크로스",
+   "rceptNo": "20161018000158",
+   "filed": "2016-10-18",
+   "institutionalCompetition": 492.1
   },
   {
    "corpCode": "00819073",
@@ -58339,8 +58558,21 @@
   {
    "corpCode": "01073678",
    "name": "얼라인드",
+   "rceptNo": "20161025000031",
+   "filed": "2016-10-25",
+   "institutionalCompetition": 190.16
+  },
+  {
+   "corpCode": "01073678",
+   "name": "얼라인드",
    "rceptNo": "20161101000166",
    "filed": "2016-11-01"
+  },
+  {
+   "corpCode": "01169267",
+   "name": "세화피앤씨",
+   "rceptNo": "20161021000031",
+   "filed": "2016-10-21"
   },
   {
    "corpCode": "01169267",
@@ -58352,8 +58584,22 @@
   {
    "corpCode": "00957735",
    "name": "클리오",
+   "rceptNo": "20161027000358",
+   "filed": "2016-10-27",
+   "institutionalCompetition": 153.08
+  },
+  {
+   "corpCode": "00957735",
+   "name": "클리오",
    "rceptNo": "20161104000313",
    "filed": "2016-11-04"
+  },
+  {
+   "corpCode": "00877059",
+   "name": "삼성바이오로직스",
+   "rceptNo": "20161028000330",
+   "filed": "2016-10-28",
+   "institutionalCompetition": 295.63
   },
   {
    "corpCode": "00877059",
@@ -58364,8 +58610,22 @@
   {
    "corpCode": "01032486",
    "name": "두산밥캣",
+   "rceptNo": "20161107000001",
+   "filed": "2016-11-07",
+   "institutionalCompetition": 9.81
+  },
+  {
+   "corpCode": "01032486",
+   "name": "두산밥캣",
    "rceptNo": "20161114000500",
    "filed": "2016-11-14"
+  },
+  {
+   "corpCode": "00119140",
+   "name": "핸즈코퍼레이션",
+   "rceptNo": "20161118000004",
+   "filed": "2016-11-18",
+   "institutionalCompetition": 57.64
   },
   {
    "corpCode": "00119140",
@@ -58376,8 +58636,23 @@
   {
    "corpCode": "00793155",
    "name": "폴라리스AI핸디",
+   "rceptNo": "20161111000297",
+   "filed": "2016-11-11",
+   "institutionalCompetition": 262.22
+  },
+  {
+   "corpCode": "00793155",
+   "name": "폴라리스AI핸디",
    "rceptNo": "20161121000177",
    "filed": "2016-11-21"
+  },
+  {
+   "corpCode": "00521390",
+   "name": "뉴파워프라즈마",
+   "rceptNo": "20161118000321",
+   "filed": "2016-11-18",
+   "institutionalCompetition": 501.2,
+   "lockupRatio": 0.078
   },
   {
    "corpCode": "00521390",
@@ -58389,14 +58664,35 @@
   {
    "corpCode": "01113754",
    "name": "티이엠씨씨엔에스",
+   "rceptNo": "20161118000255",
+   "filed": "2016-11-18",
+   "institutionalCompetition": 617.92
+  },
+  {
+   "corpCode": "01113754",
+   "name": "티이엠씨씨엔에스",
    "rceptNo": "20161125000425",
    "filed": "2016-11-25"
   },
   {
    "corpCode": "00808086",
    "name": "HLB펩",
+   "rceptNo": "20161125000362",
+   "filed": "2016-11-25",
+   "institutionalCompetition": 93.9
+  },
+  {
+   "corpCode": "00808086",
+   "name": "HLB펩",
    "rceptNo": "20161202000089",
    "filed": "2016-12-02"
+  },
+  {
+   "corpCode": "01174038",
+   "name": "자비스",
+   "rceptNo": "20161121000122",
+   "filed": "2016-11-21",
+   "institutionalCompetition": 15.56
   },
   {
    "corpCode": "01174038",
@@ -58420,8 +58716,22 @@
   {
    "corpCode": "00918222",
    "name": "엘앤케이바이오",
+   "rceptNo": "20161118000152",
+   "filed": "2016-11-18",
+   "institutionalCompetition": 220.1
+  },
+  {
+   "corpCode": "00918222",
+   "name": "엘앤케이바이오",
    "rceptNo": "20161125000415",
    "filed": "2016-11-25"
+  },
+  {
+   "corpCode": "00919966",
+   "name": "신라젠",
+   "rceptNo": "20161125000423",
+   "filed": "2016-11-25",
+   "institutionalCompetition": 74.98
   },
   {
    "corpCode": "00919966",
@@ -58439,8 +58749,21 @@
   {
    "corpCode": "00654175",
    "name": "피엠티",
+   "rceptNo": "20161130000800",
+   "filed": "2016-11-30",
+   "institutionalCompetition": 124.3
+  },
+  {
+   "corpCode": "00654175",
+   "name": "피엠티",
    "rceptNo": "20161207000113",
    "filed": "2016-12-07"
+  },
+  {
+   "corpCode": "00874195",
+   "name": "코썬바이오",
+   "rceptNo": "20161129000624",
+   "filed": "2016-11-29"
   },
   {
    "corpCode": "00874195",
@@ -58451,8 +58774,22 @@
   {
    "corpCode": "00778235",
    "name": "TS인베스트먼트",
+   "rceptNo": "20161206000133",
+   "filed": "2016-12-06",
+   "institutionalCompetition": 30.87
+  },
+  {
+   "corpCode": "00778235",
+   "name": "TS인베스트먼트",
    "rceptNo": "20161214000080",
    "filed": "2016-12-14"
+  },
+  {
+   "corpCode": "01109715",
+   "name": "DSC인베스트먼트",
+   "rceptNo": "20161207000339",
+   "filed": "2016-12-07",
+   "institutionalCompetition": 11.2
   },
   {
    "corpCode": "01109715",
@@ -58464,14 +58801,35 @@
   {
    "corpCode": "00927558",
    "name": "유바이오로직스",
+   "rceptNo": "20170112000088",
+   "filed": "2017-01-12",
+   "institutionalCompetition": 31.09
+  },
+  {
+   "corpCode": "00927558",
+   "name": "유바이오로직스",
    "rceptNo": "20170119000119",
    "filed": "2017-01-19"
   },
   {
    "corpCode": "01113949",
    "name": "퓨전",
+   "rceptNo": "20161209000103",
+   "filed": "2016-12-09",
+   "institutionalCompetition": 345.36
+  },
+  {
+   "corpCode": "01113949",
+   "name": "퓨전",
    "rceptNo": "20161216000063",
    "filed": "2016-12-16"
+  },
+  {
+   "corpCode": "01157235",
+   "name": "아스타",
+   "rceptNo": "20170308000202",
+   "filed": "2017-03-08",
+   "institutionalCompetition": 18.4
   },
   {
    "corpCode": "01157235",
@@ -58483,6 +58841,13 @@
   {
    "corpCode": "01179617",
    "name": "한국비엔씨",
+   "rceptNo": "20161216000021",
+   "filed": "2016-12-16",
+   "institutionalCompetition": 1.94
+  },
+  {
+   "corpCode": "01179617",
+   "name": "한국비엔씨",
    "rceptNo": "20161223000473",
    "filed": "2016-12-23",
    "retailCompetition": 0.33989615384615385
@@ -58490,8 +58855,21 @@
   {
    "corpCode": "00599285",
    "name": "서플러스글로벌",
+   "rceptNo": "20170116000300",
+   "filed": "2017-01-16"
+  },
+  {
+   "corpCode": "00599285",
+   "name": "서플러스글로벌",
    "rceptNo": "20170123000304",
    "filed": "2017-01-23"
+  },
+  {
+   "corpCode": "00226316",
+   "name": "호전실업",
+   "rceptNo": "20170118000318",
+   "filed": "2017-01-18",
+   "institutionalCompetition": 40.13
   },
   {
    "corpCode": "00226316",
@@ -58509,8 +58887,22 @@
   {
    "corpCode": "01099667",
    "name": "에스디생명공학",
+   "rceptNo": "20170217000108",
+   "filed": "2017-02-17",
+   "institutionalCompetition": 26.66
+  },
+  {
+   "corpCode": "01099667",
+   "name": "에스디생명공학",
    "rceptNo": "20170227000232",
    "filed": "2017-02-27"
+  },
+  {
+   "corpCode": "00476036",
+   "name": "에프엔에스테크",
+   "rceptNo": "20170214000333",
+   "filed": "2017-02-14",
+   "institutionalCompetition": 624.02
   },
   {
    "corpCode": "00476036",
@@ -58521,14 +58913,35 @@
   {
    "corpCode": "01051092",
    "name": "피씨엘",
+   "rceptNo": "20170210000504",
+   "filed": "2017-02-10",
+   "institutionalCompetition": 6.61
+  },
+  {
+   "corpCode": "01051092",
+   "name": "피씨엘",
    "rceptNo": "20170220000019",
    "filed": "2017-02-20"
   },
   {
    "corpCode": "00136448",
    "name": "신신제약",
+   "rceptNo": "20170214000580",
+   "filed": "2017-02-14",
+   "institutionalCompetition": 40.88
+  },
+  {
+   "corpCode": "00136448",
+   "name": "신신제약",
    "rceptNo": "20170222000280",
    "filed": "2017-02-22"
+  },
+  {
+   "corpCode": "00556615",
+   "name": "모바일어플라이언스",
+   "rceptNo": "20170215000062",
+   "filed": "2017-02-15",
+   "institutionalCompetition": 471.31
   },
   {
    "corpCode": "00556615",
@@ -58546,14 +58959,34 @@
   {
    "corpCode": "00526599",
    "name": "덴티움",
+   "rceptNo": "20170302000288",
+   "filed": "2017-03-02",
+   "institutionalCompetition": 22.96
+  },
+  {
+   "corpCode": "00526599",
+   "name": "덴티움",
    "rceptNo": "20170309000545",
    "filed": "2017-03-09"
   },
   {
    "corpCode": "00997812",
    "name": "코미코",
+   "rceptNo": "20170310000348",
+   "filed": "2017-03-10",
+   "institutionalCompetition": 580.68
+  },
+  {
+   "corpCode": "00997812",
+   "name": "코미코",
    "rceptNo": "20170320000367",
    "filed": "2017-03-20"
+  },
+  {
+   "corpCode": "01196313",
+   "name": "유에스티",
+   "rceptNo": "20170327000481",
+   "filed": "2017-03-27"
   },
   {
    "corpCode": "01196313",
@@ -58565,8 +58998,22 @@
   {
    "corpCode": "00904672",
    "name": "넷마블",
+   "rceptNo": "20170421000431",
+   "filed": "2017-04-21",
+   "institutionalCompetition": 240.74
+  },
+  {
+   "corpCode": "00904672",
+   "name": "넷마블",
    "rceptNo": "20170502000635",
    "filed": "2017-05-02"
+  },
+  {
+   "corpCode": "00602172",
+   "name": "와이엠티",
+   "rceptNo": "20170414001538",
+   "filed": "2017-04-14",
+   "institutionalCompetition": 706.16
   },
   {
    "corpCode": "00602172",
@@ -58577,8 +59024,22 @@
   {
    "corpCode": "00660750",
    "name": "하나머티리얼즈",
+   "rceptNo": "20170414001422",
+   "filed": "2017-04-14",
+   "institutionalCompetition": 689.9
+  },
+  {
+   "corpCode": "00660750",
+   "name": "하나머티리얼즈",
    "rceptNo": "20170424000643",
    "filed": "2017-04-24"
+  },
+  {
+   "corpCode": "01182408",
+   "name": "소프트캠프",
+   "rceptNo": "20170417000049",
+   "filed": "2017-04-17",
+   "institutionalCompetition": 1.2
   },
   {
    "corpCode": "01182408",
@@ -58590,9 +59051,23 @@
   {
    "corpCode": "01179608",
    "name": "포인트엔지니어링",
+   "rceptNo": "20170419000073",
+   "filed": "2017-04-19",
+   "institutionalCompetition": 1.21
+  },
+  {
+   "corpCode": "01179608",
+   "name": "포인트엔지니어링",
    "rceptNo": "20170426000253",
    "filed": "2017-04-26",
    "retailCompetition": 1.2106076923076923
+  },
+  {
+   "corpCode": "01199189",
+   "name": "이랜시스",
+   "rceptNo": "20170518000070",
+   "filed": "2017-05-18",
+   "institutionalCompetition": 3.82
   },
   {
    "corpCode": "01199189",
@@ -58611,8 +59086,22 @@
   {
    "corpCode": "00938721",
    "name": "필옵틱스",
+   "rceptNo": "20170522000047",
+   "filed": "2017-05-22",
+   "institutionalCompetition": 647.18
+  },
+  {
+   "corpCode": "00938721",
+   "name": "필옵틱스",
    "rceptNo": "20170529000050",
    "filed": "2017-05-29"
+  },
+  {
+   "corpCode": "00992543",
+   "name": "LK삼양",
+   "rceptNo": "20170522000146",
+   "filed": "2017-05-22",
+   "institutionalCompetition": 33.2
   },
   {
    "corpCode": "00992543",
@@ -58631,6 +59120,13 @@
   {
    "corpCode": "01124680",
    "name": "보라티알",
+   "rceptNo": "20170526000341",
+   "filed": "2017-05-26",
+   "institutionalCompetition": 557.61
+  },
+  {
+   "corpCode": "01124680",
+   "name": "보라티알",
    "rceptNo": "20170602000035",
    "filed": "2017-06-02"
   },
@@ -58643,9 +59139,23 @@
   {
    "corpCode": "01187494",
    "name": "덴티스",
+   "rceptNo": "20170614000400",
+   "filed": "2017-06-14",
+   "institutionalCompetition": 1.31
+  },
+  {
+   "corpCode": "01187494",
+   "name": "덴티스",
    "rceptNo": "20170621000014",
    "filed": "2017-06-21",
    "retailCompetition": 0.1912625
+  },
+  {
+   "corpCode": "01080687",
+   "name": "아우딘퓨쳐스",
+   "rceptNo": "20170630000056",
+   "filed": "2017-06-30",
+   "institutionalCompetition": 182.6
   },
   {
    "corpCode": "01080687",
@@ -58656,8 +59166,21 @@
   {
    "corpCode": "01027794",
    "name": "브이원텍",
+   "rceptNo": "20170629000309",
+   "filed": "2017-06-29",
+   "institutionalCompetition": 557.47
+  },
+  {
+   "corpCode": "01027794",
+   "name": "브이원텍",
    "rceptNo": "20170707000288",
    "filed": "2017-07-07"
+  },
+  {
+   "corpCode": "00554024",
+   "name": "셀트리온헬스케어",
+   "rceptNo": "20170717000339",
+   "filed": "2017-07-17"
   },
   {
    "corpCode": "00554024",
@@ -58669,8 +59192,22 @@
   {
    "corpCode": "00556712",
    "name": "힘스",
+   "rceptNo": "20170707000203",
+   "filed": "2017-07-07",
+   "institutionalCompetition": 729.64
+  },
+  {
+   "corpCode": "00556712",
+   "name": "힘스",
    "rceptNo": "20170717000103",
    "filed": "2017-07-17"
+  },
+  {
+   "corpCode": "01236286",
+   "name": "컬러레이",
+   "rceptNo": "20170728000438",
+   "filed": "2017-07-28",
+   "lockupRatio": 1
   },
   {
    "corpCode": "01236286",
@@ -58681,8 +59218,22 @@
   {
    "corpCode": "00861720",
    "name": "이즈미디어",
+   "rceptNo": "20170714000213",
+   "filed": "2017-07-14",
+   "institutionalCompetition": 129.22
+  },
+  {
+   "corpCode": "00861720",
+   "name": "이즈미디어",
    "rceptNo": "20170724000355",
    "filed": "2017-07-24"
+  },
+  {
+   "corpCode": "00962223",
+   "name": "지니언스",
+   "rceptNo": "20170721000036",
+   "filed": "2017-07-21",
+   "institutionalCompetition": 620.04
   },
   {
    "corpCode": "00962223",
@@ -58693,8 +59244,22 @@
   {
    "corpCode": "00877819",
    "name": "데이타솔루션",
+   "rceptNo": "20170721000019",
+   "filed": "2017-07-21",
+   "institutionalCompetition": 395.83
+  },
+  {
+   "corpCode": "00877819",
+   "name": "데이타솔루션",
    "rceptNo": "20170728000234",
    "filed": "2017-07-28"
+  },
+  {
+   "corpCode": "01186404",
+   "name": "디앤씨미디어",
+   "rceptNo": "20170721000125",
+   "filed": "2017-07-21",
+   "institutionalCompetition": 539.1
   },
   {
    "corpCode": "01186404",
@@ -58702,6 +59267,14 @@
    "rceptNo": "20170728000013",
    "filed": "2017-07-28",
    "retailCompetition": 118.17369973606583
+  },
+  {
+   "corpCode": "00876908",
+   "name": "모트렉스",
+   "rceptNo": "20170725000074",
+   "filed": "2017-07-25",
+   "institutionalCompetition": 357.12,
+   "lockupRatio": 0.11240082702324505
   },
   {
    "corpCode": "00876908",
@@ -58719,8 +59292,22 @@
   {
    "corpCode": "00858124",
    "name": "알에스오토메이션",
+   "rceptNo": "20170727000222",
+   "filed": "2017-07-27",
+   "institutionalCompetition": 656.89
+  },
+  {
+   "corpCode": "00858124",
+   "name": "알에스오토메이션",
    "rceptNo": "20170804000111",
    "filed": "2017-08-04"
+  },
+  {
+   "corpCode": "00961507",
+   "name": "케일럼",
+   "rceptNo": "20170808000038",
+   "filed": "2017-08-08",
+   "institutionalCompetition": 588.13
   },
   {
    "corpCode": "00961507",
@@ -58732,6 +59319,13 @@
   {
    "corpCode": "01228515",
    "name": "앱튼",
+   "rceptNo": "20170809000087",
+   "filed": "2017-08-09",
+   "institutionalCompetition": 0.92
+  },
+  {
+   "corpCode": "01228515",
+   "name": "앱튼",
    "rceptNo": "20170817000134",
    "filed": "2017-08-17",
    "retailCompetition": 2.428075
@@ -58739,8 +59333,22 @@
   {
    "corpCode": "00571298",
    "name": "덕우전자",
+   "rceptNo": "20170814000050",
+   "filed": "2017-08-14",
+   "institutionalCompetition": 282.69
+  },
+  {
+   "corpCode": "00571298",
+   "name": "덕우전자",
    "rceptNo": "20170823000219",
    "filed": "2017-08-23"
+  },
+  {
+   "corpCode": "01152470",
+   "name": "펄어비스",
+   "rceptNo": "20170901000248",
+   "filed": "2017-09-01",
+   "institutionalCompetition": 62.4
   },
   {
    "corpCode": "01152470",
@@ -58758,14 +59366,35 @@
   {
    "corpCode": "00971090",
    "name": "어스앤에어로스페이스",
+   "rceptNo": "20170905000304",
+   "filed": "2017-09-05",
+   "institutionalCompetition": 19.26
+  },
+  {
+   "corpCode": "00971090",
+   "name": "어스앤에어로스페이스",
    "rceptNo": "20170913000410",
    "filed": "2017-09-13"
   },
   {
    "corpCode": "00991191",
    "name": "앱클론",
+   "rceptNo": "20170906000118",
+   "filed": "2017-09-06",
+   "institutionalCompetition": 564.87
+  },
+  {
+   "corpCode": "00991191",
+   "name": "앱클론",
    "rceptNo": "20170913000012",
    "filed": "2017-09-13"
+  },
+  {
+   "corpCode": "00327819",
+   "name": "선익시스템",
+   "rceptNo": "20170907000115",
+   "filed": "2017-09-07",
+   "institutionalCompetition": 7.87
   },
   {
    "corpCode": "00327819",
@@ -58777,6 +59406,13 @@
   {
    "corpCode": "00833064",
    "name": "엠플러스",
+   "rceptNo": "20170908000346",
+   "filed": "2017-09-08",
+   "institutionalCompetition": 596.2
+  },
+  {
+   "corpCode": "00833064",
+   "name": "엠플러스",
    "rceptNo": "20170915000041",
    "filed": "2017-09-15",
    "retailCompetition": 226.52572457245725
@@ -58784,8 +59420,22 @@
   {
    "corpCode": "00961774",
    "name": "유티아이",
+   "rceptNo": "20170914000425",
+   "filed": "2017-09-14",
+   "institutionalCompetition": 5.05
+  },
+  {
+   "corpCode": "00961774",
+   "name": "유티아이",
    "rceptNo": "20170922000057",
    "filed": "2017-09-22"
+  },
+  {
+   "corpCode": "00807379",
+   "name": "신흥에스이씨",
+   "rceptNo": "20170914000329",
+   "filed": "2017-09-14",
+   "institutionalCompetition": 482.4
   },
   {
    "corpCode": "00807379",
@@ -58803,8 +59453,21 @@
   {
    "corpCode": "01185566",
    "name": "휴엠앤씨",
+   "rceptNo": "20170918000100",
+   "filed": "2017-09-18",
+   "institutionalCompetition": 534.27
+  },
+  {
+   "corpCode": "01185566",
+   "name": "휴엠앤씨",
    "rceptNo": "20170925000033",
    "filed": "2017-09-25"
+  },
+  {
+   "corpCode": "01243161",
+   "name": "인산가",
+   "rceptNo": "20170920000139",
+   "filed": "2017-09-20"
   },
   {
    "corpCode": "01243161",
@@ -58812,6 +59475,13 @@
    "rceptNo": "20170925000003",
    "filed": "2017-09-25",
    "retailCompetition": 1
+  },
+  {
+   "corpCode": "00760999",
+   "name": "상신전자",
+   "rceptNo": "20170925000006",
+   "filed": "2017-09-25",
+   "institutionalCompetition": 601.54
   },
   {
    "corpCode": "00760999",
@@ -58835,8 +59505,22 @@
   {
    "corpCode": "00256955",
    "name": "테이팩스",
+   "rceptNo": "20171020000346",
+   "filed": "2017-10-20",
+   "institutionalCompetition": 16.81
+  },
+  {
+   "corpCode": "00256955",
+   "name": "테이팩스",
    "rceptNo": "20171030000383",
    "filed": "2017-10-30"
+  },
+  {
+   "corpCode": "00659976",
+   "name": "영화테크",
+   "rceptNo": "20171016000062",
+   "filed": "2017-10-16",
+   "institutionalCompetition": 61.83
   },
   {
    "corpCode": "00659976",
@@ -58854,9 +59538,22 @@
   {
    "corpCode": "01168684",
    "name": "스튜디오드래곤",
+   "rceptNo": "20171115000123",
+   "filed": "2017-11-15"
+  },
+  {
+   "corpCode": "01168684",
+   "name": "스튜디오드래곤",
    "rceptNo": "20171122000262",
    "filed": "2017-11-22",
    "retailCompetition": 0.32011031666666667
+  },
+  {
+   "corpCode": "00111838",
+   "name": "대원",
+   "rceptNo": "20171121000233",
+   "filed": "2017-11-21",
+   "institutionalCompetition": 247.25
   },
   {
    "corpCode": "00111838",
@@ -58867,8 +59564,21 @@
   {
    "corpCode": "01060814",
    "name": "삼양패키징",
+   "rceptNo": "20180906000400",
+   "filed": "2018-09-06",
+   "institutionalCompetition": 5.48
+  },
+  {
+   "corpCode": "01060814",
+   "name": "삼양패키징",
    "rceptNo": "20180907000444",
    "filed": "2018-09-07"
+  },
+  {
+   "corpCode": "00216434",
+   "name": "체리부로",
+   "rceptNo": "20171120000162",
+   "filed": "2017-11-20"
   },
   {
    "corpCode": "00216434",
@@ -58880,9 +59590,23 @@
   {
    "corpCode": "00652007",
    "name": "메카로",
+   "rceptNo": "20171124000136",
+   "filed": "2017-11-24",
+   "institutionalCompetition": 719.26
+  },
+  {
+   "corpCode": "00652007",
+   "name": "메카로",
    "rceptNo": "20171201000092",
    "filed": "2017-12-01",
    "retailCompetition": 664.687625
+  },
+  {
+   "corpCode": "00117726",
+   "name": "DYP",
+   "rceptNo": "20171127000114",
+   "filed": "2017-11-27",
+   "institutionalCompetition": 62.8
   },
   {
    "corpCode": "00117726",
@@ -58893,8 +59617,21 @@
   {
    "corpCode": "01014055",
    "name": "에스트래픽",
+   "rceptNo": "20171122000162",
+   "filed": "2017-11-22"
+  },
+  {
+   "corpCode": "01014055",
+   "name": "에스트래픽",
    "rceptNo": "20171129000013",
    "filed": "2017-11-29"
+  },
+  {
+   "corpCode": "00653024",
+   "name": "진에어",
+   "rceptNo": "20171128000036",
+   "filed": "2017-11-28",
+   "institutionalCompetition": 274.55
   },
   {
    "corpCode": "00653024",
@@ -58913,6 +59650,13 @@
   {
    "corpCode": "00624509",
    "name": "디바이스",
+   "rceptNo": "20171207000122",
+   "filed": "2017-12-07",
+   "institutionalCompetition": 11.4
+  },
+  {
+   "corpCode": "00624509",
+   "name": "디바이스",
    "rceptNo": "20171215000189",
    "filed": "2017-12-15"
   },
@@ -58926,14 +59670,35 @@
   {
    "corpCode": "01188378",
    "name": "시스웍",
+   "rceptNo": "20171213000009",
+   "filed": "2017-12-13",
+   "institutionalCompetition": 78.86
+  },
+  {
+   "corpCode": "01188378",
+   "name": "시스웍",
    "rceptNo": "20171221000095",
    "filed": "2017-12-21"
   },
   {
    "corpCode": "01182240",
    "name": "배럴",
+   "rceptNo": "20180119000027",
+   "filed": "2018-01-19",
+   "institutionalCompetition": 298.48
+  },
+  {
+   "corpCode": "01182240",
+   "name": "배럴",
    "rceptNo": "20180126000063",
    "filed": "2018-01-26"
+  },
+  {
+   "corpCode": "00963976",
+   "name": "SG",
+   "rceptNo": "20180122000270",
+   "filed": "2018-01-22",
+   "institutionalCompetition": 17.03
   },
   {
    "corpCode": "00963976",
@@ -58945,8 +59710,20 @@
   {
    "corpCode": "00447007",
    "name": "알리코제약",
+   "rceptNo": "20180131000080",
+   "filed": "2018-01-31"
+  },
+  {
+   "corpCode": "00447007",
+   "name": "알리코제약",
    "rceptNo": "20180313000702",
    "filed": "2018-03-13"
+  },
+  {
+   "corpCode": "00867478",
+   "name": "아시아종묘",
+   "rceptNo": "20180131000352",
+   "filed": "2018-01-31"
   },
   {
    "corpCode": "00867478",
@@ -58958,8 +59735,22 @@
   {
    "corpCode": "00114686",
    "name": "동구바이오제약",
+   "rceptNo": "20180202000109",
+   "filed": "2018-02-02",
+   "institutionalCompetition": 727.7
+  },
+  {
+   "corpCode": "00114686",
+   "name": "동구바이오제약",
    "rceptNo": "20180208000034",
    "filed": "2018-02-08"
+  },
+  {
+   "corpCode": "01082348",
+   "name": "오스테오닉",
+   "rceptNo": "20180206000288",
+   "filed": "2018-02-06",
+   "institutionalCompetition": 442
   },
   {
    "corpCode": "01082348",
@@ -58970,8 +59761,22 @@
   {
    "corpCode": "00606886",
    "name": "엔지켐생명과학",
+   "rceptNo": "20180207000113",
+   "filed": "2018-02-07",
+   "institutionalCompetition": 258.68
+  },
+  {
+   "corpCode": "00606886",
+   "name": "엔지켐생명과학",
    "rceptNo": "20180214000201",
    "filed": "2018-02-14"
+  },
+  {
+   "corpCode": "00616962",
+   "name": "린드먼아시아",
+   "rceptNo": "20180302000154",
+   "filed": "2018-03-02",
+   "institutionalCompetition": 640.8
   },
   {
    "corpCode": "00616962",
@@ -58983,7 +59788,20 @@
   {
    "corpCode": "01187148",
    "name": "원익에이치앤엑스",
+   "rceptNo": "20180315000112",
+   "filed": "2018-03-15",
+   "institutionalCompetition": 934.42
+  },
+  {
+   "corpCode": "01187148",
+   "name": "원익에이치앤엑스",
    "rceptNo": "20180323000383",
+   "filed": "2018-03-23"
+  },
+  {
+   "corpCode": "01170865",
+   "name": "네오셈",
+   "rceptNo": "20180323000716",
    "filed": "2018-03-23"
   },
   {
@@ -59003,8 +59821,21 @@
   {
    "corpCode": "00786711",
    "name": "에스케이엔무브",
+   "rceptNo": "20180919000375",
+   "filed": "2018-09-19"
+  },
+  {
+   "corpCode": "00786711",
+   "name": "에스케이엔무브",
    "rceptNo": "20180920000513",
    "filed": "2018-09-20"
+  },
+  {
+   "corpCode": "00799539",
+   "name": "제노레이",
+   "rceptNo": "20180515000468",
+   "filed": "2018-05-15",
+   "institutionalCompetition": 907.12
   },
   {
    "corpCode": "00799539",
@@ -59015,8 +59846,22 @@
   {
    "corpCode": "00164618",
    "name": "현대사료",
+   "rceptNo": "20180521000238",
+   "filed": "2018-05-21",
+   "institutionalCompetition": 839.16
+  },
+  {
+   "corpCode": "00164618",
+   "name": "현대사료",
    "rceptNo": "20180529000336",
    "filed": "2018-05-29"
+  },
+  {
+   "corpCode": "00959229",
+   "name": "세종메디칼",
+   "rceptNo": "20180517000231",
+   "filed": "2018-05-17",
+   "institutionalCompetition": 836.68
   },
   {
    "corpCode": "00959229",
@@ -59034,8 +59879,22 @@
   {
    "corpCode": "00231354",
    "name": "파워넷",
+   "rceptNo": "20180528000154",
+   "filed": "2018-05-28",
+   "institutionalCompetition": 590.6
+  },
+  {
+   "corpCode": "00231354",
+   "name": "파워넷",
    "rceptNo": "20180601000045",
    "filed": "2018-06-01"
+  },
+  {
+   "corpCode": "01182550",
+   "name": "EDGC",
+   "rceptNo": "20180614000651",
+   "filed": "2018-06-14",
+   "institutionalCompetition": 749.79
   },
   {
    "corpCode": "01182550",
@@ -59047,8 +59906,22 @@
   {
    "corpCode": "00554352",
    "name": "아이큐어",
+   "rceptNo": "20180703000378",
+   "filed": "2018-07-03",
+   "institutionalCompetition": 642.1
+  },
+  {
+   "corpCode": "00554352",
+   "name": "아이큐어",
    "rceptNo": "20180710000526",
    "filed": "2018-07-10"
+  },
+  {
+   "corpCode": "00599151",
+   "name": "SV인베스트먼트",
+   "rceptNo": "20180625000352",
+   "filed": "2018-06-25",
+   "institutionalCompetition": 786.73
   },
   {
    "corpCode": "00599151",
@@ -59060,8 +59933,21 @@
   {
    "corpCode": "01113718",
    "name": "올릭스",
+   "rceptNo": "20180706000079",
+   "filed": "2018-07-06",
+   "institutionalCompetition": 876.72
+  },
+  {
+   "corpCode": "01113718",
+   "name": "올릭스",
    "rceptNo": "20180713000456",
    "filed": "2018-07-13"
+  },
+  {
+   "corpCode": "00671978",
+   "name": "그리티",
+   "rceptNo": "20180711000140",
+   "filed": "2018-07-11"
   },
   {
    "corpCode": "00671978",
@@ -59073,8 +59959,22 @@
   {
    "corpCode": "00532855",
    "name": "한국유니온제약",
+   "rceptNo": "20180712000069",
+   "filed": "2018-07-12",
+   "institutionalCompetition": 918.99
+  },
+  {
+   "corpCode": "00532855",
+   "name": "한국유니온제약",
    "rceptNo": "20180723000042",
    "filed": "2018-07-23"
+  },
+  {
+   "corpCode": "01309795",
+   "name": "아틀라스링크",
+   "rceptNo": "20180709000034",
+   "filed": "2018-07-09",
+   "institutionalCompetition": 39.38
   },
   {
    "corpCode": "01309795",
@@ -59093,8 +59993,20 @@
   {
    "corpCode": "01250374",
    "name": "에스에스알",
+   "rceptNo": "20180725000031",
+   "filed": "2018-07-25"
+  },
+  {
+   "corpCode": "01250374",
+   "name": "에스에스알",
    "rceptNo": "20180801000142",
    "filed": "2018-08-01"
+  },
+  {
+   "corpCode": "00671376",
+   "name": "트리니티항공",
+   "rceptNo": "20180720000384",
+   "filed": "2018-07-20"
   },
   {
    "corpCode": "00671376",
@@ -59106,8 +60018,22 @@
   {
    "corpCode": "00576798",
    "name": "디아이티",
+   "rceptNo": "20180723000064",
+   "filed": "2018-07-23",
+   "institutionalCompetition": 105.14
+  },
+  {
+   "corpCode": "00576798",
+   "name": "디아이티",
    "rceptNo": "20180731000105",
    "filed": "2018-07-31"
+  },
+  {
+   "corpCode": "01251577",
+   "name": "휴네시온",
+   "rceptNo": "20180724000060",
+   "filed": "2018-07-24",
+   "institutionalCompetition": 751.89
   },
   {
    "corpCode": "01251577",
@@ -59124,8 +60050,22 @@
   {
    "corpCode": "00560982",
    "name": "바이오솔루션",
+   "rceptNo": "20180807000301",
+   "filed": "2018-08-07",
+   "institutionalCompetition": 174.79
+  },
+  {
+   "corpCode": "00560982",
+   "name": "바이오솔루션",
    "rceptNo": "20180814000262",
    "filed": "2018-08-14"
+  },
+  {
+   "corpCode": "00544577",
+   "name": "브이엠",
+   "rceptNo": "20180810000549",
+   "filed": "2018-08-10",
+   "institutionalCompetition": 20.99
   },
   {
    "corpCode": "00544577",
@@ -59137,9 +60077,23 @@
   {
    "corpCode": "01141942",
    "name": "액트로",
+   "rceptNo": "20180814000782",
+   "filed": "2018-08-14",
+   "institutionalCompetition": 132.07
+  },
+  {
+   "corpCode": "01141942",
+   "name": "액트로",
    "rceptNo": "20180822000206",
    "filed": "2018-08-22",
    "retailCompetition": 545.417375
+  },
+  {
+   "corpCode": "00867849",
+   "name": "오파스넷",
+   "rceptNo": "20180810000044",
+   "filed": "2018-08-10",
+   "institutionalCompetition": 861.66
   },
   {
    "corpCode": "00867849",
@@ -59150,9 +60104,22 @@
   {
    "corpCode": "01318933",
    "name": "지니틱스",
+   "rceptNo": "20180820000095",
+   "filed": "2018-08-20"
+  },
+  {
+   "corpCode": "01318933",
+   "name": "지니틱스",
    "rceptNo": "20180827000006",
    "filed": "2018-08-27",
    "retailCompetition": 93.5781
+  },
+  {
+   "corpCode": "01276901",
+   "name": "컴투스엔",
+   "rceptNo": "20180830000112",
+   "filed": "2018-08-30",
+   "institutionalCompetition": 4.54
   },
   {
    "corpCode": "01276901",
@@ -59171,8 +60138,22 @@
   {
    "corpCode": "01144569",
    "name": "피엔티엠에스",
+   "rceptNo": "20180903000019",
+   "filed": "2018-09-03",
+   "institutionalCompetition": 745.56
+  },
+  {
+   "corpCode": "01144569",
+   "name": "피엔티엠에스",
    "rceptNo": "20180910000023",
    "filed": "2018-09-10"
+  },
+  {
+   "corpCode": "00143262",
+   "name": "우진아이엔에스",
+   "rceptNo": "20180904000070",
+   "filed": "2018-09-04",
+   "institutionalCompetition": 129.06
   },
   {
    "corpCode": "00143262",
@@ -59184,8 +60165,22 @@
   {
    "corpCode": "00971726",
    "name": "옵티팜",
+   "rceptNo": "20181015000179",
+   "filed": "2018-10-15",
+   "institutionalCompetition": 94.57
+  },
+  {
+   "corpCode": "00971726",
+   "name": "옵티팜",
    "rceptNo": "20181022000087",
    "filed": "2018-10-22"
+  },
+  {
+   "corpCode": "00522007",
+   "name": "크리스에프앤씨",
+   "rceptNo": "20180914000641",
+   "filed": "2018-09-14",
+   "institutionalCompetition": 7.89
   },
   {
    "corpCode": "00522007",
@@ -59197,9 +60192,23 @@
   {
    "corpCode": "00651017",
    "name": "나우IB",
+   "rceptNo": "20180913000132",
+   "filed": "2018-09-13",
+   "institutionalCompetition": 63.17
+  },
+  {
+   "corpCode": "00651017",
+   "name": "나우IB",
    "rceptNo": "20180921000068",
    "filed": "2018-09-21",
    "retailCompetition": 64.8946
+  },
+  {
+   "corpCode": "01318261",
+   "name": "더블유에스아이",
+   "rceptNo": "20180912000465",
+   "filed": "2018-09-12",
+   "institutionalCompetition": 118.78
   },
   {
    "corpCode": "01318261",
@@ -59211,6 +60220,12 @@
   {
    "corpCode": "00248974",
    "name": "하나제약",
+   "rceptNo": "20180914000007",
+   "filed": "2018-09-14"
+  },
+  {
+   "corpCode": "00248974",
+   "name": "하나제약",
    "rceptNo": "20180921000040",
    "filed": "2018-09-21",
    "retailCompetition": 147.52573833873174
@@ -59218,8 +60233,20 @@
   {
    "corpCode": "01031229",
    "name": "한국비티비",
+   "rceptNo": "20180910000257",
+   "filed": "2018-09-10"
+  },
+  {
+   "corpCode": "01031229",
+   "name": "한국비티비",
    "rceptNo": "20180918000262",
    "filed": "2018-09-18"
+  },
+  {
+   "corpCode": "01259311",
+   "name": "푸드나무",
+   "rceptNo": "20180914000565",
+   "filed": "2018-09-14"
   },
   {
    "corpCode": "01259311",
@@ -59231,14 +60258,35 @@
   {
    "corpCode": "01257872",
    "name": "에스프리즘",
+   "rceptNo": "20180921000107",
+   "filed": "2018-09-21",
+   "institutionalCompetition": 942.85
+  },
+  {
+   "corpCode": "01257872",
+   "name": "에스프리즘",
    "rceptNo": "20181008000095",
    "filed": "2018-10-08"
   },
   {
    "corpCode": "01181515",
    "name": "엘앤씨바이오",
+   "rceptNo": "20181019000238",
+   "filed": "2018-10-19",
+   "institutionalCompetition": 937.08
+  },
+  {
+   "corpCode": "01181515",
+   "name": "엘앤씨바이오",
    "rceptNo": "20181030000077",
    "filed": "2018-10-30"
+  },
+  {
+   "corpCode": "01259232",
+   "name": "노바텍",
+   "rceptNo": "20181022000096",
+   "filed": "2018-10-22",
+   "institutionalCompetition": 66.32
   },
   {
    "corpCode": "01259232",
@@ -59250,9 +60298,22 @@
   {
    "corpCode": "00946030",
    "name": "로보티즈",
+   "rceptNo": "20181015000474",
+   "filed": "2018-10-15"
+  },
+  {
+   "corpCode": "00946030",
+   "name": "로보티즈",
    "rceptNo": "20181023000124",
    "filed": "2018-10-23",
    "retailCompetition": 1
+  },
+  {
+   "corpCode": "01325429",
+   "name": "지아이에스",
+   "rceptNo": "20181019000004",
+   "filed": "2018-10-19",
+   "institutionalCompetition": 22.42
   },
   {
    "corpCode": "01325429",
@@ -59264,8 +60325,22 @@
   {
    "corpCode": "01259418",
    "name": "대보마그네틱",
+   "rceptNo": "20181023000168",
+   "filed": "2018-10-23",
+   "institutionalCompetition": 995.4
+  },
+  {
+   "corpCode": "01259418",
+   "name": "대보마그네틱",
    "rceptNo": "20181101000286",
    "filed": "2018-11-01"
+  },
+  {
+   "corpCode": "01182444",
+   "name": "셀리버리",
+   "rceptNo": "20181025000029",
+   "filed": "2018-10-25",
+   "institutionalCompetition": 698.98
   },
   {
    "corpCode": "01182444",
@@ -59273,6 +60348,13 @@
    "rceptNo": "20181102000012",
    "filed": "2018-11-02",
    "retailCompetition": 1
+  },
+  {
+   "corpCode": "01328639",
+   "name": "윙입푸드",
+   "rceptNo": "20181119000016",
+   "filed": "2018-11-19",
+   "institutionalCompetition": 131.15
   },
   {
    "corpCode": "01328639",
@@ -59296,9 +60378,22 @@
   {
    "corpCode": "01207761",
    "name": "프로브잇",
+   "rceptNo": "20181107000088",
+   "filed": "2018-11-07"
+  },
+  {
+   "corpCode": "01207761",
+   "name": "프로브잇",
    "rceptNo": "20181114000427",
    "filed": "2018-11-14",
    "retailCompetition": 665.0399244332493
+  },
+  {
+   "corpCode": "00892526",
+   "name": "디케이앤디",
+   "rceptNo": "20181106000212",
+   "filed": "2018-11-06",
+   "institutionalCompetition": 256.3
   },
   {
    "corpCode": "00892526",
@@ -59310,14 +60405,34 @@
   {
    "corpCode": "00966168",
    "name": "디알젬",
+   "rceptNo": "20181108000218",
+   "filed": "2018-11-08",
+   "institutionalCompetition": 785.43
+  },
+  {
+   "corpCode": "00966168",
+   "name": "디알젬",
    "rceptNo": "20181119000141",
    "filed": "2018-11-19"
   },
   {
    "corpCode": "00972293",
    "name": "파멥신",
+   "rceptNo": "20181108000400",
+   "filed": "2018-11-08",
+   "institutionalCompetition": 764.16
+  },
+  {
+   "corpCode": "00972293",
+   "name": "파멥신",
    "rceptNo": "20181116000219",
    "filed": "2018-11-16"
+  },
+  {
+   "corpCode": "00156895",
+   "name": "아주IB투자",
+   "rceptNo": "20181109000377",
+   "filed": "2018-11-09"
   },
   {
    "corpCode": "00156895",
@@ -59329,9 +60444,22 @@
   {
    "corpCode": "00458234",
    "name": "아시아나IDT",
+   "rceptNo": "20181114000956",
+   "filed": "2018-11-14"
+  },
+  {
+   "corpCode": "00458234",
+   "name": "아시아나IDT",
    "rceptNo": "20181119000200",
    "filed": "2018-11-19",
    "retailCompetition": 1.2185984848484848
+  },
+  {
+   "corpCode": "01046391",
+   "name": "싸이토젠",
+   "rceptNo": "20181112000306",
+   "filed": "2018-11-12",
+   "institutionalCompetition": 608.85
   },
   {
    "corpCode": "01046391",
@@ -59343,8 +60471,21 @@
   {
    "corpCode": "00870481",
    "name": "에코캡",
+   "rceptNo": "20181115000115",
+   "filed": "2018-11-15",
+   "institutionalCompetition": 20.66
+  },
+  {
+   "corpCode": "00870481",
+   "name": "에코캡",
    "rceptNo": "20181123000193",
    "filed": "2018-11-23"
+  },
+  {
+   "corpCode": "00245694",
+   "name": "남화산업",
+   "rceptNo": "20181113000236",
+   "filed": "2018-11-13"
   },
   {
    "corpCode": "00245694",
@@ -59356,9 +60497,23 @@
   {
    "corpCode": "01109937",
    "name": "티앤알바이오팹",
+   "rceptNo": "20181114000731",
+   "filed": "2018-11-14",
+   "institutionalCompetition": 101.9
+  },
+  {
+   "corpCode": "01109937",
+   "name": "티앤알바이오팹",
    "rceptNo": "20181121000021",
    "filed": "2018-11-21",
    "retailCompetition": 100.8691
+  },
+  {
+   "corpCode": "00531829",
+   "name": "엠아이텍",
+   "rceptNo": "20181116000017",
+   "filed": "2018-11-16",
+   "institutionalCompetition": 472.57
   },
   {
    "corpCode": "00531829",
@@ -59370,8 +60525,22 @@
   {
    "corpCode": "01246034",
    "name": "다이나믹솔루션",
+   "rceptNo": "20181115000030",
+   "filed": "2018-11-15",
+   "institutionalCompetition": 338.01
+  },
+  {
+   "corpCode": "01246034",
+   "name": "다이나믹솔루션",
    "rceptNo": "20181123000085",
    "filed": "2018-11-23"
+  },
+  {
+   "corpCode": "00867098",
+   "name": "티로보틱스",
+   "rceptNo": "20181116000178",
+   "filed": "2018-11-16",
+   "institutionalCompetition": 56.9
   },
   {
    "corpCode": "00867098",
@@ -59390,9 +60559,22 @@
   {
    "corpCode": "01259056",
    "name": "애닉",
+   "rceptNo": "20181119000238",
+   "filed": "2018-11-19"
+  },
+  {
+   "corpCode": "01259056",
+   "name": "애닉",
    "rceptNo": "20181127000008",
    "filed": "2018-11-27",
    "retailCompetition": 3.33840625
+  },
+  {
+   "corpCode": "01258710",
+   "name": "이노메트리",
+   "rceptNo": "20181130000304",
+   "filed": "2018-11-30",
+   "institutionalCompetition": 765.22
   },
   {
    "corpCode": "01258710",
@@ -59404,9 +60586,22 @@
   {
    "corpCode": "01182578",
    "name": "DH오토리드",
+   "rceptNo": "20181126000239",
+   "filed": "2018-11-26",
+   "institutionalCompetition": 299.23
+  },
+  {
+   "corpCode": "01182578",
+   "name": "DH오토리드",
    "rceptNo": "20181203000012",
    "filed": "2018-12-03",
    "retailCompetition": 8.902339285714286
+  },
+  {
+   "corpCode": "00632793",
+   "name": "전진바이오팜",
+   "rceptNo": "20181203000106",
+   "filed": "2018-12-03"
   },
   {
    "corpCode": "00632793",
@@ -59418,6 +60613,13 @@
   {
    "corpCode": "01329957",
    "name": "국전",
+   "rceptNo": "20181206000090",
+   "filed": "2018-12-06",
+   "institutionalCompetition": 11.52
+  },
+  {
+   "corpCode": "01329957",
+   "name": "국전",
    "rceptNo": "20181214000063",
    "filed": "2018-12-14",
    "retailCompetition": 1
@@ -59425,8 +60627,21 @@
   {
    "corpCode": "01326279",
    "name": "아이엘",
+   "rceptNo": "20181207000192",
+   "filed": "2018-12-07"
+  },
+  {
+   "corpCode": "01326279",
+   "name": "아이엘",
    "rceptNo": "20181217000096",
    "filed": "2018-12-17"
+  },
+  {
+   "corpCode": "01335578",
+   "name": "애니플러스",
+   "rceptNo": "20181210000048",
+   "filed": "2018-12-10",
+   "institutionalCompetition": 8.84
   },
   {
    "corpCode": "01335578",
@@ -59438,9 +60653,23 @@
   {
    "corpCode": "01336443",
    "name": "디와이씨",
+   "rceptNo": "20181207000158",
+   "filed": "2018-12-07",
+   "institutionalCompetition": 5.37
+  },
+  {
+   "corpCode": "01336443",
+   "name": "디와이씨",
    "rceptNo": "20181214000356",
    "filed": "2018-12-14",
    "retailCompetition": 22.0205
+  },
+  {
+   "corpCode": "01335453",
+   "name": "온길 넥스트",
+   "rceptNo": "20181207000253",
+   "filed": "2018-12-07",
+   "institutionalCompetition": 7.95
   },
   {
    "corpCode": "01335453",
@@ -59452,8 +60681,22 @@
   {
    "corpCode": "01137903",
    "name": "디케이티",
+   "rceptNo": "20181211000122",
+   "filed": "2018-12-11",
+   "institutionalCompetition": 771.42
+  },
+  {
+   "corpCode": "01137903",
+   "name": "디케이티",
    "rceptNo": "20181218000015",
    "filed": "2018-12-18"
+  },
+  {
+   "corpCode": "01256864",
+   "name": "에이비엘바이오",
+   "rceptNo": "20181210000339",
+   "filed": "2018-12-10",
+   "institutionalCompetition": 60.08
   },
   {
    "corpCode": "01256864",
@@ -59461,6 +60704,13 @@
    "rceptNo": "20181214000263",
    "filed": "2018-12-14",
    "retailCompetition": 0.7831166666666667
+  },
+  {
+   "corpCode": "01276327",
+   "name": "위지윅스튜디오",
+   "rceptNo": "20181211000155",
+   "filed": "2018-12-11",
+   "institutionalCompetition": 177.33
   },
   {
    "corpCode": "01276327",
@@ -59479,6 +60729,13 @@
   {
    "corpCode": "01109070",
    "name": "비피도",
+   "rceptNo": "20181214000420",
+   "filed": "2018-12-14",
+   "institutionalCompetition": 74.62
+  },
+  {
+   "corpCode": "01109070",
+   "name": "비피도",
    "rceptNo": "20181220000095",
    "filed": "2018-12-20"
   },
@@ -59492,6 +60749,13 @@
   {
    "corpCode": "00651901",
    "name": "에어부산",
+   "rceptNo": "20181217000214",
+   "filed": "2018-12-17",
+   "institutionalCompetition": 23.89
+  },
+  {
+   "corpCode": "00651901",
+   "name": "에어부산",
    "rceptNo": "20181221000368",
    "filed": "2018-12-21",
    "retailCompetition": 36.47089494910697
@@ -59499,8 +60763,22 @@
   {
    "corpCode": "00323868",
    "name": "웹케시",
+   "rceptNo": "20190114000229",
+   "filed": "2019-01-14",
+   "institutionalCompetition": 614
+  },
+  {
+   "corpCode": "00323868",
+   "name": "웹케시",
    "rceptNo": "20190122000211",
    "filed": "2019-01-22"
+  },
+  {
+   "corpCode": "01110182",
+   "name": "SCL사이언스",
+   "rceptNo": "20190121000310",
+   "filed": "2019-01-21",
+   "institutionalCompetition": 128.89
   },
   {
    "corpCode": "01110182",
@@ -59512,9 +60790,23 @@
   {
    "corpCode": "00632845",
    "name": "노랑풍선",
+   "rceptNo": "20190118000014",
+   "filed": "2019-01-18",
+   "institutionalCompetition": 978.43
+  },
+  {
+   "corpCode": "00632845",
+   "name": "노랑풍선",
    "rceptNo": "20190125000434",
    "filed": "2019-01-25",
    "retailCompetition": 1025.16895
+  },
+  {
+   "corpCode": "00897752",
+   "name": "천보",
+   "rceptNo": "20190124000437",
+   "filed": "2019-01-24",
+   "institutionalCompetition": 891.1
   },
   {
    "corpCode": "00897752",
@@ -59526,8 +60818,21 @@
   {
    "corpCode": "01235296",
    "name": "셀리드",
+   "rceptNo": "20190201000197",
+   "filed": "2019-02-01",
+   "institutionalCompetition": 778.77
+  },
+  {
+   "corpCode": "01235296",
+   "name": "셀리드",
    "rceptNo": "20190215000009",
    "filed": "2019-02-15"
+  },
+  {
+   "corpCode": "01160363",
+   "name": "에코프로비엠",
+   "rceptNo": "20190220000785",
+   "filed": "2019-02-20"
   },
   {
    "corpCode": "01160363",
@@ -59546,9 +60851,22 @@
   {
    "corpCode": "00415646",
    "name": "드림텍",
+   "rceptNo": "20190228001999",
+   "filed": "2019-02-28"
+  },
+  {
+   "corpCode": "00415646",
+   "name": "드림텍",
    "rceptNo": "20190307000830",
    "filed": "2019-03-07",
    "retailCompetition": 562.7012352740593
+  },
+  {
+   "corpCode": "00340096",
+   "name": "미래에셋벤처투자",
+   "rceptNo": "20190305000682",
+   "filed": "2019-03-05",
+   "institutionalCompetition": 441.4
   },
   {
    "corpCode": "00340096",
@@ -59560,9 +60878,23 @@
   {
    "corpCode": "00490090",
    "name": "이지케어텍",
+   "rceptNo": "20190308000277",
+   "filed": "2019-03-08",
+   "institutionalCompetition": 1108.03
+  },
+  {
+   "corpCode": "00490090",
+   "name": "이지케어텍",
    "rceptNo": "20190318000299",
    "filed": "2019-03-18",
    "retailCompetition": 1272.112153846154
+  },
+  {
+   "corpCode": "00611912",
+   "name": "아모그린텍",
+   "rceptNo": "20190315000263",
+   "filed": "2019-03-15",
+   "institutionalCompetition": 164.22
   },
   {
    "corpCode": "00611912",
@@ -59573,8 +60905,22 @@
   {
    "corpCode": "01108248",
    "name": "지노믹트리",
+   "rceptNo": "20190314000695",
+   "filed": "2019-03-14",
+   "institutionalCompetition": 372
+  },
+  {
+   "corpCode": "01108248",
+   "name": "지노믹트리",
    "rceptNo": "20190322000669",
    "filed": "2019-03-22"
+  },
+  {
+   "corpCode": "00362441",
+   "name": "현대오토에버",
+   "rceptNo": "20190318000760",
+   "filed": "2019-03-18",
+   "institutionalCompetition": 797.36
   },
   {
    "corpCode": "00362441",
@@ -59582,6 +60928,13 @@
    "rceptNo": "20190325000469",
    "filed": "2019-03-25",
    "retailCompetition": 345.2355413105413
+  },
+  {
+   "corpCode": "01353024",
+   "name": "TS트릴리온",
+   "rceptNo": "20190416000093",
+   "filed": "2019-04-16",
+   "institutionalCompetition": 2.42
   },
   {
    "corpCode": "01353024",
@@ -59607,9 +60960,23 @@
   {
    "corpCode": "00598198",
    "name": "컴퍼니케이",
+   "rceptNo": "20190510000371",
+   "filed": "2019-05-10",
+   "institutionalCompetition": 865.66
+  },
+  {
+   "corpCode": "00598198",
+   "name": "컴퍼니케이",
    "rceptNo": "20190517000018",
    "filed": "2019-05-17",
    "retailCompetition": 850.4613625
+  },
+  {
+   "corpCode": "01063954",
+   "name": "수젠텍",
+   "rceptNo": "20190513000723",
+   "filed": "2019-05-13",
+   "institutionalCompetition": 75.21
   },
   {
    "corpCode": "01063954",
@@ -59621,9 +60988,22 @@
   {
    "corpCode": "01267967",
    "name": "마이크로디지탈",
+   "rceptNo": "20190523000441",
+   "filed": "2019-05-23",
+   "institutionalCompetition": 621.48
+  },
+  {
+   "corpCode": "01267967",
+   "name": "마이크로디지탈",
    "rceptNo": "20190531000261",
    "filed": "2019-05-31",
    "retailCompetition": 1116.3459285714287
+  },
+  {
+   "corpCode": "01359736",
+   "name": "프로이천",
+   "rceptNo": "20190520000061",
+   "filed": "2019-05-20"
   },
   {
    "corpCode": "01359736",
@@ -59635,9 +61015,23 @@
   {
    "corpCode": "01364297",
    "name": "코퍼스코리아",
+   "rceptNo": "20190523000148",
+   "filed": "2019-05-23",
+   "institutionalCompetition": 109.84
+  },
+  {
+   "corpCode": "01364297",
+   "name": "코퍼스코리아",
    "rceptNo": "20190529000003",
    "filed": "2019-05-29",
    "retailCompetition": 1
+  },
+  {
+   "corpCode": "01251595",
+   "name": "압타바이오",
+   "rceptNo": "20190531000797",
+   "filed": "2019-05-31",
+   "institutionalCompetition": 856.41
   },
   {
    "corpCode": "01251595",
@@ -59648,8 +61042,22 @@
   {
    "corpCode": "01181807",
    "name": "형지글로벌",
+   "rceptNo": "20190529000448",
+   "filed": "2019-05-29",
+   "institutionalCompetition": 32.53
+  },
+  {
+   "corpCode": "01181807",
+   "name": "형지글로벌",
    "rceptNo": "20190604000020",
    "filed": "2019-06-04"
+  },
+  {
+   "corpCode": "01384477",
+   "name": "엠에프엠코리아",
+   "rceptNo": "20190607000084",
+   "filed": "2019-06-07",
+   "institutionalCompetition": 520.93
   },
   {
    "corpCode": "01384477",
@@ -59673,8 +61081,22 @@
   {
    "corpCode": "01223219",
    "name": "에이에프더블류",
+   "rceptNo": "20190617000173",
+   "filed": "2019-06-17",
+   "institutionalCompetition": 866.03
+  },
+  {
+   "corpCode": "01223219",
+   "name": "에이에프더블류",
    "rceptNo": "20190625000053",
    "filed": "2019-06-25"
+  },
+  {
+   "corpCode": "00761059",
+   "name": "펌텍코리아",
+   "rceptNo": "20190624000285",
+   "filed": "2019-06-24",
+   "institutionalCompetition": 5.75
   },
   {
    "corpCode": "00761059",
@@ -59682,6 +61104,13 @@
    "rceptNo": "20190702000239",
    "filed": "2019-07-02",
    "retailCompetition": 0.274501953125
+  },
+  {
+   "corpCode": "00913689",
+   "name": "세경하이테크",
+   "rceptNo": "20190719000448",
+   "filed": "2019-07-19",
+   "institutionalCompetition": 10.71
   },
   {
    "corpCode": "00913689",
@@ -59700,6 +61129,12 @@
   {
    "corpCode": "00983934",
    "name": "아이스크림에듀",
+   "rceptNo": "20190628000615",
+   "filed": "2019-06-28"
+  },
+  {
+   "corpCode": "00983934",
+   "name": "아이스크림에듀",
    "rceptNo": "20190705000131",
    "filed": "2019-07-05",
    "retailCompetition": 5.693206896551724
@@ -59707,9 +61142,23 @@
   {
    "corpCode": "00763701",
    "name": "헥토파이낸셜",
+   "rceptNo": "20190702000351",
+   "filed": "2019-07-02",
+   "institutionalCompetition": 1122.06
+  },
+  {
+   "corpCode": "00763701",
+   "name": "헥토파이낸셜",
    "rceptNo": "20190709000282",
    "filed": "2019-07-09",
    "retailCompetition": 309.60117484450586
+  },
+  {
+   "corpCode": "01237434",
+   "name": "플리토",
+   "rceptNo": "20190704000160",
+   "filed": "2019-07-04",
+   "institutionalCompetition": 1133.04
   },
   {
    "corpCode": "01237434",
@@ -59735,9 +61184,23 @@
   {
    "corpCode": "00450995",
    "name": "대모",
+   "rceptNo": "20190712000156",
+   "filed": "2019-07-12",
+   "institutionalCompetition": 1103.1
+  },
+  {
+   "corpCode": "00450995",
+   "name": "대모",
    "rceptNo": "20190718000246",
    "filed": "2019-07-18",
    "retailCompetition": 1268.607
+  },
+  {
+   "corpCode": "00863038",
+   "name": "캐리",
+   "rceptNo": "20190715000075",
+   "filed": "2019-07-15",
+   "institutionalCompetition": 1082.15
   },
   {
    "corpCode": "00863038",
@@ -59749,9 +61212,23 @@
   {
    "corpCode": "01231786",
    "name": "엑스페릭스",
+   "rceptNo": "20190719000028",
+   "filed": "2019-07-19",
+   "institutionalCompetition": 1124.05
+  },
+  {
+   "corpCode": "01231786",
+   "name": "엑스페릭스",
    "rceptNo": "20190726000190",
    "filed": "2019-07-26",
    "retailCompetition": 707.2550347222223
+  },
+  {
+   "corpCode": "00876166",
+   "name": "KBG",
+   "rceptNo": "20190722000210",
+   "filed": "2019-07-22",
+   "institutionalCompetition": 1087.6
   },
   {
    "corpCode": "00876166",
@@ -59763,6 +61240,13 @@
   {
    "corpCode": "01021666",
    "name": "덕산테코피아",
+   "rceptNo": "20190722000076",
+   "filed": "2019-07-22",
+   "institutionalCompetition": 348.63
+  },
+  {
+   "corpCode": "01021666",
+   "name": "덕산테코피아",
    "rceptNo": "20190729000089",
    "filed": "2019-07-29",
    "retailCompetition": 1.9596735477676428
@@ -59770,8 +61254,21 @@
   {
    "corpCode": "01211232",
    "name": "코윈로보틱스",
+   "rceptNo": "20190723000071",
+   "filed": "2019-07-23"
+  },
+  {
+   "corpCode": "01211232",
+   "name": "코윈로보틱스",
    "rceptNo": "20190730000105",
    "filed": "2019-07-30"
+  },
+  {
+   "corpCode": "00828761",
+   "name": "레이",
+   "rceptNo": "20190725000036",
+   "filed": "2019-07-25",
+   "institutionalCompetition": 1013.19
   },
   {
    "corpCode": "00828761",
@@ -59790,9 +61287,23 @@
   {
    "corpCode": "00624749",
    "name": "에스피시스템스",
+   "rceptNo": "20190801000089",
+   "filed": "2019-08-01",
+   "institutionalCompetition": 1116.32
+  },
+  {
+   "corpCode": "00624749",
+   "name": "에스피시스템스",
    "rceptNo": "20190808000380",
    "filed": "2019-08-09",
    "retailCompetition": 786.161
+  },
+  {
+   "corpCode": "01390399",
+   "name": "솔트웨어",
+   "rceptNo": "20190805000085",
+   "filed": "2019-08-05",
+   "institutionalCompetition": 793.61
   },
   {
    "corpCode": "01390399",
@@ -59804,6 +61315,13 @@
   {
    "corpCode": "00770312",
    "name": "마니커에프앤지",
+   "rceptNo": "20190805000097",
+   "filed": "2019-08-05",
+   "institutionalCompetition": 1056.91
+  },
+  {
+   "corpCode": "00770312",
+   "name": "마니커에프앤지",
    "rceptNo": "20190813000224",
    "filed": "2019-08-13",
    "retailCompetition": 1216.4799230769231
@@ -59811,9 +61329,23 @@
   {
    "corpCode": "01136001",
    "name": "나노실리칸첨단소재",
+   "rceptNo": "20190806000210",
+   "filed": "2019-08-06",
+   "institutionalCompetition": 39.3
+  },
+  {
+   "corpCode": "01136001",
+   "name": "나노실리칸첨단소재",
    "rceptNo": "20190816000080",
    "filed": "2019-08-16",
    "retailCompetition": 2.5844298245614037
+  },
+  {
+   "corpCode": "01219155",
+   "name": "네오크레마",
+   "rceptNo": "20190809000196",
+   "filed": "2019-08-09",
+   "institutionalCompetition": 96.6
   },
   {
    "corpCode": "01219155",
@@ -59832,9 +61364,23 @@
   {
    "corpCode": "01069736",
    "name": "한독크린텍",
+   "rceptNo": "20190826000182",
+   "filed": "2019-08-26",
+   "institutionalCompetition": 1117.61
+  },
+  {
+   "corpCode": "01069736",
+   "name": "한독크린텍",
    "rceptNo": "20190830001465",
    "filed": "2019-08-30",
    "retailCompetition": 728.2768571428571
+  },
+  {
+   "corpCode": "01327092",
+   "name": "라닉스",
+   "rceptNo": "20190903000122",
+   "filed": "2019-09-03",
+   "institutionalCompetition": 51.68
   },
   {
    "corpCode": "01327092",
@@ -59846,9 +61392,22 @@
   {
    "corpCode": "01359815",
    "name": "한울반도체",
+   "rceptNo": "20190903000143",
+   "filed": "2019-09-03"
+  },
+  {
+   "corpCode": "01359815",
+   "name": "한울반도체",
    "rceptNo": "20190910000532",
    "filed": "2019-09-10",
    "retailCompetition": 254.809
+  },
+  {
+   "corpCode": "01070149",
+   "name": "올리패스",
+   "rceptNo": "20190904000188",
+   "filed": "2019-09-04",
+   "institutionalCompetition": 11.07
   },
   {
    "corpCode": "01070149",
@@ -59867,6 +61426,12 @@
   {
    "corpCode": "01393721",
    "name": "포커스에이아이",
+   "rceptNo": "20190920000023",
+   "filed": "2019-09-20"
+  },
+  {
+   "corpCode": "01393721",
+   "name": "포커스에이아이",
    "rceptNo": "20190926001033",
    "filed": "2019-09-26",
    "retailCompetition": 268.72621428571426
@@ -59881,8 +61446,22 @@
   {
    "corpCode": "01135057",
    "name": "녹십자웰빙",
+   "rceptNo": "20190927000461",
+   "filed": "2019-09-27",
+   "institutionalCompetition": 657.93
+  },
+  {
+   "corpCode": "01135057",
+   "name": "녹십자웰빙",
    "rceptNo": "20191008000276",
    "filed": "2019-10-08"
+  },
+  {
+   "corpCode": "00595182",
+   "name": "아톤",
+   "rceptNo": "20191004000366",
+   "filed": "2019-10-04",
+   "institutionalCompetition": 810.88
   },
   {
    "corpCode": "00595182",
@@ -59894,9 +61473,22 @@
   {
    "corpCode": "00986898",
    "name": "팜스빌",
+   "rceptNo": "20191007000183",
+   "filed": "2019-10-07"
+  },
+  {
+   "corpCode": "00986898",
+   "name": "팜스빌",
    "rceptNo": "20191015000143",
    "filed": "2019-10-15",
    "retailCompetition": 674.0412698412698
+  },
+  {
+   "corpCode": "01398151",
+   "name": "밸로프",
+   "rceptNo": "20191011000128",
+   "filed": "2019-10-11",
+   "institutionalCompetition": 562.29
   },
   {
    "corpCode": "01398151",
@@ -59908,9 +61500,22 @@
   {
    "corpCode": "00964595",
    "name": "엔바이오니아",
+   "rceptNo": "20191011000195",
+   "filed": "2019-10-11"
+  },
+  {
+   "corpCode": "00964595",
+   "name": "엔바이오니아",
    "rceptNo": "20191018000002",
    "filed": "2019-10-18",
    "retailCompetition": 910.3169819819819
+  },
+  {
+   "corpCode": "00769158",
+   "name": "케이엔제이",
+   "rceptNo": "20191015000134",
+   "filed": "2019-10-15",
+   "institutionalCompetition": 1144.3
   },
   {
    "corpCode": "00769158",
@@ -59929,9 +61534,22 @@
   {
    "corpCode": "01407158",
    "name": "이노테나",
+   "rceptNo": "20191017000015",
+   "filed": "2019-10-17",
+   "institutionalCompetition": 365.73
+  },
+  {
+   "corpCode": "01407158",
+   "name": "이노테나",
    "rceptNo": "20191024000045",
    "filed": "2019-10-24",
    "retailCompetition": 84.99825
+  },
+  {
+   "corpCode": "01267222",
+   "name": "에피소드컴퍼니",
+   "rceptNo": "20191017000133",
+   "filed": "2019-10-17"
   },
   {
    "corpCode": "01267222",
@@ -59950,6 +61568,13 @@
   {
    "corpCode": "00150633",
    "name": "지누스",
+   "rceptNo": "20191018000352",
+   "filed": "2019-10-18",
+   "institutionalCompetition": 45.68
+  },
+  {
+   "corpCode": "00150633",
+   "name": "지누스",
    "rceptNo": "20191024000304",
    "filed": "2019-10-24",
    "retailCompetition": 0.29656142673894154
@@ -59957,9 +61582,23 @@
   {
    "corpCode": "01309388",
    "name": "LS티라유텍",
+   "rceptNo": "20191021000122",
+   "filed": "2019-10-21",
+   "institutionalCompetition": 1240.9
+  },
+  {
+   "corpCode": "01309388",
+   "name": "LS티라유텍",
    "rceptNo": "20191029000255",
    "filed": "2019-10-29",
    "retailCompetition": 1164.1604444444445
+  },
+  {
+   "corpCode": "00367844",
+   "name": "자이에스앤디",
+   "rceptNo": "20191024000167",
+   "filed": "2019-10-24",
+   "institutionalCompetition": 768.58
   },
   {
    "corpCode": "00367844",
@@ -59978,9 +61617,23 @@
   {
    "corpCode": "00579980",
    "name": "아이티엠반도체",
+   "rceptNo": "20191029000233",
+   "filed": "2019-10-29",
+   "institutionalCompetition": 1078.5
+  },
+  {
+   "corpCode": "00579980",
+   "name": "아이티엠반도체",
    "rceptNo": "20191105000121",
    "filed": "2019-11-05",
    "retailCompetition": 321.090900990099
+  },
+  {
+   "corpCode": "01222867",
+   "name": "제테마",
+   "rceptNo": "20191104000265",
+   "filed": "2019-11-04",
+   "institutionalCompetition": 12.41
   },
   {
    "corpCode": "01222867",
@@ -59992,9 +61645,22 @@
   {
    "corpCode": "01058101",
    "name": "라파스",
+   "rceptNo": "20191030000168",
+   "filed": "2019-10-30"
+  },
+  {
+   "corpCode": "01058101",
+   "name": "라파스",
    "rceptNo": "20191106000134",
    "filed": "2019-11-06",
    "retailCompetition": 813.1640234375
+  },
+  {
+   "corpCode": "00540340",
+   "name": "코리아센터",
+   "rceptNo": "20191120000493",
+   "filed": "2019-11-20",
+   "institutionalCompetition": 37.77
   },
   {
    "corpCode": "00540340",
@@ -60006,9 +61672,23 @@
   {
    "corpCode": "01222432",
    "name": "에스제이그룹",
+   "rceptNo": "20191105000198",
+   "filed": "2019-11-05",
+   "institutionalCompetition": 946.62
+  },
+  {
+   "corpCode": "01222432",
+   "name": "에스제이그룹",
    "rceptNo": "20191111000382",
    "filed": "2019-11-11",
    "retailCompetition": 512.876768292683
+  },
+  {
+   "corpCode": "01335930",
+   "name": "티움바이오",
+   "rceptNo": "20191108000165",
+   "filed": "2019-11-08",
+   "institutionalCompetition": 37.3
   },
   {
    "corpCode": "01335930",
@@ -60020,9 +61700,23 @@
   {
    "corpCode": "00304915",
    "name": "코리아에셋투자증권",
+   "rceptNo": "20191107000229",
+   "filed": "2019-11-07",
+   "institutionalCompetition": 945.66
+  },
+  {
+   "corpCode": "00304915",
+   "name": "코리아에셋투자증권",
    "rceptNo": "20191114001532",
    "filed": "2019-11-14",
    "retailCompetition": 231.77996875
+  },
+  {
+   "corpCode": "01199550",
+   "name": "HD현대에너지솔루션",
+   "rceptNo": "20191106000364",
+   "filed": "2019-11-06",
+   "institutionalCompetition": 26.63
   },
   {
    "corpCode": "01199550",
@@ -60034,6 +61728,13 @@
   {
    "corpCode": "00765462",
    "name": "씨에스베어링",
+   "rceptNo": "20191107000126",
+   "filed": "2019-11-07",
+   "institutionalCompetition": 1246.86
+  },
+  {
+   "corpCode": "00765462",
+   "name": "씨에스베어링",
    "rceptNo": "20191114002514",
    "filed": "2019-11-14",
    "retailCompetition": 699.6686344537815
@@ -60041,8 +61742,20 @@
   {
    "corpCode": "00486875",
    "name": "우양",
+   "rceptNo": "20191108000063",
+   "filed": "2019-11-08"
+  },
+  {
+   "corpCode": "00486875",
+   "name": "우양",
    "rceptNo": "20191115000084",
    "filed": "2019-11-15"
+  },
+  {
+   "corpCode": "01189438",
+   "name": "HLB바이오스텝",
+   "rceptNo": "20191113000356",
+   "filed": "2019-11-13"
   },
   {
    "corpCode": "01189438",
@@ -60054,6 +61767,12 @@
   {
    "corpCode": "00450010",
    "name": "씨티알모빌리티",
+   "rceptNo": "20191112000115",
+   "filed": "2019-11-12"
+  },
+  {
+   "corpCode": "00450010",
+   "name": "씨티알모빌리티",
    "rceptNo": "20191118000215",
    "filed": "2019-11-18",
    "retailCompetition": 580.5019761904762
@@ -60061,9 +61780,22 @@
   {
    "corpCode": "01408999",
    "name": "웨이버스",
+   "rceptNo": "20191115000310",
+   "filed": "2019-11-15"
+  },
+  {
+   "corpCode": "01408999",
+   "name": "웨이버스",
    "rceptNo": "20191121000071",
    "filed": "2019-11-21",
    "retailCompetition": 0.20899553571428572
+  },
+  {
+   "corpCode": "00562245",
+   "name": "태웅로직스",
+   "rceptNo": "20191125000230",
+   "filed": "2019-11-25",
+   "institutionalCompetition": 1024.98
   },
   {
    "corpCode": "00562245",
@@ -60082,6 +61814,12 @@
   {
    "corpCode": "01227039",
    "name": "파라택시스코리아",
+   "rceptNo": "20191211000331",
+   "filed": "2019-12-11"
+  },
+  {
+   "corpCode": "01227039",
+   "name": "파라택시스코리아",
    "rceptNo": "20191217000229",
    "filed": "2019-12-17",
    "retailCompetition": 33.520857142857146
@@ -60096,6 +61834,13 @@
   {
    "corpCode": "01153293",
    "name": "제이엘케이",
+   "rceptNo": "20191129001523",
+   "filed": "2019-11-29",
+   "institutionalCompetition": 69.81
+  },
+  {
+   "corpCode": "01153293",
+   "name": "제이엘케이",
    "rceptNo": "20191205000243",
    "filed": "2019-12-05",
    "retailCompetition": 8.4858
@@ -60103,9 +61848,23 @@
   {
    "corpCode": "01336373",
    "name": "메드팩토",
+   "rceptNo": "20191209000245",
+   "filed": "2019-12-09",
+   "institutionalCompetition": 86.41
+  },
+  {
+   "corpCode": "01336373",
+   "name": "메드팩토",
    "rceptNo": "20191213000426",
    "filed": "2019-12-13",
    "retailCompetition": 18.844010589013898
+  },
+  {
+   "corpCode": "01344336",
+   "name": "신테카바이오",
+   "rceptNo": "20191206000108",
+   "filed": "2019-12-06",
+   "institutionalCompetition": 75.61
   },
   {
    "corpCode": "01344336",
@@ -60124,6 +61883,13 @@
   {
    "corpCode": "01416642",
    "name": "다보링크",
+   "rceptNo": "20191206000309",
+   "filed": "2019-12-06",
+   "institutionalCompetition": 38.05
+  },
+  {
+   "corpCode": "01416642",
+   "name": "다보링크",
    "rceptNo": "20191212000070",
    "filed": "2019-12-12",
    "retailCompetition": 0.37321923076923075
@@ -60138,9 +61904,22 @@
   {
    "corpCode": "01414422",
    "name": "아이비김영",
+   "rceptNo": "20191211000038",
+   "filed": "2019-12-11"
+  },
+  {
+   "corpCode": "01414422",
+   "name": "아이비김영",
    "rceptNo": "20191218000430",
    "filed": "2019-12-19",
    "retailCompetition": 1.4275833333333334
+  },
+  {
+   "corpCode": "01416572",
+   "name": "세림B&G",
+   "rceptNo": "20191213000135",
+   "filed": "2019-12-13",
+   "institutionalCompetition": 54.68
   },
   {
    "corpCode": "01416572",
@@ -60152,9 +61931,23 @@
   {
    "corpCode": "01343665",
    "name": "RF머트리얼즈",
+   "rceptNo": "20191211000158",
+   "filed": "2019-12-11",
+   "institutionalCompetition": 1290.21
+  },
+  {
+   "corpCode": "01343665",
+   "name": "RF머트리얼즈",
    "rceptNo": "20191217000150",
    "filed": "2019-12-17",
    "retailCompetition": 1397.9662142857144
+  },
+  {
+   "corpCode": "01071041",
+   "name": "CJ 바이오사이언스",
+   "rceptNo": "20191216000195",
+   "filed": "2019-12-16",
+   "institutionalCompetition": 51.11
   },
   {
    "corpCode": "01071041",
@@ -60187,9 +61980,23 @@
   {
    "corpCode": "00867973",
    "name": "서남",
+   "rceptNo": "20200207000124",
+   "filed": "2020-02-07",
+   "institutionalCompetition": 1228.4
+  },
+  {
+   "corpCode": "00867973",
+   "name": "서남",
    "rceptNo": "20200214000561",
    "filed": "2020-02-14",
    "retailCompetition": 881.6033714285714
+  },
+  {
+   "corpCode": "00447575",
+   "name": "제이앤티씨",
+   "rceptNo": "20200221001043",
+   "filed": "2020-02-21",
+   "institutionalCompetition": 1077.88
   },
   {
    "corpCode": "00447575",
@@ -60201,9 +62008,22 @@
   {
    "corpCode": "01011395",
    "name": "레몬",
+   "rceptNo": "20200218000942",
+   "filed": "2020-02-18"
+  },
+  {
+   "corpCode": "01011395",
+   "name": "레몬",
    "rceptNo": "20200224002209",
    "filed": "2020-02-24",
    "retailCompetition": 800.0663902439024
+  },
+  {
+   "corpCode": "01158553",
+   "name": "켄코아에어로스페이스",
+   "rceptNo": "20200219001065",
+   "filed": "2020-02-19",
+   "institutionalCompetition": 120.75
   },
   {
    "corpCode": "01158553",
@@ -60214,9 +62034,23 @@
   {
    "corpCode": "00488402",
    "name": "서울바이오시스",
+   "rceptNo": "20200225001767",
+   "filed": "2020-02-25",
+   "institutionalCompetition": 1119
+  },
+  {
+   "corpCode": "00488402",
+   "name": "서울바이오시스",
    "rceptNo": "20200302000359",
    "filed": "2020-03-02",
    "retailCompetition": 942.702875
+  },
+  {
+   "corpCode": "00862853",
+   "name": "플레이디",
+   "rceptNo": "20200227004233",
+   "filed": "2020-02-27",
+   "institutionalCompetition": 1270.7
   },
   {
    "corpCode": "00862853",

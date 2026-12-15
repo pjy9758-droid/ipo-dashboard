@@ -22,9 +22,12 @@
    "finalPrice": 15100,
    "amountKrw": 88033000000,
    "priceBandLow": 12300,
+   "priceBandHigh": 15100,
    "shares": 5830000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 342.99
+  },
   "prices": {
    "firstDayClose": 24600
   },
@@ -93,9 +96,11 @@
    "finalPrice": 12000,
    "amountKrw": 48000000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 15000,
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 188.69,
    "retailCompetition": 40.35235
   },
   "prices": {
@@ -354,9 +359,12 @@
    "finalPrice": 10300,
    "amountKrw": 281163000000,
    "priceBandLow": 9100,
+   "priceBandHigh": 10300,
    "shares": 27297345
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 149.83
+  },
   "prices": {
    "firstDayClose": 6590
   },
@@ -463,9 +471,12 @@
    "finalPrice": 10200,
    "amountKrw": 27030000000,
    "priceBandLow": 9000,
+   "priceBandHigh": 10200,
    "shares": 2650000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 306.39
+  },
   "prices": {
    "firstDayClose": 10350
   },
@@ -505,9 +516,12 @@
    "finalPrice": 32000,
    "amountKrw": 81467000000,
    "priceBandLow": 45000,
+   "priceBandHigh": 50000,
    "shares": 2545831
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 22.96
+  },
   "prices": {
    "firstDayClose": 34500
   },
@@ -708,9 +722,12 @@
    "finalPrice": 17500,
    "amountKrw": 26250000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 17500,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 216.32
+  },
   "prices": {
    "firstDayClose": 85750
   },
@@ -808,9 +825,12 @@
    "finalPrice": 15000,
    "amountKrw": 15345000000,
    "priceBandLow": 14500,
+   "priceBandHigh": 18000,
    "shares": 1023000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 220.1
+  },
   "prices": {
    "firstDayClose": 8849
   },
@@ -965,9 +985,12 @@
    "finalPrice": 8500,
    "amountKrw": 62050000000,
    "priceBandLow": 7500,
+   "priceBandHigh": 9000,
    "shares": 7300000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 71.69
+  },
   "prices": {
    "firstDayClose": 4759
   },
@@ -1007,9 +1030,12 @@
    "finalPrice": 35000,
    "amountKrw": 38500000000,
    "priceBandLow": 27000,
+   "priceBandHigh": 31000,
    "shares": 1100000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 941.86
+  },
   "prices": {
    "firstDayClose": 11951
   },
@@ -1049,9 +1075,12 @@
    "finalPrice": 5200,
    "amountKrw": 14390000000,
    "priceBandLow": 4600,
+   "priceBandHigh": 5200,
    "shares": 2769000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 753.07
+  },
   "prices": {
    "firstDayClose": 12550
   },
@@ -1147,9 +1176,12 @@
    "finalPrice": 30000,
    "amountKrw": 72000000000,
    "priceBandLow": 27000,
+   "priceBandHigh": 32500,
    "shares": 2400000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 224.57
+  },
   "prices": {
    "firstDayClose": 21475
   },
@@ -1217,9 +1249,12 @@
    "finalPrice": 14500,
    "amountKrw": 60900000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 14500,
    "shares": 4200000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 406.09
+  },
   "prices": {
    "firstDayClose": 16481
   },
@@ -1465,9 +1500,12 @@
    "finalPrice": 17500,
    "amountKrw": 29750000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 1700000
   },
   "results": {
+   "institutionalCompetition": 501.2,
+   "lockupRatio": 0.078,
    "retailCompetition": 116.61911111111111
   },
   "prices": {
@@ -1585,9 +1623,12 @@
    "finalPrice": 25000,
    "amountKrw": 41617000000,
    "priceBandLow": 30000,
+   "priceBandHigh": 35000,
    "shares": 1664670
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 40.13
+  },
   "prices": {
    "firstDayClose": 24250
   },
@@ -1627,9 +1668,12 @@
    "finalPrice": 10300,
    "amountKrw": 15450000000,
    "priceBandLow": 10300,
+   "priceBandHigh": 11500,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 233.84
+  },
   "prices": {
    "firstDayClose": 2883
   },
@@ -1669,9 +1713,12 @@
    "finalPrice": 17000,
    "amountKrw": 19320000000,
    "priceBandLow": 19200,
+   "priceBandHigh": 22500,
    "shares": 1136460
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 95.67
+  },
   "prices": {
    "firstDayClose": 5589
   },
@@ -1741,9 +1788,12 @@
    "finalPrice": 3800,
    "amountKrw": 27211000000,
    "priceBandLow": 3800,
+   "priceBandHigh": 4300,
    "shares": 7160708
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 73.1
+  },
   "prices": {
    "firstDayClose": 4445
   },
@@ -1823,9 +1873,12 @@
    "finalPrice": 43000,
    "amountKrw": 20275000000,
    "priceBandLow": 38000,
+   "priceBandHigh": 43000,
    "shares": 471500
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 492.1
+  },
   "prices": {
    "firstDayClose": 11915
   },
@@ -2015,9 +2068,12 @@
    "finalPrice": 11500,
    "amountKrw": 19550000000,
    "priceBandLow": 10500,
+   "priceBandHigh": 11500,
    "shares": 1700000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 157.55
+  },
   "prices": {
    "firstDayClose": 14950
   },
@@ -2086,9 +2142,12 @@
    "finalPrice": 27000,
    "amountKrw": 40800000000,
    "priceBandLow": 23900,
+   "priceBandHigh": 30700,
    "shares": 1511125
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 274.19
+  },
   "prices": {
    "firstDayClose": 36438
   },
@@ -2129,6 +2188,7 @@
    "finalPrice": 8000,
    "amountKrw": 35200000000,
    "priceBandLow": 7400,
+   "priceBandHigh": 9400,
    "shares": 4650000
   },
   "results": {},
@@ -2227,9 +2287,12 @@
    "finalPrice": 54000,
    "amountKrw": 72360000000,
    "priceBandLow": 48000,
+   "priceBandHigh": 54000,
    "shares": 1340000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 573
+  },
   "prices": {
    "firstDayClose": 31250
   },
@@ -2270,10 +2333,12 @@
    "finalPrice": 30000,
    "amountKrw": 900845000000,
    "priceBandLow": 29000,
-   "priceBandHigh": 50000,
+   "priceBandHigh": 33000,
    "shares": 30028180
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 9.81
+  },
   "prices": {
    "firstDayClose": 35900
   },
@@ -2442,9 +2507,12 @@
    "finalPrice": 41000,
    "amountKrw": 184402000000,
    "priceBandLow": 36400,
+   "priceBandHigh": 41000,
    "shares": 4497600
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 153.08
+  },
   "prices": {
    "firstDayClose": 36800
   },
@@ -2693,10 +2761,13 @@
    ],
    "finalPrice": 136000,
    "amountKrw": 2249617000000,
-   "priceBandLow": 639000,
+   "priceBandLow": 1136000,
+   "priceBandHigh": 136000,
    "shares": 5009000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 295.63
+  },
   "prices": {
    "firstDayClose": 207839
   },
@@ -2737,9 +2808,12 @@
    "finalPrice": 12000,
    "amountKrw": 65784000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 14000,
    "shares": 5482000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 57.64
+  },
   "prices": {
    "firstDayClose": 9012
   },
@@ -3205,9 +3279,12 @@
    "finalPrice": 4500,
    "amountKrw": 14625000000,
    "priceBandLow": 5900,
+   "priceBandHigh": 6700,
    "shares": 3250000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 40.88
+  },
   "prices": {
    "firstDayClose": 8020
   },
@@ -3371,9 +3448,12 @@
    "finalPrice": 15000,
    "amountKrw": 150000000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 10000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 74.98
+  },
   "prices": {
    "firstDayClose": 8238
   },
@@ -3415,9 +3495,11 @@
    "finalPrice": 8000,
    "amountKrw": 14000000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 18000,
    "shares": 1750000
   },
   "results": {
+   "institutionalCompetition": 18.4,
    "retailCompetition": 97.70326857142857
   },
   "prices": {
@@ -3478,7 +3560,7 @@
    "demandForecastEnd": "2017-02-09",
    "subscriptionStart": "2017-02-13",
    "subscriptionEnd": "2017-02-14",
-   "listing": "2017-02-22"
+   "listing": "2017-02-23"
   },
   "offer": {
    "underwriters": [
@@ -3487,9 +3569,12 @@
    "finalPrice": 8000,
    "amountKrw": 12000000000,
    "priceBandLow": 10500,
+   "priceBandHigh": 13000,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 6.61
+  },
   "prices": {
    "firstDayClose": 2728
   },
@@ -3528,10 +3613,13 @@
    ],
    "finalPrice": 6000,
    "amountKrw": 19200000000,
-   "priceBandLow": 11350,
+   "priceBandLow": 6000,
+   "priceBandHigh": 6800,
    "shares": 4095570
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 31.09
+  },
   "prices": {
    "firstDayClose": 4885
   },
@@ -3571,9 +3659,11 @@
    "finalPrice": 1700,
    "amountKrw": 7427000000,
    "priceBandLow": 2500,
+   "priceBandHigh": 2800,
    "shares": 4368932
   },
   "results": {
+   "institutionalCompetition": 11.2,
    "retailCompetition": 2.9548022262649085
   },
   "prices": {
@@ -3956,9 +4046,12 @@
    "finalPrice": 3500,
    "amountKrw": 13182000000,
    "priceBandLow": 3000,
+   "priceBandHigh": 3500,
    "shares": 3766285
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 471.31
+  },
   "prices": {
    "firstDayClose": 2993
   },
@@ -4126,9 +4219,12 @@
    "finalPrice": 26000,
    "amountKrw": 26000000000,
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 1000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 182.6
+  },
   "prices": {
    "firstDayClose": 13811
   },
@@ -4196,9 +4292,12 @@
    "finalPrice": 14000,
    "amountKrw": 14000000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 1000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 624.02
+  },
   "prices": {
    "firstDayClose": 17450
   },
@@ -4238,10 +4337,13 @@
    ],
    "finalPrice": 12000,
    "amountKrw": 57600000000,
-   "priceBandLow": 1855,
+   "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 19000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 26.66
+  },
   "prices": {
    "firstDayClose": 10234
   },
@@ -4506,9 +4608,12 @@
    "finalPrice": 13000,
    "amountKrw": 32500000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 2500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 580.68
+  },
   "prices": {
    "firstDayClose": 4388
   },
@@ -4574,9 +4679,13 @@
     "하나증권주식회사"
    ],
    "finalPrice": 21000,
-   "amountKrw": 11815000000
+   "amountKrw": 11815000000,
+   "priceBandLow": 16500,
+   "priceBandHigh": 18500
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 706.16
+  },
   "prices": {
    "firstDayClose": 7763
   },
@@ -4673,9 +4782,12 @@
    "finalPrice": 12000,
    "amountKrw": 23280000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 1940000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 689.9
+  },
   "prices": {
    "firstDayClose": 7975
   },
@@ -4772,9 +4884,12 @@
    "finalPrice": 14300,
    "amountKrw": 24134000000,
    "priceBandLow": 12500,
+   "priceBandHigh": 14300,
    "shares": 1687700
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 557.61
+  },
   "prices": {
    "firstDayClose": 17600
   },
@@ -4840,7 +4955,9 @@
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 41000,
-   "amountKrw": 1008764000000
+   "amountKrw": 1008764000000,
+   "priceBandLow": 32500,
+   "priceBandHigh": 41000
   },
   "results": {
    "retailCompetition": 6.945319866688344
@@ -4916,7 +5033,9 @@
    "priceBandLow": 41000,
    "shares": 1160000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 647.18
+  },
   "prices": {
    "firstDayClose": 19070
   },
@@ -5148,9 +5267,12 @@
    "finalPrice": 3800,
    "amountKrw": 53200000000,
    "priceBandLow": 3800,
+   "priceBandHigh": 5800,
    "shares": 14000000
   },
-  "results": {},
+  "results": {
+   "lockupRatio": 1
+  },
   "prices": {
    "firstDayClose": 20250
   },
@@ -5377,7 +5499,9 @@
    "priceBandLow": 15500,
    "shares": 800000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 729.64
+  },
   "prices": {
    "firstDayClose": 16530
   },
@@ -5474,9 +5598,12 @@
    "finalPrice": 17700,
    "amountKrw": 32373000000,
    "priceBandLow": 15200,
+   "priceBandHigh": 17700,
    "shares": 1829000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 557.47
+  },
   "prices": {
    "firstDayClose": 9450
   },
@@ -5544,9 +5671,11 @@
    "finalPrice": 37000,
    "amountKrw": 55500000000,
    "priceBandLow": 37000,
+   "priceBandHigh": 44000,
    "shares": 1500000
   },
   "results": {
+   "institutionalCompetition": 7.87,
    "retailCompetition": 0.7257333333333333
   },
   "prices": {
@@ -5649,9 +5778,12 @@
    "finalPrice": 3300,
    "amountKrw": 15180000000,
    "priceBandLow": 2700,
+   "priceBandHigh": 3300,
    "shares": 4600000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 395.83
+  },
   "prices": {
    "firstDayClose": 5680
   },
@@ -5791,9 +5923,12 @@
    "finalPrice": 7500,
    "amountKrw": 11400000000,
    "priceBandLow": 7500,
+   "priceBandHigh": 10000,
    "shares": 1520000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 129.22
+  },
   "prices": {
    "firstDayClose": 4784
   },
@@ -5833,9 +5968,12 @@
    "finalPrice": 13500,
    "amountKrw": 11205000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 13500,
    "shares": 830000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 620.04
+  },
   "prices": {
    "firstDayClose": 7819
   },
@@ -5962,9 +6100,11 @@
    "finalPrice": 20000,
    "amountKrw": 20140000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 1007000
   },
   "results": {
+   "institutionalCompetition": 539.1,
    "retailCompetition": 118.17369973606583
   },
   "prices": {
@@ -6061,10 +6201,14 @@
    ],
    "finalPrice": 38300,
    "amountKrw": 68940000000,
-   "priceBandLow": 2150,
+   "priceBandLow": 31200,
+   "priceBandHigh": 38300,
    "shares": 5440000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 357.12,
+   "lockupRatio": 0.11240082702324505
+  },
   "prices": {
    "firstDayClose": 10810
   },
@@ -6249,9 +6393,12 @@
    "finalPrice": 6000,
    "amountKrw": 14628000000,
    "priceBandLow": 5250,
+   "priceBandHigh": 6000,
    "shares": 2438000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 656.89
+  },
   "prices": {
    "firstDayClose": 14435
   },
@@ -6350,9 +6497,12 @@
    "finalPrice": 15500,
    "amountKrw": 38750000000,
    "priceBandLow": 13500,
+   "priceBandHigh": 15500,
    "shares": 2500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 282.69
+  },
   "prices": {
    "firstDayClose": 7925
   },
@@ -6392,9 +6542,12 @@
    "finalPrice": 13300,
    "amountKrw": 9310000000,
    "priceBandLow": 11600,
+   "priceBandHigh": 13300,
    "shares": 700000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 601.54
+  },
   "prices": {
    "firstDayClose": 6276
   },
@@ -6462,9 +6615,12 @@
    "finalPrice": 16000,
    "amountKrw": 33600000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 14000,
    "shares": 2100000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 482.4
+  },
   "prices": {
    "firstDayClose": 4170
   },
@@ -6532,9 +6688,12 @@
    "finalPrice": 10000,
    "amountKrw": 6807000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 680741
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 564.87
+  },
   "prices": {
    "firstDayClose": 13000
   },
@@ -6574,9 +6733,11 @@
    "finalPrice": 103000,
    "amountKrw": 185400000000,
    "priceBandLow": 80000,
+   "priceBandHigh": 103000,
    "shares": 1800000
   },
   "results": {
+   "institutionalCompetition": 62.4,
    "retailCompetition": 0.2167361111111111
   },
   "prices": {
@@ -6618,9 +6779,12 @@
    "finalPrice": 16000,
    "amountKrw": 33106000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 14500,
    "shares": 2069120
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 727.7
+  },
   "prices": {
    "firstDayClose": 14078
   },
@@ -6691,9 +6855,11 @@
    "finalPrice": 18000,
    "amountKrw": 22500000000,
    "priceBandLow": 14000,
+   "priceBandHigh": 16000,
    "shares": 1250000
   },
   "results": {
+   "institutionalCompetition": 596.2,
    "retailCompetition": 226.52572457245725
   },
   "prices": {
@@ -6736,9 +6902,12 @@
    "finalPrice": 23000,
    "amountKrw": 38180000000,
    "priceBandLow": 23000,
+   "priceBandHigh": 26000,
    "shares": 1660000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 16.81
+  },
   "prices": {
    "firstDayClose": 27000
   },
@@ -7021,9 +7190,13 @@
     "신한투자증권 주식회사"
    ],
    "finalPrice": 12500,
-   "amountKrw": 8800000000
+   "amountKrw": 8800000000,
+   "priceBandLow": 12500,
+   "priceBandHigh": 15500
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 61.83
+  },
   "prices": {
    "firstDayClose": 16250
   },
@@ -7178,9 +7351,12 @@
    "finalPrice": 25000,
    "amountKrw": 22400000000,
    "priceBandLow": 28000,
+   "priceBandHigh": 33000,
    "shares": 1120000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 5.05
+  },
   "prices": {
    "firstDayClose": 6268
   },
@@ -7337,6 +7513,7 @@
    "finalPrice": 35000,
    "amountKrw": 210000000000,
    "priceBandLow": 30900,
+   "priceBandHigh": 35000,
    "shares": 6000000
   },
   "results": {
@@ -7605,9 +7782,12 @@
    "finalPrice": 15000,
    "amountKrw": 30000000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 15000,
    "shares": 2000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 247.25
+  },
   "prices": {
    "firstDayClose": 13300
   },
@@ -7646,7 +7826,8 @@
    ],
    "finalPrice": 4700,
    "amountKrw": 28914000000,
-   "priceBandLow": 1505,
+   "priceBandLow": 4300,
+   "priceBandHigh": 4700,
    "shares": 19000000
   },
   "results": {
@@ -7875,9 +8056,11 @@
    "finalPrice": 33000,
    "amountKrw": 66000000000,
    "priceBandLow": 25000,
+   "priceBandHigh": 30000,
    "shares": 2000000
   },
   "results": {
+   "institutionalCompetition": 719.26,
    "retailCompetition": 664.687625
   },
   "prices": {
@@ -7975,9 +8158,12 @@
    "finalPrice": 9500,
    "amountKrw": 16245000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 9500,
    "shares": 1710000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 298.48
+  },
   "prices": {
    "firstDayClose": 13500
   },
@@ -8019,7 +8205,9 @@
    "priceBandLow": 26000,
    "shares": 4595450
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 5.48
+  },
   "prices": {
    "firstDayClose": 23800
   },
@@ -8168,10 +8356,12 @@
    ],
    "finalPrice": 31800,
    "amountKrw": 381600000000,
-   "priceBandLow": 7280,
+   "priceBandLow": 26800,
+   "priceBandHigh": 31800,
    "shares": 15000000
   },
   "results": {
+   "institutionalCompetition": 274.55,
    "retailCompetition": 134.0507
   },
   "prices": {
@@ -8269,6 +8459,7 @@
    "finalPrice": 10000,
    "amountKrw": 21300000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 2130000
   },
   "results": {},
@@ -8314,6 +8505,7 @@
    "shares": 30000000
   },
   "results": {
+   "institutionalCompetition": 17.03,
    "retailCompetition": 0.4287748241836471
   },
   "prices": {
@@ -8355,9 +8547,12 @@
    "finalPrice": 2800,
    "amountKrw": 12512000000,
    "priceBandLow": 3300,
+   "priceBandHigh": 3900,
    "shares": 4468543
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 78.86
+  },
   "prices": {
    "firstDayClose": 1146
   },
@@ -8563,9 +8758,12 @@
    "finalPrice": 15000,
    "amountKrw": 30450000000,
    "priceBandLow": 10800,
+   "priceBandHigh": 13700,
    "shares": 2030000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 836.68
+  },
   "prices": {
    "firstDayClose": 6000
   },
@@ -8643,10 +8841,12 @@
    "finalPrice": 56000,
    "amountKrw": 43120000000,
    "priceBandLow": 45000,
-   "priceBandHigh": 37000,
+   "priceBandHigh": 70000,
    "shares": 770000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 258.68
+  },
   "prices": {
    "firstDayClose": 13131
   },
@@ -8684,7 +8884,9 @@
     "IBK투자증권(주)"
    ],
    "finalPrice": 12000,
-   "amountKrw": 28200000000
+   "amountKrw": 28200000000,
+   "priceBandLow": 10000,
+   "priceBandHigh": 13000
   },
   "results": {},
   "prices": {
@@ -8754,9 +8956,12 @@
    "finalPrice": 23000,
    "amountKrw": 13845000000,
    "priceBandLow": 17500,
+   "priceBandHigh": 20500,
    "shares": 601942
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 907.12
+  },
   "prices": {
    "firstDayClose": 12632
   },
@@ -8824,9 +9029,11 @@
    "finalPrice": 6500,
    "amountKrw": 22087000000,
    "priceBandLow": 5000,
+   "priceBandHigh": 5500,
    "shares": 3398058
   },
   "results": {
+   "institutionalCompetition": 640.8,
    "retailCompetition": 208.83921345662728
   },
   "prices": {
@@ -8910,6 +9117,7 @@
    "finalPrice": 4500,
    "amountKrw": 4500000000,
    "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 1000000
   },
   "results": {
@@ -9134,9 +9342,12 @@
    "finalPrice": 7700,
    "amountKrw": 9240000000,
    "priceBandLow": 5800,
+   "priceBandHigh": 7500,
    "shares": 1200000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 442
+  },
   "prices": {
    "firstDayClose": 8781
   },
@@ -9421,9 +9632,12 @@
    "finalPrice": 6500,
    "amountKrw": 23210000000,
    "priceBandLow": 5500,
+   "priceBandHigh": 6500,
    "shares": 3570748
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 590.6
+  },
   "prices": {
    "firstDayClose": 7750
   },
@@ -9465,7 +9679,9 @@
    "priceBandLow": 6600,
    "shares": 1526180
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 839.16
+  },
   "prices": {
    "firstDayClose": 1145
   },
@@ -9560,10 +9776,12 @@
    ],
    "finalPrice": 6500,
    "amountKrw": 46800000000,
-   "priceBandLow": 1208,
+   "priceBandLow": 4700,
+   "priceBandHigh": 5700,
    "shares": 74000000
   },
   "results": {
+   "institutionalCompetition": 749.79,
    "retailCompetition": 810.3337708333333
   },
   "prices": {
@@ -9781,9 +9999,11 @@
    "finalPrice": 17000,
    "amountKrw": 20400000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 17000,
    "shares": 1200000
   },
   "results": {
+   "institutionalCompetition": 608.85,
    "retailCompetition": 705.4923333333334
   },
   "prices": {
@@ -9910,10 +10130,13 @@
    ],
    "finalPrice": 65000,
    "amountKrw": 78000000000,
-   "priceBandLow": 3270,
+   "priceBandLow": 44000,
+   "priceBandHigh": 55000,
    "shares": 12326650
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 642.1
+  },
   "prices": {
    "firstDayClose": 25546
   },
@@ -10058,9 +10281,11 @@
    "finalPrice": 7000,
    "amountKrw": 27300000000,
    "priceBandLow": 5600,
+   "priceBandHigh": 6300,
    "shares": 3900000
   },
   "results": {
+   "institutionalCompetition": 786.73,
    "retailCompetition": 974.2333333333333
   },
   "prices": {
@@ -10102,9 +10327,12 @@
    "finalPrice": 36000,
    "amountKrw": 43200000000,
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 1200000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 876.72
+  },
   "prices": {
    "firstDayClose": 32830
   },
@@ -10144,6 +10372,7 @@
    "finalPrice": 9000,
    "amountKrw": 12780000000,
    "priceBandLow": 6600,
+   "priceBandHigh": 7500,
    "shares": 1420000
   },
   "results": {},
@@ -10186,9 +10415,12 @@
    "finalPrice": 10000,
    "amountKrw": 13905000000,
    "priceBandLow": 8700,
+   "priceBandHigh": 10000,
    "shares": 1390530
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 751.89
+  },
   "prices": {
    "firstDayClose": 8175
   },
@@ -10230,7 +10462,9 @@
    "priceBandLow": 9400,
    "shares": 3757500
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 105.14
+  },
   "prices": {
    "firstDayClose": 10650
   },
@@ -10390,9 +10624,12 @@
    "finalPrice": 18000,
    "amountKrw": 27000000000,
    "priceBandLow": 13500,
+   "priceBandHigh": 16000,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 918.99
+  },
   "prices": {
    "firstDayClose": 18016
   },
@@ -10460,9 +10697,11 @@
    "finalPrice": 15000,
    "amountKrw": 31500000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 2100000
   },
   "results": {
+   "institutionalCompetition": 129.06,
    "retailCompetition": 11.17204761904762
   },
   "prices": {
@@ -10588,9 +10827,12 @@
    "finalPrice": 29000,
    "amountKrw": 43500000000,
    "priceBandLow": 24000,
+   "priceBandHigh": 29000,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 174.79
+  },
   "prices": {
    "firstDayClose": 9596
   },
@@ -10731,6 +10973,7 @@
    "finalPrice": 10000,
    "amountKrw": 5000000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 17000,
    "shares": 500000
   },
   "results": {
@@ -10775,6 +11018,7 @@
    "finalPrice": 3700,
    "amountKrw": 11426000000,
    "priceBandLow": 3100,
+   "priceBandHigh": 3700,
    "shares": 3088000
   },
   "results": {
@@ -10892,9 +11136,11 @@
    "finalPrice": 20000,
    "amountKrw": 24000000000,
    "priceBandLow": 20000,
+   "priceBandHigh": 24000,
    "shares": 1200000
   },
   "results": {
+   "institutionalCompetition": 132.07,
    "retailCompetition": 545.417375
   },
   "prices": {
@@ -11031,9 +11277,11 @@
    "finalPrice": 10000,
    "amountKrw": 11600000000,
    "priceBandLow": 12500,
+   "priceBandHigh": 16500,
    "shares": 1450000
   },
   "results": {
+   "institutionalCompetition": 66.32,
    "retailCompetition": 326.6660775862069
   },
   "prices": {
@@ -11159,9 +11407,11 @@
    "finalPrice": 30000,
    "amountKrw": 105480000000,
    "priceBandLow": 34000,
+   "priceBandHigh": 38200,
    "shares": 3516000
   },
   "results": {
+   "institutionalCompetition": 7.89,
    "retailCompetition": 0.5293941979522184
   },
   "prices": {
@@ -11268,9 +11518,12 @@
    "finalPrice": 11000,
    "amountKrw": 11088000000,
    "priceBandLow": 8500,
+   "priceBandHigh": 9700,
    "shares": 1008000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 861.66
+  },
   "prices": {
    "firstDayClose": 4386
   },
@@ -11338,6 +11591,7 @@
    "finalPrice": 15000,
    "amountKrw": 39600000000,
    "priceBandLow": 19300,
+   "priceBandHigh": 24100,
    "shares": 3300000
   },
   "results": {
@@ -11513,9 +11767,12 @@
    "finalPrice": 10000,
    "amountKrw": 29459000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 2945890
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 94.57
+  },
   "prices": {
    "firstDayClose": 11700
   },
@@ -11583,6 +11840,7 @@
    "finalPrice": 14000,
    "amountKrw": 23800000000,
    "priceBandLow": 9200,
+   "priceBandHigh": 11300,
    "shares": 1700000
   },
   "results": {
@@ -11686,6 +11944,7 @@
    "finalPrice": 24000,
    "amountKrw": 37339000000,
    "priceBandLow": 18700,
+   "priceBandHigh": 22700,
    "shares": 1555810
   },
   "results": {
@@ -11730,6 +11989,7 @@
    "finalPrice": 26000,
    "amountKrw": 106118000000,
    "priceBandLow": 24500,
+   "priceBandHigh": 28000,
    "shares": 4081460
   },
   "results": {
@@ -11832,9 +12092,11 @@
    "finalPrice": 2000,
    "amountKrw": 20400000000,
    "priceBandLow": 2000,
+   "priceBandHigh": 3000,
    "shares": 10200000
   },
   "results": {
+   "institutionalCompetition": 131.15,
    "retailCompetition": 0.7088823529411765
   },
   "prices": {
@@ -11932,9 +12194,12 @@
    "finalPrice": 6500,
    "amountKrw": 9750000000,
    "priceBandLow": 5000,
+   "priceBandHigh": 7000,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 785.43
+  },
   "prices": {
    "firstDayClose": 6760
   },
@@ -12030,9 +12295,12 @@
    "finalPrice": 24000,
    "amountKrw": 24000000000,
    "priceBandLow": 18000,
+   "priceBandHigh": 20000,
    "shares": 1000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 937.08
+  },
   "prices": {
    "firstDayClose": 4372
   },
@@ -12131,9 +12399,11 @@
    "finalPrice": 25000,
    "amountKrw": 28500000000,
    "priceBandLow": 20000,
+   "priceBandHigh": 25000,
    "shares": 1140000
   },
   "results": {
+   "institutionalCompetition": 698.98,
    "retailCompetition": 1
   },
   "prices": {
@@ -12236,9 +12506,12 @@
    "finalPrice": 31000,
    "amountKrw": 25420000000,
    "priceBandLow": 22500,
+   "priceBandHigh": 25500,
    "shares": 820000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 995.4
+  },
   "prices": {
    "firstDayClose": 29308
   },
@@ -12277,10 +12550,13 @@
    ],
    "finalPrice": 4200,
    "amountKrw": 16800000000,
-   "priceBandLow": 6260,
+   "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 5600000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 20.66
+  },
   "prices": {
    "firstDayClose": 3838
   },
@@ -12320,9 +12596,12 @@
    "finalPrice": 26000,
    "amountKrw": 25220000000,
    "priceBandLow": 24000,
+   "priceBandHigh": 26000,
    "shares": 970000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 614
+  },
   "prices": {
    "firstDayClose": 14426
   },
@@ -12362,9 +12641,11 @@
    "finalPrice": 16000,
    "amountKrw": 12800000000,
    "priceBandLow": 16000,
+   "priceBandHigh": 18000,
    "shares": 800000
   },
   "results": {
+   "institutionalCompetition": 56.9,
    "retailCompetition": 177.859125
   },
   "prices": {
@@ -12437,9 +12718,11 @@
    "finalPrice": 6000,
    "amountKrw": 10800000000,
    "priceBandLow": 5800,
+   "priceBandHigh": 6600,
    "shares": 1800000
   },
   "results": {
+   "institutionalCompetition": 256.3,
    "retailCompetition": 200.3675568181818
   },
   "prices": {
@@ -12480,7 +12763,8 @@
    ],
    "finalPrice": 13000,
    "amountKrw": 59092000000,
-   "priceBandLow": 9100,
+   "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 3725700
   },
   "results": {
@@ -12555,10 +12839,12 @@
    ],
    "finalPrice": 18000,
    "amountKrw": 21600000000,
-   "priceBandLow": 1779,
+   "priceBandLow": 18000,
+   "priceBandHigh": 23000,
    "shares": 15904582
   },
   "results": {
+   "institutionalCompetition": 101.9,
    "retailCompetition": 100.8691
   },
   "prices": {
@@ -12630,9 +12916,11 @@
    "finalPrice": 4500,
    "amountKrw": 31500000000,
    "priceBandLow": 3900,
+   "priceBandHigh": 4500,
    "shares": 7000000
   },
   "results": {
+   "institutionalCompetition": 472.57,
    "retailCompetition": 186.590413786266
   },
   "prices": {
@@ -12674,10 +12962,13 @@
    ],
    "finalPrice": 60000,
    "amountKrw": 48000000000,
-   "priceBandLow": 9370,
+   "priceBandLow": 43000,
+   "priceBandHigh": 55000,
    "shares": 6300000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 764.16
+  },
   "prices": {
    "firstDayClose": 22764
   },
@@ -12718,6 +13009,7 @@
    "finalPrice": 1500,
    "amountKrw": 29280000000,
    "priceBandLow": 2000,
+   "priceBandHigh": 2400,
    "shares": 24400000
   },
   "results": {
@@ -12828,9 +13120,11 @@
    "finalPrice": 26000,
    "amountKrw": 30422000000,
    "priceBandLow": 21000,
+   "priceBandHigh": 25000,
    "shares": 1206277
   },
   "results": {
+   "institutionalCompetition": 765.22,
    "retailCompetition": 791.1618778393076
   },
   "prices": {
@@ -13118,9 +13412,12 @@
    "finalPrice": 7400,
    "amountKrw": 14944000000,
    "priceBandLow": 6000,
+   "priceBandHigh": 7400,
    "shares": 2019400
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 771.42
+  },
   "prices": {
    "firstDayClose": 5275
   },
@@ -13158,9 +13455,12 @@
     "KB증권(주)"
    ],
    "finalPrice": 4500,
-   "amountKrw": 20250000000
+   "amountKrw": 20250000000,
+   "priceBandLow": 3700,
+   "priceBandHigh": 4500
   },
   "results": {
+   "institutionalCompetition": 441.4,
    "retailCompetition": 1021.7697333333333
   },
   "prices": {
@@ -13203,9 +13503,11 @@
    "finalPrice": 20000,
    "amountKrw": 20000000000,
    "priceBandLow": 15500,
+   "priceBandHigh": 19000,
    "shares": 1000000
   },
   "results": {
+   "institutionalCompetition": 978.43,
    "retailCompetition": 1025.16895
   },
   "prices": {
@@ -13248,9 +13550,11 @@
    "finalPrice": 15000,
    "amountKrw": 90000000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 17000,
    "shares": 6000000
   },
   "results": {
+   "institutionalCompetition": 60.08,
    "retailCompetition": 0.7831166666666667
   },
   "prices": {
@@ -13292,10 +13596,12 @@
    ],
    "finalPrice": 11000,
    "amountKrw": 24195000000,
-   "priceBandLow": 11000,
+   "priceBandLow": 9000,
+   "priceBandHigh": 13000,
    "shares": 2199515
   },
   "results": {
+   "institutionalCompetition": 177.33,
    "retailCompetition": 6.842667588081918
   },
   "prices": {
@@ -13364,9 +13670,13 @@
     "한국투자증권(주)"
    ],
    "finalPrice": 18000,
-   "amountKrw": 7380000000
+   "amountKrw": 7380000000,
+   "priceBandLow": 22100,
+   "priceBandHigh": 28700
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 74.62
+  },
   "prices": {
    "firstDayClose": 18709
   },
@@ -13407,9 +13717,11 @@
    "finalPrice": 3600,
    "amountKrw": 18745000000,
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 5207000
   },
   "results": {
+   "institutionalCompetition": 23.89,
    "retailCompetition": 36.47089494910697
   },
   "prices": {
@@ -13443,7 +13755,7 @@
    "demandForecastEnd": "2019-03-13",
    "subscriptionStart": "2019-03-19",
    "subscriptionEnd": "2019-03-20",
-   "listing": "2019-03-28"
+   "listing": "2019-03-29"
   },
   "offer": {
    "underwriters": [
@@ -13452,9 +13764,12 @@
    "finalPrice": 9900,
    "amountKrw": 40867000000,
    "priceBandLow": 8800,
+   "priceBandHigh": 9900,
    "shares": 4128000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 164.22
+  },
   "prices": {
    "firstDayClose": 10200
   },
@@ -13874,9 +14189,11 @@
    "finalPrice": 40000,
    "amountKrw": 100000000000,
    "priceBandLow": 35000,
+   "priceBandHigh": 40000,
    "shares": 2500000
   },
   "results": {
+   "institutionalCompetition": 891.1,
    "retailCompetition": 95.46451111111111
   },
   "prices": {
@@ -13945,10 +14262,13 @@
    ],
    "finalPrice": 33000,
    "amountKrw": 39600000000,
-   "priceBandLow": 2415,
+   "priceBandLow": 25000,
+   "priceBandHigh": 31000,
    "shares": 8400000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 778.77
+  },
   "prices": {
    "firstDayClose": 37239
   },
@@ -14043,7 +14363,8 @@
    ],
    "finalPrice": 48000,
    "amountKrw": 172800000000,
-   "priceBandLow": 121200,
+   "priceBandLow": 37500,
+   "priceBandHigh": 42900,
    "shares": 9900990
   },
   "results": {
@@ -14118,6 +14439,7 @@
    "finalPrice": 15900,
    "amountKrw": 23055000000,
    "priceBandLow": 15900,
+   "priceBandHigh": 18000,
    "shares": 1450000
   },
   "results": {
@@ -14162,9 +14484,12 @@
    "finalPrice": 27000,
    "amountKrw": 108000000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 25000,
    "shares": 4000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 372
+  },
   "prices": {
    "firstDayClose": 27300
   },
@@ -14378,9 +14703,11 @@
    "finalPrice": 23000,
    "amountKrw": 16100000000,
    "priceBandLow": 20000,
+   "priceBandHigh": 23000,
    "shares": 700000
   },
   "results": {
+   "institutionalCompetition": 621.48,
    "retailCompetition": 1116.3459285714287
   },
   "prices": {
@@ -14422,9 +14749,11 @@
    "finalPrice": 48000,
    "amountKrw": 168480000000,
    "priceBandLow": 40000,
+   "priceBandHigh": 44000,
    "shares": 3510000
   },
   "results": {
+   "institutionalCompetition": 797.36,
    "retailCompetition": 345.2355413105413
   },
   "prices": {
@@ -14466,9 +14795,11 @@
    "finalPrice": 12300,
    "amountKrw": 15990000000,
    "priceBandLow": 10100,
+   "priceBandHigh": 12300,
    "shares": 1300000
   },
   "results": {
+   "institutionalCompetition": 1108.03,
    "retailCompetition": 1272.112153846154
   },
   "prices": {
@@ -14613,9 +14944,11 @@
    "finalPrice": 12000,
    "amountKrw": 18000000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 14000,
    "shares": 1500000
   },
   "results": {
+   "institutionalCompetition": 75.21,
    "retailCompetition": 1.4807333333333332
   },
   "prices": {
@@ -14658,9 +14991,12 @@
    "finalPrice": 30000,
    "amountKrw": 65400000000,
    "priceBandLow": 21000,
+   "priceBandHigh": 25000,
    "shares": 2180000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 856.41
+  },
   "prices": {
    "firstDayClose": 19469
   },
@@ -14729,9 +15065,11 @@
    "finalPrice": 8400,
    "amountKrw": 19992000000,
    "priceBandLow": 7400,
+   "priceBandHigh": 8400,
    "shares": 2380000
   },
   "results": {
+   "institutionalCompetition": 1246.86,
    "retailCompetition": 699.6686344537815
   },
   "prices": {
@@ -15102,9 +15440,12 @@
    "finalPrice": 22500,
    "amountKrw": 88236000000,
    "priceBandLow": 19500,
+   "priceBandHigh": 22500,
    "shares": 3921600
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 866.03
+  },
   "prices": {
    "firstDayClose": 10875
   },
@@ -15172,9 +15513,11 @@
    "finalPrice": 35000,
    "amountKrw": 28000000000,
    "priceBandLow": 46000,
+   "priceBandHigh": 52000,
    "shares": 1000000
   },
   "results": {
+   "institutionalCompetition": 10.71,
    "retailCompetition": 0.72155625
   },
   "prices": {
@@ -15280,9 +15623,11 @@
    "finalPrice": 26000,
    "amountKrw": 131300000000,
    "priceBandLow": 23000,
+   "priceBandHigh": 26000,
    "shares": 5050000
   },
   "results": {
+   "institutionalCompetition": 1078.5,
    "retailCompetition": 321.090900990099
   },
   "prices": {
@@ -15352,9 +15697,11 @@
    "finalPrice": 26000,
    "amountKrw": 38311000000,
    "priceBandLow": 19000,
+   "priceBandHigh": 23000,
    "shares": 1473486
   },
   "results": {
+   "institutionalCompetition": 1133.04,
    "retailCompetition": 710.7085582818963
   },
   "prices": {
@@ -15468,9 +15815,12 @@
     "신한투자증권 주식회사"
    ],
    "finalPrice": 5200,
-   "amountKrw": 11180000000
+   "amountKrw": 11180000000,
+   "priceBandLow": 4800,
+   "priceBandHigh": 5200
   },
   "results": {
+   "institutionalCompetition": 1103.1,
    "retailCompetition": 1268.607
   },
   "prices": {
@@ -15512,9 +15862,11 @@
    "finalPrice": 190000,
    "amountKrw": 97280000000,
    "priceBandLow": 240000,
+   "priceBandHigh": 270000,
    "shares": 640000
   },
   "results": {
+   "institutionalCompetition": 5.75,
    "retailCompetition": 0.274501953125
   },
   "prices": {
@@ -15618,6 +15970,7 @@
    "shares": 897188
   },
   "results": {
+   "institutionalCompetition": 810.88,
    "retailCompetition": 653.9655535616758
   },
   "prices": {
@@ -15723,9 +16076,11 @@
    "finalPrice": 11000,
    "amountKrw": 121000000000,
    "priceBandLow": 8500,
+   "priceBandHigh": 10500,
    "shares": 11000000
   },
   "results": {
+   "institutionalCompetition": 1077.88,
    "retailCompetition": 3.4826045454545453
   },
   "prices": {
@@ -15929,9 +16284,11 @@
    "finalPrice": 4900,
    "amountKrw": 9800000000,
    "priceBandLow": 4300,
+   "priceBandHigh": 4900,
    "shares": 2000000
   },
   "results": {
+   "institutionalCompetition": 1116.32,
    "retailCompetition": 786.161
   },
   "prices": {
@@ -16048,9 +16405,11 @@
    "finalPrice": 19000,
    "amountKrw": 76864000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 19000,
    "shares": 4061847
   },
   "results": {
+   "institutionalCompetition": 348.63,
    "retailCompetition": 1.9596735477676428
   },
   "prices": {
@@ -16152,9 +16511,11 @@
    "finalPrice": 20000,
    "amountKrw": 14000000000,
    "priceBandLow": 37000,
+   "priceBandHigh": 45000,
    "shares": 800000
   },
   "results": {
+   "institutionalCompetition": 11.07,
    "retailCompetition": 419.44735714285713
   },
   "prices": {
@@ -16225,9 +16586,11 @@
    "finalPrice": 20000,
    "amountKrw": 20000000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 1000000
   },
   "results": {
+   "institutionalCompetition": 1013.19,
    "retailCompetition": 779.5585
   },
   "prices": {
@@ -16269,9 +16632,11 @@
    "finalPrice": 18000,
    "amountKrw": 45819000000,
    "priceBandLow": 24000,
+   "priceBandHigh": 27200,
    "shares": 2545490
   },
   "results": {
+   "institutionalCompetition": 37.77,
    "retailCompetition": 4.1334674267036995
   },
   "prices": {
@@ -16312,10 +16677,12 @@
    ],
    "finalPrice": 5200,
    "amountKrw": 45760000000,
-   "priceBandLow": 9520,
+   "priceBandLow": 4200,
+   "priceBandHigh": 5200,
    "shares": 12000000
   },
   "results": {
+   "institutionalCompetition": 768.58,
    "retailCompetition": 665.4105340909091
   },
   "prices": {
@@ -16401,9 +16768,11 @@
    "finalPrice": 4000,
    "amountKrw": 10400000000,
    "priceBandLow": 3400,
+   "priceBandHigh": 4000,
    "shares": 2600000
   },
   "results": {
+   "institutionalCompetition": 1056.91,
    "retailCompetition": 1216.4799230769231
   },
   "prices": {
@@ -16445,9 +16814,11 @@
    "finalPrice": 11000,
    "amountKrw": 9630000000,
    "priceBandLow": 8400,
+   "priceBandHigh": 11000,
    "shares": 875472
   },
   "results": {
+   "institutionalCompetition": 1144.3,
    "retailCompetition": 1104.6819531696174
   },
   "prices": {
@@ -16576,9 +16947,11 @@
    "finalPrice": 6000,
    "amountKrw": 9600000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 10500,
    "shares": 1600000
   },
   "results": {
+   "institutionalCompetition": 51.68,
    "retailCompetition": 770.8803125
   },
   "prices": {
@@ -16720,9 +17093,11 @@
    "finalPrice": 8000,
    "amountKrw": 12400000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 1550000
   },
   "results": {
+   "institutionalCompetition": 96.6,
    "retailCompetition": 1.1220769741207697
   },
   "prices": {
@@ -16794,6 +17169,7 @@
    "finalPrice": 14000,
    "amountKrw": 25358000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 14000,
    "shares": 1811250
   },
   "results": {
@@ -16838,9 +17214,12 @@
    "finalPrice": 11300,
    "amountKrw": 50850000000,
    "priceBandLow": 9400,
+   "priceBandHigh": 11300,
    "shares": 4500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 657.93
+  },
   "prices": {
    "firstDayClose": 12500
   },
@@ -17027,9 +17406,12 @@
     "엔에이치투자증권(주)"
    ],
    "finalPrice": 70000,
-   "amountKrw": 169169000000
+   "amountKrw": 169169000000,
+   "priceBandLow": 80000,
+   "priceBandHigh": 90000
   },
   "results": {
+   "institutionalCompetition": 45.68,
    "retailCompetition": 0.29656142673894154
   },
   "prices": {
@@ -17071,9 +17453,11 @@
    "finalPrice": 15100,
    "amountKrw": 10570000000,
    "priceBandLow": 13300,
+   "priceBandHigh": 15100,
    "shares": 700000
   },
   "results": {
+   "institutionalCompetition": 1117.61,
    "retailCompetition": 728.2768571428571
   },
   "prices": {
@@ -17265,9 +17649,11 @@
    "finalPrice": 12000,
    "amountKrw": 30000000000,
    "priceBandLow": 16000,
+   "priceBandHigh": 20000,
    "shares": 2500000
   },
   "results": {
+   "institutionalCompetition": 37.3,
    "retailCompetition": 1.278312
   },
   "prices": {
@@ -17353,6 +17739,7 @@
    "finalPrice": 8200,
    "amountKrw": 9102000000,
    "priceBandLow": 8200,
+   "priceBandHigh": 10300,
    "shares": 1110000
   },
   "results": {
@@ -17572,9 +17959,11 @@
    "finalPrice": 10000,
    "amountKrw": 16000000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 10000,
    "shares": 1600000
   },
   "results": {
+   "institutionalCompetition": 945.66,
    "retailCompetition": 231.77996875
   },
   "prices": {
@@ -17616,6 +18005,7 @@
    "finalPrice": 4200,
    "amountKrw": 15120000000,
    "priceBandLow": 3800,
+   "priceBandHigh": 4200,
    "shares": 3600000
   },
   "results": {},
@@ -17702,9 +18092,11 @@
    "finalPrice": 21000,
    "amountKrw": 20160000000,
    "priceBandLow": 36000,
+   "priceBandHigh": 48000,
    "shares": 1200000
   },
   "results": {
+   "institutionalCompetition": 12.41,
    "retailCompetition": 590.0183854166667
   },
   "prices": {
@@ -17744,7 +18136,9 @@
     "DB증권주식회사"
    ],
    "finalPrice": 20000,
-   "amountKrw": 25600000000
+   "amountKrw": 25600000000,
+   "priceBandLow": 24000,
+   "priceBandHigh": 29000
   },
   "results": {
    "retailCompetition": 813.1640234375
@@ -17851,9 +18245,11 @@
    "finalPrice": 38600,
    "amountKrw": 31652000000,
    "priceBandLow": 32000,
+   "priceBandHigh": 38600,
    "shares": 820000
   },
   "results": {
+   "institutionalCompetition": 946.62,
    "retailCompetition": 512.876768292683
   },
   "prices": {
@@ -18095,9 +18491,11 @@
    "finalPrice": 4500,
    "amountKrw": 22500000000,
    "priceBandLow": 3700,
+   "priceBandHigh": 4500,
    "shares": 5000000
   },
   "results": {
+   "institutionalCompetition": 1024.98,
    "retailCompetition": 618.52018
   },
   "prices": {
@@ -18139,10 +18537,12 @@
    ],
    "finalPrice": 40000,
    "amountKrw": 60440000000,
-   "priceBandLow": 6530,
+   "priceBandLow": 34000,
+   "priceBandHigh": 43000,
    "shares": 12500000
   },
   "results": {
+   "institutionalCompetition": 86.41,
    "retailCompetition": 18.844010589013898
   },
   "prices": {
@@ -18256,9 +18656,11 @@
    "finalPrice": 12000,
    "amountKrw": 19200000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 19000,
    "shares": 1600000
   },
   "results": {
+   "institutionalCompetition": 75.61,
    "retailCompetition": 123.19584375
   },
   "prices": {
@@ -18926,6 +19328,7 @@
    "finalPrice": 7200,
    "amountKrw": 29520000000,
    "priceBandLow": 6200,
+   "priceBandHigh": 7200,
    "shares": 4100000
   },
   "results": {
@@ -18970,9 +19373,11 @@
    "finalPrice": 8500,
    "amountKrw": 31359000000,
    "priceBandLow": 6800,
+   "priceBandHigh": 7700,
    "shares": 3689320
   },
   "results": {
+   "institutionalCompetition": 1270.7,
    "retailCompetition": 864.8027100271003
   },
   "prices": {
@@ -19005,7 +19410,7 @@
    "demandForecastEnd": "2019-11-21",
    "subscriptionStart": "2019-11-25",
    "subscriptionEnd": "2019-11-26",
-   "listing": "2019-12-05"
+   "listing": "2019-12-04"
   },
   "offer": {
    "underwriters": [
@@ -19432,9 +19837,11 @@
    "finalPrice": 3100,
    "amountKrw": 10850000000,
    "priceBandLow": 2700,
+   "priceBandHigh": 3100,
    "shares": 3500000
   },
   "results": {
+   "institutionalCompetition": 1228.4,
    "retailCompetition": 881.6033714285714
   },
   "prices": {
@@ -19542,9 +19949,12 @@
    "finalPrice": 10000,
    "amountKrw": 13140000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 15000,
    "shares": 1572330
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 120.75
+  },
   "prices": {
    "firstDayClose": 10250
   },
@@ -19584,9 +19994,11 @@
    "finalPrice": 7500,
    "amountKrw": 15000000000,
    "priceBandLow": 6500,
+   "priceBandHigh": 7500,
    "shares": 2000000
   },
   "results": {
+   "institutionalCompetition": 1119,
    "retailCompetition": 942.702875
   },
   "prices": {
@@ -34793,7 +35205,7 @@
    "demandForecastEnd": "2022-09-16",
    "subscriptionStart": "2022-09-22",
    "subscriptionEnd": "2022-09-23",
-   "listing": "2022-10-04"
+   "listing": "2022-10-17"
   },
   "offer": {
    "underwriters": [
@@ -35134,7 +35546,7 @@
    "demandForecastEnd": "2023-02-22",
    "subscriptionStart": "2023-02-27",
    "subscriptionEnd": "2023-02-28",
-   "listing": "2023-03-09"
+   "listing": "2023-03-30"
   },
   "offer": {
    "underwriters": [
@@ -36815,7 +37227,7 @@
    "demandForecastEnd": "2022-11-08",
    "subscriptionStart": "2022-11-10",
    "subscriptionEnd": "2022-11-11",
-   "listing": "2022-11-21"
+   "listing": "2022-12-22"
   },
   "offer": {
    "underwriters": [
@@ -39618,7 +40030,7 @@
    "demandForecastEnd": "2023-04-17",
    "subscriptionStart": "2023-04-20",
    "subscriptionEnd": "2023-04-21",
-   "listing": "2023-05-02"
+   "listing": "2023-06-02"
   },
   "offer": {
    "underwriters": [
@@ -39766,7 +40178,7 @@
    "demandForecastEnd": "2023-04-18",
    "subscriptionStart": "2023-04-24",
    "subscriptionEnd": "2023-04-25",
-   "listing": "2023-05-02"
+   "listing": "2023-05-19"
   },
   "offer": {
    "underwriters": [
@@ -40702,7 +41114,7 @@
    "demandForecastEnd": "2023-05-03",
    "subscriptionStart": "2023-05-09",
    "subscriptionEnd": "2023-05-10",
-   "listing": "2023-05-19"
+   "listing": "2023-06-08"
   },
   "offer": {
    "underwriters": [
@@ -46790,7 +47202,7 @@
    "demandForecastEnd": "2023-11-21",
    "subscriptionStart": "2023-11-23",
    "subscriptionEnd": "2023-11-24",
-   "listing": "2023-11-30"
+   "listing": "2023-12-04"
   },
   "offer": {
    "underwriters": [
@@ -47343,7 +47755,7 @@
    "demandForecastEnd": "2024-07-05",
    "subscriptionStart": "2024-07-10",
    "subscriptionEnd": "2024-07-11",
-   "listing": "2024-07-19"
+   "listing": "2024-08-20"
   },
   "offer": {
    "underwriters": [
@@ -51472,7 +51884,7 @@
    "demandForecastEnd": "2024-12-11",
    "subscriptionStart": "2024-12-16",
    "subscriptionEnd": "2024-12-17",
-   "listing": "2024-12-27"
+   "listing": "2025-02-04"
   },
   "offer": {
    "underwriters": [
@@ -53461,7 +53873,7 @@
    "demandForecastEnd": "2024-11-27",
    "subscriptionStart": "2024-12-02",
    "subscriptionEnd": "2024-12-03",
-   "listing": "2024-12-12"
+   "listing": "2024-12-11"
   },
   "offer": {
    "underwriters": [
@@ -61482,7 +61894,7 @@
    "demandForecastEnd": "2026-10-16",
    "subscriptionStart": "2026-10-21",
    "subscriptionEnd": "2026-10-22",
-   "listing": "2026-10-31"
+   "listing": "2026-10-30"
   },
   "offer": {
    "underwriters": [
@@ -61605,7 +62017,7 @@
    "demandForecastEnd": "2026-10-16",
    "subscriptionStart": "2026-10-20",
    "subscriptionEnd": "2026-10-21",
-   "listing": "2026-10-29"
+   "listing": "2026-10-30"
   },
   "offer": {
    "underwriters": [
@@ -65242,9 +65654,12 @@
    "finalPrice": 24000,
    "amountKrw": 16800000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 22000,
    "shares": 600000
   },
   "results": {
+   "institutionalCompetition": 531.1,
+   "lockupRatio": 0.306,
    "retailCompetition": 316.337984375
   },
   "prices": {
@@ -65369,10 +65784,13 @@
    ],
    "finalPrice": 21000,
    "amountKrw": 32508000000,
-   "priceBandLow": 3685,
+   "priceBandLow": 18000,
+   "priceBandHigh": 21000,
    "shares": 8000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 709.15
+  },
   "prices": {
    "firstDayClose": 15930
   },
@@ -65432,9 +65850,12 @@
    "finalPrice": 16500,
    "amountKrw": 27225000000,
    "priceBandLow": 12500,
+   "priceBandHigh": 16500,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 614.46
+  },
   "prices": {
    "firstDayClose": 22300
   },
@@ -65463,9 +65884,12 @@
    "finalPrice": 27700,
    "amountKrw": 123436000000,
    "priceBandLow": 23500,
+   "priceBandHigh": 27700,
    "shares": 4456181
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 85.25
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160219000357"
@@ -65492,9 +65916,12 @@
    "finalPrice": 25000,
    "amountKrw": 100000000000,
    "priceBandLow": 22000,
+   "priceBandHigh": 25000,
    "shares": 4000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 430.31
+  },
   "prices": {
    "firstDayClose": 23050
   },
@@ -65523,9 +65950,11 @@
    "finalPrice": 10000,
    "amountKrw": 80000000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 11600,
    "shares": 8000000
   },
   "results": {
+   "institutionalCompetition": 12.56,
    "retailCompetition": 1
   },
   "prices": {
@@ -65557,9 +65986,12 @@
    "finalPrice": 23200,
    "amountKrw": 28768000000,
    "priceBandLow": 19000,
+   "priceBandHigh": 23200,
    "shares": 1240000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 302.17
+  },
   "prices": {
    "firstDayClose": 6241
   },
@@ -65588,9 +66020,12 @@
    "finalPrice": 7000,
    "amountKrw": 93632000000,
    "priceBandLow": 8100,
+   "priceBandHigh": 9200,
    "shares": 16720000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 28.1
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160407001026"
@@ -65699,9 +66134,12 @@
    "finalPrice": 18500,
    "amountKrw": 37000000000,
    "priceBandLow": 13600,
+   "priceBandHigh": 15900,
    "shares": 2000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 733.72
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160516002192"
@@ -65728,9 +66166,12 @@
    "finalPrice": 5800,
    "amountKrw": 3886000000,
    "priceBandLow": 5100,
+   "priceBandHigh": 5800,
    "shares": 670000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 570.26
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160519000254"
@@ -65783,9 +66224,12 @@
    "finalPrice": 6800,
    "amountKrw": 51000000000,
    "priceBandLow": 6800,
+   "priceBandHigh": 8300,
    "shares": 7500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 76.75
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160601000425"
@@ -65840,10 +66284,13 @@
    ],
    "finalPrice": 5900,
    "amountKrw": 4130000000,
-   "priceBandLow": 713,
+   "priceBandLow": 5000,
+   "priceBandHigh": 5900,
    "shares": 59000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 397.4
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160615000137"
@@ -65870,9 +66317,12 @@
    "finalPrice": 10000,
    "amountKrw": 4670000000,
    "priceBandLow": 8900,
+   "priceBandHigh": 10000,
    "shares": 467000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 475.6
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160617000223"
@@ -66014,9 +66464,12 @@
    "finalPrice": 8000,
    "amountKrw": 80961000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 12650140
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 30.57
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160811000463"
@@ -66046,6 +66499,7 @@
    "shares": 5000000
   },
   "results": {
+   "institutionalCompetition": 4.14,
    "retailCompetition": 1.25656
   },
   "prices": {},
@@ -66065,7 +66519,7 @@
    "demandForecastEnd": "2016-09-29",
    "subscriptionStart": "2016-10-06",
    "subscriptionEnd": "2016-10-07",
-   "listing": "2016-10-17"
+   "listing": "2016-10-18"
   },
   "offer": {
    "underwriters": [
@@ -66076,7 +66530,9 @@
    "priceBandLow": 58300,
    "shares": 1546000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 319
+  },
   "prices": {
    "firstDayClose": 15780
   },
@@ -66105,9 +66561,13 @@
    "finalPrice": 5000,
    "amountKrw": 86875000000,
    "priceBandLow": 4000,
+   "priceBandHigh": 6000,
    "shares": 16875000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 140.75,
+   "lockupRatio": 0.0432
+  },
   "prices": {
    "firstDayClose": 8548
   },
@@ -66136,9 +66596,12 @@
    "finalPrice": 25500,
    "amountKrw": 18056000000,
    "priceBandLow": 22200,
+   "priceBandHigh": 25500,
    "shares": 708096
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 190.16
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160921000129"
@@ -66222,9 +66685,12 @@
    "finalPrice": 5600,
    "amountKrw": 10640000000,
    "priceBandLow": 4500,
+   "priceBandHigh": 5600,
    "shares": 1900000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 262.22
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161021000248"
@@ -66251,9 +66717,12 @@
    "finalPrice": 6600,
    "amountKrw": 14949000000,
    "priceBandLow": 5400,
+   "priceBandHigh": 6600,
    "shares": 2265000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 617.92
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161021000345"
@@ -66280,9 +66749,12 @@
    "finalPrice": 18000,
    "amountKrw": 12600000000,
    "priceBandLow": 22000,
+   "priceBandHigh": 26000,
    "shares": 700000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 93.9
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161024000401"
@@ -66312,6 +66784,7 @@
    "shares": 6500000
   },
   "results": {
+   "institutionalCompetition": 15.56,
    "retailCompetition": 9.4241
   },
   "prices": {},
@@ -66371,9 +66844,12 @@
    "finalPrice": 7300,
    "amountKrw": 21900000000,
    "priceBandLow": 7300,
+   "priceBandHigh": 8500,
    "shares": 3000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 124.3
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161103000170"
@@ -66429,9 +66905,12 @@
    "finalPrice": 1300,
    "amountKrw": 7410000000,
    "priceBandLow": 1450,
+   "priceBandHigh": 1550,
    "shares": 5700000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 30.87
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161109000391"
@@ -66457,10 +66936,13 @@
    ],
    "finalPrice": 11500,
    "amountKrw": 11500000000,
-   "priceBandLow": 516,
+   "priceBandLow": 10000,
+   "priceBandHigh": 11500,
    "shares": 58300000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 345.36
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161114000363"
@@ -66490,6 +66972,7 @@
    "shares": 13000000
   },
   "results": {
+   "institutionalCompetition": 1.94,
    "retailCompetition": 0.33989615384615385
   },
   "prices": {},
@@ -66552,7 +67035,9 @@
    "priceBandLow": 157000,
    "shares": 16953612
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 240.74
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170320000036"
@@ -66582,6 +67067,7 @@
    "shares": 3000000
   },
   "results": {
+   "institutionalCompetition": 1.2,
    "retailCompetition": 0.53456
   },
   "prices": {},
@@ -66638,6 +67124,7 @@
    "shares": 6500000
   },
   "results": {
+   "institutionalCompetition": 1.21,
    "retailCompetition": 1.2106076923076923
   },
   "prices": {},
@@ -66669,6 +67156,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 3.82,
    "retailCompetition": 0.5811625
   },
   "prices": {},
@@ -66696,10 +67184,12 @@
    ],
    "finalPrice": 16700,
    "amountKrw": 66800000000,
-   "priceBandLow": 1217,
+   "priceBandLow": 16700,
+   "priceBandHigh": 20600,
    "shares": 19720000
   },
   "results": {
+   "institutionalCompetition": 33.2,
    "retailCompetition": 2.3166875
   },
   "prices": {},
@@ -66783,6 +67273,7 @@
    "amountKrw": 8000000000
   },
   "results": {
+   "institutionalCompetition": 1.31,
    "retailCompetition": 0.1912625
   },
   "prices": {},
@@ -66842,9 +67333,11 @@
    "finalPrice": 5000,
    "amountKrw": 11100000000,
    "priceBandLow": 4200,
+   "priceBandHigh": 5000,
    "shares": 2220000
   },
   "results": {
+   "institutionalCompetition": 588.13,
    "retailCompetition": 1160.1511261261262
   },
   "prices": {},
@@ -66876,6 +67369,7 @@
    "shares": 4500000
   },
   "results": {
+   "institutionalCompetition": 0.92,
    "retailCompetition": 2.428075
   },
   "prices": {},
@@ -66934,9 +67428,12 @@
    "finalPrice": 11000,
    "amountKrw": 16500000000,
    "priceBandLow": 14000,
+   "priceBandHigh": 18000,
    "shares": 1500000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 19.26
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170808000213"
@@ -66963,9 +67460,12 @@
    "finalPrice": 5100,
    "amountKrw": 10200000000,
    "priceBandLow": 4300,
+   "priceBandHigh": 5100,
    "shares": 2000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 534.27
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170823000152"
@@ -67077,9 +67577,12 @@
    "finalPrice": 5700,
    "amountKrw": 18810000000,
    "priceBandLow": 5700,
+   "priceBandHigh": 7300,
    "shares": 3300000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 62.8
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171027000237"
@@ -67161,9 +67664,12 @@
    "finalPrice": 12000,
    "amountKrw": 16800000000,
    "priceBandLow": 15500,
+   "priceBandHigh": 17500,
    "shares": 1750000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 11.4
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171110000170"
@@ -67239,9 +67745,12 @@
    "finalPrice": 20000,
    "amountKrw": 26000000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 1300000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 934.42
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180213000371"
@@ -67382,6 +67891,7 @@
    "finalPrice": 11500,
    "amountKrw": 28963000000,
    "priceBandLow": 10100,
+   "priceBandHigh": 11500,
    "shares": 2518500
   },
   "results": {
@@ -67414,6 +67924,7 @@
    "amountKrw": 5000000000
   },
   "results": {
+   "institutionalCompetition": 39.38,
    "retailCompetition": 1
   },
   "prices": {},
@@ -67473,7 +67984,8 @@
    ],
    "finalPrice": 12000,
    "amountKrw": 192000000000,
-   "priceBandLow": 1137,
+   "priceBandLow": 14600,
+   "priceBandHigh": 16700,
    "shares": 76985450
   },
   "results": {
@@ -67505,9 +68017,11 @@
    "finalPrice": 9000,
    "amountKrw": 16560000000,
    "priceBandLow": 11500,
+   "priceBandHigh": 13000,
    "shares": 2300000
   },
   "results": {
+   "institutionalCompetition": 20.99,
    "retailCompetition": 22.68570652173913
   },
   "prices": {},
@@ -67566,10 +68080,13 @@
    ],
    "finalPrice": 20000,
    "amountKrw": 38400000000,
-   "priceBandLow": 9320,
+   "priceBandLow": 16100,
+   "priceBandHigh": 18700,
    "shares": 2200000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 745.56
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180806000294"
@@ -67597,6 +68114,7 @@
    "amountKrw": 13000000000
   },
   "results": {
+   "institutionalCompetition": 4.54,
    "retailCompetition": 1
   },
   "prices": {},
@@ -67625,6 +68143,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 118.78,
    "retailCompetition": 1
   },
   "prices": {},
@@ -67653,9 +68172,11 @@
    "finalPrice": 8500,
    "amountKrw": 21250000000,
    "priceBandLow": 9500,
+   "priceBandHigh": 11000,
    "shares": 2500000
   },
   "results": {
+   "institutionalCompetition": 63.17,
    "retailCompetition": 64.8946
   },
   "prices": {},
@@ -67684,6 +68205,7 @@
    "finalPrice": 11000,
    "amountKrw": 8800000000,
    "priceBandLow": 9000,
+   "priceBandHigh": 9800,
    "shares": 800000
   },
   "results": {},
@@ -67713,9 +68235,12 @@
    "finalPrice": 16500,
    "amountKrw": 31185000000,
    "priceBandLow": 10600,
+   "priceBandHigh": 14000,
    "shares": 1890000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 942.85
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180827000244"
@@ -67745,6 +68270,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 22.42,
    "retailCompetition": 1
   },
   "prices": {},
@@ -67772,7 +68298,8 @@
    ],
    "finalPrice": 10100,
    "amountKrw": 4010000000,
-   "priceBandLow": 6620,
+   "priceBandLow": 9000,
+   "priceBandHigh": 10100,
    "shares": 5400000
   },
   "results": {
@@ -67804,9 +68331,12 @@
    "finalPrice": 11000,
    "amountKrw": 19800000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12500,
    "shares": 1800000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 338.01
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181019000339"
@@ -67862,6 +68392,7 @@
    "finalPrice": 35000,
    "amountKrw": 56000000000,
    "priceBandLow": 44800,
+   "priceBandHigh": 59700,
    "shares": 1600000
   },
   "results": {
@@ -67921,10 +68452,12 @@
    ],
    "finalPrice": 3000,
    "amountKrw": 8400000000,
-   "priceBandLow": 3000,
+   "priceBandLow": 2600,
+   "priceBandHigh": 3300,
    "shares": 2800000
   },
   "results": {
+   "institutionalCompetition": 299.23,
    "retailCompetition": 8.902339285714286
   },
   "prices": {},
@@ -67956,6 +68489,7 @@
    "shares": 9500000
   },
   "results": {
+   "institutionalCompetition": 11.52,
    "retailCompetition": 1
   },
   "prices": {},
@@ -68016,6 +68550,7 @@
    "shares": 3750000
   },
   "results": {
+   "institutionalCompetition": 7.95,
    "retailCompetition": 6.236706666666667
   },
   "prices": {},
@@ -68047,6 +68582,7 @@
    "shares": 2750000
   },
   "results": {
+   "institutionalCompetition": 8.84,
    "retailCompetition": 47.86678181818182
   },
   "prices": {},
@@ -68078,6 +68614,7 @@
    "shares": 3000000
   },
   "results": {
+   "institutionalCompetition": 5.37,
    "retailCompetition": 22.0205
   },
   "prices": {},
@@ -68105,10 +68642,12 @@
    ],
    "finalPrice": 18000,
    "amountKrw": 9000000000,
-   "priceBandLow": 18000,
+   "priceBandLow": 20200,
+   "priceBandHigh": 25200,
    "shares": 500000
   },
   "results": {
+   "institutionalCompetition": 128.89,
    "retailCompetition": 463.3705
   },
   "prices": {},
@@ -68166,6 +68705,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 2.42,
    "retailCompetition": 1.895025
   },
   "prices": {},
@@ -68225,9 +68765,11 @@
    "finalPrice": 4500,
    "amountKrw": 18000000000,
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 865.66,
    "retailCompetition": 850.4613625
   },
   "prices": {
@@ -68292,6 +68834,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 109.84,
    "retailCompetition": 1
   },
   "prices": {},
@@ -68320,9 +68863,12 @@
    "finalPrice": 12000,
    "amountKrw": 22680000000,
    "priceBandLow": 16000,
+   "priceBandHigh": 19000,
    "shares": 2362500
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 32.53
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190503000494"
@@ -68351,7 +68897,9 @@
    "priceBandLow": 1505,
    "shares": 10000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 520.93
+  },
   "prices": {},
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190513000683"
@@ -68408,9 +68956,11 @@
    "finalPrice": 55000,
    "amountKrw": 79585000000,
    "priceBandLow": 44000,
+   "priceBandHigh": 49000,
    "shares": 1447000
   },
   "results": {
+   "institutionalCompetition": 1122.06,
    "retailCompetition": 309.60117484450586
   },
   "prices": {},
@@ -68439,9 +68989,11 @@
    "finalPrice": 12500,
    "amountKrw": 17275000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12500,
    "shares": 1382000
   },
   "results": {
+   "institutionalCompetition": 1082.15,
    "retailCompetition": 532.834479015919
   },
   "prices": {},
@@ -68470,9 +69022,11 @@
    "finalPrice": 27000,
    "amountKrw": 23328000000,
    "priceBandLow": 23000,
+   "priceBandHigh": 27000,
    "shares": 864000
   },
   "results": {
+   "institutionalCompetition": 1124.05,
    "retailCompetition": 707.2550347222223
   },
   "prices": {},
@@ -68501,9 +69055,11 @@
    "finalPrice": 6000,
    "amountKrw": 10707000000,
    "priceBandLow": 4700,
+   "priceBandHigh": 5700,
    "shares": 1784500
   },
   "results": {
+   "institutionalCompetition": 1087.6,
    "retailCompetition": 1019.6248809190249
   },
   "prices": {},
@@ -68532,6 +69088,7 @@
    "finalPrice": 34500,
    "amountKrw": 69000000000,
    "priceBandLow": 28400,
+   "priceBandHigh": 34500,
    "shares": 2000000
   },
   "results": {},
@@ -68564,6 +69121,7 @@
    "shares": 6150000
   },
   "results": {
+   "institutionalCompetition": 793.61,
    "retailCompetition": 508.4021544715447
   },
   "prices": {},
@@ -68592,9 +69150,11 @@
    "finalPrice": 16000,
    "amountKrw": 7296000000,
    "priceBandLow": 18000,
+   "priceBandHigh": 22000,
    "shares": 456000
   },
   "results": {
+   "institutionalCompetition": 39.3,
    "retailCompetition": 2.5844298245614037
   },
   "prices": {},
@@ -68745,6 +69305,7 @@
    "shares": 3450000
   },
   "results": {
+   "institutionalCompetition": 562.29,
    "retailCompetition": 134.98268115942028
   },
   "prices": {},
@@ -68776,6 +69337,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 365.73,
    "retailCompetition": 84.99825
   },
   "prices": {},
@@ -68804,6 +69366,7 @@
    "finalPrice": 9000,
    "amountKrw": 8190000000,
    "priceBandLow": 7000,
+   "priceBandHigh": 9000,
    "shares": 910000
   },
   "results": {
@@ -68835,9 +69398,11 @@
    "finalPrice": 12050,
    "amountKrw": 13556000000,
    "priceBandLow": 10550,
+   "priceBandHigh": 12050,
    "shares": 1125000
   },
   "results": {
+   "institutionalCompetition": 1240.9,
    "retailCompetition": 1164.1604444444445
   },
   "prices": {},
@@ -68897,9 +69462,11 @@
    "finalPrice": 18000,
    "amountKrw": 57600000000,
    "priceBandLow": 24000,
+   "priceBandHigh": 28000,
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 26.63,
    "retailCompetition": 126.681203125
   },
   "prices": {},
@@ -68928,6 +69495,7 @@
    "finalPrice": 20000,
    "amountKrw": 10000000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 20000,
    "shares": 500000
   },
   "results": {
@@ -68957,7 +69525,9 @@
     "한국투자증권(주)"
    ],
    "finalPrice": 6000,
-   "amountKrw": 12600000000
+   "amountKrw": 12600000000,
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000
   },
   "results": {
    "retailCompetition": 580.5019761904762
@@ -69096,7 +69666,8 @@
    ],
    "finalPrice": 60000,
    "amountKrw": 42000000000,
-   "priceBandLow": 1705,
+   "priceBandLow": 70000,
+   "priceBandHigh": 80000,
    "shares": 13700000
   },
   "results": {
@@ -69127,10 +69698,12 @@
    ],
    "finalPrice": 9000,
    "amountKrw": 18000000000,
-   "priceBandLow": 9560,
+   "priceBandLow": 11000,
+   "priceBandHigh": 14500,
    "shares": 5133698
   },
   "results": {
+   "institutionalCompetition": 69.81,
    "retailCompetition": 8.4858
   },
   "prices": {},
@@ -69193,6 +69766,7 @@
    "shares": 6500000
   },
   "results": {
+   "institutionalCompetition": 38.05,
    "retailCompetition": 0.37321923076923075
   },
   "prices": {},
@@ -69253,6 +69827,7 @@
    "shares": 4000000
   },
   "results": {
+   "institutionalCompetition": 54.68,
    "retailCompetition": 8.996475
   },
   "prices": {},
@@ -69281,9 +69856,11 @@
    "finalPrice": 13000,
    "amountKrw": 9100000000,
    "priceBandLow": 10500,
+   "priceBandHigh": 13000,
    "shares": 700000
   },
   "results": {
+   "institutionalCompetition": 1290.21,
    "retailCompetition": 1397.9662142857144
   },
   "prices": {},
@@ -69311,10 +69888,12 @@
    ],
    "finalPrice": 40000,
    "amountKrw": 17200000000,
-   "priceBandLow": 20100,
+   "priceBandLow": 63000,
+   "priceBandHigh": 78000,
    "shares": 3233830
   },
   "results": {
+   "institutionalCompetition": 51.11,
    "retailCompetition": 638.6295348837209
   },
   "prices": {},
