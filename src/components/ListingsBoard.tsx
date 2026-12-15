@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages } from '@/lib/listings';
@@ -10,9 +10,8 @@ import s from './listings.module.css';
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger'];
-const STORE = 'ipo.listings.columns';
 
-/** 연도별 상장 리스트. 필터, 항목 고르기, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
+/** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
 export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [year, setYear] = useState<number | null>(thisYear);
@@ -20,10 +19,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const [types, setTypes] = useState<ListingType[]>([]);
   const [broker, setBroker] = useState('');
   const [q, setQ] = useState('');
-  const [cols, setCols] = useState<string[]>(DEFAULT_COLUMNS);
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
-  useEffect(() => { try { const v = JSON.parse(localStorage.getItem(STORE) ?? 'null'); if (Array.isArray(v)) setCols(v); } catch { /* 저장값 없음 */ } }, []);
-  const saveCols = (v: string[]) => { setCols(v); try { localStorage.setItem(STORE, JSON.stringify(v)); } catch { /* 저장 불가 */ } };
 
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const brokers = useMemo(() => {
@@ -32,7 +28,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
   }, [records]);
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
-  const shown = COLUMNS.filter(c => cols.includes(c.key));
+  const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
   const total = rows.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0);
   const toggle = <T,>(list: T[], v: T, set: (x: T[]) => void) => set(list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
@@ -69,10 +65,6 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           <span className={s.lab}>유형</span>
           {TYPES.map(t => <button key={t} type="button" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
           {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
-        </div>
-        <div className={s.line} role="group" aria-label="항목 고르기">
-          <span className={s.lab}>항목</span>
-          {COLUMNS.map(c => <button key={c.key} type="button" aria-pressed={cols.includes(c.key)} className={`${s.chip} ${s.small} ${cols.includes(c.key) ? s.on : ''}`} onClick={() => saveCols(cols.includes(c.key) ? cols.filter(x => x !== c.key) : COLUMNS.map(x => x.key).filter(k => k === c.key || cols.includes(k)))}>{c.label}</button>)}
         </div>
       </div>
 
@@ -114,7 +106,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           </table>
         </div>
       )}
-      <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만 · 고른 항목은 이 브라우저에 저장</p>
+      <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만</p>
     </main>
   );
 }

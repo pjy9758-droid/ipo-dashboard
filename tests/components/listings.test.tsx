@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach, beforeEach } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { ListingsBoard } from '@/components/ListingsBoard';
 import { rec } from '../helpers/record';
 
-beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 const L = (id: string, listing: string, extra: Parameters<typeof rec>[0] = {}) =>
   rec({ id, name: id, dates: { listing }, offer: { finalPrice: 10000, underwriters: ['유진투자증권(주)'] }, prices: { firstDayClose: 15000 }, ...extra });
@@ -34,14 +33,12 @@ describe('ListingsBoard', () => {
     fireEvent.change(screen.getByLabelText('주관사'), { target: { value: '유진' } });
     expect(names()).toEqual(['올해가']);
   });
-  it('columns can be turned on and off', () => {
+  it('shows a fixed set of columns with no column picker', () => {
     render(<ListingsBoard records={recs} today={T} asOf={T} />);
+    expect(screen.queryByRole('group', { name: '항목 고르기' })).toBeNull();
     const table = screen.getByRole('table');
+    for (const h of [/공모금액/, /기관경쟁률/, /첫날 수익률/, /주관사/]) expect(within(table).getByRole('columnheader', { name: h })).toBeTruthy();
     expect(within(table).queryByRole('columnheader', { name: /매출액/ })).toBeNull();
-    fireEvent.click(within(screen.getByRole('group', { name: '항목 고르기' })).getByRole('button', { name: '매출액' }));
-    expect(within(table).getByRole('columnheader', { name: /매출액/ })).toBeTruthy();
-    fireEvent.click(within(screen.getByRole('group', { name: '항목 고르기' })).getByRole('button', { name: '기관경쟁률' }));
-    expect(within(table).queryByRole('columnheader', { name: /기관경쟁률/ })).toBeNull();
   });
   it('clicking a header sorts by that column', () => {
     render(<ListingsBoard records={recs} today={T} asOf={T} />);
