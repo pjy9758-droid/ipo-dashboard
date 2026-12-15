@@ -1,36 +1,46 @@
-.wrap { max-width: 1200px; margin: 0 auto; padding: 48px 48px 96px; }
-.head h1 { font-size: 36px; font-weight: 700; letter-spacing: -.035em; }
-.head p { margin-top: 10px; font-size: 16px; color: var(--g600); display: flex; align-items: center; gap: 8px; }
-.badge { font-size: 13px; font-weight: 700; color: #fff; background: var(--g900); border-radius: 999px; padding: 4px 10px; }
-.scroll { overflow-x: auto; margin-top: 32px; }
-.table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 980px; }
-.table th, .table td { padding: 11px 8px; text-align: center; border-bottom: 1px solid var(--g100); vertical-align: middle; }
-.table thead th { font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g50); border-bottom: 1px solid var(--g200); }
-.table thead th small { display: block; font-size: 11px; font-weight: 500; color: var(--g500); }
-.table thead th.dk { background: var(--g900); color: #fff; }
-.table thead th.thOk { background: var(--ok-weak); color: var(--ok); }
-.table thead th.thNg { background: var(--accent-weak); color: var(--accent); }
-.broker { text-align: left !important; font-weight: 700; white-space: nowrap; }
-.num { font-weight: 600; font-variant-numeric: tabular-nums; }
-.ok { color: var(--ok); }
-.ng { color: var(--accent); }
-.rank { display: block; font-size: 11px; font-weight: 600; color: var(--accent); margin-top: 2px; line-height: 1.35; }
-.rank span { display: block; color: var(--g600); font-weight: 500; }
-.rate { white-space: nowrap; min-width: 140px; }
-.rate b { display: inline-block; width: 44px; text-align: right; font-weight: 700; }
-.bar { display: inline-block; vertical-align: middle; width: 72px; height: 8px; border-radius: 4px; background: var(--g100); margin-right: 8px; overflow: hidden; }
-.bar i { display: block; height: 100%; border-radius: 4px; }
-.bar i.good, .legend i.good { background: var(--ok); }
-.bar i.mid, .legend i.mid { background: #d89b2b; }
-.bar i.bad, .legend i.bad { background: var(--accent); }
-.rate b.good { color: var(--ok); } .rate b.mid { color: #b97d10; } .rate b.bad { color: var(--accent); }
-tr.home td, tr.home th.broker { background: var(--accent-weak); }
-tr.home th.broker { color: var(--accent); }
-.table tbody + tbody tr:first-child > * { border-top: 2px solid var(--g200); }
-.legend { display: flex; gap: 18px; margin-top: 16px; font-size: 13px; color: var(--g600); }
-.legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
-.note { font-size: 12.5px; color: var(--g500); margin-top: 10px; line-height: 1.6; }
-@media (max-width: 960px) { .wrap { padding: 32px 20px 80px; } }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 64px 48px 96px; }
+.eyebrow { font-size: 15px; font-weight: 600; color: var(--g600); }
+.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
+.head h1 span { color: var(--accent); }
+.sub { margin-top: 14px; font-size: 16px; color: var(--g600); }
 
-.pick { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 14px; color: var(--g600, #6b7684); }
-.year { appearance: none; border: 0; border-radius: 8px; background: var(--g100, #f2f4f6); padding: 8px 14px; font: inherit; font-weight: 600; color: var(--g900, #191f28); cursor: pointer; }
+.pick { display: flex; align-items: center; gap: 8px; margin-top: 32px; font-size: 15px; color: var(--g600); }
+.year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-weight: 600; color: var(--g900); cursor: pointer; }
+.year:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
+
+.scroll { overflow-x: auto; margin-top: 28px; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 1000px; }
+.table th, .table td { padding: 14px 8px; text-align: right; vertical-align: middle; }
+.table thead th { font-weight: 600; color: var(--g500); white-space: nowrap; }
+.years th { font-size: 15px; color: var(--g700); text-align: left; padding: 0 8px 10px 20px; border-bottom: 1px solid var(--g200); }
+.years th.cur { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
+.cols th { font-size: 13px; padding: 10px 8px; border-bottom: 1px solid var(--g200); }
+.table tbody tr > * { border-bottom: 1px solid var(--g100); }
+.table tbody tr:hover > * { background: var(--g50); }
+
+.idx { width: 36px; text-align: left !important; color: var(--g400); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
+.broker { text-align: left !important; font-weight: 700; white-space: nowrap; color: var(--g900); }
+.first { padding-left: 20px !important; border-left: 1px solid var(--g100); }
+.num { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--g800); }
+.strong { font-weight: 700; color: var(--g900); }
+.soft { color: var(--g600); }
+.zero { color: var(--g300) !important; font-weight: 500 !important; }
+.rank { display: block; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+
+.rateH { padding-right: 12px !important; }
+.rate { white-space: nowrap; width: 132px; padding-right: 12px !important; }
+.bar { display: inline-block; vertical-align: middle; width: 64px; height: 4px; border-radius: 2px; background: var(--g100); margin-right: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 2px; background: var(--g400); }
+.rate b { display: inline-block; width: 40px; text-align: right; font-weight: 600; color: var(--g600); font-variant-numeric: tabular-nums; }
+.rate.now .bar i { background: var(--g800); }
+.rate.now b { color: var(--g900); font-weight: 700; }
+
+tr.home > * { background: #fdf5f6; }
+tr.home:hover > * { background: var(--accent-weak); }
+tr.home th.broker { color: var(--accent); }
+tr.home .idx { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+tr.home .rate.now .bar i { background: var(--accent); }
+tr.home .rate.now b { color: var(--accent); }
+
+.note { font-size: 13px; color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
+@media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } .head h1 { font-size: 30px; } }
