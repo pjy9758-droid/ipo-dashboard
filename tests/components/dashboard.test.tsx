@@ -123,6 +123,19 @@ describe('Dashboard', () => {
     expect(screen.getByRole('tab', { name: /^공모 진행/ })).toBeTruthy();
     expect(screen.queryByRole('tab', { name: /지금 진행 중/ })).toBeNull();
   });
+  it('예비심사 tab colors results: 승인 green, 미승인 red, 철회 gray, with the result date', () => {
+    const rs = [rec({ id: 'ap', name: '승인사', dates: { preReviewFiled: '2026-06-01', reviewResult: '2026-11-20' }, reviewOutcome: 'approved' }),
+      rec({ id: 'rj', name: '미승인사', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-11-10' }, reviewOutcome: 'rejected' }),
+      rec({ id: 'wd', name: '철회사', dates: { preReviewFiled: '2026-04-01', reviewResult: '2026-11-01' }, reviewOutcome: 'withdrawn' })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    const pill = (n: string) => listRow(n).querySelector('[data-testid="stage"]')!;
+    expect(pill('승인사').getAttribute('data-tone')).toBe('green');
+    expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
+    expect(pill('철회사').getAttribute('data-tone')).toBe('gray');
+    expect(pill('승인사').textContent).toContain('11.20');
+    expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
+  });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });

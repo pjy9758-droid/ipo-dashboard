@@ -229,10 +229,13 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
-          const pill = st === 'listed' || st === 'listing_scheduled' ? s.pGreen : st === 'rejected' || st === 'withdrawn' ? s.pRed
-            : st === 'subscription' || st === 'demand_forecast' ? s.pAccent : s.pGray;
+          // 심사 결과: 승인 초록, 미승인 빨강, 철회 회색
+          const tone = st === 'listed' || st === 'listing_scheduled' || st === 'approved' ? 'green' : st === 'rejected' ? 'red'
+            : st === 'subscription' || st === 'demand_forecast' ? 'accent' : 'gray';
+          const pill = { green: s.pGreen, red: s.pRed, accent: s.pAccent, gray: s.pGray }[tone];
           const fin = latestFinancials(r);
-          const when = st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}` : '';
+          const when = st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}`
+            : (st === 'approved' || st === 'rejected' || st === 'withdrawn') && r.dates.reviewResult ? ` ${fmtMD(r.dates.reviewResult)}` : '';
           return (
             <li key={r.id}>
               <Link href={`/company/${r.id}/`} className={s.row}>
@@ -254,7 +257,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band"><b className={s.bandTxt}>{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? `${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : DASH}</b><span>{r.offer.priceBandLow != null ? '원' : ' '}</span></div>
                   : <ReturnCell r={r} />}
-                <span className={`${s.pill} ${pill}`}>{STAGE_LABEL[st]}{when}</span>
+                <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>{STAGE_LABEL[st]}{when}</span>
               </Link>
             </li>
           );
