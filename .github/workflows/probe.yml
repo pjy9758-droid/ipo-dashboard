@@ -10,22 +10,15 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: KIND new-listing company list for 2024
+      - name: DART documents of recent Eugene-led offerings (underwriter holdings and lock-ups)
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/kind-newlist && cd out/kind-newlist
-          UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
-          U=https://kind.krx.co.kr/listinvstg/listingcompany.do
-          for P in 1 2; do
-            curl -s -A "$UA" -e "$U" -o list-2024-p$P.html -w "%{http_code} page $P\n" -X POST "$U" \
-              --data-urlencode method=searchListingTypeSub --data-urlencode forward=listingtype_sub \
-              --data-urlencode marketType= --data-urlencode 'listTypeArrStr=01|02|03|05|' \
-              --data-urlencode 'secuGrpArrStr=0|ST|FS|MF|SC|RT|IF|DR|' --data-urlencode choicTypeArrStr= \
-              --data-urlencode orderMode=1 --data-urlencode orderStat=D --data-urlencode searchCorpName= \
-              --data-urlencode fromDate=2024-01-01 --data-urlencode toDate=2024-12-31 \
-              --data-urlencode currentPageSize=100 --data-urlencode pageIndex=$P
-            sleep 2
+          mkdir -p out/eugene && cd out/eugene
+          B=https://opendart.fss.or.kr/api
+          for R in 20261117000109 20261123000249 20260424000527 20260430001330 20260319000436 20260326001120; do
+            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
+            if unzip -o -q $R.bin -d $R 2>/dev/null; then echo "$R zip"; else echo "$R NOT zip: $(head -c 200 $R.bin)"; fi; rm -f $R.bin; sleep 2
           done
-          grep -oE '전체 *<[^>]*>[^<]*' list-2024-p1.html | head -2; wc -c list-2024-p*.html
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
