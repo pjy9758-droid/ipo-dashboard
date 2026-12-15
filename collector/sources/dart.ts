@@ -156,7 +156,7 @@ const KIND_MATCH_DAYS = 45; // KIND 공모기업의 신고서 제출일과 이�
  * 목록이 없으면 비상장(E)·코넥스(N) 발행사만 남긴다.
  */
 export function groupDartFilings(rows: DartListRow[],
-  kindOfferings?: { name: string; registrationFiled: string }[]): DartCompanyFilings[] {
+  kindOfferings?: { name: string; registrationFiled: string; corpCode?: string }[]): DartCompanyFilings[] {
   const cycles: DartCompanyFilings[] = [];
   const current = new Map<string, DartCompanyFilings>();
   for (const r of [...rows].sort((a, b) => a.rceptNo.localeCompare(b.rceptNo))) {
@@ -174,10 +174,27 @@ export function groupDartFilings(rows: DartListRow[],
     else if (n.startsWith('철회신고서')) g.withdrawn = true;
   }
   if (!kindOfferings) return cycles.filter(g => g.corpCls === 'E' || g.corpCls === 'N');
-  const kind = new Map<string, string[]>();
-  for (const k of kindOfferings) kind.set(normalizeName(k.name), [...(kind.get(normalizeName(k.name)) ?? []), k.registrationFiled]);
-  return cycles.filter(g => (kind.get(normalizeName(g.name)) ?? []).some(d =>
-    d >= addDays(g.initial!.filed, -KIND_MATCH_DAYS) && d <= addDays(g.initial!.filed, KIND_MATCH_DAYS)));
+  // DART 공시 목록의 회사명은 "지금" 이름이다. 상장 뒤 이름을 바꾼 회사는 회사번호로 맞추고, 이름은 KIND(상장 당시) 것을 쓴다
+  const near = (g: DartCompanyFilings, d: string) => d >= addDays(g.initial!.filed, -KIND_MATCH_DAYS) && d <= addDays(g.initial!.filed, KIND_MATCH_DAYS);
+  const out: DartCompanyFilings[] = [];
+  for (const g of cycles) {
+    const byCode = kindOfferings.find(k => k.corpCode === g.corpCode && near(g, k.registrationFiled));
+    const byName = kindOfferings.find(k => normalizeName(k.name) === normalizeName(g.name) && near(g, k.registrationFiled));
+    const k = byCode ?? byName;
+    if (k) out.push(byCode && normalizeName(byCode.name) !== normalizeName(g.name) ? { ...g, name: byCode.name } : g);
+  }
+  return out;
+}
+
+/** DART 회사 고유번호 목록(corpCode.xml): 종목코드 → 회사번호. 비상장사(종목코드 없음)는 뺀다 */
+export function parseDartCorpCodes(xml: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of xml.matchAll(/<list>([\s\S]*?)<\/list>/g)) {
+    const corp = m[1].match(/<corp_code>\s*(\d{8})\s*<\/corp_code>/)?.[1];
+    const stock = m[1].match(/<stock_code>\s*([0-9A-Z]{6})\s*<\/stock_code>/)?.[1];
+    if (corp && stock) out[stock] = corp;
+  }
+  return out;
 }
 
 // ---- 네트워크 (얇게). 키는 쿼리에 들어가므로 오류 메시지는 http.ts가 가린다 ----
@@ -206,6 +223,14 @@ export async function fetchDartList(from: string, to: string, key: string): Prom
     }
   }
   return out;
+}
+
+/** DART 회사 고유번호 목록 (zip 안의 CORPCODE.xml) */
+export async function fetchDartCorpCodes(key: string): Promise<Record<string, string>> {
+  const files = unzipSync(await fetchBytes(`${DART}/corpCode.xml?crtfc_key=${key}`, { minIntervalMs: 300 }));
+  const name = Object.keys(files).find(f => /\.xml$/i.test(f));
+  if (!name) throw new Error('DART corpCode: no xml in zip');
+  return parseDartCorpCodes(new TextDecoder('utf-8').decode(files[name]));
 }
 
 /** 공시 원문. DART가 zip 대신 오류 응답을 주거나 압축이 깨졌으면 undefined (그 문서의 항목만 비운다) */

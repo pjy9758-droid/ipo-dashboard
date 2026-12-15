@@ -84,7 +84,7 @@ describe('parseDartIssuanceResult scope', () => {
     expect(parseDartIssuanceResult('<DOCUMENT><SECTION-2><TITLE>배정 방법</TITLE><TABLE><TR><TD>일반청약자</TD><TD>11,500</TD><TD>1</TD><TD>2</TD><TD>11,500</TD></TR></TABLE></SECTION-2></DOCUMENT>')).toEqual({}));
 });
 
-import { groupDartFilings } from '../../collector/sources/dart';
+import { groupDartFilings, parseDartCorpCodes } from '../../collector/sources/dart';
 
 describe('groupDartFilings', () => {
   const groups = groupDartFilings(parseDartList(JSON.parse(fx('list-C001.json'))));
@@ -159,5 +159,21 @@ describe('parseDartDemandResult on real filings that used to read nothing', () =
     const r = read('20260119000297');
     expect(r.institutionalCompetition).toBeGreaterThan(1);
     expect(r.lockupRatio).toBeCloseTo(0.1438, 3);
+  });
+});
+
+describe('DART corp codes and renamed companies', () => {
+  it('maps stock codes to DART corp codes', () => {
+    const xml = '<result><list><corp_code>00126380</corp_code><corp_name>삼성전자</corp_name><stock_code>005930</stock_code></list>'
+      + '<list><corp_code>01234567</corp_code><corp_name>비상장</corp_name><stock_code> </stock_code></list></result>';
+    expect(parseDartCorpCodes(xml)).toEqual({ '005930': '00126380' });
+  });
+  it('matches a filing by corp code when the company has since been renamed, and keeps the KIND name', () => {
+    const row = (no: string, report: string) => ({ corpCode: '00999999', name: '지씨셀', corpCls: 'K', rceptNo: no, reportName: report, filed: `${no.slice(0, 4)}-${no.slice(4, 6)}-${no.slice(6, 8)}` });
+    const g = groupDartFilings([row('20160510000001', '증권신고서(지분증권)'), row('20160610000002', '[발행조건확정]증권신고서(지분증권)')],
+      [{ name: '녹십자랩셀', registrationFiled: '2016-05-09', corpCode: '00999999' }]);
+    expect(g).toHaveLength(1);
+    expect(g[0].name).toBe('녹십자랩셀');
+    expect(g[0].final?.rceptNo).toBe('20160610000002');
   });
 });

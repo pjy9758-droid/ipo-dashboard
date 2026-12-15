@@ -22,8 +22,10 @@ export interface CollectDeps {
     kindPrices(from: string, to: string): Promise<KindPriceResult[]>;
     /** 예비심사 상세의 실적. 없으면 실적을 받지 않는다 */
     kindDetail?(url: string): Promise<KindFinancials>;
+    /** DART 종목코드 → 회사번호. 실패하면 이름으로만 맞춘다 */
+    dartCorpCodes?(): Promise<Record<string, string>>;
     dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
-      kindOfferings: { name: string; registrationFiled: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
+      kindOfferings: { name: string; registrationFiled: string; corpCode?: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
     /** 유진 물량. 없거나 실패하면 data/eugene.json 은 그대로 둔다 */
     eugene?(records: IpoRecord[], raw: RawData, today: string): Promise<EugeneHolding[]>;
     /** IPO 뉴스. 실패하면 data/news.json 은 그대로 둔다 */
@@ -91,13 +93,25 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     ];
     // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
     // KIND 공모기업 목록에 빠진 상장사(예: 2016년 녹십자랩셀)는 상장일 45일 전을 신고서 제출일로 보고 맞춰 본다
+    let corpCodes: Record<string, string> = {};
+    try { corpCodes = (await deps.fetch.dartCorpCodes?.()) ?? {}; }
+    catch (e) { console.error(`DART corp codes skipped: ${(e as Error).message}`); }
+    const allPrices = [...prev.prices, ...prices];
+    const corpOf = (name: string) => {
+      const sc = allPrices.find(p => p.stockCode && normalizeName(p.name) === normalizeName(name))?.stockCode;
+      return sc ? corpCodes[sc] : undefined;
+    };
+    const withCorp = <T extends { name: string; registrationFiled: string }>(x: T) => {
+      const corpCode = corpOf(x.name);
+      return { name: x.name, registrationFiled: x.registrationFiled, ...(corpCode ? { corpCode } : {}) };
+    };
     const kindOffers = [...prev.offerings, ...offerings];
     const offered = new Set(kindOffers.map(o => normalizeName(o.name)));
-    const listedOnly = [...prev.prices, ...prices]
+    const listedOnly = allPrices
       .filter(p => !offered.has(normalizeName(p.name)))
       .map(p => ({ name: p.name, registrationFiled: addDays(p.listing, -45) }));
-    const dart = await deps.fetch.dart(deps.from, today, prev,
-      [...kindOffers, ...[...new Map(listedOnly.map(x => [x.name + x.registrationFiled, x])).values()]]);
+    const cands = [...kindOffers, ...listedOnly].map(withCorp);
+    const dart = await deps.fetch.dart(deps.from, today, prev, [...new Map(cands.map(x => [x.name + x.registrationFiled, x])).values()]);
     const raw: RawData = {
       preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
       offerings: replaceWindow(prev.offerings, offerings, deps.from, x => x.registrationFiled),
@@ -138,7 +152,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
-import { fetchDartData, fetchDocument } from './sources/dart';
+import { fetchDartData, fetchDocument, fetchDartCorpCodes } from './sources/dart';
 import { collectEugene } from './eugene';
 import { fetchNews, fetchPolicyNews } from './sources/news';
 
@@ -152,6 +166,7 @@ export function fileDeps(from: string): CollectDeps {
       // 공모가 대비 주가는 상장일 기준이라 신고서보다 늦다. 구간 시작을 그대로 쓴다
       kindPrices: fetchKindPrices,
       kindDetail: fetchKindPreReviewDetail,
+      dartCorpCodes: () => fetchDartCorpCodes(key),
       dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
       eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
       news: () => fetchNews(),

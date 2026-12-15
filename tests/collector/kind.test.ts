@@ -61,10 +61,10 @@ describe('parseKindPrices', () => {
   const rows = parseKindPrices(fx('pubprc-2026.html'));
   it('reads every row', () => expect(rows).toHaveLength(72));
   it('first-day close', () =>
-    expect(rows.find(r => r.name === '엔키화이트햇')).toEqual({ name: '엔키화이트햇', listing: '2026-12-11', firstDayClose: 56000,
+    expect(rows.find(r => r.name === '엔키화이트햇')).toEqual({ name: '엔키화이트햇', listing: '2026-12-11', firstDayClose: 56000, stockCode: '0091L0',
       latest: 56000, latestDate: '2026-12-11' }));
   it('1개월 price and latest price; 0 means not yet', () =>
-    expect(rows.find(r => r.name === '이에스티')).toEqual({ name: '이에스티', listing: '2026-11-04', firstDayClose: 9890,
+    expect(rows.find(r => r.name === '이에스티')).toMatchObject({ name: '이에스티', listing: '2026-11-04', firstDayClose: 9890,
       month1: 3870, latest: 3480, latestDate: '2026-12-11' }));
   it('empty result → []', () => expect(parseKindPrices(emptied(fx('pubprc-2026.html')))).toEqual([]));
   it('missing header → layout changed', () =>
@@ -89,4 +89,11 @@ describe('parseKindPreReviewDetail', () => {
   });
   it('a page without the table → layout changed', () =>
     expect(() => parseKindPreReviewDetail('<html><body>점검중</body></html>')).toThrow('KIND layout changed'));
+});
+
+describe('parseKindPrices stock code', () => {
+  it('reads the stock code from the KIND issuer code in each row', () => {
+    const r = parseKindPrices(readFileSync('tests/fixtures/kind/pubprc-2026.html', 'utf-8'));
+    expect(r.find(x => x.name === '엔키화이트햇')?.stockCode).toBe('0091L0');
+  });
 });

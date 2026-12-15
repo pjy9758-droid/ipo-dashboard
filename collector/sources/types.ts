@@ -20,6 +20,8 @@ export interface KindOffering {
 /** KIND 공모가 대비 주가 한 행 */
 export interface KindPriceResult {
   name: string; listing: string; firstDayClose?: number;
+  /** 종목코드 (KIND 회사코드 5자리 + '0'). DART 회사번호를 찾는 데 쓴다 */
+  stockCode?: string;
   month1?: number; month3?: number; month6?: number; year1?: number;
   /** 최근거래일 종가와 그 날짜 */
   latest?: number; latestDate?: string;
