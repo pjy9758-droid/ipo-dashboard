@@ -31,18 +31,25 @@
 .month { font: inherit; font-size: 14px; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; }
 .tilde { color: var(--g500); }
 
-.main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; padding: 40px 0 96px; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; padding: 40px 0 96px; }
 .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--g200); }
 .tabs button { font: inherit; background: none; border: 0; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--g500); padding: 0 0 12px; letter-spacing: -.02em; }
 .tabs button small { font-size: 13px; font-weight: 600; color: var(--g400); margin-left: 2px; }
 .tabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
 
-.listhead, .row { display: grid; grid-template-columns: 28px minmax(150px, 1fr) 96px 84px 100px 100px 112px 112px 108px; gap: 12px; align-items: center; }
+/* 칸 수가 탭·화면 폭에 따라 달라서 열을 자동으로 만든다. 숫자 칸은 줄바꿈 없이 내용 폭 이상, 남는 폭은 나눠 갖는다 */
+.listhead, .row { display: grid; grid-template-columns: 24px minmax(120px, 1.4fr); grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 12px; align-items: center; }
+.listhead > *, .col b, .col span { white-space: nowrap; }
+.fy { font-size: 12px; font-weight: 500; color: var(--g400); margin-right: 2px; }
 .up { color: var(--up); }
 .down { color: var(--down); }
 @media (max-width: 1340px) {
-  .listhead, .row { grid-template-columns: 28px 1fr 104px 104px 104px 140px 104px; }
   .wide { display: none !important; }
+}
+/* 옆 칸이 있는 좁은 폭: 실적·일반경쟁률도 숨긴다 (div 순서: 회사, 실적, …) */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .retailCol { display: none !important; }
+  .listhead > :nth-child(3), .row > div:nth-of-type(2) { display: none; }
 }
 .listhead { padding: 14px 8px 6px; font-size: 13px; color: var(--g500); }
 .r { text-align: right; }
@@ -101,7 +108,7 @@
   .hero h1 { font-size: 30px; }
   .flow { grid-template-columns: repeat(3, 1fr); }
   .main { grid-template-columns: 1fr; }
-  .listhead, .row { grid-template-columns: 24px 1fr 96px 92px; }
+  .listhead, .row { grid-template-columns: 20px minmax(0, 1fr); grid-auto-columns: max-content; gap: 10px; }
   /* 좁은 화면: 실적·공모가 열을 숨긴다 (div 순서: 회사, 실적, 경쟁률, 공모가) */
   .listhead > :nth-child(3), .listhead > :nth-child(7), .row > div:nth-of-type(2), .row > div:nth-of-type(6) { display: none; }
   .retailCol { display: none !important; }

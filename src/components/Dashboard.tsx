@@ -244,8 +244,8 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), trackLabel(r)].filter(Boolean).join(' · ')}</span></div>
-                <div className={s.col} data-testid="fin"><b>{fmtMil(fin?.revenue)}</b>
-                  <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}{fin?.year ? ` · ${String(fin.year).slice(2)}년` : ''}</span></div>
+                <div className={s.col} data-testid="fin">{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}<b>{fmtMil(fin?.revenue)}</b>
+                  <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
