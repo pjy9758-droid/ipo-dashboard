@@ -127,7 +127,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                           {picked.map(c => (
                             <li key={c.id}>
                               <Link href={`/company/${c.id}/`}>{c.name}</Link>
-                              <span>{c.filed.slice(5).replace('-', '.')} 청구{c.track ? ` · ${c.track}` : ''} · <em className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em></span>
+                              <span>{c.market ? `${c.market} · ` : ''}{c.filed.slice(5).replace('-', '.')} 청구{c.track ? ` · ${c.track}` : ''} · <em className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em></span>
                             </li>
                           ))}
                         </ul>

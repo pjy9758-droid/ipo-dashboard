@@ -227,9 +227,9 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
-      <ul className={s.list} data-testid="company-list">
+      <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
@@ -249,7 +249,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {rv ? <>
-                  <div className={`${s.col} ${s.wide}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b><span> </span></div>
+                  <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b><span> </span></div>
                   <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
                     <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
                 </> : <>

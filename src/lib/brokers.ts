@@ -1,5 +1,5 @@
 import type { IpoRecord } from './types';
-import { trackLabel } from './format';
+import { MARKET_LABEL, trackLabel } from './format';
 
 /** 증권사 정식 이름 → 짧은 이름. 옛 이름(신한금융투자, 하나금융투자, KB투자증권, 동부증권 등)도 같은 회사로 묶는다 */
 const ALIASES: [RegExp, string][] = [
@@ -56,7 +56,7 @@ export interface BrokerRow {
   /** 그 해 청구한 회사. 최근 청구 순 */
   companies: BrokerCompany[];
 }
-export interface BrokerCompany { id: string; name: string; filed: string; bucket: Bucket; track?: string }
+export interface BrokerCompany { id: string; name: string; filed: string; bucket: Bucket; track?: string; market?: string }
 
 function ranks(values: Map<string, number>): Map<string, Rank> {
   const out = new Map<string, Rank>();
@@ -75,7 +75,7 @@ export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerR
       const row = by.get(sp) ?? { broker: sp, filed: 0, approved: 0, rejected: 0, withdrawn: 0, pending: 0, approvalRate: null,
         filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false }, companies: [] };
       row.filed++; row[b]++;
-      row.companies.push({ id: r.id, name: r.name, filed: r.dates.preReviewFiled!, bucket: b, track: trackLabel(r) });
+      row.companies.push({ id: r.id, name: r.name, filed: r.dates.preReviewFiled!, bucket: b, track: trackLabel(r), market: r.market ? MARKET_LABEL[r.market] : undefined });
       by.set(sp, row);
     }
   }

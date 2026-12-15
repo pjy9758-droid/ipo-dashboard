@@ -186,3 +186,10 @@
 /* 트랙 칸: 회사명 바로 옆, 작은 글씨 */
 .trackCol { text-align: left !important; }
 .trackCol em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--g600, #4e5968); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* 예비심사 중·심사 결과: 업종이 잘리지 않게 두 칸 폭을 주고, 좁아지면 실적 칸을 먼저 뺀다 */
+.indCol { grid-column: span 2; }
+@media (max-width: 1440px) { .rvList .finCol { display: none !important; } }
+@media (max-width: 960px) { .indCol { display: none !important; } }
+/* 업종이 길면 두 줄까지 (넘치면 …) */
+.indCol b.clip { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.3; word-break: keep-all; }

@@ -67,3 +67,10 @@ describe('brokerTable company track', () => {
     expect(brokerTable([a], 2025).rows[0].companies[0].track).toBe('기술특례');
   });
 });
+
+describe('brokerTable company market', () => {
+  it('each listed company carries its market label', () => {
+    const r = { ...pr('2026-03-01', ['NH투자증권'], '심사 승인'), market: 'KOSPI' as const };
+    expect(brokerTable([r], 2026).rows[0].companies[0].market).toBe('코스피');
+  });
+});
