@@ -29,3 +29,10 @@ for name, corp, band, start in samples:
                     f.write(f'\n=== {no} [{kw}] @{m.start()}\n' + txt[max(0, m.start() - 300): m.start() + 1800] + '\n')
             break
     print(name, os.path.getsize(f'out/docs/{name}.txt'))
+
+# 원문 그대로 저장 (테스트 자료용): PROBE_RAW="번호 번호 ..."
+for no in os.environ.get('PROBE_RAW', '').split():
+    t = doc(no)
+    if t:
+        open(f'out/docs/raw-{no}.xml', 'w').write(t); print('raw', no, len(t))
+    else: print('raw', no, 'no zip')

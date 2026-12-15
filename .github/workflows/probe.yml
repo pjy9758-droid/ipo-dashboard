@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
       - name: DART documents where institutional competition was not read
-        env: { K: "${{ secrets.DART_API_KEY }}" }
+        env: { K: "${{ secrets.DART_API_KEY }}", PROBE_RAW: "20210215001076 20190220000799 20170717000343 20260119000297" }
         run: |
           python3 repo/.github/probe-docs.py "셀트리온헬스케어 00554024 20170717000339 20170607" "에코프로비엠 01160363 20190220000785 20190118" "뷰노 01344202 20210215001076 20201218" "모니터랩 01583652 20230508000469 20230323" "인벤테라 01869710 20260319000436 20260130" "덕양에너젠 01516933 20260119000297 20251201"
       - name: Save responses to probe-data branch
