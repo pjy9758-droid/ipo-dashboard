@@ -33,6 +33,23 @@ describe('policy news filter', () => {
   });
 });
 
+describe('policy news: IPO only, not coin or ETF listings', () => {
+  it('drops crypto exchange and ETF listing stories', () => {
+    for (const t of ['한국거래소, 코스피·회사채·AI광통신·커버드콜 ETF 4종 상장', '코인거래소 20% 지분 제한에 \'부당 상장\' 우려',
+      '거래소 지분 20% 제한의 역설…"부당 상장 유인 커지고 독과점 고착화"', '"거래소 지분 20% 제한, 상장 개입 유인 키울 수도"',
+      '이미 상장된 코인도 보고서 내야…거래소에 닥친 \'공시 숙제\'', '금감원 "상장 코인 상당수 문제…2단계 입법으로 걸러질 것"'])
+      expect(isPolicyNews(t), t).toBe(false);
+  });
+  it('keeps IPO stories', () => {
+    expect(isPolicyNews("거래소, 파두 상장 전 '두 달 매출 1600만원' 자료 받았다")).toBe(true);
+    expect(isPolicyNews('거래소, 기술특례 상장 심사 기준 손본다')).toBe(true);
+    expect(isPolicyNews('금융위, 공모주 의무보유확약 확대')).toBe(true);
+    expect(isPolicyNews('한국거래소,미라셀(주) 코넥스시장 상장기념식 개최')).toBe(true);
+  });
+  it('drops stories that only mention listed companies', () =>
+    expect(isPolicyNews('거래소 상장공시시스템 해킹… 상장사 직원 138명 정보 유출')).toBe(false));
+});
+
 describe('news cleanup', () => {
   const item = (title: string, source: string, h: number) =>
     `<item><title>${title} - ${source}</title><link>https://news.google.com/rss/articles/${h}</link><pubDate>Tue, 15 Dec 2026 0${h}:00:00 GMT</pubDate><source url="x">${source}</source></item>`;

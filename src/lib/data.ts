@@ -1,3 +1,4 @@
+import { isPolicyNews } from './policy-filter';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem } from './types';
@@ -18,4 +19,4 @@ export const loadCompanyNews = (): Record<string, NewsItem[]> =>
   existsSync(join(process.cwd(), 'data', 'company-news.json')) ? read<Record<string, NewsItem[]>>('company-news.json') : {};
 /** 금융위·금감원·거래소 IPO 관련 보도. 첫 수집 전에는 파일이 없다 */
 export const loadPolicyNews = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json') : [];
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json').filter(x => isPolicyNews(x.title)) : [];

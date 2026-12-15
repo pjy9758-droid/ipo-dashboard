@@ -68,11 +68,8 @@ export async function fetchNews(limit = 30): Promise<NewsItem[]> {
 }
 
 /** 금융위·금감원·거래소 발표 중 IPO·상장에 닿는 것 */
-const REGULATOR = /금융위|금감원|금융당국|금융감독원|금융위원회|거래소/;
-const POLICY_TOPIC = /IPO|공모|상장|증권신고서|수요예측|코너스톤|청약|주관사|기술특례/;
-export function isPolicyNews(title: string): boolean {
-  return REGULATOR.test(title) && POLICY_TOPIC.test(title);
-}
+export { isPolicyNews } from '../../src/lib/policy-filter';
+import { isPolicyNews } from '../../src/lib/policy-filter';
 
 const POLICY_QUERY = '(금융위원회 OR 금융감독원 OR 금감원 OR 거래소) (IPO OR 공모주 OR 상장 OR 증권신고서) when:30d';
 

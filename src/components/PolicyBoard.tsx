@@ -58,7 +58,7 @@ export function PolicyBoard({ issues, news }: { issues: PolicyIssue[]; news: New
                   <span>{[n.source, fmtDate(n.published)].filter(Boolean).join(' ')}</span>
                 </li>
               ))}</ul>}
-          <p className={s.note}>제목에 금융위·금감원·거래소와 IPO·상장 관련 단어가 함께 있는 기사만 모음</p>
+          <p className={s.note}>제목에 금융위·금감원·거래소와 IPO 관련 단어가 함께 있는 기사만 모음 (코인·ETF·채권 상장 기사 제외)</p>
         </aside>
       </div>
       <p className={s.foot}>2026-12-15 기준으로 정리. 정부 원문 사이트는 수집 환경에서 열리지 않아 언론 보도와 법률사무소 자료를 근거로 함</p>
