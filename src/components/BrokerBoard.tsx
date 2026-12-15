@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import { brokerTable, BROKER_TIERS, HOME_BROKER, type BrokerRow } from '@/lib/brokers';
 import s from './brokers.module.css';
@@ -30,10 +32,20 @@ function YearCells({ row, home, withRate }: { row?: BrokerRow; home: boolean; wi
   );
 }
 
-/** 증권사별 예비심사 청구·결과 (전년 누적 / 올해 누적) */
+const FIRST_YEAR = 2016;
+
+/** 증권사별 예비심사 청구·결과. 기본은 전년 / 올해, 두 해를 골라 비교할 수 있다 */
 export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
-  const year = Number(today.slice(0, 4));
-  const prev = brokerTable(records, year - 1).rows, cur = brokerTable(records, year).rows;
+  const thisYear = Number(today.slice(0, 4));
+  const [yearA, setYearA] = useState(thisYear - 1);
+  const [year, setYear] = useState(thisYear);
+  const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
+  const prev = brokerTable(records, yearA).rows, cur = brokerTable(records, year).rows;
+  const picker = (label: string, value: number, set: (y: number) => void) => (
+    <select aria-label={label} className={s.year} value={value} onChange={e => set(Number(e.target.value))}>
+      {years.map(y => <option key={y} value={y}>{y}년</option>)}
+    </select>
+  );
   const find = (rows: BrokerRow[], b: string) => rows.find(r => r.broker === b);
   const fixed = new Set(BROKER_TIERS.flatMap(t => t.brokers));
   const others = [...new Set([...prev, ...cur].map(r => r.broker))].filter(b => !fixed.has(b))
@@ -53,11 +65,14 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <h1>주관사 동향</h1>
         <p>증권사별 예비심사 청구와 심사 결과 · {HOME_BROKER} <span data-testid="home-badge" className={s.badge}>{yy(year)}년 청구 {home?.filed ?? 0}건</span></p>
       </header>
+      <div className={s.pick}>
+        <span>비교</span>{picker('비교 연도 1', yearA, setYearA)}<span>vs</span>{picker('비교 연도 2', year, setYear)}
+      </div>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead>
-            <tr><th rowSpan={2} colSpan={2}>증권사</th><th colSpan={5}>{yy(year - 1)}년 누적</th><th>{yy(year - 1)} 승인율</th><th colSpan={5} className={s.dk}>{yy(year)}년 누적</th></tr>
-            <tr>{head(true, false)}{head(false, true)}</tr>
+            <tr><th rowSpan={2} colSpan={2}>증권사</th><th colSpan={5}>{yy(yearA)}년 누적</th><th>{yy(yearA)} 승인율</th><th colSpan={5} className={s.dk}>{yy(year)}년 누적</th><th className={s.dk}>{yy(year)} 승인율</th></tr>
+            <tr>{head(true, false)}{head(true, true)}</tr>
           </thead>
           {groups.map(g => (
             <tbody key={g.label}>
@@ -66,7 +81,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                   {i === 0 && <th rowSpan={g.brokers.length} className={s.tier}>{g.label}</th>}
                   <th className={s.broker}>{b}</th>
                   <YearCells row={find(prev, b)} home={b === HOME_BROKER} withRate />
-                  <YearCells row={find(cur, b)} home={b === HOME_BROKER} withRate={false} />
+                  <YearCells row={find(cur, b)} home={b === HOME_BROKER} withRate />
                 </tr>
               ))}
             </tbody>
