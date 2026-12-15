@@ -4195,7 +4195,7 @@
   }
  },
  {
-  "id": "n0f2a74ad-20160812",
+  "id": "01111570-20160812",
   "name": "SK3호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -4207,16 +4207,32 @@
    "demandForecastEnd": "2016-11-01",
    "subscriptionStart": "2016-11-07",
    "subscriptionEnd": "2016-11-08",
-   "listing": "2016-11-16"
+   "listing": "2016-11-16",
+   "payment": "2016-11-10",
+   "allotmentNotice": "2016-11-10"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 6600000000
+   "amountKrw": 6600000000,
+   "priceBandLow": 2000,
+   "shares": 3300000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 3300000,
+     "amount": 6600000000,
+     "fee": 198000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 0.09650505050505051
+  },
   "prices": {
    "firstDayClose": 1952,
    "month1": 1923,
@@ -4227,7 +4243,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160811000002"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160811000002",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161006000251"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -4236,7 +4253,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01111570"
  },
  {
   "id": "00877059-20160812",
@@ -4850,18 +4868,32 @@
   }
  },
  {
-  "id": "n428d6e34-20160905",
+  "id": "00408266-20160905",
   "name": "유니온커뮤니티",
   "market": "KOSDAQ",
   "listingType": "transfer",
   "dates": {
    "preReviewFiled": "2016-09-05",
    "reviewResult": "2016-10-21",
+   "payment": "2016-12-01",
+   "allotmentNotice": "2016-11-30",
    "listing": "2016-12-07"
   },
   "offer": {
    "underwriters": [
     "미래에셋증권(주)"
+   ],
+   "priceBandLow": 4400,
+   "shares": 2910000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 2910000,
+     "amount": 4400,
+     "fee": 389881800
+    }
    ]
   },
   "results": {},
@@ -4875,7 +4907,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160725000001"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160725000001",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161102000346"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -4884,7 +4917,8 @@
    ],
    "result": "상장 승인",
    "type": "이전상장"
-  }
+  },
+  "corpCode": "00408266"
  },
  {
   "id": "n6f228908-20160907",
@@ -7653,22 +7687,69 @@
   }
  },
  {
-  "id": "n71edd3df-20170209",
+  "id": "00176792-20170209",
   "name": "아이엔지생명",
   "market": "KOSPI",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2017-02-09",
    "reviewResult": "2017-03-10",
+   "payment": "2017-05-04",
+   "refund": "2017-05-02",
+   "allotmentNotice": "2017-05-02",
    "listing": "2017-05-11"
   },
   "offer": {
    "underwriters": [
     "삼성증권(주)",
     "모간스탠리인터내셔날증권회사 서울지점"
+   ],
+   "priceBandLow": 31500,
+   "priceBandHigh": 40000,
+   "shares": 33500000,
+   "faceValue": 1000,
+   "secondaryShares": 33500000,
+   "syndicate": [
+    {
+     "name": "삼성증권",
+     "role": "대표",
+     "shares": 10887500,
+     "amount": 342956250000,
+     "fee": 3429562500
+    },
+    {
+     "name": "모간스탠리인터내셔날증권회사 서울지점",
+     "role": "대표",
+     "shares": 10887500,
+     "amount": 342956250000,
+     "fee": 3429562500
+    },
+    {
+     "name": "골드만삭스증권회사 서울지점",
+     "role": "공동",
+     "shares": 6700000,
+     "amount": 211050000000,
+     "fee": 2110500000
+    },
+    {
+     "name": "미래에셋대우",
+     "role": "공동",
+     "shares": 3350000,
+     "amount": 105525000000,
+     "fee": 1055250000
+    },
+    {
+     "name": "케이비증권",
+     "role": "공동",
+     "shares": 1675000,
+     "amount": 52762500000,
+     "fee": 527625000
+    }
    ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 3.97
+  },
   "prices": {
    "firstDayClose": 31600,
    "month1": 32200,
@@ -7679,7 +7760,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161202000053"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161202000053",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170323000005"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -7689,7 +7771,37 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "00176792",
+  "statements": [
+   {
+    "year": 2016,
+    "assets": 3066873,
+    "liabilities": 26521315,
+    "capital": 82000,
+    "equity": 4147415,
+    "revenue": 4265749,
+    "netIncome": 240741
+   },
+   {
+    "year": 2015,
+    "assets": 29555642,
+    "liabilities": 25294805,
+    "capital": 82000,
+    "equity": 4260838,
+    "revenue": 4678032,
+    "netIncome": 304794
+   },
+   {
+    "year": 2014,
+    "assets": 25564802,
+    "liabilities": 22738632,
+    "capital": 82000,
+    "equity": 2826170,
+    "revenue": 3840808,
+    "netIncome": 223486
+   }
+  ]
  },
  {
   "id": "01236286-20170210",
@@ -8428,19 +8540,40 @@
   }
  },
  {
-  "id": "n35afa063-20170327",
+  "id": "00148364-20170327",
   "name": "제일홀딩스",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2017-03-27",
    "reviewResult": "2017-05-11",
+   "payment": "2017-06-22",
+   "allotmentNotice": "2017-06-22",
    "listing": "2017-06-30"
   },
   "offer": {
    "underwriters": [
     "신한투자증권 주식회사",
     "KB증권(주)"
+   ],
+   "priceBandLow": 21700,
+   "shares": 20381000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 12228600,
+     "amount": 265360620000,
+     "fee": 2742059740
+    },
+    {
+     "name": "신한금융투자",
+     "role": "공동",
+     "shares": 8152400,
+     "amount": 176907080000,
+     "fee": 1238349560
+    }
    ]
   },
   "results": {},
@@ -8454,7 +8587,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000057"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000057",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170515005008"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -8464,7 +8598,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "00148364"
  },
  {
   "id": "00877819-20170331",
@@ -9460,18 +9595,32 @@
   ]
  },
  {
-  "id": "nfc90077d-20170428",
+  "id": "01037214-20170428",
   "name": "케이피에스",
   "market": "KOSDAQ",
   "listingType": "transfer",
   "dates": {
    "preReviewFiled": "2017-04-28",
    "reviewResult": "2017-07-06",
+   "payment": "2017-08-31",
+   "allotmentNotice": "2017-08-31",
    "listing": "2017-09-06"
   },
   "offer": {
    "underwriters": [
     "키움증권(주)"
+   ],
+   "priceBandLow": 16000,
+   "shares": 1079268,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 1079268,
+     "amount": 17268288000,
+     "fee": 658094432
+    }
    ]
   },
   "results": {},
@@ -9485,7 +9634,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000040"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000040",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170804000199"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -9494,7 +9644,8 @@
    ],
    "result": "상장 승인",
    "type": "이전상장"
-  }
+  },
+  "corpCode": "01037214"
  },
  {
   "id": "n3be6f9c5-20170508",
@@ -10543,18 +10694,29 @@
   }
  },
  {
-  "id": "n386704c1-20170609",
+  "id": "00617998-20170609",
   "name": "세원",
   "market": "KOSDAQ",
   "listingType": "transfer",
   "dates": {
    "preReviewFiled": "2017-06-09",
    "reviewResult": "2017-08-24",
+   "payment": "2022-07-21",
+   "allotmentNotice": "2022-07-21",
    "listing": "2017-10-20"
   },
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
+   ],
+   "priceBandLow": 2545,
+   "shares": 10000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표"
+    }
    ]
   },
   "results": {},
@@ -10568,7 +10730,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170406000088"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170406000088",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170831000666"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -10577,7 +10740,8 @@
    ],
    "result": "상장 승인",
    "type": "이전상장"
-  }
+  },
+  "corpCode": "00617998"
  },
  {
   "id": "n666dde50-20170612",
@@ -12094,7 +12258,7 @@
   ]
  },
  {
-  "id": "ne007790f-20170814",
+  "id": "01014657-20170814",
   "name": "비즈니스온",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -12106,16 +12270,33 @@
    "demandForecastEnd": "2017-11-16",
    "subscriptionStart": "2017-11-21",
    "subscriptionEnd": "2017-11-22",
-   "listing": "2017-11-30"
+   "listing": "2017-11-30",
+   "payment": "2017-11-24",
+   "refund": "2017-11-24",
+   "allotmentNotice": "2017-11-24"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 9000,
-   "amountKrw": 17082000000
+   "amountKrw": 17082000000,
+   "priceBandLow": 8100,
+   "shares": 1898000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 1898000,
+     "amount": 15373800000,
+     "fee": 522709200
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 513.97
+  },
   "prices": {
    "firstDayClose": 7073,
    "month1": 4890,
@@ -12126,7 +12307,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000064"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170126000064",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20171024000332"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -12135,7 +12317,38 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01014657",
+  "statements": [
+   {
+    "year": 2017,
+    "interim": true,
+    "assets": 109600,
+    "liabilities": 39550,
+    "equity": 70050,
+    "revenue": 44998,
+    "operatingIncome": 1594,
+    "netIncome": 1875
+   },
+   {
+    "year": 2016,
+    "assets": 101624,
+    "liabilities": 33195,
+    "equity": 68429,
+    "revenue": 69703,
+    "operatingIncome": 2554,
+    "netIncome": 2714
+   },
+   {
+    "year": 2015,
+    "assets": 96097,
+    "liabilities": 29691,
+    "equity": 66406,
+    "revenue": 77761,
+    "operatingIncome": 6942,
+    "netIncome": 7783
+   }
+  ]
  },
  {
   "id": "01243772-20170818",
@@ -12581,7 +12794,7 @@
   "corpCode": "01188378"
  },
  {
-  "id": "n1aa83385-20170907",
+  "id": "01243550-20170907",
   "name": "IBKS제7호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -12593,16 +12806,32 @@
    "demandForecastEnd": "2017-10-31",
    "subscriptionStart": "2017-11-02",
    "subscriptionEnd": "2017-11-03",
-   "listing": "2017-11-10"
+   "listing": "2017-11-10",
+   "payment": "2017-11-06",
+   "allotmentNotice": "2017-11-06"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 7000000000
+   "amountKrw": 7000000000,
+   "priceBandLow": 2000,
+   "shares": 3500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 3500000,
+     "amount": 7000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 79.91387142857143
+  },
   "prices": {
    "firstDayClose": 1877,
    "month1": 1854,
@@ -12613,7 +12842,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170803000009"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170803000009",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170928000311"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -12622,7 +12852,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01243550"
  },
  {
   "id": "nbdd34f48-20170908",
@@ -14975,18 +15206,53 @@
   "corpCode": "01277928"
  },
  {
-  "id": "n7e9af919-20180315",
+  "id": "01262032-20180315",
   "name": "롯데정보통신",
   "market": "KOSPI",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2018-03-15",
    "reviewResult": "2018-06-18",
+   "payment": "2018-07-20",
+   "allotmentNotice": "2018-07-20",
    "listing": "2018-07-27"
   },
   "offer": {
    "underwriters": [
     "미래에셋증권 주식회사"
+   ],
+   "priceBandLow": 28300,
+   "shares": 4286000,
+   "faceValue": 5000,
+   "syndicate": [
+    {
+     "name": "미래에셋대우",
+     "role": "대표",
+     "shares": 2357300,
+     "amount": 66711590000,
+     "fee": 667115900
+    },
+    {
+     "name": "신한금융투자",
+     "role": "인수",
+     "shares": 642900,
+     "amount": 18194070000,
+     "fee": 181940700
+    },
+    {
+     "name": "케이비증권",
+     "role": "인수",
+     "shares": 642900,
+     "amount": 18194070000,
+     "fee": 181940700
+    },
+    {
+     "name": "하나금융투자",
+     "role": "인수",
+     "shares": 642900,
+     "amount": 18194070000,
+     "fee": 181940700
+    }
    ]
   },
   "results": {},
@@ -15000,7 +15266,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180131000077"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180131000077",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180620000265"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -15009,7 +15276,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01262032"
  },
  {
   "id": "nd52728ad-20180321",
@@ -21266,7 +21534,7 @@
   }
  },
  {
-  "id": "n4531ce0c-20180928",
+  "id": "01336285-20180928",
   "name": "SK4호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -21278,16 +21546,32 @@
    "demandForecastEnd": "2018-11-23",
    "subscriptionStart": "2018-11-27",
    "subscriptionEnd": "2018-11-28",
-   "listing": "2018-12-07"
+   "listing": "2018-12-07",
+   "payment": "2018-11-30",
+   "allotmentNotice": "2018-11-30"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 240000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 2.6506875
+  },
   "prices": {
    "firstDayClose": 2035,
    "month1": 2050,
@@ -21298,7 +21582,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180907000315"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180907000315",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20181031000460"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -21307,7 +21592,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01336285"
  },
  {
   "id": "n616d66bc-20180928",
@@ -29293,7 +29579,7 @@
   ]
  },
  {
-  "id": "nb20443ce-20191011",
+  "id": "01414361-20191011",
   "name": "SK5호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -29305,16 +29591,32 @@
    "demandForecastEnd": "2019-11-21",
    "subscriptionStart": "2019-11-25",
    "subscriptionEnd": "2019-11-26",
-   "listing": "2019-12-04"
+   "listing": "2019-12-04",
+   "payment": "2019-11-28",
+   "allotmentNotice": "2019-11-28"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 0.378025
+  },
   "prices": {
    "firstDayClose": 2121,
    "month1": 2131,
@@ -29325,7 +29627,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191008000132"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191008000132",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20191029000294"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -29334,7 +29637,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01414361"
  },
  {
   "id": "n4ff5aec9-20191011",
@@ -30039,7 +30343,7 @@
   }
  },
  {
-  "id": "n9db94d30-20191031",
+  "id": "01414936-20191031",
   "name": "SK6호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -30051,16 +30355,32 @@
    "demandForecastEnd": "2020-02-26",
    "subscriptionStart": "2020-03-02",
    "subscriptionEnd": "2020-03-03",
-   "listing": "2020-03-11"
+   "listing": "2020-03-11",
+   "payment": "2020-03-05",
+   "allotmentNotice": "2020-03-05"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 11000000000
+   "amountKrw": 11000000000,
+   "priceBandLow": 2000,
+   "shares": 5500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 5500000,
+     "amount": 11000000000,
+     "fee": 330000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 0.36176363636363634
+  },
   "prices": {
    "firstDayClose": 2010,
    "month1": 1980,
@@ -30071,7 +30391,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191028000053"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191028000053",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200203000330"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -30080,7 +30401,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01414936"
  },
  {
   "id": "01158553-20191031",
@@ -30655,7 +30977,7 @@
   }
  },
  {
-  "id": "ncf853d1a-20191205",
+  "id": "01419986-20191205",
   "name": "신영스팩6호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -30667,13 +30989,27 @@
    "demandForecastEnd": "2020-01-30",
    "subscriptionStart": "2020-02-03",
    "subscriptionEnd": "2020-02-04",
-   "listing": "2020-02-12"
+   "listing": "2020-02-12",
+   "payment": "2020-02-06",
+   "allotmentNotice": "2019-02-06"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
-   "amountKrw": 8400000000
+   "amountKrw": 8400000000,
+   "priceBandLow": 2000,
+   "shares": 4200000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신영증권",
+     "role": "대표",
+     "shares": 4200000,
+     "amount": 8400000000,
+     "fee": 252000000
+    }
+   ]
   },
   "results": {},
   "prices": {
@@ -30686,7 +31022,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191129000069"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191129000069",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200103000081"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -30695,7 +31032,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01419986"
  },
  {
   "id": "00961570-20191212",
@@ -30976,7 +31314,7 @@
   }
  },
  {
-  "id": "ne8f3a320-20200116",
+  "id": "01428249-20200116",
   "name": "케이프이에스제4호",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -30988,16 +31326,33 @@
    "demandForecastEnd": "2020-03-10",
    "subscriptionStart": "2020-03-12",
    "subscriptionEnd": "2020-03-13",
-   "listing": "2020-03-24"
+   "listing": "2020-03-24",
+   "payment": "2020-03-17",
+   "allotmentNotice": "2020-03-17"
   },
   "offer": {
    "underwriters": [
     "케이프투자증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 5000000000
+   "amountKrw": 5000000000,
+   "priceBandLow": 2000,
+   "shares": 2500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이프투자증권",
+     "role": "대표",
+     "shares": 2500000,
+     "amount": 5000000000,
+     "fee": 250000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 46.45,
+   "retailCompetition": 8.71908
+  },
   "prices": {
    "firstDayClose": 1980,
    "month1": 2010,
@@ -31008,7 +31363,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200110000272"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200110000272",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200212000225"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -31017,7 +31373,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01428249",
+  "statements": [
+   {
+    "year": 2020,
+    "assets": 998920600999,
+    "liabilities": 4070432962155960300,
+    "equity": 5.91877304509e+25,
+    "revenue": 7940079400259606
+   },
+   {
+    "year": 2020,
+    "assets": 509000000509,
+    "liabilities": 21559602,
+    "equity": 50684404050900000000
+   }
+  ]
  },
  {
   "id": "n2d62ba51-20200120",
@@ -31748,7 +32120,7 @@
   "corpCode": "01114586"
  },
  {
-  "id": "nd20ca5ec-20200325",
+  "id": "01440481-20200325",
   "name": "IBKS제13호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -31760,16 +32132,37 @@
    "demandForecastEnd": "2020-07-02",
    "subscriptionStart": "2020-07-06",
    "subscriptionEnd": "2020-07-07",
-   "listing": "2020-07-15"
+   "listing": "2020-07-15",
+   "payment": "2020-07-09",
+   "allotmentNotice": "2020-07-09"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 9500000000
+   "amountKrw": 9500000000,
+   "priceBandLow": 2000,
+   "shares": 4750000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4750000,
+     "amount": 9500000000,
+     "fee": 300000000
+    }
+   ],
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 11.01,
+   "retailCompetition": 11.011747368421053
+  },
   "prices": {
    "firstDayClose": 1870,
    "month1": 1884,
@@ -31780,7 +32173,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200317000086"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200317000086",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200521000235"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -31789,7 +32183,21 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01440481",
+  "statements": [
+   {
+    "year": 2020,
+    "assets": 24912491,
+    "equity": 561423761496
+   },
+   {
+    "year": 2020,
+    "assets": 420420,
+    "liabilities": 22,
+    "equity": 41842376
+   }
+  ]
  },
  {
   "id": "n1dfd8edf-20200325",
@@ -33411,7 +33819,7 @@
   }
  },
  {
-  "id": "n5fe5cd91-20200507",
+  "id": "01447217-20200507",
   "name": "에이치엠씨제4호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -33423,16 +33831,33 @@
    "demandForecastEnd": "2020-07-16",
    "subscriptionStart": "2020-07-20",
    "subscriptionEnd": "2020-07-21",
-   "listing": "2020-07-29"
+   "listing": "2020-07-29",
+   "payment": "2020-07-23",
+   "allotmentNotice": "2020-07-23"
   },
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "현대차증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 280000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 0.928,
+   "retailCompetition": 0.3505281007751938
+  },
   "prices": {
    "firstDayClose": 2000,
    "month1": 1995,
@@ -33443,7 +33868,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200403000146"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200403000146",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200623000147"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -33452,10 +33878,19 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01447217",
+  "statements": [
+   {
+    "year": 2020
+   },
+   {
+    "year": 2020
+   }
+  ]
  },
  {
-  "id": "n1ffa1556-20200507",
+  "id": "01447244-20200507",
   "name": "에이치엠씨제5호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -33467,16 +33902,32 @@
    "demandForecastEnd": "2020-12-03",
    "subscriptionStart": "2020-12-07",
    "subscriptionEnd": "2020-12-08",
-   "listing": "2020-12-16"
+   "listing": "2020-12-16",
+   "payment": "2020-12-10",
+   "allotmentNotice": "2020-12-10"
   },
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "현대차증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 0.51427
+  },
   "prices": {
    "firstDayClose": 1947,
    "month1": 1986,
@@ -33487,7 +33938,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200403000147"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200403000147",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201106000233"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -33496,7 +33948,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01447244"
  },
  {
   "id": "01335851-20200508",
@@ -38440,7 +38893,7 @@
   }
  },
  {
-  "id": "ncabda423-20201014",
+  "id": "01505450-20201014",
   "name": "DB금융스팩8호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -38452,16 +38905,33 @@
    "demandForecastEnd": "2020-11-25",
    "subscriptionStart": "2020-11-30",
    "subscriptionEnd": "2020-12-01",
-   "listing": "2020-12-09"
+   "listing": "2020-12-09",
+   "payment": "2020-12-03",
+   "allotmentNotice": "2020-12-03"
   },
   "offer": {
    "underwriters": [
     "DB증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "DB금융투자",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1.41,
+   "retailCompetition": 0.71585
+  },
   "prices": {
    "firstDayClose": 1985,
    "month1": 2020,
@@ -38472,7 +38942,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20201006000103"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20201006000103",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201102000180"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -38481,7 +38952,16 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01505450",
+  "statements": [
+   {
+    "year": 2020,
+    "assets": 10500000001050,
+    "liabilities": 35120004,
+    "equity": 1.0464880001050001e+21
+   }
+  ]
  },
  {
   "id": "n06290014-20201014",
@@ -38549,7 +39029,7 @@
   }
  },
  {
-  "id": "n857b8c90-20201015",
+  "id": "01505469-20201015",
   "name": "DB금융스팩9호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -38570,7 +39050,9 @@
    "finalPrice": 2000,
    "amountKrw": 8000000000
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 8.56028
+  },
   "prices": {
    "firstDayClose": 2780,
    "month1": 2849,
@@ -38581,7 +39063,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20201006000104"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20201006000104",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20210203000451"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -38590,7 +39073,14 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01505469",
+  "statements": [
+   {
+    "year": 2020,
+    "assets": 840000000840
+   }
+  ]
  },
  {
   "id": "n56769788-20201015",
@@ -46793,21 +47283,40 @@
   ]
  },
  {
-  "id": "nbf69b81a-20210811",
+  "id": "01037542-20210811",
   "name": "바이옵트로",
   "market": "KOSDAQ",
   "listingType": "transfer",
   "dates": {
    "preReviewFiled": "2021-08-11",
    "reviewResult": "2021-10-07",
+   "payment": "2021-11-12",
+   "refund": "2021-11-12",
+   "allotmentNotice": "2021-11-12",
    "listing": "2021-11-18"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
+   ],
+   "priceBandLow": 7500,
+   "priceBandHigh": 8500,
+   "shares": 1000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 1000000,
+     "amount": 7500000000,
+     "fee": 300000000
+    }
    ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 205.12,
+   "retailCompetition": 68.11156
+  },
   "prices": {
    "firstDayClose": 6290,
    "month1": 8900,
@@ -46818,7 +47327,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210525000338"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210525000338",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211008000524"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -46827,7 +47337,8 @@
    ],
    "result": "상장 승인",
    "type": "이전상장"
-  }
+  },
+  "corpCode": "01037542"
  },
  {
   "id": "01580178-20210812",
@@ -49112,7 +49623,7 @@
   }
  },
  {
-  "id": "ne30e036e-20211022",
+  "id": "01591262-20211022",
   "name": "디비금융스팩10호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -49124,16 +49635,33 @@
    "demandForecastEnd": "2022-01-06",
    "subscriptionStart": "2022-01-10",
    "subscriptionEnd": "2022-01-11",
-   "listing": "2022-01-20"
+   "listing": "2022-01-20",
+   "payment": "2022-01-13",
+   "allotmentNotice": "2022-01-13"
   },
   "offer": {
    "underwriters": [
     "DB증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "DB금융투자",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 843.13,
+   "retailCompetition": 234.905184
+  },
   "prices": {
    "firstDayClose": 2744,
    "month1": 2731,
@@ -49144,7 +49672,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211015000046"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211015000046",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211216000280"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -49153,10 +49682,17 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01591262",
+  "statements": [
+   {
+    "year": 2021,
+    "assets": 840000000840
+   }
+  ]
  },
  {
-  "id": "n61729a72-20211027",
+  "id": "01591606-20211027",
   "name": "IBKS제17호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -49168,16 +49704,33 @@
    "demandForecastEnd": "2022-02-04",
    "subscriptionStart": "2022-02-08",
    "subscriptionEnd": "2022-02-09",
-   "listing": "2022-02-18"
+   "listing": "2022-02-18",
+   "payment": "2022-02-11",
+   "allotmentNotice": "2022-02-11"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 5000000000
+   "amountKrw": 5000000000,
+   "priceBandLow": 2000,
+   "shares": 2500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 2500000,
+     "amount": 5000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1078.86,
+   "retailCompetition": 868.017712
+  },
   "prices": {
    "firstDayClose": 3936,
    "month1": 4046,
@@ -49188,7 +49741,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211018000483"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211018000483",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20211222000470"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -49197,7 +49751,20 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01591606",
+  "statements": [
+   {
+    "year": 2021,
+    "equity": 5.7880580122e+26
+   },
+   {
+    "year": 2021,
+    "assets": 220000000220,
+    "liabilities": 24550002,
+    "equity": 21754500022000000000
+   }
+  ]
  },
  {
   "id": "00407036-20211027",
@@ -52184,7 +52751,7 @@
   "corpCode": "01573381"
  },
  {
-  "id": "n91799938-20220214",
+  "id": "01612608-20220214",
   "name": "신영스팩7호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -52196,16 +52763,33 @@
    "demandForecastEnd": "2022-04-14",
    "subscriptionStart": "2022-04-18",
    "subscriptionEnd": "2022-04-19",
-   "listing": "2022-04-28"
+   "listing": "2022-04-28",
+   "payment": "2022-04-21",
+   "allotmentNotice": "2022-04-21"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8400000000
+   "amountKrw": 8400000000,
+   "priceBandLow": 2000,
+   "shares": 4200000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신영증권",
+     "role": "대표",
+     "shares": 4200000,
+     "amount": 8400000000,
+     "fee": 252000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 124030,
+   "retailCompetition": 141.44813333333335
+  },
   "prices": {
    "firstDayClose": 3712,
    "month1": 3622,
@@ -52216,7 +52800,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220203000222"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220203000222",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220322000811"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -52225,7 +52810,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01612608",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 15988406001599,
+    "liabilities": 128521047536557410000,
+    "equity": 3.1363012510500004e+26,
+    "revenue": -2.785140278514028e+28
+   },
+   {
+    "year": 2022,
+    "assets": 105000000105,
+    "liabilities": 20300002,
+    "equity": 1029700001050000100
+   }
+  ]
  },
  {
   "id": "01291317-20220215",
@@ -54299,21 +54900,64 @@
   "corpCode": "01575839"
  },
  {
-  "id": "n15b3a823-20220422",
+  "id": "01632851-20220422",
   "name": "IBKS19호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
    "preReviewFiled": "2022-04-22",
    "reviewResult": "2022-06-23",
+   "payment": "2022-08-19",
+   "allotmentNotice": "2022-08-19",
    "listing": "2022-08-26"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 2000,
+   "shares": 4750000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4750000,
+     "amount": 9500000000,
+     "fee": 300000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      75,
+      75
+     ],
+     "shares": [
+      3562500,
+      3562500
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1187500,
+      1187500
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1172.7,
+   "retailCompetition": 219.62965894736843
+  },
   "prices": {
    "firstDayClose": 2523,
    "month1": 2668,
@@ -54324,7 +54968,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220413000267"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220413000267",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220704000252"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -54333,7 +54978,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01632851",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 24992499,
+    "liabilities": 135931356,
+    "equity": 11403311115,
+    "revenue": -1155
+   },
+   {
+    "year": 2022,
+    "assets": 330330,
+    "liabilities": 33,
+    "equity": 32733294
+   }
+  ]
  },
  {
   "id": "nf0408820-20220422",
@@ -55109,7 +55770,7 @@
   ]
  },
  {
-  "id": "n95eed415-20220512",
+  "id": "01656374-20220512",
   "name": "신영스팩8호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -55121,16 +55782,33 @@
    "demandForecastEnd": "2022-08-11",
    "subscriptionStart": "2022-08-16",
    "subscriptionEnd": "2022-08-17",
-   "listing": "2022-08-26"
+   "listing": "2022-08-26",
+   "payment": "2022-08-19",
+   "allotmentNotice": "2022-08-19"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 12500000000
+   "amountKrw": 12500000000,
+   "priceBandLow": 2000,
+   "shares": 6250000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신영증권",
+     "role": "대표",
+     "shares": 6250000,
+     "amount": 12500000000,
+     "fee": 375000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1187.89,
+   "retailCompetition": 169.1852416
+  },
   "prices": {
    "firstDayClose": 2210,
    "month1": 2215,
@@ -55141,7 +55819,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220506000513"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220506000513",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220719000093"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -55150,7 +55829,24 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01656374",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "assets": 24874344432487,
+    "liabilities": 17071456691707,
+    "equity": 7.8028877451e+27,
+    "revenue": -1.0467040104670404e+25
+   },
+   {
+    "year": 2022,
+    "assets": 510000000510,
+    "liabilities": 23594002,
+    "equity": 50764060051000000000
+   }
+  ]
  },
  {
   "id": "01360875-20220512",
@@ -57264,7 +57960,7 @@
   ]
  },
  {
-  "id": "n7055615c-20220627",
+  "id": "01671197-20220627",
   "name": "SK증권제8호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -57276,16 +57972,33 @@
    "demandForecastEnd": "2022-09-21",
    "subscriptionStart": "2022-09-26",
    "subscriptionEnd": "2022-09-27",
-   "listing": "2022-10-06"
+   "listing": "2022-10-06",
+   "payment": "2022-09-29",
+   "allotmentNotice": "2022-09-29"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 7000000000
+   "amountKrw": 7000000000,
+   "priceBandLow": 2000,
+   "shares": 3500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 3500000,
+     "amount": 7000000000,
+     "fee": 210000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1067,
+   "retailCompetition": 120.04376
+  },
   "prices": {
    "firstDayClose": 2011,
    "month1": 1903,
@@ -57296,7 +58009,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220621000122"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220621000122",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220824000269"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -57305,7 +58019,16 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01671197",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 220000000220,
+    "liabilities": 30850003,
+    "equity": 21691500022000000000
+   }
+  ]
  },
  {
   "id": "nef19e7c6-20220630",
@@ -59018,7 +59741,7 @@
   ]
  },
  {
-  "id": "nd6b41dd8-20220803",
+  "id": "01675421-20220803",
   "name": "IBKS제20호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -59030,16 +59753,60 @@
    "demandForecastEnd": "2022-10-14",
    "subscriptionStart": "2022-10-18",
    "subscriptionEnd": "2022-10-19",
-   "listing": "2022-10-28"
+   "listing": "2022-10-28",
+   "payment": "2022-10-21",
+   "refund": "2022-10-21",
+   "allotmentNotice": "2022-10-21"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      75,
+      75
+     ],
+     "shares": [
+      3000000,
+      3000000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1000000,
+      1000000
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1116.94,
+   "retailCompetition": 70.54227
+  },
   "prices": {
    "firstDayClose": 1963,
    "month1": 1973,
@@ -59050,7 +59817,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220728000077"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220728000077",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20220916000397"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -59059,7 +59827,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01675421",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 19911991,
+    "liabilities": 13691369,
+    "equity": 622315954,
+    "revenue": -3344
+   },
+   {
+    "year": 2022,
+    "assets": 310310,
+    "liabilities": 33,
+    "equity": 30731276
+   }
+  ]
  },
  {
   "id": "01357765-20220804",
@@ -60442,7 +61226,7 @@
   "corpCode": "01187476"
  },
  {
-  "id": "n1cd8ed99-20220914",
+  "id": "01682740-20220914",
   "name": "IBKS제21호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -60454,16 +61238,60 @@
    "demandForecastEnd": "2022-12-02",
    "subscriptionStart": "2022-12-06",
    "subscriptionEnd": "2022-12-07",
-   "listing": "2022-12-16"
+   "listing": "2022-12-16",
+   "payment": "2022-12-09",
+   "refund": "2022-12-09",
+   "allotmentNotice": "2022-12-09"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      75,
+      75
+     ],
+     "shares": [
+      3000000,
+      3000000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1000000,
+      1000000
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 14.73,
+   "retailCompetition": 0.95343
+  },
   "prices": {
    "firstDayClose": 2135,
    "month1": 2241,
@@ -60474,7 +61302,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220905000006"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220905000006",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221102000396"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -60483,7 +61312,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01682740",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 19871987,
+    "liabilities": 150631503,
+    "equity": 4812147314,
+    "revenue": -13131814
+   },
+   {
+    "year": 2022,
+    "assets": 210210,
+    "liabilities": 33,
+    "equity": 20721186
+   }
+  ]
  },
  {
   "id": "00624378-20220915",
@@ -61033,7 +61878,7 @@
   ]
  },
  {
-  "id": "n7b522a4a-20221006",
+  "id": "01689938-20221006",
   "name": "신영스팩9호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -61045,16 +61890,33 @@
    "demandForecastEnd": "2022-12-13",
    "subscriptionStart": "2022-12-15",
    "subscriptionEnd": "2022-12-16",
-   "listing": "2022-12-27"
+   "listing": "2022-12-27",
+   "payment": "2022-12-20",
+   "allotmentNotice": "2022-12-20"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10300000000
+   "amountKrw": 10300000000,
+   "priceBandLow": 2000,
+   "shares": 5150000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신영증권",
+     "role": "대표",
+     "shares": 5150000,
+     "amount": 10300000000,
+     "fee": 309000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 10.09,
+   "retailCompetition": 0.32128155339805825
+  },
   "prices": {
    "firstDayClose": 1985,
    "month1": 2040,
@@ -61065,7 +61927,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220930000100"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220930000100",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221118000299"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -61074,7 +61937,24 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01689938",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "assets": 21995306002200,
+    "liabilities": 162071927436672400000,
+    "equity": 5.7881132620999997e+26,
+    "revenue": -2.0866402086640256e+21
+   },
+   {
+    "year": 2022,
+    "assets": 210000000210,
+    "liabilities": 20500002,
+    "equity": 20795000021000000000
+   }
+  ]
  },
  {
   "id": "n33d3ba15-20221006",
@@ -62424,7 +63304,7 @@
   }
  },
  {
-  "id": "n391cd886-20221116",
+  "id": "01701328-20221116",
   "name": "IBKS제22호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -62436,16 +63316,60 @@
    "demandForecastEnd": "2023-03-22",
    "subscriptionStart": "2023-03-27",
    "subscriptionEnd": "2023-03-28",
-   "listing": "2023-04-06"
+   "listing": "2023-04-06",
+   "payment": "2023-03-30",
+   "refund": "2023-03-30",
+   "allotmentNotice": "2023-03-30"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      75,
+      75
+     ],
+     "shares": [
+      3000000,
+      3000000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1000000,
+      1000000
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 334.37,
+   "retailCompetition": 51.76194
+  },
   "prices": {
    "firstDayClose": 2297,
    "month1": 2379,
@@ -62456,7 +63380,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221108000684"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221108000684",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230221001614"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -62465,7 +63390,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01701328",
+  "statements": [
+   {
+    "year": 2022,
+    "assets": 19771977,
+    "liabilities": 122411223,
+    "equity": 7534338435226,
+    "revenue": -18182926
+   },
+   {
+    "year": 2022,
+    "assets": 430430,
+    "liabilities": 33,
+    "equity": 42743384
+   }
+  ]
  },
  {
   "id": "01702424-20221121",
@@ -65475,7 +66416,7 @@
   ]
  },
  {
-  "id": "n82a07d50-20230330",
+  "id": "01724709-20230330",
   "name": "KB제25호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -65487,16 +66428,34 @@
    "demandForecastEnd": "2023-06-09",
    "subscriptionStart": "2023-06-13",
    "subscriptionEnd": "2023-06-14",
-   "listing": "2023-06-23"
+   "listing": "2023-06-23",
+   "payment": "2023-06-16",
+   "refund": "2023-06-16",
+   "allotmentNotice": "2023-06-16"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 459.1,
+   "retailCompetition": 117.0602
+  },
   "prices": {
    "firstDayClose": 1678,
    "month1": 1706,
@@ -65507,7 +66466,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230322000167"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230322000167",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230515001426"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -65516,7 +66476,24 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01724709",
+  "statements": [
+   {
+    "year": 2023,
+    "interim": true,
+    "assets": 17898056001790,
+    "liabilities": 128455257071624800000,
+    "equity": 5.052530303050001e+27,
+    "revenue": -1.3721880137218802e+25
+   },
+   {
+    "year": 2023,
+    "assets": 305000000305,
+    "liabilities": 36350004,
+    "equity": 30136500030500000000
+   }
+  ]
  },
  {
   "id": "nce98ecf0-20230330",
@@ -66014,7 +66991,7 @@
   }
  },
  {
-  "id": "n50019f55-20230406",
+  "id": "01725577-20230406",
   "name": "SK증권제9호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -66026,16 +67003,33 @@
    "demandForecastEnd": "2023-07-07",
    "subscriptionStart": "2023-07-11",
    "subscriptionEnd": "2023-07-12",
-   "listing": "2023-07-21"
+   "listing": "2023-07-21",
+   "payment": "2023-07-14",
+   "allotmentNotice": "2023-07-14"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1002.51,
+   "retailCompetition": 295.96163
+  },
   "prices": {
    "firstDayClose": 3860,
    "month1": 2030,
@@ -66046,7 +67040,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230403000224"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230403000224",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230614000370"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -66055,7 +67050,16 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01725577",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 10200000001020,
+    "liabilities": 41488004,
+    "equity": 1.015851200102e+21
+   }
+  ]
  },
  {
   "id": "00959210-20230407",
@@ -66501,7 +67505,7 @@
   }
  },
  {
-  "id": "n8756721a-20230418",
+  "id": "01731453-20230418",
   "name": "DB금융스팩11호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -66513,16 +67517,33 @@
    "demandForecastEnd": "2023-06-28",
    "subscriptionStart": "2023-07-03",
    "subscriptionEnd": "2023-07-04",
-   "listing": "2023-07-12"
+   "listing": "2023-07-12",
+   "payment": "2023-07-06",
+   "allotmentNotice": "2023-07-06"
   },
   "offer": {
    "underwriters": [
     "DB증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "DB금융투자",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 614.07,
+   "retailCompetition": 161.417728
+  },
   "prices": {
    "firstDayClose": 4347,
    "month1": 2044,
@@ -66533,7 +67554,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230417000275"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230417000275",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230602000285"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -66542,7 +67564,21 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01731453",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 19965106001997,
+    "liabilities": 14189311441419,
+    "equity": 5.7757945631500005e+26
+   },
+   {
+    "year": 2023,
+    "assets": 315000000315,
+    "equity": 31500000031500000000
+   }
+  ]
  },
  {
   "id": "n19f82306-20230418",
@@ -67804,7 +68840,7 @@
   "corpCode": "00958451"
  },
  {
-  "id": "n8fe3306d-20230504",
+  "id": "01744703-20230504",
   "name": "SK증권제10호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -67816,16 +68852,33 @@
    "demandForecastEnd": "2023-07-27",
    "subscriptionStart": "2023-08-01",
    "subscriptionEnd": "2023-08-02",
-   "listing": "2023-08-11"
+   "listing": "2023-08-11",
+   "payment": "2023-08-04",
+   "allotmentNotice": "2023-08-04"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 6000000000
+   "amountKrw": 6000000000,
+   "priceBandLow": 2000,
+   "shares": 3000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 3000000,
+     "amount": 6000000000,
+     "fee": 200000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1205,
+   "retailCompetition": 596.8448
+  },
   "prices": {
    "firstDayClose": 2490,
    "month1": 2110,
@@ -67836,7 +68889,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230427000109"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230427000109",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230629000554"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -67845,7 +68899,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01744703",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 19990106001999,
+    "liabilities": 1.4335975487443834e+21,
+    "equity": 5.6541305231000004e+26,
+    "revenue": -3.9894003989400524e+21
+   },
+   {
+    "year": 2023,
+    "assets": 310000000310,
+    "liabilities": 31264003,
+    "equity": 30687360031000003000
+   }
+  ]
  },
  {
   "id": "01751448-20230504",
@@ -68269,7 +69339,7 @@
   "corpCode": "00550082"
  },
  {
-  "id": "n2349ab9c-20230512",
+  "id": "01766167-20230512",
   "name": "KB제26호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -68281,16 +69351,34 @@
    "demandForecastEnd": "2023-07-25",
    "subscriptionStart": "2023-07-31",
    "subscriptionEnd": "2023-08-01",
-   "listing": "2023-08-10"
+   "listing": "2023-08-10",
+   "payment": "2023-08-03",
+   "refund": "2023-08-03",
+   "allotmentNotice": "2023-08-03"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 35000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1302.86,
+   "retailCompetition": 400.58932
+  },
   "prices": {
    "firstDayClose": 1720,
    "month1": 1699,
@@ -68301,7 +69389,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230504001103"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230504001103",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230630000547"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -68310,7 +69399,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01766167"
  },
  {
   "id": "01468061-20230512",
@@ -70617,7 +71707,7 @@
   }
  },
  {
-  "id": "nef22c845-20230630",
+  "id": "01767494-20230630",
   "name": "에이치엠씨제6호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -70629,16 +71719,35 @@
    "demandForecastEnd": "2023-09-20",
    "subscriptionStart": "2023-09-25",
    "subscriptionEnd": "2023-09-26",
-   "listing": "2023-10-13"
+   "listing": "2023-10-13",
+   "payment": "2023-10-04",
+   "refund": "2023-10-04",
+   "allotmentNotice": "2023-10-04"
   },
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "현대차증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 280000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 612.84,
+   "lockupRatio": 0,
+   "retailCompetition": 61.15105
+  },
   "prices": {
    "firstDayClose": 2375,
    "month1": 1953,
@@ -70649,7 +71758,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230616000133"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230616000133",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230818000199"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -70658,7 +71768,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01767494"
  },
  {
   "id": "01528141-20230718",
@@ -71336,7 +72447,7 @@
   ]
  },
  {
-  "id": "nd9a6b297-20230810",
+  "id": "01785551-20230810",
   "name": "KB제27호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -71348,16 +72459,34 @@
    "demandForecastEnd": "2023-10-20",
    "subscriptionStart": "2023-10-24",
    "subscriptionEnd": "2023-10-25",
-   "listing": "2023-11-03"
+   "listing": "2023-11-03",
+   "payment": "2023-10-27",
+   "refund": "2023-10-27",
+   "allotmentNotice": "2023-10-27"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 25000000000
+   "amountKrw": 25000000000,
+   "priceBandLow": 2000,
+   "shares": 12500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 12500000,
+     "amount": 25000000000,
+     "fee": 875000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 10.14,
+   "retailCompetition": 8.1049856
+  },
   "prices": {
    "firstDayClose": 1857,
    "month1": 1856,
@@ -71368,7 +72497,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230802000123"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230802000123",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230920000330"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -71377,7 +72507,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01785551"
  },
  {
   "id": "ndc7d284b-20230810",
@@ -72990,7 +74121,7 @@
   }
  },
  {
-  "id": "n3dd43d4e-20230922",
+  "id": "01785700-20230922",
   "name": "IBKS제23호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -73002,16 +74133,60 @@
    "demandForecastEnd": "2023-12-08",
    "subscriptionStart": "2023-12-12",
    "subscriptionEnd": "2023-12-13",
-   "listing": "2023-12-22"
+   "listing": "2023-12-22",
+   "payment": "2023-12-15",
+   "refund": "2023-12-15",
+   "allotmentNotice": "2023-12-15"
   },
   "offer": {
    "underwriters": [
     "IBK투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이비케이투자증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      75,
+      75
+     ],
+     "shares": [
+      3000000,
+      3000000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1000000,
+      1000000
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 855.86,
+   "retailCompetition": 1312.73572
+  },
   "prices": {
    "firstDayClose": 2065,
    "month1": 2180,
@@ -73022,7 +74197,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230913000264"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230913000264",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231103000238"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -73031,7 +74207,24 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01785700",
+  "statements": [
+   {
+    "year": 2023,
+    "interim": true,
+    "assets": 19970302001997,
+    "liabilities": 143957956256802400000,
+    "equity": 5.5745063823e+26,
+    "revenue": -5.585040558504084e+21
+   },
+   {
+    "year": 2023,
+    "assets": 230000000230,
+    "liabilities": 30650003,
+    "equity": 22693500023000000000
+   }
+  ]
  },
  {
   "id": "n59bd62f8-20230922",
@@ -75139,7 +76332,7 @@
   }
  },
  {
-  "id": "nee848951-20231117",
+  "id": "01796858-20231117",
   "name": "신영스팩10호",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -75151,16 +76344,33 @@
    "demandForecastEnd": "2024-01-23",
    "subscriptionStart": "2024-01-25",
    "subscriptionEnd": "2024-01-26",
-   "listing": "2024-02-06"
+   "listing": "2024-02-06",
+   "payment": "2024-01-30",
+   "allotmentNotice": "2024-01-30"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 9150000000
+   "amountKrw": 9150000000,
+   "priceBandLow": 2000,
+   "shares": 4575000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신영증권",
+     "role": "대표",
+     "shares": 4575000,
+     "amount": 9150000000,
+     "fee": 274500000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 949.18,
+   "retailCompetition": 817.0891278688524
+  },
   "prices": {
    "firstDayClose": 2090,
    "month1": 2130,
@@ -75171,7 +76381,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231114000195"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231114000195",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20231228000265"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -75180,7 +76391,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01796858",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 18497436001850,
+    "liabilities": 136363979743372400000,
+    "equity": 4.86103803115e+26,
+    "revenue": -2.1986402198640352e+23
+   },
+   {
+    "year": 2023,
+    "assets": 115000000115,
+    "liabilities": 23950002,
+    "equity": 11260500011500001000
+   }
+  ]
  },
  {
   "id": "ncdbbcd07-20231117",
@@ -75211,7 +76438,7 @@
   }
  },
  {
-  "id": "na673135f-20231121",
+  "id": "01797440-20231121",
   "name": "SK증권제11호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -75223,16 +76450,33 @@
    "demandForecastEnd": "2024-02-16",
    "subscriptionStart": "2024-02-20",
    "subscriptionEnd": "2024-02-21",
-   "listing": "2024-03-04"
+   "listing": "2024-03-04",
+   "payment": "2024-02-23",
+   "allotmentNotice": "2024-02-23"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 2000,
+   "shares": 4000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 8000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1021.74,
+   "retailCompetition": 622.6501
+  },
   "prices": {
    "firstDayClose": 2100,
    "month1": 2095,
@@ -75243,7 +76487,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231115000283"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231115000283",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240122000228"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -75252,7 +76497,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01797440",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 19971356001997,
+    "liabilities": 151656863256972400000,
+    "equity": 4.80566968155e+35,
+    "revenue": -5.476640547664083e+21
+   },
+   {
+    "year": 2023,
+    "assets": 155000000155,
+    "liabilities": 30850003,
+    "equity": 15191500015500000000
+   }
+  ]
  },
  {
   "id": "01270749-20231121",
@@ -75498,7 +76759,7 @@
   ]
  },
  {
-  "id": "ne835e04c-20231205",
+  "id": "01798722-20231205",
   "name": "SK증권제12호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -75510,16 +76771,33 @@
    "demandForecastEnd": "2024-04-18",
    "subscriptionStart": "2024-04-23",
    "subscriptionEnd": "2024-04-24",
-   "listing": "2024-05-07"
+   "listing": "2024-05-07",
+   "payment": "2024-04-26",
+   "allotmentNotice": "2024-04-26"
   },
   "offer": {
    "underwriters": [
     "SK증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 6000000000
+   "amountKrw": 6000000000,
+   "priceBandLow": 2000,
+   "shares": 3000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 3000000,
+     "amount": 6000000000,
+     "fee": 200000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1189.41,
+   "retailCompetition": 545.74116
+  },
   "prices": {
    "firstDayClose": 2090,
    "month1": 2115,
@@ -75530,7 +76808,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231129000140"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231129000140",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240325000472"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -75539,7 +76818,23 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01798722",
+  "statements": [
+   {
+    "year": 2023,
+    "assets": 19854441231985,
+    "liabilities": 13954869061395,
+    "equity": 5.8995721731e+36,
+    "revenue": -1.1514140115141401e+25
+   },
+   {
+    "year": 2023,
+    "assets": 310000000310,
+    "liabilities": 31264003,
+    "equity": 30687360031000003000
+   }
+  ]
  },
  {
   "id": "01800285-20231206",
@@ -77224,7 +78519,7 @@
   }
  },
  {
-  "id": "ne4cfbbc7-20240220",
+  "id": "01810796-20240220",
   "name": "KB제28호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -77236,16 +78531,34 @@
    "demandForecastEnd": "2024-04-30",
    "subscriptionStart": "2024-05-07",
    "subscriptionEnd": "2024-05-08",
-   "listing": "2024-05-17"
+   "listing": "2024-05-17",
+   "payment": "2024-05-10",
+   "refund": "2024-05-10",
+   "allotmentNotice": "2024-05-10"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1118.39,
+   "retailCompetition": 712.770624
+  },
   "prices": {
    "firstDayClose": 2122,
    "month1": 2190,
@@ -77256,7 +78569,8 @@
    "latestDate": "2026-12-14"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240207000186"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240207000186",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240404001846"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -77265,7 +78579,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01810796"
  },
  {
   "id": "n26116a57-20240223",
@@ -80062,7 +81377,9 @@
     }
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 10.171333333333333
+  },
   "prices": {
    "firstDayClose": 10800,
    "month1": 12950,
@@ -81148,7 +82465,8 @@
   },
   "results": {
    "institutionalCompetition": 1260.25,
-   "lockupRatio": 0.027747605411276785
+   "lockupRatio": 0.027747605411276785,
+   "retailCompetition": 1631.4601777777777
   },
   "prices": {
    "firstDayClose": 16000,
@@ -81327,7 +82645,9 @@
     "retail": 50
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 459.0668
+  },
   "prices": {
    "firstDayClose": 4736,
    "month1": 3335,
@@ -81762,7 +83082,9 @@
     }
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 145.99486
+  },
   "prices": {
    "firstDayClose": 4355,
    "month1": 3245,
@@ -81924,7 +83246,9 @@
     "retail": 50
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 133.462659808964
+  },
   "prices": {
    "firstDayClose": 7800,
    "month1": 6810,
@@ -82564,7 +83888,8 @@
   },
   "results": {
    "institutionalCompetition": 129.1,
-   "lockupRatio": 0.000008151487238846727
+   "lockupRatio": 0.000008151487238846727,
+   "retailCompetition": 58.457736621083235
   },
   "prices": {
    "firstDayClose": 9130,
@@ -82760,7 +84085,9 @@
     }
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 106.30433333333333
+  },
   "prices": {
    "firstDayClose": 9680,
    "month1": 10680,
@@ -83139,7 +84466,9 @@
     "미래에셋증권 주식회사"
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 1747.7436235294117
+  },
   "prices": {
    "firstDayClose": 34000,
    "month1": 17690,
@@ -83554,7 +84883,8 @@
    }
   },
   "results": {
-   "institutionalCompetition": 1196.93
+   "institutionalCompetition": 1196.93,
+   "retailCompetition": 315.986744
   },
   "prices": {
    "firstDayClose": 1903,
@@ -83762,7 +85092,9 @@
     }
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 1667.2331516470942
+  },
   "prices": {
    "firstDayClose": 17610,
    "month1": 12470,
@@ -84650,7 +85982,9 @@
     }
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 82.88373333333334
+  },
   "prices": {
    "firstDayClose": 4365,
    "month1": 9000,
@@ -84838,7 +86172,9 @@
     }
    }
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 1282.304290909091
+  },
   "prices": {
    "firstDayClose": 8980,
    "month1": 9430,
@@ -85231,7 +86567,8 @@
   },
   "results": {
    "institutionalCompetition": 47.73,
-   "lockupRatio": 0.00017877361301471903
+   "lockupRatio": 0.00017877361301471903,
+   "retailCompetition": 172.67365034965036
   },
   "prices": {
    "firstDayClose": 9080,
@@ -85420,7 +86757,9 @@
     }
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 496.71873846153846
+  },
   "prices": {
    "firstDayClose": 1936,
    "month1": 1990,
@@ -85725,7 +87064,9 @@
     }
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 1791.3351671232876
+  },
   "prices": {
    "firstDayClose": 6640,
    "month1": 9310,
@@ -86332,7 +87673,9 @@
     }
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 139.60623809683054
+  },
   "prices": {
    "firstDayClose": 55800,
    "month1": 47400,
@@ -86457,7 +87800,9 @@
     }
    ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 134.265424
+  },
   "prices": {
    "firstDayClose": 1914,
    "month1": 1979,
@@ -110978,7 +112323,7 @@
   "corpCode": "01139266"
  },
  {
-  "id": "n60dc1df9-20160513",
+  "id": "01130937-20160513",
   "name": "한국4호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -110988,16 +112333,32 @@
    "demandForecastEnd": "2016-06-08",
    "subscriptionStart": "2016-06-13",
    "subscriptionEnd": "2016-06-14",
-   "listing": "2016-06-22"
+   "listing": "2016-06-22",
+   "payment": "2016-06-16",
+   "allotmentNotice": "2016-06-16"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 300000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 0.37427
+  },
   "prices": {
    "firstDayClose": 1870,
    "month1": 1953,
@@ -111007,7 +112368,10 @@
    "latest": 2055,
    "latestDate": "2026-12-14"
   },
-  "links": {}
+  "links": {
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160513002601"
+  },
+  "corpCode": "01130937"
  },
  {
   "id": "01010642-20160516",
@@ -111306,7 +112670,7 @@
   "corpCode": "00300557"
  },
  {
-  "id": "00587925-20160603",
+  "id": "n92ee429d-20160603",
   "name": "모아라이프플러스",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -111316,34 +112680,18 @@
    "demandForecastEnd": "2016-06-23",
    "subscriptionStart": "2016-06-27",
    "subscriptionEnd": "2016-06-28",
-   "listing": "2016-07-07",
-   "payment": "2020-11-13",
-   "allotmentNotice": "2020-11-13"
+   "listing": "2016-07-07"
   },
   "offer": {
    "underwriters": [
     "키움증권(주)"
    ],
    "finalPrice": 15000,
-   "amountKrw": 18000000000,
-   "priceBandLow": 5470,
-   "shares": 8226691,
-   "faceValue": 500,
-   "syndicate": [
-    {
-     "name": "NH투자증권",
-     "role": "대표",
-     "shares": 8226691,
-     "amount": 44999999770
-    }
-   ]
+   "amountKrw": 18000000000
   },
   "results": {},
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160603000459"
-  },
-  "corpCode": "00587925"
+  "links": {}
  },
  {
   "id": "00615723-20160615",
@@ -112045,7 +113393,7 @@
   "corpCode": "01169267"
  },
  {
-  "id": "n63ce282d-20161014",
+  "id": "00872452-20161014",
   "name": "에이치엔티",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -112055,16 +113403,66 @@
    "demandForecastEnd": "2016-11-15",
    "subscriptionStart": "2016-11-17",
    "subscriptionEnd": "2016-11-18",
-   "listing": "2016-11-28"
+   "listing": "2016-11-28",
+   "payment": "2016-11-22",
+   "refund": "2016-11-22",
+   "allotmentNotice": "2016-11-22"
   },
   "offer": {
    "underwriters": [
     "키움증권(주)"
    ],
    "finalPrice": 10000,
-   "amountKrw": 13500000000
+   "amountKrw": 13500000000,
+   "priceBandLow": 14000,
+   "priceBandHigh": 16000,
+   "shares": 1350000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 1350000,
+     "amount": 18900000000,
+     "fee": 584010000
+    }
+   ],
+   "allotment": {
+    "employee": {
+     "pct": [
+      10,
+      10
+     ],
+     "shares": [
+      135000,
+      135000
+     ]
+    },
+    "institution": {
+     "pct": [
+      70,
+      70
+     ],
+     "shares": [
+      945000,
+      945000
+     ]
+    },
+    "retail": {
+     "pct": [
+      20,
+      20
+     ],
+     "shares": [
+      270000,
+      270000
+     ]
+    }
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 132.1
+  },
   "prices": {
    "firstDayClose": 1055,
    "month1": 885,
@@ -112074,7 +113472,10 @@
    "latest": 18,
    "latestDate": "2026-12-14"
   },
-  "links": {}
+  "links": {
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161014000475"
+  },
+  "corpCode": "00872452"
  },
  {
   "id": "00793155-20161021",
@@ -112385,7 +113786,7 @@
   ]
  },
  {
-  "id": "00408266-20161102",
+  "id": "n8dfcbcc7-20161102",
   "name": "유니온바이오메트릭스",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -112395,37 +113796,20 @@
    "demandForecastEnd": "2016-11-22",
    "subscriptionStart": "2016-11-28",
    "subscriptionEnd": "2016-11-29",
-   "listing": "2016-12-07",
-   "payment": "2016-12-01",
-   "allotmentNotice": "2016-11-30"
+   "listing": "2016-12-07"
   },
   "offer": {
    "underwriters": [
     "미래에셋증권(주)"
    ],
    "finalPrice": 5000,
-   "amountKrw": 14550000000,
-   "priceBandLow": 4400,
-   "shares": 2910000,
-   "faceValue": 500,
-   "syndicate": [
-    {
-     "name": "미래에셋증권",
-     "role": "대표",
-     "shares": 2910000,
-     "amount": 4400,
-     "fee": 389881800
-    }
-   ]
+   "amountKrw": 14550000000
   },
   "results": {
    "retailCompetition": 1.960807560137457
   },
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161102000346"
-  },
-  "corpCode": "00408266"
+  "links": {}
  },
  {
   "id": "00654175-20161103",
@@ -113409,7 +114793,7 @@
   ]
  },
  {
-  "id": "00148364-20170515",
+  "id": "n581801aa-20170515",
   "name": "하림지주",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -113419,9 +114803,7 @@
    "demandForecastEnd": "2017-06-13",
    "subscriptionStart": "2017-06-19",
    "subscriptionEnd": "2017-06-20",
-   "listing": "2017-06-30",
-   "payment": "2017-06-22",
-   "allotmentNotice": "2017-06-22"
+   "listing": "2017-06-30"
   },
   "offer": {
    "underwriters": [
@@ -113429,33 +114811,11 @@
     "KB증권(주)"
    ],
    "finalPrice": 20700,
-   "amountKrw": 421887000000,
-   "priceBandLow": 21700,
-   "shares": 20381000,
-   "faceValue": 100,
-   "syndicate": [
-    {
-     "name": "케이비증권",
-     "role": "대표",
-     "shares": 12228600,
-     "amount": 265360620000,
-     "fee": 2742059740
-    },
-    {
-     "name": "신한금융투자",
-     "role": "공동",
-     "shares": 8152400,
-     "amount": 176907080000,
-     "fee": 1238349560
-    }
-   ]
+   "amountKrw": 421887000000
   },
   "results": {},
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170515005008"
-  },
-  "corpCode": "00148364"
+  "links": {}
  },
  {
   "id": "01187494-20170518",
@@ -113706,7 +115066,7 @@
   ]
  },
  {
-  "id": "01037214-20170804",
+  "id": "na39dffda-20170804",
   "name": "킵스파마",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -113716,35 +115076,18 @@
    "demandForecastEnd": "2017-08-24",
    "subscriptionStart": "2017-08-28",
    "subscriptionEnd": "2017-08-29",
-   "listing": "2017-09-06",
-   "payment": "2017-08-31",
-   "allotmentNotice": "2017-08-31"
+   "listing": "2017-09-06"
   },
   "offer": {
    "underwriters": [
     "키움증권(주)"
    ],
    "finalPrice": 14000,
-   "amountKrw": 15110000000,
-   "priceBandLow": 16000,
-   "shares": 1079268,
-   "faceValue": 500,
-   "syndicate": [
-    {
-     "name": "키움증권",
-     "role": "대표",
-     "shares": 1079268,
-     "amount": 17268288000,
-     "fee": 658094432
-    }
-   ]
+   "amountKrw": 15110000000
   },
   "results": {},
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170804000199"
-  },
-  "corpCode": "01037214"
+  "links": {}
  },
  {
   "id": "00971090-20170808",
@@ -113994,7 +115337,7 @@
   "corpCode": "01243161"
  },
  {
-  "id": "00617998-20170831",
+  "id": "n06005098-20170831",
   "name": "폴라리스세원",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -114004,32 +115347,18 @@
    "demandForecastEnd": "2017-09-27",
    "subscriptionStart": "2017-10-12",
    "subscriptionEnd": "2017-10-13",
-   "listing": "2017-10-20",
-   "payment": "2022-07-21",
-   "allotmentNotice": "2022-07-21"
+   "listing": "2017-10-20"
   },
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
    ],
    "finalPrice": 5700,
-   "amountKrw": 6270000000,
-   "priceBandLow": 2545,
-   "shares": 10000000,
-   "faceValue": 100,
-   "syndicate": [
-    {
-     "name": "유진증권",
-     "role": "대표"
-    }
-   ]
+   "amountKrw": 6270000000
   },
   "results": {},
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170831000666"
-  },
-  "corpCode": "00617998"
+  "links": {}
  },
  {
   "id": "n828bc87d-20170908",
@@ -114929,7 +116258,7 @@
   ]
  },
  {
-  "id": "01262032-20180620",
+  "id": "n9c099495-20180620",
   "name": "롯데이노베이트",
   "market": "KOSPI",
   "listingType": "general",
@@ -114939,58 +116268,20 @@
    "demandForecastEnd": "2018-07-12",
    "subscriptionStart": "2018-07-17",
    "subscriptionEnd": "2018-07-18",
-   "listing": "2018-07-27",
-   "payment": "2018-07-20",
-   "allotmentNotice": "2018-07-20"
+   "listing": "2018-07-27"
   },
   "offer": {
    "underwriters": [
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 29800,
-   "amountKrw": 127723000000,
-   "priceBandLow": 28300,
-   "shares": 4286000,
-   "faceValue": 5000,
-   "syndicate": [
-    {
-     "name": "미래에셋대우",
-     "role": "대표",
-     "shares": 2357300,
-     "amount": 66711590000,
-     "fee": 667115900
-    },
-    {
-     "name": "신한금융투자",
-     "role": "인수",
-     "shares": 642900,
-     "amount": 18194070000,
-     "fee": 181940700
-    },
-    {
-     "name": "케이비증권",
-     "role": "인수",
-     "shares": 642900,
-     "amount": 18194070000,
-     "fee": 181940700
-    },
-    {
-     "name": "하나금융투자",
-     "role": "인수",
-     "shares": 642900,
-     "amount": 18194070000,
-     "fee": 181940700
-    }
-   ]
+   "amountKrw": 127723000000
   },
   "results": {
    "retailCompetition": 34.21871208586094
   },
   "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180620000265"
-  },
-  "corpCode": "01262032"
+  "links": {}
  },
  {
   "id": "00671376-20180625",
@@ -116227,7 +117518,7 @@
   "corpCode": "01110182"
  },
  {
-  "id": "n289b6bf0-20190218",
+  "id": "01351114-20190218",
   "name": "케이비17호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
@@ -116237,16 +117528,32 @@
    "demandForecastEnd": "2019-03-14",
    "subscriptionStart": "2019-03-18",
    "subscriptionEnd": "2019-03-19",
-   "listing": "2019-03-27"
+   "listing": "2019-03-27",
+   "payment": "2019-03-21",
+   "allotmentNotice": "2019-03-21"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 10000000000
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
+   ]
   },
-  "results": {},
+  "results": {
+   "retailCompetition": 1.49171
+  },
   "prices": {
    "firstDayClose": 2000,
    "month1": 2025,
@@ -116256,7 +117563,10 @@
    "latest": 2040,
    "latestDate": "2026-12-14"
   },
-  "links": {}
+  "links": {
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190218000849"
+  },
+  "corpCode": "01351114"
  },
  {
   "id": "01353024-20190315",
