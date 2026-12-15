@@ -76,14 +76,14 @@ describe('Dashboard', () => {
     expect(screen.getByText('일반경쟁률')).toBeTruthy();
     expect(screen.getByTestId('retail').textContent).toContain('1,234.5:1');
   });
-  it('예비심사 tab shows filing date, days since filing, and 신고서 전 when no price', () => {
+  it('예비심사 tab shows filing date and days since filing, without a 공모가 column', () => {
     const r = rec({ id: 'pr', name: '심사중', dates: { preReviewFiled: '2026-10-16' } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
     expect(screen.getByText('청구일')).toBeTruthy();
     const row = screen.getByText('심사중').closest('a')!;
     expect(row.querySelector('[data-testid="filed"]')!.textContent).toMatch(/10\.16.*청구 후 60일/);
-    expect(row.textContent).toContain('신고서 전');
+    expect(row.textContent).not.toContain('신고서 전');
   });
   it('예비심사 중 and 승인·미승인·철회 are separate tabs; results are those of the period', () => {
     const rs = [rec({ id: 'p', name: '대기사', dates: { preReviewFiled: '2026-10-01' } }),
@@ -121,19 +121,19 @@ describe('Dashboard', () => {
     expect(screen.getByText('올해상장')).toBeTruthy();
     expect(screen.queryByText('작년상장')).toBeNull();
   });
-  it('review tabs show 업종, 공모 예정 and 최대주주 instead of offering columns', () => {
+  it('review tabs show 업종 and 공모 예정, without 최대주주 or 공모가', () => {
     const r = rec({ id: 'pv', name: '심사사', dates: { preReviewFiled: '2026-12-01' },
       financials: { industry: '소프트웨어 개발 및 공급업', revenue: 27015 },
       profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     const head = screen.getByText('회사').parentElement!.textContent!;
-    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).toContain('최대주주');
+    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).not.toContain('최대주주'); expect(head).not.toContain('공모가');
     expect(head).not.toContain('기관경쟁률');
     const row = listRow('심사사');
     expect(row.querySelector('[data-testid="industry"]')!.textContent).toContain('소프트웨어 개발 및 공급업');
     expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('880만주상장예정의 25.0%');
-    expect(row.querySelector('[data-testid="holder"]')!.textContent).toBe('전화성42.0%');
+    expect(row.querySelector('[data-testid="holder"]')).toBeNull();
   });
   it('the results tab is called 심사 결과', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
@@ -155,6 +155,10 @@ describe('Dashboard', () => {
     expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     expect(listRow('모름사').querySelector('[data-testid="track"]')!.textContent).toBe('—');
+  });
+  it('other tabs keep 공모가', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    expect(screen.getByText('회사').parentElement!.textContent).toContain('공모가');
   });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });

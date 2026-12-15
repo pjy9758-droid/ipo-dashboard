@@ -1,9 +1,13 @@
 /** 정책·규제 기사 고르기. 수집할 때와 화면에 낼 때 같은 규칙을 쓴다 (예전에 모은 기사도 걸러지도록) */
 const REGULATOR = /금융위|금감원|금융당국|금융감독원|금융위원회|거래소/;
 /** 기업 상장(IPO)에만 쓰는 말. 그냥 '상장'은 코인·ETF 상장에도 쓰여서 '상장 전/심사/폐지'처럼 붙은 말만 센다 */
-const POLICY_TOPIC = /IPO|공모|기업공개|증권신고서|수요예측|코너스톤|청약|주관사|기술특례|스팩|예비심사|상장\s*(심사|예비|전|후|폐지|요건|주선|과정|당시|기념)|(신규|코스닥|코스피|유가증권)\s*상장/;
+const POLICY_TOPIC = /IPO|공모|기업공개|중복상장|분할상장|재상장|증권신고서|수요예측|코너스톤|청약|주관사|기술특례|스팩|예비심사|상장\s*(심사|예비|전|후|폐지|요건|주선|과정|당시|기념)|(신규|코스닥|코스피|유가증권)\s*상장/;
 /** 코인 거래소·ETF·채권 상장 같은 IPO가 아닌 '상장' 기사 */
 const NOT_IPO = /코인|가상자산|디지털자산|암호화폐|업비트|빗썸|거래소\s*지분|ETF|ETN|회사채|채권|선물|토큰/;
 export function isPolicyNews(title: string): boolean {
   return REGULATOR.test(title) && POLICY_TOPIC.test(title) && !NOT_IPO.test(title);
+}
+/** 기관이 낸 자료(보도자료)라 기관 이름이 제목에 없어도 되는 경우 */
+export function isIpoTopic(title: string): boolean {
+  return POLICY_TOPIC.test(title) && !NOT_IPO.test(title);
 }

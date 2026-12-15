@@ -5,6 +5,7 @@ import { normalizeName } from './normalize';
 import { validateRecords } from './validate';
 import type { EugeneHolding } from '../src/lib/eugene';
 import type { NewsItem } from './sources/news';
+import type { PressRelease } from '../src/lib/types';
 import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
 
 /** 출처별로 파싱한 행 전체. data/raw.json 에 보관해 매 수집 때 최근 구간만 다시 받는다 */
@@ -32,11 +33,12 @@ export interface CollectDeps {
     news?(): Promise<NewsItem[]>;
     /** 금융위·금감원·거래소 IPO 관련 보도. 실패하면 data/policy-news.json 은 그대로 둔다 */
     policyNews?(): Promise<NewsItem[]>;
+    press?(): Promise<PressRelease[]>;
     /** 회사 한 곳의 최근 기사. 실패한 회사는 건너뛴다 */
     companyNews?(name: string): Promise<NewsItem[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; companyNews?: Record<string, NewsItem[]> }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]> }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -152,6 +154,9 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     let policyNews: NewsItem[] | undefined;
     try { policyNews = await deps.fetch.policyNews?.(); }
     catch (e) { console.error(`policy news skipped: ${(e as Error).message}`); }
+    let press: PressRelease[] | undefined;
+    try { press = await deps.fetch.press?.(); }
+    catch (e) { console.error(`press releases skipped: ${(e as Error).message}`); }
     let companyNews: Record<string, NewsItem[]> | undefined;
     if (deps.fetch.companyNews) {
       const got: Record<string, NewsItem[]> = {};
@@ -162,7 +167,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       }
       if (okCount) companyNews = got;   // 모두 실패하면 이전 파일을 그대로 둔다
     }
-    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}),
+    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
       ...(companyNews ? { companyNews } : {}) });
     return 0;
   } catch (e) {
@@ -178,6 +183,7 @@ import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreR
 import { fetchDartData, fetchDocument, fetchDartCorpCodes } from './sources/dart';
 import { collectEugene } from './eugene';
 import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
+import { fetchFscPress } from './sources/fsc';
 
 export function fileDeps(from: string): CollectDeps {
   const key = process.env.DART_API_KEY;
@@ -194,13 +200,15 @@ export function fileDeps(from: string): CollectDeps {
       eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
       news: () => fetchNews(),
       policyNews: () => fetchPolicyNews(),
+      press: () => fetchFscPress(),
       companyNews: name => fetchCompanyNews(name),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, companyNews }) => {
+    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, press, companyNews }) => {
       if (eugene) writeFileSync('data/eugene.json', json(eugene));
       if (news) writeFileSync('data/news.json', json(news));
       if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
+      if (press) writeFileSync('data/press.json', json(press));
       if (companyNews) writeFileSync('data/company-news.json', json(companyNews));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));

@@ -74,3 +74,5 @@ export interface AnnualStatement {
 
 /** IPO 뉴스 한 건 (Google 뉴스 RSS) */
 export interface NewsItem { title: string; source?: string; url: string; published: string }
+/** 금융위·금감원 보도자료 (첨부 파일 링크 포함) */
+export interface PressRelease { org: '금융위' | '금감원'; title: string; url: string; date: string; files: { name: string; url: string }[] }

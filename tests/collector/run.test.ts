@@ -156,6 +156,16 @@ describe('runCollect', () => {
     expect(await runCollect(bad.d)).toBe(0);
     expect(bad.written[0].policyNews).toBeUndefined();
   });
+  it('collects regulator press releases; its failure does not stop the run', async () => {
+    const ok = deps();
+    ok.d.fetch.press = async () => [{ org: '금융위', title: '코너스톤투자자 제도 도입', url: 'https://www.fsc.go.kr/no010101/1', date: '2026-12-01', files: [] }];
+    expect(await runCollect(ok.d)).toBe(0);
+    expect(ok.written[0].press).toHaveLength(1);
+    const bad = deps();
+    bad.d.fetch.press = async () => { throw new Error('reset'); };
+    expect(await runCollect(bad.d)).toBe(0);
+    expect(bad.written[0].press).toBeUndefined();
+  });
   it('collects recent articles per active company, keyed by record id; one failure skips only that company', async () => {
     const ok = deps();
     const asked: string[] = [];

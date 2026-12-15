@@ -53,7 +53,7 @@
 /* 옆 칸이 있는 좁은 폭: 실적·일반경쟁률도 숨긴다 (div 순서: 회사, 실적, …) */
 @media (min-width: 961px) and (max-width: 1240px) {
   .retailCol { display: none !important; }
-  .listhead > :nth-child(4), .row > div:nth-of-type(3) { display: none; }
+  .finCol { display: none !important; }
 }
 .listhead { padding: 14px 8px 6px; font-size: 13px; color: var(--g500); }
 .r { text-align: right; }
@@ -114,7 +114,7 @@
   .main { grid-template-columns: 1fr; }
   .listhead, .row { grid-template-columns: 20px minmax(0, 1fr); grid-auto-columns: 84px; gap: 8px; }
   /* 좁은 화면: 실적·공모가 열을 숨긴다 (div 순서: 회사, 실적, 경쟁률, 공모가) */
-  .listhead > :nth-child(4), .listhead > :nth-child(8), .row > div:nth-of-type(3), .row > div:nth-of-type(7), .trackCol { display: none !important; }
+  .finCol, .priceCol, .trackCol { display: none !important; }
   .retailCol { display: none !important; }
 }
 

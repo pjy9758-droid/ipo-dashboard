@@ -37,3 +37,16 @@
   .when { flex-direction: row; align-items: center; }
   .side { position: static; }
 }
+
+/* 금융위 보도자료: 날짜 · 제목 · 첨부 한 줄 */
+.press { margin: 8px 0 40px; }
+.press h2 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+.press ul { list-style: none; border-top: 1px solid var(--g200); }
+.press li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--g100); }
+.press time { font-size: 13.5px; color: var(--g500); font-variant-numeric: tabular-nums; }
+.pressTitle { color: var(--g900); font-weight: 600; font-size: 15px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pressTitle:hover { text-decoration: underline; }
+.files { display: flex; gap: 6px; }
+.files a { font-size: 12px; font-weight: 700; color: var(--g700, #333d4b); background: var(--g100); border-radius: 6px; padding: 3px 7px; text-decoration: none; }
+.files a:hover { background: var(--g200); }
+@media (max-width: 720px) { .press li { grid-template-columns: 1fr auto; } .press time { grid-column: 1 / -1; } .pressTitle { white-space: normal; } }

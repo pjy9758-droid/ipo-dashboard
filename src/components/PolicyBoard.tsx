@@ -1,14 +1,15 @@
 'use client';
 import { useState } from 'react';
 import type { PolicyIssue, Target } from '@/lib/policy-issues';
-import type { NewsItem } from '@/lib/types';
+import type { NewsItem, PressRelease } from '@/lib/types';
 import s from './policy.module.css';
 
 const TARGETS: Target[] = ['발행사', '주관사', '기관투자자', '일반투자자'];
 const fmtDate = (d: string) => d.slice(0, 10).replaceAll('-', '.');
+const fileKind = (name: string) => /\.pdf$/i.test(name) ? 'PDF' : /\.hwpx?$/i.test(name) ? 'HWP' : (name.split('.').pop() ?? '파일').toUpperCase();
 
 /** 금융위·금감원·거래소 제도 변화와 쟁점 요약, 최근 관련 보도 */
-export function PolicyBoard({ issues, news }: { issues: PolicyIssue[]; news: NewsItem[] }) {
+export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[]; news: NewsItem[]; press?: PressRelease[] }) {
   const [target, setTarget] = useState<Target | null>(null);
   const shown = target ? issues.filter(i => i.targets.includes(target)) : issues;
   const live = issues.filter(i => i.status !== '발표').length;
@@ -18,6 +19,21 @@ export function PolicyBoard({ issues, news }: { issues: PolicyIssue[]; news: New
         <h1>IPO에 영향을 주는 제도 변화 {issues.length}건, 그중 {live}건 시행 중</h1>
         <p className={s.sub}>금융위원회·금융감독원·한국거래소 발표를 쟁점 위주로 요약. 원문은 각 항목의 출처에서 확인</p>
       </header>
+      <section className={s.press} data-testid="press">
+        <h2>금융위 보도자료</h2>
+        {press.length === 0
+          ? <p className={s.empty}>보도자료 수집 전. 하루 두 번 수집할 때 금융위원회 사이트에서 IPO 관련 자료를 새로 채움</p>
+          : <ul>{press.slice(0, 12).map(p => (
+              <li key={p.url}>
+                <time dateTime={p.date}>{fmtDate(p.date)}</time>
+                <a className={s.pressTitle} href={p.url} target="_blank" rel="noreferrer">{p.title}</a>
+                <span className={s.files}>{p.files.map(f => (
+                  <a key={f.url} href={f.url} target="_blank" rel="noreferrer" title={f.name}>{fileKind(f.name)}</a>
+                ))}</span>
+              </li>
+            ))}</ul>}
+        <p className={s.note}>제목에 상장·공모·증권신고서 등 IPO 관련 단어가 있는 자료만. 첨부는 원문 파일(PDF·한글)</p>
+      </section>
       <div className={s.filters} role="group" aria-label="영향 대상">
         <button type="button" className={target === null ? s.on : ''} onClick={() => setTarget(null)}>전체</button>
         {TARGETS.map(t => (

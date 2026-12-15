@@ -45,3 +45,22 @@ describe('PolicyBoard', () => {
     expect(screen.getByTestId('policy-news').textContent).toContain('최근 30일 관련 보도 없음');
   });
 });
+
+describe('보도자료 section', () => {
+  const press = [{ org: '금융위' as const, title: '코너스톤투자자 제도 도입 자본시장법 개정안 통과', url: 'https://www.fsc.go.kr/no010101/1', date: '2026-12-01',
+    files: [{ name: '261201(보도자료) 코너스톤.pdf', url: 'https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1&fileTy=ATTACH&fileNo=2' },
+      { name: '261201(보도자료) 코너스톤.hwpx', url: 'https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1&fileTy=ATTACH&fileNo=1' }] }];
+  it('lists regulator press releases first, with links to the release and its attachments', () => {
+    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} press={press} />);
+    const sec = screen.getByTestId('press');
+    expect(sec.compareDocumentPosition(screen.getByTestId(`issue-${POLICY_ISSUES[0].id}`)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(sec).getByRole('link', { name: /코너스톤투자자 제도 도입/ }).getAttribute('href')).toBe('https://www.fsc.go.kr/no010101/1');
+    expect(within(sec).getByRole('link', { name: 'PDF' }).getAttribute('href')).toMatch(/fileNo=2$/);
+    expect(within(sec).getByRole('link', { name: 'HWP' }).getAttribute('href')).toMatch(/fileNo=1$/);
+    expect(sec.textContent).toContain('2026.12.01');
+  });
+  it('says so when nothing has been collected yet', () => {
+    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} press={[]} />);
+    expect(screen.getByTestId('press').textContent).toContain('수집 전');
+  });
+});
