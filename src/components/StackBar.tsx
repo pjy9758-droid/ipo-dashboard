@@ -1,6 +1,6 @@
 import s from './stackbar.module.css';
 
-export type Tone = 'strong' | 'mid' | 'light' | 'alert' | 'home';
+export type Tone = 'strong' | 'mid' | 'light' | 'alert' | 'home' | 'up2' | 'up1' | 'up0' | 'down1' | 'down2';
 export interface Part { label: string; value: number; tone: Tone }
 
 /** 구성비 막대. scale(0~1)로 막대 전체 길이를 줄여 순위 비교에도 쓴다. 아래 한 줄 설명은 0이 아닌 항목만 */

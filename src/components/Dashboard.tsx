@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { quarterlyPricing } from '@/lib/pricing';
+import { StackBar, StackLegend } from './StackBar';
 import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
@@ -79,6 +81,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
         <section className={s.main}>
           <div>
             <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} today={today} focus={focus} setFocus={setFocus} /></div>
+            <Pricing rows={live} today={today} />
             <Trend rows={rows} today={today} />
           </div>
           <aside>
@@ -232,6 +235,37 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
       </ul>
       {list.length > limit && <button className={s.more} onClick={() => setLimit(limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
     </div>
+  );
+}
+
+/** 분기별 확정공모가 위치와 첫날 수익률 (참고 화면 02 방식) */
+function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
+  const qs = quarterlyPricing(rows, today, 8);
+  if (!qs.length) return null;
+  return (
+    <section className={s.pricing} data-testid="pricing">
+      <h3>확정 공모가와 첫날 수익률</h3>
+      <p>최근 8개 분기 · 상장일 기준 · 스팩 제외 · 선택한 시장·유형 기준</p>
+      <div className={s.pLegend}>
+        <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
+        <StackLegend items={[{ label: '공모가 하회', tone: 'down2' }, { label: '0~50%', tone: 'up0' }, { label: '50~100%', tone: 'up1' }, { label: '100% 이상', tone: 'up2' }]} />
+      </div>
+      <div className={s.pHead}><span>분기</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중앙값</span><span>첫날 종가 수익률</span></div>
+      {qs.map(q => (
+        <div key={q.quarter} className={s.pRow} data-testid={`q-${q.quarter}`}>
+          <b>{q.quarter}</b>
+          <span className={s.r}><b>{q.listed}건</b></span>
+          <StackBar parts={[
+            { label: '상단 초과', value: q.band.above, tone: 'up2' }, { label: '상단', value: q.band.top, tone: 'up1' },
+            { label: '밴드 내', value: q.band.within, tone: 'mid' }, { label: '하단', value: q.band.bottom, tone: 'down1' },
+            { label: '하단 미만', value: q.band.below, tone: 'down2' }]} />
+          <span className={s.r}><b>{fmtComp(q.medianComp)}</b><small>{q.compCount}건</small></span>
+          <StackBar parts={[
+            { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }, { label: '0~50%', value: q.firstDay.to50, tone: 'up0' },
+            { label: '50~100%', value: q.firstDay.to100, tone: 'up1' }, { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }]} />
+        </div>
+      ))}
+    </section>
   );
 }
 

@@ -44,6 +44,16 @@ describe('Dashboard', () => {
     expect(ret.textContent).toContain('+50.0%');
     expect(ret.textContent).toContain('첫날 +130.0%');
   });
+  it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
+    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
+      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
+    render(<Dashboard records={[...records, L('q1', '2026-11-02', 13000), L('q2', '2026-10-02', 12000), L('q3', '2026-10-05', 12000)]} meta={okMeta} today={TODAY} />);
+    const sec = screen.getByTestId('pricing');
+    const row = within(sec).getByTestId('q-2026 4Q');
+    expect(within(row).getAllByTestId('stack-caption')[0].textContent).toBe('상단 초과 1 · 상단 2');
+    expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('50~100% 1 · 100% 이상 2');   // 25,000 ÷ 13,000 = +92%
+    expect(row.textContent).toContain('800.0:1');
+  });
   it('default period is this year, but companies still in progress from last year stay in the pipeline', () => {
     const more = [...records,
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),

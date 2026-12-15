@@ -129,3 +129,17 @@
 @media (max-width: 960px) { .tabs { overflow-x: auto; white-space: nowrap; } .tabs button { flex: none; } .nm b, .nm span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
 .bars > div { min-width: 0; }
 @media (max-width: 960px) { .bars { gap: 4px; } .bars em, .bars span { font-size: 10px; } .bars em { display: none; } }
+.pricing { margin-top: 56px; }
+.pricing h3 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.pricing > p { font-size: 15px; color: var(--g600); margin-top: 6px; }
+.pLegend { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }
+.pHead, .pRow { display: grid; grid-template-columns: 80px 56px minmax(160px, 1fr) 120px minmax(160px, 1fr); gap: 20px; align-items: center; }
+.pHead { font-size: 13px; font-weight: 600; color: var(--g500); padding: 16px 0 10px; border-bottom: 1px solid var(--g200); margin-top: 8px; }
+.pRow { padding: 14px 0; border-bottom: 1px solid var(--g100); }
+.pRow > b { font-size: 15px; font-weight: 700; }
+.pRow b { font-variant-numeric: tabular-nums; }
+.pRow small { display: block; font-size: 12px; color: var(--g500); }
+@media (max-width: 960px) {
+  .pHead, .pRow { grid-template-columns: 64px 1fr 1fr; }
+  .pHead > :nth-child(2), .pHead > :nth-child(4), .pRow > :nth-child(2), .pRow > :nth-child(4) { display: none; }
+}
