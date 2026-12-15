@@ -3,6 +3,7 @@
 .fill { display: flex; height: 100%; gap: 1px; }
 .fill i { display: block; height: 100%; }
 .caption { font-size: 12px; color: var(--g500); text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ok { background: var(--ok); }
 .strong { background: var(--g800); }
 .mid { background: var(--g400); }
 .light { background: var(--g200); }

@@ -20,7 +20,7 @@ function YearCells({ row, home, now }: { row?: BrokerRow; home: boolean; now: bo
       </td>
       <td className={s.result}>
         <StackBar parts={[
-          { label: '승인', value: r?.approved ?? 0, tone: 'strong' },
+          { label: '승인', value: r?.approved ?? 0, tone: 'ok' },
           { label: '미승인', value: r?.rejected ?? 0, tone: 'alert' },
           { label: '철회', value: r?.withdrawn ?? 0, tone: 'mid' },
           { label: '대기', value: r?.pending ?? 0, tone: 'light' },
@@ -70,7 +70,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         {picker('비교 연도 1', yearA, setYearA)}<span>와</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
       </div>
       <div className={s.legendRow}>
-        <StackLegend items={[{ label: '승인', tone: 'strong' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
+        <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
       </div>
       <div className={s.scroll}>
         <table className={s.table}>

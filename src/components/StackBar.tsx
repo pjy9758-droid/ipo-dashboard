@@ -1,6 +1,6 @@
 import s from './stackbar.module.css';
 
-export type Tone = 'strong' | 'mid' | 'light' | 'alert' | 'home' | 'up2' | 'up1' | 'up0' | 'down1' | 'down2';
+export type Tone = 'ok' | 'strong' | 'mid' | 'light' | 'alert' | 'home' | 'up2' | 'up1' | 'up0' | 'down1' | 'down2';
 export interface Part { label: string; value: number; tone: Tone }
 
 /** 구성비 막대. scale(0~1)로 막대 전체 길이를 줄여 순위 비교에도 쓴다. 아래 한 줄 설명은 0이 아닌 항목만 */
@@ -13,7 +13,7 @@ export function StackBar({ parts, scale = 1, caption = true }: { parts: Part[]; 
     <span className={s.wrap}>
       <span className={s.track} aria-hidden>
         <span data-fill className={s.fill} style={{ width: pct(scale) }}>
-          {shown.map(p => <i key={p.label} data-seg={p.label} className={s[p.tone]} style={{ width: pct(p.value / total) }} />)}
+          {shown.map(p => <i key={p.label} data-seg={p.label} data-tone={p.tone} className={s[p.tone]} style={{ width: pct(p.value / total) }} />)}
         </span>
       </span>
       {caption && <small data-testid="stack-caption" className={s.caption}>{shown.map(p => `${p.label} ${p.value}`).join(' · ')}</small>}
@@ -24,6 +24,6 @@ export function StackBar({ parts, scale = 1, caption = true }: { parts: Part[]; 
 /** 막대 색 설명 */
 export function StackLegend({ items }: { items: { label: string; tone: Tone }[] }) {
   return (
-    <p className={s.legend}>{items.map(i => <span key={i.label}><i className={s[i.tone]} />{i.label}</span>)}</p>
+    <p className={s.legend}>{items.map(i => <span key={i.label} data-legend={i.label} data-tone={i.tone}><i className={s[i.tone]} />{i.label}</span>)}</p>
   );
 }

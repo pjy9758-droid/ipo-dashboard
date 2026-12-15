@@ -17,6 +17,13 @@ const records = [
 ];
 
 describe('BrokerBoard', () => {
+  it('approved bars and their legend are green', () => {
+    const { container } = render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    const segs = [...container.querySelectorAll('[data-seg="승인"]')];
+    expect(segs.length).toBeGreaterThan(0);
+    for (const el of segs) expect(el.getAttribute('data-tone')).toBe('ok');
+    expect(container.querySelector('[data-legend="승인"]')?.getAttribute('data-tone')).toBe('ok');
+  });
   it('shows previous and current year blocks', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     expect(screen.getByText('25년 누적')).toBeTruthy();
