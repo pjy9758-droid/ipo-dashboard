@@ -14,6 +14,7 @@ os.makedirs('out/track', exist_ok=True)
 for arg in sys.argv[1:]:
     name, no = arg.split(':')
     t = doc(no) or ''
+    open(f'out/track/{name}.xml', 'w').write(t)
     txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))
     seen = set(); out = [f'{name} {no} len={len(txt)}']
     for m in re.finditer(r'기술\s*성장|기술\s*특례|기술\s*평가|기술성\s*평가|전문\s*평가기관|특례\s*상장|상장\s*특례|성장성|이익\s*미실현|제\s*2[0-9]\s*조의?\s*\d*', txt):
