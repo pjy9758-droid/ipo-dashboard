@@ -59,4 +59,42 @@ describe('fetchDartData', () => {
     expect(out.offerings[0].docMissing).toBeUndefined();
     expect(out.results[0]).toMatchObject({ rceptNo: '20160129000145', institutionalCompetition: 531.1 });
   });
+
+  it('reads schedule, syndicate, allotment and summary financials; full document comes from the latest prospectus', async () => {
+    const lst = JSON.stringify({ status: '000', total_page: 1, list: [
+      { corp_code: '00566418', corp_name: '엠디에스코리아', rcept_no: '20261117000221', report_nm: '증권신고서(지분증권)', rcept_dt: '20261117', corp_cls: 'E' },
+      { corp_code: '00566418', corp_name: '엠디에스코리아', rcept_no: '20261211000512', report_nm: '[발행조건확정]증권신고서(지분증권)', rcept_dt: '20261211', corp_cls: 'E' },
+      { corp_code: '00566418', corp_name: '엠디에스코리아', rcept_no: '20261211000519', report_nm: '[기재정정]투자설명서', rcept_dt: '20261211', corp_cls: 'E' },
+    ] });
+    const prospectus = readFileSync('tests/fixtures/dart/prospectus-mds-20261211000519.xml', 'utf-8');
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      if (url.includes('list.json')) return new Response(lst);
+      if (url.includes('estkRs.json')) return new Response(estk);
+      const m = /rcept_no=(\d+)/.exec(url);
+      if (m) asked.push(m[1]);
+      if (m?.[1] === '20261211000519') return new Response(zipSync({ '20261211000519.xml': strToU8(prospectus) }));
+      if (m?.[1] === '20261211000512') return new Response(zipSync({ '20261211000512.xml': strToU8(prospectus.replace(/요약재무|자산총계/g, 'x')) }));
+      return new Response('not a zip');
+    });
+    const out = await fetchDartData('2026-11-01', '2026-12-15', 'k');
+    const o = out.offerings[0];
+    expect(asked).toEqual(['20261211000512', '20261211000519']);
+    expect(o).toMatchObject({ faceValue: 500, paymentDate: '2026-12-17', refundDate: '2026-12-17', secondaryShares: 250000,
+      syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000 }], depositRate: { institution: 0, retail: 50 },
+      allotment: { institution: { pct: [75, 75] } } });
+    expect(o.statements?.[0]).toMatchObject({ year: 2026, interim: true });
+    expect(o.statements?.[1]).toMatchObject({ year: 2025, revenue: 97972 });
+  });
+
+  it('an offering cached before the detail fields existed is read again once', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => { urls.push(url);
+      if (url.includes('list.json')) return new Response(list);
+      if (url.includes('estkRs.json')) return new Response(estk);
+      return new Response('not a zip'); });
+    const old = { corpCode: '00000001', name: '가나다', rceptNo: '20250101000001', registrationFiled: '2025-01-01', underwriters: [], bandRceptNo: '20250101000001' };
+    await fetchDartData('2025-01-01', '2025-03-01', 'k', { dart: [old], results: [] });
+    expect(urls.some(u => u.includes('estkRs.json'))).toBe(true);
+  });
 });

@@ -12,6 +12,9 @@ export interface MergeInput {
 }
 export interface Unmatched { source: string; name: string; date: string }
 
+/** KIND 상세에서 실적에 해당하는 칸. 나머지는 기업 개요 */
+const FIN_KEYS = new Set(['industry', 'revenue', 'pretaxIncome', 'netIncome', 'equity']);
+
 const MAX_GAP_DAYS = 730; // 청구 후 2년 이내
 
 function blank(name: string, typeHint?: string): IpoRecord {
@@ -50,7 +53,12 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     r.links.kind = p.kindUrl;
     r.preReview = { sponsors: p.underwriters, result: p.resultRaw, type: p.typeHint };
     const fin = p.kindUrl ? input.financials?.[p.kindUrl] : undefined;
-    if (fin) r.financials = fin;
+    if (fin) {
+      const pick = (keep: (k: string) => boolean) => Object.fromEntries(Object.entries(fin).filter(([k]) => keep(k)));
+      const f = pick(k => FIN_KEYS.has(k)), pr = pick(k => !FIN_KEYS.has(k));
+      if (Object.keys(f).length) r.financials = f;
+      if (Object.keys(pr).length) r.profile = pr;
+    }
     add(r);
   }
 
@@ -79,6 +87,11 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     r.offer.priceBandHigh = d.priceBandHigh ?? r.offer.priceBandHigh;
     r.offer.shares = d.shares ?? r.offer.shares;
     if (!r.offer.underwriters.length) r.offer.underwriters = d.underwriters;
+    const set = <T extends object>(o: T, k: keyof T, v: unknown) => { if (v !== undefined) (o as Record<keyof T, unknown>)[k] = v; };
+    set(r.offer, 'faceValue', d.faceValue); set(r.offer, 'secondaryShares', d.secondaryShares); set(r.offer, 'syndicate', d.syndicate);
+    set(r.offer, 'allotment', d.allotment); set(r.offer, 'depositRate', d.depositRate);
+    set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
+    if (d.statements?.length) r.statements = d.statements;
     r.links.dart = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`;
   }
 

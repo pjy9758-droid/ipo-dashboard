@@ -30,6 +30,13 @@ export interface DartOffering {
   corpCode: string; name: string; rceptNo: string; registrationFiled: string;
   priceBandLow?: number; priceBandHigh?: number; shares?: number; underwriters: string[];
   bandRceptNo?: string;         // 밴드를 읽은 문서 (다시 받지 않기 위한 표시)
+  v?: number;                   // 상세 항목 버전 (낮으면 다시 받는다)
+  faceValue?: number; paymentDate?: string; allotmentNoticeDate?: string; refundDate?: string;
+  syndicate?: { name: string; role?: string; shares?: number }[];
+  secondaryShares?: number;
+  allotment?: import('../../src/lib/types').Allotment;
+  depositRate?: { institution?: number; retail?: number };
+  statements?: import('../../src/lib/types').AnnualStatement[];
   docMissing?: boolean;          // 원문을 못 받음: 다음 수집 때 다시 받는다
 }
 
@@ -40,4 +47,4 @@ export interface DartDemandResult {
 }
 
 /** KIND 예비심사 상세의 최근 사업연도 실적. 금액 단위는 백만원 */
-export type KindFinancials = import('../../src/lib/types').Financials;
+export type KindFinancials = import('../../src/lib/types').Financials & import('../../src/lib/types').Profile;

@@ -16,17 +16,41 @@ export function parseDartList(json: unknown): DartListRow[] {
   }));
 }
 
-/** DART estkRs(증권신고서 주요정보) 응답에서 보통주 주식수, 인수인, 신고 당시 모집가액 */
-export function parseDartEstk(json: unknown): { shares?: number; underwriters: string[]; priceAtFiling?: number } {
+export interface DartEstk {
+  shares?: number; underwriters: string[]; priceAtFiling?: number;
+  faceValue?: number; paymentDate?: string; allotmentNoticeDate?: string;
+  syndicate?: { name: string; role?: string; shares?: number }[];
+  /** 구주매출 주식수 (매출인 합계) */
+  secondaryShares?: number;
+}
+
+const koDate = (s?: string) => {
+  const m = /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/.exec(s ?? '');
+  return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : undefined;
+};
+
+/** DART estkRs(증권신고서 주요정보). 구간에 신고서가 여럿이면 가장 최근 접수분만 쓴다 */
+export function parseDartEstk(json: unknown): DartEstk {
   const d = json as { status: string; group?: { title: string; list: Record<string, string>[] }[] };
   if (d.status === '013') return { underwriters: [] };
   if (d.status !== '000') throw new Error(`DART ${d.status}`);
-  const g = (t: string) => d.group?.find(x => x.title === t)?.list ?? [];
+  const all = d.group?.flatMap(x => x.list.map(r => r.rcept_no)) ?? [];
+  const latest = all.sort().at(-1);
+  const g = (t: string) => (d.group?.find(x => x.title === t)?.list ?? []).filter(r => r.rcept_no === latest);
   const stock = g('증권의종류').find(x => x.stksen?.includes('보통'));
-  return {
+  const general = g('일반사항')[0];
+  const sellers = g('매출인에관한사항').map(x => parseNumber(x.slstk)).filter((x): x is number => x !== undefined);
+  const syndicate = g('인수인정보').filter(x => !x.stksen || x.stksen.includes('보통'))
+    .map(x => ({ name: x.actnmn?.trim(), role: x.actsen?.trim() || undefined, shares: parseNumber(x.udtcnt) }))
+    .filter((x): x is { name: string; role: string | undefined; shares: number | undefined } => !!x.name);
+  const out: DartEstk = {
     shares: parseNumber(stock?.stkcnt), priceAtFiling: parseNumber(stock?.slprc),
-    underwriters: [...new Set(g('인수인정보').map(x => x.actnmn?.trim()).filter(Boolean))],
+    underwriters: [...new Set(syndicate.map(x => x.name))],
+    faceValue: parseNumber(stock?.fv), paymentDate: koDate(general?.pymd), allotmentNoticeDate: koDate(general?.asand),
+    syndicate: syndicate.length ? syndicate : undefined,
+    secondaryShares: sellers.length ? sellers.reduce((a, b) => a + b, 0) : undefined,
   };
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as DartEstk;
 }
 
 export function parsePriceBand(text: string): { low?: number; high?: number } {
@@ -158,8 +182,11 @@ import { unzipSync } from 'fflate';
 import { fetchText, fetchBytes } from '../http';
 import { addDays } from '../../src/lib/dates';
 import type { DartOffering, DartDemandResult } from './types';
+import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
+/** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
+const DETAIL_V = 2;
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
@@ -202,7 +229,7 @@ export async function fetchDartData(from: string, to: string, key: string,
     if (!g.initial) continue;
     const bandRceptNo = (g.final ?? g.initial).rceptNo;
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
-    const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing);
+    const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing && o.v === DETAIL_V);
     if (cached) {
       offerings.push(cached);
       const r = g.final && prevResult(g.final.rceptNo);
@@ -216,9 +243,18 @@ export async function fetchDartData(from: string, to: string, key: string,
       const bandDoc = await fetchDocument(bandRceptNo, key)
         ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
       const band = bandDoc ? parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' ')) : {};
+      const terms = bandDoc ? parseOfferingTerms(bandDoc) : {};
+      // 요약재무정보는 제2부(회사에 관한 사항)에 있다. 발행조건확정 문서에는 없으므로 최근 투자설명서(없으면 최초 신고서)를 읽는다
+      let statements = bandDoc ? parseSummaryFinancials(bandDoc, { interim: true }) : undefined;
+      const fullNo = (g.prospectus ?? g.initial).rceptNo;
+      if (!statements && fullNo !== bandRceptNo) {
+        const full = await fetchDocument(fullNo, key);
+        statements = full ? parseSummaryFinancials(full, { interim: true }) : undefined;
+      }
+      const { shares, underwriters, priceAtFiling, ...estkMore } = estk;
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
-        priceBandLow: band.low ?? estk.priceAtFiling, priceBandHigh: band.high, shares: estk.shares,
-        underwriters: estk.underwriters, bandRceptNo, ...(bandDoc ? {} : { docMissing: true }) });
+        priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
+        ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }) });
       if (g.final && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
     }
     if (g.issuance) {

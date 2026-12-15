@@ -62,6 +62,17 @@ describe('mergeSources', () => {
     expect(r.links.dart).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000001');
     expect(unmatched).toEqual([]);
   });
+  it('carries DART schedule, syndicate, allotment and statements onto the record', () => {
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: ['미래'],
+      shares: 1000, secondaryShares: 200, faceValue: 500, paymentDate: '2026-12-17', refundDate: '2026-12-17', allotmentNoticeDate: '2026-12-17',
+      syndicate: [{ name: '미래', role: '대표', shares: 1000 }], depositRate: { institution: 0, retail: 50 },
+      allotment: { retail: { pct: [25, 25], shares: [250, 250] } }, statements: [{ year: 2025, revenue: 10 }] };
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [off('가나다', '2026-11-20')], dart: [dart] }).records[0];
+    expect(r.offer).toMatchObject({ faceValue: 500, secondaryShares: 200, syndicate: [{ name: '미래', role: '대표', shares: 1000 }],
+      depositRate: { institution: 0, retail: 50 }, allotment: { retail: { pct: [25, 25], shares: [250, 250] } } });
+    expect(r.dates).toMatchObject({ payment: '2026-12-17', refund: '2026-12-17', allotmentNotice: '2026-12-17' });
+    expect(r.statements).toEqual([{ year: 2025, revenue: 10 }]);
+  });
 
   it('the actual listing date from the price list replaces the planned one from the offering', () => {
     const { records } = mergeSources({ ...empty,

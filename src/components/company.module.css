@@ -41,3 +41,14 @@
 }
 
 .unit { font-size: 12px; font-weight: 400; color: var(--g500, #8b95a1); margin-left: 6px; }
+
+.line { display: block; }
+.full { margin-top: 56px; }
+.full h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+.tbl { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 11px 10px; border-bottom: 1px solid var(--g100); text-align: right; }
+.tbl thead th { color: var(--g600); font-weight: 600; font-size: 13.5px; border-bottom: 1px solid var(--g200); }
+.tbl th:first-child, .tbl td:first-child, .tbl tbody th { text-align: left; }
+.tbl tbody th { color: var(--g600); font-weight: 600; vertical-align: middle; width: 80px; }
+.tbl td { font-weight: 600; }
+.tbl tbody td:first-of-type { color: var(--g700); font-weight: 500; }

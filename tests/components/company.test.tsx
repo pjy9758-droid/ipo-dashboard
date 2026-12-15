@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, within } from '@testing-library/react';
 import { CompanyDetail } from '@/components/CompanyDetail';
 import { rec } from '../helpers/record';
 
@@ -9,8 +9,16 @@ afterEach(cleanup);
 const full = rec({
   id: '00566418-20260701', name: '엠디에스코리아', market: 'KOSDAQ', corpCode: '00566418', reviewOutcome: 'approved',
   dates: { preReviewFiled: '2026-07-01', reviewResult: '2026-09-10', registrationFiled: '2026-11-17',
-    demandForecastStart: '2026-12-03', demandForecastEnd: '2026-12-09', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-23' },
-  offer: { priceBandLow: 9500, priceBandHigh: 11500, finalPrice: 11500, shares: 2250000, amountKrw: 25_875_000_000, underwriters: ['미래에셋증권'] },
+    demandForecastStart: '2026-12-03', demandForecastEnd: '2026-12-09', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-23',
+    payment: '2026-12-17', refund: '2026-12-17', allotmentNotice: '2026-12-17' },
+  offer: { priceBandLow: 9500, priceBandHigh: 11500, finalPrice: 11500, shares: 2250000, amountKrw: 25_875_000_000, underwriters: ['미래에셋증권'],
+    faceValue: 500, secondaryShares: 250000, syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000 }],
+    allotment: { institution: { pct: [75, 75], shares: [1687500, 1687500] }, retail: { pct: [25, 30], shares: [562500, 675000] } },
+    depositRate: { institution: 0, retail: 50 } },
+  profile: { ceo: '홍희숙', companyType: '중소일반', address: '경기도 화성시', homepage: 'www.mds.co.kr', phone: '031-000-0000',
+    largestHolder: '홍희숙', largestHolderPct: 41 },
+  statements: [{ year: 2025, revenue: 97972, operatingIncome: 7574, netIncome: 6512, equity: 53818, capital: 1095, liabilities: 33650, currentAssets: 27605, currentLiabilities: 18138 },
+    { year: 2024, revenue: 94120, operatingIncome: 7888, netIncome: 6559, equity: 48106, capital: 1095 }],
   results: { institutionalCompetition: 879.92, lockupRatio: 0.0107, retailCompetition: 523.63 },
   financials: { industry: '반도체 제조업', revenue: 55983, pretaxIncome: 8100, netIncome: 7236, equity: 30500 },
   prices: { firstDayClose: 23000, month1: 17250, latest: 5750, latestDate: '2027-02-10' },
@@ -35,7 +43,36 @@ describe('CompanyDetail', () => {
     expect(f.textContent).toContain('560억');
     expect(f.textContent).toContain('72억');
     expect(f.textContent).toContain('305억');
-    expect(f.textContent).toContain('반도체 제조업');
+    expect(screen.getByTestId('profile').textContent).toContain('반도체 제조업');
+  });
+  it('기업 개요 shows the KIND profile', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    const p = screen.getByTestId('profile');
+    for (const t of ['홍희숙', '중소일반', '경기도 화성시', 'www.mds.co.kr', '031-000-0000', '홍희숙 41%']) expect(p.textContent).toContain(t);
+  });
+  it('공모 정보 splits new and existing shares and lists the syndicate', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    const o = screen.getByTestId('offer');
+    expect(o.textContent).toContain('신주모집 2,000,000주 (88.89%)');
+    expect(o.textContent).toContain('구주매출 250,000주 (11.11%)');
+    expect(o.textContent).toContain('500원');
+    expect(within(screen.getByTestId('syndicate')).getByText('대표')).toBeTruthy();
+  });
+  it('청약 일정 shows dates, group allotment and deposit rates', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    const sc = screen.getByTestId('schedule');
+    expect(sc.textContent).toContain('2026.12.17');
+    expect(sc.textContent).toContain('1,687,500주 (75%)');
+    expect(sc.textContent).toContain('562,500~675,000주 (25~30%)');
+    expect(sc.textContent).toContain('기관 0% · 일반 50%');
+  });
+  it('본질가치 분석 shows ratios and per-share figures by year', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    const v = screen.getByTestId('valuation');
+    expect(v.textContent).toContain('2025');
+    expect(v.textContent).toContain('62.53%');      // 부채비율 33650/53818
+    expect(v.textContent).toContain('2,974원');      // EPS 6512백만 / (1095백만/500) = 2,973.5
+    expect(v.textContent).toContain('3.87');         // PER 11500 / 2973.5
   });
   it('shows competition, lock-up and band position', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);

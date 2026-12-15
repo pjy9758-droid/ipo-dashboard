@@ -16,15 +16,22 @@ export interface IpoRecord {
     preReviewFiled?: string; reviewResult?: string; registrationFiled?: string;
     demandForecastStart?: string; demandForecastEnd?: string;
     subscriptionStart?: string; subscriptionEnd?: string; listing?: string;
+    payment?: string; refund?: string; allotmentNotice?: string;
   };
   reviewOutcome?: ReviewOutcome;
   offer: {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];
+    faceValue?: number; secondaryShares?: number;
+    syndicate?: { name: string; role?: string; shares?: number }[];
+    allotment?: Allotment; depositRate?: { institution?: number; retail?: number };
   };
+  /** 요약재무정보 (DART 증권신고서, 백만원). 분기·반기 열이 맨 앞에 올 수 있다 */
+  statements?: AnnualStatement[];
   results: { institutionalCompetition?: number; retailCompetition?: number; lockupRatio?: number };
   /** 예비심사 청구 때 낸 최근 사업연도 실적 (KIND, 백만원) */
   financials?: Financials;
+  profile?: Profile;
   prices: { firstDayClose?: number; month1?: number; month3?: number; month6?: number; year1?: number; latest?: number; latestDate?: string };
   links: { dart?: string; kind?: string };
   /** KIND 예비심사 원문 값: 상장주선인, 심사결과 문구, 상장유형 문구 */
@@ -41,3 +48,19 @@ export interface Filter { markets: Market[]; types: ListingType[]; from: string;
 
 /** 금액 단위 백만원 */
 export interface Financials { industry?: string; revenue?: number; pretaxIncome?: number; netIncome?: number; equity?: number }
+/** KIND 예비심사 상세의 기업 개요 */
+export interface Profile {
+  ceo?: string; phone?: string; homepage?: string; companyType?: string; address?: string; mainProducts?: string;
+  founded?: string; employees?: number; largestHolder?: string; largestHolderPct?: number; faceValue?: number;
+  auditor?: string; listingShares?: number; offerShares?: number;
+}
+
+/** 그룹별 배정. 수요예측 전에는 범위 [하한, 상한] */
+export interface AllotmentGroup { pct: [number, number]; shares: [number, number] }
+export interface Allotment { employee?: AllotmentGroup; institution?: AllotmentGroup; retail?: AllotmentGroup }
+/** 요약재무정보 한 해 (백만원) */
+export interface AnnualStatement {
+  year: number; interim?: boolean;
+  revenue?: number; operatingIncome?: number; netIncome?: number;
+  assets?: number; currentAssets?: number; currentLiabilities?: number; liabilities?: number; capital?: number; equity?: number;
+}

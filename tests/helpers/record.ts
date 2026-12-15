@@ -11,6 +11,6 @@ export function rec(p: Partial2 = {}): IpoRecord {
     id: p.id ?? 'x-20260101', name: p.name ?? '테스트', market: p.market ?? 'KOSDAQ',
     listingType: p.listingType ?? 'general', corpCode: p.corpCode, stockCode: p.stockCode,
     dates: p.dates ?? {}, reviewOutcome: p.reviewOutcome,
-    offer: { underwriters: [], ...p.offer }, results: p.results ?? {}, prices: p.prices ?? {}, links: p.links ?? {}, preReview: p.preReview, financials: p.financials,
+    offer: { underwriters: [], ...p.offer }, results: p.results ?? {}, prices: p.prices ?? {}, links: p.links ?? {}, preReview: p.preReview, financials: p.financials, profile: p.profile, statements: p.statements,
   };
 }

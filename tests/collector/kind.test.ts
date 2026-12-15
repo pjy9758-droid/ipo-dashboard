@@ -74,8 +74,19 @@ describe('parseKindPrices', () => {
 import { parseKindPreReviewDetail } from '../../collector/sources/kind';
 describe('parseKindPreReviewDetail', () => {
   it('reads the latest financials (백만원) and industry', () =>
-    expect(parseKindPreReviewDetail(fx('listinvstg-detail.html'))).toEqual({
+    expect(parseKindPreReviewDetail(fx('listinvstg-detail.html'))).toMatchObject({
       industry: '자연과학 및 공학 연구개발업', revenue: 0, pretaxIncome: -33760, netIncome: -33760, equity: -61757 }));
+  it('reads the company profile', () =>
+    expect(parseKindPreReviewDetail(fx('listinvstg-detail.html'))).toMatchObject({
+      ceo: '박범준', companyType: '벤처', founded: '2017-09-29', employees: 36,
+      address: '부산광역시 금정구 금정로 252 9층 (구서동, 세정타워)', mainProducts: 'Neo-PPI 개념 기반 희귀유전질환 저분자화합물 치료제 개발',
+      largestHolder: '박범준', largestHolderPct: 29, faceValue: 500, auditor: '대주회계법인',
+      listingShares: 12221188, offerShares: 1800000 }));
+  it('blank fields are left out', () => {
+    const d = parseKindPreReviewDetail(fx('listinvstg-detail.html'));
+    expect('homepage' in d).toBe(false);
+    expect('phone' in d).toBe(false);
+  });
   it('a page without the table → layout changed', () =>
     expect(() => parseKindPreReviewDetail('<html><body>점검중</body></html>')).toThrow('KIND layout changed'));
 });

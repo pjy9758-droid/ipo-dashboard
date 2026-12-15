@@ -95,11 +95,13 @@ describe('runCollect', () => {
     const { d, written } = deps({}, prev);
     const asked: string[] = [];
     d.fetch.kindPreReviews = async () => [{ ...pr('새회사', '2026-12-01'), kindUrl: url('new') }, { ...pr('옛회사', '2026-11-01'), kindUrl: url('old') }];
-    d.fetch.kindDetail = async u => { asked.push(u); return { revenue: 5, netIncome: -2 }; };
+    d.fetch.kindDetail = async u => { asked.push(u); return { revenue: 5, netIncome: -2, ceo: '홍길동' }; };
     expect(await runCollect(d)).toBe(0);
     expect(asked).toEqual([url('new')]);
-    expect(written[0].raw.financials).toEqual({ [url('old')]: { revenue: 1 }, [url('new')]: { revenue: 5, netIncome: -2 } });
-    expect(written[0].ipo.find(r => r.name === '새회사')!.financials).toEqual({ revenue: 5, netIncome: -2 });
+    expect(written[0].raw.financials).toEqual({ [url('old')]: { revenue: 1 }, [url('new')]: { revenue: 5, netIncome: -2, ceo: '홍길동' } });
+    const r = written[0].ipo.find(x => x.name === '새회사')!;
+    expect(r.financials).toEqual({ revenue: 5, netIncome: -2 });
+    expect(r.profile).toEqual({ ceo: '홍길동' });
   });
   it('a failing detail page skips that company only', async () => {
     const { d, written } = deps();

@@ -1,0 +1,75 @@
+import * as cheerio from 'cheerio';
+import type { AllotmentGroup, Allotment, AnnualStatement } from '../../src/lib/types';
+
+const plain = (xml: string) => xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const num = (s?: string) => (s === undefined ? undefined : Number(s.replace(/,/g, '')));
+const last = <T,>(xs: T[]) => xs.at(-1);
+
+export interface OfferingTerms {
+  allotment?: Allotment;
+  /** 청약증거금률 (%) */
+  depositRate?: { institution?: number; retail?: number };
+  refundDate?: string;
+}
+
+const GROUP = /(우리사주조합|기관투자자[^:]{0,40}|일반청약자)\s*:\s*총\s*공모주식의\s*([\d.]+)\s*%\s*(?:~\s*([\d.]+)\s*%)?\s*\(\s*([\d,]+)\s*주\s*(?:~\s*([\d,]+)\s*주)?\s*\)/g;
+
+/** 증권신고서·투자설명서 본문의 그룹별 배정, 청약증거금률, 환불일. 정정 전·후가 함께 실리면 마지막(정정 후)을 쓴다 */
+export function parseOfferingTerms(xml: string): OfferingTerms {
+  const t = plain(xml);
+  const allotment: Allotment = {};
+  for (const m of t.matchAll(GROUP)) {
+    const key = m[1].startsWith('우리사주') ? 'employee' : m[1].startsWith('기관') ? 'institution' : 'retail';
+    const g: AllotmentGroup = { pct: [Number(m[2]), Number(m[3] ?? m[2])], shares: [num(m[4])!, num(m[5] ?? m[4])!] };
+    allotment[key] = g;
+  }
+  const dep = last([...t.matchAll(/청약증거금\S*\s*기관투자자\s*([\d.]+)\s*%\s*일반청약자\s*([\d.]+)\s*%/g)]);
+  const ref = last([...t.matchAll(/환불[^.]{0,40}?(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g)]);
+  const out: OfferingTerms = {};
+  if (Object.keys(allotment).length) out.allotment = allotment;
+  if (dep) out.depositRate = { institution: Number(dep[1]), retail: Number(dep[2]) };
+  if (ref) out.refundDate = `${ref[1]}-${ref[2].padStart(2, '0')}-${ref[3].padStart(2, '0')}`;
+  return out;
+}
+
+const ROWS: [keyof AnnualStatement, RegExp][] = [
+  ['currentAssets', /^유동자산/], ['assets', /^자산총계/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채총계/],
+  ['capital', /^자본금/], ['equity', /^자본총계/], ['revenue', /^(매출액|영업수익|수익\(매출액\))/],
+  ['operatingIncome', /^영업(이익|손실)/], ['netIncome', /^당기순(이익|손실)/],
+];
+const UNIT: Record<string, number> = { 원: 1e6, 천원: 1e3, 백만원: 1 };
+
+/** 금액 칸: "(1,234)"·"△1,234"는 음수, "-"는 없음 */
+function amount(s: string, div: number): number | undefined {
+  const neg = /^\(.*\)$|^△|^-\s*\d/.test(s);
+  const v = s.replace(/[(),△\s-]/g, '');
+  if (!/^\d+(\.\d+)?$/.test(v)) return undefined;
+  return Math.round((neg ? -1 : 1) * Number(v) / div);
+}
+
+/** 요약재무정보 표 (자산총계·매출액이 있는 첫 표). 사업연도 열만, 최근 연도부터, 백만원.
+ *  interim: true 이면 맨 앞에 분기·반기 열도 넣는다 (최근 주식수 계산용) */
+export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } = {}): AnnualStatement[] | undefined {
+  const $ = cheerio.load(xml, { xml: { xmlMode: true, lowerCaseTags: true } });
+  for (const tb of $('table').toArray()) {
+    const rows = $(tb).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(c => $(c).text().replace(/\s+/g, ' ').trim()));
+    const labels = rows.map(r => (r[0] ?? '').replace(/\s/g, ''));
+    if (!labels.some(l => /^자산총계/.test(l)) || !labels.some(l => /^(매출액|영업수익|수익\(매출액\))/.test(l))) continue;
+    const before = $(tb).prevAll().slice(0, 4).text();
+    const unit = /단위\s*:\s*(백만원|천원|원)/.exec(before + ' ' + rows.slice(0, 1).flat().join(' '))?.[1] ?? '원';
+    const head = rows[0];
+    const cols = head.map((h, i) => ({ i, year: Number(/(\d{4})/.exec(h)?.[1]), interim: /분기|반기/.test(h) }))
+      .filter(c => c.i > 0 && c.year && (opts.interim || !c.interim));
+    const out = cols.map(c => {
+      const st: AnnualStatement = { year: c.year, ...(c.interim ? { interim: true } : {}) };
+      for (const [key, re] of ROWS) {
+        const row = rows.find((r, k) => re.test(labels[k]));
+        const v = row?.[c.i] !== undefined ? amount(row[c.i], UNIT[unit]) : undefined;
+        if (v !== undefined) (st as unknown as Record<string, number>)[key] = v;
+      }
+      return st;
+    });
+    return out.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim));
+  }
+  return undefined;
+}

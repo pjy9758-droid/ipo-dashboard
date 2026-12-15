@@ -51,7 +51,15 @@ describe('parseDartList', () => {
 
 describe('parseDartEstk', () => {
   it('offering details', () => expect(parseDartEstk(JSON.parse(fx('estkRs-sample.json')))).toEqual({
-    shares: 2250000, underwriters: ['미래에셋증권'], priceAtFiling: 9500 }));
+    shares: 2250000, underwriters: ['미래에셋증권'], priceAtFiling: 9500,
+    faceValue: 500, paymentDate: '2026-12-17', allotmentNoticeDate: '2026-12-17',
+    syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000 }], secondaryShares: 250000 }));
+  it('several filings in the range → the latest one wins', () => {
+    const j = JSON.parse(fx('estkRs-sample.json'));
+    const old = JSON.parse(JSON.stringify(j.group[1].list[0])); old.rcept_no = '20261101000001'; old.fv = '100';
+    j.group[1].list.unshift(old);
+    expect(parseDartEstk(j).faceValue).toBe(500);
+  });
 });
 
 import { parseDartIssuanceResult, decodeDartXml } from '../../collector/sources/dart';

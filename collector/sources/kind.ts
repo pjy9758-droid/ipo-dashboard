@@ -100,8 +100,14 @@ export function parseKindPreReviewDetail(html: string): KindFinancials {
   $('th').each((_, th) => { field.set($(th).text().replace(/\s/g, ''), $(th).next('td').text().replace(/\s+/g, ' ').trim()); });
   if (!field.has('매출액(수익)') || !field.has('순이익')) fail('pre-review detail has no 매출액/순이익');
   const won = (k: string) => parseNumber(field.get(k)?.replace(/\(백만원\)/, ''));
-  const out: KindFinancials = { industry: field.get('업종') || undefined, revenue: won('매출액(수익)'),
-    pretaxIncome: won('법인세차감전계속사업이익'), netIncome: won('순이익'), equity: won('자기자본') };
+  const text = (k: string) => field.get(k) || undefined;
+  const num = (k: string) => parseNumber(field.get(k)?.replace(/명|원|주|%/g, ''));
+  const out: KindFinancials = { industry: text('업종'), revenue: won('매출액(수익)'),
+    pretaxIncome: won('법인세차감전계속사업이익'), netIncome: won('순이익'), equity: won('자기자본'),
+    ceo: text('대표이사'), phone: text('대표전화'), homepage: text('홈페이지'), companyType: text('기업구분'),
+    address: text('본점소재지'), mainProducts: text('주요제품'), founded: parseDateOpt(field.get('설립일')),
+    employees: num('종업원수'), largestHolder: text('최대주주'), largestHolderPct: num('최대주주지분율'),
+    faceValue: num('주당액면가'), auditor: text('감사인'), listingShares: num('상장(예정)주식수'), offerShares: num('공모(예정)주식수') };
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as KindFinancials;
 }
 
