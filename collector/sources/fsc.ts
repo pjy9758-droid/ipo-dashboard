@@ -23,6 +23,12 @@ export function parseFscPress(html: string): PressRelease[] {
   return out;
 }
 
+/** 최근 3년 자료만 (예전 제도 자료는 뺀다) */
+export function recentOnly<T extends { date: string }>(xs: T[], today: string): T[] {
+  const from = `${Number(today.slice(0, 4)) - 3}${today.slice(4, 10)}`;
+  return xs.filter(x => x.date >= from);
+}
+
 const KEYWORDS = ['상장', '공모', 'IPO', '증권신고서', '기업공개', '코너스톤', '수요예측'];
 /** 제목 검색으로 IPO 관련 금융위 보도자료를 모은다 (최신순) */
 export async function fetchFscPress(limit = 30): Promise<PressRelease[]> {
@@ -32,5 +38,5 @@ export async function fetchFscPress(limit = 30): Promise<PressRelease[]> {
     const html = await fetchText(`${BASE}/no010101?${q}`, { minIntervalMs: 1500 });
     for (const x of parseFscPress(html)) if (isIpoTopic(x.title)) seen.set(x.url, x);
   }
-  return [...seen.values()].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+  return recentOnly([...seen.values()], new Date().toISOString().slice(0, 10)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 }

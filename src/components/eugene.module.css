@@ -28,3 +28,6 @@
 .table thead th { position: sticky; top: var(--stick); z-index: 2; box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
+.up { color: var(--up, #e42939); }
+.down { color: var(--down, #2f6fdb); }
+.asof { display: block; font-size: 11.5px; color: var(--g400); font-weight: 400; }

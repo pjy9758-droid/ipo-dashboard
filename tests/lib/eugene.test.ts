@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildEugeneHoldings, visibleHoldings, type EugeneHolding } from '@/lib/eugene';
+import { buildEugeneHoldings, visibleHoldings, valueHolding, type EugeneHolding } from '@/lib/eugene';
 
 const rec = { id: 'r1', name: '유캐스트', listing: '2026-11-30', finalPrice: 19_000, dart: 'https://dart/x' };
 
@@ -46,4 +46,16 @@ describe('visibleHoldings', () => {
     expect(visibleHoldings(rows, '2026-12-15').map(r => r.sellableFrom ?? '-'))
       .toEqual(['2025-01-01', '2025-12-20', '2027-01-01', '-']);
   });
+});
+
+describe('valueHolding', () => {
+  const base: EugeneHolding = { recordId: 'r1', company: '유캐스트', kind: 'obligation', shares: 1000, pricePerShare: 10_000, source: 'x' };
+  it('cost per share, current price, return and gain', () =>
+    expect(valueHolding(base, { latest: 15_000, latestDate: '2026-12-12' })).toEqual({ cost: 10_000, price: 15_000, priceDate: '2026-12-12', ret: 0.5, gain: 5_000_000 }));
+  it('derives cost from the amount when no per-share price', () =>
+    expect(valueHolding({ ...base, pricePerShare: undefined, amountKrw: 125_100_000, shares: 20_850 }, { latest: 5_000 }).cost).toBe(6_000));
+  it('no price yet → cost only', () =>
+    expect(valueHolding(base, undefined)).toEqual({ cost: 10_000 }));
+  it('no cost known → price only, no return', () =>
+    expect(valueHolding({ ...base, pricePerShare: undefined }, { latest: 7_000 })).toEqual({ price: 7_000 }));
 });

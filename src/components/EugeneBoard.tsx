@@ -1,4 +1,4 @@
-import { HOLDING_LABEL, visibleHoldings, type EugeneHolding } from '@/lib/eugene';
+import { HOLDING_LABEL, visibleHoldings, valueHolding, type EugeneHolding } from '@/lib/eugene';
 import { daysBetween } from '@/lib/dates';
 import s from './eugene.module.css';
 
@@ -17,7 +17,7 @@ function When({ h, today }: { h: EugeneHolding; today: string }) {
 }
 
 /** 유진투자증권 보유 물량과 매도(행사) 가능일 */
-export function EugeneBoard({ holdings, today, asOf }: { holdings: EugeneHolding[]; today: string; asOf: string }) {
+export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: EugeneHolding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string }> }) {
   const rows = visibleHoldings(holdings, today);
   const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
@@ -29,21 +29,24 @@ export function EugeneBoard({ holdings, today, asOf }: { holdings: EugeneHolding
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안에 유진투자증권이 주관한 공모의 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>매도 가능일</th><th>회사</th><th>구분</th><th>수량(주)</th><th>주당 가격</th><th>금액</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
+            <thead><tr><th>매도 가능일</th><th>회사</th><th>구분</th><th>수량(주)</th><th>취득가</th><th>현재가</th><th>수익률</th><th>취득금액</th><th>평가손익</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
             <tbody>
-              {rows.map((h, i) => (
+              {rows.map((h, i) => { const v = valueHolding(h, prices[h.recordId]); return (
                 <tr key={`${h.recordId}-${h.kind}-${i}`} data-testid="holding">
                   <When h={h} today={today} />
                   <td data-testid="company" className={s.company}>{h.company}</td>
                   <td><span className={`${s.kind} ${s[h.kind]}`}>{HOLDING_LABEL[h.kind]}</span></td>
                   <td className={s.num}>{num(h.shares)}</td>
-                  <td className={s.num}>{h.pricePerShare ? `${num(h.pricePerShare)}원` : '–'}</td>
-                  <td className={s.num}>{won(h.amountKrw ?? (h.pricePerShare ? h.pricePerShare * h.shares : undefined))}</td>
+                  <td className={s.num} data-testid="cost">{v.cost ? `${num(v.cost)}원` : '–'}</td>
+                  <td className={s.num} data-testid="price">{v.price ? <>{num(v.price)}원{v.priceDate && <small className={s.asof}>{v.priceDate.slice(5).replace('-', '.')}</small>}</> : '–'}</td>
+                  <td className={`${s.num} ${v.ret == null ? '' : v.ret >= 0 ? s.up : s.down}`} data-testid="ret">{v.ret == null ? '–' : `${v.ret >= 0 ? '+' : ''}${(v.ret * 100).toFixed(1)}%`}</td>
+                  <td className={s.num}>{won(h.amountKrw ?? (v.cost ? v.cost * h.shares : undefined))}</td>
+                  <td className={`${s.num} ${v.gain == null ? '' : v.gain >= 0 ? s.up : s.down}`} data-testid="gain">{v.gain == null ? '–' : `${v.gain >= 0 ? '+' : '-'}${num(Math.abs(v.gain))}원`}</td>
                   <td>{h.listing ?? '–'}</td>
                   <td className={s.memo}>{[h.until ? `${h.until}까지 행사` : '', h.note ?? ''].filter(Boolean).join(' · ') || '–'}</td>
                   <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
                 </tr>
-              ))}
+              ); })}
             </tbody>
           </table>
         </div>

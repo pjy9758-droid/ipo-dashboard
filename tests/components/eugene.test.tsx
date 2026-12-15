@@ -34,4 +34,14 @@ describe('EugeneBoard', () => {
     render(<EugeneBoard holdings={[]} today="2026-12-15" asOf="2026-12-15" />);
     expect(screen.getByText(/표시할 물량이 없습니다/)).toBeTruthy();
   });
+  it('shows 취득가, 현재가, 수익률 and 평가손익 from the latest price', () => {
+    render(<EugeneBoard holdings={[h({ shares: 1000, pricePerShare: 10_000, sellableFrom: '2027-01-01' })]} today="2026-12-15" asOf="2026-12-15"
+      prices={{ r: { latest: 15_000, latestDate: '2026-12-12' } }} />);
+    const head = screen.getAllByRole('columnheader').map(c => c.textContent);
+    for (const t of ['취득가', '현재가', '수익률', '평가손익']) expect(head).toContain(t);
+    expect(screen.getByTestId('cost').textContent).toBe('10,000원');
+    expect(screen.getByTestId('price').textContent).toContain('15,000원');
+    expect(screen.getByTestId('ret').textContent).toBe('+50.0%');
+    expect(screen.getByTestId('gain').textContent).toBe('+5,000,000원');
+  });
 });
