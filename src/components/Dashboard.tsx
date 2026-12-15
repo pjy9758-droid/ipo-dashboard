@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { quarterlyPricing } from '@/lib/pricing';
+import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
@@ -214,14 +215,15 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
           const pill = st === 'listed' || st === 'listing_scheduled' ? s.pGreen : st === 'rejected' || st === 'withdrawn' ? s.pRed
             : st === 'subscription' || st === 'demand_forecast' ? s.pAccent : s.pGray;
+          const fin = latestFinancials(r);
           const when = st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}` : '';
           return (
             <li key={r.id}>
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
-                <div className={s.col} data-testid="fin"><b>{fmtMil(r.financials?.revenue)}</b>
-                  <span className={r.financials?.netIncome != null && r.financials.netIncome < 0 ? s.neg : undefined}>{r.financials?.netIncome != null ? `순이익 ${fmtMil(r.financials.netIncome)}` : ' '}</span></div>
+                <div className={s.col} data-testid="fin"><b>{fmtMil(fin?.revenue)}</b>
+                  <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>

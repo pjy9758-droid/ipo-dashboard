@@ -33,6 +33,14 @@ describe('Dashboard', () => {
     expect(fin.textContent).toContain('63억');
     expect(fin.textContent).toContain('-35억');
   });
+  it('list falls back to DART summary financials when KIND has none', () => {
+    const d = rec({ id: 'dart재무', name: 'DART재무회사', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' },
+      statements: [{ year: 2025, revenue: 12_300, netIncome: 1_500 }] });
+    render(<Dashboard records={[...records, d]} meta={okMeta} today={TODAY} />);
+    const fin = screen.getByText('DART재무회사').closest('a')!.querySelector('[data-testid="fin"]')!;
+    expect(fin.textContent).toContain('123억');
+    expect(fin.textContent).toContain('15억');
+  });
   it('list shows offering size and return since listing (current and first day)', () => {
     const more = [...records, rec({ id: 'f', name: '상장완료', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
       offer: { finalPrice: 10000, amountKrw: 28_000_000_000, shares: 2_800_000 }, prices: { firstDayClose: 23000, latest: 15000 } })];

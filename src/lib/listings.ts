@@ -1,3 +1,4 @@
+import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
@@ -46,8 +47,8 @@ export const COLUMNS: Column[] = [
   num('firstDay', '첫날 수익률', r => ret(r, r.prices.firstDayClose), fmtSignedPct, 'signed'),
   num('month1', '1개월 수익률', r => ret(r, r.prices.month1), fmtSignedPct, 'signed'),
   num('current', '현재 수익률', r => ret(r, r.prices.latest), fmtSignedPct, 'signed'),
-  num('revenue', '매출액', r => r.financials?.revenue, fmtMil),
-  num('netIncome', '순이익', r => r.financials?.netIncome, fmtMil, 'signed'),
+  num('revenue', '매출액', r => latestFinancials(r)?.revenue, fmtMil),
+  num('netIncome', '순이익', r => latestFinancials(r)?.netIncome, fmtMil, 'signed'),
 ];
 export const DEFAULT_COLUMNS = ['listing', 'market', 'broker', 'price', 'band', 'amount', 'institutional', 'lockup', 'firstDay', 'current'];
 
