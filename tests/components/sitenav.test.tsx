@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import { SiteNav, BrokerTabs } from '@/components/SiteNav';
 
@@ -27,10 +27,21 @@ describe('removed pages', () => {
 
 describe('brand', () => {
   it('shows the 유진투자증권 logo left of IPO.현황', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/ipo-dashboard');
     render(<SiteNav current="home" />);
     const img = screen.getByRole('img', { name: '유진투자증권' });
-    expect(img.getAttribute('src')).toMatch(/\/ipo-dashboard\/eugene-symbol\.png$/);
+    expect(img.getAttribute('src')).toBe('/ipo-dashboard/eugene-symbol.png');
+    vi.unstubAllEnvs();
     const logo = screen.getByRole('link', { name: /IPO.*현황/ });
     expect(img.compareDocumentPosition(logo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('custom domain', () => {
+  it('logo path has no prefix when the site is built for its own domain', () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '');
+    render(<SiteNav current="home" />);
+    expect(screen.getByRole('img', { name: '유진투자증권' }).getAttribute('src')).toBe('/eugene-symbol.png');
+    vi.unstubAllEnvs();
   });
 });
