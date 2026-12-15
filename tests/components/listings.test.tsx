@@ -47,4 +47,23 @@ describe('ListingsBoard', () => {
     fireEvent.click(within(screen.getByRole('table')).getByRole('button', { name: /첫날 수익률/ }));
     expect(names()).toEqual(['올해가', '올해나']);
   });
+
+  it('shows the band position mix of the shown listings as a stacked bar', () => {
+    const B = (id: string, p: number) => L(id, '2026-04-01', { offer: { finalPrice: p, priceBandLow: 10000, priceBandHigh: 12000, underwriters: ['미래에셋증권'] } });
+    render(<ListingsBoard records={[B('상1', 12000), B('상2', 12000), B('초과', 13000), B('하단미만', 9000)]} today={T} asOf={T} />);
+    const box = screen.getByTestId('band-mix');
+    expect(box.textContent).toContain('상단 이상 75%');   // 4곳 중 상단 2 + 상단 초과 1
+    expect(box.textContent).toContain('하단 이하 25%');
+    expect(box.querySelector('[data-seg="상단"]')).not.toBeNull();
+    expect(within(box).getByTestId('stack-caption').textContent).toBe('상단 초과 1 · 상단 2 · 하단 미만 1');
+  });
+
+  it('band position cell shows a small gauge with the matching step lit', () => {
+    const B = (id: string, p: number) => L(id, '2026-04-01', { offer: { finalPrice: p, priceBandLow: 10000, priceBandHigh: 12000, underwriters: ['미래에셋증권'] } });
+    render(<ListingsBoard records={[B('상1', 12000)]} today={T} asOf={T} />);
+    const g = screen.getByTestId('band-gauge');
+    expect(g.getAttribute('data-pos')).toBe('top');
+    expect(g.querySelectorAll('i')).toHaveLength(5);
+    expect(g.textContent).toContain('상단');
+  });
 });

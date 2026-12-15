@@ -41,3 +41,23 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .table thead th { position: sticky; top: var(--stick); z-index: 2; background: #fff; box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
+
+/* 밴드 위치 구성비 (상장통계 시안의 확정가 위치 막대) */
+.mix { padding: 20px 0 22px; border-bottom: 1px solid var(--g200); }
+.mixHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+.mixHead span { font-size: 14px; color: var(--g600); font-weight: 500; }
+.mixHead small { margin-left: 6px; color: var(--g400); font-weight: 500; }
+.mixHead b { font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.mixHead em { font-style: normal; }
+
+/* 표 안 밴드 위치 막대: 5칸 중 해당 칸만 색 (구성비 막대와 같은 색) */
+.gauge { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.steps { display: inline-flex; gap: 2px; }
+.steps i { width: 9px; height: 8px; border-radius: 2px; background: var(--g100); }
+.steps i[data-on="above"] { background: #c8283e; }
+.steps i[data-on="top"] { background: #ec8a95; }
+.steps i[data-on="within"] { background: var(--g400); }
+.steps i[data-on="bottom"] { background: #9cc3f7; }
+.steps i[data-on="below"] { background: #3182f6; }
+.gauge em { font-style: normal; font-size: 13px; color: var(--g700); }
+.mix > span > span:first-child { height: 14px; border-radius: 4px; }

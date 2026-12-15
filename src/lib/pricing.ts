@@ -26,11 +26,10 @@ export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): Qu
   }
   return [...by.keys()].sort().reverse().slice(0, n).map(quarter => {
     const rs = by.get(quarter)!;
-    const band = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
+    const band = bandMix(rs);
     const firstDay = { down: 0, to50: 0, to100: 0, over100: 0 };
     for (const r of rs) {
       const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
-      if (p != null && lo != null && hi != null) band[p > hi ? 'above' : p === hi ? 'top' : p > lo ? 'within' : p === lo ? 'bottom' : 'below']++;
       if (p && r.prices.firstDayClose) {
         const x = r.prices.firstDayClose / p - 1;
         firstDay[x < 0 ? 'down' : x < 0.5 ? 'to50' : x < 1 ? 'to100' : 'over100']++;
@@ -39,4 +38,15 @@ export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): Qu
     const comps = rs.map(r => r.results.institutionalCompetition).filter((x): x is number => x != null);
     return { quarter, listed: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band, medianComp: median(comps), compCount: comps.length, firstDay };
   });
+}
+
+export type BandMix = { above: number; top: number; within: number; bottom: number; below: number };
+/** 확정공모가의 밴드 위치별 건수. 밴드나 확정가가 없는 회사는 세지 않는다 */
+export function bandMix(rs: IpoRecord[]): BandMix {
+  const band: BandMix = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
+  for (const r of rs) {
+    const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
+    if (p != null && lo != null && hi != null) band[p > hi ? 'above' : p === hi ? 'top' : p > lo ? 'within' : p === lo ? 'bottom' : 'below']++;
+  }
+  return band;
 }

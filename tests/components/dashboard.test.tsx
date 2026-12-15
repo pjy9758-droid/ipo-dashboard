@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import type { Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
 
-afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
+// 브라우저의 실제 날짜가 지나도 결과가 같도록 시계를 TODAY(KST 정오)에 고정
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); });
+afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); vi.useRealTimers(); });
 
 const okMeta: Meta = { updatedAt: '2026-12-14T22:00:00.000Z', sources: { kind: { ok: true, count: 3 }, dart: { ok: true, count: 1 } } };
 const records = [
@@ -197,7 +199,7 @@ describe('Dashboard', () => {
     expect(pill('승인사').getAttribute('data-tone')).toBe('green');
     expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
     expect(pill('철회사').getAttribute('data-tone')).toBe('gray');
-    expect(pill('승인사').textContent).toContain('11.20');
+    expect(pill('승인사').querySelector('small')!.textContent).toBe('11.20'); // 날짜는 배지 아래 줄로 (칸 넘침 방지)
     expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
   });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {

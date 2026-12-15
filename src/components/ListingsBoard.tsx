@@ -2,9 +2,11 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
+import { StackBar } from './StackBar';
+import { bandMix } from '@/lib/pricing';
 import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages } from '@/lib/listings';
 import { leadBrokers } from '@/lib/brokers';
-import { MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
 import s from './listings.module.css';
 
 const FIRST_YEAR = 2016;
@@ -30,6 +32,9 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
+  const mix = bandMix(rows);
+  const mixN = mix.above + mix.top + mix.within + mix.bottom + mix.below;
+  const share = (x: number) => `${Math.round((x / mixN) * 100)}%`;
   const total = rows.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0);
   const toggle = <T,>(list: T[], v: T, set: (x: T[]) => void) => set(list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
   const fmt = (k: string) => COLUMNS.find(c => c.key === k)!;
@@ -75,6 +80,19 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         <div><span>확약 비율 평균</span><b>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</b></div>
       </div>
 
+      {mixN > 0 && (
+        <div className={s.mix} data-testid="band-mix">
+          <div className={s.mixHead}>
+            <span>밴드 위치 <small>확정공모가 기준 {mixN}곳</small></span>
+            <b><em className={s.up}>상단 이상 {share(mix.above + mix.top)}</em> · <em className={s.down}>하단 이하 {share(mix.bottom + mix.below)}</em></b>
+          </div>
+          <StackBar parts={[
+            { label: '상단 초과', value: mix.above, tone: 'up2' }, { label: '상단', value: mix.top, tone: 'up1' },
+            { label: '밴드 내', value: mix.within, tone: 'mid' }, { label: '하단', value: mix.bottom, tone: 'down1' },
+            { label: '하단 미만', value: mix.below, tone: 'down2' }]} />
+        </div>
+      )}
+
       {rows.length === 0 ? <p className={s.empty}>조건에 맞는 상장 없음</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
@@ -98,7 +116,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
                   <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link></td>
                   {shown.map(c => {
                     const v = fmt(c.key).value(r);
-                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.format(r)}</td>;
+                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.format(r)}</td>;
                   })}
                 </tr>
               ))}
@@ -112,3 +130,21 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
 }
 
 function tone(x: number | undefined, s: Record<string, string>) { return x == null ? '' : x > 0 ? s.up : x < 0 ? s.down : ''; }
+
+const STEPS = [
+  { pos: 'above', label: '상단 초과' }, { pos: 'top', label: '상단' }, { pos: 'within', label: '밴드 내' },
+  { pos: 'bottom', label: '하단' }, { pos: 'below', label: '하단 미만' },
+] as const;
+
+/** 밴드 위치 한 칸짜리 가로 막대: 왼쪽(상단 초과)부터 오른쪽(하단 미만)까지 5칸 중 해당 칸만 색칠 */
+function BandGauge({ r }: { r: IpoRecord }) {
+  const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
+  if (p == null || lo == null || hi == null) return <>{DASH}</>;
+  const pos = p > hi ? 'above' : p === hi ? 'top' : p > lo ? 'within' : p === lo ? 'bottom' : 'below';
+  return (
+    <span className={s.gauge} data-testid="band-gauge" data-pos={pos}>
+      <span className={s.steps} aria-hidden>{STEPS.map(x => <i key={x.pos} data-on={x.pos === pos ? pos : undefined} />)}</span>
+      <em>{STEPS.find(x => x.pos === pos)!.label}</em>
+    </span>
+  );
+}

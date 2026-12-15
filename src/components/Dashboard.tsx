@@ -268,7 +268,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band"><b className={s.bandTxt}>{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? `${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : DASH}</b><span>{r.offer.priceBandLow != null ? '원' : ' '}</span></div>
                   : <ReturnCell r={r} />}
-                <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>{STAGE_LABEL[st]}{when}</span>
+                <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>{STAGE_LABEL[st]}{when && <small>{when.trim()}</small>}</span>
               </Link>
             </li>
           );
