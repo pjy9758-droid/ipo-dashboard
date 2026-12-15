@@ -175,7 +175,7 @@ const TABS: { key: string; label: string; hint?: string; stages: Stage[]; period
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
   { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
-  { key: 'result', label: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
+  { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
   { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
@@ -209,6 +209,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
       return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
   ];
   const fs = focus?.stage;
+  const rv = !fs && (tab === 'review' || tab === 'result');
   const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
@@ -226,7 +227,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span><span className={`${s.r} ${s.retailCol}`}>{rv ? '최대주주' : '일반경쟁률'}</span><span className={s.r}>공모가</span><span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -246,12 +247,20 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), trackLabel(r)].filter(Boolean).join(' · ')}</span></div>
                 <div className={s.col} data-testid="fin">{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}<b>{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
-                <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
+                {rv ? <>
+                  <div className={`${s.col} ${s.wide}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b><span> </span></div>
+                  <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
+                    <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
+                  <div className={`${s.col} ${s.retailCol}`} data-testid="holder"><b className={s.clip} title={r.profile?.largestHolder}>{r.profile?.largestHolder ?? DASH}</b>
+                    <span>{r.profile?.largestHolderPct != null ? fmtPct(r.profile.largestHolderPct / 100, 1) : ' '}</span></div>
+                </> : <>
+                  <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
-                <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
+                  <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
-                <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
+                  <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
                   <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>
+                </>}
                 <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : (tab === 'review' || tab === 'result') && r.offer.priceBandHigh == null ? '신고서 전' : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>
                 {(tab === 'review' || tab === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>

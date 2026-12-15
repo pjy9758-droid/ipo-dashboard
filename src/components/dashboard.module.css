@@ -177,3 +177,4 @@
 .heroNow a { font-size: 15px; font-weight: 700; color: var(--g900); background: var(--g100); border-radius: 8px; padding: 6px 12px; }
 .heroNow a:hover { background: var(--g200); }
 .heroNow a small { font-size: 12.5px; font-weight: 500; color: var(--g500); margin-left: 6px; }
+.col b.clip { display: inline-block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; font-size: 14px; }

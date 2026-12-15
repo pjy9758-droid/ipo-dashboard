@@ -95,7 +95,7 @@ describe('Dashboard', () => {
     expect(screen.getByText('대기사')).toBeTruthy();
     expect(screen.queryByText('철회사')).toBeNull();
     expect(screen.queryByText('승인사')).toBeNull();
-    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ }));
     expect(screen.getByText('승인사')).toBeTruthy();
     expect(screen.getByText('철회사')).toBeTruthy();
     expect(screen.queryByText('대기사')).toBeNull();
@@ -106,7 +106,7 @@ describe('Dashboard', () => {
     const rs = [rec({ id: 'x1', name: '해넘이승인', dates: { preReviewFiled: '2025-11-20', reviewResult: '2026-02-10' }, reviewOutcome: 'approved' }),
       rec({ id: 'x2', name: '작년승인', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-09-01' }, reviewOutcome: 'approved' })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ }));
     expect(screen.getByText('해넘이승인')).toBeTruthy();
     expect(screen.queryByText('작년승인')).toBeNull();
   });
@@ -120,6 +120,24 @@ describe('Dashboard', () => {
     expect(screen.getByText('해넘이상장')).toBeTruthy();
     expect(screen.getByText('올해상장')).toBeTruthy();
     expect(screen.queryByText('작년상장')).toBeNull();
+  });
+  it('review tabs show 업종, 공모 예정 and 최대주주 instead of offering columns', () => {
+    const r = rec({ id: 'pv', name: '심사사', dates: { preReviewFiled: '2026-12-01' },
+      financials: { industry: '소프트웨어 개발 및 공급업', revenue: 27015 },
+      profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000 } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
+    const head = screen.getByText('회사').parentElement!.textContent!;
+    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).toContain('최대주주');
+    expect(head).not.toContain('기관경쟁률');
+    const row = listRow('심사사');
+    expect(row.querySelector('[data-testid="industry"]')!.textContent).toContain('소프트웨어 개발 및 공급업');
+    expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('880만주상장예정의 25.0%');
+    expect(row.querySelector('[data-testid="holder"]')!.textContent).toBe('전화성42.0%');
+  });
+  it('the results tab is called 심사 결과', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
   });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
@@ -153,7 +171,7 @@ describe('Dashboard', () => {
       rec({ id: 'rj', name: '미승인사', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-11-10' }, reviewOutcome: 'rejected' }),
       rec({ id: 'wd', name: '철회사', dates: { preReviewFiled: '2026-04-01', reviewResult: '2026-11-01' }, reviewOutcome: 'withdrawn' })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ }));
     const pill = (n: string) => listRow(n).querySelector('[data-testid="stage"]')!;
     expect(pill('승인사').getAttribute('data-tone')).toBe('green');
     expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
