@@ -10,23 +10,28 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART filings of recent offerings that were not matched
+      - name: Full DART documents for 범한메카텍 and 엠디에스코리아
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/dart-recent && cd out/dart-recent
+          mkdir -p out/full && cd out/full
           B=https://opendart.fss.or.kr/api
-          for W in "20260901 20261029" "20261030 20261215"; do set -- $W
-            for P in 1 2 3 4 5; do
-              curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=$1&end_de=$2&pblntf_ty=C&page_no=$P&page_count=100" -o list-$1-$P.json; sleep 1
-            done
-          done
-          python3 - <<'PY'
+          for P in 1 2 3; do curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=20261101&end_de=20261215&pblntf_ty=C&page_no=$P&page_count=100" -o list-$P.json; sleep 1; done
+          python3 - <<'PY' > targets.txt
           import json,glob
           rows=[r for f in sorted(glob.glob('list-*.json')) for r in json.load(open(f)).get('list',[])]
-          print('rows',len(rows))
           for r in rows:
-              if any(k in r['corp_name'] for k in ['이노보','다비오','인터엑스','데스틴','피지티']): print(r['rcept_dt'],r['corp_name'],r['corp_cls'],r['report_nm'],r['rcept_no'])
+              if r['corp_name'] in ('범한메카텍','엠디에스코리아'): print(r['rcept_no'], r['corp_code'], r['corp_name'], r['report_nm'].replace(' ',''))
           PY
+          cat targets.txt
+          while read R C N T; do
+            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.zip; sleep 1
+            mkdir -p $R && (cd $R && unzip -oq ../$R.zip || echo "$R not zip") && rm -f $R.zip
+            ls -la $R
+          done < targets.txt
+          C=$(awk '$3=="범한메카텍"{print $2; exit}' targets.txt)
+          curl -s "$B/estkRs.json?crtfc_key=$DART_API_KEY&corp_code=$C&bgn_de=20261101&end_de=20261215" -o estk-bumhan.json
+          curl -s -A "Mozilla/5.0" "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000186" -o kind-detail-bumhan.html
+          rm -f list-*.json
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
