@@ -227,7 +227,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span><span className={`${s.r} ${s.retailCol}`}>{rv ? '최대주주' : '일반경쟁률'}</span><span className={s.r}>공모가</span><span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span><span className={`${s.r} ${s.retailCol}`}>{rv ? '최대주주' : '일반경쟁률'}</span><span className={s.r}>공모가</span><span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -244,8 +244,9 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
             <li key={r.id}>
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), trackLabel(r)].filter(Boolean).join(' · ')}</span></div>
-                <div className={s.col} data-testid="fin">{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}<b>{fmtMil(fin?.revenue)}</b>
+                <div className={s.nm}><b title={r.name}>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></div>
+                <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : '증권신고서 제출 후 확인'}><em>{trackLabel(r) ?? DASH}</em></div>
+                <div className={s.col} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {rv ? <>
                   <div className={`${s.col} ${s.wide}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b><span> </span></div>

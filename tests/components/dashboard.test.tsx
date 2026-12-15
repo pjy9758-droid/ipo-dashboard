@@ -145,6 +145,17 @@ describe('Dashboard', () => {
     expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 진행', '상장']);
     expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
+  it('home list has a 트랙 column in every tab', () => {
+    const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
+      rec({ id: 't2', name: '스팩사', listingType: 'spac', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } }),
+      rec({ id: 't3', name: '모름사', dates: { preReviewFiled: '2026-12-01' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(screen.getByText('회사').parentElement!.textContent).toContain('트랙');
+    expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
+    expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
+    fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
+    expect(listRow('모름사').querySelector('[data-testid="track"]')!.textContent).toBe('—');
+  });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);

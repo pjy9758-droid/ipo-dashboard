@@ -31,38 +31,42 @@
 .month { font: inherit; font-size: 14px; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; }
 .tilde { color: var(--g500); }
 
-.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; padding: 40px 0 96px; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; padding: 40px 0 96px; }
 .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--g200); }
 .tabs button { font: inherit; background: none; border: 0; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--g500); padding: 0 0 12px; letter-spacing: -.02em; }
 .tabs button small { font-size: 13px; font-weight: 600; color: var(--g400); margin-left: 2px; }
 .tabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
 
 /* 칸 수가 탭·화면 폭에 따라 달라서 열을 자동으로 만든다. 숫자 칸은 줄바꿈 없이 내용 폭 이상, 남는 폭은 나눠 갖는다 */
-.listhead, .row { display: grid; grid-template-columns: 24px minmax(120px, 1.4fr); grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr); gap: 12px; align-items: center; }
+.listhead, .row { display: grid; grid-template-columns: 22px minmax(140px, 1.5fr) 72px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: center; }
+/* 모든 줄이 같은 칸 폭을 쓰도록 남는 폭을 똑같이 나눈다. 넘치는 글자는 말줄임 */
+.row > div, .listhead > span { min-width: 0; }
+.col b, .col span { overflow: hidden; text-overflow: ellipsis; }
+.col b { display: block; }
 .listhead > *, .col b, .col span { white-space: nowrap; }
-.fy { font-size: 12px; font-weight: 500; color: var(--g400); margin-right: 2px; }
+.fy { font-size: 11.5px; font-weight: 500; color: var(--g400); margin-right: 2px; }
 .up { color: var(--up); }
 .down { color: var(--down); }
-@media (max-width: 1340px) {
+@media (max-width: 1400px) {
   .wide { display: none !important; }
 }
 /* 옆 칸이 있는 좁은 폭: 실적·일반경쟁률도 숨긴다 (div 순서: 회사, 실적, …) */
-@media (min-width: 961px) and (max-width: 1180px) {
+@media (min-width: 961px) and (max-width: 1240px) {
   .retailCol { display: none !important; }
-  .listhead > :nth-child(3), .row > div:nth-of-type(2) { display: none; }
+  .listhead > :nth-child(4), .row > div:nth-of-type(3) { display: none; }
 }
 .listhead { padding: 14px 8px 6px; font-size: 13px; color: var(--g500); }
 .r { text-align: right; }
 .list { list-style: none; }
-.row { padding: 16px 8px; border-radius: 12px; }
+.row { padding: 16px 8px; border-bottom: 1px solid var(--g100); }
 .row:hover { background: var(--g50); }
 .rank { font-size: 15px; font-weight: 600; color: var(--accent); }
 .nm { min-width: 0; }
-.nm b { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+.nm b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
 .nm span { display: block; font-size: 13px; color: var(--g500); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .col { text-align: right; }
-.col b { font-size: 16px; font-weight: 600; }
-.col b.bandTxt { font-size: 14px; white-space: nowrap; letter-spacing: -.02em; }
+.col b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.col b.bandTxt { font-size: 13px; white-space: nowrap; letter-spacing: -.035em; }
 .col span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
 .pill { justify-self: end; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; }
 .pAccent { background: var(--accent-weak); color: var(--accent); }
@@ -108,9 +112,9 @@
   .hero h1 { font-size: 30px; }
   .flow { grid-template-columns: repeat(3, 1fr); }
   .main { grid-template-columns: 1fr; }
-  .listhead, .row { grid-template-columns: 20px minmax(0, 1fr); grid-auto-columns: max-content; gap: 10px; }
+  .listhead, .row { grid-template-columns: 20px minmax(0, 1fr); grid-auto-columns: 84px; gap: 8px; }
   /* 좁은 화면: 실적·공모가 열을 숨긴다 (div 순서: 회사, 실적, 경쟁률, 공모가) */
-  .listhead > :nth-child(3), .listhead > :nth-child(7), .row > div:nth-of-type(2), .row > div:nth-of-type(6) { display: none; }
+  .listhead > :nth-child(4), .listhead > :nth-child(8), .row > div:nth-of-type(3), .row > div:nth-of-type(7), .trackCol { display: none !important; }
   .retailCol { display: none !important; }
 }
 
@@ -177,4 +181,7 @@
 .heroNow a { font-size: 15px; font-weight: 700; color: var(--g900); background: var(--g100); border-radius: 8px; padding: 6px 12px; }
 .heroNow a:hover { background: var(--g200); }
 .heroNow a small { font-size: 12.5px; font-weight: 500; color: var(--g500); margin-left: 6px; }
-.col b.clip { display: inline-block; max-width: 150px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; font-size: 14px; }
+.col b.clip { font-size: 14px; }
+/* 트랙 칸: 회사명 바로 옆, 작은 글씨 */
+.trackCol { text-align: left !important; }
+.trackCol em { font-style: normal; font-size: 13px; font-weight: 600; color: var(--g600, #4e5968); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
