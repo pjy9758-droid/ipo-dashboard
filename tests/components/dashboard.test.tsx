@@ -139,6 +139,12 @@ describe('Dashboard', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
   });
+  it('tab order is 예비심사 중, 심사 결과, 공모 진행, 상장 and 공모 진행 opens first', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 진행', '상장']);
+    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+  });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
