@@ -25,6 +25,16 @@ function deps(over: Partial<CollectDeps> = {}, prev: RawData | null = null) {
 }
 
 describe('runCollect', () => {
+  it('also lets DART match listed companies missing from the KIND offering list, around 45 days before listing', async () => {
+    let got: { name: string; registrationFiled: string }[] = [];
+    const { d } = deps();
+    d.fetch.kindOfferings = async () => [{ name: '가나다', registrationFiled: '2026-10-01', listing: '2026-11-10', underwriters: [] } as never];
+    d.fetch.kindPrices = async () => [{ name: '가나다', listing: '2026-11-10' }, { name: '라마바', listing: '2026-11-30' }] as never;
+    d.fetch.dart = async (_f, _t, _p, kind) => { got = kind; return { offerings: [], results: [] }; };
+    await runCollect(d);
+    expect(got).not.toContainEqual({ name: '가나다', registrationFiled: '2026-09-26' });
+    expect(got).toContainEqual({ name: '라마바', registrationFiled: '2026-10-16' });
+  });
   it('gives DART the KIND offerings so it can pick out IPO filings', async () => {
     let got: { name: string; registrationFiled: string }[] | undefined;
     const ko = { name: '가나다', registrationFiled: '2026-11-01', underwriters: [] };

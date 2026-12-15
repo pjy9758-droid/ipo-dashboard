@@ -1,6 +1,7 @@
 import type { IpoRecord, Meta } from '../src/lib/types';
 import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
+import { normalizeName } from './normalize';
 import { validateRecords } from './validate';
 import type { EugeneHolding } from '../src/lib/eugene';
 import type { NewsItem } from './sources/news';
@@ -89,7 +90,14 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       await inWindows(deps.from, today, deps.fetch.kindPrices),
     ];
     // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
-    const dart = await deps.fetch.dart(deps.from, today, prev, [...prev.offerings, ...offerings]);
+    // KIND 공모기업 목록에 빠진 상장사(예: 2016년 녹십자랩셀)는 상장일 45일 전을 신고서 제출일로 보고 맞춰 본다
+    const kindOffers = [...prev.offerings, ...offerings];
+    const offered = new Set(kindOffers.map(o => normalizeName(o.name)));
+    const listedOnly = [...prev.prices, ...prices]
+      .filter(p => !offered.has(normalizeName(p.name)))
+      .map(p => ({ name: p.name, registrationFiled: addDays(p.listing, -45) }));
+    const dart = await deps.fetch.dart(deps.from, today, prev,
+      [...kindOffers, ...[...new Map(listedOnly.map(x => [x.name + x.registrationFiled, x])).values()]]);
     const raw: RawData = {
       preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
       offerings: replaceWindow(prev.offerings, offerings, deps.from, x => x.registrationFiled),
