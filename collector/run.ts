@@ -2,6 +2,7 @@ import type { IpoRecord, Meta } from '../src/lib/types';
 import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
 import { validateRecords } from './validate';
+import type { EugeneHolding } from '../src/lib/eugene';
 import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult } from './sources/types';
 
 /** 출처별로 파싱한 행 전체. data/raw.json 에 보관해 매 수집 때 최근 구간만 다시 받는다 */
@@ -17,9 +18,11 @@ export interface CollectDeps {
     kindPrices(from: string, to: string): Promise<KindPriceResult[]>;
     dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
       kindOfferings: { name: string; registrationFiled: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
+    /** 유진 물량. 없거나 실패하면 data/eugene.json 은 그대로 둔다 */
+    eugene?(records: IpoRecord[], raw: RawData, today: string): Promise<EugeneHolding[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[] }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -83,7 +86,10 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
           + raw.results.filter(x => x.filed >= deps.from).length },
       },
     };
-    deps.write({ ipo: records, meta, unmatched, raw });
+    let eugene: EugeneHolding[] | undefined;
+    try { eugene = await deps.fetch.eugene?.(records, raw, today); }
+    catch (e) { console.error(`eugene holdings skipped: ${(e as Error).message}`); }
+    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}) });
     return 0;
   } catch (e) {
     console.error(`collect failed: ${(e as Error).message}`);
@@ -95,7 +101,8 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices } from './sources/kind';
-import { fetchDartData } from './sources/dart';
+import { fetchDartData, fetchDocument } from './sources/dart';
+import { collectEugene } from './eugene';
 
 export function fileDeps(from: string): CollectDeps {
   const key = process.env.DART_API_KEY;
@@ -107,9 +114,11 @@ export function fileDeps(from: string): CollectDeps {
       // 공모가 대비 주가는 상장일 기준이라 신고서보다 늦다. 구간 시작을 그대로 쓴다
       kindPrices: fetchKindPrices,
       dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
+      eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw }) => {
+    write: ({ ipo, meta, unmatched, raw, eugene }) => {
+      if (eugene) writeFileSync('data/eugene.json', json(eugene));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));
       writeFileSync('data/ipo.json', json(ipo));

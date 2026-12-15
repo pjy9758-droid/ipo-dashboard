@@ -179,7 +179,7 @@ export async function fetchDartList(from: string, to: string, key: string): Prom
 }
 
 /** 공시 원문. DART가 zip 대신 오류 응답을 주거나 압축이 깨졌으면 undefined (그 문서의 항목만 비운다) */
-async function fetchDocument(rceptNo: string, key: string): Promise<string | undefined> {
+export async function fetchDocument(rceptNo: string, key: string): Promise<string | undefined> {
   const bytes = await fetchBytes(`${DART}/document.xml?crtfc_key=${key}&rcept_no=${rceptNo}`, { minIntervalMs: 300 });
   try {
     const files = unzipSync(bytes);

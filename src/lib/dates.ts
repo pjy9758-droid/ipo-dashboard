@@ -33,3 +33,12 @@ export function addDays(d: string, n: number): string {
   t.setUTCDate(t.getUTCDate() + n);
   return t.toISOString().slice(0, 10);
 }
+
+/** YYYY-MM-DD 에 n개월을 더한다. 그 달에 같은 날이 없으면 말일 (8/31 + 6개월 → 2/28) */
+export function addMonths(d: string, n: number): string {
+  const [y, m, day] = d.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + n, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  t.setUTCDate(Math.min(day, last));
+  return t.toISOString().slice(0, 10);
+}

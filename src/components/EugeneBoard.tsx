@@ -1,0 +1,59 @@
+import { HOLDING_LABEL, visibleHoldings, type EugeneHolding } from '@/lib/eugene';
+import { daysBetween } from '@/lib/dates';
+import s from './eugene.module.css';
+
+const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
+const won = (x?: number) => (x === undefined ? '–' : `${(x / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`);
+
+function When({ h, today }: { h: EugeneHolding; today: string }) {
+  if (!h.sellableFrom) return <td data-testid="when" className={s.when}><span className={s.wait}>상장 전</span></td>;
+  const d = daysBetween(today, h.sellableFrom);
+  return (
+    <td data-testid="when" className={s.when}>
+      <b>{h.sellableFrom}</b>
+      {d > 0 ? <span className={d <= 30 ? s.soon : s.wait}>D-{d}</span> : <span className={s.open}>{h.kind === 'warrant' ? '행사 가능' : '매도 가능'}</span>}
+    </td>
+  );
+}
+
+/** 유진투자증권 보유 물량과 매도(행사) 가능일 */
+export function EugeneBoard({ holdings, today, asOf }: { holdings: EugeneHolding[]; today: string; asOf: string }) {
+  const rows = visibleHoldings(holdings, today);
+  const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
+  return (
+    <main className={s.wrap}>
+      <header className={s.head}>
+        <h1>유진 물량</h1>
+        <p>유진투자증권이 주관한 공모에서 받은 물량과 팔 수 있는 날 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
+      </header>
+      {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안에 유진투자증권이 주관한 공모의 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
+        <div className={s.scroll}>
+          <table className={s.table}>
+            <thead><tr><th>매도 가능일</th><th>회사</th><th>구분</th><th>수량(주)</th><th>주당 가격</th><th>금액</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
+            <tbody>
+              {rows.map((h, i) => (
+                <tr key={`${h.recordId}-${h.kind}-${i}`} data-testid="holding">
+                  <When h={h} today={today} />
+                  <td data-testid="company" className={s.company}>{h.company}</td>
+                  <td><span className={`${s.kind} ${s[h.kind]}`}>{HOLDING_LABEL[h.kind]}</span></td>
+                  <td className={s.num}>{num(h.shares)}</td>
+                  <td className={s.num}>{h.pricePerShare ? `${num(h.pricePerShare)}원` : '–'}</td>
+                  <td className={s.num}>{won(h.amountKrw ?? (h.pricePerShare ? h.pricePerShare * h.shares : undefined))}</td>
+                  <td>{h.listing ?? '–'}</td>
+                  <td className={s.memo}>{[h.until ? `${h.until}까지 행사` : '', h.note ?? ''].filter(Boolean).join(' · ') || '–'}</td>
+                  <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className={s.note}>
+        매도 가능일 = 상장일 + 공시에 적힌 보유 기간입니다. 의무인수분은 「코스닥시장 상장규정」, 1% 의무취득분은 「증권 인수업무 등에 관한 규정」 제9조제14항(상장일부터 6개월 이상),
+        신주인수권은 공시의 행사 가능 기간을 따릅니다. 실권주 인수분은 보유 의무가 없어 상장일부터 팔 수 있습니다.
+        증권발행실적보고서에 실권주 인수로 의무인수 신주를 발행하지 않았다고 적힌 경우 그 물량은 빼고 보여 드립니다.
+        아직 못 판 물량과 최근 1년 안에 풀린 물량, 행사 기간이 남은 신주인수권만 보입니다.
+      </p>
+    </main>
+  );
+}

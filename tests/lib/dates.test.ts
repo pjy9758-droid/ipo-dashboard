@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { todayKst, toKstDate, daysBetween, normalizeDate } from '@/lib/dates';
+import { todayKst, toKstDate, daysBetween, normalizeDate , addMonths } from '@/lib/dates';
 
 describe('todayKst', () => {
   it('rolls over to the next day after 15:00 UTC', () => {
@@ -40,4 +40,9 @@ describe('addDays', () => {
   it('crosses month and year', () => expect(addDays('2025-12-31', 1)).toBe('2026-01-01'));
   it('handles leap day', () => expect(addDays('2024-02-28', 1)).toBe('2024-02-29'));
   it('negative', () => expect(addDays('2026-03-01', -1)).toBe('2026-02-28'));
+});
+
+describe('addMonths', () => {
+  it('same day of the month', () => expect(addMonths('2026-11-30', 6)).toBe('2027-05-30'));
+  it('clamps to the last day of a shorter month', () => expect(addMonths('2026-08-31', 6)).toBe('2027-02-28'));
 });
