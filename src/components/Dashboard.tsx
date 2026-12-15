@@ -74,7 +74,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
           <h1>{head.parts.map((p, i) => (/\d곳$|^(수요예측|청약|상장)$/.test(p) ? <em key={i}>{p}</em> : <span key={i}>{p}</span>))}</h1>
           <p>
             <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>예비심사 대기 {counts.pre_review}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>이번 달 미승인·철회 {thisMonthOut}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'review' })}>이번 달 미승인·철회 {thisMonthOut}곳</button> ·{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'listed' })}>올해 상장 {yearListed}곳</button>
           </p>
         </section>
@@ -159,11 +159,12 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
   );
 }
 
-const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+/** periodStages: 기간 필터 안에서만 보이는 단계 (예비심사 탭의 미승인·철회) */
+const TABS: { key: string; label: string; stages: Stage[]; periodStages?: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
   { key: 'now', label: '지금 진행 중', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
-  { key: 'review', label: '예비심사', live: true, stages: ['pre_review', 'approved'], sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
-  { key: 'result', label: '미승인·철회', stages: ['rejected', 'withdrawn'], sort: r => r.dates.reviewResult ?? '' },
+  { key: 'review', label: '예비심사', live: true, stages: ['pre_review', 'approved'], periodStages: ['rejected', 'withdrawn'],
+    sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
   { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
 ];
 
@@ -189,8 +190,12 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
   const [limit, setLimit] = useState(20);
   const t = TABS.find(x => x.key === tab)!;
   const src = (x: typeof t) => (x.live ? live : periodRows);
+  const rowsOf = (x: typeof t) => [
+    ...src(x).filter(r => x.stages.includes(currentStage(r, today))),
+    ...(x.periodStages ? periodRows.filter(r => x.periodStages!.includes(currentStage(r, today))) : []),
+  ];
   const fs = focus?.stage;
-  const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : src(t).filter(r => t.stages.includes(currentStage(r, today))))
+  const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
@@ -203,7 +208,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
           <button key={x.key} role="tab" aria-selected={!fs && x.key === tab} className={!fs && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
-            {x.label} <small>{src(x).filter(r => x.stages.includes(currentStage(r, today))).length}</small>
+            {x.label} <small>{rowsOf(x).length}</small>
           </button>
         ))}
       </div>
@@ -223,7 +228,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
                 <span className={s.rank}>{i + 1}</span>
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
                 <div className={s.col} data-testid="fin"><b>{fmtMil(fin?.revenue)}</b>
-                  <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
+                  <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}{fin?.year ? ` · ${String(fin.year).slice(2)}년` : ''}</span></div>
                 <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>

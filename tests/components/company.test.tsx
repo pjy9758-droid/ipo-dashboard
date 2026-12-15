@@ -41,6 +41,10 @@ describe('CompanyDetail', () => {
     expect(screen.getByText(/2027-02-10 기준/)).toBeTruthy();
     expect(screen.getByTestId('price-month1').textContent).toContain('+50.0%');
   });
+  it('최근 실적 heading names the (estimated) fiscal year', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    expect(screen.getByRole('heading', { name: /최근 실적 \(\d{4}년\)/ })).toBeTruthy();
+  });
   it('shows the latest financials from the pre-review filing', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     const f = screen.getByTestId('financials');

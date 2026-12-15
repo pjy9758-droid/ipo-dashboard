@@ -96,7 +96,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
               <dt>대표 전화</dt><dd>{p?.phone ?? DASH}</dd>
               <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>
             </dl>
-            <h2 className={s.h2gap}>최근 실적 <small className={s.unit}>청구 때 제출, 최근 사업연도</small></h2>
+            <h2 className={s.h2gap}>최근 실적{r.dates.preReviewFiled ? ` (${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년)` : ''} <small className={s.unit}>청구 때 제출한 최근 사업연도. 연도는 청구한 해의 전년도로 추정</small></h2>
             <dl className={s.dl} data-testid="financials">
               <dt>매출액</dt><dd>{fmtMil(r.financials?.revenue)}</dd>
               <dt>법인세차감전이익</dt><dd className={signCls(r.financials?.pretaxIncome)}>{fmtMil(r.financials?.pretaxIncome)}</dd>

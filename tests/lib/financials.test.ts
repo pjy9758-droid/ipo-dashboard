@@ -15,3 +15,15 @@ describe('latestFinancials', () => {
     expect(latestFinancials(rec({}))).toBeUndefined();
   });
 });
+
+describe('latestFinancials year', () => {
+  it('KIND figures: the fiscal year before the filing year, marked estimated', () => {
+    const f = latestFinancials(rec({ dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 5, netIncome: -2 } }));
+    expect(f).toMatchObject({ year: 2025, estimated: true });
+  });
+  it('DART figures carry their own year, not estimated', () => {
+    const f = latestFinancials(rec({ statements: [{ year: 2024, revenue: 10, netIncome: 1 }] }));
+    expect(f).toMatchObject({ year: 2024 });
+    expect(f!.estimated).toBeFalsy();
+  });
+});

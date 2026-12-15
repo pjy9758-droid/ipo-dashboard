@@ -83,6 +83,23 @@ describe('Dashboard', () => {
     expect(row.querySelector('[data-testid="filed"]')!.textContent).toMatch(/10\.16.*청구 후 60일/);
     expect(row.textContent).toContain('신고서 전');
   });
+  it('예비심사 tab also lists 미승인·철회 of the period; no separate tab', () => {
+    const rs = [rec({ id: 'p', name: '대기사', dates: { preReviewFiled: '2026-10-01' } }),
+      rec({ id: 'w', name: '철회사', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-11-01' }, reviewOutcome: 'withdrawn' }),
+      rec({ id: 'old', name: '옛철회', dates: { preReviewFiled: '2019-05-01', reviewResult: '2019-11-01' }, reviewOutcome: 'rejected' })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(screen.queryByRole('tab', { name: /미승인·철회/ })).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    expect(screen.getByText('대기사')).toBeTruthy();
+    expect(screen.getByText('철회사')).toBeTruthy();
+    expect(screen.queryByText('옛철회')).toBeNull();
+  });
+  it('home list shows which fiscal year the figures are', () => {
+    const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    expect(screen.getByText('실적사').closest('a')!.querySelector('[data-testid="fin"]')!.textContent).toContain('25년');
+  });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
