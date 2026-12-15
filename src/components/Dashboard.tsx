@@ -170,14 +170,14 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
   );
 }
 
-/** periodStages: 결과일이 기간 필터 안인 것만 보이는 단계 (승인·미승인·철회 탭) */
-const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+/** periodStages: periodDate(결과일·상장일)가 기간 필터 안인 것만 보이는 단계 */
+const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
   { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
-  { key: 'result', label: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'],
+  { key: 'result', label: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
-  { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
+  { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
 
 /** 공모가 대비 현재 등락률, 아래에 첫날 종가 기준 */
@@ -204,9 +204,9 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
   const src = (x: typeof t) => (x.live ? live : periodRows);
   const rowsOf = (x: typeof t) => [
     ...src(x).filter(r => x.stages.includes(currentStage(r, today))),
-    // 심사 결과는 결과가 나온 날로 기간을 거른다 (작년 청구·올해 승인은 올해에)
-    ...(x.periodStages ? live.filter(r => x.periodStages!.includes(currentStage(r, today))
-      && !!r.dates.reviewResult && r.dates.reviewResult >= period.from && r.dates.reviewResult <= period.to) : []),
+    // 심사 결과·상장은 그 일이 일어난 날로 기간을 거른다 (작년 청구·올해 승인/상장은 올해에)
+    ...(x.periodStages ? live.filter(r => { const d = x.periodDate?.(r);
+      return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
   ];
   const fs = focus?.stage;
   const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))

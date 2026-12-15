@@ -47,7 +47,7 @@ describe('Dashboard', () => {
     const more = [...records, rec({ id: 'f', name: '상장완료', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
       offer: { finalPrice: 10000, amountKrw: 28_000_000_000, shares: 2_800_000 }, prices: { firstDayClose: 23000, latest: 15000 } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     const row = screen.getByText('상장완료').closest('a')!;
     expect(row.querySelector('[data-testid="amount"]')!.textContent).toContain('280억');
     const ret = row.querySelector('[data-testid="return"]')!;
@@ -65,14 +65,14 @@ describe('Dashboard', () => {
     expect(row.querySelector('[data-testid="band"]')!.textContent).toContain('9,500~11,500');
     expect(row.querySelector('[data-testid="return"]')).toBeNull();
     expect(row.textContent).not.toContain('밴드 9,500');   // 공모가 칸 아래에 같은 밴드를 다시 쓰지 않는다
-    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(document.querySelector('[class*=listhead]')!.textContent).toContain('공모가 대비');
   });
   it('home list shows retail competition next to institutional', () => {
     const r = rec({ id: 'x', name: '청약사', dates: { preReviewFiled: '2026-03-01', listing: '2026-12-01' }, offer: { finalPrice: 10000 },
       results: { institutionalCompetition: 800, retailCompetition: 1234.5 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(screen.getByText('일반경쟁률')).toBeTruthy();
     expect(screen.getByTestId('retail').textContent).toContain('1,234.5:1');
   });
@@ -109,6 +109,17 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
     expect(screen.getByText('해넘이승인')).toBeTruthy();
     expect(screen.queryByText('작년승인')).toBeNull();
+  });
+  it('상장 tab lists everything listed in the period, whenever it filed', () => {
+    const rs = [rec({ id: 'l1', name: '해넘이상장', dates: { preReviewFiled: '2025-08-01', registrationFiled: '2025-12-01', listing: '2026-01-20' } }),
+      rec({ id: 'l2', name: '올해상장', dates: { preReviewFiled: '2026-03-01', listing: '2026-07-01' } }),
+      rec({ id: 'l3', name: '작년상장', dates: { preReviewFiled: '2025-01-01', listing: '2025-06-01' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(screen.queryByRole('tab', { name: /최근 상장/ })).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    expect(screen.getByText('해넘이상장')).toBeTruthy();
+    expect(screen.getByText('올해상장')).toBeTruthy();
+    expect(screen.queryByText('작년상장')).toBeNull();
   });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
@@ -192,7 +203,7 @@ describe('Dashboard', () => {
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
     expect(screen.getByLabelText('시작 월')).toHaveProperty('value', '2026-01');
     expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
-    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(screen.queryByText('작년상장')).toBeNull();
   });
   it('clicking a pipeline number lists the companies in that stage', () => {
