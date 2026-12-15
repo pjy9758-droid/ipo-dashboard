@@ -15,7 +15,7 @@ jobs:
       - name: KIND disclosure search for pre-review filings
         run: |
           mkdir -p out/kind-track && cd out/kind-track
-          python3 ../../repo/.github/probe-kind-disc.py 상장예비심사 || true
+          for t in 예비심사 기술성장 기술특례 상장심사 기술평가 상장신청; do echo "TERM $t"; python3 ../../repo/.github/probe-kind-disc.py "$t" 2>&1 | grep -E "^(disc-sub|ROW)" | head -25; cp disc-sub.html "disc-$t.html" 2>/dev/null; done || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
