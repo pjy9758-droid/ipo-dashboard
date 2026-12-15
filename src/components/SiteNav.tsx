@@ -7,7 +7,11 @@ export function SiteNav({ current }: { current: Page }) {
   const broker = current === 'brokers' || current === 'league';
   return (
     <nav className={s.nav}>
-      <Link href="/" className={s.logo}>IPO<b>.</b>현황</Link>
+      <span className={s.brand}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- 정적 내보내기, 작은 고정 이미지 */}
+        <img src="/ipo-dashboard/eugene-symbol.png" alt="유진투자증권" width={22} height={22} className={s.eugene} />
+        <Link href="/" className={s.logo}>IPO<b>.</b>현황</Link>
+      </span>
       <Link href="/" className={current === 'home' ? s.on : ''}>홈</Link>
       <Link href="/calendar/" className={current === 'calendar' ? s.on : ''}>공모 캘린더</Link>
       <Link href="/listings/" className={current === 'listings' ? s.on : ''}>상장 리스트</Link>

@@ -24,3 +24,13 @@ describe('removed pages', () => {
     expect(screen.queryByRole('link', { name: '거래소 조직' })).toBeNull();
   });
 });
+
+describe('brand', () => {
+  it('shows the 유진투자증권 logo left of IPO.현황', () => {
+    render(<SiteNav current="home" />);
+    const img = screen.getByRole('img', { name: '유진투자증권' });
+    expect(img.getAttribute('src')).toMatch(/\/ipo-dashboard\/eugene-symbol\.png$/);
+    const logo = screen.getByRole('link', { name: /IPO.*현황/ });
+    expect(img.compareDocumentPosition(logo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
