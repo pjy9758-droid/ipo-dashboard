@@ -1,8 +1,8 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
-import { applyFilter, pipelineCounts, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
+import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
@@ -46,6 +46,10 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
     setFilter(readFilter(t));
   }, [buildToday]);
   const update = (f: Filter) => { setFilter(f); writeFilter(f, today); };
+  // 숫자를 누르면 아래 목록을 그 단계(또는 탭)로 바꾸고 목록으로 내려간다
+  const [focus, setFocus] = useState<Focus | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const open = (f: Focus) => { setFocus(f); listRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
 
   const rows = useMemo(() => applyFilter(records, filter), [records, filter]);
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
@@ -64,13 +68,17 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
         <section className={s.hero}>
           <LastUpdated meta={meta} />
           <h1>{head.parts.map((p, i) => (/\d곳$|^(수요예측|청약|상장)$/.test(p) ? <em key={i}>{p}</em> : <span key={i}>{p}</span>))}</h1>
-          <p>예비심사 대기 {counts.pre_review}곳 · 이번 달 미승인·철회 {thisMonthOut}곳 · 올해 상장 {yearListed}곳</p>
+          <p>
+            <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>예비심사 대기 {counts.pre_review}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>이번 달 미승인·철회 {thisMonthOut}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'listed' })}>올해 상장 {yearListed}곳</button>
+          </p>
         </section>
-        <Pipeline counts={counts} rows={live} today={today} />
+        <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div>
-            <CompanyList rows={rows} live={live} today={today} />
+            <div ref={listRef}><CompanyList rows={rows} live={live} today={today} focus={focus} setFocus={setFocus} /></div>
             <Trend rows={rows} today={today} />
           </div>
           <aside>
@@ -97,7 +105,9 @@ function LastUpdated({ meta }: { meta: Meta }) {
 
 const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled'];
 
-function Pipeline({ counts, rows, today }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string }) {
+type Focus = { stage?: Stage; tab?: string };
+
+function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string; onPick: (st: Stage) => void }) {
   const sub = (st: Stage): string => {
     const inStage = rows.filter(r => currentStage(r, today) === st);
     const first = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d && d >= today).sort()[0];
@@ -111,8 +121,10 @@ function Pipeline({ counts, rows, today }: { counts: Record<Stage, number>; rows
   return (
     <section className={s.flow} data-testid="pipeline">
       {FLOW.map(st => (
-        <div key={st} data-testid={`stage-${st}`} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
-          <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
+        <div key={st} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
+          <button type="button" data-testid={`stage-${st}`} className={s.stageBtn} onClick={() => onPick(st)} title={`${STAGE_LABEL[st]} 목록 보기`}>
+            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
+          </button>
         </div>
       ))}
     </section>
@@ -149,25 +161,35 @@ const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) 
   { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
 ];
 
-function CompanyList({ rows: periodRows, live, today }: { rows: IpoRecord[]; live: IpoRecord[]; today: string }) {
+function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
+  { rows: IpoRecord[]; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void }) {
   const [tab, setTab] = useState('now');
+  // 요약 줄의 숫자: 해당 탭으로 바꾼다
+  useEffect(() => { if (focus?.tab) { setTab(focus.tab); setFocus(null); } }, [focus, setFocus]);
   const [limit, setLimit] = useState(20);
   const t = TABS.find(x => x.key === tab)!;
   const src = (x: typeof t) => (x.live ? live : periodRows);
-  const list = src(t).filter(r => t.stages.includes(currentStage(r, today)))
+  const fs = focus?.stage;
+  const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : src(t).filter(r => t.stages.includes(currentStage(r, today))))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
+      {fs && (
+        <div className={s.focus} data-testid="focus-chip">
+          <b>{STAGE_LABEL[fs]} {list.length}곳</b>
+          <button type="button" onClick={() => setFocus(null)}>전체 보기</button>
+        </div>
+      )}
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
-          <button key={x.key} role="tab" aria-selected={x.key === tab} className={x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setLimit(20); }}>
+          <button key={x.key} role="tab" aria-selected={!fs && x.key === tab} className={!fs && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
             {x.label} <small>{src(x).filter(r => x.stages.includes(currentStage(r, today))).length}</small>
           </button>
         ))}
       </div>
       <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
-      <ul className={s.list}>
+      <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';

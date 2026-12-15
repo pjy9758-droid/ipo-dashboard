@@ -43,6 +43,25 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
     expect(screen.queryByText('작년상장')).toBeNull();
   });
+  it('clicking a pipeline number lists the companies in that stage', () => {
+    const more = [...records,
+      rec({ id: 'f', name: '올해승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' } }),
+      rec({ id: 'g', name: '작년승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-06-01' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('올해승인')).toBeTruthy();
+    expect(within(list).queryByText('작년승인')).toBeNull();
+    expect(within(list).queryByText('일반바이오')).toBeNull();
+    expect(screen.getByTestId('focus-chip').textContent).toContain('심사 승인 1곳');
+    fireEvent.click(screen.getByRole('button', { name: '전체 보기' }));
+    expect(screen.queryByTestId('focus-chip')).toBeNull();
+  });
+  it('the 예비심사 대기 number in the summary line opens that list too', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('button', { name: /예비심사 대기/ }));
+    expect(within(screen.getByTestId('company-list')).getByText('심사중테크')).toBeTruthy();
+  });
   it('filter state is read from the URL', () => {
     window.history.replaceState(null, '', '/?types=general,reit,transfer,spac_merger');
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);

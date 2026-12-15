@@ -17,14 +17,17 @@ export function applyFilter(records: IpoRecord[], f: Filter): IpoRecord[] {
 
 const STAGES: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed', 'rejected', 'withdrawn'];
 
+/** 파이프라인에 넣을 단계. 심사 승인은 올해 결과가 나온 곳만 (승인 후 공모를 안 한 과거 기업이 쌓이지 않게) */
+export function pipelineStage(r: IpoRecord, today: string): Stage | undefined {
+  const st = currentStage(r, today);
+  return st === 'approved' && r.dates.reviewResult?.slice(0, 4) !== today.slice(0, 4) ? undefined : st;
+}
+
 export function pipelineCounts(records: IpoRecord[], today: string): Record<Stage, number> {
   const out = Object.fromEntries(STAGES.map((s) => [s, 0])) as Record<Stage, number>;
-  const year = today.slice(0, 4);
   for (const r of records) {
-    const st = currentStage(r, today);
-    // 심사 승인은 올해 결과가 나온 곳만 센다 (승인 후 공모를 안 한 과거 기업이 쌓이지 않게)
-    if (st === 'approved' && r.dates.reviewResult?.slice(0, 4) !== year) continue;
-    out[st]++;
+    const st = pipelineStage(r, today);
+    if (st) out[st]++;
   }
   return out;
 }
