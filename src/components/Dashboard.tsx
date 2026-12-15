@@ -250,7 +250,7 @@ function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
       <p>최근 8개 분기 · 상장일 기준 · 스팩 제외 · 선택한 시장·유형 기준</p>
       <div className={s.pLegend}>
         <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
-        <StackLegend items={[{ label: '공모가 하회', tone: 'down2' }, { label: '0~50%', tone: 'up0' }, { label: '50~100%', tone: 'up1' }, { label: '100% 이상', tone: 'up2' }]} />
+        <StackLegend items={[{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }]} />
       </div>
       <div className={s.pHead}><span>분기</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중앙값</span><span>첫날 종가 수익률</span></div>
       {qs.map(q => (
@@ -266,8 +266,8 @@ function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
             { label: '하단 미만', value: q.band.below, tone: 'down2' }]} />
           <span className={s.r}><b>{fmtComp(q.medianComp)}</b><small>{q.compCount}건</small></span>
           <StackBar parts={[
-            { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }, { label: '0~50%', value: q.firstDay.to50, tone: 'up0' },
-            { label: '50~100%', value: q.firstDay.to100, tone: 'up1' }, { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }]} />
+            { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }, { label: '50~100%', value: q.firstDay.to100, tone: 'up1' },
+            { label: '0~50%', value: q.firstDay.to50, tone: 'up0' }, { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }]} />
         </div>
         {open === q.quarter && <QuarterList records={q.records} />}
         </div>

@@ -51,7 +51,7 @@ describe('Dashboard', () => {
     const sec = screen.getByTestId('pricing');
     const row = within(sec).getByTestId('q-2026 4Q');
     expect(within(row).getAllByTestId('stack-caption')[0].textContent).toBe('상단 초과 1 · 상단 2');
-    expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('50~100% 1 · 100% 이상 2');   // 25,000 ÷ 13,000 = +92%
+    expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('100% 이상 2 · 50~100% 1');   // 높은 쪽부터, 확정가 위치 막대와 같은 방향. 25,000 ÷ 13,000 = +92%
     expect(row.textContent).toContain('800.0:1');
   });
   it('clicking a quarter row opens the list of its companies, linked to their pages', () => {
