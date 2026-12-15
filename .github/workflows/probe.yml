@@ -12,9 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Track wording in 2025 tech-special filings
-        env: { K: "${{ secrets.DART_API_KEY }}" }
-        run: python3 repo/.github/probe-track.py 오름테라퓨틱:20241223000375 이뮨온시아:20250314001637 알지노믹스:20250930000758 에임드바이오:20250929000504 아이스티이:20250102000182 달바글로벌:20250325000608
+      - name: KIND adjusted offer price for old listings
+        run: python3 repo/.github/probe-kind-prc.py 2016-01-01 2018-12-31 오가닉티코스메틱 에이치엔티 헝셩그룹 장원테크 위지윅스튜디오 엘앤씨바이오 컬러레이 뉴파워프라즈마
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
