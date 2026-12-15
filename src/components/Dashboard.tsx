@@ -206,7 +206,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${s.wide}`}>공모가 대비</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${s.wide}`}>{tab === 'now' ? '희망 공모가' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -226,8 +226,11 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
-                <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (band || ' ')}</span></div>
-                <ReturnCell r={r} />
+                <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>
+                {tab === 'now'
+                  ? <div className={`${s.col} ${s.wide}`} data-testid="band"><b className={s.bandTxt}>{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
+                      ? `${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : DASH}</b><span>{r.offer.priceBandLow != null ? '원' : ' '}</span></div>
+                  : <ReturnCell r={r} />}
                 <span className={`${s.pill} ${pill}`}>{STAGE_LABEL[st]}{when}</span>
               </Link>
             </li>

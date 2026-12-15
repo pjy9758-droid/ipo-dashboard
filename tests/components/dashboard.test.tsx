@@ -44,6 +44,20 @@ describe('Dashboard', () => {
     expect(ret.textContent).toContain('+50.0%');
     expect(ret.textContent).toContain('첫날 +130.0%');
   });
+  it('지금 진행 중 tab shows the price band where other tabs show the return', () => {
+    const live = rec({ id: '진행', name: '진행중회사', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20', demandForecastEnd: '2026-12-21' },
+      offer: { priceBandLow: 9500, priceBandHigh: 11500 } });
+    render(<Dashboard records={[...records, live]} meta={okMeta} today={TODAY} />);
+    const head = document.querySelector('[class*=listhead]')!;
+    expect(head.textContent).toContain('희망 공모가');
+    expect(head.textContent).not.toContain('공모가 대비');
+    const row = screen.getByText('진행중회사').closest('a')!;
+    expect(row.querySelector('[data-testid="band"]')!.textContent).toContain('9,500~11,500');
+    expect(row.querySelector('[data-testid="return"]')).toBeNull();
+    expect(row.textContent).not.toContain('밴드 9,500');   // 공모가 칸 아래에 같은 밴드를 다시 쓰지 않는다
+    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    expect(document.querySelector('[class*=listhead]')!.textContent).toContain('공모가 대비');
+  });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
