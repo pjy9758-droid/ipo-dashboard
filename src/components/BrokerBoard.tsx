@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import type { IpoRecord } from '@/lib/types';
-import { brokerTable, BROKER_TIERS, HOME_BROKER, type BrokerRow } from '@/lib/brokers';
+import { brokerTable, MAIN_BROKERS, HOME_BROKER, type BrokerRow } from '@/lib/brokers';
 import s from './brokers.module.css';
 
 const n = (x: number) => (x ? String(x) : '–');
@@ -47,10 +47,11 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
     </select>
   );
   const find = (rows: BrokerRow[], b: string) => rows.find(r => r.broker === b);
-  const fixed = new Set(BROKER_TIERS.flatMap(t => t.brokers));
-  const others = [...new Set([...prev, ...cur].map(r => r.broker))].filter(b => !fixed.has(b))
-    .sort((a, b) => ((find(cur, b)?.filed ?? 0) + (find(prev, b)?.filed ?? 0)) - ((find(cur, a)?.filed ?? 0) + (find(prev, a)?.filed ?? 0)) || a.localeCompare(b));
-  const groups = [...BROKER_TIERS.map(t => ({ label: String(t.tier), brokers: t.brokers })), ...(others.length ? [{ label: '그 외', brokers: others }] : [])];
+  // 왼쪽 연도 승인 건수 내림차순 → 왼쪽 청구 → 오른쪽 승인 → 오른쪽 청구 → 이름
+  const v = (rows: BrokerRow[], b: string, k: 'approved' | 'filed') => find(rows, b)?.[k] ?? 0;
+  const brokers = [...new Set([...MAIN_BROKERS, ...prev.map(r => r.broker), ...cur.map(r => r.broker)])]
+    .sort((a, b) => v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
+      || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b));
   const yy = (y: number) => String(y).slice(2);
   const home = find(cur, HOME_BROKER);
   const head = (withRate: boolean, dark: boolean) => (
@@ -71,21 +72,18 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       <div className={s.scroll}>
         <table className={s.table}>
           <thead>
-            <tr><th rowSpan={2} colSpan={2}>증권사</th><th colSpan={5}>{yy(yearA)}년 누적</th><th>{yy(yearA)} 승인율</th><th colSpan={5} className={s.dk}>{yy(year)}년 누적</th><th className={s.dk}>{yy(year)} 승인율</th></tr>
+            <tr><th rowSpan={2}>증권사</th><th colSpan={5}>{yy(yearA)}년 누적</th><th>{yy(yearA)} 승인율</th><th colSpan={5} className={s.dk}>{yy(year)}년 누적</th><th className={s.dk}>{yy(year)} 승인율</th></tr>
             <tr>{head(true, false)}{head(true, true)}</tr>
           </thead>
-          {groups.map(g => (
-            <tbody key={g.label}>
-              {g.brokers.map((b, i) => (
-                <tr key={b} data-testid={`row-${b}`} className={b === HOME_BROKER ? s.home : ''}>
-                  {i === 0 && <th rowSpan={g.brokers.length} className={s.tier}>{g.label}</th>}
-                  <th className={s.broker}>{b}</th>
-                  <YearCells row={find(prev, b)} home={b === HOME_BROKER} withRate />
-                  <YearCells row={find(cur, b)} home={b === HOME_BROKER} withRate />
-                </tr>
-              ))}
-            </tbody>
-          ))}
+          <tbody>
+            {brokers.map(b => (
+              <tr key={b} data-testid={`row-${b}`} className={b === HOME_BROKER ? s.home : ''}>
+                <th className={s.broker}>{b}</th>
+                <YearCells row={find(prev, b)} home={b === HOME_BROKER} withRate />
+                <YearCells row={find(cur, b)} home={b === HOME_BROKER} withRate />
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
       <p className={s.legend}>
@@ -93,7 +91,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       </p>
       <p className={s.note}>
         KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계 · 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 ·
-        공동주관은 각 증권사에 하나씩 · 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈 · “–”는 0건 · 등급(1~4)은 사용자 제공 분류
+        공동주관은 각 증권사에 하나씩 · 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈 · “–”는 0건 · 왼쪽 연도 승인 건수 순
       </p>
     </main>
   );

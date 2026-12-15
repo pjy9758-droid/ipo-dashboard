@@ -15,13 +15,8 @@ export function brokerShort(raw: string): string {
   return s.replace(/\(주\)|주식회사|\s|서울지점/g, '').replace(/(금융투자|투자증권|증권(회사)?)$/, '') || s;
 }
 
-/** 화면에 고정으로 보여 줄 증권사와 등급 (사용자 제공 표 기준) */
-export const BROKER_TIERS: { tier: number; brokers: string[] }[] = [
-  { tier: 1, brokers: ['NH', '미래', 'KB', '한투'] },
-  { tier: 2, brokers: ['대신', '삼성', '신한', '하나'] },
-  { tier: 3, brokers: ['유진', '신영', '키움', 'IBK'] },
-  { tier: 4, brokers: ['교보', '한화', 'DB'] },
-];
+/** 0건이어도 항상 보여 줄 주요 증권사 */
+export const MAIN_BROKERS = ['NH', '미래', 'KB', '한투', '대신', '삼성', '신한', '하나', '유진', '신영', '키움', 'IBK', '교보', '한화', 'DB'];
 export const HOME_BROKER = '유진';
 
 type Bucket = 'approved' | 'rejected' | 'withdrawn' | 'pending';

@@ -10,7 +10,6 @@
 .table thead th.dk { background: var(--g900); color: #fff; }
 .table thead th.thOk { background: var(--ok-weak); color: var(--ok); }
 .table thead th.thNg { background: var(--accent-weak); color: var(--accent); }
-.tier { font-size: 20px; font-weight: 800; color: var(--g700); background: var(--g50); width: 48px; border-right: 1px solid var(--g200); }
 .broker { text-align: left !important; font-weight: 700; white-space: nowrap; }
 .num { font-weight: 600; font-variant-numeric: tabular-nums; }
 .ok { color: var(--ok); }

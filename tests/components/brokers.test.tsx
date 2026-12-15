@@ -29,10 +29,21 @@ describe('BrokerBoard', () => {
     expect(within(row).getAllByTestId('rate')[0].textContent).toBe('50%');
     expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)
   });
-  it('fixed tiers show zeros as –, others listed under 그 외', () => {
+  it('main brokers stay listed with zeros as –; others listed too', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     expect(within(screen.getByTestId('row-NH')).getAllByText('–').length).toBeGreaterThan(5);
     expect(screen.getByTestId('row-상상인')).toBeTruthy();
+  });
+  it('no tier column: rows sorted by left-year approvals, descending', () => {
+    const { container } = render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    expect(screen.queryByText('그 외')).toBeNull();
+    expect(container.querySelectorAll('tbody').length).toBe(1);
+    const order = [...container.querySelectorAll('tbody tr')].map(r => r.getAttribute('data-testid'));
+    // 25년 승인: 유진 1(청구 2), 상상인 1(청구 1), 미래 0(청구 1), 나머지 0
+    expect(order.slice(0, 3)).toEqual(['row-유진', 'row-상상인', 'row-미래']);
+    fireEvent.change(screen.getByLabelText('비교 연도 1'), { target: { value: '2019' } });
+    const order19 = [...container.querySelectorAll('tbody tr')].map(r => r.getAttribute('data-testid'));
+    expect(order19[0]).toBe('row-유진');
   });
   it('any two years can be picked and compared', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
