@@ -12,10 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: KIND disclosure search for pre-review filings
-        run: |
-          mkdir -p out/kind-track && cd out/kind-track
-          for t in 예비심사 기술성장 기술특례 상장심사 기술평가 상장신청; do echo "TERM $t"; python3 ../../repo/.github/probe-kind-disc.py "$t" 2>&1 | grep -E "^(disc-sub|ROW)" | head -25; cp disc-sub.html "disc-$t.html" 2>/dev/null; done || true
+      - name: Track wording in 2025 tech-special filings
+        env: { K: "${{ secrets.DART_API_KEY }}" }
+        run: python3 repo/.github/probe-track.py 오름테라퓨틱:20250203000294 이뮨온시아:20250430001250 알지노믹스:20251205000229 에임드바이오:20251120000438 오가노이드사이언스:20250424000315 쿼드메디슨:20251201000475 코스모로보틱스:20260211001077
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
