@@ -14,13 +14,15 @@ const records = [
   rec({ id: 'c', name: '심사중테크', dates: { preReviewFiled: '2026-11-01' } }),
 ];
 const TODAY = '2026-12-15';
+/** 아래 회사 목록의 줄 (맨 위 문장 아래에도 같은 이름이 나온다) */
+const listRow = (name: string) => screen.getAllByText(name).map(e => e.closest('a')!).find(a => a.querySelector('[data-testid="fin"]'))!;
 
 describe('Dashboard', () => {
   it('turning off 스팩 removes SPACs from the pipeline and the list', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const flow = screen.getByTestId('pipeline');
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('2');
-    expect(screen.getByText('엔에이치스팩1호')).toBeTruthy();
+    expect(screen.getAllByText('엔에이치스팩1호').length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: '스팩' }));
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('1');
     expect(screen.queryByText('엔에이치스팩1호')).toBeNull();
@@ -29,7 +31,7 @@ describe('Dashboard', () => {
 
   it('list shows the latest revenue and net income', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    const fin = screen.getByText('일반바이오').closest('a')!.querySelector('[data-testid="fin"]')!;
+    const fin = listRow('일반바이오').querySelector('[data-testid="fin"]')!;
     expect(fin.textContent).toContain('63억');
     expect(fin.textContent).toContain('-35억');
   });
@@ -99,6 +101,16 @@ describe('Dashboard', () => {
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
     expect(screen.getByText('실적사').closest('a')!.querySelector('[data-testid="fin"]')!.textContent).toContain('25년');
+  });
+  it('hero names the companies in 수요예측 and 청약 with links', () => {
+    const rs = [rec({ id: 'd1', name: '수요사', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-14', demandForecastEnd: '2026-12-16' } }),
+      rec({ id: 's1', name: '청약사', dates: { registrationFiled: '2026-11-10', demandForecastStart: '2026-12-01', demandForecastEnd: '2026-12-05', subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const now = screen.getByTestId('hero-now');
+    expect(now.textContent).toContain('수요예측');
+    expect(within(now).getByRole('link', { name: /수요사/ }).getAttribute('href')).toMatch(/\/company\/d1\/?$/);
+    expect(within(now).getByRole('link', { name: /청약사/ }).getAttribute('href')).toMatch(/\/company\/s1\/?$/);
+    expect(now.textContent).toContain('12.15~12.16');
   });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
@@ -201,6 +213,6 @@ describe('Dashboard', () => {
 
   it('rows link to the company page', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    expect(screen.getByText('일반바이오').closest('a')?.getAttribute('href')).toMatch(/^\/company\/a\/?$/);
+    expect(listRow('일반바이오').getAttribute('href')).toMatch(/^\/company\/a\/?$/);
   });
 });

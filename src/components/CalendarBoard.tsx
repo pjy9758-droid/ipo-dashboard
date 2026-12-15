@@ -76,8 +76,10 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
               {week.map((d, i) => (
                 <div key={d} className={`${s.day} ${d.slice(0, 7) !== mm ? s.out : ''}`} style={{ gridColumn: i + 1 }}>
                   <span className={`${s.num} ${d === today ? s.today : ''}`}>{Number(d.slice(8))}</span>
-                  {hidden(d) > 0 && <span className={s.more}>+{hidden(d)}</span>}
                 </div>
+              ))}
+              {week.map((d, i) => hidden(d) > 0 && (
+                <span key={`m${d}`} className={s.more} style={{ gridColumn: i + 1, gridRow: LANES + 2 }}>+{hidden(d)}</span>
               ))}
               {shown.map(g => (
                 <Link key={`${g.event.id}-${g.event.kind}`} href={`/company/${g.event.id}/`} data-testid="cal-bar"

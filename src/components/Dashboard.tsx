@@ -61,6 +61,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
   const counts = useMemo(() => pipelineCounts(live, today), [live, today]);
   const upcoming = useMemo(() => upcomingEvents(live, today), [live, today]);
   const head = makeHeadline(counts, upcoming);
+  const inDemand = live.filter(r => currentStage(r, today) === 'demand_forecast');
+  const inSub = live.filter(r => currentStage(r, today) === 'subscription');
+  const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
   const month = today.slice(0, 7);
   const thisMonthOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult?.startsWith(month)).length;
   const yearListed = live.filter(r => r.dates.listing?.startsWith(today.slice(0, 4)) && r.dates.listing <= today).length;
@@ -72,6 +75,14 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
         <section className={s.hero}>
           <LastUpdated meta={meta} />
           <h1>{head.parts.map((p, i) => (/\d곳$|^(수요예측|청약|상장)$/.test(p) ? <em key={i}>{p}</em> : <span key={i}>{p}</span>))}</h1>
+          {(inDemand.length > 0 || inSub.length > 0) && (
+            <div className={s.heroNow} data-testid="hero-now">
+              {inDemand.length > 0 && <div><span className={s.heroKind}>수요예측</span>{inDemand.map(r => (
+                <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.demandForecastStart, r.dates.demandForecastEnd)}</small></Link>))}</div>}
+              {inSub.length > 0 && <div><span className={s.heroKind}>청약</span>{inSub.map(r => (
+                <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
+            </div>
+          )}
           <p>
             <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>예비심사 대기 {counts.pre_review}곳</button> ·{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'review' })}>이번 달 미승인·철회 {thisMonthOut}곳</button> ·{' '}
