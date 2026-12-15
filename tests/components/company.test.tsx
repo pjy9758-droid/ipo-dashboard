@@ -74,13 +74,10 @@ describe('CompanyDetail', () => {
     expect(sc.textContent).toContain('562,500~675,000주 (25~30%)');
     expect(sc.textContent).toContain('기관 0% · 일반 50%');
   });
-  it('본질가치 분석 shows ratios and per-share figures by year', () => {
+  it('no 본질가치 분석 section (removed at user request)', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
-    const v = screen.getByTestId('valuation');
-    expect(v.textContent).toContain('2025');
-    expect(v.textContent).toContain('62.53%');      // 부채비율 33650/53818
-    expect(v.textContent).toContain('2,974원');      // EPS 6512백만 / (1095백만/500) = 2,973.5
-    expect(v.textContent).toContain('3.87');         // PER 11500 / 2973.5
+    expect(screen.queryByTestId('valuation')).toBeNull();
+    expect(screen.queryByText(/본질가치/)).toBeNull();
   });
   it('shows competition, lock-up and band position', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);

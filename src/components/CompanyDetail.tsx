@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { IpoRecord, Stage, AllotmentGroup } from '@/lib/types';
-import { valuation, type ValuationYear } from '@/lib/valuation';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { SiteNav } from './SiteNav';
@@ -8,20 +7,8 @@ import s from './company.module.css';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
 const shares = (x?: number) => (x != null ? `${x.toLocaleString('ko-KR')}주` : DASH);
-const round = (x?: number) => (x == null ? undefined : Math.round(x));
-const pct2 = (x?: number) => (x == null ? DASH : `${(x * 100).toFixed(2)}%`);
-const times = (x?: number) => (x == null ? DASH : x.toFixed(2));
 const rng = (a: number, b: number, f: (x: number) => string) => (a === b ? f(a) : `${f(a)}~${f(b)}`);
 const group = (g?: AllotmentGroup) => (g ? `${rng(g.shares[0], g.shares[1], x => x.toLocaleString('ko-KR'))}주 (${rng(g.pct[0], g.pct[1], String)}%)` : DASH);
-const RATIOS: [string, string, keyof ValuationYear][] = [
-  ['안정성', '부채비율', 'debtRatio'], ['안정성', '유동비율', 'currentRatio'],
-  ['수익성', '자기자본이익률', 'roe'], ['수익성', '영업이익률', 'opMargin'],
-  ['성장성', '매출액증가율', 'revenueGrowth'], ['성장성', '영업이익증가율', 'opGrowth'],
-];
-const MULTIPLES: [string, keyof ValuationYear, boolean][] = [
-  ['EPS (주당순이익)', 'eps', true], ['PER (주가수익비율)', 'per', false], ['BPS (주당순자산)', 'bps', true],
-  ['PBR (주가순자산비율)', 'pbr', false], ['SPS (주당매출액)', 'sps', true], ['PSR (주가매출액비율)', 'psr', false],
-];
 
 const LATER = [['month1', '1개월 후'], ['month3', '3개월 후'], ['month6', '6개월 후'], ['year1', '1년 후']] as const;
 
@@ -57,7 +44,6 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
   const sub = [MARKET_LABEL[r.market], trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
-  const v = valuation(r);
   const split = r.offer.shares && r.offer.secondaryShares != null ? (() => {
     const total = r.offer.shares!, old = r.offer.secondaryShares!, neu = total - old;
     const pc = (x: number) => `${(x / total * 100).toFixed(2)}%`;
@@ -160,29 +146,6 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
           </section>
         </div>
 
-        {v && (
-          <section className={s.full} data-testid="valuation">
-            <h2>본질가치 분석 <small className={s.unit}>DART 증권신고서 요약재무정보 · 주가지표는 {r.offer.finalPrice ? '확정 공모가' : '희망 공모가 상단'} {fmtWon(v.price)} 기준</small></h2>
-            <table className={s.tbl}>
-              <thead><tr><th colSpan={2}>재무 비율</th>{v.years.map(y => <th key={y.year}>{y.year}</th>)}</tr></thead>
-              <tbody>
-                {RATIOS.map(([grp, label, key], i) => (
-                  <tr key={key}>{(i === 0 || RATIOS[i - 1][0] !== grp) && <th rowSpan={RATIOS.filter(x => x[0] === grp).length}>{grp}</th>}
-                    <td className={s.lbl}>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{pct2(y[key])}</td>)}</tr>
-                ))}
-              </tbody>
-            </table>
-            <table className={s.tbl}>
-              <thead><tr><th>주가 지표</th>{v.years.map(y => <th key={y.year}>{y.year}</th>)}</tr></thead>
-              <tbody>
-                {MULTIPLES.map(([label, key, won]) => (
-                  <tr key={key}><td className={s.lbl}>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{won ? fmtWon(round(y[key])) : times(y[key])}</td>)}</tr>
-                ))}
-              </tbody>
-            </table>
-            <p className={s.note}>주식 수는 최근 자본금 ÷ 액면가({v.shares != null ? `${v.shares.toLocaleString('ko-KR')}주` : DASH}), 비율의 자본은 그해 말 자본총계.</p>
-          </section>
-        )}
 
         <section className={s.links}>
           <h2>원문</h2>
