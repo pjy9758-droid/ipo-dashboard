@@ -162,6 +162,20 @@ const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) 
   { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
 ];
 
+/** 공모가 대비 현재 등락률, 아래에 첫날 종가 기준 */
+function ReturnCell({ r }: { r: IpoRecord }) {
+  const p = r.offer.finalPrice;
+  const now = p && (r.prices.latest ?? r.prices.firstDayClose) ? (r.prices.latest ?? r.prices.firstDayClose)! / p - 1 : undefined;
+  const first = p && r.prices.firstDayClose ? r.prices.firstDayClose / p - 1 : undefined;
+  const tone = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
+  return (
+    <div className={`${s.col} ${s.wide}`} data-testid="return">
+      <b className={tone(now)}>{fmtSignedPct(now)}</b>
+      <span>{first != null ? `첫날 ${fmtSignedPct(first)}` : ' '}</span>
+    </div>
+  );
+}
+
 function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
   { rows: IpoRecord[]; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void }) {
   const [tab, setTab] = useState('now');
@@ -188,7 +202,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${s.wide}`}>공모가 대비</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -204,9 +218,12 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], r.offer.underwriters[0], r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
                 <div className={s.col} data-testid="fin"><b>{fmtMil(r.financials?.revenue)}</b>
                   <span className={r.financials?.netIncome != null && r.financials.netIncome < 0 ? s.neg : undefined}>{r.financials?.netIncome != null ? `순이익 ${fmtMil(r.financials.netIncome)}` : ' '}</span></div>
+                <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
+                  <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
                 <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (band || ' ')}</span></div>
+                <ReturnCell r={r} />
                 <span className={`${s.pill} ${pill}`}>{STAGE_LABEL[st]}{when}</span>
               </Link>
             </li>

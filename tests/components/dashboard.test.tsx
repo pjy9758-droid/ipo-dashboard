@@ -33,6 +33,17 @@ describe('Dashboard', () => {
     expect(fin.textContent).toContain('63억');
     expect(fin.textContent).toContain('-35억');
   });
+  it('list shows offering size and return since listing (current and first day)', () => {
+    const more = [...records, rec({ id: 'f', name: '상장완료', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
+      offer: { finalPrice: 10000, amountKrw: 28_000_000_000, shares: 2_800_000 }, prices: { firstDayClose: 23000, latest: 15000 } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    const row = screen.getByText('상장완료').closest('a')!;
+    expect(row.querySelector('[data-testid="amount"]')!.textContent).toContain('280억');
+    const ret = row.querySelector('[data-testid="return"]')!;
+    expect(ret.textContent).toContain('+50.0%');
+    expect(ret.textContent).toContain('첫날 +130.0%');
+  });
   it('default period is this year, but companies still in progress from last year stay in the pipeline', () => {
     const more = [...records,
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),
