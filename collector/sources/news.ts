@@ -9,6 +9,33 @@ export type { NewsItem };
 const BLOG = /blog|블로그|티스토리|tistory|브런치|brunch|카페/i;
 const RELEVANT = /공모|IPO|상장|청약|스팩|예비심사|수요예측\s*(결과|경쟁률)/i;
 
+/**
+ * 주요 언론사만 남긴다 (사용자 요청: 작은 언론사 제외). 종합·경제지, 통신사, 방송, 자본시장 전문지.
+ * 목록 밖 언론사는 버린다. 필요하면 여기에 추가.
+ */
+export const MAJOR_OUTLETS = new Set([
+  '연합뉴스', '연합인포맥스', '뉴스1', '뉴시스',
+  '한국경제', '한경', '매일경제', '서울경제', '머니투데이', '이데일리', '아시아경제', '헤럴드경제', '파이낸셜뉴스',
+  '조선비즈', '중앙일보', '조선일보', '동아일보', '한겨레', '경향신문', '한국일보', '국민일보', '서울신문', '세계일보', '문화일보',
+  '머니S', '이투데이', '아주경제', '뉴스핌', '비즈니스포스트', '비즈워치', '디지털타임스', '전자신문', '블로터', '데일리안', '더팩트', '노컷뉴스',
+  '인베스트조선', '더벨', '딜사이트', '마켓인',
+  'SBS Biz', '한국경제TV', '머니투데이방송', 'MTN', '매일경제TV', 'KBS', 'MBC', 'SBS', 'YTN', 'JTBC', '연합뉴스TV',
+]);
+
+/** 같은 사건을 다룬 제목인지: 머리말([IPO] 등)과 기호를 떼고 글자 2개 묶음이 절반 이상 겹치면 같은 기사로 본다 */
+function bigrams(title: string): Set<string> {
+  const t = title.replace(/\[[^\]]*\]/g, '').toUpperCase().replace(/[^0-9A-Z가-힣]/g, '');
+  const out = new Set<string>();
+  for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2));
+  return out;
+}
+export function sameStory(a: string, b: string): boolean {
+  const A = bigrams(a), B = bigrams(b);
+  if (!A.size || !B.size) return false;
+  let n = 0; for (const x of A) if (B.has(x)) n++;
+  return n / Math.min(A.size, B.size) >= 0.5;
+}
+
 /** Google 뉴스 RSS 검색 결과. 제목 끝의 " - 언론사"는 떼어 source로 */
 export function parseNewsRss(xml: string, keep: (title: string) => boolean = t => RELEVANT.test(t)): NewsItem[] {
   if (!/<rss[\s>]/.test(xml)) throw new Error('news layout changed: not RSS');
@@ -22,10 +49,14 @@ export function parseNewsRss(xml: string, keep: (title: string) => boolean = t =
     const url = $(it).find('link').text().trim();
     const t = Date.parse($(it).find('pubDate').text());
     if (!title || !url || Number.isNaN(t) || !keep(title) || BLOG.test(source ?? '') || seen.has(title)) continue;
+    if (!source || !MAJOR_OUTLETS.has(source)) continue;
     seen.add(title);
     out.push({ title, source, url, published: new Date(t).toISOString() });
   }
-  return out.sort((a, b) => b.published.localeCompare(a.published));
+  out.sort((a, b) => b.published.localeCompare(a.published));
+  const kept: NewsItem[] = [];
+  for (const x of out) if (!kept.some(k => sameStory(k.title, x.title))) kept.push(x);
+  return kept;
 }
 
 const QUERY = '공모주 OR 상장예비심사 OR 수요예측 OR IPO 상장 when:7d';

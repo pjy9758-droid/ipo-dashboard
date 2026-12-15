@@ -32,3 +32,23 @@ describe('policy news filter', () => {
     expect(isPolicyNews('엔키화이트햇 공모가 상단 확정')).toBe(false);
   });
 });
+
+describe('news cleanup', () => {
+  const item = (title: string, source: string, h: number) =>
+    `<item><title>${title} - ${source}</title><link>https://news.google.com/rss/articles/${h}</link><pubDate>Tue, 15 Dec 2026 0${h}:00:00 GMT</pubDate><source url="x">${source}</source></item>`;
+  const rss = (...items: string[]) => `<rss version="2.0"><channel>${items.join('')}</channel></rss>`;
+  it('keeps major outlets only', () => {
+    const got = parseNewsRss(rss(item('올해 IPO 시장 결산', '연합뉴스', 1), item('공모주 청약 일정', '생생비즈플러스', 2), item('스팩 상장 늘어', '금융소비자뉴스', 3)));
+    expect(got.map(x => x.source)).toEqual(['연합뉴스']);
+  });
+  it('drops near-duplicate stories, keeping the newest', () => {
+    const got = parseNewsRss(rss(
+      item('올해 美IPO 역대최대 342조원…SK하이닉스 ADR, 3대 IPO에 들어', '한국경제', 1),
+      item('올해 美 IPO 역대최대 342조원…SK하이닉스 등 3곳이 80%', '연합뉴스', 2),
+      item('[IPO] 피지티, 이달 상장..."글로벌 이차전지 공급망 선점"', '뉴스핌', 3),
+      item('피지티, 이달 상장 "글로벌 이차전지 공급망 선점"', '이데일리', 4),
+      item('케이뱅크 코스피 상장 첫날 강세', '매일경제', 5),
+    ));
+    expect(got.map(x => x.source)).toEqual(['매일경제', '이데일리', '연합뉴스']);
+  });
+});
