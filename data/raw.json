@@ -17559,58 +17559,6 @@
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221123000115"
   },
   {
-   "name": "피라인모터스",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-27",
-   "reviewResult": "2025-04-07",
-   "outcome": "withdrawn",
-   "resultRaw": "심사 철회",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
-  },
-  {
-   "name": "아이티켐",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-24",
-   "reviewResult": "2025-05-27",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
-  },
-  {
-   "name": "지에프씨생명과학",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-23",
-   "reviewResult": "2025-04-04",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "이전상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
-  },
-  {
-   "name": "오아",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-17",
-   "reviewResult": "2025-04-29",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "스팩 소멸합병",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
-  },
-  {
    "name": "프로티나",
    "market": "KOSDAQ",
    "preReviewFiled": "2024-12-09",
@@ -20068,6 +20016,58 @@
     "미래에셋증권 주식회사"
    ],
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230728000150"
+  },
+  {
+   "name": "피라인모터스",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-27",
+   "reviewResult": "2025-04-07",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
+  },
+  {
+   "name": "아이티켐",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-24",
+   "reviewResult": "2025-05-27",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "KB증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
+  },
+  {
+   "name": "지에프씨생명과학",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-23",
+   "reviewResult": "2025-04-04",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "이전상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
+  },
+  {
+   "name": "오아",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-17",
+   "reviewResult": "2025-04-29",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "스팩 소멸합병",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
   },
   {
    "name": "넥스트젠바이오",
@@ -36172,52 +36172,6 @@
    ]
   },
   {
-   "name": "대진첨단소재",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-27",
-   "demandForecastStart": "2025-02-11",
-   "demandForecastEnd": "2025-02-17",
-   "subscriptionStart": "2025-02-20",
-   "subscriptionEnd": "2025-02-21",
-   "finalPrice": 9000,
-   "amountKrw": 27000000000,
-   "listing": "2025-03-06",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ]
-  },
-  {
-   "name": "오름테라퓨틱",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-23",
-   "demandForecastStart": "2025-01-17",
-   "demandForecastEnd": "2025-01-23",
-   "subscriptionStart": "2025-02-04",
-   "subscriptionEnd": "2025-02-05",
-   "finalPrice": 20000,
-   "amountKrw": 50000000000,
-   "listing": "2025-02-14",
-   "underwriters": [
-    "한국투자증권(주)"
-   ]
-  },
-  {
-   "name": "동국생명과학",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-16",
-   "demandForecastStart": "2025-01-20",
-   "demandForecastEnd": "2025-01-24",
-   "subscriptionStart": "2025-02-05",
-   "subscriptionEnd": "2025-02-06",
-   "finalPrice": 9000,
-   "amountKrw": 18000000000,
-   "listing": "2025-02-17",
-   "underwriters": [
-    "엔에이치투자증권(주)",
-    "KB증권(주)"
-   ]
-  },
-  {
    "name": "위너스일렉",
    "market": "KOSDAQ",
    "registrationFiled": "2024-12-13",
@@ -38013,6 +37967,52 @@
    "listing": "2024-02-23",
    "underwriters": [
     "한화투자증권(주)"
+   ]
+  },
+  {
+   "name": "대진첨단소재",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-27",
+   "demandForecastStart": "2025-02-11",
+   "demandForecastEnd": "2025-02-17",
+   "subscriptionStart": "2025-02-20",
+   "subscriptionEnd": "2025-02-21",
+   "finalPrice": 9000,
+   "amountKrw": 27000000000,
+   "listing": "2025-03-06",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ]
+  },
+  {
+   "name": "오름테라퓨틱",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-23",
+   "demandForecastStart": "2025-01-17",
+   "demandForecastEnd": "2025-01-23",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
+   "finalPrice": 20000,
+   "amountKrw": 50000000000,
+   "listing": "2025-02-14",
+   "underwriters": [
+    "한국투자증권(주)"
+   ]
+  },
+  {
+   "name": "동국생명과학",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-16",
+   "demandForecastStart": "2025-01-20",
+   "demandForecastEnd": "2025-01-24",
+   "subscriptionStart": "2025-02-05",
+   "subscriptionEnd": "2025-02-06",
+   "finalPrice": 9000,
+   "amountKrw": 18000000000,
+   "listing": "2025-02-17",
+   "underwriters": [
+    "엔에이치투자증권(주)",
+    "KB증권(주)"
    ]
   },
   {
@@ -49604,18 +49604,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "엠앤씨솔루션",
-   "listing": "2024-12-16",
-   "firstDayClose": 17267,
-   "stockCode": "484870",
-   "month1": 17800,
-   "month3": 28400,
-   "month6": 44867,
-   "year1": 43800,
-   "latest": 13900,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "오상헬스케어",
    "listing": "2024-03-13",
    "firstDayClose": 29350,
@@ -49733,30 +49721,6 @@
    "month6": 9805,
    "year1": 9155,
    "latest": 3655,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "듀켐바이오",
-   "listing": "2024-12-20",
-   "firstDayClose": 9080,
-   "stockCode": "176750",
-   "month1": 7640,
-   "month3": 13500,
-   "month6": 10150,
-   "year1": 8600,
-   "latest": 6920,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "쓰리에이로직스",
-   "listing": "2024-12-24",
-   "firstDayClose": 9130,
-   "stockCode": "177900",
-   "month1": 6110,
-   "month3": 9250,
-   "month6": 7190,
-   "year1": 6180,
-   "latest": 3340,
    "latestDate": "2026-12-14"
   },
   {
@@ -49901,30 +49865,6 @@
    "month6": 9060,
    "year1": 12270,
    "latest": 7730,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "온코크로스",
-   "listing": "2024-12-18",
-   "firstDayClose": 8960,
-   "stockCode": "382150",
-   "month1": 7870,
-   "month3": 10430,
-   "month6": 12710,
-   "year1": 11650,
-   "latest": 3285,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "파인메딕스",
-   "listing": "2024-12-26",
-   "firstDayClose": 16000,
-   "stockCode": "387570",
-   "month1": 8880,
-   "month3": 8950,
-   "month6": 7350,
-   "year1": 7870,
-   "latest": 5220,
    "latestDate": "2026-12-14"
   },
   {
@@ -50140,18 +50080,6 @@
    "month6": 27600,
    "year1": 21550,
    "latest": 7450,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "벡트",
-   "listing": "2024-12-16",
-   "firstDayClose": 7730,
-   "stockCode": "457600",
-   "month1": 3910,
-   "month3": 3750,
-   "month6": 3620,
-   "year1": 2890,
-   "latest": 2885,
    "latestDate": "2026-12-14"
   },
   {
@@ -50611,18 +50539,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "온코닉테라퓨틱스",
-   "listing": "2024-12-19",
-   "firstDayClose": 4325,
-   "stockCode": "476060",
-   "month1": 3688,
-   "month3": 3923,
-   "month6": 5825,
-   "year1": 18740,
-   "latest": 13130,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "M83",
    "listing": "2024-08-22",
    "firstDayClose": 22300,
@@ -50838,30 +50754,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "신한제14호스팩",
-   "listing": "2024-12-23",
-   "firstDayClose": 1903,
-   "stockCode": "487360",
-   "month1": 1949,
-   "month3": 1996,
-   "month6": 2045,
-   "year1": 2040,
-   "latest": 2040,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "키움제10호스팩",
-   "listing": "2024-12-20",
-   "firstDayClose": 1936,
-   "stockCode": "487720",
-   "month1": 1990,
-   "month3": 2055,
-   "month6": 2080,
-   "year1": 2095,
-   "latest": 2195,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "신한제15호스팩",
    "listing": "2024-11-15",
    "firstDayClose": 2000,
@@ -50931,6 +50823,114 @@
    "month6": 2010,
    "year1": 2090,
    "latest": 2045,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "엠앤씨솔루션",
+   "listing": "2024-12-16",
+   "firstDayClose": 17267,
+   "stockCode": "484870",
+   "month1": 17800,
+   "month3": 28400,
+   "month6": 44867,
+   "year1": 43800,
+   "latest": 13900,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "듀켐바이오",
+   "listing": "2024-12-20",
+   "firstDayClose": 9080,
+   "stockCode": "176750",
+   "month1": 7640,
+   "month3": 13500,
+   "month6": 10150,
+   "year1": 8600,
+   "latest": 6920,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "쓰리에이로직스",
+   "listing": "2024-12-24",
+   "firstDayClose": 9130,
+   "stockCode": "177900",
+   "month1": 6110,
+   "month3": 9250,
+   "month6": 7190,
+   "year1": 6180,
+   "latest": 3340,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "온코크로스",
+   "listing": "2024-12-18",
+   "firstDayClose": 8960,
+   "stockCode": "382150",
+   "month1": 7870,
+   "month3": 10430,
+   "month6": 12710,
+   "year1": 11650,
+   "latest": 3285,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "파인메딕스",
+   "listing": "2024-12-26",
+   "firstDayClose": 16000,
+   "stockCode": "387570",
+   "month1": 8880,
+   "month3": 8950,
+   "month6": 7350,
+   "year1": 7870,
+   "latest": 5220,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "벡트",
+   "listing": "2024-12-16",
+   "firstDayClose": 7730,
+   "stockCode": "457600",
+   "month1": 3910,
+   "month3": 3750,
+   "month6": 3620,
+   "year1": 2890,
+   "latest": 2885,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "온코닉테라퓨틱스",
+   "listing": "2024-12-19",
+   "firstDayClose": 4325,
+   "stockCode": "476060",
+   "month1": 3688,
+   "month3": 3923,
+   "month6": 5825,
+   "year1": 18740,
+   "latest": 13130,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "신한제14호스팩",
+   "listing": "2024-12-23",
+   "firstDayClose": 1903,
+   "stockCode": "487360",
+   "month1": 1949,
+   "month3": 1996,
+   "month6": 2045,
+   "year1": 2040,
+   "latest": 2040,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "키움제10호스팩",
+   "listing": "2024-12-20",
+   "firstDayClose": 1936,
+   "stockCode": "487720",
+   "month1": 1990,
+   "month3": 2055,
+   "month6": 2080,
+   "year1": 2095,
+   "latest": 2195,
    "latestDate": "2026-12-14"
   },
   {
@@ -99158,7 +99158,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250131000480",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-02-10",
    "allotmentNoticeDate": "2025-02-10",
@@ -99178,6 +99178,7 @@
      "fee": 136269000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -99224,7 +99225,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250203000294",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-02-07",
    "allotmentNoticeDate": "2025-02-07",
@@ -99237,6 +99238,7 @@
      "fee": 2700000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-02-07"
   },
   {
@@ -99252,7 +99254,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250219001498",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-02-25",
    "allotmentNoticeDate": "2025-02-25",
@@ -99272,6 +99274,7 @@
      "fee": 161865000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -99311,7 +99314,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250131000259",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-02-06",
    "allotmentNoticeDate": "2025-02-06",
@@ -99324,6 +99327,7 @@
      "fee": 584473500
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -99360,7 +99364,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250212000695",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-02-18",
    "allotmentNoticeDate": "2025-02-18",
@@ -99372,7 +99376,8 @@
      "amount": 18000000000,
      "fee": 741600000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "00404941",
@@ -99386,7 +99391,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250305000408",
-   "v": 4,
+   "v": 5,
    "faceValue": 5000,
    "paymentDate": "2025-03-11",
    "allotmentNoticeDate": "2025-03-11",
@@ -99400,6 +99405,7 @@
     }
    ],
    "secondaryShares": 1103000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -99471,7 +99477,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250310000115",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
@@ -99484,6 +99490,7 @@
      "fee": 739128000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -99559,7 +99566,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250424000315",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-04-30",
    "allotmentNoticeDate": "2025-04-30",
@@ -99572,6 +99579,7 @@
      "fee": 945540000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2025,
@@ -99661,7 +99669,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20250307001078",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-03-13",
    "allotmentNoticeDate": "2025-03-13",
@@ -99688,6 +99696,7 @@
      "fee": 190927244
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -99758,7 +99767,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250311000714",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-03-17",
    "allotmentNoticeDate": "2025-03-17",
@@ -99771,6 +99780,7 @@
      "fee": 811125000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2024,
@@ -99819,7 +99829,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250221000431",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-02-27",
    "allotmentNoticeDate": "2025-02-27",
@@ -99832,6 +99842,7 @@
      "fee": 700000000
     }
    ],
+   "track": "unprofitable",
    "allotment": {
     "employee": {
      "pct": [
@@ -99900,7 +99911,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250304000156",
-   "v": 4,
+   "v": 5,
    "faceValue": 2500,
    "paymentDate": "2025-03-10",
    "allotmentNoticeDate": "2025-03-10",
@@ -99921,6 +99932,7 @@
     }
    ],
    "secondaryShares": 6982160,
+   "track": "general",
    "refundDate": "2025-03-10"
   },
   {
@@ -99935,7 +99947,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250228005603",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-03-07",
    "allotmentNoticeDate": "2025-03-07",
@@ -99948,6 +99960,7 @@
      "fee": 607500000
     }
    ],
+   "track": "general",
    "refundDate": "2025-03-07"
   },
   {
@@ -99962,7 +99975,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250321000213",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
@@ -99976,6 +99989,7 @@
     }
    ],
    "secondaryShares": 400000,
+   "track": "general",
    "statements": [
     {
      "year": 2024,
@@ -100023,7 +100037,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20250310000154",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
@@ -100035,7 +100049,8 @@
      "amount": 9500000000,
      "fee": 350000000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01335143",
@@ -100050,7 +100065,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250422000103",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-04-28",
    "allotmentNoticeDate": "2025-04-28",
@@ -100070,6 +100085,7 @@
      "fee": 85800000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2024,
@@ -100097,7 +100113,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250416000412",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-04-22",
    "allotmentNoticeDate": "2025-04-22",
@@ -100110,6 +100126,7 @@
      "fee": 803400000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2024,
@@ -100165,7 +100182,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20250324000424",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
@@ -100179,6 +100196,7 @@
     }
    ],
    "secondaryShares": 442013,
+   "track": "unprofitable",
    "allotment": {
     "employee": {
      "pct": [
@@ -100225,7 +100243,7 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20250422000537",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
@@ -100245,6 +100263,7 @@
      "fee": 60770000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100317,7 +100336,7 @@
     "메릴린치증권 서울지점"
    ],
    "bandRceptNo": "20250314001121",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-05-12",
    "allotmentNoticeDate": "2025-05-12",
@@ -100359,6 +100378,7 @@
     }
    ],
    "secondaryShares": 9960406,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100405,7 +100425,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250430001250",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-05-21",
    "allotmentNoticeDate": "2026-05-21",
@@ -100416,7 +100436,8 @@
      "shares": 16830200,
      "amount": 119999326000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01875146",
@@ -100429,7 +100450,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250515000845",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-05-22",
    "allotmentNoticeDate": "2025-05-22",
@@ -100442,6 +100463,7 @@
      "fee": 350000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -100478,7 +100500,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250423000260",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
@@ -100492,6 +100514,7 @@
     }
    ],
    "secondaryShares": 200000,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100564,7 +100587,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250502000293",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-05-13",
    "allotmentNoticeDate": "2025-05-13",
@@ -100577,6 +100600,7 @@
      "fee": 741600000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100649,7 +100673,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250512000686",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-05-16",
    "allotmentNoticeDate": "2025-05-16",
@@ -100662,6 +100686,7 @@
      "fee": 965625000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100715,7 +100740,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20250324000887",
-   "v": 4,
+   "v": 5,
    "faceValue": 5000,
    "paymentDate": "2025-05-15",
    "allotmentNoticeDate": "2025-05-15",
@@ -100778,6 +100803,7 @@
     }
    ],
    "secondaryShares": 7472161,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -100850,7 +100876,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250508000634",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-05-14",
    "allotmentNoticeDate": "2025-05-14",
@@ -100864,6 +100890,7 @@
     }
    ],
    "secondaryShares": 50000,
+   "track": "general",
    "refundDate": "2025-05-14",
    "statements": [
     {
@@ -100904,7 +100931,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250520000280",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-05-27",
    "allotmentNoticeDate": "2025-05-27",
@@ -100918,6 +100945,7 @@
     }
    ],
    "secondaryShares": 1900000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -100954,7 +100982,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250526000299",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-05-30",
    "allotmentNoticeDate": "2025-05-30",
@@ -100966,7 +100994,8 @@
      "amount": 18000000000,
      "fee": 927000000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01432598",
@@ -100980,7 +101009,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250527000209",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-06-04",
    "allotmentNoticeDate": "2025-06-04",
@@ -100993,6 +101022,7 @@
      "fee": 1479999960
     }
    ],
+   "track": "unprofitable",
    "allotment": {
     "institution": {
      "pct": [
@@ -101046,7 +101076,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250701000343",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-07-08",
    "allotmentNoticeDate": "2025-07-08",
@@ -101059,6 +101089,7 @@
      "fee": 1078616000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101096,7 +101127,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250620000288",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-06-26",
    "allotmentNoticeDate": "2025-06-26",
@@ -101116,6 +101147,7 @@
      "fee": 101010000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101155,7 +101187,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20250711000117",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-07-17",
    "allotmentNoticeDate": "2025-07-17",
@@ -101168,6 +101200,7 @@
      "fee": 1455999230
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -101214,7 +101247,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250624000255",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-06-30",
    "allotmentNoticeDate": "2025-06-30",
@@ -101227,6 +101260,7 @@
      "fee": 432600000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101299,7 +101333,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250618000255",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-06-24",
    "allotmentNoticeDate": "2025-06-24",
@@ -101312,6 +101346,7 @@
      "fee": 405014400
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101348,7 +101383,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250716000125",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-07-23",
    "allotmentNoticeDate": "2025-07-23",
@@ -101360,7 +101395,8 @@
      "amount": 16500000000,
      "fee": 764775000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01902990",
@@ -101373,7 +101409,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250623000076",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-06-27",
    "allotmentNoticeDate": "2025-06-27",
@@ -101386,6 +101422,7 @@
      "fee": 420000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-06-27"
   },
   {
@@ -101401,7 +101438,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250716000293",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-07-22",
    "allotmentNoticeDate": "2025-07-22",
@@ -101421,6 +101458,7 @@
      "fee": 283500000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101457,7 +101495,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250714000224",
-   "v": 4,
+   "v": 5,
    "faceValue": 1000,
    "paymentDate": "2025-07-18",
    "allotmentNoticeDate": "2025-07-18",
@@ -101470,6 +101508,7 @@
      "fee": 1026000000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -101519,7 +101558,7 @@
     "엘에스증권"
    ],
    "bandRceptNo": "20250707000041",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-07-11",
    "allotmentNoticeDate": "2025-07-11",
@@ -101532,6 +101571,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2025,
@@ -101553,7 +101593,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250725000509",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-07-31",
    "allotmentNoticeDate": "2025-07-31",
@@ -101566,6 +101606,7 @@
      "fee": 1493500000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101601,7 +101642,7 @@
     "DB증권"
    ],
    "bandRceptNo": "20250709000265",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-07-15",
    "allotmentNoticeDate": "2025-07-15",
@@ -101614,6 +101655,7 @@
      "fee": 350000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2025,
@@ -101651,7 +101693,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250801000255",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -101672,6 +101714,7 @@
     }
    ],
    "secondaryShares": 4500000,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -101737,7 +101780,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250804000127",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -101750,6 +101793,7 @@
      "fee": 2209999200
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -101798,7 +101842,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250721000031",
-   "v": 4,
+   "v": 5,
    "faceValue": 5000,
    "paymentDate": "2025-07-25",
    "allotmentNoticeDate": "2025-07-25",
@@ -101826,6 +101870,7 @@
     }
    ],
    "secondaryShares": 2000000,
+   "track": "general",
    "refundDate": "2025-07-25"
   },
   {
@@ -101841,7 +101886,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250808000191",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -101861,6 +101906,7 @@
      "fee": 384125625
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101920,7 +101966,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250805000193",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-08-12",
    "allotmentNoticeDate": "2025-08-12",
@@ -101934,6 +101980,7 @@
     }
    ],
    "secondaryShares": 105000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -101996,7 +102043,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20250731000306",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -102009,6 +102056,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-08-08"
   },
   {
@@ -102023,7 +102071,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20250808000280",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -102037,6 +102085,7 @@
     }
    ],
    "secondaryShares": 680000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102072,7 +102121,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20250724000460",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-07-30",
    "allotmentNoticeDate": "2025-07-30",
@@ -102085,6 +102134,7 @@
      "fee": 400000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-07-30"
   },
   {
@@ -102098,7 +102148,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250807000049",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -102111,6 +102161,7 @@
      "fee": 420000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102137,7 +102188,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250808000359",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -102150,6 +102201,7 @@
      "fee": 902749949
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102186,7 +102238,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250909000313",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-09-15",
    "allotmentNoticeDate": "2025-09-15",
@@ -102199,6 +102251,7 @@
      "fee": 742094400
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -102245,7 +102298,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250917000210",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-09-23",
    "allotmentNoticeDate": "2025-09-23",
@@ -102258,6 +102311,7 @@
      "fee": 1836000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-09-23"
   },
   {
@@ -102272,7 +102326,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251022000314",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-10-28",
    "allotmentNoticeDate": "2025-10-28",
@@ -102285,6 +102339,7 @@
      "fee": 1141322400
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102325,7 +102380,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20251103000098",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
@@ -102338,6 +102393,7 @@
      "fee": 1001160000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -102383,7 +102439,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250918000257",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-09-24",
    "allotmentNoticeDate": "2025-09-24",
@@ -102396,6 +102452,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102421,7 +102478,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250918000304",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-09-25",
    "allotmentNoticeDate": "2025-09-25",
@@ -102434,6 +102491,7 @@
      "fee": 525000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-09-25"
   },
   {
@@ -102448,7 +102506,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20251024000268",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-10-30",
    "allotmentNoticeDate": "2025-10-30",
@@ -102461,6 +102519,7 @@
      "fee": 935404800
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102537,7 +102596,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251031000250",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
@@ -102557,6 +102616,7 @@
      "fee": 287280000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102632,7 +102692,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20251105000064",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
@@ -102644,7 +102704,8 @@
      "amount": 28000000000,
      "fee": 1297800000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01194607",
@@ -102659,7 +102720,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20251110000233",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
@@ -102679,6 +102740,7 @@
      "fee": 103840000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -102716,7 +102778,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251105000307",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
@@ -102736,6 +102798,7 @@
      "fee": 960000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102811,7 +102874,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251205000544",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-11",
    "allotmentNoticeDate": "2025-12-11",
@@ -102824,6 +102887,7 @@
      "fee": 1126600000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102860,7 +102924,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251120000438",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-26",
    "allotmentNoticeDate": "2025-11-26",
@@ -102873,6 +102937,7 @@
      "fee": 2025450000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -102940,7 +103005,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251117000056",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-21",
    "allotmentNoticeDate": "2025-11-21",
@@ -102954,6 +103019,7 @@
     }
    ],
    "secondaryShares": 600000,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -103036,7 +103102,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251205000229",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
@@ -103056,6 +103122,7 @@
      "fee": 900499350
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103082,7 +103149,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251107000432",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-11-13",
    "allotmentNoticeDate": "2025-11-13",
@@ -103095,6 +103162,7 @@
      "fee": 1020000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103135,7 +103203,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000475",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -103148,6 +103216,7 @@
      "fee": 1050600000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -103209,7 +103278,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000405",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -103222,6 +103291,7 @@
      "fee": 1104675000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103259,7 +103329,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20251128001952",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
@@ -103279,6 +103349,7 @@
      "fee": 188296875
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103303,7 +103374,7 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20251110000136",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
@@ -103316,6 +103387,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103378,7 +103450,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251202000348",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-08",
    "allotmentNoticeDate": "2025-12-08",
@@ -103392,6 +103464,7 @@
     }
    ],
    "secondaryShares": 1750000,
+   "track": "general",
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -103410,7 +103483,7 @@
     "유비에스증권리미티드(영업소)"
    ],
    "bandRceptNo": "20251217000146",
-   "v": 4,
+   "v": 5,
    "faceValue": 1000,
    "paymentDate": "2025-12-22",
    "allotmentNoticeDate": "2025-12-22",
@@ -103430,6 +103503,7 @@
      "fee": 1029599991
     }
    ],
+   "track": "growth",
    "allotment": {
     "institution": {
      "pct": [
@@ -103464,7 +103538,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20251112000356",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-18",
    "allotmentNoticeDate": "2025-11-18",
@@ -103477,6 +103551,7 @@
      "fee": 348000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2025,
@@ -103505,7 +103580,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251114003049",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-20",
    "allotmentNoticeDate": "2025-11-20",
@@ -103518,6 +103593,7 @@
      "fee": 360000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103558,7 +103634,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251203000194",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
@@ -103571,6 +103647,7 @@
      "fee": 1297800000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103608,7 +103685,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251212000518",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-18",
    "allotmentNoticeDate": "2025-12-18",
@@ -103628,6 +103705,7 @@
      "fee": 1316159680
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -103673,7 +103751,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251117000033",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
@@ -103686,6 +103764,7 @@
      "fee": 360000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103711,7 +103790,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251118000251",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
@@ -103724,6 +103803,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103763,7 +103843,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251121000112",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-11-27",
    "allotmentNoticeDate": "2025-11-27",
@@ -103776,6 +103856,7 @@
      "fee": 309000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103809,7 +103890,7 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20251202000410",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
@@ -103822,6 +103903,7 @@
      "fee": 385000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103870,7 +103952,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20251210000477",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
@@ -103883,6 +103965,7 @@
      "fee": 414060000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -103918,7 +104001,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20251201000391",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -103931,6 +104014,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "refundDate": "2025-12-05"
   },
   {
@@ -103944,7 +104028,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20251128002136",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
@@ -103957,6 +104041,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104019,7 +104104,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20251201000451",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -104032,6 +104117,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104080,7 +104166,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20251209000219",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
@@ -104093,6 +104179,7 @@
      "fee": 420000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104128,7 +104215,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251209000369",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-15",
    "allotmentNoticeDate": "2025-12-15",
@@ -104141,6 +104228,7 @@
      "fee": 360000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104180,7 +104268,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20251208000109",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
@@ -104193,6 +104281,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104248,7 +104337,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251211000320",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2025-12-17",
    "allotmentNoticeDate": "2025-12-17",
@@ -104261,6 +104350,7 @@
      "fee": 360000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104300,7 +104390,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260109000085",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-01-15",
    "allotmentNoticeDate": "2026-01-15",
@@ -104313,6 +104403,7 @@
      "fee": 360000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104340,7 +104431,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260119000297",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-01-23",
    "allotmentNoticeDate": "2026-01-23",
@@ -104361,6 +104452,7 @@
     }
    ],
    "secondaryShares": 749000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104423,7 +104515,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260219002041",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
@@ -104436,6 +104528,7 @@
      "fee": 957076000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104472,7 +104565,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260304001111",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-10",
    "allotmentNoticeDate": "2026-03-10",
@@ -104484,7 +104577,8 @@
      "amount": 32000000000,
      "fee": 1648000000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01685677",
@@ -104499,7 +104593,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260318000036",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
@@ -104519,6 +104613,7 @@
      "fee": 559560000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104546,7 +104641,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260212001569",
-   "v": 4,
+   "v": 5,
    "faceValue": 5000,
    "paymentDate": "2026-02-25",
    "allotmentNoticeDate": "2026-02-25",
@@ -104574,6 +104669,7 @@
     }
    ],
    "secondaryShares": 30000000,
+   "track": "general",
    "statements": [
     {
      "year": 2025,
@@ -104627,7 +104723,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260310002450",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-16",
    "allotmentNoticeDate": "2026-03-16",
@@ -104647,6 +104743,7 @@
      "fee": 467999640
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104672,7 +104769,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260220001649",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
@@ -104684,7 +104781,8 @@
      "amount": 12600000000,
      "fee": 648900000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01780608",
@@ -104698,7 +104796,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260313000313",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
@@ -104711,6 +104809,7 @@
      "fee": 925413800
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104787,7 +104886,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20260319000436",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
@@ -104807,6 +104906,7 @@
      "fee": 171336000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -104853,7 +104953,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260313000882",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
@@ -104873,6 +104973,7 @@
      "fee": 96305000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104897,7 +104998,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260316000194",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-03-20",
    "allotmentNoticeDate": "2026-03-20",
@@ -104910,6 +105011,7 @@
      "fee": 381000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -104946,7 +105048,7 @@
     "유안타증권"
    ],
    "bandRceptNo": "20260424000527",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-04-30",
    "allotmentNoticeDate": "2026-04-30",
@@ -104973,6 +105075,7 @@
      "fee": 49727250
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -105039,7 +105142,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20260319000747",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
@@ -105052,6 +105155,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "refundDate": "2026-03-26"
   },
   {
@@ -105065,7 +105169,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260318000197",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
@@ -105078,6 +105182,7 @@
      "fee": 350000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105117,7 +105222,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20260417000495",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
@@ -105151,6 +105256,7 @@
      "fee": 461250000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105196,7 +105302,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20260413001535",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-04-17",
    "allotmentNoticeDate": "2026-04-17",
@@ -105209,6 +105315,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105244,7 +105351,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260417000082",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
@@ -105257,6 +105364,7 @@
      "fee": 350000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105294,7 +105402,7 @@
     "현대차증권"
    ],
    "bandRceptNo": "20260508000911",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-05-14",
    "allotmentNoticeDate": "2026-05-14",
@@ -105314,6 +105422,7 @@
      "fee": 98812500
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -105357,7 +105466,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260430000407",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-05-08",
    "allotmentNoticeDate": "2026-05-08",
@@ -105370,6 +105479,7 @@
      "fee": 450000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105406,7 +105516,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260522000571",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-05-29",
    "allotmentNoticeDate": "2026-05-29",
@@ -105427,6 +105537,7 @@
     }
    ],
    "secondaryShares": 172637,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105452,7 +105563,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260521000525",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-05-28",
    "allotmentNoticeDate": "2026-05-28",
@@ -105465,6 +105576,7 @@
      "fee": 390000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105501,7 +105613,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260622000382",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-06-26",
    "allotmentNoticeDate": "2026-06-26",
@@ -105514,6 +105626,7 @@
      "fee": 648900000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105582,7 +105695,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260616000249",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-06-23",
    "allotmentNoticeDate": "2026-06-23",
@@ -105594,7 +105707,8 @@
      "amount": 16800000000,
      "fee": 865200000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01424261",
@@ -105608,7 +105722,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260623000235",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-06-29",
    "allotmentNoticeDate": "2026-06-29",
@@ -105621,6 +105735,7 @@
      "fee": 618000000
     }
    ],
+   "track": "general",
    "allotment": {
     "retail": {
      "pct": [
@@ -105689,7 +105804,7 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20260608000229",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-06-12",
    "allotmentNoticeDate": "2026-06-12",
@@ -105702,6 +105817,7 @@
      "fee": 490000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -105751,7 +105867,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260626000241",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-07-06",
    "allotmentNoticeDate": "2026-07-06",
@@ -105764,6 +105880,7 @@
      "fee": 990036000
     }
    ],
+   "track": "general",
    "allotment": {
     "retail": {
      "pct": [
@@ -105799,7 +105916,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260619000190",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-06-25",
    "allotmentNoticeDate": "2026-06-25",
@@ -105812,6 +105929,7 @@
      "fee": 330000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -105833,7 +105951,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260803000165",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-08-07",
    "allotmentNoticeDate": "2026-08-07",
@@ -105846,6 +105964,7 @@
      "fee": 1500000000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -105893,7 +106012,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260710000294",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-07-16",
    "allotmentNoticeDate": "2026-07-16",
@@ -105914,6 +106033,7 @@
     }
    ],
    "secondaryShares": 855000,
+   "track": "unprofitable",
    "allotment": {
     "retail": {
      "pct": [
@@ -106001,7 +106121,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260731000443",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-08-06",
    "allotmentNoticeDate": "2026-08-06",
@@ -106014,6 +106134,7 @@
      "fee": 566500000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106069,7 +106190,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260811000060",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
@@ -106082,6 +106203,7 @@
      "fee": 1265355000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106142,7 +106264,7 @@
     "DB증권"
    ],
    "bandRceptNo": "20260810000663",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
@@ -106155,6 +106277,7 @@
      "fee": 1302950000
     }
    ],
+   "track": "general",
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -106205,7 +106328,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260810000682",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-08-14",
    "allotmentNoticeDate": "2026-08-14",
@@ -106226,6 +106349,7 @@
     }
    ],
    "secondaryShares": 350000,
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -106272,7 +106396,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260825000417",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-08-31",
    "allotmentNoticeDate": "2026-08-31",
@@ -106285,6 +106409,7 @@
      "fee": 1071200000
     }
    ],
+   "track": "general",
    "refundDate": "2026-08-31",
    "statements": [
     {
@@ -106320,7 +106445,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260916000234",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-09-22",
    "allotmentNoticeDate": "2026-09-22",
@@ -106333,6 +106458,7 @@
      "fee": 713790000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -106406,7 +106532,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260909000307",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -106419,6 +106545,7 @@
      "fee": 1080264000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106455,7 +106582,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260915000085",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
@@ -106468,6 +106595,7 @@
      "fee": 1413399926
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106504,7 +106632,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260915000237",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
@@ -106516,7 +106644,8 @@
      "amount": 52000000000,
      "fee": 2119999960
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "02030166",
@@ -106529,7 +106658,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260828000881",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-09-04",
    "allotmentNoticeDate": "2026-09-04",
@@ -106542,6 +106671,7 @@
      "fee": 510000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106584,7 +106714,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260911000209",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-09-17",
    "allotmentNoticeDate": "2026-09-17",
@@ -106598,6 +106728,7 @@
     }
    ],
    "secondaryShares": 260000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106648,7 +106779,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260908000181",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -106661,6 +106792,7 @@
      "fee": 490000000
     }
    ],
+   "track": "general",
    "refundDate": "2026-09-15"
   },
   {
@@ -106674,7 +106806,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260909000276",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -106687,6 +106819,7 @@
      "fee": 420000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -106708,7 +106841,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260929000191",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-07",
    "allotmentNoticeDate": "2026-10-07",
@@ -106721,6 +106854,7 @@
      "fee": 826575000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -106799,7 +106933,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261006000447",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-13",
    "allotmentNoticeDate": "2026-10-13",
@@ -106819,6 +106953,7 @@
      "fee": 472286496
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -106859,7 +106994,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20261021000334",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -106871,7 +107006,8 @@
      "amount": 41420000000,
      "fee": 1908899000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "02032951",
@@ -106884,7 +107020,7 @@
     "SK증권"
    ],
    "bandRceptNo": "20261014000196",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-10-20",
    "allotmentNoticeDate": "2026-10-19",
@@ -106896,7 +107032,8 @@
      "amount": 13000000000,
      "fee": 390000000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01158632",
@@ -106909,7 +107046,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20261001000586",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-08",
    "allotmentNoticeDate": "2026-10-08",
@@ -106922,6 +107059,7 @@
      "fee": 697788000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -106958,7 +107096,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20261110000253",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-17",
    "allotmentNoticeDate": "2026-11-17",
@@ -106971,6 +107109,7 @@
      "fee": 988800000
     }
    ],
+   "track": "general",
    "allotment": {
     "retail": {
      "pct": [
@@ -107007,7 +107146,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20261016000158",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -107020,6 +107159,7 @@
      "fee": 1245888000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107099,7 +107239,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261019000283",
-   "v": 4,
+   "v": 5,
    "faceValue": 200,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -107112,6 +107252,7 @@
      "fee": 865200000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107137,7 +107278,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261007000327",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-10-15",
    "allotmentNoticeDate": "2026-10-15",
@@ -107150,6 +107291,7 @@
      "fee": 1120640000
     }
    ],
+   "track": "general",
    "allotment": {
     "employee": {
      "pct": [
@@ -107196,7 +107338,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261030000396",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
@@ -107209,6 +107351,7 @@
      "fee": 1353049200
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107285,7 +107428,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261117000109",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-23",
    "allotmentNoticeDate": "2026-11-23",
@@ -107305,6 +107448,7 @@
      "fee": 30000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107377,7 +107521,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20261012000308",
-   "v": 4,
+   "v": 5,
    "faceValue": 5000,
    "paymentDate": "2026-10-16",
    "allotmentNoticeDate": "2026-10-16",
@@ -107397,6 +107541,7 @@
      "fee": 121253248
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107468,7 +107613,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261208000291",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
@@ -107481,6 +107626,7 @@
      "fee": 570105000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107552,7 +107698,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261020000360",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-10-26",
    "allotmentNoticeDate": "2026-10-26",
@@ -107565,6 +107711,7 @@
      "fee": 782800000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107604,7 +107751,7 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20261022000373",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-10-29",
    "allotmentNoticeDate": "2026-10-29",
@@ -107617,6 +107764,7 @@
      "fee": 300000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -107650,7 +107798,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20261019000182",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -107662,7 +107810,8 @@
      "amount": 12000000000,
      "fee": 420000000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01797635",
@@ -107676,7 +107825,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261104000314",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-11",
    "allotmentNoticeDate": "2026-11-11",
@@ -107689,6 +107838,7 @@
      "fee": 1160399874
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107747,7 +107897,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261021000363",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -107760,6 +107910,7 @@
      "fee": 840686000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107796,7 +107947,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261021000239",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -107809,6 +107960,7 @@
      "fee": 977676000
     }
    ],
+   "track": "general",
    "refundDate": "2026-10-27",
    "statements": [
     {
@@ -107858,7 +108010,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20261109000163",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-11-13",
    "allotmentNoticeDate": "2026-11-13",
@@ -107871,6 +108023,7 @@
      "fee": 850000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -107906,7 +108059,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261030000467",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-06",
    "allotmentNoticeDate": "2026-11-06",
@@ -107919,6 +108072,7 @@
      "fee": 2407500000
     }
    ],
+   "track": "tech",
    "refundDate": "2026-11-06",
    "statements": [
     {
@@ -107972,7 +108126,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261029000504",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-11-10",
    "allotmentNoticeDate": "2026-11-10",
@@ -107985,6 +108139,7 @@
      "fee": 1133000000
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -108010,7 +108165,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261030000113",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
@@ -108023,6 +108178,7 @@
      "fee": 1430699820
     }
    ],
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -108048,7 +108204,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261103000312",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-11-09",
    "allotmentNoticeDate": "2026-11-09",
@@ -108062,6 +108218,7 @@
     }
    ],
    "secondaryShares": 500000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -108098,7 +108255,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261130001191",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-12-04",
    "allotmentNoticeDate": "2026-12-04",
@@ -108110,7 +108267,8 @@
      "amount": 22100000000,
      "fee": 1138150000
     }
-   ]
+   ],
+   "track": "general"
   },
   {
    "corpCode": "01077540",
@@ -108124,7 +108282,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261019000343",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2027-01-26",
    "allotmentNoticeDate": "2027-01-26",
@@ -108137,6 +108295,7 @@
      "fee": 927000000
     }
    ],
+   "track": "unprofitable",
    "allotment": {
     "institution": {
      "pct": [
@@ -108212,7 +108371,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261021000153",
-   "v": 4,
+   "v": 5,
    "faceValue": 1000,
    "paymentDate": "2026-12-10",
    "allotmentNoticeDate": "2026-12-10",
@@ -108225,6 +108384,7 @@
      "fee": 2025000000
     }
    ],
+   "track": "tech",
    "refundDate": "2026-12-10",
    "statements": [
     {
@@ -108279,7 +108439,7 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20261208000137",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
@@ -108299,6 +108459,7 @@
      "fee": 60000000
     }
    ],
+   "track": "tech",
    "refundDate": "2026-12-14",
    "statements": [
     {
@@ -108351,7 +108512,7 @@
     "우리투자증권"
    ],
    "bandRceptNo": "20261130001296",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-12-07",
    "allotmentNoticeDate": "2026-12-07",
@@ -108364,6 +108525,7 @@
      "fee": 390000000
     }
    ],
+   "track": "general",
    "refundDate": "2026-12-07",
    "statements": [
     {
@@ -108386,7 +108548,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261210000521",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-12-16",
    "allotmentNoticeDate": "2026-12-16",
@@ -108399,6 +108561,7 @@
      "fee": 906400000
     }
    ],
+   "track": "general",
    "refundDate": "2026-12-16",
    "statements": [
     {
@@ -108451,7 +108614,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261123000371",
-   "v": 4,
+   "v": 5,
    "faceValue": 100,
    "paymentDate": "2026-11-27",
    "allotmentNoticeDate": "2026-11-27",
@@ -108464,6 +108627,7 @@
      "fee": 375000000
     }
    ],
+   "track": "general",
    "statements": [
     {
      "year": 2026,
@@ -108493,7 +108657,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261211000512",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-12-17",
    "allotmentNoticeDate": "2026-12-17",
@@ -108507,6 +108671,7 @@
     }
    ],
    "secondaryShares": 250000,
+   "track": "general",
    "allotment": {
     "institution": {
      "pct": [
@@ -108570,7 +108735,7 @@
     "유안타증권"
    ],
    "bandRceptNo": "20261120000538",
-   "v": 4,
+   "v": 5,
    "faceValue": 500,
    "paymentDate": "2026-12-22",
    "allotmentNoticeDate": "2026-12-22",
@@ -108590,6 +108755,7 @@
      "fee": 56700000
     }
    ],
+   "track": "growth",
    "allotment": {
     "institution": {
      "pct": [
@@ -120340,26 +120506,12 @@
    "lockupRatio": 0.027747605411276785
   },
   {
-   "corpCode": "01455410",
-   "name": "파인메딕스",
-   "rceptNo": "20241219000098",
-   "filed": "2024-12-19",
-   "retailCompetition": 1631.4601777777777
-  },
-  {
    "corpCode": "00870065",
    "name": "쓰리에이로직스",
    "rceptNo": "20241212000606",
    "filed": "2024-12-12",
    "institutionalCompetition": 129.1,
    "lockupRatio": 0.000008151487238846727
-  },
-  {
-   "corpCode": "00870065",
-   "name": "쓰리에이로직스",
-   "rceptNo": "20241218000273",
-   "filed": "2024-12-18",
-   "retailCompetition": 58.457736621083235
   },
   {
    "corpCode": "01845534",
@@ -120479,13 +120631,6 @@
    "retailCompetition": 669.18924
   },
   {
-   "corpCode": "01455492",
-   "name": "데이원컴퍼니",
-   "rceptNo": "20250120000324",
-   "filed": "2025-01-20",
-   "retailCompetition": 133.462659808964
-  },
-  {
    "corpCode": "01866926",
    "name": "KB제31호스팩",
    "rceptNo": "20241129000593",
@@ -120498,20 +120643,6 @@
    "rceptNo": "20241205000013",
    "filed": "2024-12-05",
    "retailCompetition": 450.73914666666667
-  },
-  {
-   "corpCode": "01728167",
-   "name": "아이지넷",
-   "rceptNo": "20250123000268",
-   "filed": "2025-01-23",
-   "retailCompetition": 145.99486
-  },
-  {
-   "corpCode": "01590528",
-   "name": "아스테라시스",
-   "rceptNo": "20250117000237",
-   "filed": "2025-01-17",
-   "retailCompetition": 1791.3351671232876
   },
   {
    "corpCode": "01519790",
@@ -120536,13 +120667,6 @@
    "institutionalCompetition": 1196.93
   },
   {
-   "corpCode": "01853214",
-   "name": "신한제14호스팩",
-   "rceptNo": "20241216000184",
-   "filed": "2024-12-16",
-   "retailCompetition": 315.986744
-  },
-  {
    "corpCode": "00867034",
    "name": "듀켐바이오",
    "rceptNo": "20241210000172",
@@ -120551,87 +120675,10 @@
    "lockupRatio": 0.00017877361301471903
   },
   {
-   "corpCode": "00867034",
-   "name": "듀켐바이오",
-   "rceptNo": "20241216000257",
-   "filed": "2024-12-16",
-   "retailCompetition": 172.67365034965036
-  },
-  {
    "corpCode": "01877126",
    "name": "키움제10호스팩",
    "rceptNo": "20241210000538",
    "filed": "2024-12-10"
-  },
-  {
-   "corpCode": "01877126",
-   "name": "키움제10호스팩",
-   "rceptNo": "20241216000140",
-   "filed": "2024-12-16",
-   "retailCompetition": 496.71873846153846
-  },
-  {
-   "corpCode": "00863533",
-   "name": "삼양엔씨켐",
-   "rceptNo": "20250121000382",
-   "filed": "2025-01-21",
-   "retailCompetition": 1282.304290909091
-  },
-  {
-   "corpCode": "00367400",
-   "name": "모티브링크",
-   "rceptNo": "20250214000304",
-   "filed": "2025-02-14",
-   "retailCompetition": 1667.2331516470942
-  },
-  {
-   "corpCode": "00351427",
-   "name": "와이즈넛",
-   "rceptNo": "20250120000409",
-   "filed": "2025-01-20",
-   "retailCompetition": 10.171333333333333
-  },
-  {
-   "corpCode": "01429220",
-   "name": "피아이이",
-   "rceptNo": "20250123000207",
-   "filed": "2025-01-23",
-   "retailCompetition": 82.88373333333334
-  },
-  {
-   "corpCode": "00139834",
-   "name": "LG씨엔에스",
-   "rceptNo": "20250124000891",
-   "filed": "2025-01-24",
-   "retailCompetition": 139.60623809683054
-  },
-  {
-   "corpCode": "01073261",
-   "name": "동방메디컬",
-   "rceptNo": "20250206000508",
-   "filed": "2025-02-06",
-   "retailCompetition": 106.30433333333333
-  },
-  {
-   "corpCode": "01872219",
-   "name": "유안타제17호스팩",
-   "rceptNo": "20250116000245",
-   "filed": "2025-01-16",
-   "retailCompetition": 134.265424
-  },
-  {
-   "corpCode": "01374717",
-   "name": "미트박스",
-   "rceptNo": "20250116000090",
-   "filed": "2025-01-16",
-   "retailCompetition": 459.0668
-  },
-  {
-   "corpCode": "01137860",
-   "name": "위너스",
-   "rceptNo": "20250218000018",
-   "filed": "2025-02-18",
-   "retailCompetition": 1747.7436235294117
   },
   {
    "corpCode": "01233465",

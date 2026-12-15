@@ -81377,9 +81377,7 @@
     }
    }
   },
-  "results": {
-   "retailCompetition": 10.171333333333333
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 10800,
    "month1": 12950,
@@ -82423,7 +82421,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01208751"
+  "corpCode": "01208751",
+  "track": "general"
  },
  {
   "id": "01455410-20240507",
@@ -82465,8 +82464,7 @@
   },
   "results": {
    "institutionalCompetition": 1260.25,
-   "lockupRatio": 0.027747605411276785,
-   "retailCompetition": 1631.4601777777777
+   "lockupRatio": 0.027747605411276785
   },
   "prices": {
    "firstDayClose": 16000,
@@ -82645,9 +82643,7 @@
     "retail": 50
    }
   },
-  "results": {
-   "retailCompetition": 459.0668
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 4736,
    "month1": 3335,
@@ -83082,9 +83078,7 @@
     }
    ]
   },
-  "results": {
-   "retailCompetition": 145.99486
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 4355,
    "month1": 3245,
@@ -83246,9 +83240,7 @@
     "retail": 50
    }
   },
-  "results": {
-   "retailCompetition": 133.462659808964
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 7800,
    "month1": 6810,
@@ -83888,8 +83880,7 @@
   },
   "results": {
    "institutionalCompetition": 129.1,
-   "lockupRatio": 0.000008151487238846727,
-   "retailCompetition": 58.457736621083235
+   "lockupRatio": 0.000008151487238846727
   },
   "prices": {
    "firstDayClose": 9130,
@@ -84013,7 +84004,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01658831"
+  "corpCode": "01658831",
+  "track": "general"
  },
  {
   "id": "01073261-20240613",
@@ -84085,9 +84077,7 @@
     }
    }
   },
-  "results": {
-   "retailCompetition": 106.30433333333333
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 9680,
    "month1": 10680,
@@ -84299,7 +84289,8 @@
     "operatingIncome": -667,
     "netIncome": -503
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nfa257b60-20240619",
@@ -84466,9 +84457,7 @@
     "미래에셋증권 주식회사"
    ]
   },
-  "results": {
-   "retailCompetition": 1747.7436235294117
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 34000,
    "month1": 17690,
@@ -84595,7 +84584,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01233465"
+  "corpCode": "01233465",
+  "track": "general"
  },
  {
   "id": "01383779-20240628",
@@ -84883,8 +84873,7 @@
    }
   },
   "results": {
-   "institutionalCompetition": 1196.93,
-   "retailCompetition": 315.986744
+   "institutionalCompetition": 1196.93
   },
   "prices": {
    "firstDayClose": 1903,
@@ -84993,7 +84982,8 @@
     "operatingIncome": -5572,
     "netIncome": -7690
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nfaa40eb0-20240705",
@@ -85092,9 +85082,7 @@
     }
    }
   },
-  "results": {
-   "retailCompetition": 1667.2331516470942
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 17610,
    "month1": 12470,
@@ -85416,7 +85404,8 @@
     "operatingIncome": -12235,
     "netIncome": -11536
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nb7d5b894-20240716",
@@ -85678,7 +85667,8 @@
     "operatingIncome": 16825,
     "netIncome": 7161
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n1a23f7ad-20240729",
@@ -85828,7 +85818,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01210677"
+  "corpCode": "01210677",
+  "track": "general"
  },
  {
   "id": "n1393b2a8-20240806",
@@ -85982,9 +85973,7 @@
     }
    }
   },
-  "results": {
-   "retailCompetition": 82.88373333333334
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 4365,
    "month1": 9000,
@@ -86082,7 +86071,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "00112998"
+  "corpCode": "00112998",
+  "track": "general"
  },
  {
   "id": "n3a327029-20240819",
@@ -86172,9 +86162,7 @@
     }
    }
   },
-  "results": {
-   "retailCompetition": 1282.304290909091
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 8980,
    "month1": 9430,
@@ -86567,8 +86555,7 @@
   },
   "results": {
    "institutionalCompetition": 47.73,
-   "lockupRatio": 0.00017877361301471903,
-   "retailCompetition": 172.67365034965036
+   "lockupRatio": 0.00017877361301471903
   },
   "prices": {
    "firstDayClose": 9080,
@@ -86689,7 +86676,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01374443"
+  "corpCode": "01374443",
+  "track": "general"
  },
  {
   "id": "n17ce2cb0-20240829",
@@ -86757,9 +86745,7 @@
     }
    ]
   },
-  "results": {
-   "retailCompetition": 496.71873846153846
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 1936,
    "month1": 1990,
@@ -86900,7 +86886,8 @@
     "operatingIncome": 729465,
     "netIncome": 684030
    }
-  ]
+  ],
+  "track": "unprofitable"
  },
  {
   "id": "00488244-20240830",
@@ -87025,7 +87012,8 @@
     "operatingIncome": -4493,
     "netIncome": -11114
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01590528-20240902",
@@ -87064,9 +87052,7 @@
     }
    ]
   },
-  "results": {
-   "retailCompetition": 1791.3351671232876
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 6640,
    "month1": 9310,
@@ -87256,7 +87242,8 @@
     "operatingIncome": 3196,
     "netIncome": 3856
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01549472-20240920",
@@ -87354,7 +87341,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01549472"
+  "corpCode": "01549472",
+  "track": "general"
  },
  {
   "id": "01594791-20240924",
@@ -87482,7 +87470,8 @@
     "assets": 7493,
     "revenue": 8324
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01866926-20240926",
@@ -87673,9 +87662,7 @@
     }
    ]
   },
-  "results": {
-   "retailCompetition": 139.60623809683054
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 55800,
    "month1": 47400,
@@ -87800,9 +87787,7 @@
     }
    ]
   },
-  "results": {
-   "retailCompetition": 134.265424
-  },
+  "results": {},
   "prices": {
    "firstDayClose": 1914,
    "month1": 1979,
@@ -87967,7 +87952,8 @@
    "result": "상장 철회",
    "type": "신규상장"
   },
-  "corpCode": "01217245"
+  "corpCode": "01217245",
+  "track": "general"
  },
  {
   "id": "01203659-20241011",
@@ -88031,7 +88017,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01203659"
+  "corpCode": "01203659",
+  "track": "general"
  },
  {
   "id": "00404941-20241011",
@@ -88155,7 +88142,8 @@
     "operatingIncome": 13281,
     "netIncome": 12503
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n4b2fa033-20241017",
@@ -88250,7 +88238,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01747977"
+  "corpCode": "01747977",
+  "track": "general"
  },
  {
   "id": "00204323-20241018",
@@ -88339,7 +88328,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "00204323"
+  "corpCode": "00204323",
+  "track": "general"
  },
  {
   "id": "na741fd1a-20241018",
@@ -88524,7 +88514,8 @@
     "operatingIncome": 4267,
     "netIncome": 6626
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n40016229-20241023",
@@ -88716,7 +88707,8 @@
     "operatingIncome": 0,
     "netIncome": 0
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n45ab7fe2-20241025",
@@ -88859,7 +88851,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01649620"
+  "corpCode": "01649620",
+  "track": "general"
  },
  {
   "id": "n6688abb1-20241031",
@@ -89064,7 +89057,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01764099"
+  "corpCode": "01764099",
+  "track": "general"
  },
  {
   "id": "01875146-20241108",
@@ -89150,7 +89144,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01875146"
+  "corpCode": "01875146",
+  "track": "general"
  },
  {
   "id": "01657197-20241112",
@@ -89274,7 +89269,8 @@
     "operatingIncome": 4881,
     "netIncome": 4335
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01649204-20241114",
@@ -89367,7 +89363,8 @@
     "operatingIncome": 711123,
     "netIncome": 236572
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nb4ea80c8-20241114",
@@ -89501,7 +89498,8 @@
     "operatingIncome": -7462,
     "netIncome": -7966
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00765897-20241119",
@@ -89599,7 +89597,8 @@
    "result": "상장 승인",
    "type": "이전상장"
   },
-  "corpCode": "00765897"
+  "corpCode": "00765897",
+  "track": "unprofitable"
  },
  {
   "id": "01380578-20241122",
@@ -89696,7 +89695,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01380578"
+  "corpCode": "01380578",
+  "track": "general"
  },
  {
   "id": "ned594922-20241122",
@@ -89884,7 +89884,8 @@
     "liabilities": 6515,
     "netIncome": -520
    }
-  ]
+  ],
+  "track": "unprofitable"
  },
  {
   "id": "n48798cc0-20241203",
@@ -90010,7 +90011,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01639508"
+  "corpCode": "01639508",
+  "track": "general"
  },
  {
   "id": "01881800-20241205",
@@ -90072,7 +90074,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01881800"
+  "corpCode": "01881800",
+  "track": "general"
  },
  {
   "id": "01688568-20241209",
@@ -90137,7 +90140,8 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "corpCode": "01688568"
+  "corpCode": "01688568",
+  "track": "general"
  },
  {
   "id": "na1b2fa72-20241217",
@@ -90273,7 +90277,8 @@
    "listingShares": 5225709,
    "offerShares": 784000
   },
-  "corpCode": "01221752"
+  "corpCode": "01221752",
+  "track": "general"
  },
  {
   "id": "00914341-20241224",
@@ -90383,7 +90388,8 @@
    "listingShares": 12583001,
    "offerShares": 2000000
   },
-  "corpCode": "00914341"
+  "corpCode": "00914341",
+  "track": "general"
  },
  {
   "id": "n5e108cf5-20241227",
@@ -90622,7 +90628,8 @@
     "revenue": 138230,
     "operatingIncome": 4861
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01565054-20250117",
@@ -90763,7 +90770,8 @@
     "assets": 16835,
     "revenue": 4258
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n2e75ab1f-20250117",
@@ -90975,7 +90983,8 @@
    "listingShares": 10429520,
    "offerShares": 2100000
   },
-  "corpCode": "01708163"
+  "corpCode": "01708163",
+  "track": "general"
  },
  {
   "id": "n12b79c9b-20250123",
@@ -91228,7 +91237,8 @@
     "year": 2022,
     "revenue": 57
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01577952-20250218",
@@ -91346,7 +91356,8 @@
    "listingShares": 5128836,
    "offerShares": 665000
   },
-  "corpCode": "01577952"
+  "corpCode": "01577952",
+  "track": "general"
  },
  {
   "id": "01782004-20250221",
@@ -91469,7 +91480,8 @@
    "listingShares": 11476035,
    "offerShares": 2000000
   },
-  "corpCode": "01782004"
+  "corpCode": "01782004",
+  "track": "general"
  },
  {
   "id": "na9561955-20250227",
@@ -91684,7 +91696,8 @@
    "listingShares": 10587956,
    "offerShares": 1580000
   },
-  "corpCode": "01803635"
+  "corpCode": "01803635",
+  "track": "general"
  },
  {
   "id": "ndbb92ea2-20250314",
@@ -91960,7 +91973,8 @@
    "listingShares": 38526312,
    "offerShares": 10000000
   },
-  "corpCode": "00182696"
+  "corpCode": "00182696",
+  "track": "general"
  },
  {
   "id": "01902990-20250407",
@@ -92041,7 +92055,8 @@
    "listingShares": 6330000,
    "offerShares": 6000000
   },
-  "corpCode": "01902990"
+  "corpCode": "01902990",
+  "track": "general"
  },
  {
   "id": "00683061-20250409",
@@ -92150,7 +92165,8 @@
    "listingShares": 36526017,
    "offerShares": 7500000
   },
-  "corpCode": "00683061"
+  "corpCode": "00683061",
+  "track": "general"
  },
  {
   "id": "01294110-20250410",
@@ -92289,7 +92305,8 @@
     "revenue": 384796,
     "operatingIncome": 33555
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01884065-20250415",
@@ -92392,7 +92409,8 @@
     "liabilities": 883601,
     "equity": 31411640031500000000
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "naec344cf-20250415",
@@ -92527,7 +92545,8 @@
     "liabilities": 35850004,
     "equity": 1064150001100000100
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01211889-20250415",
@@ -92636,7 +92655,8 @@
    "listingShares": 9551420,
    "offerShares": 1500000
   },
-  "corpCode": "01211889"
+  "corpCode": "01211889",
+  "track": "general"
  },
  {
   "id": "n90e0b2ef-20250417",
@@ -92819,7 +92839,8 @@
     "operatingIncome": 711123,
     "netIncome": 236572
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01910324-20250418",
@@ -92901,7 +92922,8 @@
    "listingShares": 5040000,
    "offerShares": 4500000
   },
-  "corpCode": "01910324"
+  "corpCode": "01910324",
+  "track": "general"
  },
  {
   "id": "01194607-20250418",
@@ -93019,7 +93041,8 @@
    "listingShares": 28844443,
    "offerShares": 4400000
   },
-  "corpCode": "01194607"
+  "corpCode": "01194607",
+  "track": "general"
  },
  {
   "id": "00185301-20250421",
@@ -93131,7 +93154,8 @@
    "listingShares": 5105400,
    "offerShares": 1580000
   },
-  "corpCode": "00185301"
+  "corpCode": "00185301",
+  "track": "general"
  },
  {
   "id": "ne837ec84-20250423",
@@ -93266,7 +93290,8 @@
    "listingShares": 6030000,
    "offerShares": 5500000
   },
-  "corpCode": "01906598"
+  "corpCode": "01906598",
+  "track": "general"
  },
  {
   "id": "01910759-20250425",
@@ -93358,7 +93383,8 @@
    "listingShares": 7520000,
    "offerShares": 7000000
   },
-  "corpCode": "01910759"
+  "corpCode": "01910759",
+  "track": "general"
  },
  {
   "id": "00179489-20250430",
@@ -93447,7 +93473,8 @@
    "listingShares": 14600000,
    "offerShares": 3400000
   },
-  "corpCode": "00179489"
+  "corpCode": "00179489",
+  "track": "general"
  },
  {
   "id": "01786958-20250430",
@@ -93568,7 +93595,8 @@
    "listingShares": 7606082,
    "offerShares": 1200000
   },
-  "corpCode": "01786958"
+  "corpCode": "01786958",
+  "track": "general"
  },
  {
   "id": "01385005-20250507",
@@ -93694,7 +93722,8 @@
    "listingShares": 24658770,
    "offerShares": 2470000
   },
-  "corpCode": "01385005"
+  "corpCode": "01385005",
+  "track": "general"
  },
  {
   "id": "01829819-20250509",
@@ -93803,7 +93832,8 @@
    "listingShares": 7623042,
    "offerShares": 1800000
   },
-  "corpCode": "01829819"
+  "corpCode": "01829819",
+  "track": "general"
  },
  {
   "id": "n591f4a04-20250513",
@@ -94061,7 +94091,8 @@
    "listingShares": 21161880,
    "offerShares": 2916000
   },
-  "corpCode": "01810477"
+  "corpCode": "01810477",
+  "track": "general"
  },
  {
   "id": "n5774b8c8-20250522",
@@ -94258,7 +94289,8 @@
     "operatingIncome": 984,
     "netIncome": 967
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n51edcb9b-20250528",
@@ -94508,7 +94540,8 @@
     "revenue": 31547,
     "netIncome": 568
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n51625ff3-20250530",
@@ -94740,7 +94773,8 @@
    "listingShares": 9662730,
    "offerShares": 1300000
   },
-  "corpCode": "01817920"
+  "corpCode": "01817920",
+  "track": "general"
  },
  {
   "id": "n5ac13b93-20250610",
@@ -95018,7 +95052,8 @@
     "operatingIncome": 0,
     "netIncome": 0
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "ne8f6f49a-20250619",
@@ -95201,7 +95236,8 @@
     "operatingIncome": -28,
     "netIncome": -21
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01933981-20250624",
@@ -95330,7 +95366,8 @@
     "capital": 31,
     "equity": 305
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01934935-20250626",
@@ -95412,7 +95449,8 @@
    "listingShares": 7810000,
    "offerShares": 7500000
   },
-  "corpCode": "01934935"
+  "corpCode": "01934935",
+  "track": "general"
  },
  {
   "id": "01935183-20250626",
@@ -95505,7 +95543,8 @@
    "listingShares": 5710000,
    "offerShares": 5000000
   },
-  "corpCode": "01935183"
+  "corpCode": "01935183",
+  "track": "general"
  },
  {
   "id": "01370322-20250626",
@@ -95611,7 +95650,8 @@
    "listingShares": 9415656,
    "offerShares": 1900000
   },
-  "corpCode": "01370322"
+  "corpCode": "01370322",
+  "track": "general"
  },
  {
   "id": "01379563-20250627",
@@ -95697,7 +95737,8 @@
    "listingShares": 8683200,
    "offerShares": 1800000
   },
-  "corpCode": "01379563"
+  "corpCode": "01379563",
+  "track": "general"
  },
  {
   "id": "01787355-20250630",
@@ -95806,7 +95847,8 @@
    "listingShares": 11516391,
    "offerShares": 1720000
   },
-  "corpCode": "01787355"
+  "corpCode": "01787355",
+  "track": "general"
  },
  {
   "id": "n8c2ebb6f-20250630",
@@ -96010,7 +96052,8 @@
    "listingShares": 10850298,
    "offerShares": 1400000
   },
-  "corpCode": "01685677"
+  "corpCode": "01685677",
+  "track": "general"
  },
  {
   "id": "nbc61996f-20250704",
@@ -96146,7 +96189,8 @@
    "listingShares": 11702541,
    "offerShares": 2000000
   },
-  "corpCode": "00677486"
+  "corpCode": "00677486",
+  "track": "general"
  },
  {
   "id": "n20bf1a05-20250711",
@@ -96407,7 +96451,8 @@
     "liabilities": 1337,
     "netIncome": -1171
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00949161-20250715",
@@ -96498,7 +96543,8 @@
    "listingShares": 24094225,
    "offerShares": 6100000
   },
-  "corpCode": "00949161"
+  "corpCode": "00949161",
+  "track": "general"
  },
  {
   "id": "01627363-20250717",
@@ -96615,7 +96661,8 @@
    "listingShares": 33668800,
    "offerShares": 5400000
   },
-  "corpCode": "01627363"
+  "corpCode": "01627363",
+  "track": "growth"
  },
  {
   "id": "n66803cff-20250717",
@@ -96771,7 +96818,8 @@
    "listingShares": 7865714,
    "offerShares": 1180000
   },
-  "corpCode": "01869710"
+  "corpCode": "01869710",
+  "track": "general"
  },
  {
   "id": "01279698-20250721",
@@ -96917,7 +96965,8 @@
     "operatingIncome": -29634,
     "netIncome": -33756
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01529982-20250724",
@@ -97029,7 +97078,8 @@
    "listingShares": 9275767,
    "offerShares": 1000000
   },
-  "corpCode": "01529982"
+  "corpCode": "01529982",
+  "track": "general"
  },
  {
   "id": "01781999-20250724",
@@ -97170,7 +97220,8 @@
     "revenue": 11760,
     "operatingIncome": -355
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01596920-20250725",
@@ -97278,7 +97329,8 @@
    "listingShares": 13756000,
    "offerShares": 2060000
   },
-  "corpCode": "01596920"
+  "corpCode": "01596920",
+  "track": "general"
  },
  {
   "id": "nd85c71cc-20250725",
@@ -97570,7 +97622,8 @@
     "assets": 34,
     "revenue": 112264
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01945339-20250808",
@@ -97667,7 +97720,8 @@
     "liabilities": 35550004,
     "equity": 20644500021000000000
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n98f7c631-20250812",
@@ -97871,7 +97925,8 @@
    "listingShares": 6340000,
    "offerShares": 6000000
   },
-  "corpCode": "01947072"
+  "corpCode": "01947072",
+  "track": "general"
  },
  {
   "id": "n2bf7a162-20250822",
@@ -98013,7 +98068,8 @@
    "listingShares": 6580000,
    "offerShares": 6000000
   },
-  "corpCode": "01946532"
+  "corpCode": "01946532",
+  "track": "general"
  },
  {
   "id": "01946596-20250826",
@@ -98120,7 +98176,8 @@
    "listingShares": 5500000,
    "offerShares": 5000000
   },
-  "corpCode": "01946596"
+  "corpCode": "01946596",
+  "track": "general"
  },
  {
   "id": "01931585-20250828",
@@ -98220,7 +98277,8 @@
     "liabilities": 46546005,
     "equity": 1.0103454001015e+21
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01949140-20250829",
@@ -98302,7 +98360,8 @@
    "listingShares": 5400000,
    "offerShares": 5000000
   },
-  "corpCode": "01949140"
+  "corpCode": "01949140",
+  "track": "general"
  },
  {
   "id": "n83dc1028-20250829",
@@ -98528,7 +98587,8 @@
    "listingShares": 7000000,
    "offerShares": 6000000
   },
-  "corpCode": "01948220"
+  "corpCode": "01948220",
+  "track": "general"
  },
  {
   "id": "01949584-20250910",
@@ -98650,7 +98710,8 @@
     "liabilities": 40512004,
     "equity": 97594800098000010000
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n6bec5985-20250911",
@@ -98785,7 +98846,8 @@
    "listingShares": 7740000,
    "offerShares": 7000000
   },
-  "corpCode": "01949195"
+  "corpCode": "01949195",
+  "track": "general"
  },
  {
   "id": "01445024-20250911",
@@ -98893,7 +98955,8 @@
    "listingShares": 10784454,
    "offerShares": 1700000
   },
-  "corpCode": "01445024"
+  "corpCode": "01445024",
+  "track": "general"
  },
  {
   "id": "01802928-20250912",
@@ -99049,7 +99112,8 @@
     "assets": 7637,
     "revenue": 5722
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00534729-20250918",
@@ -99197,7 +99261,8 @@
     "operatingIncome": 20777,
     "netIncome": 22728
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01554508-20250918",
@@ -99304,7 +99369,8 @@
    "listingShares": 9358300,
    "offerShares": 2500000
   },
-  "corpCode": "01554508"
+  "corpCode": "01554508",
+  "track": "general"
  },
  {
   "id": "01954832-20250918",
@@ -99421,7 +99487,8 @@
     "capital": 61,
     "equity": 606
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "na49bbe23-20250930",
@@ -99613,7 +99680,8 @@
     "operatingIncome": 10610,
     "netIncome": 10598
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01958111-20251010",
@@ -99730,7 +99798,8 @@
     "capital": 24,
     "equity": 235
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nf1f95769-20251015",
@@ -99844,7 +99913,8 @@
    "listingShares": 12966030,
    "offerShares": 2000000
   },
-  "corpCode": "01782183"
+  "corpCode": "01782183",
+  "track": "general"
  },
  {
   "id": "01859500-20251028",
@@ -99951,7 +100021,8 @@
    "listingShares": 14790280,
    "offerShares": 2000000
   },
-  "corpCode": "01859500"
+  "corpCode": "01859500",
+  "track": "general"
  },
  {
   "id": "01957909-20251030",
@@ -100042,7 +100113,8 @@
    "listingShares": 7350000,
    "offerShares": 6000000
   },
-  "corpCode": "01957909"
+  "corpCode": "01957909",
+  "track": "general"
  },
  {
   "id": "n9daa3792-20251030",
@@ -100212,7 +100284,8 @@
    "listingShares": 6500000,
    "offerShares": 6000000
   },
-  "corpCode": "01949469"
+  "corpCode": "01949469",
+  "track": "general"
  },
  {
   "id": "n23acde95-20251104",
@@ -100484,7 +100557,8 @@
    "listingShares": 12050305,
    "offerShares": 1600000
   },
-  "corpCode": "00577593"
+  "corpCode": "00577593",
+  "track": "general"
  },
  {
   "id": "01203312-20251110",
@@ -100626,7 +100700,8 @@
     "operatingIncome": 0,
     "netIncome": 0
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00960623-20251111",
@@ -100731,7 +100806,8 @@
    "listingShares": 18880141,
    "offerShares": 3000000
   },
-  "corpCode": "00960623"
+  "corpCode": "00960623",
+  "track": "general"
  },
  {
   "id": "01424261-20251112",
@@ -100871,7 +100947,8 @@
     "operatingIncome": 6146,
     "netIncome": 4925
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n28bb29ca-20251113",
@@ -101069,7 +101146,8 @@
     "operatingIncome": -8041,
     "netIncome": -13774
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01963520-20251121",
@@ -101170,7 +101248,8 @@
    "listingShares": 5340000,
    "offerShares": 5000000
   },
-  "corpCode": "01963520"
+  "corpCode": "01963520",
+  "track": "general"
  },
  {
   "id": "01965698-20251121",
@@ -101270,7 +101349,8 @@
     "liabilities": 50970005,
     "equity": 1.344903000135e+22
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01963140-20251124",
@@ -101372,7 +101452,8 @@
    "listingShares": 5620000,
    "offerShares": 5000000
   },
-  "corpCode": "01963140"
+  "corpCode": "01963140",
+  "track": "general"
  },
  {
   "id": "n1c5e65c4-20251124",
@@ -101551,7 +101632,8 @@
    "listingShares": 25182861,
    "offerShares": 2600000
   },
-  "corpCode": "01565364"
+  "corpCode": "01565364",
+  "track": "general"
  },
  {
   "id": "01379129-20251128",
@@ -101689,7 +101771,8 @@
     "operatingIncome": 8733,
     "netIncome": 7296
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nc5d3bffa-20251128",
@@ -101798,7 +101881,8 @@
    "listingShares": 5970000,
    "offerShares": 5400000
   },
-  "corpCode": "01985203"
+  "corpCode": "01985203",
+  "track": "general"
  },
  {
   "id": "n94e68f62-20251209",
@@ -101951,7 +102035,8 @@
    "listingShares": 6310000,
    "offerShares": 6000000
   },
-  "corpCode": "01964246"
+  "corpCode": "01964246",
+  "track": "general"
  },
  {
   "id": "n903d65dd-20251216",
@@ -102122,7 +102207,8 @@
    "listingShares": 14172151,
    "offerShares": 2380000
   },
-  "corpCode": "01755259"
+  "corpCode": "01755259",
+  "track": "general"
  },
  {
   "id": "n622ae0e5-20251223",
@@ -102337,7 +102423,8 @@
    "listingShares": 10260882,
    "offerShares": 2400000
   },
-  "corpCode": "00920731"
+  "corpCode": "00920731",
+  "track": "general"
  },
  {
   "id": "n8aa01c2d-20260116",
@@ -102489,7 +102576,8 @@
    "listingShares": 6740000,
    "offerShares": 6500000
   },
-  "corpCode": "01976418"
+  "corpCode": "01976418",
+  "track": "general"
  },
  {
   "id": "01501764-20260130",
@@ -102597,7 +102685,8 @@
    "listingShares": 7625791,
    "offerShares": 1200000
   },
-  "corpCode": "01501764"
+  "corpCode": "01501764",
+  "track": "general"
  },
  {
   "id": "01586923-20260130",
@@ -102704,7 +102793,8 @@
    {
     "year": 2023
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nad440378-20260130",
@@ -102920,7 +103010,8 @@
     "operatingIncome": 2602,
     "netIncome": 3486
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01013612-20260227",
@@ -103012,7 +103103,8 @@
    "listingShares": 13749097,
    "offerShares": 1400000
   },
-  "corpCode": "01013612"
+  "corpCode": "01013612",
+  "track": "growth"
  },
  {
   "id": "01989041-20260304",
@@ -103127,7 +103219,8 @@
     "capital": 24,
     "equity": 236
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01987779-20260320",
@@ -103214,7 +103307,8 @@
     "liabilities": 50980005,
     "equity": 1.244902000125e+22
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01588897-20260323",
@@ -103344,7 +103438,8 @@
     "revenue": 271,
     "netIncome": -251
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01947443-20260323",
@@ -103465,7 +103560,8 @@
     "operatingIncome": -2395,
     "netIncome": -8027
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01649408-20260324",
@@ -103577,7 +103673,8 @@
    "listingShares": 11335408,
    "offerShares": 2500000
   },
-  "corpCode": "01649408"
+  "corpCode": "01649408",
+  "track": "general"
  },
  {
   "id": "n6d9ae4f3-20260325",
@@ -103795,7 +103892,8 @@
     "operatingIncome": 7667,
     "netIncome": 7158
    }
-  ]
+  ],
+  "track": "unprofitable"
  },
  {
   "id": "01540903-20260407",
@@ -103889,7 +103987,8 @@
    "listingShares": 13116380,
    "offerShares": 1400000
   },
-  "corpCode": "01540903"
+  "corpCode": "01540903",
+  "track": "general"
  },
  {
   "id": "01658035-20260408",
@@ -103985,7 +104084,8 @@
    "listingShares": 9566000,
    "offerShares": 2200000
   },
-  "corpCode": "01658035"
+  "corpCode": "01658035",
+  "track": "general"
  },
  {
   "id": "01705740-20260410",
@@ -104091,7 +104191,8 @@
    "listingShares": 14322238,
    "offerShares": 2000000
   },
-  "corpCode": "01705740"
+  "corpCode": "01705740",
+  "track": "general"
  },
  {
   "id": "01564514-20260413",
@@ -104174,7 +104275,8 @@
    "listingShares": 20072810,
    "offerShares": 4500000
   },
-  "corpCode": "01564514"
+  "corpCode": "01564514",
+  "track": "general"
  },
  {
   "id": "01867688-20260415",
@@ -104297,7 +104399,8 @@
    {
     "year": 2023
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01801026-20260416",
@@ -104439,7 +104542,8 @@
     "operatingIncome": 2486,
     "netIncome": 5231
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01749559-20260416",
@@ -104557,7 +104661,8 @@
    "listingShares": 27202650,
    "offerShares": 4000000
   },
-  "corpCode": "01749559"
+  "corpCode": "01749559",
+  "track": "general"
  },
  {
   "id": "00229085-20260421",
@@ -104683,7 +104788,8 @@
    "listingShares": 5843707,
    "offerShares": 1700000
   },
-  "corpCode": "00229085"
+  "corpCode": "00229085",
+  "track": "general"
  },
  {
   "id": "01876251-20260422",
@@ -104789,7 +104895,8 @@
    "listingShares": 12195845,
    "offerShares": 2000000
   },
-  "corpCode": "01876251"
+  "corpCode": "01876251",
+  "track": "general"
  },
  {
   "id": "01028933-20260430",
@@ -104934,7 +105041,8 @@
     "operatingIncome": 1615,
     "netIncome": 3170
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n3566c39b-20260430",
@@ -105130,7 +105238,8 @@
     "revenue": 4094,
     "netIncome": -1065
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n3dafd001-20260430",
@@ -105371,7 +105480,8 @@
    "listingShares": 11107849,
    "offerShares": 2222000
   },
-  "corpCode": "01754737"
+  "corpCode": "01754737",
+  "track": "general"
  },
  {
   "id": "nf030f65c-20260521",
@@ -105500,7 +105610,8 @@
    "listingShares": 14538019,
    "offerShares": 2180000
   },
-  "corpCode": "01956751"
+  "corpCode": "01956751",
+  "track": "general"
  },
  {
   "id": "ne92208ad-20260521",
@@ -105723,7 +105834,8 @@
     "assets": 8297,
     "revenue": 8027
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01706509-20260528",
@@ -105859,7 +105971,8 @@
     "equity": -29587,
     "revenue": 3474
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n3b16d68d-20260528",
@@ -106015,7 +106128,8 @@
     "liabilities": 39350004,
     "equity": 54606500055000010000
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01705573-20260529",
@@ -106164,7 +106278,8 @@
     "operatingIncome": -61,
     "netIncome": -61
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01860700-20260529",
@@ -106291,7 +106406,8 @@
     "operatingIncome": 1756,
     "netIncome": 2499
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "n0350328e-20260529",
@@ -106445,7 +106561,8 @@
    "listingShares": 17729964,
    "offerShares": 4400000
   },
-  "corpCode": "01025617"
+  "corpCode": "01025617",
+  "track": "general"
  },
  {
   "id": "ne48b149c-20260611",
@@ -106617,7 +106734,8 @@
    "listingShares": 6670000,
    "offerShares": 6500000
   },
-  "corpCode": "02032951"
+  "corpCode": "02032951",
+  "track": "general"
  },
  {
   "id": "n80fd204d-20260612",
@@ -106748,7 +106866,8 @@
     "liabilities": 57460006,
     "equity": 1.6942540001699999e+22
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01965157-20260612",
@@ -106828,7 +106947,8 @@
    "listingShares": 6410000,
    "offerShares": 6000000
   },
-  "corpCode": "01965157"
+  "corpCode": "01965157",
+  "track": "general"
  },
  {
   "id": "01543043-20260617",
@@ -106977,7 +107097,8 @@
     "operatingIncome": 383,
     "netIncome": 217
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00579342-20260618",
@@ -107098,7 +107219,8 @@
     "operatingIncome": 3156,
     "netIncome": 2225
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n9ef64130-20260619",
@@ -107283,7 +107405,8 @@
    "listingShares": 13914200,
    "offerShares": 2200000
   },
-  "corpCode": "01378005"
+  "corpCode": "01378005",
+  "track": "general"
  },
  {
   "id": "nc0311a76-20260623",
@@ -107651,7 +107774,8 @@
     "year": 2023,
     "revenue": 97713
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01158632-20260706",
@@ -107754,7 +107878,8 @@
     "assets": 31998,
     "revenue": 19521
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01077540-20260709",
@@ -107888,7 +108013,8 @@
     "operatingIncome": 11892,
     "netIncome": 16774
    }
-  ]
+  ],
+  "track": "unprofitable"
  },
  {
   "id": "01795859-20260710",
@@ -107972,7 +108098,8 @@
    "listingShares": 10598414,
    "offerShares": 1700000
   },
-  "corpCode": "01795859"
+  "corpCode": "01795859",
+  "track": "general"
  },
  {
   "id": "02036869-20260713",
@@ -108071,7 +108198,8 @@
     "capital": 24,
     "equity": 236
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n90a9e2ac-20260713",
@@ -108242,7 +108370,8 @@
     "operatingIncome": 57032,
     "netIncome": 136198
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "n2c13e802-20260721",
@@ -108530,7 +108659,8 @@
     "operatingIncome": 57032,
     "netIncome": 136198
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "01135039-20260730",
@@ -108647,7 +108777,8 @@
     "operatingIncome": 1981,
     "netIncome": -4645
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n766c3f35-20260730",
@@ -108852,7 +108983,8 @@
    "listingShares": 14459531,
    "offerShares": 2300000
   },
-  "corpCode": "00960234"
+  "corpCode": "00960234",
+  "track": "general"
  },
  {
   "id": "nb21b3307-20260731",
@@ -109044,7 +109176,8 @@
    "listingShares": 9273280,
    "offerShares": 2030000
   },
-  "corpCode": "00784184"
+  "corpCode": "00784184",
+  "track": "general"
  },
  {
   "id": "02040710-20260810",
@@ -109129,7 +109262,8 @@
     "liabilities": 38770004,
     "equity": 34612300035000000000
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "02041694-20260812",
@@ -109222,7 +109356,8 @@
     "liabilities": 35550004,
     "equity": 1014450001050000100
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "na39317d8-20260814",
@@ -125175,6 +125310,7 @@
   "links": {
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001038"
   },
-  "corpCode": "02032155"
+  "corpCode": "02032155",
+  "track": "general"
  }
 ]
