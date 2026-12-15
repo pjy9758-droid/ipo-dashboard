@@ -27,9 +27,11 @@ export interface CollectDeps {
     eugene?(records: IpoRecord[], raw: RawData, today: string): Promise<EugeneHolding[]>;
     /** IPO 뉴스. 실패하면 data/news.json 은 그대로 둔다 */
     news?(): Promise<NewsItem[]>;
+    /** 금융위·금감원·거래소 IPO 관련 보도. 실패하면 data/policy-news.json 은 그대로 둔다 */
+    policyNews?(): Promise<NewsItem[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[] }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[] }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -113,7 +115,10 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     let news: NewsItem[] | undefined;
     try { news = await deps.fetch.news?.(); }
     catch (e) { console.error(`news skipped: ${(e as Error).message}`); }
-    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}) });
+    let policyNews: NewsItem[] | undefined;
+    try { policyNews = await deps.fetch.policyNews?.(); }
+    catch (e) { console.error(`policy news skipped: ${(e as Error).message}`); }
+    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}) });
     return 0;
   } catch (e) {
     console.error(`collect failed: ${(e as Error).message}`);
@@ -127,7 +132,7 @@ import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument } from './sources/dart';
 import { collectEugene } from './eugene';
-import { fetchNews } from './sources/news';
+import { fetchNews, fetchPolicyNews } from './sources/news';
 
 export function fileDeps(from: string): CollectDeps {
   const key = process.env.DART_API_KEY;
@@ -142,11 +147,13 @@ export function fileDeps(from: string): CollectDeps {
       dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
       eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
       news: () => fetchNews(),
+      policyNews: () => fetchPolicyNews(),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, eugene, news }) => {
+    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews }) => {
       if (eugene) writeFileSync('data/eugene.json', json(eugene));
       if (news) writeFileSync('data/news.json', json(news));
+      if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));
       writeFileSync('data/ipo.json', json(ipo));

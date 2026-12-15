@@ -13,3 +13,6 @@ export const loadEugene = (): EugeneHolding[] =>
 
 export const loadNews = (): NewsItem[] =>
   existsSync(join(process.cwd(), 'data', 'news.json')) ? read<NewsItem[]>('news.json') : [];
+/** 금융위·금감원·거래소 IPO 관련 보도. 첫 수집 전에는 파일이 없다 */
+export const loadPolicyNews = (): NewsItem[] =>
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json') : [];

@@ -120,4 +120,14 @@ describe('runCollect', () => {
     expect(await runCollect(bad.d)).toBe(0);
     expect(bad.written[0].news).toBeUndefined();
   });
+  it('collects regulator news separately; its failure does not stop the run', async () => {
+    const ok = deps();
+    ok.d.fetch.policyNews = async () => [{ title: '금융위, IPO 제도 개선', url: 'https://n/2', published: '2026-12-14T00:00:00.000Z' }];
+    expect(await runCollect(ok.d)).toBe(0);
+    expect(ok.written[0].policyNews).toHaveLength(1);
+    const bad = deps();
+    bad.d.fetch.policyNews = async () => { throw new Error('429'); };
+    expect(await runCollect(bad.d)).toBe(0);
+    expect(bad.written[0].policyNews).toBeUndefined();
+  });
 });

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import s from './sitenav.module.css';
 
-type Page = 'home' | 'listings' | 'brokers' | 'league' | 'eugene' | 'krx' | 'company';
+type Page = 'home' | 'listings' | 'brokers' | 'league' | 'eugene' | 'krx' | 'policy' | 'company';
 
 export function SiteNav({ current }: { current: Page }) {
   const broker = current === 'brokers' || current === 'league';
@@ -12,6 +12,7 @@ export function SiteNav({ current }: { current: Page }) {
       <Link href="/listings/" className={current === 'listings' ? s.on : ''}>상장 리스트</Link>
       <Link href="/brokers/" className={broker ? s.on : ''}>주관사</Link>
       <Link href="/eugene/" className={current === 'eugene' ? s.on : ''}>유진 물량</Link>
+      <Link href="/policy/" className={current === 'policy' ? s.on : ''}>정책·규제</Link>
       <Link href="/krx/" className={current === 'krx' ? s.on : ''}>거래소 조직</Link>
     </nav>
   );

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseNewsRss } from '../../collector/sources/news';
+import { isPolicyNews, parseNewsRss } from '../../collector/sources/news';
 
 const xml = readFileSync('tests/fixtures/news/google-2026-12-15.xml', 'utf-8');
 
@@ -19,4 +19,16 @@ describe('parseNewsRss', () => {
     expect(new Set(items.map(x => x.title)).size).toBe(items.length);
   });
   it('not RSS → layout changed', () => expect(() => parseNewsRss('<html>blocked</html>')).toThrow('news layout changed'));
+});
+
+describe('policy news filter', () => {
+  it('keeps regulator headlines about IPO and listing', () => {
+    expect(isPolicyNews('금융위, 사전수요예측·코너스톤투자자 13일 시행')).toBe(true);
+    expect(isPolicyNews('금감원, 부실 증권신고서 정정요구 공개')).toBe(true);
+    expect(isPolicyNews('거래소, 코스닥 상장폐지 요건 강화')).toBe(true);
+  });
+  it('drops regulator news unrelated to IPO, and IPO news without a regulator', () => {
+    expect(isPolicyNews('금감원, 보험사 건전성 점검')).toBe(false);
+    expect(isPolicyNews('엔키화이트햇 공모가 상단 확정')).toBe(false);
+  });
 });
