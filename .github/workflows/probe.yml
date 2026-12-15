@@ -10,11 +10,17 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: News RSS candidates
+      - name: DART filing list coverage (에스티팜 2016-05, 우리손에프앤지 2016-06)
+        env: { K: "${{ secrets.DART_API_KEY }}" }
         run: |
-          mkdir -p out/news && cd out/news
-          curl -s -A "Mozilla/5.0" -G "https://news.google.com/rss/search" --data-urlencode "q=공모주 OR 수요예측 OR 상장예비심사 when:7d" --data-urlencode "hl=ko" --data-urlencode "gl=KR" --data-urlencode "ceid=KR:ko" -o google.xml -w "google %{http_code} %{size_download}\n"
-          head -c 1500 google.xml; echo
+          mkdir -p out/dartlist && cd out/dartlist
+          for w in "20160401 20160629" "20160515 20160520" "20160615 20160620"; do set -- $w
+            for p in 1 2 3; do
+              curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&bgn_de=$1&end_de=$2&pblntf_ty=C&page_no=$p&page_count=100" -o "c-$1-$2-$p.json"
+              python3 -c "import json,sys;j=json.load(open(sys.argv[1]));print(sys.argv[1],j.get('status'),j.get('message'),'total',j.get('total_count'),'pages',j.get('total_page'),'rows',len(j.get('list',[])));[print('  ',x['corp_name'],x['corp_cls'],x['rcept_dt'],x['report_nm']) for x in j.get('list',[]) if any(n in x['corp_name'] for n in ['에스티팜','우리손','골든센츄리','녹십자랩셀'])]" "c-$1-$2-$p.json"
+            done
+          done
+          rm -f c-*.json
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
