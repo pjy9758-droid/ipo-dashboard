@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { listedRows, COLUMNS, sortRows, averages } from '@/lib/listings';
+import { DEFAULT_COLUMNS, listedRows, COLUMNS, sortRows, averages } from '@/lib/listings';
 import { rec } from '../helpers/record';
 
 const L = (id: string, listing: string, extra: Parameters<typeof rec>[0] = {}) =>
@@ -58,5 +58,12 @@ describe('co-lead managers (공동대표·공동주관)', () => {
     expect(listedRows([co, syn], { ...f, broker: '삼성' }, T).map(r => r.id)).toEqual(['공동']);
     expect(listedRows([co, syn], { ...f, broker: '유진' }, T).map(r => r.id)).toEqual(['인수단']);
     expect(listedRows([co, syn], { ...f, broker: '키움' }, T)).toEqual([]);
+  });
+});
+
+describe('default columns', () => {
+  it('retail competition sits right after institutional', () => {
+    const i = DEFAULT_COLUMNS.indexOf('institutional');
+    expect(DEFAULT_COLUMNS[i + 1]).toBe('retail');
   });
 });

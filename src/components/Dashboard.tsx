@@ -11,7 +11,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
 import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
-import { toKstDate } from '@/lib/dates';
+import { toKstDate, daysBetween } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
 
@@ -207,7 +207,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${s.wide}`}>{tab === 'now' ? '희망 공모가' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={`${s.r} ${s.wide}`}>공모금액</span><span className={s.r}>기관경쟁률</span><span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span><span className={s.r}>공모가</span><span className={`${s.r} ${tab === 'review' ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : tab === 'review' ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={s.list} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -228,8 +228,13 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
-                <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>
-                {tab === 'now'
+                <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
+                  <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>
+                <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : tab === 'review' && r.offer.priceBandHigh == null ? '신고서 전' : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>
+                {tab === 'review'
+                  ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
+                      <span>{r.dates.preReviewFiled ? `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일` : ' '}</span></div>
+                  : tab === 'now'
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band"><b className={s.bandTxt}>{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? `${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : DASH}</b><span>{r.offer.priceBandLow != null ? '원' : ' '}</span></div>
                   : <ReturnCell r={r} />}

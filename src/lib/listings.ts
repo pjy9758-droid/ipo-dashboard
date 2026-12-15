@@ -50,7 +50,7 @@ export const COLUMNS: Column[] = [
   num('revenue', '매출액', r => latestFinancials(r)?.revenue, fmtMil),
   num('netIncome', '순이익', r => latestFinancials(r)?.netIncome, fmtMil, 'signed'),
 ];
-export const DEFAULT_COLUMNS = ['listing', 'market', 'broker', 'price', 'band', 'amount', 'institutional', 'lockup', 'firstDay', 'current'];
+export const DEFAULT_COLUMNS = ['listing', 'market', 'broker', 'price', 'band', 'amount', 'institutional', 'retail', 'lockup', 'firstDay', 'current'];
 
 /** 항목으로 정렬. 값이 없는 회사는 방향과 상관없이 맨 뒤 */
 export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): IpoRecord[] {

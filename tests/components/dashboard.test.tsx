@@ -66,6 +66,23 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
     expect(document.querySelector('[class*=listhead]')!.textContent).toContain('공모가 대비');
   });
+  it('home list shows retail competition next to institutional', () => {
+    const r = rec({ id: 'x', name: '청약사', dates: { preReviewFiled: '2026-03-01', listing: '2026-12-01' }, offer: { finalPrice: 10000 },
+      results: { institutionalCompetition: 800, retailCompetition: 1234.5 } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    expect(screen.getByText('일반경쟁률')).toBeTruthy();
+    expect(screen.getByTestId('retail').textContent).toContain('1,234.5:1');
+  });
+  it('예비심사 tab shows filing date, days since filing, and 신고서 전 when no price', () => {
+    const r = rec({ id: 'pr', name: '심사중', dates: { preReviewFiled: '2026-10-16' } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    expect(screen.getByText('청구일')).toBeTruthy();
+    const row = screen.getByText('심사중').closest('a')!;
+    expect(row.querySelector('[data-testid="filed"]')!.textContent).toMatch(/10\.16.*청구 후 60일/);
+    expect(row.textContent).toContain('신고서 전');
+  });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
