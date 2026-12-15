@@ -1,0 +1,52 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
+import { CalendarBoard } from '@/components/CalendarBoard';
+import { SiteNav } from '@/components/SiteNav';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+const T = '2026-12-15';
+const records = [
+  rec({ id: 'a', name: '가나', market: 'KOSDAQ', offer: { underwriters: ['유진투자증권(주)'] },
+    dates: { demandForecastStart: '2026-12-01', demandForecastEnd: '2026-12-07', subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-18' } }),
+  rec({ id: 'b', name: '다라', market: 'KOSPI', offer: { underwriters: ['삼성증권'] }, dates: { subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16' } }),
+  rec({ id: 'c', name: '지난달', market: 'KOSDAQ', dates: { listing: '2026-11-05' } }),
+];
+const bars = () => screen.queryAllByTestId('cal-bar').map(b => b.textContent);
+
+describe('CalendarBoard', () => {
+  it('shows this month with event bars linking to the company', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('2026년 12월');
+    expect(bars()).toContain('수요가나');
+    expect(bars()).toContain('상장가나');
+    expect(bars()).not.toContain('상장지난달');
+    const bar = screen.getAllByTestId('cal-bar').find(b => b.textContent === '청약다라')!;
+    expect(bar.getAttribute('href')).toMatch(/\/company\/b\/?$/);
+  });
+  it('counts what is in progress today and what is coming', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    expect(screen.getByTestId('cal-now').textContent).toContain('1');      // 다라 청약 중
+    expect(screen.getByTestId('cal-next').textContent).toContain('1');     // 가나 상장 18일
+  });
+  it('filters by event kind, market and search; moves between months', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '상장' }));
+    expect(bars()).toEqual(['상장가나']);
+    fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '전체' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스피' }));
+    expect(bars()).toEqual(['청약다라']);
+    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '전체' }));
+    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '유진' } });
+    expect(bars().every(b => b!.endsWith('가나'))).toBe(true);
+    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: '이전 달' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('2026년 11월');
+    expect(bars()).toContain('상장지난달');
+  });
+  it('nav has 공모 캘린더', () => {
+    render(<SiteNav current="calendar" />);
+    expect(screen.getByRole('link', { name: '공모 캘린더' }).getAttribute('href')).toMatch(/^\/calendar\/?$/);
+  });
+});

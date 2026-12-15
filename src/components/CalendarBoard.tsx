@@ -1,0 +1,97 @@
+'use client';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import type { IpoRecord, Market } from '@/lib/types';
+import { MARKET_LABEL } from '@/lib/format';
+import { addDays } from '@/lib/dates';
+import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type CalKind } from '@/lib/calendar';
+import s from './calendar.module.css';
+
+const LANES = 4;
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
+
+export function CalendarBoard({ records, today }: { records: IpoRecord[]; today: string }) {
+  const [ym, setYm] = useState({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) });
+  const [kind, setKind] = useState<CalKind | null>(null);
+  const [market, setMarket] = useState<Market | null>(null);
+  const [q, setQ] = useState('');
+  const all = useMemo(() => calendarEvents(records), [records]);
+  const events = all.filter(e => (!kind || e.kind === kind) && (!market || e.market === market)
+    && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
+  const weeks = monthWeeks(ym.y, ym.m);
+  const mm = `${ym.y}-${String(ym.m).padStart(2, '0')}`;
+  const inMonth = events.filter(e => e.start.slice(0, 7) <= mm && e.end.slice(0, 7) >= mm);
+  const nowN = events.filter(e => e.start <= today && e.end >= today).length;
+  const soon = addDays(today, 14);
+  const nextN = events.filter(e => e.start > today && e.start <= soon).length;
+  const move = (d: number) => setYm(({ y, m }) => { const t = y * 12 + (m - 1) + d; return { y: Math.floor(t / 12), m: (t % 12) + 1 }; });
+  const chip = (on: boolean) => `${s.chip} ${on ? s.on : ''}`;
+
+  return (
+    <main className={s.wrap}>
+      <header className={s.head}>
+        <h1>{ym.y}년 {ym.m}월 공모 일정 {inMonth.length}건</h1>
+        <p className={s.sub}>
+          <span data-testid="cal-now" className={s.now}>진행 중 <b>{nowN}</b></span>
+          <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b>{nextN}</b></span>
+        </p>
+      </header>
+      <div className={s.filters}>
+        <div className={s.line}>
+          <span className={s.lab}>월</span>
+          <button type="button" className={s.chip} aria-label="이전 달" onClick={() => move(-1)}>‹</button>
+          <b className={s.month}>{ym.y}.{String(ym.m).padStart(2, '0')}</b>
+          <button type="button" className={s.chip} aria-label="다음 달" onClick={() => move(1)}>›</button>
+          <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달</button>
+        </div>
+        <div className={s.line} role="group" aria-label="시장">
+          <span className={s.lab}>시장</span>
+          <button type="button" className={chip(!market)} aria-pressed={!market} onClick={() => setMarket(null)}>전체</button>
+          {MARKETS.map(m => <button key={m} type="button" className={chip(market === m)} aria-pressed={market === m} onClick={() => setMarket(m)}>{MARKET_LABEL[m]}</button>)}
+        </div>
+        <div className={s.line} role="group" aria-label="일정 구분">
+          <span className={s.lab}>구분</span>
+          <button type="button" className={chip(!kind)} aria-pressed={!kind} onClick={() => setKind(null)}>전체</button>
+          {CAL_KINDS.map(k => (
+            <button key={k.key} type="button" className={chip(kind === k.key)} aria-pressed={kind === k.key} onClick={() => setKind(k.key)}>
+              <i className={`${s.dot} ${s[k.key]}`} />{k.label}
+            </button>
+          ))}
+        </div>
+        <div className={s.line}>
+          <span className={s.lab}>검색</span>
+          <input className={s.search} aria-label="회사명·주관사 검색" placeholder="회사명·주관사" value={q} onChange={e => setQ(e.target.value)} />
+        </div>
+      </div>
+
+      <div className={s.cal}>
+        <div className={s.dow}>{DOW.map(d => <span key={d}>{d}</span>)}</div>
+        {weeks.map(week => {
+          const segs = weekSegments(events, week);
+          const shown = segs.filter(g => g.lane < LANES);
+          const hidden = (d: string) => segs.filter(g => g.lane >= LANES && g.event.start <= d && g.event.end >= d).length;
+          return (
+            <div key={week[0]} className={s.week}>
+              {week.map((d, i) => (
+                <div key={d} className={`${s.day} ${d.slice(0, 7) !== mm ? s.out : ''}`} style={{ gridColumn: i + 1 }}>
+                  <span className={`${s.num} ${d === today ? s.today : ''}`}>{Number(d.slice(8))}</span>
+                  {hidden(d) > 0 && <span className={s.more}>+{hidden(d)}</span>}
+                </div>
+              ))}
+              {shown.map(g => (
+                <Link key={`${g.event.id}-${g.event.kind}`} href={`/company/${g.event.id}/`} data-testid="cal-bar"
+                  title={`${g.event.name} ${CAL_KINDS.find(k => k.key === g.event.kind)!.label} ${g.event.start}${g.event.end !== g.event.start ? ` ~ ${g.event.end}` : ''}`}
+                  className={`${s.bar} ${s[g.event.kind]} ${g.continued ? s.cont : ''} ${g.continues ? s.goes : ''}`}
+                  style={{ gridColumn: `${g.col} / span ${g.span}`, gridRow: g.lane + 2 }}>
+                  <span>{CAL_SHORT[g.event.kind]}</span>{g.event.name}
+                </Link>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준 · 막대를 누르면 기업 페이지 · 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
+    </main>
+  );
+}
