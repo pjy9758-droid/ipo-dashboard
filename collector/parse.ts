@@ -2,7 +2,7 @@ import { normalizeDate } from '../src/lib/dates';
 
 /** `1,234.56:1` → 1234.56, `12,000원` → 12000, `-`·빈칸 → undefined */
 export function parseNumber(raw: string | undefined): number | undefined {
-  const s = (raw ?? '').replace(/:1$|원|주|%|\s/g, '').replace(/,/g, '');
+  const s = (raw ?? '').replace(/\s/g, '').replace(/:1$|원|주|%/g, '').replace(/,/g, '');
   if (s === '' || s === '-') return undefined;
   const n = Number(s);
   return Number.isFinite(n) ? n : undefined;

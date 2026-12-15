@@ -150,3 +150,14 @@ describe('groupDartFilings with KIND offerings', () => {
     expect(g.map(x => [x.initial?.rceptNo, x.withdrawn])).toEqual([['20180110000001', true], ['20190601000001', false]]);
   });
 });
+
+describe('parseDartDemandResult on real filings that used to read nothing', () => {
+  const read = (no: string) => parseDartDemandResult(readFileSync(`tests/fixtures/dart/demand-${no}.xml`, 'utf-8'));
+  it('뷰노 2021: "1457.21 : 1" with spaces', () => expect(read('20210215001076').institutionalCompetition).toBe(1457.21));
+  it('에코프로비엠 2019 투자설명서', () => expect(read('20190220000799').institutionalCompetition).toBeGreaterThan(1));
+  it('덕양에너젠 2026: competition as well as lock-up', () => {
+    const r = read('20260119000297');
+    expect(r.institutionalCompetition).toBeGreaterThan(1);
+    expect(r.lockupRatio).toBeCloseTo(0.1438, 3);
+  });
+});

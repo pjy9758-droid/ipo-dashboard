@@ -79,7 +79,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
     const before = precedingText(t);
     const rows = $(t).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td)));
     if (before.includes('수요예측참여내역')) {
-      const comp = rows.find(r => r[0]?.replace(/\s/g, '') === '경쟁률');
+      const comp = rows.find(r => /^경쟁률(\*?\d|주\d\)|\(\d\))?$/.test(r[0]?.replace(/\s/g, '') ?? ''));  // 각주 표시가 붙기도 한다: 경쟁률*2, 경쟁률주2)
       const nums = comp?.slice(1).map(parseNumber).filter((n): n is number => n !== undefined);
       if (nums?.length) out.institutionalCompetition = nums[nums.length - 1];
       // 2016년 무렵: 머리줄의 '단순경쟁률'(또는 '경쟁률') 열 아래에 "531.1 : 1"
@@ -189,7 +189,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 3;
+const DETAIL_V = 4;
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
