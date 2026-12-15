@@ -32,7 +32,6 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <p className={s.eyebrow}>주관사 리그테이블</p>
         <h1>{top ? <>{label} {keyLabel} 1위는 {top.broker},<br />{key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</h1>
         <p className={s.sub}>
           {label} 상장 {t.deals}건 · 증권사 {t.rows.length}곳 · 인수 총액 {eok(t.total)}

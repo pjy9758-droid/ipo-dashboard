@@ -1,6 +1,6 @@
-.wrap { max-width: 1200px; margin: 0 auto; padding: 64px 48px 96px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 40px 48px 96px; }
 .eyebrow { font-size: 15px; font-weight: 600; color: var(--g600); }
-.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
+.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .sub { margin-top: 14px; font-size: 16px; color: var(--g600); }
 .homeTxt { color: var(--accent); font-weight: 700; }
 
