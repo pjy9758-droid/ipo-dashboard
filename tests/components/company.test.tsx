@@ -26,6 +26,10 @@ const full = rec({
 });
 
 describe('CompanyDetail', () => {
+  it('says where the post-listing prices come from', () => {
+    render(<CompanyDetail record={rec({})} today="2026-12-15" />);
+    expect(screen.getByText(/KIND 공모가 대비 주가 기준/)).toBeTruthy();
+  });
   it('shows first-day return against the final price', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     expect(screen.getByTestId('first-day-return').textContent).toBe('+100.0%');

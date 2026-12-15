@@ -147,7 +147,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
               <dt>의무보유 확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
               <dt>일반 청약 경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd>
             </dl>
-            <h2 className={s.h2gap}>상장 후 주가</h2>
+            <h2 className={s.h2gap}>상장 후 주가 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
             <dl className={s.dl}>
               <dt>첫날 종가</dt><dd>{fmtWon(r.prices.firstDayClose)}</dd>
               <dt>공모가 대비</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>
