@@ -68,7 +68,7 @@ export function visibleHoldings(rows: EugeneHolding[], today: string): EugeneHol
     .sort((a, b) => (a.sellableFrom ?? '9999').localeCompare(b.sellableFrom ?? '9999'));
 }
 
-export interface HoldingValue { cost?: number; price?: number; priceDate?: string; ret?: number; gain?: number }
+export interface HoldingValue { cost?: number; price?: number; priceDate?: string; ret?: number; gain?: number; belowStrike?: boolean }
 /** 취득가(주당) · 현재가 · 수익률 · 평가손익. 신주인수권은 행사가를 취득가로 본다 */
 export function valueHolding(h: EugeneHolding, p?: { latest?: number; latestDate?: string; offerPrice?: number }): HoldingValue {
   const cost = h.pricePerShare ?? (h.amountKrw && h.shares ? Math.round(h.amountKrw / h.shares) : undefined)
@@ -78,6 +78,8 @@ export function valueHolding(h: EugeneHolding, p?: { latest?: number; latestDate
     ...(cost ? { cost } : {}),
     ...(price ? { price } : {}),
     ...(price && p?.latestDate ? { priceDate: p.latestDate } : {}),
-    ...(cost && price ? { ret: price / cost - 1, gain: (price - cost) * h.shares } : {}),
+    // 신주인수권은 행사할지 모르는 권리라 현재가가 행사가보다 낮으면 손실로 보지 않는다
+    ...(cost && price && h.kind === 'warrant' && price < cost ? { belowStrike: true }
+      : cost && price ? { ret: price / cost - 1, gain: (price - cost) * h.shares } : {}),
   };
 }

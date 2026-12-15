@@ -3,6 +3,11 @@ import { daysBetween } from '@/lib/dates';
 import s from './eugene.module.css';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
+/** 평가손익: 1억 이상은 억(소수 1자리), 그 아래는 만원 */
+const krwShort = (x: number) => {
+  const a = Math.abs(x), sign = x >= 0 ? '+' : '-';
+  return a >= 1e8 ? `${sign}${(a / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억` : `${sign}${Math.round(a / 1e4).toLocaleString('ko-KR')}만원`;
+};
 const won = (x?: number) => (x === undefined ? '–' : `${(x / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`);
 
 function When({ h, today }: { h: EugeneHolding; today: string }) {
@@ -24,7 +29,7 @@ export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: 
     <main className={s.wrap}>
       <header className={s.head}>
         <h1>유진 물량</h1>
-        <p>유진투자증권이 주관한 공모에서 받은 물량과 팔 수 있는 날 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
+        <p>유진투자증권이 주관한 공모에서 받은 물량과 팔 수 있는 날 · 공시에서 확인할 수 있는 물량만 표시 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
       </header>
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안에 유진투자증권이 주관한 공모의 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
@@ -39,9 +44,9 @@ export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: 
                   <td className={s.num}>{num(h.shares)}</td>
                   <td className={s.num} data-testid="cost">{v.cost ? `${num(v.cost)}원` : '–'}</td>
                   <td className={s.num} data-testid="price">{v.price ? <>{num(v.price)}원{v.priceDate && <small className={s.asof}>{v.priceDate.slice(5).replace('-', '.')}</small>}</> : '–'}</td>
-                  <td className={`${s.num} ${v.ret == null ? '' : v.ret >= 0 ? s.up : s.down}`} data-testid="ret">{v.ret == null ? '–' : `${v.ret >= 0 ? '+' : ''}${(v.ret * 100).toFixed(1)}%`}</td>
+                  <td className={`${s.num} ${v.ret == null ? '' : v.ret >= 0 ? s.up : s.down}`} data-testid="ret">{v.belowStrike ? <span className={s.muted} title="행사 여부가 정해지지 않은 권리라 손실로 보지 않음">행사가 미달</span> : v.ret == null ? '–' : `${v.ret >= 0 ? '+' : ''}${(v.ret * 100).toFixed(1)}%`}</td>
                   <td className={s.num}>{won(h.amountKrw ?? (v.cost ? v.cost * h.shares : undefined))}</td>
-                  <td className={`${s.num} ${v.gain == null ? '' : v.gain >= 0 ? s.up : s.down}`} data-testid="gain">{v.gain == null ? '–' : `${v.gain >= 0 ? '+' : '-'}${num(Math.abs(v.gain))}원`}</td>
+                  <td className={`${s.num} ${v.gain == null ? '' : v.gain >= 0 ? s.up : s.down}`} data-testid="gain">{v.gain == null ? '–' : krwShort(v.gain)}</td>
                   <td>{h.listing ?? '–'}</td>
                   <td className={s.memo}>{[h.until ? `${h.until}까지 행사` : '', h.note ?? ''].filter(Boolean).join(' · ') || '–'}</td>
                   <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
@@ -56,6 +61,8 @@ export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: 
         신주인수권은 공시의 행사 가능 기간을 따릅니다. 실권주 인수분은 보유 의무가 없어 상장일부터 팔 수 있습니다.
         증권발행실적보고서에 실권주 인수로 의무인수 신주를 발행하지 않았다고 적힌 경우 그 물량은 빼고 보여 드립니다.
         아직 못 판 물량과 최근 1년 안에 풀린 물량, 행사 기간이 남은 신주인수권만 보입니다.
+        공시(증권신고서·증권발행실적보고서)에서 확인할 수 있는 물량만 적었으며, 공시 뒤 사고판 물량은 반영하지 않습니다.
+        신주인수권은 행사 여부가 정해지지 않은 권리라 현재가가 행사가보다 낮으면 손실 대신 &lsquo;행사가 미달&rsquo;로 표시합니다.
       </p>
     </main>
   );

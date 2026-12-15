@@ -56,6 +56,13 @@ describe('valueHolding', () => {
     expect(valueHolding({ ...base, pricePerShare: undefined, amountKrw: 125_100_000, shares: 20_850 }, { latest: 5_000 }).cost).toBe(6_000));
   it('실권주 without a price is bought at the offer price', () =>
     expect(valueHolding({ ...base, kind: 'unsubscribed', pricePerShare: undefined }, { latest: 9_300, offerPrice: 18_000 }).cost).toBe(18_000));
+  it('신주인수권 below the exercise price shows no loss (행사 여부 미정)', () =>
+    expect(valueHolding({ ...base, kind: 'warrant', pricePerShare: 19_000 }, { latest: 9_300, latestDate: '2026-12-12' }))
+      .toEqual({ cost: 19_000, price: 9_300, priceDate: '2026-12-12', belowStrike: true }));
+  it('신주인수권 above the exercise price shows the gain', () => {
+    const v = valueHolding({ ...base, kind: 'warrant', pricePerShare: 10_000 }, { latest: 12_000 });
+    expect(v.ret).toBeCloseTo(0.2); expect(v.gain).toBe(2_000_000); expect(v.belowStrike).toBeUndefined();
+  });
   it('no price yet → cost only', () =>
     expect(valueHolding(base, undefined)).toEqual({ cost: 10_000 }));
   it('no cost known → price only, no return', () =>

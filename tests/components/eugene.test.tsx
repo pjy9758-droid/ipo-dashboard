@@ -42,6 +42,23 @@ describe('EugeneBoard', () => {
     expect(screen.getByTestId('cost').textContent).toBe('10,000원');
     expect(screen.getByTestId('price').textContent).toContain('15,000원');
     expect(screen.getByTestId('ret').textContent).toBe('+50.0%');
-    expect(screen.getByTestId('gain').textContent).toBe('+5,000,000원');
+    expect(screen.getByTestId('gain').textContent).toBe('+500만원');   // 길어서 줄이 꺾이지 않게 만원·억 단위
+  });
+
+  it('신주인수권 below the exercise price is not shown as a loss', () => {
+    render(<EugeneBoard holdings={[h({ kind: 'warrant', shares: 40_000, pricePerShare: 19_000, sellableFrom: '2027-02-28' })]} today="2026-12-15" asOf="2026-12-15"
+      prices={{ r: { latest: 9_300 } }} />);
+    expect(screen.getByTestId('ret').textContent).toBe('행사가 미달');
+    expect(screen.getByTestId('gain').textContent).toBe('–');
+    expect(screen.getByTestId('ret').className).not.toMatch(/down/);
+  });
+  it('says only quantities confirmable in disclosures are shown', () => {
+    render(<EugeneBoard holdings={[h({ sellableFrom: '2027-01-01' })]} today="2026-12-15" asOf="2026-12-15" prices={{}} />);
+    expect(screen.getByRole('banner').textContent).toContain('공시에서 확인할 수 있는 물량만');
+  });
+  it('large gains are written in 억', () => {
+    render(<EugeneBoard holdings={[h({ shares: 111_447, pricePerShare: 19_000, sellableFrom: '2027-01-01' })]} today="2026-12-15" asOf="2026-12-15"
+      prices={{ r: { latest: 9_300 } }} />);
+    expect(screen.getByTestId('gain').textContent).toBe('-10.8억');
   });
 });
