@@ -10,17 +10,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART filing list coverage (에스티팜 2016-05, 우리손에프앤지 2016-06)
+      - uses: actions/checkout@v4
+        with: { path: repo, sparse-checkout: .github }
+      - name: DART documents where institutional competition was not read
         env: { K: "${{ secrets.DART_API_KEY }}" }
         run: |
-          mkdir -p out/dartlist && cd out/dartlist
-          for w in "20160401 20160629" "20160515 20160520" "20160615 20160620"; do set -- $w
-            for p in 1 2 3; do
-              curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&bgn_de=$1&end_de=$2&pblntf_ty=C&page_no=$p&page_count=100" -o "c-$1-$2-$p.json"
-              python3 -c "import json,sys;j=json.load(open(sys.argv[1]));print(sys.argv[1],j.get('status'),j.get('message'),'total',j.get('total_count'),'pages',j.get('total_page'),'rows',len(j.get('list',[])));[print('  ',x['corp_name'],x['corp_cls'],x['rcept_dt'],x['report_nm']) for x in j.get('list',[]) if any(n in x['corp_name'] for n in ['에스티팜','우리손','골든센츄리','녹십자랩셀'])]" "c-$1-$2-$p.json"
-            done
-          done
-          rm -f c-*.json
+          python3 repo/.github/probe-docs.py "셀트리온헬스케어 00554024 20170717000339 20170607" "에코프로비엠 01160363 20190220000785 20190118" "뷰노 01344202 20210215001076 20201218" "모니터랩 01583652 20230508000469 20230323" "인벤테라 01869710 20260319000436 20260130" "덕양에너젠 01516933 20260119000297 20251201"
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
