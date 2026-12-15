@@ -1,11 +1,13 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { HOME_BROKER } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
+
+const ROLE_LABEL = { lead: '대표', co: '공동', under: '인수' } as const;
 
 const FIRST_YEAR = 2016;
 const KEYS: { key: LeagueKey; label: string }[] = [
@@ -21,6 +23,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const thisYear = Number(today.slice(0, 4));
   const [year, setYear] = useState<number | null>(thisYear);
   const [key, setKey] = useState<LeagueKey>('amount');
+  const [open, setOpen] = useState<string | null>(null);
   const t = leagueTable(records, year, key, today);
   const top = t.rows[0];
   const maxV = Math.max(...t.rows.map(r => r.amount), 1);
@@ -32,7 +35,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{top ? <>{label} {keyLabel} 1위는 {top.broker},<br />{key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</h1>
+        <h1>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</h1>
         <p className={s.sub}>
           {label} 상장 {t.deals}건 · 증권사 {t.rows.length}곳 · 인수 총액 {eok(t.total)}
           {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{HOME_BROKER} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
@@ -63,7 +66,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
               <span className={s.r}>대표 딜 평균</span><span className={s.r}>인수수수료</span><span>최근 대표주관</span>
             </div>
             {t.rows.map((r, i) => (
-              <div key={r.broker} data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === HOME_BROKER ? s.home : ''}`}>
+              <Fragment key={r.broker}>
+              <div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === HOME_BROKER ? s.home : ''}`}>
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
                   <b>{r.broker}</b>
@@ -74,13 +78,28 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                   ]} />
                 </span>
                 <span className={s.r}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
-                <span className={s.r}><b>{r.deals.lead}건</b><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(' · ') || '–'}</small></span>
+                <span className={s.r}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(' · ') || '–'}</small></span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
                   {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)} · {eok(r.recentLead.amount)}</small></> : <small>–</small>}
                 </span>
               </div>
+              {open === r.broker && (
+                <div className={s.dealsBox} data-testid={`deals-${r.broker}`}>
+                  <p className={s.dealsHead}>{r.broker} · {label} 상장 참여 {r.dealList.length}건</p>
+                  <ul className={s.deals}>
+                    {r.dealList.map(d => (
+                      <li key={d.id}>
+                        <Link href={`/company/${d.id}/`}>{d.name}</Link>
+                        <span>{dot(d.date)} · {ROLE_LABEL[d.role]} · 인수 {eok(d.amount)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              </Fragment>
             ))}
           </div>
         </div>

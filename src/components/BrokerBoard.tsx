@@ -1,21 +1,37 @@
 'use client';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
+import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { brokerTable, MAIN_BROKERS, HOME_BROKER, type BrokerRow } from '@/lib/brokers';
+import { brokerTable, MAIN_BROKERS, HOME_BROKER, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
 
 const n = (x: number) => (x ? String(x) : '–');
 const rankText = (r: { rank: number; tied: boolean }) => `${r.tied ? '공동 ' : ''}${r.rank}위`;
 
-function YearCells({ row, home, now }: { row?: BrokerRow; home: boolean; now: boolean }) {
+type Kind = 'filed' | 'approved';
+type Pick = { broker: string; side: 0 | 1; kind: Kind };
+const BUCKET_LABEL: Record<Bucket, string> = { approved: '승인', rejected: '미승인', withdrawn: '철회', pending: '대기' };
+
+function Count({ value, label, open, onClick }: { value: number; label: string; open: boolean; onClick: () => void }) {
+  if (!value) return <>{n(0)}</>;
+  return (
+    <button type="button" className={`${s.countBtn} ${open ? s.countOn : ''}`} aria-expanded={open} aria-label={`${label} ${value}건 종목 보기`} onClick={onClick}>
+      {n(value)}
+    </button>
+  );
+}
+
+function YearCells({ row, home, now, label, open, onPick }: {
+  row?: BrokerRow; home: boolean; now: boolean; label: string; open?: Kind; onPick: (k: Kind) => void;
+}) {
   const r = row;
   const z = (x: number) => (x ? '' : s.zero);
   return (
     <>
-      <td className={`${s.num} ${s.first} ${z(r?.filed ?? 0)}`}>{n(r?.filed ?? 0)}{home && r?.filed ? <small className={s.rank}>{rankText(r.filedRank)}</small> : null}</td>
+      <td className={`${s.num} ${s.first} ${z(r?.filed ?? 0)}`}><Count value={r?.filed ?? 0} label={`${label} 청구`} open={open === 'filed'} onClick={() => onPick('filed')} />{home && r?.filed ? <small className={s.rank}>{rankText(r.filedRank)}</small> : null}</td>
       <td className={`${s.num} ${s.strong} ${z(r?.approved ?? 0)}`}>
-        {n(r?.approved ?? 0)}
+        <Count value={r?.approved ?? 0} label={`${label} 승인`} open={open === 'approved'} onClick={() => onPick('approved')} />
         {home && r?.approved ? <small className={s.rank}>{rankText(r.approvedRank)}</small> : null}
       </td>
       <td className={s.result}>
@@ -57,20 +73,18 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b));
   const yy = (y: number) => String(y).slice(2);
   const home = find(cur, HOME_BROKER);
+  const [pick, setPick] = useState<Pick | null>(null);
+  const toggle = (broker: string, side: 0 | 1, kind: Kind) =>
+    setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
   const head = () => (
     <><th className={s.first}>청구</th><th>승인</th><th className={s.resultH}>심사 결과</th><th className={s.rateH}>승인율</th></>
   );
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{HOME_BROKER}투자증권
-          {[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, HOME_BROKER); return (
-            <span key={k} className={s.homeLine}>
-              <span data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 청구 {r?.filed ?? 0}건</span>
-              {' '}· 승인 {r?.approved ?? 0}건{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}
-            </span>
-          ); })}
-        </h1>
+        <h1>{HOME_BROKER}투자증권{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, HOME_BROKER); return (
+          <span key={k}>{k ? ' · ' : ' '}<span className={s.hl} data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</span>
+        ); })}</h1>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
       <div className={s.pick}>
@@ -90,14 +104,39 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             <tr className={s.cols}>{head()}{head()}</tr>
           </thead>
           <tbody>
-            {brokers.map((b, i) => (
-              <tr key={b} data-testid={`row-${b}`} className={b === HOME_BROKER ? s.home : ''}>
-                <td className={s.idx}>{i + 1}</td>
-                <th className={s.broker}>{b}</th>
-                <YearCells row={find(prev, b)} home={b === HOME_BROKER} now={false} />
-                <YearCells row={find(cur, b)} home={b === HOME_BROKER} now />
-              </tr>
-            ))}
+            {brokers.map((b, i) => {
+              const op = pick?.broker === b ? pick : null;
+              const opRow = op ? find(op.side === 0 ? prev : cur, b) : undefined;
+              const picked = (opRow?.companies ?? []).filter(c => op?.kind === 'filed' || c.bucket === 'approved');
+              return (
+                <Fragment key={b}>
+                  <tr data-testid={`row-${b}`} className={b === HOME_BROKER ? s.home : ''}>
+                    <td className={s.idx}>{i + 1}</td>
+                    <th className={s.broker}>{b}</th>
+                    <YearCells row={find(prev, b)} home={b === HOME_BROKER} now={false} label={`${yy(yearA)}년`}
+                      open={op?.side === 0 ? op.kind : undefined} onPick={k => toggle(b, 0, k)} />
+                    <YearCells row={find(cur, b)} home={b === HOME_BROKER} now label={`${yy(year)}년`}
+                      open={op?.side === 1 ? op.kind : undefined} onPick={k => toggle(b, 1, k)} />
+                  </tr>
+                  {op && (
+                    <tr className={s.picksRow}>
+                      <td />
+                      <td colSpan={9} data-testid={`picks-${b}`}>
+                        <p className={s.picksHead}>{b} · {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>
+                        <ul className={s.picks}>
+                          {picked.map(c => (
+                            <li key={c.id}>
+                              <Link href={`/company/${c.id}/`}>{c.name}</Link>
+                              <span>{c.filed.slice(5).replace('-', '.')} 청구 · <em className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em></span>
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>

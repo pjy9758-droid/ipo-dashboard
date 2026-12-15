@@ -49,3 +49,14 @@ describe('brokerTable', () => {
     expect(tie.rows.find(r => r.broker === '대신')!.filedRank).toEqual({ rank: 1, tied: false });
   });
 });
+
+describe('brokerTable companies', () => {
+  it('each row lists its companies with their result bucket, newest filing first', () => {
+    const a = { ...pr('2025-02-01', ['유진투자증권(주)'], '심사 승인'), name: '가나' };
+    const b = { ...pr('2025-05-01', ['유진투자증권(주)', '엔에이치투자증권(주)'], '심사철회'), name: '다라' };
+    const row = brokerTable([a, b], 2025).rows.find(r => r.broker === '유진')!;
+    expect(row.companies.map(c => [c.name, c.bucket])).toEqual([['다라', 'withdrawn'], ['가나', 'approved']]);
+    expect(row.companies[0].id).toBe(b.id);
+    expect(brokerTable([a, b], 2025).rows.find(r => r.broker === 'NH')!.companies.map(c => c.name)).toEqual(['다라']);
+  });
+});

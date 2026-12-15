@@ -47,3 +47,10 @@ describe('leagueTable', () => {
     expect(leagueTable(records, null, 'amount', T).rows[0].broker).toBe('미래');
   });
 });
+
+describe('leagueTable deal list', () => {
+  it('each row lists its deals with role and amount, newest first', () => {
+    const r = leagueTable(records, 2026, 'amount', T).rows.find(x => x.broker === '유진')!;
+    expect(r.dealList.map(d => [d.name, d.role, d.amount])).toEqual([['다', 'co', 60 * E], ['나', 'lead', 200 * E], ['가', 'under', 100 * E]]);
+  });
+});

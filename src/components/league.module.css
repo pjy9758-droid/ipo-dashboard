@@ -38,3 +38,16 @@
 @media (min-width: 1200px) { .scroll { overflow-x: visible; } }
 .listhead { position: sticky; top: var(--stick); z-index: 2; background: #fff; padding-top: 10px; }
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .listhead { top: 0; } }
+
+/* 건수를 누르면 참여 상장 목록 */
+.countBtn { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
+.countBtn:hover { background: var(--g100); }
+.countBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
+.countOn { background: var(--g900) !important; color: #fff; text-decoration: none; }
+.dealsBox { background: var(--g50); padding: 16px 16px 18px 52px; border-bottom: 1px solid var(--g100); }
+.dealsHead { font-size: 13px; font-weight: 600; color: var(--g600); margin-bottom: 10px; }
+.deals { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
+.deals li { display: flex; flex-direction: column; gap: 2px; }
+.deals a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: 14.5px; }
+.deals a:hover { text-decoration: underline; }
+.deals span { font-size: 12.5px; color: var(--g500); }

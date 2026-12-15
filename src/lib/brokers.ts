@@ -27,7 +27,7 @@ export function leadBrokers(r: IpoRecord): string[] {
   return [...new Set((syn.length ? syn : r.offer.underwriters).map(brokerShort))];
 }
 
-type Bucket = 'approved' | 'rejected' | 'withdrawn' | 'pending';
+export type Bucket = 'approved' | 'rejected' | 'withdrawn' | 'pending';
 /** 공모철회(및 상장철회·승인효력기간만료)는 심사에서는 승인받았으므로 승인으로 센다 */
 function bucket(r: IpoRecord): Bucket {
   const res = r.preReview?.result?.replace(/\s/g, '');
@@ -52,7 +52,10 @@ export interface Rank { rank: number; tied: boolean }
 export interface BrokerRow {
   broker: string; filed: number; approved: number; rejected: number; withdrawn: number; pending: number;
   approvalRate: number | null; filedRank: Rank; approvedRank: Rank;
+  /** 그 해 청구한 회사. 최근 청구 순 */
+  companies: BrokerCompany[];
 }
+export interface BrokerCompany { id: string; name: string; filed: string; bucket: Bucket }
 
 function ranks(values: Map<string, number>): Map<string, Rank> {
   const out = new Map<string, Rank>();
@@ -69,8 +72,9 @@ export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerR
     const b = bucket(r);
     for (const sp of new Set(r.preReview.sponsors.map(brokerShort))) {
       const row = by.get(sp) ?? { broker: sp, filed: 0, approved: 0, rejected: 0, withdrawn: 0, pending: 0, approvalRate: null,
-        filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false } };
+        filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false }, companies: [] };
       row.filed++; row[b]++;
+      row.companies.push({ id: r.id, name: r.name, filed: r.dates.preReviewFiled!, bucket: b });
       by.set(sp, row);
     }
   }
@@ -81,6 +85,7 @@ export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerR
     row.approvalRate = decided ? row.approved / decided : null;
     row.filedRank = fr.get(row.broker)!;
     row.approvedRank = ar.get(row.broker)!;
+    row.companies.sort((a, b) => b.filed.localeCompare(a.filed));
   }
   return { rows: [...by.values()].sort((a, b) => b.filed - a.filed || a.broker.localeCompare(b.broker)) };
 }

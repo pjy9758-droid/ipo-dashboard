@@ -1,8 +1,7 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 40px 48px 96px; }
 .eyebrow { font-size: 15px; font-weight: 600; color: var(--g600); }
-.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.head h1 .homeLine { display: block; color: var(--g900); font-size: .7em; margin-top: 6px; }
-.head h1 .homeLine > span { color: var(--accent); }
+.head h1 { font-size: 34px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
+.head h1 .hl { color: var(--accent); }
 .sub { margin-top: 14px; font-size: 16px; color: var(--g600); }
 
 .pick { display: flex; align-items: center; gap: 8px; margin-top: 32px; font-size: 15px; color: var(--g600); }
@@ -54,3 +53,20 @@ tr.home .rate.now b { color: var(--accent); }
 .table thead { position: sticky; top: var(--stick); z-index: 2; background: #fff; box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
+
+/* 숫자를 누르면 그 종목 목록 */
+.countBtn { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
+.countBtn:hover { background: var(--g100); }
+.countBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
+.countOn { background: var(--g900) !important; color: #fff; text-decoration: none; }
+.picksRow td { background: var(--g50); text-align: left !important; padding: 16px 12px 18px; }
+.picksHead { font-size: 13px; font-weight: 600; color: var(--g600); margin-bottom: 10px; }
+.picks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
+.picks li { display: flex; flex-direction: column; gap: 2px; }
+.picks a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: 14.5px; }
+.picks a:hover { text-decoration: underline; }
+.picks span { font-size: 12.5px; color: var(--g500); }
+.picks em { font-style: normal; font-weight: 600; }
+.b_approved { color: var(--ok); }
+.b_rejected { color: var(--up); }
+.b_withdrawn, .b_pending { color: var(--g600); }

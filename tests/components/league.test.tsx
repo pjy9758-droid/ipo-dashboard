@@ -38,6 +38,17 @@ describe('LeagueBoard', () => {
     fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' }));
     expect(screen.getAllByTestId(/^league-/).length).toBe(3);
   });
+  it('clicking the deal count lists the broker listings with role', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    const row = screen.getByTestId('league-유진');
+    fireEvent.click(within(row).getByRole('button', { name: '유진 상장 2건 보기' }));
+    const list = screen.getByTestId('deals-유진');
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['다라', '가나']);
+    expect(list.textContent).toContain('대표');
+    expect(list.textContent).toContain('인수');
+    fireEvent.click(within(row).getByRole('button', { name: '유진 상장 2건 보기' }));
+    expect(screen.queryByTestId('deals-유진')).toBeNull();
+  });
   it('empty year says so', () => {
     render(<LeagueBoard records={records} today={T} asOf={T} />);
     fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2019' } });
