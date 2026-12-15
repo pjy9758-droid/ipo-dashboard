@@ -54,6 +54,25 @@ describe('Dashboard', () => {
     expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('50~100% 1 · 100% 이상 2');   // 25,000 ÷ 13,000 = +92%
     expect(row.textContent).toContain('800.0:1');
   });
+  it('clicking a quarter row opens the list of its companies, linked to their pages', () => {
+    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
+      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
+    render(<Dashboard records={[...records, L('분기회사가', '2026-11-02', 13000), L('분기회사나', '2026-08-02', 12000)]} meta={okMeta} today={TODAY} />);
+    const sec = screen.getByTestId('pricing');
+    expect(within(sec).queryByTestId('q-list')).toBeNull();
+    const btn = within(within(sec).getByTestId('q-2026 4Q')).getByRole('button');
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(btn);
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    const list = within(sec).getByTestId('q-list');
+    const link = within(list).getByRole('link', { name: /분기회사가/ });
+    expect(link.getAttribute('href')).toMatch(/^\/company\/분기회사가\/?$/);
+    expect(list.textContent).toContain('상단 초과');
+    expect(list.textContent).toContain('+92.3%');
+    expect(within(list).queryByText('분기회사나')).toBeNull();
+    fireEvent.click(btn);
+    expect(within(sec).queryByTestId('q-list')).toBeNull();
+  });
   it('default period is this year, but companies still in progress from last year stay in the pipeline', () => {
     const more = [...records,
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),

@@ -241,6 +241,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
 /** 분기별 확정공모가 위치와 첫날 수익률 (참고 화면 02 방식) */
 function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const qs = quarterlyPricing(rows, today, 8);
+  const [open, setOpen] = useState<string | null>(null);
   if (!qs.length) return null;
   return (
     <section className={s.pricing} data-testid="pricing">
@@ -252,8 +253,11 @@ function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
       </div>
       <div className={s.pHead}><span>분기</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중앙값</span><span>첫날 종가 수익률</span></div>
       {qs.map(q => (
-        <div key={q.quarter} className={s.pRow} data-testid={`q-${q.quarter}`}>
-          <b>{q.quarter}</b>
+        <div key={q.quarter} data-testid={`q-${q.quarter}`}>
+        <div className={`${s.pRow} ${open === q.quarter ? s.pOpen : ''}`}>
+          <button type="button" className={s.pBtn} aria-expanded={open === q.quarter} onClick={() => setOpen(open === q.quarter ? null : q.quarter)}>
+            <b>{q.quarter}</b><i aria-hidden className={s.chev} />
+          </button>
           <span className={s.r}><b>{q.listed}건</b></span>
           <StackBar parts={[
             { label: '상단 초과', value: q.band.above, tone: 'up2' }, { label: '상단', value: q.band.top, tone: 'up1' },
@@ -264,8 +268,31 @@ function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
             { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }, { label: '0~50%', value: q.firstDay.to50, tone: 'up0' },
             { label: '50~100%', value: q.firstDay.to100, tone: 'up1' }, { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }]} />
         </div>
+        {open === q.quarter && <QuarterList records={q.records} />}
+        </div>
       ))}
     </section>
+  );
+}
+
+/** 분기를 펼쳤을 때의 회사 목록 */
+function QuarterList({ records }: { records: IpoRecord[] }) {
+  return (
+    <ul className={s.qList} data-testid="q-list">
+      {records.map(r => {
+        const p = r.offer.finalPrice, fd = p && r.prices.firstDayClose ? r.prices.firstDayClose / p - 1 : undefined;
+        return (
+          <li key={r.id}>
+            <Link href={`/company/${r.id}/`} className={s.qItem}>
+              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 · {[MARKET_LABEL[r.market], r.offer.underwriters[0]].filter(Boolean).join(' · ')}</span></span>
+              <span className={s.r}>{p != null ? fmtWon(p) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
+              <span className={s.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
+              <span className={`${s.r} ${fd == null ? '' : fd > 0 ? s.up : fd < 0 ? s.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

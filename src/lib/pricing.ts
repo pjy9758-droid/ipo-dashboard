@@ -2,6 +2,8 @@ import type { IpoRecord } from './types';
 
 export interface QuarterPricing {
   quarter: string; listed: number;
+  /** 그 분기 상장 회사, 상장일 늦은 순 */
+  records: IpoRecord[];
   band: { above: number; top: number; within: number; bottom: number; below: number };
   medianComp: number | null; compCount: number;
   firstDay: { down: number; to50: number; to100: number; over100: number };
@@ -35,6 +37,6 @@ export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): Qu
       }
     }
     const comps = rs.map(r => r.results.institutionalCompetition).filter((x): x is number => x != null);
-    return { quarter, listed: rs.length, band, medianComp: median(comps), compCount: comps.length, firstDay };
+    return { quarter, listed: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band, medianComp: median(comps), compCount: comps.length, firstDay };
   });
 }

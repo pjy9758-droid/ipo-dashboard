@@ -143,3 +143,16 @@
   .pHead, .pRow { grid-template-columns: 64px 1fr 1fr; }
   .pHead > :nth-child(2), .pHead > :nth-child(4), .pRow > :nth-child(2), .pRow > :nth-child(4) { display: none; }
 }
+.pBtn { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: var(--g900); text-align: left; }
+.pBtn b { font-size: 15px; font-weight: 700; }
+.pBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 4px; border-radius: 4px; }
+.chev { width: 7px; height: 7px; border-right: 1.5px solid var(--g500); border-bottom: 1.5px solid var(--g500); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.pOpen .chev { transform: rotate(-135deg) translateY(-1px); }
+.pRow:hover { background: var(--g50); }
+.pOpen { border-bottom-color: transparent; }
+.qList { list-style: none; margin: 0 0 8px; padding: 4px 16px; background: var(--g50); border-radius: 12px; }
+.qItem { display: grid; grid-template-columns: 1fr 120px 120px 110px; gap: 16px; align-items: center; padding: 12px 0; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
+.qList li + li .qItem { border-top: 1px solid var(--g200); }
+.qItem small { display: block; font-size: 12px; font-weight: 500; color: var(--g500); margin-top: 2px; }
+.qItem:hover .nm b { text-decoration: underline; }
+@media (max-width: 960px) { .qItem { grid-template-columns: 1fr 90px 90px; } .qItem > :nth-child(3) { display: none; } }
