@@ -13,7 +13,8 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency: { group: data-writer, cancel-in-progress: false }
+# 수집(데이터 쓰기)은 한 번에 하나씩. 코드 push는 데이터를 쓰지 않으므로 수집을 기다리지 않고 바로 배포한다.
+concurrency: { group: "${{ github.event_name == 'push' && 'deploy-only' || 'data-writer' }}", cancel-in-progress: false }
 jobs:
   collect:
     if: github.event_name != 'push'
