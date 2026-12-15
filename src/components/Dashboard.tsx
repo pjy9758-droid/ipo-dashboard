@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
+import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
@@ -35,7 +35,7 @@ function writeFilter(f: Filter, today: string) {
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x]);
 
 // ---------- 화면 ----------
-export function Dashboard({ records, meta, today: buildToday }: { records: IpoRecord[]; meta: Meta; today: string }) {
+export function Dashboard({ records, meta, today: buildToday, news = [] }: { records: IpoRecord[]; meta: Meta; today: string; news?: NewsItem[] }) {
   const [today, setToday] = useState(buildToday);
   const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
@@ -78,11 +78,12 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div>
-            <div ref={listRef}><CompanyList rows={rows} live={live} today={today} focus={focus} setFocus={setFocus} /></div>
+            <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} today={today} focus={focus} setFocus={setFocus} /></div>
             <Trend rows={rows} today={today} />
           </div>
           <aside>
             <WeekSchedule rows={live} today={today} />
+            <News items={news} />
             <Facts rows={rows} filter={filter} today={today} />
           </aside>
         </section>
@@ -249,7 +250,7 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const days = weekSchedule(rows, today);
   return (
-    <div>
+    <div data-testid="week">
       <h3 className={s.asideTitle}>이번 주 일정</h3>
       <div className={s.sched}>
         {days.map(d => (
@@ -257,12 +258,30 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link></li>
               ))}
             </ul>
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** IPO 관련 최신 뉴스 (Google 뉴스 검색, 하루 2회 수집) */
+function News({ items }: { items: NewsItem[] }) {
+  if (!items.length) return null;
+  return (
+    <div className={s.news} data-testid="news">
+      <h3 className={s.asideTitle}>IPO 뉴스</h3>
+      <ul>
+        {items.slice(0, 8).map(n => (
+          <li key={n.url}>
+            <a href={n.url} target="_blank" rel="noreferrer">{n.title}</a>
+            <span>{[n.source, fmtMD(toKstDate(n.published))].filter(Boolean).join(' · ')}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

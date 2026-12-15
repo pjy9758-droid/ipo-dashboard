@@ -2,15 +2,15 @@ import type { IpoRecord } from './types';
 import { addDays } from './dates';
 
 export type EventKind = '수요예측' | '청약' | '상장';
-export interface IpoEvent { date: string; name: string; kind: EventKind }
+export interface IpoEvent { date: string; id: string; name: string; kind: EventKind }
 
 /** 기록에서 일정(수요예측 시작, 청약 시작, 상장) 목록 */
 function events(records: IpoRecord[]): IpoEvent[] {
   const out: IpoEvent[] = [];
   for (const r of records) {
-    if (r.dates.demandForecastStart) out.push({ date: r.dates.demandForecastStart, name: r.name, kind: '수요예측' });
-    if (r.dates.subscriptionStart) out.push({ date: r.dates.subscriptionStart, name: r.name, kind: '청약' });
-    if (r.dates.listing) out.push({ date: r.dates.listing, name: r.name, kind: '상장' });
+    if (r.dates.demandForecastStart) out.push({ date: r.dates.demandForecastStart, id: r.id, name: r.name, kind: '수요예측' });
+    if (r.dates.subscriptionStart) out.push({ date: r.dates.subscriptionStart, id: r.id, name: r.name, kind: '청약' });
+    if (r.dates.listing) out.push({ date: r.dates.listing, id: r.id, name: r.name, kind: '상장' });
   }
   return out;
 }
@@ -20,7 +20,7 @@ export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] 
 }
 
 /** 오늘부터 그 주 금요일까지 (주말이면 다음 주 월~금) 날짜별 일정 */
-export function weekSchedule(records: IpoRecord[], today: string): { date: string; events: { name: string; kind: EventKind }[] }[] {
+export function weekSchedule(records: IpoRecord[], today: string): { date: string; events: { id: string; name: string; kind: EventKind }[] }[] {
   const dow = new Date(`${today}T00:00:00Z`).getUTCDay();   // 0 일 … 6 토
   const start = dow === 6 ? addDays(today, 2) : dow === 0 ? addDays(today, 1) : today;
   const startDow = new Date(`${start}T00:00:00Z`).getUTCDay();
@@ -28,7 +28,7 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
   const days = [];
   for (let i = 0; i <= 5 - startDow; i++) {
     const date = addDays(start, i);
-    days.push({ date, events: all.filter(e => e.date === date).map(({ name, kind }) => ({ name, kind })) });
+    days.push({ date, events: all.filter(e => e.date === date).map(({ id, name, kind }) => ({ id, name, kind })) });
   }
   return days;
 }

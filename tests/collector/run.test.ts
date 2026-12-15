@@ -110,4 +110,14 @@ describe('runCollect', () => {
     expect(await runCollect(d)).toBe(0);
     expect(written[0].raw.financials).toEqual({ u2: { revenue: 7 } });
   });
+  it('collects news; a news failure does not stop the run', async () => {
+    const ok = deps();
+    ok.d.fetch.news = async () => [{ title: '공모주 청약', url: 'https://n/1', published: '2026-12-14T00:00:00.000Z' }];
+    expect(await runCollect(ok.d)).toBe(0);
+    expect(ok.written[0].news).toHaveLength(1);
+    const bad = deps();
+    bad.d.fetch.news = async () => { throw new Error('429'); };
+    expect(await runCollect(bad.d)).toBe(0);
+    expect(bad.written[0].news).toBeUndefined();
+  });
 });

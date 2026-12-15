@@ -167,7 +167,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
               <tbody>
                 {RATIOS.map(([grp, label, key], i) => (
                   <tr key={key}>{(i === 0 || RATIOS[i - 1][0] !== grp) && <th rowSpan={RATIOS.filter(x => x[0] === grp).length}>{grp}</th>}
-                    <td>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{pct2(y[key])}</td>)}</tr>
+                    <td className={s.lbl}>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{pct2(y[key])}</td>)}</tr>
                 ))}
               </tbody>
             </table>
@@ -175,7 +175,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
               <thead><tr><th>주가 지표</th>{v.years.map(y => <th key={y.year}>{y.year}</th>)}</tr></thead>
               <tbody>
                 {MULTIPLES.map(([label, key, won]) => (
-                  <tr key={key}><td>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{won ? fmtWon(round(y[key])) : times(y[key])}</td>)}</tr>
+                  <tr key={key}><td className={s.lbl}>{label}</td>{v.years.map(y => <td key={y.year} className={signCls(y[key])}>{won ? fmtWon(round(y[key])) : times(y[key])}</td>)}</tr>
                 ))}
               </tbody>
             </table>

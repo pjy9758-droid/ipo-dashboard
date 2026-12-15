@@ -62,6 +62,20 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: /예비심사 대기/ }));
     expect(within(screen.getByTestId('company-list')).getByText('심사중테크')).toBeTruthy();
   });
+  it('이번 주 일정 items link to the company page', () => {
+    const more = [...records, rec({ id: 'w1', name: '이번주상장', dates: { preReviewFiled: '2026-05-01', listing: '2026-12-17' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    const link = within(screen.getByTestId('week')).getByRole('link', { name: /이번주상장/ });
+    expect(link.getAttribute('href')).toMatch(/^\/company\/w1\/?$/);
+  });
+  it('shows the latest IPO news linking out', () => {
+    const news = [{ title: '내주 4개사 공모주 청약', source: '연합뉴스', url: 'https://news.example/1', published: '2026-12-14T01:00:00.000Z' }];
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} news={news} />);
+    const a = within(screen.getByTestId('news')).getByRole('link', { name: /내주 4개사 공모주 청약/ });
+    expect(a.getAttribute('href')).toBe('https://news.example/1');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(screen.getByTestId('news').textContent).toContain('연합뉴스');
+  });
   it('filter state is read from the URL', () => {
     window.history.replaceState(null, '', '/?types=general,reit,transfer,spac_merger');
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);

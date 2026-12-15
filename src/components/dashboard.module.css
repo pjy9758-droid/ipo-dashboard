@@ -108,3 +108,14 @@
 .focus { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .focus b { font-size: 17px; font-weight: 700; }
 .focus button { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; background: var(--g100); color: var(--g700); padding: 6px 10px; cursor: pointer; }
+
+.evLink { color: inherit; }
+.evLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.news { margin-top: 40px; }
+.news ul { list-style: none; padding: 0; margin: 0; }
+.news li { padding: 12px 0; border-top: 1px solid var(--g200); }
+.news a { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--g800, #333d4b); }
+.news a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.news span { display: block; margin-top: 4px; font-size: 12.5px; color: var(--g500); }
+
+.listAnchor { scroll-margin-top: 80px; }

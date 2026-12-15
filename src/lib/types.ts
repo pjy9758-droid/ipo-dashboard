@@ -64,3 +64,6 @@ export interface AnnualStatement {
   revenue?: number; operatingIncome?: number; netIncome?: number;
   assets?: number; currentAssets?: number; currentLiabilities?: number; liabilities?: number; capital?: number; equity?: number;
 }
+
+/** IPO 뉴스 한 건 (Google 뉴스 RSS) */
+export interface NewsItem { title: string; source?: string; url: string; published: string }
