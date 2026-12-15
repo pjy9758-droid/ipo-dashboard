@@ -54,7 +54,7 @@ describe('Dashboard', () => {
     expect(ret.textContent).toContain('+50.0%');
     expect(ret.textContent).toContain('첫날 +130.0%');
   });
-  it('지금 진행 중 tab shows the price band where other tabs show the return', () => {
+  it('공모 진행 tab shows the price band where other tabs show the return', () => {
     const live = rec({ id: '진행', name: '진행중회사', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20', demandForecastEnd: '2026-12-21' },
       offer: { priceBandLow: 9500, priceBandHigh: 11500 } });
     render(<Dashboard records={[...records, live]} meta={okMeta} today={TODAY} />);
@@ -117,6 +117,11 @@ describe('Dashboard', () => {
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
     expect(listRow('특례사').textContent).toContain('기술특례');
+  });
+  it('the in-progress tab is called 공모 진행 (신고서 제출부터 상장 전까지)', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    expect(screen.getByRole('tab', { name: /^공모 진행/ })).toBeTruthy();
+    expect(screen.queryByRole('tab', { name: /지금 진행 중/ })).toBeNull();
   });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },

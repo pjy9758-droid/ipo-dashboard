@@ -171,8 +171,8 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
 }
 
 /** periodStages: 기간 필터 안에서만 보이는 단계 (예비심사 탭의 미승인·철회) */
-const TABS: { key: string; label: string; stages: Stage[]; periodStages?: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
-  { key: 'now', label: '지금 진행 중', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
+const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+  { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
   { key: 'review', label: '예비심사', live: true, stages: ['pre_review', 'approved'], periodStages: ['rejected', 'withdrawn'],
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
@@ -218,7 +218,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
       )}
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
-          <button key={x.key} role="tab" aria-selected={!fs && x.key === tab} className={!fs && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
+          <button key={x.key} role="tab" title={x.hint} aria-selected={!fs && x.key === tab} className={!fs && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
             {x.label} <small>{rowsOf(x).length}</small>
           </button>
         ))}
