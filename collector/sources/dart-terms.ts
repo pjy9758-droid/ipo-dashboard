@@ -18,7 +18,7 @@ const TRACKS: [ListingTrack, RegExp][] = [
   ['bizmodel', /사업모델\s*특례/],
   ['growth', /성장성\s*추천/],
   ['unprofitable', /(당사|회사)[^.]{0,20}이익미실현|이익미실현\s*기업\s*(상장\s*)?(요건|특례)/],
-  ['tech', /(당사|회사)는\s*기술(특례상장|성장)기업|기술평가\s*특례기업으로서|기술특례\s*상장\s*기업으로|기술성\s*평가\s*특례/],
+  ['tech', /기술성장\s*기업에\s*해당|(당사|회사)는\s*기술(특례상장|성장)기업|기술평가\s*특례기업으로서|기술특례\s*상장\s*기업으로|기술성\s*평가\s*특례/],
 ];
 /** 특례 문구가 없으면 일반. 공모·상장 이야기가 없는 문서는 판단하지 않는다 */
 export function detectTrack(text: string): ListingTrack | undefined {

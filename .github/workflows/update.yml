@@ -19,7 +19,7 @@ jobs:
   collect:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # 실행 시점의 커밋이 아니라 최신 브랜치 (앞 작업이 올린 데이터 포함)
