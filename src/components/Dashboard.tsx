@@ -14,18 +14,20 @@ import s from './dashboard.module.css';
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger'];
 const START = '2016-01-01';
+/** 기본 기간: 올해 1월 1일부터 */
+const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
 
 // ---------- 필터 ↔ URL ----------
 function readFilter(today: string): Filter {
   const q = new URLSearchParams(window.location.search);
   const list = <T extends string>(k: string, all: T[]) => { const v = q.get(k); return v === null ? all : (v.split(',').filter(x => (all as string[]).includes(x)) as T[]); };
-  return { markets: list('markets', MARKETS), types: list('types', TYPES), from: q.get('from') ?? START, to: q.get('to') ?? today };
+  return { markets: list('markets', MARKETS), types: list('types', TYPES), from: q.get('from') ?? yearStart(today), to: q.get('to') ?? today };
 }
 function writeFilter(f: Filter, today: string) {
   const q = new URLSearchParams();
   if (f.markets.length !== MARKETS.length) q.set('markets', f.markets.join(','));
   if (f.types.length !== TYPES.length) q.set('types', f.types.join(','));
-  if (f.from !== START) q.set('from', f.from);
+  if (f.from !== yearStart(today)) q.set('from', f.from);
   if (f.to !== today) q.set('to', f.to);
   const qs = q.toString();
   window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
@@ -35,7 +37,7 @@ const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) 
 // ---------- 화면 ----------
 export function Dashboard({ records, meta, today: buildToday }: { records: IpoRecord[]; meta: Meta; today: string }) {
   const [today, setToday] = useState(buildToday);
-  const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: TYPES, from: START, to: buildToday });
+  const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
   useEffect(() => {
     const now = toKstDate(new Date().toISOString());
@@ -46,12 +48,14 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
   const update = (f: Filter) => { setFilter(f); writeFilter(f, today); };
 
   const rows = useMemo(() => applyFilter(records, filter), [records, filter]);
-  const counts = useMemo(() => pipelineCounts(rows, today), [rows, today]);
-  const upcoming = useMemo(() => upcomingEvents(rows, today), [rows, today]);
+  // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
+  const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
+  const counts = useMemo(() => pipelineCounts(live, today), [live, today]);
+  const upcoming = useMemo(() => upcomingEvents(live, today), [live, today]);
   const head = makeHeadline(counts, upcoming);
   const month = today.slice(0, 7);
-  const thisMonthOut = rows.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult?.startsWith(month)).length;
-  const yearListed = rows.filter(r => r.dates.listing?.startsWith(today.slice(0, 4)) && r.dates.listing <= today).length;
+  const thisMonthOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult?.startsWith(month)).length;
+  const yearListed = live.filter(r => r.dates.listing?.startsWith(today.slice(0, 4)) && r.dates.listing <= today).length;
 
   return (
     <>
@@ -62,15 +66,15 @@ export function Dashboard({ records, meta, today: buildToday }: { records: IpoRe
           <h1>{head.parts.map((p, i) => (/\d곳$|^(수요예측|청약|상장)$/.test(p) ? <em key={i}>{p}</em> : <span key={i}>{p}</span>))}</h1>
           <p>예비심사 대기 {counts.pre_review}곳 · 이번 달 미승인·철회 {thisMonthOut}곳 · 올해 상장 {yearListed}곳</p>
         </section>
-        <Pipeline counts={counts} rows={rows} today={today} />
+        <Pipeline counts={counts} rows={live} today={today} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div>
-            <CompanyList rows={rows} today={today} />
+            <CompanyList rows={rows} live={live} today={today} />
             <Trend rows={rows} today={today} />
           </div>
           <aside>
-            <WeekSchedule rows={rows} today={today} />
+            <WeekSchedule rows={live} today={today} />
             <Facts rows={rows} filter={filter} today={today} />
           </aside>
         </section>
@@ -137,26 +141,27 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
   );
 }
 
-const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean }[] = [
-  { key: 'now', label: '지금 진행 중', stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
+const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+  { key: 'now', label: '지금 진행 중', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
-  { key: 'review', label: '예비심사', stages: ['pre_review', 'approved'], sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
+  { key: 'review', label: '예비심사', live: true, stages: ['pre_review', 'approved'], sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
   { key: 'result', label: '미승인·철회', stages: ['rejected', 'withdrawn'], sort: r => r.dates.reviewResult ?? '' },
   { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
 ];
 
-function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
+function CompanyList({ rows: periodRows, live, today }: { rows: IpoRecord[]; live: IpoRecord[]; today: string }) {
   const [tab, setTab] = useState('now');
   const [limit, setLimit] = useState(20);
   const t = TABS.find(x => x.key === tab)!;
-  const list = rows.filter(r => t.stages.includes(currentStage(r, today)))
+  const src = (x: typeof t) => (x.live ? live : periodRows);
+  const list = src(t).filter(r => t.stages.includes(currentStage(r, today)))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
           <button key={x.key} role="tab" aria-selected={x.key === tab} className={x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setLimit(20); }}>
-            {x.label} <small>{rows.filter(r => x.stages.includes(currentStage(r, today))).length}</small>
+            {x.label} <small>{src(x).filter(r => x.stages.includes(currentStage(r, today))).length}</small>
           </button>
         ))}
       </div>

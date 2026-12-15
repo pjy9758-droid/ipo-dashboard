@@ -33,6 +33,16 @@ describe('Dashboard', () => {
     expect(fin.textContent).toContain('63억');
     expect(fin.textContent).toContain('-35억');
   });
+  it('default period is this year, but companies still in progress from last year stay in the pipeline', () => {
+    const more = [...records,
+      rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),
+      rec({ id: 'e', name: '작년상장', dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-03-01', listing: '2025-05-01' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    expect(screen.getByLabelText('시작 월')).toHaveProperty('value', '2026-01');
+    expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
+    fireEvent.click(screen.getByRole('tab', { name: /최근 상장/ }));
+    expect(screen.queryByText('작년상장')).toBeNull();
+  });
   it('filter state is read from the URL', () => {
     window.history.replaceState(null, '', '/?types=general,reit,transfer,spac_merger');
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
