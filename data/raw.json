@@ -17559,58 +17559,6 @@
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221123000115"
   },
   {
-   "name": "피라인모터스",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-27",
-   "reviewResult": "2025-04-07",
-   "outcome": "withdrawn",
-   "resultRaw": "심사 철회",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
-  },
-  {
-   "name": "아이티켐",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-24",
-   "reviewResult": "2025-05-27",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
-  },
-  {
-   "name": "지에프씨생명과학",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-23",
-   "reviewResult": "2025-04-04",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "이전상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
-  },
-  {
-   "name": "오아",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-17",
-   "reviewResult": "2025-04-29",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "스팩 소멸합병",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
-  },
-  {
    "name": "프로티나",
    "market": "KOSDAQ",
    "preReviewFiled": "2024-12-09",
@@ -20068,6 +20016,58 @@
     "미래에셋증권 주식회사"
    ],
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230728000150"
+  },
+  {
+   "name": "피라인모터스",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-27",
+   "reviewResult": "2025-04-07",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
+  },
+  {
+   "name": "아이티켐",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-24",
+   "reviewResult": "2025-05-27",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "KB증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
+  },
+  {
+   "name": "지에프씨생명과학",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-23",
+   "reviewResult": "2025-04-04",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "이전상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
+  },
+  {
+   "name": "오아",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-17",
+   "reviewResult": "2025-04-29",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "스팩 소멸합병",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
   },
   {
    "name": "넥스트젠바이오",
@@ -36172,52 +36172,6 @@
    ]
   },
   {
-   "name": "대진첨단소재",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-27",
-   "demandForecastStart": "2025-02-11",
-   "demandForecastEnd": "2025-02-17",
-   "subscriptionStart": "2025-02-20",
-   "subscriptionEnd": "2025-02-21",
-   "finalPrice": 9000,
-   "amountKrw": 27000000000,
-   "listing": "2025-03-06",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ]
-  },
-  {
-   "name": "오름테라퓨틱",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-23",
-   "demandForecastStart": "2025-01-17",
-   "demandForecastEnd": "2025-01-23",
-   "subscriptionStart": "2025-02-04",
-   "subscriptionEnd": "2025-02-05",
-   "finalPrice": 20000,
-   "amountKrw": 50000000000,
-   "listing": "2025-02-14",
-   "underwriters": [
-    "한국투자증권(주)"
-   ]
-  },
-  {
-   "name": "동국생명과학",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-16",
-   "demandForecastStart": "2025-01-20",
-   "demandForecastEnd": "2025-01-24",
-   "subscriptionStart": "2025-02-05",
-   "subscriptionEnd": "2025-02-06",
-   "finalPrice": 9000,
-   "amountKrw": 18000000000,
-   "listing": "2025-02-17",
-   "underwriters": [
-    "엔에이치투자증권(주)",
-    "KB증권(주)"
-   ]
-  },
-  {
    "name": "위너스일렉",
    "market": "KOSDAQ",
    "registrationFiled": "2024-12-13",
@@ -38013,6 +37967,52 @@
    "listing": "2024-02-23",
    "underwriters": [
     "한화투자증권(주)"
+   ]
+  },
+  {
+   "name": "대진첨단소재",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-27",
+   "demandForecastStart": "2025-02-11",
+   "demandForecastEnd": "2025-02-17",
+   "subscriptionStart": "2025-02-20",
+   "subscriptionEnd": "2025-02-21",
+   "finalPrice": 9000,
+   "amountKrw": 27000000000,
+   "listing": "2025-03-06",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ]
+  },
+  {
+   "name": "오름테라퓨틱",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-23",
+   "demandForecastStart": "2025-01-17",
+   "demandForecastEnd": "2025-01-23",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
+   "finalPrice": 20000,
+   "amountKrw": 50000000000,
+   "listing": "2025-02-14",
+   "underwriters": [
+    "한국투자증권(주)"
+   ]
+  },
+  {
+   "name": "동국생명과학",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-16",
+   "demandForecastStart": "2025-01-20",
+   "demandForecastEnd": "2025-01-24",
+   "subscriptionStart": "2025-02-05",
+   "subscriptionEnd": "2025-02-06",
+   "finalPrice": 9000,
+   "amountKrw": 18000000000,
+   "listing": "2025-02-17",
+   "underwriters": [
+    "엔에이치투자증권(주)",
+    "KB증권(주)"
    ]
   },
   {
@@ -48850,17 +48850,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "엠앤씨솔루션",
-   "listing": "2024-12-16",
-   "firstDayClose": 17267,
-   "month1": 17800,
-   "month3": 28400,
-   "month6": 44867,
-   "year1": 43800,
-   "latest": 13900,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "오상헬스케어",
    "listing": "2024-03-13",
    "firstDayClose": 29350,
@@ -48968,28 +48957,6 @@
    "month6": 9805,
    "year1": 9155,
    "latest": 3655,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "듀켐바이오",
-   "listing": "2024-12-20",
-   "firstDayClose": 9080,
-   "month1": 7640,
-   "month3": 13500,
-   "month6": 10150,
-   "year1": 8600,
-   "latest": 6920,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "쓰리에이로직스",
-   "listing": "2024-12-24",
-   "firstDayClose": 9130,
-   "month1": 6110,
-   "month3": 9250,
-   "month6": 7190,
-   "year1": 6180,
-   "latest": 3340,
    "latestDate": "2026-12-14"
   },
   {
@@ -49122,28 +49089,6 @@
    "month6": 9060,
    "year1": 12270,
    "latest": 7730,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "온코크로스",
-   "listing": "2024-12-18",
-   "firstDayClose": 8960,
-   "month1": 7870,
-   "month3": 10430,
-   "month6": 12710,
-   "year1": 11650,
-   "latest": 3285,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "파인메딕스",
-   "listing": "2024-12-26",
-   "firstDayClose": 16000,
-   "month1": 8880,
-   "month3": 8950,
-   "month6": 7350,
-   "year1": 7870,
-   "latest": 5220,
    "latestDate": "2026-12-14"
   },
   {
@@ -49341,17 +49286,6 @@
    "month6": 27600,
    "year1": 21550,
    "latest": 7450,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "벡트",
-   "listing": "2024-12-16",
-   "firstDayClose": 7730,
-   "month1": 3910,
-   "month3": 3750,
-   "month6": 3620,
-   "year1": 2890,
-   "latest": 2885,
    "latestDate": "2026-12-14"
   },
   {
@@ -49773,17 +49707,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "온코닉테라퓨틱스",
-   "listing": "2024-12-19",
-   "firstDayClose": 4325,
-   "month1": 3688,
-   "month3": 3923,
-   "month6": 5825,
-   "year1": 18740,
-   "latest": 13130,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "M83",
    "listing": "2024-08-22",
    "firstDayClose": 22300,
@@ -49981,28 +49904,6 @@
    "latestDate": "2026-12-14"
   },
   {
-   "name": "신한제14호스팩",
-   "listing": "2024-12-23",
-   "firstDayClose": 1903,
-   "month1": 1949,
-   "month3": 1996,
-   "month6": 2045,
-   "year1": 2040,
-   "latest": 2040,
-   "latestDate": "2026-12-14"
-  },
-  {
-   "name": "키움제10호스팩",
-   "listing": "2024-12-20",
-   "firstDayClose": 1936,
-   "month1": 1990,
-   "month3": 2055,
-   "month6": 2080,
-   "year1": 2095,
-   "latest": 2195,
-   "latestDate": "2026-12-14"
-  },
-  {
    "name": "신한제15호스팩",
    "listing": "2024-11-15",
    "firstDayClose": 2000,
@@ -50066,6 +49967,105 @@
    "month6": 2010,
    "year1": 2090,
    "latest": 2045,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "엠앤씨솔루션",
+   "listing": "2024-12-16",
+   "firstDayClose": 17267,
+   "month1": 17800,
+   "month3": 28400,
+   "month6": 44867,
+   "year1": 43800,
+   "latest": 13900,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "듀켐바이오",
+   "listing": "2024-12-20",
+   "firstDayClose": 9080,
+   "month1": 7640,
+   "month3": 13500,
+   "month6": 10150,
+   "year1": 8600,
+   "latest": 6920,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "쓰리에이로직스",
+   "listing": "2024-12-24",
+   "firstDayClose": 9130,
+   "month1": 6110,
+   "month3": 9250,
+   "month6": 7190,
+   "year1": 6180,
+   "latest": 3340,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "온코크로스",
+   "listing": "2024-12-18",
+   "firstDayClose": 8960,
+   "month1": 7870,
+   "month3": 10430,
+   "month6": 12710,
+   "year1": 11650,
+   "latest": 3285,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "파인메딕스",
+   "listing": "2024-12-26",
+   "firstDayClose": 16000,
+   "month1": 8880,
+   "month3": 8950,
+   "month6": 7350,
+   "year1": 7870,
+   "latest": 5220,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "벡트",
+   "listing": "2024-12-16",
+   "firstDayClose": 7730,
+   "month1": 3910,
+   "month3": 3750,
+   "month6": 3620,
+   "year1": 2890,
+   "latest": 2885,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "온코닉테라퓨틱스",
+   "listing": "2024-12-19",
+   "firstDayClose": 4325,
+   "month1": 3688,
+   "month3": 3923,
+   "month6": 5825,
+   "year1": 18740,
+   "latest": 13130,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "신한제14호스팩",
+   "listing": "2024-12-23",
+   "firstDayClose": 1903,
+   "month1": 1949,
+   "month3": 1996,
+   "month6": 2045,
+   "year1": 2040,
+   "latest": 2040,
+   "latestDate": "2026-12-14"
+  },
+  {
+   "name": "키움제10호스팩",
+   "listing": "2024-12-20",
+   "firstDayClose": 1936,
+   "month1": 1990,
+   "month3": 2055,
+   "month6": 2080,
+   "year1": 2095,
+   "latest": 2195,
    "latestDate": "2026-12-14"
   },
   {
@@ -117241,26 +117241,12 @@
    "lockupRatio": 0.027747605411276785
   },
   {
-   "corpCode": "01455410",
-   "name": "파인메딕스",
-   "rceptNo": "20241219000098",
-   "filed": "2024-12-19",
-   "retailCompetition": 1631.4601777777777
-  },
-  {
    "corpCode": "00870065",
    "name": "쓰리에이로직스",
    "rceptNo": "20241212000606",
    "filed": "2024-12-12",
    "institutionalCompetition": 129.1,
    "lockupRatio": 0.000008151487238846727
-  },
-  {
-   "corpCode": "00870065",
-   "name": "쓰리에이로직스",
-   "rceptNo": "20241218000273",
-   "filed": "2024-12-18",
-   "retailCompetition": 58.457736621083235
   },
   {
    "corpCode": "01845534",
@@ -117380,20 +117366,6 @@
    "retailCompetition": 669.18924
   },
   {
-   "corpCode": "01455492",
-   "name": "데이원컴퍼니",
-   "rceptNo": "20250114000473",
-   "filed": "2025-01-14",
-   "institutionalCompetition": 114.98
-  },
-  {
-   "corpCode": "01455492",
-   "name": "데이원컴퍼니",
-   "rceptNo": "20250120000324",
-   "filed": "2025-01-20",
-   "retailCompetition": 133.462659808964
-  },
-  {
    "corpCode": "01866926",
    "name": "KB제31호스팩",
    "rceptNo": "20241129000593",
@@ -117406,35 +117378,6 @@
    "rceptNo": "20241205000013",
    "filed": "2024-12-05",
    "retailCompetition": 450.73914666666667
-  },
-  {
-   "corpCode": "01728167",
-   "name": "아이지넷",
-   "rceptNo": "20250117000291",
-   "filed": "2025-01-17",
-   "institutionalCompetition": 1138.59,
-   "lockupRatio": 0.003982705152643821
-  },
-  {
-   "corpCode": "01728167",
-   "name": "아이지넷",
-   "rceptNo": "20250123000268",
-   "filed": "2025-01-23",
-   "retailCompetition": 145.99486
-  },
-  {
-   "corpCode": "01590528",
-   "name": "아스테라시스",
-   "rceptNo": "20250113000245",
-   "filed": "2025-01-13",
-   "institutionalCompetition": 1242.4
-  },
-  {
-   "corpCode": "01590528",
-   "name": "아스테라시스",
-   "rceptNo": "20250117000237",
-   "filed": "2025-01-17",
-   "retailCompetition": 1791.3351671232876
   },
   {
    "corpCode": "01519790",
@@ -117459,13 +117402,6 @@
    "institutionalCompetition": 1196.93
   },
   {
-   "corpCode": "01853214",
-   "name": "신한제14호스팩",
-   "rceptNo": "20241216000184",
-   "filed": "2024-12-16",
-   "retailCompetition": 315.986744
-  },
-  {
    "corpCode": "00867034",
    "name": "듀켐바이오",
    "rceptNo": "20241210000172",
@@ -117474,158 +117410,10 @@
    "lockupRatio": 0.00017877361301471903
   },
   {
-   "corpCode": "00867034",
-   "name": "듀켐바이오",
-   "rceptNo": "20241216000257",
-   "filed": "2024-12-16",
-   "retailCompetition": 172.67365034965036
-  },
-  {
    "corpCode": "01877126",
    "name": "키움제10호스팩",
    "rceptNo": "20241210000538",
    "filed": "2024-12-10"
-  },
-  {
-   "corpCode": "01877126",
-   "name": "키움제10호스팩",
-   "rceptNo": "20241216000140",
-   "filed": "2024-12-16",
-   "retailCompetition": 496.71873846153846
-  },
-  {
-   "corpCode": "00863533",
-   "name": "삼양엔씨켐",
-   "rceptNo": "20250114000181",
-   "filed": "2025-01-14",
-   "institutionalCompetition": 1242.26,
-   "lockupRatio": 0.011370878788241666
-  },
-  {
-   "corpCode": "00863533",
-   "name": "삼양엔씨켐",
-   "rceptNo": "20250121000382",
-   "filed": "2025-01-21",
-   "retailCompetition": 1282.304290909091
-  },
-  {
-   "corpCode": "00367400",
-   "name": "모티브링크",
-   "rceptNo": "20250210000466",
-   "filed": "2025-02-10",
-   "institutionalCompetition": 1075.52,
-   "lockupRatio": 0.03363020959665296
-  },
-  {
-   "corpCode": "00367400",
-   "name": "모티브링크",
-   "rceptNo": "20250214000304",
-   "filed": "2025-02-14",
-   "retailCompetition": 1667.2331516470942
-  },
-  {
-   "corpCode": "00351427",
-   "name": "와이즈넛",
-   "rceptNo": "20250113000215",
-   "filed": "2025-01-13",
-   "institutionalCompetition": 64.85,
-   "lockupRatio": 0.003181770900257601
-  },
-  {
-   "corpCode": "00351427",
-   "name": "와이즈넛",
-   "rceptNo": "20250120000409",
-   "filed": "2025-01-20",
-   "retailCompetition": 10.171333333333333
-  },
-  {
-   "corpCode": "01429220",
-   "name": "피아이이",
-   "rceptNo": "20250116000121",
-   "filed": "2025-01-16",
-   "institutionalCompetition": 1117.74,
-   "lockupRatio": 0.006314768278166021
-  },
-  {
-   "corpCode": "01429220",
-   "name": "피아이이",
-   "rceptNo": "20250123000207",
-   "filed": "2025-01-23",
-   "retailCompetition": 82.88373333333334
-  },
-  {
-   "corpCode": "00139834",
-   "name": "LG씨엔에스",
-   "rceptNo": "20250117000576",
-   "filed": "2025-01-17",
-   "institutionalCompetition": 114.38,
-   "lockupRatio": 0.1056776562583397
-  },
-  {
-   "corpCode": "00139834",
-   "name": "LG씨엔에스",
-   "rceptNo": "20250124000891",
-   "filed": "2025-01-24",
-   "retailCompetition": 139.60623809683054
-  },
-  {
-   "corpCode": "01073261",
-   "name": "동방메디컬",
-   "rceptNo": "20250124000579",
-   "filed": "2025-01-24",
-   "institutionalCompetition": 910.14,
-   "lockupRatio": 0.05766906516977935
-  },
-  {
-   "corpCode": "01073261",
-   "name": "동방메디컬",
-   "rceptNo": "20250206000508",
-   "filed": "2025-02-06",
-   "retailCompetition": 106.30433333333333
-  },
-  {
-   "corpCode": "01872219",
-   "name": "유안타제17호스팩",
-   "rceptNo": "20250110000549",
-   "filed": "2025-01-10",
-   "institutionalCompetition": 1200.2
-  },
-  {
-   "corpCode": "01872219",
-   "name": "유안타제17호스팩",
-   "rceptNo": "20250116000245",
-   "filed": "2025-01-16",
-   "retailCompetition": 134.265424
-  },
-  {
-   "corpCode": "01374717",
-   "name": "미트박스",
-   "rceptNo": "20250110000703",
-   "filed": "2025-01-10",
-   "institutionalCompetition": 849.95,
-   "lockupRatio": 0
-  },
-  {
-   "corpCode": "01374717",
-   "name": "미트박스",
-   "rceptNo": "20250116000090",
-   "filed": "2025-01-16",
-   "retailCompetition": 459.0668
-  },
-  {
-   "corpCode": "01137860",
-   "name": "위너스일렉",
-   "rceptNo": "20250212000606",
-   "filed": "2025-02-12",
-   "institutionalCompetition": 1155.04,
-   "lockupRatio": 0.044576157683957125
-  },
-  {
-   "corpCode": "01137860",
-   "name": "위너스일렉",
-   "rceptNo": "20250218000018",
-   "filed": "2025-02-18",
-   "retailCompetition": 1747.7436235294117
   },
   {
    "corpCode": "01233465",
