@@ -12,10 +12,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: DART documents where institutional competition was not read
-        env: { K: "${{ secrets.DART_API_KEY }}", PROBE_RAW: "20210215001076 20190220000799 20170717000343 20260119000297" }
+      - name: KIND pages that may say which listing track a company uses
         run: |
-          python3 repo/.github/probe-docs.py "셀트리온헬스케어 00554024 20170717000339 20170607" "에코프로비엠 01160363 20190220000785 20190118" "뷰노 01344202 20210215001076 20201218" "모니터랩 01583652 20230508000469 20230323" "인벤테라 01869710 20260319000436 20260130" "덕양에너젠 01516933 20260119000297 20251201"
+          mkdir -p out/kind-track && cd out/kind-track
+          UA="Mozilla/5.0"; K=https://kind.krx.co.kr
+          FROM=$(date -d '-120 days' +%F); TO=$(date +%F)
+          # 1) 거래소 공시 중 제목에 '상장예비심사'가 들어간 것
+          curl -sS -m 60 -A "$UA" -e "$K/disclosure/details.do?method=searchDetailsMain" -o disc-prereview.html -w "disc %{http_code} %{size_download}\n" \
+            --data-urlencode method=searchDetailsSub --data-urlencode currentPageSize=100 --data-urlencode pageIndex=1 --data-urlencode orderMode=1 \
+            --data-urlencode orderStat=D --data-urlencode forward=details_sub --data-urlencode reportNm=상장예비심사 \
+            --data-urlencode fromDate=$FROM --data-urlencode toDate=$TO "$K/disclosure/details.do" || true
+          # 2) 신규상장기업 현황 (상장유형 칸이 있는지)
+          curl -sS -m 60 -A "$UA" -o listing-main.html -w "listing-main %{http_code} %{size_download}\n" "$K/listinvstg/listingcompany.do?method=searchListingTypeMain" || true
+          curl -sS -m 60 -A "$UA" -e "$K/listinvstg/listingcompany.do?method=searchListingTypeMain" -o listing-sub.html -w "listing-sub %{http_code} %{size_download}\n" \
+            --data-urlencode method=searchListingTypeSub --data-urlencode currentPageSize=100 --data-urlencode pageIndex=1 --data-urlencode orderMode=1 \
+            --data-urlencode orderStat=D --data-urlencode fromDate=2026-01-01 --data-urlencode toDate=$TO "$K/listinvstg/listingcompany.do" || true
+          # 3) 예비심사 목록 첫 화면 (검색 조건에 트랙 선택지가 있는지)
+          curl -sS -m 60 -A "$UA" -o prereview-main.html -w "prereview-main %{http_code} %{size_download}\n" "$K/listinvstg/listinvstgcom.do?method=searchListInvstgCorpMain" || true
+          ls -la; grep -o "기술[^<\"]\{0,14\}\|특례[^<\"]\{0,10\}\|성장성[^<\"]\{0,8\}" *.html | sort | uniq -c | sort -rn | head -40 || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
