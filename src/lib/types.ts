@@ -23,6 +23,8 @@ export interface IpoRecord {
   reviewOutcome?: ReviewOutcome;
   /** 상장 트랙 (DART 신고서 본문에서 판단) */
   track?: ListingTrack;
+  /** 공시로 모를 때 기사 제목으로 짐작한 트랙 */
+  trackHint?: ListingTrack;
   offer: {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];

@@ -7,7 +7,7 @@ export const TRACK_LABEL: Record<ListingTrack, string> = { general: '일반', te
 /** 상장 트랙. 일반 상장은 DART 신고서로 판단한 트랙, 스팩·리츠·이전상장 등은 그 유형 */
 export function trackLabel(r: IpoRecord): string | undefined {
   if (r.listingType !== 'general') return TYPE_LABEL[r.listingType];
-  return r.track ? TRACK_LABEL[r.track] : undefined;
+  return r.track ? TRACK_LABEL[r.track] : r.trackHint ? `${TRACK_LABEL[r.trackHint]}(기사)` : undefined;
 }
 export const STAGE_LABEL: Record<Stage, string> = {
   pre_review: '예비심사 중', approved: '심사 승인', filed: '신고서 제출', demand_forecast: '수요예측',
