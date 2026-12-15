@@ -37,14 +37,13 @@
 .tabs button small { font-size: 13px; font-weight: 600; color: var(--g400); margin-left: 2px; }
 .tabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
 
-.listhead, .row { display: grid; grid-template-columns: 28px 44px 1fr 120px 150px 104px; gap: 12px; align-items: center; }
+.listhead, .row { display: grid; grid-template-columns: 28px 1fr 120px 150px 104px; gap: 12px; align-items: center; }
 .listhead { padding: 14px 8px 6px; font-size: 13px; color: var(--g500); }
 .r { text-align: right; }
 .list { list-style: none; }
 .row { padding: 16px 8px; border-radius: 12px; }
 .row:hover { background: var(--g50); }
 .rank { font-size: 15px; font-weight: 600; color: var(--accent); }
-.ava { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 15px; color: #fff; }
 .nm { min-width: 0; }
 .nm b { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
 .nm span { display: block; font-size: 13px; color: var(--g500); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -95,6 +94,6 @@
   .hero h1 { font-size: 30px; }
   .flow { grid-template-columns: repeat(3, 1fr); }
   .main { grid-template-columns: 1fr; }
-  .listhead, .row { grid-template-columns: 24px 36px 1fr 96px 92px; }
-  .listhead > :nth-child(5), .row > .col:nth-of-type(2) { display: none; }
+  .listhead, .row { grid-template-columns: 24px 1fr 96px 92px; }
+  .listhead > :nth-child(4), .row > .col:nth-of-type(2) { display: none; }
 }

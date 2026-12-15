@@ -144,8 +144,6 @@ const TABS: { key: string; label: string; stages: Stage[]; sort: (r: IpoRecord) 
   { key: 'result', label: '미승인·철회', stages: ['rejected', 'withdrawn'], sort: r => r.dates.reviewResult ?? '' },
   { key: 'listed', label: '최근 상장', stages: ['listed'], sort: r => r.dates.listing ?? '' },
 ];
-const AVA = ['#c8283e', '#8a4b5a', '#d9822b', '#5b6b5a', '#4e5968', '#6b5b95', '#2f6f73'];
-const avaColor = (name: string) => AVA[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % AVA.length];
 
 function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const [tab, setTab] = useState('now');
@@ -162,7 +160,7 @@ function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span /><span>회사</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당하는 회사가 없어요</p>}
       <ul className={s.list}>
         {list.slice(0, limit).map((r, i) => {
@@ -175,7 +173,6 @@ function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <li key={r.id}>
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <span className={s.ava} style={{ background: avaColor(r.name) }}>{r.name[0]}</span>
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], r.offer.underwriters[0], r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
