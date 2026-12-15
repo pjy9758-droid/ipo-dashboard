@@ -48,8 +48,4 @@ describe('brokerTable', () => {
     expect(tie.rows.find(r => r.broker === '유진')!.filedRank).toEqual({ rank: 2, tied: true });
     expect(tie.rows.find(r => r.broker === '대신')!.filedRank).toEqual({ rank: 1, tied: false });
   });
-  it('lists approved company names per broker', () => {
-    const named = brokerTable([rec({ name: '가나다', dates: { preReviewFiled: '2025-01-01' }, preReview: { sponsors: ['유진투자증권(주)'], result: '심사 승인', type: '신규상장' } })], 2025);
-    expect(named.rows.find(r => r.broker === '유진')!.approvedNames).toEqual(['가나다']);
-  });
 });

@@ -39,3 +39,5 @@
   .timeline { grid-template-columns: repeat(3, 1fr); }
   .grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+.unit { font-size: 12px; font-weight: 400; color: var(--g500, #8b95a1); margin-left: 6px; }

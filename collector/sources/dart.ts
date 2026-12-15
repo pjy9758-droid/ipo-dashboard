@@ -136,7 +136,7 @@ export function groupDartFilings(rows: DartListRow[],
     const n = r.reportName.replace(/\s/g, '');
     let g = current.get(r.corpCode);
     const inCycle = !!g?.initial && r.filed <= addDays(g.initial.filed, CYCLE_DAYS);
-    if (n === '증권신고서(지분증권)') {
+    if (/^(\[첨부(추가|정정)\])?증권신고서\(지분증권\)$/.test(n)) {
       if (g && inCycle && !g.withdrawn) continue;
       g = { corpCode: r.corpCode, name: r.name, corpCls: r.corpCls, initial: r, withdrawn: false };
       current.set(r.corpCode, g); cycles.push(g);

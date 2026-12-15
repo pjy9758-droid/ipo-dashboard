@@ -19,7 +19,13 @@ const STAGES: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', '
 
 export function pipelineCounts(records: IpoRecord[], today: string): Record<Stage, number> {
   const out = Object.fromEntries(STAGES.map((s) => [s, 0])) as Record<Stage, number>;
-  for (const r of records) out[currentStage(r, today)]++;
+  const year = today.slice(0, 4);
+  for (const r of records) {
+    const st = currentStage(r, today);
+    // 심사 승인은 올해 결과가 나온 곳만 센다 (승인 후 공모를 안 한 과거 기업이 쌓이지 않게)
+    if (st === 'approved' && r.dates.reviewResult?.slice(0, 4) !== year) continue;
+    out[st]++;
+  }
   return out;
 }
 

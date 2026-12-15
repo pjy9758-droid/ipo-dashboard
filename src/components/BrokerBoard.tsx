@@ -13,7 +13,7 @@ function YearCells({ row, home, withRate }: { row?: BrokerRow; home: boolean; wi
       <td className={s.num}>{n(r?.filed ?? 0)}{home && r?.filed ? <small className={s.rank}>{rankText(r.filedRank)}</small> : null}</td>
       <td className={`${s.num} ${s.ok}`}>
         {n(r?.approved ?? 0)}
-        {home && r?.approved ? <small className={s.rank}>{rankText(r.approvedRank)}<br />{r.approvedNames.map(x => <span key={x}>{x}</span>)}</small> : null}
+        {home && r?.approved ? <small className={s.rank}>{rankText(r.approvedRank)}</small> : null}
       </td>
       <td className={`${s.num} ${s.ng}`}>{n(r?.rejected ?? 0)}</td>
       <td className={`${s.num} ${s.ng}`}>{n(r?.withdrawn ?? 0)}</td>

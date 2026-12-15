@@ -2,11 +2,13 @@ import type { IpoRecord } from '../src/lib/types';
 import { daysBetween } from '../src/lib/dates';
 import { anchorDate } from '../src/lib/stats';
 import { normalizeName, classifyListingType, makeRecordId, nameKey } from './normalize';
-import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult } from './sources/types';
+import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
 
 export interface MergeInput {
   preReviews: KindPreReview[]; offerings: KindOffering[]; dart: DartOffering[];
   prices: KindPriceResult[]; results: DartDemandResult[];
+  /** 예비심사 상세 URL → 실적 */
+  financials?: Record<string, KindFinancials>;
 }
 export interface Unmatched { source: string; name: string; date: string }
 
@@ -47,6 +49,8 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     r.offer.underwriters = p.underwriters;
     r.links.kind = p.kindUrl;
     r.preReview = { sponsors: p.underwriters, result: p.resultRaw, type: p.typeHint };
+    const fin = p.kindUrl ? input.financials?.[p.kindUrl] : undefined;
+    if (fin) r.financials = fin;
     add(r);
   }
 
@@ -91,7 +95,8 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     const r = findRecord(byName, p.name, p.listing);
     if (!r) { unmatched.push({ source: 'kind-price', name: p.name, date: p.listing }); continue; }
     r.dates.listing = p.listing;
-    if (p.firstDayClose !== undefined) r.prices.firstDayClose = p.firstDayClose;
+    for (const k of ['firstDayClose', 'month1', 'month3', 'month6', 'year1', 'latest', 'latestDate'] as const)
+      if (p[k] !== undefined) (r.prices as Record<string, unknown>)[k] = p[k];
   }
 
   for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);

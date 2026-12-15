@@ -9,7 +9,7 @@ afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
 
 const okMeta: Meta = { updatedAt: '2026-12-14T22:00:00.000Z', sources: { kind: { ok: true, count: 3 }, dart: { ok: true, count: 1 } } };
 const records = [
-  rec({ id: 'a', name: '일반바이오', dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-10' } }),
+  rec({ id: 'a', name: '일반바이오', dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-10' }, financials: { revenue: 6323, netIncome: -3536 } }),
   rec({ id: 'b', name: '엔에이치스팩1호', listingType: 'spac', dates: { preReviewFiled: '2026-07-01', registrationFiled: '2026-11-20', demandForecastStart: '2026-12-11' } }),
   rec({ id: 'c', name: '심사중테크', dates: { preReviewFiled: '2026-11-01' } }),
 ];
@@ -27,6 +27,12 @@ describe('Dashboard', () => {
     expect(window.location.search).toContain('types=');
   });
 
+  it('list shows the latest revenue and net income', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const fin = screen.getByText('일반바이오').closest('a')!.querySelector('[data-testid="fin"]')!;
+    expect(fin.textContent).toContain('63억');
+    expect(fin.textContent).toContain('-35억');
+  });
   it('filter state is read from the URL', () => {
     window.history.replaceState(null, '', '/?types=general,reit,transfer,spac_merger');
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);

@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { Market, ReviewOutcome } from '../../src/lib/types';
 import { parseNumber, parseDateOpt, parseRange } from '../parse';
+import type { KindFinancials } from './types';
 import type { KindPreReview, KindOffering, KindPriceResult } from './types';
 
 export const KIND_BASE = 'https://kind.krx.co.kr';
@@ -81,11 +82,27 @@ export function parseKindOfferings(html: string): KindOffering[] {
 
 export function parseKindPrices(html: string): KindPriceResult[] {
   const { $, rows } = rowsOf(html, ['회사명', '상장일', '공모가', '시가', '종가'], 9);
+  const latestDate = html.match(/최근거래일\s*\((\d{4}-\d{2}-\d{2})\)/)?.[1];
   return rows.map(tr => {
     const c = cellTexts($, tr);
-    const close = parseNumber(c[7]);
-    return { name: c[0], listing: parseDateOpt(c[2]) ?? fail('missing 상장일'), firstDayClose: close ? close : undefined };
+    const n = (i: number) => { const v = parseNumber(c[i]); return v ? v : undefined; };  // 0 = 아직 없음
+    const out: KindPriceResult = { name: c[0], listing: parseDateOpt(c[2]) ?? fail('missing 상장일'), firstDayClose: n(7),
+      month1: n(9), month3: n(11), month6: n(13), year1: n(15), latest: n(17), latestDate };
+    if (!out.latest) delete out.latestDate;
+    return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as KindPriceResult;
   });
+}
+
+/** 예비심사 상세: 청구 때 낸 최근 사업연도 실적 (단위 백만원) */
+export function parseKindPreReviewDetail(html: string): KindFinancials {
+  const $ = cheerio.load(html);
+  const field = new Map<string, string>();
+  $('th').each((_, th) => { field.set($(th).text().replace(/\s/g, ''), $(th).next('td').text().replace(/\s+/g, ' ').trim()); });
+  if (!field.has('매출액(수익)') || !field.has('순이익')) fail('pre-review detail has no 매출액/순이익');
+  const won = (k: string) => parseNumber(field.get(k)?.replace(/\(백만원\)/, ''));
+  const out: KindFinancials = { industry: field.get('업종') || undefined, revenue: won('매출액(수익)'),
+    pretaxIncome: won('법인세차감전계속사업이익'), netIncome: won('순이익'), equity: won('자기자본') };
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as KindFinancials;
 }
 
 // ---- 네트워크 (얇게) ----
@@ -130,6 +147,10 @@ export const fetchKindOfferings = (from: string, to: string) =>
     method: 'searchPubofrProgComSub', forward: 'pubofrprogcom_sub', orderMode: '1', orderStat: 'D', marketType: '',
     searchCorpName: '', fromDate: from, toDate: to,
   }, parseKindOfferings);
+
+/** 예비심사 상세 화면 (GET) */
+export const fetchKindPreReviewDetail = async (url: string) =>
+  parseKindPreReviewDetail(await fetchText(url, { minIntervalMs: 2000, retries: 3, init: { headers: { 'User-Agent': UA, Referer: url } } }));
 
 /** 상장일 기준, 한 번에 3년 이내만 조회된다 */
 export const fetchKindPrices = (from: string, to: string) =>

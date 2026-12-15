@@ -23,6 +23,14 @@ export function fmtKrwBig(x: number): string {
   return `${n0.format(Math.round(x / 1e8))}억원`;
 }
 
+/** 백만원 단위 금액을 억원으로 (1억 미만은 백만원 그대로) */
+export function fmtMil(x: number | undefined): string {
+  if (x == null) return DASH;
+  if (x === 0) return '0';
+  if (Math.abs(x) < 100) return `${n0.format(x)}백만`;
+  return `${n0.format(Math.round(x / 100))}억`;
+}
+
 /** 확정공모가의 희망밴드 안 위치 */
 export function bandPosition(r: IpoRecord): string | undefined {
   const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;

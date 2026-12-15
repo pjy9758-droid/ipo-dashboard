@@ -89,4 +89,23 @@ describe('runCollect', () => {
     expect(await runCollect(d)).toBe(1);
     expect(written).toHaveLength(0);
   });
+  it('fetches pre-review financials once per company and keeps them in raw', async () => {
+    const url = (n: string) => `https://kind.krx.co.kr/x?bizProcNo=${n}`;
+    const prev = { ...emptyRaw(), financials: { [url('old')]: { revenue: 1 } } };
+    const { d, written } = deps({}, prev);
+    const asked: string[] = [];
+    d.fetch.kindPreReviews = async () => [{ ...pr('새회사', '2026-12-01'), kindUrl: url('new') }, { ...pr('옛회사', '2026-11-01'), kindUrl: url('old') }];
+    d.fetch.kindDetail = async u => { asked.push(u); return { revenue: 5, netIncome: -2 }; };
+    expect(await runCollect(d)).toBe(0);
+    expect(asked).toEqual([url('new')]);
+    expect(written[0].raw.financials).toEqual({ [url('old')]: { revenue: 1 }, [url('new')]: { revenue: 5, netIncome: -2 } });
+    expect(written[0].ipo.find(r => r.name === '새회사')!.financials).toEqual({ revenue: 5, netIncome: -2 });
+  });
+  it('a failing detail page skips that company only', async () => {
+    const { d, written } = deps();
+    d.fetch.kindPreReviews = async () => [{ ...pr('가', '2026-12-01'), kindUrl: 'u1' }, { ...pr('나', '2026-12-02'), kindUrl: 'u2' }];
+    d.fetch.kindDetail = async u => { if (u === 'u1') throw new Error('503'); return { revenue: 7 }; };
+    expect(await runCollect(d)).toBe(0);
+    expect(written[0].raw.financials).toEqual({ u2: { revenue: 7 } });
+  });
 });

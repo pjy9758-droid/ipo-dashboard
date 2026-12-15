@@ -61,8 +61,21 @@ describe('parseKindPrices', () => {
   const rows = parseKindPrices(fx('pubprc-2026.html'));
   it('reads every row', () => expect(rows).toHaveLength(72));
   it('first-day close', () =>
-    expect(rows.find(r => r.name === '엔키화이트햇')).toEqual({ name: '엔키화이트햇', listing: '2026-12-11', firstDayClose: 56000 }));
+    expect(rows.find(r => r.name === '엔키화이트햇')).toEqual({ name: '엔키화이트햇', listing: '2026-12-11', firstDayClose: 56000,
+      latest: 56000, latestDate: '2026-12-11' }));
+  it('1개월 price and latest price; 0 means not yet', () =>
+    expect(rows.find(r => r.name === '이에스티')).toEqual({ name: '이에스티', listing: '2026-11-04', firstDayClose: 9890,
+      month1: 3870, latest: 3480, latestDate: '2026-12-11' }));
   it('empty result → []', () => expect(parseKindPrices(emptied(fx('pubprc-2026.html')))).toEqual([]));
   it('missing header → layout changed', () =>
     expect(() => parseKindPrices(fx('pubprc-2026.html').replace(/<th class="thc" scope="col">종가<\/th>/, ''))).toThrow('KIND layout changed'));
+});
+
+import { parseKindPreReviewDetail } from '../../collector/sources/kind';
+describe('parseKindPreReviewDetail', () => {
+  it('reads the latest financials (백만원) and industry', () =>
+    expect(parseKindPreReviewDetail(fx('listinvstg-detail.html'))).toEqual({
+      industry: '자연과학 및 공학 연구개발업', revenue: 0, pretaxIncome: -33760, netIncome: -33760, equity: -61757 }));
+  it('a page without the table → layout changed', () =>
+    expect(() => parseKindPreReviewDetail('<html><body>점검중</body></html>')).toThrow('KIND layout changed'));
 });

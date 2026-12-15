@@ -37,7 +37,7 @@
 .tabs button small { font-size: 13px; font-weight: 600; color: var(--g400); margin-left: 2px; }
 .tabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
 
-.listhead, .row { display: grid; grid-template-columns: 28px 1fr 120px 150px 104px; gap: 12px; align-items: center; }
+.listhead, .row { display: grid; grid-template-columns: 28px 1fr 110px 120px 150px 104px; gap: 12px; align-items: center; }
 .listhead { padding: 14px 8px 6px; font-size: 13px; color: var(--g500); }
 .r { text-align: right; }
 .list { list-style: none; }
@@ -95,5 +95,8 @@
   .flow { grid-template-columns: repeat(3, 1fr); }
   .main { grid-template-columns: 1fr; }
   .listhead, .row { grid-template-columns: 24px 1fr 96px 92px; }
-  .listhead > :nth-child(4), .row > .col:nth-of-type(2) { display: none; }
+  /* 좁은 화면: 실적·공모가 열을 숨긴다 (div 순서: 회사, 실적, 경쟁률, 공모가) */
+  .listhead > :nth-child(3), .listhead > :nth-child(5), .row > div:nth-of-type(2), .row > div:nth-of-type(4) { display: none; }
 }
+
+.neg { color: var(--down, #2f6fdb); }

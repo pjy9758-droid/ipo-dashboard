@@ -6,7 +6,7 @@ import { applyFilter, pipelineCounts, avgReviewDays, outcomeRates, medianInstitu
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
-import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { toKstDate } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
@@ -160,7 +160,7 @@ function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
           </button>
         ))}
       </div>
-      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
+      <div className={s.listhead}><span /><span>회사</span><span className={s.r}>매출 · 순이익</span><span className={s.r}>기관경쟁률</span><span className={s.r}>공모가</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당하는 회사가 없어요</p>}
       <ul className={s.list}>
         {list.slice(0, limit).map((r, i) => {
@@ -174,6 +174,8 @@ function CompanyList({ rows, today }: { rows: IpoRecord[]; today: string }) {
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
                 <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], r.offer.underwriters[0], r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
+                <div className={s.col} data-testid="fin"><b>{fmtMil(r.financials?.revenue)}</b>
+                  <span className={r.financials?.netIncome != null && r.financials.netIncome < 0 ? s.neg : undefined}>{r.financials?.netIncome != null ? `순이익 ${fmtMil(r.financials.netIncome)}` : ' '}</span></div>
                 <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
                 <div className={s.col}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (band || ' ')}</span></div>

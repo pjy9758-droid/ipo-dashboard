@@ -12,7 +12,8 @@ const full = rec({
     demandForecastStart: '2026-12-03', demandForecastEnd: '2026-12-09', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-23' },
   offer: { priceBandLow: 9500, priceBandHigh: 11500, finalPrice: 11500, shares: 2250000, amountKrw: 25_875_000_000, underwriters: ['미래에셋증권'] },
   results: { institutionalCompetition: 879.92, lockupRatio: 0.0107, retailCompetition: 523.63 },
-  prices: { firstDayClose: 23000 },
+  financials: { industry: '반도체 제조업', revenue: 55983, pretaxIncome: 8100, netIncome: 7236, equity: 30500 },
+  prices: { firstDayClose: 23000, month1: 17250, latest: 5750, latestDate: '2027-02-10' },
   links: { dart: 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000221', kind: 'https://kind.krx.co.kr/x' },
 });
 
@@ -20,6 +21,21 @@ describe('CompanyDetail', () => {
   it('shows first-day return against the final price', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     expect(screen.getByTestId('first-day-return').textContent).toBe('+100.0%');
+  });
+  it('shows the current price with its date and change vs the offer price', () => {
+    render(<CompanyDetail record={full} today="2027-02-11" />);
+    expect(screen.getByTestId('price-latest').textContent).toContain('5,750원');
+    expect(screen.getByTestId('price-latest').textContent).toContain('-50.0%');
+    expect(screen.getByText(/2027-02-10 기준/)).toBeTruthy();
+    expect(screen.getByTestId('price-month1').textContent).toContain('+50.0%');
+  });
+  it('shows the latest financials from the pre-review filing', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    const f = screen.getByTestId('financials');
+    expect(f.textContent).toContain('560억');
+    expect(f.textContent).toContain('72억');
+    expect(f.textContent).toContain('305억');
+    expect(f.textContent).toContain('반도체 제조업');
   });
   it('shows competition, lock-up and band position', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);

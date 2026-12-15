@@ -18,7 +18,12 @@ export interface KindOffering {
 }
 
 /** KIND 공모가 대비 주가 한 행 */
-export interface KindPriceResult { name: string; listing: string; firstDayClose?: number }
+export interface KindPriceResult {
+  name: string; listing: string; firstDayClose?: number;
+  month1?: number; month3?: number; month6?: number; year1?: number;
+  /** 최근거래일 종가와 그 날짜 */
+  latest?: number; latestDate?: string;
+}
 
 /** DART 증권신고서(지분증권) 주요정보 */
 export interface DartOffering {
@@ -33,3 +38,6 @@ export interface DartDemandResult {
   corpCode: string; name: string; rceptNo: string; filed: string;
   institutionalCompetition?: number; lockupRatio?: number; retailCompetition?: number;
 }
+
+/** KIND 예비심사 상세의 최근 사업연도 실적. 금액 단위는 백만원 */
+export type KindFinancials = import('../../src/lib/types').Financials;

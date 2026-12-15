@@ -3,12 +3,14 @@ import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
 import { validateRecords } from './validate';
 import type { EugeneHolding } from '../src/lib/eugene';
-import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult } from './sources/types';
+import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
 
 /** 출처별로 파싱한 행 전체. data/raw.json 에 보관해 매 수집 때 최근 구간만 다시 받는다 */
 export interface RawData {
   preReviews: KindPreReview[]; offerings: KindOffering[]; prices: KindPriceResult[];
   dart: DartOffering[]; results: DartDemandResult[];
+  /** 예비심사 상세 URL → 실적. 한 번 받은 회사는 다시 받지 않는다 */
+  financials?: Record<string, KindFinancials>;
 }
 
 export interface CollectDeps {
@@ -16,6 +18,8 @@ export interface CollectDeps {
     kindPreReviews(from: string, to: string): Promise<KindPreReview[]>;
     kindOfferings(from: string, to: string): Promise<KindOffering[]>;
     kindPrices(from: string, to: string): Promise<KindPriceResult[]>;
+    /** 예비심사 상세의 실적. 없으면 실적을 받지 않는다 */
+    kindDetail?(url: string): Promise<KindFinancials>;
     dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
       kindOfferings: { name: string; registrationFiled: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
     /** 유진 물량. 없거나 실패하면 data/eugene.json 은 그대로 둔다 */
@@ -54,6 +58,19 @@ function replaceWindow<T extends { name: string }>(prev: T[], next: T[], from: s
   return [...by.values()];
 }
 
+/** 최근 2년 청구 기업 중 아직 실적이 없는 곳만 상세 화면을 받는다. 한 곳이 실패해도 나머지는 계속 */
+async function collectFinancials(preReviews: KindPreReview[], prev: Record<string, KindFinancials>, since: string,
+  fetchDetail?: (url: string) => Promise<KindFinancials>): Promise<Record<string, KindFinancials>> {
+  const out = { ...prev };
+  if (!fetchDetail) return out;
+  for (const p of preReviews) {
+    if (!p.kindUrl || p.preReviewFiled < since || out[p.kindUrl]) continue;
+    try { out[p.kindUrl] = await fetchDetail(p.kindUrl); }
+    catch (e) { console.error(`financials skipped for ${p.name}: ${(e as Error).message}`); }
+  }
+  return out;
+}
+
 /** 정기 수집. 반환값은 프로세스 종료 코드 (0 성공, 1 실패: 이전 파일 유지) */
 export async function runCollect(deps: CollectDeps): Promise<number> {
   const now = deps.now();
@@ -74,6 +91,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       prices: replaceWindow(prev.prices, prices, deps.from, x => x.listing),
       dart: replaceWindow(prev.dart, dart.offerings, deps.from, x => x.registrationFiled),
       results: replaceWindow(prev.results, dart.results, deps.from, x => x.filed),
+      financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
     const { records, unmatched } = mergeSources(raw);
     validateRecords(records, mergeSources(prev).records);
@@ -100,7 +118,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
 // ---- 진입점: npm run collect (최근 2년 다시 받기: 예비심사 결과는 청구 후 1년이 넘어 바뀌기도 한다) ----
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices } from './sources/kind';
+import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument } from './sources/dart';
 import { collectEugene } from './eugene';
 
@@ -113,6 +131,7 @@ export function fileDeps(from: string): CollectDeps {
       kindPreReviews: fetchKindPreReviews, kindOfferings: fetchKindOfferings,
       // 공모가 대비 주가는 상장일 기준이라 신고서보다 늦다. 구간 시작을 그대로 쓴다
       kindPrices: fetchKindPrices,
+      kindDetail: fetchKindPreReviewDetail,
       dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
       eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
     },

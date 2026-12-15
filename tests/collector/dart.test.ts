@@ -101,6 +101,14 @@ describe('groupDartFilings with KIND offerings', () => {
       [{ name: '(주)가나다', registrationFiled: '2018-01-10' }]);
     expect(g.map(x => x.initial?.rceptNo)).toEqual(['20180110000001']);
   });
+  it('an initial filing later relabelled [첨부추가] still starts a cycle', () => {
+    const g = groupDartFilings([
+      row('3', '다비오', '20260915000390', '[첨부추가]증권신고서(지분증권)', 'E'),
+      row('3', '다비오', '20261120000001', '[기재정정]증권신고서(지분증권)', 'E'),
+      row('3', '다비오', '20261201000001', '[발행조건확정]증권신고서(지분증권)', 'E'),
+    ], [{ name: '다비오', registrationFiled: '2026-09-15' }]);
+    expect(g.map(x => [x.initial?.rceptNo, x.final?.rceptNo])).toEqual([['20260915000390', '20261201000001']]);
+  });
   it('drops an issuer with no KIND offering near the filing', () => {
     const g = groupDartFilings([row('2', '라마바', '20200110000001', '증권신고서(지분증권)', 'E')],
       [{ name: '가나다', registrationFiled: '2020-01-10' }]);

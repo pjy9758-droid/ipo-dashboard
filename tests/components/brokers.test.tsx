@@ -25,7 +25,7 @@ describe('BrokerBoard', () => {
     expect(screen.getByTestId('home-badge').textContent).toBe('26년 청구 1건');
     const row = screen.getByTestId('row-유진');
     expect(within(row).getByTestId('rate').textContent).toBe('50%');
-    expect(within(row).getByText(/^가$/)).toBeTruthy();   // 승인 회사 이름
+    expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)
   });
   it('fixed tiers show zeros as –, others listed under 그 외', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);

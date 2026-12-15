@@ -1,9 +1,24 @@
 import Link from 'next/link';
 import type { IpoRecord, Stage } from '@/lib/types';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
+
+const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
+
+const LATER = [['month1', '1개월 후'], ['month3', '3개월 후'], ['month6', '6개월 후'], ['year1', '1년 후']] as const;
+
+/** 주가 한 줄: 가격과 공모가 대비 등락률 */
+function PriceRow({ id, label, price, offer }: { id: string; label: string; price?: number; offer?: number }) {
+  const ret = offer && price != null ? price / offer - 1 : null;
+  return (
+    <>
+      <dt>{label}</dt>
+      <dd data-testid={id}>{fmtWon(price)}{ret != null && <span className={ret >= 0 ? s.up : s.down}> {fmtSignedPct(ret)}</span>}</dd>
+    </>
+  );
+}
 
 const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
@@ -54,6 +69,14 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
               <dt>주관사</dt><dd>{r.offer.underwriters.join(', ') || DASH}</dd>
               <dt>시장</dt><dd>{MARKET_LABEL[r.market]}</dd>
             </dl>
+            <h2 className={s.h2gap}>최근 실적 <small className={s.unit}>청구 때 제출, 최근 사업연도</small></h2>
+            <dl className={s.dl} data-testid="financials">
+              <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
+              <dt>매출액</dt><dd>{fmtMil(r.financials?.revenue)}</dd>
+              <dt>법인세차감전이익</dt><dd className={signCls(r.financials?.pretaxIncome)}>{fmtMil(r.financials?.pretaxIncome)}</dd>
+              <dt>순이익</dt><dd className={signCls(r.financials?.netIncome)}>{fmtMil(r.financials?.netIncome)}</dd>
+              <dt>자기자본</dt><dd className={signCls(r.financials?.equity)}>{fmtMil(r.financials?.equity)}</dd>
+            </dl>
           </section>
           <section>
             <h2>수요예측 · 청약 결과</h2>
@@ -66,6 +89,10 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
             <dl className={s.dl}>
               <dt>첫날 종가</dt><dd>{fmtWon(r.prices.firstDayClose)}</dd>
               <dt>공모가 대비</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>
+              {LATER.map(([k, label]) => (
+                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={r.offer.finalPrice} />
+              ))}
+              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={r.offer.finalPrice} />
             </dl>
           </section>
         </div>

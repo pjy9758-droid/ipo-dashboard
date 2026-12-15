@@ -48,7 +48,7 @@ function included(r: IpoRecord): boolean {
 export interface Rank { rank: number; tied: boolean }
 export interface BrokerRow {
   broker: string; filed: number; approved: number; rejected: number; withdrawn: number; pending: number;
-  approvalRate: number | null; filedRank: Rank; approvedRank: Rank; approvedNames: string[];
+  approvalRate: number | null; filedRank: Rank; approvedRank: Rank;
 }
 
 function ranks(values: Map<string, number>): Map<string, Rank> {
@@ -66,9 +66,8 @@ export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerR
     const b = bucket(r);
     for (const sp of new Set(r.preReview.sponsors.map(brokerShort))) {
       const row = by.get(sp) ?? { broker: sp, filed: 0, approved: 0, rejected: 0, withdrawn: 0, pending: 0, approvalRate: null,
-        filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false }, approvedNames: [] };
+        filedRank: { rank: 0, tied: false }, approvedRank: { rank: 0, tied: false } };
       row.filed++; row[b]++;
-      if (b === 'approved') row.approvedNames.push(r.name);
       by.set(sp, row);
     }
   }
