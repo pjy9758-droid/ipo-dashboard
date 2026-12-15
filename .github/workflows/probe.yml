@@ -10,15 +10,23 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: DART documents of recent Eugene-led offerings (underwriter holdings and lock-ups)
+      - name: DART filings of recent offerings that were not matched
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: |
-          mkdir -p out/eugene && cd out/eugene
+          mkdir -p out/dart-recent && cd out/dart-recent
           B=https://opendart.fss.or.kr/api
-          for R in 20261117000109 20261123000249 20260424000527 20260430001330 20260319000436 20260326001120; do
-            curl -s "$B/document.xml?crtfc_key=$DART_API_KEY&rcept_no=$R" -o $R.bin
-            if unzip -o -q $R.bin -d $R 2>/dev/null; then echo "$R zip"; else echo "$R NOT zip: $(head -c 200 $R.bin)"; fi; rm -f $R.bin; sleep 2
+          for W in "20260901 20261029" "20261030 20261215"; do set -- $W
+            for P in 1 2 3 4 5; do
+              curl -s "$B/list.json?crtfc_key=$DART_API_KEY&bgn_de=$1&end_de=$2&pblntf_ty=C&page_no=$P&page_count=100" -o list-$1-$P.json; sleep 1
+            done
           done
+          python3 - <<'PY'
+          import json,glob
+          rows=[r for f in sorted(glob.glob('list-*.json')) for r in json.load(open(f)).get('list',[])]
+          print('rows',len(rows))
+          for r in rows:
+              if any(k in r['corp_name'] for k in ['이노보','다비오','인터엑스','데스틴','피지티']): print(r['rcept_dt'],r['corp_name'],r['corp_cls'],r['report_nm'],r['rcept_no'])
+          PY
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
