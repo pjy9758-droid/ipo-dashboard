@@ -1,5 +1,5 @@
 import type { IpoRecord, ListingType, Market } from './types';
-import { brokerShort } from './brokers';
+import { leadBrokers } from './brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
 
 export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
@@ -12,7 +12,7 @@ export function listedRows(records: IpoRecord[], f: ListFilter, today: string): 
     if (!d || d > today || (f.year !== null && !d.startsWith(String(f.year)))) return false;
     if (f.markets.length && !f.markets.includes(r.market)) return false;
     if (f.types.length && !f.types.includes(r.listingType)) return false;
-    if (f.broker && !r.offer.underwriters.some(u => brokerShort(u) === f.broker)) return false;
+    if (f.broker && !leadBrokers(r).includes(f.broker)) return false;
     if (q && !r.name.includes(q)) return false;
     return true;
   }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
@@ -36,7 +36,7 @@ export const COLUMNS: Column[] = [
   txt('listing', '상장일', r => r.dates.listing?.replaceAll('-', '.')),
   txt('market', '시장', r => MARKET_LABEL[r.market]),
   txt('type', '유형', r => TYPE_LABEL[r.listingType]),
-  txt('broker', '대표주관', r => (r.offer.underwriters[0] ? brokerShort(r.offer.underwriters[0]) : undefined)),
+  txt('broker', '주관사', r => leadBrokers(r).join(' · ') || undefined),
   num('price', '확정공모가', r => r.offer.finalPrice, x => (x == null ? DASH : fmtWon(x))),
   txt('band', '밴드 위치', r => bandPosition(r)?.replace('밴드 ', '')),
   num('amount', '공모금액', r => r.offer.amountKrw, eok),

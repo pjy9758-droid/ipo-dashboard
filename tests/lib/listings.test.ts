@@ -41,3 +41,22 @@ describe('columns', () => {
     expect(a.institutional).toBe(900);
   });
 });
+
+describe('co-lead managers (공동대표·공동주관)', () => {
+  const co = rec({ id: '공동', name: '공동', dates: { listing: '2026-05-01' },
+    offer: { underwriters: ['미래에셋증권 주식회사', '삼성증권(주)'] } });
+  const syn = rec({ id: '인수단', name: '인수단', dates: { listing: '2026-05-02' },
+    offer: { underwriters: ['한국투자증권(주)'], syndicate: [{ name: '한국투자증권', role: '대표' }, { name: '유진투자증권', role: '공동' }, { name: '키움증권', role: '인수' }] } });
+  it('column lists every lead and co-lead, not the 인수단', () => {
+    const c = COLUMNS.find(x => x.key === 'broker')!;
+    expect(c.label).toBe('주관사');
+    expect(c.format(co)).toBe('미래 · 삼성');
+    expect(c.format(syn)).toBe('한투 · 유진');
+  });
+  it('broker filter matches a co-lead too', () => {
+    const f = { year: 2026, markets: [], types: [], q: '' };
+    expect(listedRows([co, syn], { ...f, broker: '삼성' }, T).map(r => r.id)).toEqual(['공동']);
+    expect(listedRows([co, syn], { ...f, broker: '유진' }, T).map(r => r.id)).toEqual(['인수단']);
+    expect(listedRows([co, syn], { ...f, broker: '키움' }, T)).toEqual([]);
+  });
+});

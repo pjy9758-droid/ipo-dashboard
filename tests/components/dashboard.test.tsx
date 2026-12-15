@@ -73,6 +73,12 @@ describe('Dashboard', () => {
     fireEvent.click(btn);
     expect(within(sec).queryByTestId('q-list')).toBeNull();
   });
+  it('list shows co-lead managers too (공동주관)', () => {
+    const more = [...records, rec({ id: 'g', name: '공동주관사', dates: { preReviewFiled: '2026-11-02' }, offer: { underwriters: ['미래에셋증권 주식회사', '삼성증권(주)'] } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    expect(screen.getByText('공동주관사').closest('a')!.textContent).toContain('미래, 삼성');
+  });
   it('default period is this year, but companies still in progress from last year stay in the pipeline', () => {
     const more = [...records,
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),

@@ -31,7 +31,7 @@ describe('ListingsBoard', () => {
     fireEvent.click(screen.getByRole('button', { name: '코스피' }));
     expect(names()).toEqual(['올해나']);
     fireEvent.click(screen.getByRole('button', { name: '코스피' }));
-    fireEvent.change(screen.getByLabelText('대표주관'), { target: { value: '유진' } });
+    fireEvent.change(screen.getByLabelText('주관사'), { target: { value: '유진' } });
     expect(names()).toEqual(['올해가']);
   });
   it('columns can be turned on and off', () => {

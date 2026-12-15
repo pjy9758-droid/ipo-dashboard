@@ -19,6 +19,12 @@ export function brokerShort(raw: string): string {
 export const MAIN_BROKERS = ['NH', '미래', 'KB', '한투', '대신', '삼성', '신한', '하나', '유진', '신영', '키움', 'IBK', '교보', '한화', 'DB'];
 export const HOME_BROKER = '유진';
 
+/** 대표주관 + 공동대표·공동주관 (인수단 제외). DART 인수인 구분이 있으면 그것으로, 없으면 KIND 주관사 목록 */
+export function leadBrokers(r: IpoRecord): string[] {
+  const syn = (r.offer.syndicate ?? []).filter(m => m.role && /대표|공동/.test(m.role)).map(m => m.name);
+  return [...new Set((syn.length ? syn : r.offer.underwriters).map(brokerShort))];
+}
+
 type Bucket = 'approved' | 'rejected' | 'withdrawn' | 'pending';
 /** 공모철회(및 상장철회·승인효력기간만료)는 심사에서는 승인받았으므로 승인으로 센다 */
 function bucket(r: IpoRecord): Bucket {

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages } from '@/lib/listings';
-import { brokerShort } from '@/lib/brokers';
+import { leadBrokers } from '@/lib/brokers';
 import { MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
 import s from './listings.module.css';
 
@@ -28,7 +28,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const brokers = useMemo(() => {
     const n = new Map<string, number>();
-    for (const r of records) if (r.dates.listing && r.offer.underwriters[0]) { const b = brokerShort(r.offer.underwriters[0]); n.set(b, (n.get(b) ?? 0) + 1); }
+    for (const r of records) if (r.dates.listing) for (const b of leadBrokers(r)) n.set(b, (n.get(b) ?? 0) + 1);
     return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
   }, [records]);
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
@@ -55,8 +55,8 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
             <option value="all">전체</option>
             {years.map(y => <option key={y} value={y}>{y}년</option>)}
           </select>
-          <span className={s.lab}>대표주관</span>
-          <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
+          <span className={s.lab}>주관사</span>
+          <select aria-label="주관사" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
             <option value="">전체</option>
             {brokers.map(b => <option key={b} value={b}>{b}</option>)}
           </select>
