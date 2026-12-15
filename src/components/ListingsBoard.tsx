@@ -1,0 +1,122 @@
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import type { IpoRecord, ListingType, Market } from '@/lib/types';
+import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages } from '@/lib/listings';
+import { brokerShort } from '@/lib/brokers';
+import { MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
+import s from './listings.module.css';
+
+const FIRST_YEAR = 2016;
+const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
+const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger'];
+const STORE = 'ipo.listings.columns';
+
+/** 연도별 상장 리스트. 필터, 항목 고르기, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
+export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+  const thisYear = Number(today.slice(0, 4));
+  const [year, setYear] = useState<number | null>(thisYear);
+  const [markets, setMarkets] = useState<Market[]>([]);
+  const [types, setTypes] = useState<ListingType[]>([]);
+  const [broker, setBroker] = useState('');
+  const [q, setQ] = useState('');
+  const [cols, setCols] = useState<string[]>(DEFAULT_COLUMNS);
+  const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
+  useEffect(() => { try { const v = JSON.parse(localStorage.getItem(STORE) ?? 'null'); if (Array.isArray(v)) setCols(v); } catch { /* 저장값 없음 */ } }, []);
+  const saveCols = (v: string[]) => { setCols(v); try { localStorage.setItem(STORE, JSON.stringify(v)); } catch { /* 저장 불가 */ } };
+
+  const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
+  const brokers = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const r of records) if (r.dates.listing && r.offer.underwriters[0]) { const b = brokerShort(r.offer.underwriters[0]); n.set(b, (n.get(b) ?? 0) + 1); }
+    return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
+  }, [records]);
+  const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
+  const shown = COLUMNS.filter(c => cols.includes(c.key));
+  const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
+  const total = rows.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0);
+  const toggle = <T,>(list: T[], v: T, set: (x: T[]) => void) => set(list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
+  const fmt = (k: string) => COLUMNS.find(c => c.key === k)!;
+  const pctTxt = (x?: number) => (x == null ? '—' : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
+  const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
+  const onSort = (key: string) => setSort(sort.key === key ? { key, dir: sort.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: 'desc' });
+
+  return (
+    <main className={s.wrap}>
+      <header className={s.head}>
+        <h1>{label} 상장 {rows.length}곳,<br />공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</h1>
+        <p className={s.sub}>상장일 기준 · 오늘까지 상장한 회사 · {asOf} 수집</p>
+      </header>
+
+      <div className={s.filters}>
+        <div className={s.line}>
+          <span className={s.lab}>연도</span>
+          <select aria-label="상장 연도" className={s.sel} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>
+            <option value="all">전체</option>
+            {years.map(y => <option key={y} value={y}>{y}년</option>)}
+          </select>
+          <span className={s.lab}>대표주관</span>
+          <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
+            <option value="">전체</option>
+            {brokers.map(b => <option key={b} value={b}>{b}</option>)}
+          </select>
+          <input aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
+        </div>
+        <div className={s.line}>
+          <span className={s.lab}>시장</span>
+          {MARKETS.map(m => <button key={m} type="button" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
+          <span className={s.sep} />
+          <span className={s.lab}>유형</span>
+          {TYPES.map(t => <button key={t} type="button" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
+          {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
+        </div>
+        <div className={s.line} role="group" aria-label="항목 고르기">
+          <span className={s.lab}>항목</span>
+          {COLUMNS.map(c => <button key={c.key} type="button" aria-pressed={cols.includes(c.key)} className={`${s.chip} ${s.small} ${cols.includes(c.key) ? s.on : ''}`} onClick={() => saveCols(cols.includes(c.key) ? cols.filter(x => x !== c.key) : COLUMNS.map(x => x.key).filter(k => k === c.key || cols.includes(k)))}>{c.label}</button>)}
+        </div>
+      </div>
+
+      <div className={s.avgs}>
+        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}>{pctTxt(avg.firstDay)}</b></div>
+        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}>{pctTxt(avg.current)}</b></div>
+        <div><span>기관경쟁률 평균</span><b>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</b></div>
+        <div><span>확약 비율 평균</span><b>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</b></div>
+      </div>
+
+      {rows.length === 0 ? <p className={s.empty}>조건에 맞는 상장 없음</p> : (
+        <div className={s.scroll}>
+          <table className={s.table}>
+            <thead>
+              <tr>
+                <th className={s.idx} />
+                <th className={s.nameH}>회사</th>
+                {shown.map(c => (
+                  <th key={c.key} className={c.numeric ? s.r : ''} aria-sort={sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
+                    <button type="button" className={s.sortBtn} onClick={() => onSort(c.key)}>
+                      {c.label}{sort.key === c.key ? <i aria-hidden>{sort.dir === 'desc' ? ' ↓' : ' ↑'}</i> : null}
+                    </button>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.id} data-testid="listing-row">
+                  <td className={s.idx}>{i + 1}</td>
+                  <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link></td>
+                  {shown.map(c => {
+                    const v = fmt(c.key).value(r);
+                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.format(r)}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만 · 고른 항목은 이 브라우저에 저장</p>
+    </main>
+  );
+}
+
+function tone(x: number | undefined, s: Record<string, string>) { return x == null ? '' : x > 0 ? s.up : x < 0 ? s.down : ''; }
