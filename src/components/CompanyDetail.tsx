@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { IpoRecord, Stage, AllotmentGroup } from '@/lib/types';
 import { valuation, type ValuationYear } from '@/lib/valuation';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 
@@ -54,7 +54,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
-  const sub = [MARKET_LABEL[r.market], TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
+  const sub = [MARKET_LABEL[r.market], trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
   const v = valuation(r);
@@ -87,6 +87,7 @@ export function CompanyDetail({ record: r, today }: { record: IpoRecord; today: 
             <dl className={s.dl} data-testid="profile">
               <dt>진행 상황</dt><dd>{STAGE_LABEL[st]}</dd>
               <dt>시장 구분</dt><dd>{MARKET_LABEL[r.market]}</dd>
+              <dt>상장 트랙</dt><dd>{trackLabel(r) ?? DASH}</dd>
               <dt>종목 코드</dt><dd>{r.stockCode ?? DASH}</dd>
               <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
               <dt>대표자</dt><dd>{p?.ceo ?? DASH}</dd>

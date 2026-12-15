@@ -93,7 +93,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                     {r.dealList.map(d => (
                       <li key={d.id}>
                         <Link href={`/company/${d.id}/`}>{d.name}</Link>
-                        <span>{dot(d.date)} · {ROLE_LABEL[d.role]} · 인수 {eok(d.amount)}</span>
+                        <span>{dot(d.date)} · {ROLE_LABEL[d.role]}{d.track ? ` · ${d.track}` : ''} · 인수 {eok(d.amount)}</span>
                       </li>
                     ))}
                   </ul>

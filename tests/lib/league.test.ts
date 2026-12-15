@@ -54,3 +54,10 @@ describe('leagueTable deal list', () => {
     expect(r.dealList.map(d => [d.name, d.role, d.amount])).toEqual([['다', 'co', 60 * E], ['나', 'lead', 200 * E], ['가', 'under', 100 * E]]);
   });
 });
+
+describe('leagueTable deal track', () => {
+  it('deals carry the track label', () => {
+    const rs = [deal('특', '2026-03-02', [{ name: '유진투자증권(주)', role: '대표', amount: 10 * E }], { track: 'tech' })];
+    expect(leagueTable(rs, 2026, 'amount', T).rows[0].dealList[0].track).toBe('기술특례');
+  });
+});

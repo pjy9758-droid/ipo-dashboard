@@ -1,7 +1,7 @@
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
-import { DASH, MARKET_LABEL, TYPE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
 
 export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
 
@@ -36,6 +36,7 @@ const txt = (key: string, label: string, value: (r: IpoRecord) => string | undef
 export const COLUMNS: Column[] = [
   txt('listing', '상장일', r => r.dates.listing?.replaceAll('-', '.')),
   txt('market', '시장', r => MARKET_LABEL[r.market]),
+  txt('track', '트랙', r => trackLabel(r) ?? DASH),
   txt('type', '유형', r => TYPE_LABEL[r.listingType]),
   txt('broker', '주관사', r => leadBrokers(r).join(' · ') || undefined),
   num('price', '확정공모가', r => r.offer.finalPrice, x => (x == null ? DASH : fmtWon(x))),
@@ -50,7 +51,7 @@ export const COLUMNS: Column[] = [
   num('revenue', '매출액', r => latestFinancials(r)?.revenue, fmtMil),
   num('netIncome', '순이익', r => latestFinancials(r)?.netIncome, fmtMil, 'signed'),
 ];
-export const DEFAULT_COLUMNS = ['listing', 'market', 'broker', 'price', 'band', 'amount', 'institutional', 'retail', 'lockup', 'firstDay', 'current'];
+export const DEFAULT_COLUMNS = ['listing', 'market', 'track', 'broker', 'price', 'band', 'amount', 'institutional', 'retail', 'lockup', 'firstDay', 'current'];
 
 /** 항목으로 정렬. 값이 없는 회사는 방향과 상관없이 맨 뒤 */
 export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): IpoRecord[] {

@@ -67,3 +67,10 @@ describe('default columns', () => {
     expect(DEFAULT_COLUMNS[i + 1]).toBe('retail');
   });
 });
+
+describe('track column', () => {
+  it('트랙 column follows 시장 by default', () => {
+    expect(DEFAULT_COLUMNS[DEFAULT_COLUMNS.indexOf('market') + 1]).toBe('track');
+    expect(COLUMNS.find(c => c.key === 'track')!.label).toBe('트랙');
+  });
+});

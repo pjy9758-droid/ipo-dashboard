@@ -1,9 +1,10 @@
 import type { IpoRecord } from './types';
 import { brokerShort } from './brokers';
+import { trackLabel } from './format';
 
 export type LeagueKey = 'amount' | 'lead' | 'fee';
 type Role = 'lead' | 'co' | 'under';
-export interface DealRef { id: string; name: string; date: string; amount: number }
+export interface DealRef { id: string; name: string; date: string; amount: number; track?: string }
 export interface LeagueRow {
   broker: string; amount: number; share: number; fee: number; feeRate: number | null;
   byRole: Record<Role, number>; deals: Record<Role, number>;
@@ -41,7 +42,7 @@ export function leagueTable(records: IpoRecord[], year: number | null, key: Leag
       const row = by.get(m.broker) ?? { broker: m.broker, amount: 0, share: 0, fee: 0, feeRate: null,
         byRole: { lead: 0, co: 0, under: 0 }, deals: { lead: 0, co: 0, under: 0 }, avgLeadDeal: null, leadTotals: [], dealList: [] };
       row.amount += m.amount; row.fee += m.fee; row.byRole[m.role] += m.amount; row.deals[m.role]++;
-      row.dealList.push({ id: r.id, name: r.name, date: d, amount: m.amount, role: m.role });
+      row.dealList.push({ id: r.id, name: r.name, date: d, amount: m.amount, role: m.role, track: trackLabel(r) });
       if (m.role === 'lead') {
         row.leadTotals.push(dealTotal);
         if (!row.largestLead || dealTotal > row.largestLead.amount) row.largestLead = { name: r.name, amount: dealTotal };

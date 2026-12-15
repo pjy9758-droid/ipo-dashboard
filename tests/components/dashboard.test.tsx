@@ -112,6 +112,12 @@ describe('Dashboard', () => {
     expect(within(now).getByRole('link', { name: /청약사/ }).getAttribute('href')).toMatch(/\/company\/s1\/?$/);
     expect(now.textContent).toContain('12.15~12.16');
   });
+  it('list subline names the listing track', () => {
+    const r = rec({ id: 't', name: '특례사', track: 'tech', dates: { preReviewFiled: '2026-10-01' } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    expect(listRow('특례사').textContent).toContain('기술특례');
+  });
   it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });

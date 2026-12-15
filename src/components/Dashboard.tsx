@@ -10,7 +10,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
-import { DASH, MARKET_LABEL, TYPE_LABEL, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
 import { toKstDate, daysBetween } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
@@ -237,7 +237,7 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
             <li key={r.id}>
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), r.listingType !== 'general' ? TYPE_LABEL[r.listingType] : ''].filter(Boolean).join(' · ')}</span></div>
+                <div className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', '), trackLabel(r)].filter(Boolean).join(' · ')}</span></div>
                 <div className={s.col} data-testid="fin"><b>{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}{fin?.year ? ` · ${String(fin.year).slice(2)}년` : ''}</span></div>
                 <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
@@ -311,7 +311,7 @@ function QuarterList({ records }: { records: IpoRecord[] }) {
         return (
           <li key={r.id}>
             <Link href={`/company/${r.id}/`} className={s.qItem}>
-              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 · {[MARKET_LABEL[r.market], leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
+              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 · {[MARKET_LABEL[r.market], trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
               <span className={s.r}>{p != null ? fmtWon(p) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
               <span className={s.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
               <span className={`${s.r} ${fd == null ? '' : fd > 0 ? s.up : fd < 0 ? s.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>

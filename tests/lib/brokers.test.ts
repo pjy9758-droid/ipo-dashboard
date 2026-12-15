@@ -60,3 +60,10 @@ describe('brokerTable companies', () => {
     expect(brokerTable([a, b], 2025).rows.find(r => r.broker === 'NH')!.companies.map(c => c.name)).toEqual(['다라']);
   });
 });
+
+describe('brokerTable company track', () => {
+  it('each listed company carries its track label', () => {
+    const a = { ...pr('2025-02-01', ['유진투자증권(주)'], '심사 승인'), name: '가나', track: 'tech' as const };
+    expect(brokerTable([a], 2025).rows[0].companies[0].track).toBe('기술특례');
+  });
+});

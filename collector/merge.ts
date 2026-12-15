@@ -92,6 +92,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     set(r.offer, 'allotment', d.allotment); set(r.offer, 'depositRate', d.depositRate);
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;
+    if (d.track) r.track = d.track;
     r.links.dart = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`;
   }
 

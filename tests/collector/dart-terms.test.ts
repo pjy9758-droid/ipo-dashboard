@@ -39,3 +39,22 @@ describe('parseSummaryFinancials', () => {
   });
   it('no table → undefined', () => expect(parseSummaryFinancials('<P>없음</P>')).toBeUndefined());
 });
+
+describe('listing track', () => {
+  const doc = (body: string) => `<DOCUMENT><BODY><P>${body}</P></BODY></DOCUMENT>`;
+  it('기술특례 when the company says so, not from generic rule text', () => {
+    expect(parseOfferingTerms(doc('당사는 기술특례상장기업으로 이를 감안하여 과거 기술특례상장 인수수수료율과 비교')).track).toBe('tech');
+    expect(parseOfferingTerms(doc('상장심사수수료 0 기술평가특례기업으로서 면제')).track).toBe('tech');
+    expect(parseOfferingTerms(doc('상장일부터 6개월(기술성장기업 또는 제31조제1항에 따른 신속이전기업은 1년으로 한다)')).track).toBe('general');
+  });
+  it('성장성 추천, 이익미실현, 사업모델 특례', () => {
+    expect(parseOfferingTerms(doc('본 공모는 코스닥시장 상장규정에 따른 성장성 추천 특례로 상장을 추진')).track).toBe('growth');
+    expect(parseOfferingTerms(doc('당사는 이익미실현기업 상장 요건으로 상장을 추진합니다')).track).toBe('unprofitable');
+    expect(parseOfferingTerms(doc('당사는 사업모델 특례상장 제도를 통해')).track).toBe('bizmodel');
+    expect(parseOfferingTerms(doc('공모가는 산업 성장성 및 영업환경 변화에 따라')).track).toBe('general');
+  });
+  it('real filing: 뷰노 is 기술특례', () => {
+    expect(parseOfferingTerms(readFileSync('tests/fixtures/dart/demand-20210215001076.xml', 'utf-8')).track).toBe('tech');
+    expect(parseOfferingTerms(readFileSync('tests/fixtures/dart/demand-20260119000297.xml', 'utf-8')).track).toBe('general');
+  });
+});

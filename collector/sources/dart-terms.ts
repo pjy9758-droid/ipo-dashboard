@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import type { AllotmentGroup, Allotment, AnnualStatement } from '../../src/lib/types';
+import type { AllotmentGroup, Allotment, AnnualStatement, ListingTrack } from '../../src/lib/types';
 
 const plain = (xml: string) => xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const num = (s?: string) => (s === undefined ? undefined : Number(s.replace(/,/g, '')));
@@ -10,6 +10,19 @@ export interface OfferingTerms {
   /** 청약증거금률 (%) */
   depositRate?: { institution?: number; retail?: number };
   refundDate?: string;
+  /** 상장 트랙. 회사 자신을 가리키는 문구로만 판단한다 (규정 인용문의 '기술성장기업'은 무시) */
+  track?: ListingTrack;
+}
+
+const TRACKS: [ListingTrack, RegExp][] = [
+  ['bizmodel', /사업모델\s*특례/],
+  ['growth', /성장성\s*추천/],
+  ['unprofitable', /(당사|회사)[^.]{0,20}이익미실현|이익미실현\s*기업\s*(상장\s*)?(요건|특례)/],
+  ['tech', /(당사|회사)는\s*기술(특례상장|성장)기업|기술평가\s*특례기업으로서|기술특례\s*상장\s*기업으로|기술성\s*평가\s*특례/],
+];
+/** 특례 문구가 없으면 일반. 공모·상장 이야기가 없는 문서는 판단하지 않는다 */
+export function detectTrack(text: string): ListingTrack | undefined {
+  return TRACKS.find(([, re]) => re.test(text))?.[0] ?? (/공모|상장/.test(text) ? 'general' : undefined);
 }
 
 const GROUP = /(우리사주조합|기관투자자[^:]{0,40}|일반청약자)\s*:\s*총\s*공모주식의\s*([\d.]+)\s*%\s*(?:~\s*([\d.]+)\s*%)?\s*\(\s*([\d,]+)\s*주\s*(?:~\s*([\d,]+)\s*주)?\s*\)/g;
@@ -26,6 +39,8 @@ export function parseOfferingTerms(xml: string): OfferingTerms {
   const dep = last([...t.matchAll(/청약증거금\S*\s*기관투자자\s*([\d.]+)\s*%\s*일반청약자\s*([\d.]+)\s*%/g)]);
   const ref = last([...t.matchAll(/환불[^.]{0,40}?(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g)]);
   const out: OfferingTerms = {};
+  const track = detectTrack(t);
+  if (track) out.track = track;
   if (Object.keys(allotment).length) out.allotment = allotment;
   if (dep) out.depositRate = { institution: Number(dep[1]), retail: Number(dep[2]) };
   if (ref) out.refundDate = `${ref[1]}-${ref[2].padStart(2, '0')}-${ref[3].padStart(2, '0')}`;
