@@ -17,3 +17,10 @@ describe('broker menu', () => {
     expect(screen.getByRole('link', { name: '예비심사 동향' }).getAttribute('href')).toMatch(/^\/brokers\/?$/);
   });
 });
+
+describe('removed pages', () => {
+  it('has no 거래소 조직 link', () => {
+    render(<SiteNav current="home" />);
+    expect(screen.queryByRole('link', { name: '거래소 조직' })).toBeNull();
+  });
+});
