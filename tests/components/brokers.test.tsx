@@ -36,6 +36,15 @@ describe('BrokerBoard', () => {
     expect(within(row).getAllByTestId('rate')[0].textContent).toBe('50%');
     expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)
   });
+  it('headline rank follows both picked years', () => {
+    render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    const h = () => screen.getByRole('heading', { level: 1 }).textContent ?? '';
+    expect(h()).toContain('25년');
+    expect(h()).toContain('26년');
+    fireEvent.change(screen.getByLabelText('비교 연도 1'), { target: { value: '2019' } });
+    expect(h()).toContain('19년');
+    expect(h()).not.toContain('25년');
+  });
   it('main brokers stay listed with zeros as –; others listed too', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     expect(within(screen.getByTestId('row-NH')).getAllByText('–').length).toBeGreaterThan(5);

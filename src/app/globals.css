@@ -7,3 +7,6 @@
 body { font-family: 'Pretendard Variable', system-ui, sans-serif; color: var(--g900); background: #fff;
   -webkit-font-smoothing: antialiased; font-feature-settings: 'tnum'; }
 a { color: inherit; text-decoration: none; }
+
+/* 틀 고정: 표 머리글은 맨 위 메뉴(60px) 바로 아래에 붙는다 */
+:root { --stick: 60px; }

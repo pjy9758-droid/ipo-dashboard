@@ -63,7 +63,14 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{HOME_BROKER}투자증권 <span data-testid="home-badge">{yy(year)}년 청구 {home?.filed ?? 0}건</span>,<br />승인 {home?.approved ?? 0}건{home?.approved ? ` (${rankText(home.approvedRank)})` : ''}</h1>
+        <h1>{HOME_BROKER}투자증권
+          {[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, HOME_BROKER); return (
+            <span key={k} className={s.homeLine}>
+              <span data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 청구 {r?.filed ?? 0}건</span>
+              {' '}· 승인 {r?.approved ?? 0}건{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}
+            </span>
+          ); })}
+        </h1>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
       <div className={s.pick}>

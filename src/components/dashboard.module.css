@@ -158,3 +158,6 @@
 .qItem small { display: block; font-size: 12px; font-weight: 500; color: var(--g500); margin-top: 2px; }
 .qItem:hover .nm b { text-decoration: underline; }
 @media (max-width: 960px) { .qItem { grid-template-columns: 1fr 90px 90px; } .qItem > :nth-child(3) { display: none; } }
+
+/* 틀 고정: 목록 머리글 */
+.listhead { position: sticky; top: var(--stick); z-index: 2; background: #fff; border-bottom: 1px solid var(--g100); }

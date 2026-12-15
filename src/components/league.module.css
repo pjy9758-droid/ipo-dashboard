@@ -33,3 +33,8 @@
 .empty { margin-top: 40px; font-size: 16px; color: var(--g500); }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } .head h1 { font-size: 30px; } }
+
+/* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
+@media (min-width: 1200px) { .scroll { overflow-x: visible; } }
+.listhead { position: sticky; top: var(--stick); z-index: 2; background: #fff; padding-top: 10px; }
+@media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .listhead { top: 0; } }
