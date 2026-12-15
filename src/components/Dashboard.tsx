@@ -93,7 +93,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div>
-            <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} today={today} focus={focus} setFocus={setFocus} /></div>
+            <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} /></div>
             <Pricing rows={live} today={today} />
             <Trend rows={rows} today={today} />
           </div>
@@ -170,7 +170,7 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
   );
 }
 
-/** periodStages: 기간 필터 안에서만 보이는 단계 (예비심사 탭의 미승인·철회) */
+/** periodStages: 결과일이 기간 필터 안인 것만 보이는 단계 (승인·미승인·철회 탭) */
 const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
@@ -194,8 +194,8 @@ function ReturnCell({ r }: { r: IpoRecord }) {
   );
 }
 
-function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
-  { rows: IpoRecord[]; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void }) {
+function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
+  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); setFocus(null); } }, [focus, setFocus]);
@@ -204,7 +204,9 @@ function CompanyList({ rows: periodRows, live, today, focus, setFocus }:
   const src = (x: typeof t) => (x.live ? live : periodRows);
   const rowsOf = (x: typeof t) => [
     ...src(x).filter(r => x.stages.includes(currentStage(r, today))),
-    ...(x.periodStages ? periodRows.filter(r => x.periodStages!.includes(currentStage(r, today))) : []),
+    // 심사 결과는 결과가 나온 날로 기간을 거른다 (작년 청구·올해 승인은 올해에)
+    ...(x.periodStages ? live.filter(r => x.periodStages!.includes(currentStage(r, today))
+      && !!r.dates.reviewResult && r.dates.reviewResult >= period.from && r.dates.reviewResult <= period.to) : []),
   ];
   const fs = focus?.stage;
   const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))

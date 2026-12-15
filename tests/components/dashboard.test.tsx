@@ -102,6 +102,14 @@ describe('Dashboard', () => {
     expect(screen.queryByText('옛철회')).toBeNull();
     expect(listRow('철회사').querySelector('[data-testid="filed"]')).toBeTruthy();
   });
+  it('승인·미승인·철회 goes by the result date: filed last year, approved this year → this year; approved last year → not', () => {
+    const rs = [rec({ id: 'x1', name: '해넘이승인', dates: { preReviewFiled: '2025-11-20', reviewResult: '2026-02-10' }, reviewOutcome: 'approved' }),
+      rec({ id: 'x2', name: '작년승인', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-09-01' }, reviewOutcome: 'approved' })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
+    expect(screen.getByText('해넘이승인')).toBeTruthy();
+    expect(screen.queryByText('작년승인')).toBeNull();
+  });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
