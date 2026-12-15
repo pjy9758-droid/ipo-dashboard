@@ -85,16 +85,22 @@ describe('Dashboard', () => {
     expect(row.querySelector('[data-testid="filed"]')!.textContent).toMatch(/10\.16.*청구 후 60일/);
     expect(row.textContent).toContain('신고서 전');
   });
-  it('예비심사 tab also lists 미승인·철회 of the period; no separate tab', () => {
+  it('예비심사 중 and 승인·미승인·철회 are separate tabs; results are those of the period', () => {
     const rs = [rec({ id: 'p', name: '대기사', dates: { preReviewFiled: '2026-10-01' } }),
+      rec({ id: 'a', name: '승인사', dates: { preReviewFiled: '2026-06-01', reviewResult: '2026-11-20' }, reviewOutcome: 'approved' }),
       rec({ id: 'w', name: '철회사', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-11-01' }, reviewOutcome: 'withdrawn' }),
       rec({ id: 'old', name: '옛철회', dates: { preReviewFiled: '2019-05-01', reviewResult: '2019-11-01' }, reviewOutcome: 'rejected' })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    expect(screen.queryByRole('tab', { name: /미승인·철회/ })).toBeNull();
-    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     expect(screen.getByText('대기사')).toBeTruthy();
+    expect(screen.queryByText('철회사')).toBeNull();
+    expect(screen.queryByText('승인사')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
+    expect(screen.getByText('승인사')).toBeTruthy();
     expect(screen.getByText('철회사')).toBeTruthy();
+    expect(screen.queryByText('대기사')).toBeNull();
     expect(screen.queryByText('옛철회')).toBeNull();
+    expect(listRow('철회사').querySelector('[data-testid="filed"]')).toBeTruthy();
   });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });
@@ -128,7 +134,7 @@ describe('Dashboard', () => {
       rec({ id: 'rj', name: '미승인사', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-11-10' }, reviewOutcome: 'rejected' }),
       rec({ id: 'wd', name: '철회사', dates: { preReviewFiled: '2026-04-01', reviewResult: '2026-11-01' }, reviewOutcome: 'withdrawn' })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /예비심사/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^승인·미승인·철회/ }));
     const pill = (n: string) => listRow(n).querySelector('[data-testid="stage"]')!;
     expect(pill('승인사').getAttribute('data-tone')).toBe('green');
     expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
