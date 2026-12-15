@@ -81,7 +81,7 @@ describe('fetchDartData', () => {
     const o = out.offerings[0];
     expect(asked).toEqual(['20261211000512', '20261211000519']);
     expect(o).toMatchObject({ faceValue: 500, paymentDate: '2026-12-17', refundDate: '2026-12-17', secondaryShares: 250000,
-      syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000 }], depositRate: { institution: 0, retail: 50 },
+      syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000, amount: 21375000000, fee: 770568750 }], depositRate: { institution: 0, retail: 50 },
       allotment: { institution: { pct: [75, 75] } } });
     expect(o.statements?.[0]).toMatchObject({ year: 2026, interim: true });
     expect(o.statements?.[1]).toMatchObject({ year: 2025, revenue: 97972 });

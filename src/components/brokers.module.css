@@ -8,8 +8,8 @@
 .year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-weight: 600; color: var(--g900); cursor: pointer; }
 .year:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
-.scroll { overflow-x: auto; margin-top: 28px; }
-.table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 1000px; }
+.scroll { overflow-x: auto; margin-top: 16px; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 960px; }
 .table th, .table td { padding: 14px 8px; text-align: right; vertical-align: middle; }
 .table thead th { font-weight: 600; color: var(--g500); white-space: nowrap; }
 .years th { font-size: 15px; color: var(--g700); text-align: left; padding: 0 8px 10px 20px; border-bottom: 1px solid var(--g200); }
@@ -25,10 +25,13 @@
 .strong { font-weight: 700; color: var(--g900); }
 .soft { color: var(--g600); }
 .zero { color: var(--g300) !important; font-weight: 500 !important; }
-.rank { display: block; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.rank { display: block; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
 
+.result { width: 240px; padding-left: 20px !important; }
+.resultH { text-align: left !important; padding-left: 20px !important; }
+.legendRow { margin-top: 28px; }
 .rateH { padding-right: 12px !important; }
-.rate { white-space: nowrap; width: 132px; padding-right: 12px !important; }
+.rate { white-space: nowrap; width: 72px; padding-right: 12px !important; }
 .bar { display: inline-block; vertical-align: middle; width: 64px; height: 4px; border-radius: 2px; background: var(--g100); margin-right: 10px; overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 2px; background: var(--g400); }
 .rate b { display: inline-block; width: 40px; text-align: right; font-weight: 600; color: var(--g600); font-variant-numeric: tabular-nums; }

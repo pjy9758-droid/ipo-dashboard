@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, HOME_BROKER, type BrokerRow } from '@/lib/brokers';
+import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
 
 const n = (x: number) => (x ? String(x) : '–');
@@ -17,13 +18,17 @@ function YearCells({ row, home, now }: { row?: BrokerRow; home: boolean; now: bo
         {n(r?.approved ?? 0)}
         {home && r?.approved ? <small className={s.rank}>{rankText(r.approvedRank)}</small> : null}
       </td>
-      <td className={`${s.num} ${s.soft} ${z(r?.rejected ?? 0)}`}>{n(r?.rejected ?? 0)}</td>
-      <td className={`${s.num} ${s.soft} ${z(r?.withdrawn ?? 0)}`}>{n(r?.withdrawn ?? 0)}</td>
-      <td className={`${s.num} ${s.soft} ${z(r?.pending ?? 0)}`}>{n(r?.pending ?? 0)}</td>
+      <td className={s.result}>
+        <StackBar parts={[
+          { label: '승인', value: r?.approved ?? 0, tone: 'strong' },
+          { label: '미승인', value: r?.rejected ?? 0, tone: 'alert' },
+          { label: '철회', value: r?.withdrawn ?? 0, tone: 'mid' },
+          { label: '대기', value: r?.pending ?? 0, tone: 'light' },
+        ]} />
+      </td>
       <td className={`${s.rate} ${now ? s.now : ''}`}>
         {r?.approvalRate != null ? (
-          <><span className={s.bar}><i style={{ width: `${r.approvalRate * 100}%` }} /></span>
-            <b data-testid="rate">{Math.round(r.approvalRate * 100)}%</b></>
+<b data-testid="rate">{Math.round(r.approvalRate * 100)}%</b>
         ) : <b data-testid="rate" className={s.zero}>–</b>}
       </td>
     </>
@@ -53,7 +58,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const yy = (y: number) => String(y).slice(2);
   const home = find(cur, HOME_BROKER);
   const head = () => (
-    <><th className={s.first}>청구</th><th>승인</th><th>미승인</th><th>철회</th><th>대기</th><th className={s.rateH}>승인율</th></>
+    <><th className={s.first}>청구</th><th>승인</th><th className={s.resultH}>심사 결과</th><th className={s.rateH}>승인율</th></>
   );
   return (
     <main className={s.wrap}>
@@ -65,13 +70,16 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       <div className={s.pick}>
         {picker('비교 연도 1', yearA, setYearA)}<span>와</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
       </div>
+      <div className={s.legendRow}>
+        <StackLegend items={[{ label: '승인', tone: 'strong' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
+      </div>
       <div className={s.scroll}>
         <table className={s.table}>
           <thead>
             <tr className={s.years}>
               <th rowSpan={2} className={s.idx} /><th rowSpan={2} className={s.broker}>증권사</th>
-              <th colSpan={6} className={s.first}>{yy(yearA)}년 누적</th>
-              <th colSpan={6} className={`${s.first} ${s.cur}`}>{yy(year)}년 누적</th>
+              <th colSpan={4} className={s.first}>{yy(yearA)}년 누적</th>
+              <th colSpan={4} className={`${s.first} ${s.cur}`}>{yy(year)}년 누적</th>
             </tr>
             <tr className={s.cols}>{head()}{head()}</tr>
           </thead>

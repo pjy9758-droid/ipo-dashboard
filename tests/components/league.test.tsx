@@ -1,0 +1,46 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
+import { LeagueBoard } from '@/components/LeagueBoard';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+const E = 1e8;
+const deal = (id: string, listing: string, syndicate: { name: string; role?: string; amount?: number; fee?: number }[]) =>
+  rec({ id, name: id, dates: { listing }, offer: { finalPrice: 10000, syndicate } });
+const records = [
+  deal('가나', '2026-03-02', [{ name: '삼성증권', role: '대표', amount: 300 * E, fee: 9 * E }, { name: '유진투자증권(주)', role: '인수', amount: 100 * E }]),
+  deal('다라', '2026-07-10', [{ name: '유진투자증권(주)', role: '대표', amount: 50 * E, fee: 2 * E }]),
+  deal('마바', '2025-05-01', [{ name: '미래에셋증권', role: '대표', amount: 900 * E }]),
+];
+const T = '2026-12-15';
+
+describe('LeagueBoard', () => {
+  it('defaults to this year, ranked by underwriting amount, with share and bar', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    const rows = screen.getAllByTestId(/^league-/);
+    expect(rows.map(r => r.dataset.testid)).toEqual(['league-삼성', 'league-유진']);
+    expect(within(rows[0]).getByText('300억')).toBeTruthy();
+    expect(within(rows[0]).getByText('점유율 66.7%')).toBeTruthy();
+    expect(within(rows[0]).getByText('가나')).toBeTruthy();   // 최근 대표주관
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('삼성');
+  });
+  it('home broker row is marked and its rank shown in the headline', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    expect(screen.getByTestId('league-유진').className).toMatch(/home/);
+    expect(screen.getByTestId('home-rank').textContent).toBe('유진 2위 · 150억');
+  });
+  it('year and ranking key can be changed', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2025' } });
+    expect(screen.getAllByTestId(/^league-/)[0].dataset.testid).toBe('league-미래');
+    fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: 'all' } });
+    fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' }));
+    expect(screen.getAllByTestId(/^league-/).length).toBe(3);
+  });
+  it('empty year says so', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2019' } });
+    expect(screen.getByText('이 해에 인수 정보가 있는 상장 없음')).toBeTruthy();
+  });
+});

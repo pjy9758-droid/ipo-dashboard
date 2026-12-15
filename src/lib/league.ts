@@ -1,0 +1,57 @@
+import type { IpoRecord } from './types';
+import { brokerShort } from './brokers';
+
+export type LeagueKey = 'amount' | 'lead' | 'fee';
+type Role = 'lead' | 'co' | 'under';
+export interface DealRef { id: string; name: string; date: string; amount: number }
+export interface LeagueRow {
+  broker: string; amount: number; share: number; fee: number; feeRate: number | null;
+  byRole: Record<Role, number>; deals: Record<Role, number>;
+  avgLeadDeal: number | null; largestLead?: { name: string; amount: number }; recentLead?: DealRef;
+}
+
+/** DART 인수인 구분: 대표 / 공동(대표) / 인수 */
+function role(r?: string): Role {
+  if (r && /공동/.test(r)) return 'co';
+  if (r && /대표/.test(r)) return 'lead';
+  return 'under';
+}
+
+/**
+ * 주관사 리그테이블. 그 해(year=null이면 전체) 상장한 공모를 인수인별로 합산한다.
+ * 인수금액은 DART 인수인정보 금액, 없으면 인수주식수 × 확정공모가. 스팩·상장 전(오늘 이후) 제외.
+ */
+export function leagueTable(records: IpoRecord[], year: number | null, key: LeagueKey, today: string) {
+  const by = new Map<string, LeagueRow & { leadTotals: number[] }>();
+  let deals = 0, missing = 0, total = 0;
+  for (const r of records) {
+    const d = r.dates.listing;
+    if (!d || d > today || r.listingType === 'spac' || (year !== null && !d.startsWith(String(year)))) continue;
+    const price = r.offer.finalPrice ?? r.offer.priceBandHigh;
+    const members = (r.offer.syndicate ?? [])
+      .map(m => ({ broker: brokerShort(m.name), role: role(m.role), amount: m.amount ?? (m.shares && price ? m.shares * price : 0), fee: m.fee ?? 0 }))
+      .filter(m => m.amount > 0);
+    if (!members.length) { missing++; continue; }
+    deals++;
+    const dealTotal = members.reduce((a, m) => a + m.amount, 0);
+    total += dealTotal;
+    for (const m of members) {
+      const row = by.get(m.broker) ?? { broker: m.broker, amount: 0, share: 0, fee: 0, feeRate: null,
+        byRole: { lead: 0, co: 0, under: 0 }, deals: { lead: 0, co: 0, under: 0 }, avgLeadDeal: null, leadTotals: [] };
+      row.amount += m.amount; row.fee += m.fee; row.byRole[m.role] += m.amount; row.deals[m.role]++;
+      if (m.role === 'lead') {
+        row.leadTotals.push(dealTotal);
+        if (!row.largestLead || dealTotal > row.largestLead.amount) row.largestLead = { name: r.name, amount: dealTotal };
+        if (!row.recentLead || d > row.recentLead.date) row.recentLead = { id: r.id, name: r.name, date: d, amount: dealTotal };
+      }
+      by.set(m.broker, row);
+    }
+  }
+  const rows: LeagueRow[] = [...by.values()].map(({ leadTotals, ...row }) => ({
+    ...row, share: total ? row.amount / total : 0, feeRate: row.fee ? row.fee / row.amount : null,
+    avgLeadDeal: leadTotals.length ? leadTotals.reduce((a, b) => a + b, 0) / leadTotals.length : null,
+  }));
+  const v = (x: LeagueRow) => (key === 'amount' ? x.amount : key === 'fee' ? x.fee : x.deals.lead);
+  rows.sort((a, b) => v(b) - v(a) || b.amount - a.amount || a.broker.localeCompare(b.broker));
+  return { rows, deals, missing, total };
+}

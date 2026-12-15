@@ -23,7 +23,7 @@ export interface IpoRecord {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];
     faceValue?: number; secondaryShares?: number;
-    syndicate?: { name: string; role?: string; shares?: number }[];
+    syndicate?: Syndicate[];
     allotment?: Allotment; depositRate?: { institution?: number; retail?: number };
   };
   /** 요약재무정보 (DART 증권신고서, 백만원). 분기·반기 열이 맨 앞에 올 수 있다 */
@@ -37,6 +37,9 @@ export interface IpoRecord {
   /** KIND 예비심사 원문 값: 상장주선인, 심사결과 문구, 상장유형 문구 */
   preReview?: { sponsors: string[]; result?: string; type?: string };
 }
+
+/** 인수인 1곳. 금액은 원 (DART 최신 신고서 기준, 확정 후에는 확정가 기준) */
+export interface Syndicate { name: string; role?: string; shares?: number; amount?: number; fee?: number }
 
 export type SourceName = 'dart' | 'kind';
 export interface Meta {

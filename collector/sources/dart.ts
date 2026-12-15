@@ -1,3 +1,4 @@
+import type { Syndicate } from '../../src/lib/types';
 import { normalizeName } from '../normalize';
 import * as cheerio from 'cheerio';
 import { parseNumber } from '../parse';
@@ -19,7 +20,7 @@ export function parseDartList(json: unknown): DartListRow[] {
 export interface DartEstk {
   shares?: number; underwriters: string[]; priceAtFiling?: number;
   faceValue?: number; paymentDate?: string; allotmentNoticeDate?: string;
-  syndicate?: { name: string; role?: string; shares?: number }[];
+  syndicate?: Syndicate[];
   /** 구주매출 주식수 (매출인 합계) */
   secondaryShares?: number;
 }
@@ -41,8 +42,10 @@ export function parseDartEstk(json: unknown): DartEstk {
   const general = g('일반사항')[0];
   const sellers = g('매출인에관한사항').map(x => parseNumber(x.slstk)).filter((x): x is number => x !== undefined);
   const syndicate = g('인수인정보').filter(x => !x.stksen || x.stksen.includes('보통'))
-    .map(x => ({ name: x.actnmn?.trim(), role: x.actsen?.trim() || undefined, shares: parseNumber(x.udtcnt) }))
-    .filter((x): x is { name: string; role: string | undefined; shares: number | undefined } => !!x.name);
+    .map(x => ({ name: x.actnmn?.trim(), role: x.actsen?.trim() || undefined, shares: parseNumber(x.udtcnt),
+      amount: parseNumber(x.udtamt), fee: parseNumber(x.udtprc) }))
+    .filter(x => !!x.name)
+    .map(x => Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined)) as unknown as Syndicate);
   const out: DartEstk = {
     shares: parseNumber(stock?.stkcnt), priceAtFiling: parseNumber(stock?.slprc),
     underwriters: [...new Set(syndicate.map(x => x.name))],
@@ -186,7 +189,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 2;
+const DETAIL_V = 3;
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
