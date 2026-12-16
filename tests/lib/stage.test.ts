@@ -24,3 +24,10 @@ describe('currentStage', () => {
   it('approved', () => expect(currentStage(rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-01' } }), T)).toBe('approved'));
   it('pre_review by default', () => expect(currentStage(rec({ dates: { preReviewFiled: '2026-12-01' } }), T)).toBe('pre_review'));
 });
+
+describe('withdrawn offering', () => {
+  it('a filing with a 철회신고서 is withdrawn, not still filed', () => {
+    expect(currentStage(rec({ dates: { registrationFiled: '2016-07-15' }, offerWithdrawn: true }), '2026-12-16')).toBe('withdrawn');
+    expect(currentStage(rec({ dates: { registrationFiled: '2016-07-15' } }), '2026-12-16')).toBe('filed');
+  });
+});

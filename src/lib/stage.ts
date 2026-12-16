@@ -3,7 +3,7 @@ import type { IpoRecord, Stage } from './types';
 /** 기록과 오늘 날짜(KST, YYYY-MM-DD)로 현재 단계를 판정한다. 위에서부터 처음 맞는 규칙. */
 export function currentStage(r: IpoRecord, today: string): Stage {
   const d = r.dates;
-  if (r.reviewOutcome === 'withdrawn') return 'withdrawn';
+  if (r.reviewOutcome === 'withdrawn' || r.offerWithdrawn) return 'withdrawn';   // 심사 철회 또는 공모 철회(철회신고서)
   if (r.reviewOutcome === 'rejected') return 'rejected';
   if (d.listing && d.listing <= today) return 'listed';
   if (d.subscriptionEnd && d.subscriptionEnd < today) return 'listing_scheduled';
