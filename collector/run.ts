@@ -126,12 +126,14 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       .map(p => ({ name: p.name, registrationFiled: addDays(p.listing, -45) }));
     const cands = [...kindOffers, ...listedOnly].map(withCorp);
     const dart = await deps.fetch.dart(deps.from, today, prev, [...new Map(cands.map(x => [x.name + x.registrationFiled, x])).values()]);
+    const outsideWindow = new Set(prev.dart.filter(o => o.registrationFiled < deps.from).map(o => o.corpCode));
     const raw: RawData = {
       preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
       offerings: replaceWindow(prev.offerings, offerings, deps.from, x => x.registrationFiled),
       prices: replaceWindow(prev.prices, prices, deps.from, x => x.listing),
       dart: replaceWindow(prev.dart, dart.offerings, deps.from, x => x.registrationFiled),
-      results: replaceWindow(prev.results, dart.results, deps.from, x => x.filed),
+      // 신고서가 창 밖이면 DART가 그 공모를 다시 읽지 않는다. 그런 공모의 결과 문서는 창 안이어도 이전 값을 남긴다
+      results: replaceWindow(prev.results.filter(x => x.filed < deps.from || outsideWindow.has(x.corpCode)), dart.results, '9999', x => x.filed),
       financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
     const { records, unmatched } = mergeSources(raw);

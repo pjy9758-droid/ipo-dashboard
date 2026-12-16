@@ -95,6 +95,15 @@ describe('runCollect', () => {
     expect(written).toHaveLength(0);
   });
 
+  it('keeps demand results of an offering whose first filing is just outside the window (LG씨엔에스 case)', async () => {
+    const off = { corpCode: 'C1', name: '경계사', rceptNo: 'R0', registrationFiled: '2025-12-05', underwriters: [], bandRceptNo: 'R1' };
+    const res = { corpCode: 'C1', name: '경계사', rceptNo: 'R1', filed: '2026-01-17', institutionalCompetition: 117.3 };
+    const prev = { ...emptyRaw(), dart: [off], results: [res] };
+    const { d, written } = deps({}, prev);   // from 2025-12-15: 신고서는 창 밖, 결과 문서는 창 안
+    await runCollect(d);
+    expect(written[0].raw.results).toContainEqual(res);
+  });
+
   it('keeps previous rows outside the window and replaces rows inside it', async () => {
     const prev = { ...emptyRaw(), preReviews: [pr('옛회사', '2020-03-01'), pr('창안옛값', '2026-11-01')] };
     const { d, written } = deps({}, prev);
