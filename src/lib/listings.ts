@@ -1,7 +1,7 @@
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition, valuationText } from './format';
 
 export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
 
@@ -41,6 +41,7 @@ export const COLUMNS: Column[] = [
   txt('broker', '주관사', r => leadBrokers(r).join(' · ') || undefined),
   num('price', '확정공모가', r => r.offer.finalPrice, x => (x == null ? DASH : fmtWon(x))),
   txt('band', '밴드 위치', r => bandPosition(r)?.replace('밴드 ', '')),
+  txt('valuation', '밸류에이션', r => valuationText(r.offer.valuation)?.main),
   num('amount', '공모금액', r => r.offer.amountKrw, eok),
   num('institutional', '기관경쟁률', r => r.results.institutionalCompetition, fmtComp),
   num('lockup', '확약 비율', r => r.results.lockupRatio, x => fmtPct(x, 2)),
@@ -51,7 +52,7 @@ export const COLUMNS: Column[] = [
   num('revenue', '매출액', r => latestFinancials(r)?.revenue, fmtMil),
   num('netIncome', '순이익', r => latestFinancials(r)?.netIncome, fmtMil, 'signed'),
 ];
-export const DEFAULT_COLUMNS = ['listing', 'market', 'track', 'broker', 'price', 'band', 'amount', 'institutional', 'retail', 'lockup', 'firstDay', 'current'];
+export const DEFAULT_COLUMNS = ['listing', 'market', 'track', 'broker', 'price', 'band', 'valuation', 'amount', 'institutional', 'retail', 'lockup', 'firstDay', 'current'];
 
 /** 항목으로 정렬. 값이 없는 회사는 방향과 상관없이 맨 뒤 */
 export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): IpoRecord[] {

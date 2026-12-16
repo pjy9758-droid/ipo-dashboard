@@ -82,3 +82,16 @@ describe('listing track: 2025 wording (실제 신고서 문장)', () => {
   it('regulation quotes in an ordinary filing stay 일반 (달바글로벌)', () =>
     expect(parseOfferingTerms(doc('4. 한국거래소의 「코스닥시장 상장규정」제2조제31항제2호에 따른 기술성장기업의 상장을 위하여 주식을 인수하는 경우 타. 특례상장기업의 사후정보 당사는 증권신고서 제출일 현재 해당사항 없습니다.')).track).toBe('general'));
 });
+
+describe('valuation summary (공모가 산정 요약표)', () => {
+  const read = (f: string) => parseOfferingTerms(readFileSync(`tests/fixtures/dart/${f}`, 'utf-8')).valuation;
+  it('reads method, basis, peer multiple, value per share and discount range', () => {
+    expect(read('demand-hanaaero-20261109000163.xml')).toEqual({
+      model: 'EV/EBITDA', basis: '실적치 2026년 반기 LTM EBITDA', multiple: 17.89, perShare: 6950, discount: [17.99, 32.37] });
+    expect(read('demand-20260119000297.xml')).toEqual({
+      model: 'EV/EBITDA', basis: '실적치 (2025년 3분기 연환산 기준 EBITDA)', multiple: 30.32, perShare: 13285, discount: [24.73, 36.02] });
+  });
+  it('no summary table → nothing', () => {
+    expect(read('demand-20261211000512.xml')).toBeUndefined();
+  });
+});

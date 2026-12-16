@@ -55,3 +55,15 @@ export const returnOf = (r: IpoRecord, px?: number): number | undefined => {
   const b = offerBase(r);
   return b && px ? px / b - 1 : undefined;
 };
+
+/** 공모가 산정 요약표 한 칸: 'EV/EBITDA 17.9배' / '할인 18.0~32.4%' / 마우스 설명 */
+export function valuationText(v?: import('./types').Valuation): { main: string; sub: string; title: string } | undefined {
+  if (!v) return undefined;
+  const d = v.discount ? `${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : '';
+  return {
+    main: `${v.model}${v.multiple != null ? ` ${v.multiple.toFixed(1)}배` : ''}`,
+    sub: d ? `할인 ${d}` : '',
+    title: [v.model, v.basis, v.multiple != null && `유사기업 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`, d && `할인율 ${d}`]
+      .filter(Boolean).join(' · '),
+  };
+}

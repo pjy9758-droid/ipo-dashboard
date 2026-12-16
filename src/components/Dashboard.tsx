@@ -10,7 +10,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText } from '@/lib/format';
 import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
 const approvalExpiry = (d: string) => addMonths(d, 6);
@@ -200,6 +200,13 @@ function BidCell({ r }: { r: IpoRecord }) {
   );
 }
 
+/** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
+function ValCell({ r }: { r: IpoRecord }) {
+  const v = valuationText(r.offer.valuation);
+  if (!v) return <div className={`${s.col} ${s.valCol}`}><b>{DASH}</b><span> </span></div>;
+  return <div className={`${s.col} ${s.valCol}`} data-testid="valuation" title={v.title}><b>{v.main}</b><span>{v.sub}</span></div>;
+}
+
 /** 공모가 대비 현재 등락률, 아래에 첫날 종가 기준 */
 function ReturnCell({ r }: { r: IpoRecord }) {
   const now = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
@@ -246,7 +253,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망 공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망 공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -279,6 +286,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                   <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
                   <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>
                   <BidCell r={r} />
+                  <ValCell r={r} />
                 </>}
                 {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>}
                 {tab === 'waiting'

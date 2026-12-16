@@ -42,6 +42,7 @@ export interface DartOffering {
   depositRate?: { institution?: number; retail?: number };
   statements?: import('../../src/lib/types').AnnualStatement[];
   track?: import('../../src/lib/types').ListingTrack;
+  valuation?: import('../../src/lib/types').Valuation;
   docMissing?: boolean;          // 원문을 못 받음: 다음 수집 때 다시 받는다
 }
 

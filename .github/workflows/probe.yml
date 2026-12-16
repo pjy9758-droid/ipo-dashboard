@@ -12,9 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Demand result documents whose bid table was misread (하나에어로)
+      - name: DART filing lists of 이노보테라퓨틱스 and 피지티 (final terms missing)
         env: { K: "${{ secrets.DART_API_KEY }}" }
-        run: python3 repo/.github/probe-track.py 하나에어로1:20261109000163 하나에어로2:20261113000458
+        run: |
+          mkdir -p out
+          for c in 01783687 01013612; do
+            curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&corp_code=$c&bgn_de=20260901&end_de=20261216&page_count=100" -o out/list-$c.json
+          done
+          ls -la out
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true

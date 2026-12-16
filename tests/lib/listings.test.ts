@@ -98,3 +98,12 @@ describe('monthlyListings', () => {
     expect(m[2]).toEqual({ month: 3, count: 1, amount: 0 });
   });
 });
+
+describe('밸류에이션 항목', () => {
+  it('is a default column right after 밴드 위치, showing method and multiple', () => {
+    expect(DEFAULT_COLUMNS[DEFAULT_COLUMNS.indexOf('band') + 1]).toBe('valuation');
+    const c = COLUMNS.find(x => x.key === 'valuation')!;
+    expect(c.label).toBe('밸류에이션');
+    expect(c.format(rec({ offer: { underwriters: [], valuation: { model: 'PER', multiple: 21.04, discount: [20, 30] } } }))).toBe('PER 21.0배');
+  });
+});

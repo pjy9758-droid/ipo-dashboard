@@ -1,5 +1,5 @@
 import * as cheerio from 'cheerio';
-import type { AllotmentGroup, Allotment, AnnualStatement, ListingTrack } from '../../src/lib/types';
+import type { AllotmentGroup, Allotment, AnnualStatement, ListingTrack, Valuation } from '../../src/lib/types';
 
 const plain = (xml: string) => xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const num = (s?: string) => (s === undefined ? undefined : Number(s.replace(/,/g, '')));
@@ -12,6 +12,28 @@ export interface OfferingTerms {
   refundDate?: string;
   /** 상장 트랙. 회사 자신을 가리키는 문구로만 판단한다 (규정 인용문의 '기술성장기업'은 무시) */
   track?: ListingTrack;
+  /** 공모가 산정 요약표 (정정 후) */
+  valuation?: Valuation;
+}
+
+/** 공모가 산정 요약표: 평가모형, 적용 재무수치, 유사기업 배수, 주당 평가가액, 할인율. 정정 전·후가 함께 실리면 마지막 표 */
+export function parseValuation(t: string): Valuation | undefined {
+  const at = [...t.matchAll(/공모가\s*산정\s*요약표/g)].at(-1)?.index;
+  if (at === undefined) return undefined;
+  const seg = t.slice(at, at + 4000);
+  const model = seg.match(/평가모형\s+(.+?)\s+적용\s*재무수치/)?.[1].trim();
+  if (!model) return undefined;
+  const basis = seg.match(/적용\s*재무수치\s+(.+?)\s+적용\s*산식/)?.[1].trim();
+  const multiple = seg.match(/유사기업\s*(?:적용\s*)?[A-Za-z/]+\s*(?:\([①-⑩]\))?\s*배\s+([\d.,]+)/)?.[1];
+  // '주당 평가가액[(①×②-③+④)÷⑤] 원 6,950' (참고사항 칸의 '(3) 주당 평가가액 산출'은 건너뛴다)
+  const perShare = seg.match(/주당\s*평가가액\s*(?:\[[^\]]*\])?\s*원\s+([\d,]+)/)?.[1];
+  const d = seg.match(/할인율\s*%\s*([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/);
+  const v: Valuation = { model };
+  if (basis) v.basis = basis;
+  if (multiple) v.multiple = Number(multiple.replace(/,/g, ''));
+  if (perShare) v.perShare = Number(perShare.replace(/,/g, ''));
+  if (d) { const a = Number(d[1]), b = Number(d[2]); v.discount = [Math.min(a, b), Math.max(a, b)]; }
+  return v;
 }
 
 const TRACKS: [ListingTrack, RegExp][] = [
@@ -43,6 +65,8 @@ export function parseOfferingTerms(xml: string): OfferingTerms {
   const out: OfferingTerms = {};
   const track = detectTrack(t);
   if (track) out.track = track;
+  const valuation = parseValuation(t);
+  if (valuation) out.valuation = valuation;
   if (Object.keys(allotment).length) out.allotment = allotment;
   if (dep) out.depositRate = { institution: Number(dep[1]), retail: Number(dep[2]) };
   if (ref) out.refundDate = `${ref[1]}-${ref[2].padStart(2, '0')}-${ref[3].padStart(2, '0')}`;

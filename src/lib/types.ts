@@ -37,6 +37,8 @@ export interface IpoRecord {
     faceValue?: number; secondaryShares?: number;
     syndicate?: Syndicate[];
     allotment?: Allotment; depositRate?: { institution?: number; retail?: number };
+    /** 공모가 산정 요약표 (증권신고서) */
+    valuation?: Valuation;
   };
   /** 요약재무정보 (DART 증권신고서, 백만원). 분기·반기 열이 맨 앞에 올 수 있다 */
   statements?: AnnualStatement[];
@@ -84,3 +86,6 @@ export interface AnnualStatement {
 export interface NewsItem { title: string; source?: string; url: string; published: string }
 /** 금융위·금감원 보도자료 (첨부 파일 링크 포함) */
 export interface PressRelease { org: '금융위' | '금감원'; title: string; url: string; date: string; files: { name: string; url: string }[] }
+
+/** 증권신고서 '공모가 산정 요약표'. 할인율은 % (작은 값, 큰 값) */
+export interface Valuation { model: string; basis?: string; multiple?: number; perShare?: number; discount?: [number, number] }
