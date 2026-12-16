@@ -253,6 +253,7 @@
 .pairs > div.now .pFiled { background: var(--g500); }
 .valCol { min-width: 0; }
 .valCol b { font-size: 13.5px !important; }
+.valCol > span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.35; }
 @media (max-width: 1400px) { .valCol { display: none !important; } }
 
 /* 홈 관리 카드 3개 */

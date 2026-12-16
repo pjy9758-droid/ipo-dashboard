@@ -205,7 +205,7 @@ function BidCell({ r }: { r: IpoRecord }) {
 
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
-  const v = valuationText(r.offer.valuation);
+  const v = valuationText(r.offer.valuation, r.offer.finalPrice);
   if (!v) return <div className={`${s.col} ${s.valCol}`}><b>{DASH}</b><span> </span></div>;
   return <div className={`${s.col} ${s.valCol}`} data-testid="valuation" title={v.title}><b>{v.main}</b><span>{v.sub}</span></div>;
 }

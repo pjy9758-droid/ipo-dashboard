@@ -1,5 +1,5 @@
 import type { IpoRecord, Market } from './types';
-import { canonModel, offerBase, returnOf } from './format';
+import { appliedDiscount, canonModel, offerBase, returnOf } from './format';
 import { leadBrokers } from './brokers';
 import { aboveBandRatio, medianInstitutionalCompetition } from './stats';
 
@@ -13,7 +13,7 @@ const median = (xs: number[]): number | null => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 const mean = (xs: number[]): number | null => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-const midDiscount = (r: IpoRecord) => { const d = r.offer.valuation?.discount; return d ? (d[0] + d[1]) / 2 : undefined; };
+const applied = (r: IpoRecord) => appliedDiscount(r.offer.finalPrice, r.offer.valuation);
 const def = <T,>(xs: (T | undefined)[]) => xs.filter((x): x is T => x !== undefined);
 
 /** 일반 상장 중 조건에 맞는 딜, 최근 상장 순 */
@@ -37,7 +37,7 @@ export function dealSummary(rows: IpoRecord[]): DealSummary {
   const cur = rows.filter(r => offerBase(r) && r.prices.latest);
   return {
     count: rows.length,
-    medianDiscount: median(def(rows.map(midDiscount))),
+    medianDiscount: median(def(rows.map(applied))),
     medianComp: medianInstitutionalCompetition(rows),
     avgFirstDay: mean(def(rows.map(r => returnOf(r, r.prices.firstDayClose)))),
     aboveBand: aboveBandRatio(rows),
@@ -54,7 +54,7 @@ export function modelStats(rows: IpoRecord[]): ModelStat[] {
   return [...g].map(([model, rs]) => ({
     model, count: rs.length,
     medianMultiple: median(def(rs.map(r => r.offer.valuation?.multiple))),
-    medianDiscount: median(def(rs.map(midDiscount))),
+    medianDiscount: median(def(rs.map(applied))),
   })).sort((a, b) => b.count - a.count);
 }
 

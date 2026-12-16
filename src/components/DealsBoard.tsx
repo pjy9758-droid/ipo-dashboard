@@ -131,7 +131,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
               <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {
-              const v = valuationText(r.offer.valuation);
+              const v = valuationText(r.offer.valuation, r.offer.finalPrice);
               const first = returnOf(r, r.prices.firstDayClose), cur = returnOf(r, r.prices.latest);
               const tr = trackLabel(r);
               return (
@@ -151,7 +151,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
             })}</tbody>
           </table>
         </div>)}
-      <p className={s.note}>할인율은 신고서에 적힌 할인율 범위의 가운데 값. 수익률은 확정공모가(수정 공모가) 대비. 업종은 예비심사 서류나 회사 개요에 있는 경우만 보입니다.</p>
+      <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 업종은 예비심사 서류나 회사 개요에 있는 경우만 보입니다.</p>
     </main>
   );
 }

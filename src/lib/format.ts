@@ -60,14 +60,18 @@ export const returnOf = (r: IpoRecord, px?: number): number | undefined => {
 /** 밸류에이션 방법 이름 하나로: 'PER(주가수익비율)' → 'PER', 'EV / EBITDA' → 'EV/EBITDA' */
 export const canonModel = (m: string) => m.replace(/\s*\(.*?\)\s*/g, '').replace(/\s*\/\s*/g, '/').trim();
 
-/** 공모가 산정 요약표 한 칸: 'EV/EBITDA 17.9배' / '할인 18.0~32.4%' / 마우스 설명 */
-export function valuationText(v?: import('./types').Valuation): { main: string; sub: string; title: string } | undefined {
+/** 실제 적용 할인율(%) = 1 − 확정공모가 ÷ 주당 평가가액. 확정공모가 전에는 알 수 없다 */
+export const appliedDiscount = (finalPrice?: number, v?: import('./types').Valuation): number | undefined =>
+  finalPrice && v?.perShare ? (1 - finalPrice / v.perShare) * 100 : undefined;
+
+/** 밸류에이션 한 칸: 1줄 방법 'EV/EBITDA', 2줄 '17.9배 · 할인 18.0%', 마우스 설명 */
+export function valuationText(v?: import('./types').Valuation, finalPrice?: number): { main: string; sub: string; title: string } | undefined {
   if (!v) return undefined;
-  const d = v.discount ? `${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : '';
+  const disc = appliedDiscount(finalPrice, v);
   return {
-    main: `${canonModel(v.model)}${v.multiple != null ? ` ${v.multiple.toFixed(1)}배` : ''}`,
-    sub: d ? `할인 ${d}` : '',
-    title: [v.model, v.basis, v.multiple != null && `유사기업 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`, d && `할인율 ${d}`]
-      .filter(Boolean).join(' · '),
+    main: canonModel(v.model),
+    sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null && `할인 ${disc.toFixed(1)}%`].filter(Boolean).join(' · '),
+    title: [canonModel(v.model), v.basis, v.multiple != null && `배수 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`,
+      disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(' · '),
   };
 }

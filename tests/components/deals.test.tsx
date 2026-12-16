@@ -10,8 +10,8 @@ const T = '2026-12-15';
 const D = (id: string, listing: string, o: Parameters<typeof rec>[0] = {}) =>
   rec({ id, name: id, ...o, dates: { listing, ...o.dates }, offer: { underwriters: ['유진투자증권'], amountKrw: 300e8, finalPrice: 10_000, priceBandLow: 8_000, priceBandHigh: 10_000, ...o.offer } });
 const rs = [
-  D('가바이오', '2026-03-02', { financials: { industry: '의약품 제조업' }, offer: { valuation: { model: 'PSR', multiple: 5, discount: [30, 40] } }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 20_000 } }),
-  D('나테크', '2025-05-02', { market: 'KOSPI', offer: { underwriters: ['NH투자증권'], amountKrw: 2000e8, valuation: { model: 'EV/EBITDA', multiple: 12, discount: [20, 30] } } }),
+  D('가바이오', '2026-03-02', { financials: { industry: '의약품 제조업' }, offer: { valuation: { model: 'PSR', multiple: 5, perShare: 15_000 } }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 20_000 } }),
+  D('나테크', '2025-05-02', { market: 'KOSPI', offer: { underwriters: ['NH투자증권'], amountKrw: 2000e8, valuation: { model: 'EV/EBITDA', multiple: 12, perShare: 12_500 } } }),
   D('다장비', '2020-01-10'),
 ];
 const names = () => within(screen.getByTestId('deals')).getAllByTestId('deal-name').map(e => e.textContent);
@@ -21,7 +21,7 @@ describe('유사 딜', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);
     expect(names()).toEqual(['가바이오', '나테크']);
     expect(screen.getByTestId('sum-count').textContent).toContain('2건');
-    expect(screen.getByTestId('sum-discount').textContent).toContain('30.0%');   // 35, 25 → 30
+    expect(screen.getByTestId('sum-discount').textContent).toContain('26.7%');   // 실제 할인율 33.3%, 20.0% → 26.7
   });
   it('filters by start year, market, amount and text', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);
@@ -40,7 +40,7 @@ describe('유사 딜', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);
     const t = screen.getByTestId('models');
     expect(within(t).getByTestId('m-PSR').textContent).toContain('5.0배');
-    expect(within(t).getByTestId('m-EV/EBITDA').textContent).toContain('25.0%');
+    expect(within(t).getByTestId('m-EV/EBITDA').textContent).toContain('20.0%');
   });
   it('compares brokers, 유진 first by default, and lets the user change them', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);

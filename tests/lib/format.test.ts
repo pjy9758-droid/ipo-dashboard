@@ -17,6 +17,6 @@ describe('valuation method names', () => {
     const { valuationText, canonModel } = await import('@/lib/format');
     expect(canonModel('PER(주가수익비율)')).toBe('PER');
     expect(canonModel(' EV / EBITDA ')).toBe('EV/EBITDA');
-    expect(valuationText({ model: 'PER(주가수익비율)', multiple: 12.34 })!.main).toBe('PER 12.3배');
+    expect(valuationText({ model: 'PER(주가수익비율)', multiple: 12.34 })).toMatchObject({ main: 'PER', sub: '12.3배' });
   });
 });

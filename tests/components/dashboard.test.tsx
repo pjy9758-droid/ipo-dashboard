@@ -402,12 +402,20 @@ describe('밸류에이션 칸', () => {
   it('공모 진행 and 상장 rows show the valuation method, peer multiple and discount', () => {
     const v = rec({ id: 'v1', name: '밸류회사', listingType: 'general', market: 'KOSDAQ',
       dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-11-20', listing: '2026-12-22' },
-      offer: { priceBandLow: 4700, priceBandHigh: 5700, underwriters: ['한국투자증권'],
+      offer: { priceBandLow: 4700, priceBandHigh: 5700, finalPrice: 5700, underwriters: ['한국투자증권'],
         valuation: { model: 'EV/EBITDA', basis: '실적치 2026년 반기 LTM EBITDA', multiple: 17.89, perShare: 6950, discount: [17.99, 32.37] } } });
     render(<Dashboard records={[v]} meta={okMeta} today={TODAY} />);
     const cell = within(screen.getAllByTestId('company-row').find(r => r.textContent?.includes('밸류회사'))!).getByTestId('valuation');
-    expect(cell.textContent).toBe('EV/EBITDA 17.9배할인 18.0~32.4%');
-    expect(cell.getAttribute('title')).toBe('EV/EBITDA · 실적치 2026년 반기 LTM EBITDA · 유사기업 17.89배 · 주당 평가가액 6,950원 · 할인율 18.0~32.4%');
+    // 1줄 방법, 2줄 배수 · 실제 할인율 (1 - 확정공모가 5,700 ÷ 주당 평가가액 6,950 = 18.0%)
+    expect(cell.textContent).toBe('EV/EBITDA17.9배 · 할인 18.0%');
+    expect(cell.getAttribute('title')).toBe('EV/EBITDA · 실적치 2026년 반기 LTM EBITDA · 배수 17.89배 · 주당 평가가액 6,950원 · 적용 할인율 18.0% (확정공모가 ÷ 주당 평가가액)');
+  });
+  it('before the final price only the multiple shows', () => {
+    const v = rec({ id: 'v2', name: '확정전', listingType: 'general', market: 'KOSDAQ',
+      dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-12-10', demandForecastStart: '2026-12-20' },
+      offer: { priceBandLow: 4700, priceBandHigh: 5700, underwriters: ['한국투자증권'], valuation: { model: 'PER', multiple: 20, perShare: 8000, discount: [30, 40] } } });
+    render(<Dashboard records={[v]} meta={okMeta} today={TODAY} />);
+    expect(within(screen.getAllByTestId('company-row')[0]).getByTestId('valuation').textContent).toBe('PER20.0배');
   });
 });
 
