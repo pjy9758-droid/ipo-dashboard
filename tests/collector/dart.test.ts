@@ -21,6 +21,8 @@ describe('bid price distribution (수요예측 신청가격 분포)', () => {
     expect(parseDartDemandResult(fx('demand-20261211000512.xml')).bids).toEqual({ above: 24, top: 1854, within: 6, bottom: 52, below: 10 }));
   it('2026-01 layout with spaces in labels', () =>
     expect(parseDartDemandResult(fx('demand-20260119000297.xml')).bids).toEqual({ above: 55, top: 2238, within: 0, bottom: 0, below: 0 }));
+  it('합계 칸이 비어 있는 줄은 투자자별 건수를 더한다 (하나에어로)', () =>
+    expect(parseDartDemandResult(fx('demand-hanaaero-20261109000163.xml')).bids).toEqual({ above: 21, top: 2109, within: 1, bottom: 4, below: 0 }));
 });
 
 describe('parseDartDemandResult on a 2016 prospectus', () => {

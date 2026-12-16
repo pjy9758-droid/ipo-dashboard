@@ -184,6 +184,13 @@ describe('Dashboard', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByText('회사').parentElement!.textContent).toContain('공모가');
   });
+  it('SPACs (fixed price, no band) get no bid bar', () => {
+    const sp = rec({ id: 'sp', name: '어떤스팩', listingType: 'spac', dates: { registrationFiled: '2026-10-01', demandForecastStart: '2026-11-01', listing: '2026-12-20' },
+      offer: { priceBandLow: 2000, finalPrice: 2000 }, results: { bids: { above: 0, top: 0, within: 1889, bottom: 0, below: 0 } } });
+    render(<Dashboard records={[sp]} meta={okMeta} today={TODAY} />);
+    const row = screen.getAllByTestId('company-row').find(r => r.textContent?.includes('어떤스팩'))!;
+    expect(within(row).queryByTestId('bid-bar')).toBeNull();
+  });
   it('공모 진행 and 상장 rows carry a short bid price distribution bar; review tabs do not', () => {
     const bids = { above: 24, top: 1854, within: 6, bottom: 52, below: 10 };
     const d = (id: string, listing: string, b?: BidMix) => rec({ id, name: id, dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-10-01', demandForecastStart: '2026-11-01', demandForecastEnd: '2026-11-02', listing },

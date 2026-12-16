@@ -108,7 +108,9 @@ export function parseDartDemandResult(xml: string): DemandResult {
         const l = label(r);
         if (!l.startsWith('밴드')) continue;
         const k: keyof BidMix = l.includes('상단초과') ? 'above' : l === '밴드상단' ? 'top' : l.includes('하단미만') ? 'below' : l === '밴드하단' ? 'bottom' : 'within';
-        bids[k] += parseNumber(r[r.length - 2]) ?? 0;
+        // 합계 건수 칸이 비어 있는('-') 문서도 있다: 그때는 투자자 구분별 건수(1, 3, 5…번째 칸)를 더한다
+        const total = parseNumber(r[r.length - 2]);
+        bids[k] += total ?? r.slice(1, -2).filter((_, i) => i % 2 === 0).reduce((n, c) => n + (parseNumber(c) ?? 0), 0);
         seen = true;
       }
       if (seen) out.bids = bids;
@@ -227,7 +229,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 8;   // 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시)
+const DETAIL_V = 9;   // 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */

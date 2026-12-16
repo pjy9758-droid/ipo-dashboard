@@ -183,7 +183,8 @@ const BID_PARTS = [['above', '상단 초과', 'up2'], ['top', '상단', 'up1'], 
 /** 기관 신청가격 분포를 짧은 막대로 (참여 건수 기준). 위에 상단 이상 비율 */
 function BidCell({ r }: { r: IpoRecord }) {
   const b = r.results.bids, n = b ? b.above + b.top + b.within + b.bottom + b.below : 0;
-  if (!b || !n) return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
+  // 스팩처럼 밴드 없이 가격이 정해진 공모는 분포가 뜻이 없다
+  if (!b || !n || r.offer.priceBandHigh == null || r.listingType === 'spac') return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
   return (
     <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar"
       title={`기관 신청가격 (참여 건수): ${BID_PARTS.map(([k, l]) => `${l} ${b[k]}`).join(' · ')}`}>

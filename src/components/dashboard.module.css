@@ -221,5 +221,5 @@
 .bidPct { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--up); }
 .bidBar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--g100); margin-top: 5px; width: 100%; max-width: 110px; margin-left: auto; }
 .bidBar i { display: block; height: 100%; }
-.bid_up2 { background: #c8283e; } .bid_up1 { background: #ec8a95; } .bid_mid { background: var(--g400); } .bid_down1 { background: #9cc3f7; } .bid_down2 { background: #3182f6; }
+.bid_up2 { background: #8a1527; } .bid_up1 { background: #c8283e; } .bid_mid { background: var(--g400); } .bid_down1 { background: #9cc3f7; } .bid_down2 { background: #3182f6; }
 @media (max-width: 1240px) { .bidCol { display: none !important; } }
