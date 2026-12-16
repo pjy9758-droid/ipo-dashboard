@@ -90,6 +90,12 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     const set = <T extends object>(o: T, k: keyof T, v: unknown) => { if (v !== undefined) (o as Record<keyof T, unknown>)[k] = v; };
     set(r.offer, 'faceValue', d.faceValue); set(r.offer, 'secondaryShares', d.secondaryShares); set(r.offer, 'syndicate', d.syndicate);
     set(r.offer, 'allotment', d.allotment); set(r.offer, 'depositRate', d.depositRate); set(r.offer, 'valuation', saneValuation(d.valuation, r.offer.priceBandHigh));
+    // 정정신고서로 청약일이 바뀌었는데 KIND에 옛 일정이 남아 있으면 DART 일정을 쓰고 옛 상장일은 지운다
+    if (d.subscriptionStart && r.dates.subscriptionStart && d.subscriptionStart !== r.dates.subscriptionStart && !d.withdrawn) {
+      Object.assign(r.dates, { subscriptionStart: d.subscriptionStart, subscriptionEnd: d.subscriptionEnd });
+      if (d.demandForecastStart) Object.assign(r.dates, { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd });
+      delete r.dates.listing;
+    }
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;
     if (d.track) r.track = d.track;

@@ -36,6 +36,7 @@ export interface DartOffering {
   bandRceptNo?: string;         // 밴드를 읽은 문서 (다시 받지 않기 위한 표시)
   v?: number;                   // 상세 항목 버전 (낮으면 다시 받는다)
   faceValue?: number; paymentDate?: string; allotmentNoticeDate?: string; refundDate?: string;
+  subscriptionStart?: string; subscriptionEnd?: string; demandForecastStart?: string; demandForecastEnd?: string;
   syndicate?: import('../../src/lib/types').Syndicate[];
   secondaryShares?: number;
   allotment?: import('../../src/lib/types').Allotment;

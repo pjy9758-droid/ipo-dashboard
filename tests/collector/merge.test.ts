@@ -142,3 +142,24 @@ describe('final price from DART', () => {
     expect(r.offer.finalPrice).toBe(20000);
   });
 });
+
+describe('정정신고서로 일정이 바뀐 공모', () => {
+  it('DART subscription dates that differ from KIND replace the KIND schedule and drop the old listing date', () => {
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: [],
+      priceBandLow: 15000, priceBandHigh: 18000, subscriptionStart: '2027-01-26', subscriptionEnd: '2027-01-27',
+      demandForecastStart: '2027-01-15', demandForecastEnd: '2027-01-21' };
+    const kind = off('가나다', '2026-11-20', { demandForecastStart: '2026-12-08', demandForecastEnd: '2026-12-14',
+      subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18', listing: '2026-12-29' });
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [kind], dart: [dart] }).records[0];
+    expect(r.dates).toMatchObject({ demandForecastStart: '2027-01-15', demandForecastEnd: '2027-01-21', subscriptionStart: '2027-01-26', subscriptionEnd: '2027-01-27' });
+    expect(r.dates.listing).toBeUndefined();
+    expect([r.offer.priceBandLow, r.offer.priceBandHigh]).toEqual([15000, 18000]);
+  });
+  it('same subscription dates keep KIND as is', () => {
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: [],
+      subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18' };
+    const kind = off('가나다', '2026-11-20', { subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18', listing: '2026-12-29' });
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [kind], dart: [dart] }).records[0];
+    expect(r.dates.listing).toBe('2026-12-29');
+  });
+});

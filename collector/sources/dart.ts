@@ -21,6 +21,7 @@ export function parseDartList(json: unknown): DartListRow[] {
 export interface DartEstk {
   shares?: number; underwriters: string[]; priceAtFiling?: number;
   faceValue?: number; paymentDate?: string; allotmentNoticeDate?: string;
+  subscriptionStart?: string; subscriptionEnd?: string;
   syndicate?: Syndicate[];
   /** 구주매출 주식수 (매출인 합계) */
   secondaryShares?: number;
@@ -30,6 +31,9 @@ const koDate = (s?: string) => {
   const m = /(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/.exec(s ?? '');
   return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : undefined;
 };
+
+const koDates = (s?: string) =>
+  [...(s ?? '').matchAll(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g)].map(m => `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`);
 
 /** DART estkRs(증권신고서 주요정보). 구간에 신고서가 여럿이면 가장 최근 접수분만 쓴다 */
 export function parseDartEstk(json: unknown): DartEstk {
@@ -51,10 +55,28 @@ export function parseDartEstk(json: unknown): DartEstk {
     shares: parseNumber(stock?.stkcnt), priceAtFiling: parseNumber(stock?.slprc),
     underwriters: [...new Set(syndicate.map(x => x.name))],
     faceValue: parseNumber(stock?.fv), paymentDate: koDate(general?.pymd), allotmentNoticeDate: koDate(general?.asand),
+    ...(() => { const [a, b] = koDates(general?.sbd); return { subscriptionStart: a, subscriptionEnd: b ?? a }; })(),
     syndicate: syndicate.length ? syndicate : undefined,
     secondaryShares: sellers.length ? sellers.reduce((a, b) => a + b, 0) : undefined,
   };
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as DartEstk;
+}
+
+/** 정정 문서는 앞에 정정 전·후 표가 있어 정정 전 값이 먼저 나온다.
+ *  정정표가 있으면 '대표이사 등의 확인' 다음(정정이 반영된 본문)부터 읽는다 */
+export function correctedBody(doc: string): string {
+  const i = doc.indexOf('대표이사 등의 확인');
+  if (i < 0) return doc;
+  const head = doc.slice(0, i);
+  return head.includes('정정 전') && head.includes('정정 후') ? doc.slice(i) : doc;
+}
+
+/** 본문의 '수요예측 일시 A ~ B' */
+export function parseDemandDates(text: string): { start?: string; end?: string } {
+  const m = /수요예측\s*(?:일시|기간|일정)\s*(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)[^~]{0,8}~\s*(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)/.exec(text);
+  if (!m) return {};
+  const [a] = koDates(m[1]); const [b] = koDates(m[2]);
+  return { start: a, end: b };
 }
 
 export function parsePriceBand(text: string): { low?: number; high?: number } {
@@ -232,7 +254,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 12;   // 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
+const DETAIL_V = 13;   // 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
@@ -302,9 +324,12 @@ export async function fetchDartData(from: string, to: string, key: string,
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
       // 2016~2020년 초 발행조건확정 문서는 DART에 파일이 없다(014). 그때는 같은 날 이후 낸 투자설명서를 읽는다
       const bandFiled = (fin ?? g.initial).filed;
-      const bandDoc = await fetchDocument(bandRceptNo, key)
+      const rawDoc = await fetchDocument(bandRceptNo, key)
         ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
-      const band = bandDoc ? parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' ')) : {};
+      const bandDoc = rawDoc && correctedBody(rawDoc);
+      const bandText = bandDoc ? bandDoc.replace(/<[^>]+>/g, ' ') : '';
+      const band = bandDoc ? parsePriceBand(bandText) : {};
+      const demand = parseDemandDates(bandText);
       const terms = bandDoc ? parseOfferingTerms(bandDoc) : {};
       // 요약재무정보는 제2부(회사에 관한 사항)에 있다. 발행조건확정 문서에는 없으므로 최근 투자설명서(없으면 최초 신고서)를 읽는다
       let statements = bandDoc ? parseSummaryFinancials(bandDoc, { interim: true }) : undefined;
@@ -316,6 +341,7 @@ export async function fetchDartData(from: string, to: string, key: string,
       const { shares, underwriters, priceAtFiling, ...estkMore } = estk;
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
+        ...(demand.start ? { demandForecastStart: demand.start, demandForecastEnd: demand.end } : {}),
         ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
       if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc) });
     }

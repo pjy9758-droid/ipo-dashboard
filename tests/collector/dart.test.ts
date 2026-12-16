@@ -63,6 +63,7 @@ describe('parseDartEstk', () => {
   it('offering details', () => expect(parseDartEstk(JSON.parse(fx('estkRs-sample.json')))).toEqual({
     shares: 2250000, underwriters: ['미래에셋증권'], priceAtFiling: 9500,
     faceValue: 500, paymentDate: '2026-12-17', allotmentNoticeDate: '2026-12-17',
+    subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15',
     syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000, amount: 21375000000, fee: 770568750 }], secondaryShares: 250000 }));
   it('several filings in the range → the latest one wins', () => {
     const j = JSON.parse(fx('estkRs-sample.json'));
@@ -224,5 +225,25 @@ describe('final offer price in the final-terms document', () => {
     expect(parseDartDemandResult(fx('demand-hanaaero-20261109000163.xml')).finalPrice).toBe(5700);
     expect(parseDartDemandResult(fx('demand-20260119000297.xml')).finalPrice).toBe(10000);
     expect(parseDartDemandResult(fx('demand-20261211000512.xml')).finalPrice).toBeUndefined();
+  });
+});
+
+
+import { correctedBody, parseDemandDates } from '../../collector/sources/dart';
+
+describe('정정 문서 (정정 전·후 표가 앞에 있음)', () => {
+  // 피지티 2026.12.16 [기재정정]투자설명서 모양: 정정표의 정정 전 값이 먼저 나온다
+  const doc = '<P>정정 전 희망공모가액인 18,000원 ~ 20,000원 수요예측 일시 2026년 12월 08일(화) ~ 2026년 12월 14일(월)</P>'
+    + '<P>정정 후 희망공모가액인 15,000원 ~ 18,000원 수요예측 일시 2027년 01월 15일(금) ~ 2027년 01월 21일(목)</P>'
+    + '<P>【 대표이사 등의 확인 】</P><P>희망공모가액인 15,000원 ~ 18,000원 중 최저가액</P>'
+    + '<P>수요예측 일시 2027년 01월 15일(금) ~ 2027년 01월 21일(목) 공모가액 확정공고 2027년 01월 25일(월)</P>';
+  it('reads the corrected body, not the 정정 전 column', () => {
+    const t = correctedBody(doc).replace(/<[^>]+>/g, ' ');
+    expect(parsePriceBand(t)).toEqual({ low: 15000, high: 18000 });
+    expect(parseDemandDates(t)).toEqual({ start: '2027-01-15', end: '2027-01-21' });
+  });
+  it('a document without a correction table is read whole', () => {
+    const plainDoc = '<P>희망공모가액인 9,500원 ~ 11,500원</P><P>【 대표이사 등의 확인 】</P>';
+    expect(correctedBody(plainDoc)).toBe(plainDoc);
   });
 });
