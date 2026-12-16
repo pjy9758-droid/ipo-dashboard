@@ -101,6 +101,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} /></div>
+          <HomeWatch rows={live} today={today} />
           <Trend rows={rows} today={today} />
           <div className={s.bottom}>
             <News items={news} />
@@ -345,6 +346,42 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** 홈 관리 카드: 최근 상장 성적 · 승인 효력 만료 임박 · 예비심사 장기 대기 */
+function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
+  const listed = rows.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today)
+    .sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)).slice(0, 10);
+  const expiring = rows.filter(r => currentStage(r, today) === 'approved' && r.dates.reviewResult)
+    .map(r => ({ r, exp: approvalExpiry(r.dates.reviewResult!) }))
+    .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp));
+  const slow = rows.filter(r => currentStage(r, today) === 'pre_review' && r.dates.preReviewFiled)
+    .map(r => ({ r, days: daysBetween(r.dates.preReviewFiled!, today) })).filter(x => x.days >= 90).sort((a, b) => b.days - a.days);
+  const sign = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
+  const name = (r: IpoRecord) => <Link href={`/company/${r.id}/`} className={s.wName}>{r.name}</Link>;
+  return (
+    <div className={s.watch}>
+      <section data-testid="watch-listed" className={s.wCard}>
+        <h3>최근 상장 성적 <small>일반 상장 10곳 · 밴드 위치 · 기관경쟁률 · 첫날 · 현재</small></h3>
+        <ul className={s.wGrid}>{listed.map(r => { const f = returnOf(r, r.prices.firstDayClose), c = returnOf(r, r.prices.latest); return (
+          <li key={r.id}>{name(r)}<span className={s.wDim}>{fmtMD(r.dates.listing!)}</span><span>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</span>
+            <span>{fmtComp(r.results.institutionalCompetition)}</span><b className={sign(f)}>{f == null ? DASH : fmtSignedPct(f)}</b><b className={sign(c)}>{c == null ? DASH : fmtSignedPct(c)}</b></li>
+        ); })}</ul>
+      </section>
+      <section data-testid="watch-expiry" className={s.wCard}>
+        <h3>승인 효력 만료 임박 <small>승인 후 신고서 전 · 60일 안에 만료 {expiring.length}곳</small></h3>
+        {expiring.length ? <ul>{expiring.map(({ r, exp }) => (
+          <li key={r.id}>{name(r)}<span className={s.wDim}>승인 {fmtMD(r.dates.reviewResult!)}</span><b className={s.wWarn}>만료 {fmtMD(exp)} · D-{daysBetween(today, exp)}</b></li>
+        ))}</ul> : <p className={s.wNone}>60일 안에 만료되는 회사 없음</p>}
+      </section>
+      <section data-testid="watch-slow" className={s.wCard}>
+        <h3>예비심사 장기 대기 <small>청구 후 90일 넘게 결과 없음 {slow.length}곳</small></h3>
+        {slow.length ? <ul>{slow.map(({ r, days }) => (
+          <li key={r.id}>{name(r)}<span className={s.wDim}>청구 {fmtMD(r.dates.preReviewFiled!)}</span><b>{days}일째</b></li>
+        ))}</ul> : <p className={s.wNone}>90일 넘게 기다리는 회사 없음</p>}
+      </section>
     </div>
   );
 }

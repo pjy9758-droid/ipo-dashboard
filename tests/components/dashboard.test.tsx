@@ -50,7 +50,7 @@ describe('Dashboard', () => {
       offer: { finalPrice: 10000, amountKrw: 28_000_000_000, shares: 2_800_000 }, prices: { firstDayClose: 23000, latest: 15000 } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
-    const row = screen.getByText('상장완료').closest('a')!;
+    const row = within(screen.getByTestId('company-list')).getByText('상장완료').closest('a')!;
     expect(row.querySelector('[data-testid="amount"]')!.textContent).toContain('280억');
     const ret = row.querySelector('[data-testid="return"]')!;
     expect(ret.textContent).toContain('+50.0%');
@@ -121,9 +121,10 @@ describe('Dashboard', () => {
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     expect(screen.queryByRole('tab', { name: /최근 상장/ })).toBeNull();
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
-    expect(screen.getByText('해넘이상장')).toBeTruthy();
-    expect(screen.getByText('올해상장')).toBeTruthy();
-    expect(screen.queryByText('작년상장')).toBeNull();
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('해넘이상장')).toBeTruthy();
+    expect(within(list).getByText('올해상장')).toBeTruthy();
+    expect(within(list).queryByText('작년상장')).toBeNull();
   });
   it('review tabs show 업종 and 공모 예정, without 최대주주 or 공모가', () => {
     const r = rec({ id: 'pv', name: '심사사', dates: { preReviewFiled: '2026-12-01' },
@@ -277,7 +278,7 @@ describe('Dashboard', () => {
     expect(screen.getByLabelText('시작 월')).toHaveProperty('value', '2026-01');
     expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
-    expect(screen.queryByText('작년상장')).toBeNull();
+    expect(within(screen.getByTestId('company-list')).queryByText('작년상장')).toBeNull();   // 관리 카드(최근 상장 10곳)는 기간과 상관없음
   });
   it('clicking a pipeline number lists the companies in that stage', () => {
     const more = [...records,
@@ -407,6 +408,37 @@ describe('밸류에이션 칸', () => {
     const cell = within(screen.getAllByTestId('company-row').find(r => r.textContent?.includes('밸류회사'))!).getByTestId('valuation');
     expect(cell.textContent).toBe('EV/EBITDA 17.9배할인 18.0~32.4%');
     expect(cell.getAttribute('title')).toBe('EV/EBITDA · 실적치 2026년 반기 LTM EBITDA · 유사기업 17.89배 · 주당 평가가액 6,950원 · 할인율 18.0~32.4%');
+  });
+});
+
+describe('홈 관리 카드 3개', () => {
+  const T = '2026-12-16';
+  const rs = [
+    rec({ id: 'l1', name: '최근상장', listingType: 'general', dates: { preReviewFiled: '2026-06-01', listing: '2026-12-10' },
+      offer: { finalPrice: 10_000, priceBandLow: 8_000, priceBandHigh: 10_000, underwriters: [] }, results: { institutionalCompetition: 900 },
+      prices: { firstDayClose: 15_000, latest: 12_000 } }),
+    rec({ id: 'l0', name: '스팩상장', listingType: 'spac', dates: { preReviewFiled: '2026-06-01', listing: '2026-12-11' } }),
+    rec({ id: 'w1', name: '곧만료', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-04-01', reviewResult: '2026-07-10' } }),   // 만료 1.10
+    rec({ id: 'w2', name: '여유', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01' } }),     // 만료 6.1
+    rec({ id: 'p1', name: '오래대기', dates: { preReviewFiled: '2026-08-20' } }),   // 118일째
+    rec({ id: 'p2', name: '최근청구', dates: { preReviewFiled: '2026-11-20' } }),
+  ];
+  it('최근 상장 성적표: general listings, newest first, band position, competition, first-day and current return', () => {
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    const card = screen.getByTestId('watch-listed');
+    const rows = within(card).getAllByRole('listitem').map(li => li.textContent);
+    expect(rows).toEqual(['최근상장12.10상단900.0:1+50.0%+20.0%']);
+  });
+  it('승인 효력 만료 임박: approved without a filing, expiring within 60 days', () => {
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    const rows = within(screen.getByTestId('watch-expiry')).getAllByRole('listitem').map(li => li.textContent);
+    expect(rows).toEqual(['곧만료승인 7.10만료 1.10 · D-25']);
+  });
+  it('예비심사 장기 대기: pending 90 days or more, longest first', () => {
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    const rows = within(screen.getByTestId('watch-slow')).getAllByRole('listitem').map(li => li.textContent);
+    expect(rows).toEqual(['오래대기청구 8.20118일째']);
+    expect(within(screen.getByTestId('watch-slow')).getByRole('link', { name: /오래대기/ }).getAttribute('href')).toMatch(/\/company\/p1\/?$/);
   });
 });
 
