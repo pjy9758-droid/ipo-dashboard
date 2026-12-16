@@ -94385,7 +94385,7 @@
    "type": "신규상장"
   },
   "corpCode": "01203659",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "00404941-20241011",
@@ -96042,7 +96042,7 @@
    "type": "이전상장"
   },
   "corpCode": "00765897",
-  "track": "unprofitable"
+  "track": "general"
  },
  {
   "id": "01380578-20241122",
@@ -96343,7 +96343,7 @@
     "netIncome": -520
    }
   ],
-  "track": "unprofitable"
+  "track": "tech"
  },
  {
   "id": "n48798cc0-20241203",
@@ -96477,7 +96477,7 @@
    "type": "신규상장"
   },
   "corpCode": "01639508",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01881800-20241205",
@@ -96621,7 +96621,7 @@
    "type": "신규상장"
   },
   "corpCode": "01688568",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "na1b2fa72-20241217",
@@ -99242,7 +99242,7 @@
    "offerShares": 1500000
   },
   "corpCode": "01211889",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "n90e0b2ef-20250417",
@@ -101498,7 +101498,7 @@
    "offerShares": 1300000
   },
   "corpCode": "01817920",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "n5ac13b93-20250610",
@@ -102840,7 +102840,7 @@
    "offerShares": 1400000
   },
   "corpCode": "01685677",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "nbc61996f-20250704",
@@ -103478,7 +103478,7 @@
    "offerShares": 5400000
   },
   "corpCode": "01627363",
-  "track": "growth"
+  "track": "general"
  },
  {
   "id": "n66803cff-20250717",
@@ -103642,7 +103642,7 @@
    "offerShares": 1180000
   },
   "corpCode": "01869710",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01279698-20250721",
@@ -104182,7 +104182,7 @@
    "offerShares": 2060000
   },
   "corpCode": "01596920",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "nd85c71cc-20250725",
@@ -106894,7 +106894,7 @@
    "offerShares": 2000000
   },
   "corpCode": "01782183",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01859500-20251028",
@@ -107009,7 +107009,7 @@
    "offerShares": 2000000
   },
   "corpCode": "01859500",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01957909-20251030",
@@ -107252,7 +107252,7 @@
     "netIncome": 137764
    }
   ],
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01949469-20251104",
@@ -107909,7 +107909,7 @@
    "offerShares": 3000000
   },
   "corpCode": "00960623",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01424261-20251112",
@@ -109976,7 +109976,7 @@
    "offerShares": 1200000
   },
   "corpCode": "01501764",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01586923-20260130",
@@ -110422,7 +110422,7 @@
    "offerShares": 1400000
   },
   "corpCode": "01013612",
-  "track": "growth"
+  "track": "tech"
  },
  {
   "id": "01989041-20260304",
@@ -111253,7 +111253,7 @@
     "netIncome": 7158
    }
   ],
-  "track": "unprofitable"
+  "track": "general"
  },
  {
   "id": "01540903-20260407",
@@ -111573,7 +111573,7 @@
    "offerShares": 2000000
   },
   "corpCode": "01705740",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01564514-20260413",
@@ -112319,7 +112319,7 @@
    "offerShares": 2000000
   },
   "corpCode": "01876251",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "01028933-20260430",
@@ -114124,13 +114124,13 @@
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260331000921"
   },
-  "reviewOutcome": "withdrawn",
+  "reviewOutcome": "approved",
   "preReview": {
    "sponsors": [
     "대신증권(주)",
     "엔에이치투자증권(주)"
    ],
-   "result": "공모 철회",
+   "result": "심사 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -114619,7 +114619,7 @@
     "netIncome": 217
    }
   ],
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "00579342-20260618",
@@ -114941,7 +114941,7 @@
    "offerShares": 2200000
   },
   "corpCode": "01378005",
-  "track": "general"
+  "track": "tech"
  },
  {
   "id": "nc0311a76-20260623",
@@ -115558,7 +115558,7 @@
     "netIncome": 16774
    }
   ],
-  "track": "unprofitable"
+  "track": "tech"
  },
  {
   "id": "01795859-20260710",
