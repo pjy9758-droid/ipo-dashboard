@@ -1,6 +1,7 @@
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
+import { daysBetween } from './dates';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition, valuationText } from './format';
 
 export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
@@ -17,6 +18,29 @@ export function listedRows(records: IpoRecord[], f: ListFilter, today: string): 
     if (q && !r.name.includes(q)) return false;
     return true;
   }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+}
+
+export type ReviewKind = 'rejected' | 'withdrawn' | 'offerWithdrawn';
+export const REVIEW_KIND_LABEL: Record<ReviewKind, string> = { rejected: '미승인', withdrawn: '심사 철회', offerWithdrawn: '공모 철회' };
+export interface ReviewRow { r: IpoRecord; kind: ReviewKind; date: string; days?: number }
+
+/** 미승인·심사 철회(결과일 기준)와 공모 철회(신고서 제출일 기준). 필터는 상장 보기와 같다 */
+export function reviewRows(records: IpoRecord[], f: ListFilter, today: string): ReviewRow[] {
+  const q = f.q.trim();
+  const out: ReviewRow[] = [];
+  for (const r of records) {
+    let kind: ReviewKind | undefined; let date: string | undefined;
+    if (r.offerWithdrawn && r.dates.registrationFiled) { kind = 'offerWithdrawn'; date = r.dates.registrationFiled; }
+    else if ((r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult) { kind = r.reviewOutcome; date = r.dates.reviewResult; }
+    if (!kind || !date || date > today || (f.year !== null && !date.startsWith(String(f.year)))) continue;
+    if (f.markets.length && !f.markets.includes(r.market)) continue;
+    if (f.types.length && !f.types.includes(r.listingType)) continue;
+    if (f.broker && !leadBrokers(r).includes(f.broker)) continue;
+    if (q && !r.name.includes(q)) continue;
+    const pf = r.dates.preReviewFiled, rr = r.dates.reviewResult;
+    out.push({ r, kind, date, ...(pf && rr ? { days: daysBetween(pf, rr) } : {}) });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 const ret = returnOf;

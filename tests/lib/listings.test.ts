@@ -107,3 +107,29 @@ describe('밸류에이션 항목', () => {
     expect(c.format(rec({ offer: { underwriters: [], valuation: { model: 'PER', multiple: 21.04, discount: [20, 30] } } }))).toBe('PER 21.0배');
   });
 });
+
+import { reviewRows } from '@/lib/listings';
+
+describe('reviewRows (미승인·철회 보기)', () => {
+  const T = '2026-12-15';
+  const rs = [
+    rec({ id: 'n1', name: '미승인사', reviewOutcome: 'rejected', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-08-30' }, offer: { underwriters: ['유진투자증권(주)'] } }),
+    rec({ id: 'w1', name: '심사철회사', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-01', reviewResult: '2026-02-01' } }),
+    rec({ id: 'o1', name: '공모철회사', reviewOutcome: 'approved', offerWithdrawn: true, offer: { priceBandLow: 15000, priceBandHigh: 18000 },
+      dates: { preReviewFiled: '2025-08-01', reviewResult: '2025-12-01', registrationFiled: '2026-05-10' } }),
+    rec({ id: 'old', name: '작년철회', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-01-01', reviewResult: '2025-04-01' } }),
+    rec({ id: 'ok', name: '승인사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-01', reviewResult: '2026-04-01' } }),
+    rec({ id: 'sp', name: '스팩철회', listingType: 'spac', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-01-01', reviewResult: '2026-03-01' } }),
+  ];
+  const f = { year: 2026, markets: [], types: [], broker: '', q: '' };
+  it('lists rejections, review withdrawals and offer withdrawals of the year, newest first', () => {
+    expect(reviewRows(rs, f, T).map(x => [x.r.id, x.kind, x.date])).toEqual([
+      ['n1', 'rejected', '2026-08-30'], ['o1', 'offerWithdrawn', '2026-05-10'], ['sp', 'withdrawn', '2026-03-01'], ['w1', 'withdrawn', '2026-02-01']]);
+  });
+  it('review days from filing to result; filters as on the listing view', () => {
+    const rows = reviewRows(rs, { ...f, types: ['general'], broker: '유진' }, T);
+    expect(rows.map(x => x.r.id)).toEqual(['n1']);
+    expect(rows[0].days).toBe(182);
+    expect(reviewRows(rs, { ...f, year: null }, T)).toHaveLength(5);
+  });
+});

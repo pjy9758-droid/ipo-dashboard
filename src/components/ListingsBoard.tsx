@@ -5,9 +5,9 @@ import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { StackBar } from './StackBar';
 import { bandMix } from '@/lib/pricing';
-import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListings } from '@/lib/listings';
+import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListings, reviewRows, REVIEW_KIND_LABEL, type ReviewRow } from '@/lib/listings';
 import { leadBrokers } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon } from '@/lib/format';
 import s from './listings.module.css';
 import { PcNote } from './PcNote';
 
@@ -24,6 +24,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const [broker, setBroker] = useState('');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
+  const [view, setView] = useState<'listed' | 'review'>('listed');
   // 통계 '연도별 상장'에서 넘어오면 주소의 year·type으로 연다 (?year=2025&type=general)
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
@@ -32,6 +33,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     if (y >= FIRST_YEAR && y <= thisYear) setYear(y);
     const t = p.getAll('type').filter((x): x is ListingType => (TYPES as string[]).includes(x));
     if (t.length) setTypes(t);
+    if (p.get('view') === 'review') setView('review');
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [thisYear]);
 
@@ -41,6 +43,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     for (const r of records) if (r.dates.listing) for (const b of leadBrokers(r)) n.set(b, (n.get(b) ?? 0) + 1);
     return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
   }, [records]);
+  const review = reviewRows(records, { year, markets, types, broker, q }, today);
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
@@ -56,9 +59,18 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
 
   return (
     <main className={s.wrap}>
+      <div className={s.views} role="group" aria-label="보기">
+        <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>
+        <button type="button" aria-pressed={view === 'review'} className={view === 'review' ? s.viewOn : ''} onClick={() => setView('review')}>미승인·철회</button>
+      </div>
       <header className={s.head}>
-        <h1>{label} 상장 {rows.length}곳, 공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</h1>
-        <p className={s.sub}>상장일 기준 · 오늘까지 상장한 회사 · {asOf} 수집</p>
+        {view === 'listed' ? <>
+          <h1>{label} 상장 {rows.length}곳, 공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</h1>
+          <p className={s.sub}>상장일 기준 · 오늘까지 상장한 회사 · {asOf} 수집</p>
+        </> : <>
+          <h1>{label} 미승인·철회 {review.length}곳</h1>
+          <p className={s.sub}>미승인 {review.filter(x => x.kind === 'rejected').length} · 심사 철회 {review.filter(x => x.kind === 'withdrawn').length} · 공모 철회 {review.filter(x => x.kind === 'offerWithdrawn').length} · 미승인·심사 철회는 결과일, 공모 철회는 증권신고서 제출일 기준 · {asOf} 수집</p>
+        </>}
       </header>
 
       <div className={s.filters}>
@@ -85,6 +97,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         </div>
       </div>
 
+      {view === 'review' ? <ReviewTable rows={review} /> : <>
       <MonthlyChart rows={rows} />
 
       <div className={s.avgs}>
@@ -138,6 +151,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           </table>
         </div>
       )}
+      </>}
       <PcNote>휴대폰에서는 상장일·공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
       <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만</p>
     </main>
@@ -184,5 +198,40 @@ function MonthlyChart({ rows }: { rows: IpoRecord[] }) {
         ))}
       </div>
     </section>
+  );
+}
+
+const KIND_CLASS: Record<ReviewRow['kind'], string> = { rejected: 'kRejected', withdrawn: 'kWithdrawn', offerWithdrawn: 'kWithdrawn' };
+
+/** 미승인·철회 보기의 표 */
+function ReviewTable({ rows }: { rows: ReviewRow[] }) {
+  if (rows.length === 0) return <p className={s.empty}>조건에 맞는 미승인·철회 없음</p>;
+  return (
+    <div className={s.scroll}>
+      <table className={s.table}>
+        <thead>
+          <tr>
+            <th className={s.idx} /><th className={s.nameH}>회사</th><th>시장</th><th>업종</th><th>결과</th>
+            <th>청구일</th><th>결과일</th><th className={s.r}>심사 기간</th><th>대표주관</th><th className={s.r}>희망공모가</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ r, kind, days }, i) => (
+            <tr key={r.id} data-testid="review-row">
+              <td className={s.idx}>{i + 1}</td>
+              <td className={s.name}><Link href={`/company/${r.id}/`} title={r.name}>{r.name}</Link></td>
+              <td><MarketTag market={r.market} /></td>
+              <td className={s.ind}>{r.financials?.industry ?? DASH}</td>
+              <td><span className={`${s.kind} ${s[KIND_CLASS[kind]]}`}>{REVIEW_KIND_LABEL[kind]}</span></td>
+              <td>{r.dates.preReviewFiled ?? DASH}</td>
+              <td>{kind === 'offerWithdrawn' ? DASH : r.dates.reviewResult ?? DASH}</td>
+              <td className={s.r}>{days != null && kind !== 'offerWithdrawn' ? `${days}일` : DASH}</td>
+              <td>{leadBrokers(r).join(', ') || DASH}</td>
+              <td className={s.r}>{r.offer.priceBandLow && r.offer.priceBandHigh ? `${fmtWon(r.offer.priceBandLow)}~${fmtWon(r.offer.priceBandHigh)}` : DASH}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

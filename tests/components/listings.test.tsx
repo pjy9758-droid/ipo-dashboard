@@ -105,3 +105,27 @@ describe('주소로 연도·유형 열기 (통계 연도별 상장에서 넘어�
     expect(screen.queryByText('올해일반')).toBeNull();
   });
 });
+
+describe('미승인·철회 보기', () => {
+  const rs = [
+    rec({ id: 'g26', name: '올해상장', dates: { listing: '2026-05-01' } }),
+    rec({ id: 'n1', name: '미승인사', reviewOutcome: 'rejected', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-08-30' } }),
+    rec({ id: 'w1', name: '심사철회사', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-01', reviewResult: '2026-02-01' } }),
+  ];
+  afterEach(() => window.history.replaceState(null, '', '/'));
+  it('switches to rejections and withdrawals with their own columns', () => {
+    render(<ListingsBoard records={rs} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '미승인·철회' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('2026년 미승인·철회 2곳');
+    const rows = screen.getAllByTestId('review-row').map(tr => tr.textContent);
+    expect(rows[0]).toContain('미승인사'); expect(rows[0]).toContain('미승인'); expect(rows[0]).toContain('182일');
+    expect(rows[1]).toContain('심사 철회');
+    expect(screen.queryByText('올해상장')).toBeNull();
+    expect(screen.getByText('미승인사').closest('a')!.getAttribute('href')).toMatch(/\/company\/n1\/?$/);
+  });
+  it('opens on ?view=review', () => {
+    window.history.replaceState(null, '', '/listings/?view=review&year=2026');
+    render(<ListingsBoard records={rs} today={T} asOf={T} />);
+    expect(screen.getAllByTestId('review-row')).toHaveLength(2);
+  });
+});

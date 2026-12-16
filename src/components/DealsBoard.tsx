@@ -58,7 +58,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
           <input aria-label="공모금액 최소 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최소 억" value={minA} onChange={e => setMinA(e.target.value)} />
           <span className={d.tilde}>~</span>
           <input aria-label="공모금액 최대 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최대 억" value={maxA} onChange={e => setMaxA(e.target.value)} />
-          <input aria-label="회사명·업종·제품 검색" className={s.search} placeholder="회사명·업종·제품" value={q} onChange={e => setQ(e.target.value)} />
+          <input aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
         </div>
         <div className={s.line}>
           <span className={s.lab}>시장</span>
