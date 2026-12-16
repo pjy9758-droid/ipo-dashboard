@@ -407,7 +407,7 @@ describe('밸류에이션 칸', () => {
     render(<Dashboard records={[v]} meta={okMeta} today={TODAY} />);
     const cell = within(screen.getAllByTestId('company-row').find(r => r.textContent?.includes('밸류회사'))!).getByTestId('valuation');
     // 1줄 방법, 2줄 배수 · 실제 할인율 (1 - 확정공모가 5,700 ÷ 주당 평가가액 6,950 = 18.0%)
-    expect(cell.textContent).toBe('EV/EBITDA17.9배 · 할인 18.0%');
+    expect(cell.textContent).toBe('EV/EBITDA17.9배\n할인 18.0%');   // 배수와 할인율은 줄을 나눠서
     expect(cell.getAttribute('title')).toBe('EV/EBITDA · 실적치 2026년 반기 LTM EBITDA · 배수 17.89배 · 주당 평가가액 6,950원 · 적용 할인율 18.0% (확정공모가 ÷ 주당 평가가액)');
   });
   it('before the final price only the multiple shows', () => {

@@ -41,7 +41,7 @@ export const COLUMNS: Column[] = [
   txt('broker', '주관사', r => leadBrokers(r).join(' · ') || undefined),
   num('price', '확정공모가', r => r.offer.finalPrice, x => (x == null ? DASH : fmtWon(x))),
   txt('band', '밴드 위치', r => bandPosition(r)?.replace('밴드 ', '')),
-  txt('valuation', '밸류에이션', r => { const v = valuationText(r.offer.valuation, r.offer.finalPrice); return v ? [v.main, v.sub].filter(Boolean).join(' ') : DASH; }),
+  txt('valuation', '밸류에이션', r => { const v = valuationText(r.offer.valuation, r.offer.finalPrice); return v ? [v.main, v.sub.replace('\n', ' ')].filter(Boolean).join(' ') : DASH; }),
   num('amount', '공모금액', r => r.offer.amountKrw, eok),
   num('institutional', '기관경쟁률', r => r.results.institutionalCompetition, fmtComp),
   num('lockup', '확약 비율', r => r.results.lockupRatio, x => fmtPct(x, 2)),

@@ -64,13 +64,13 @@ export const canonModel = (m: string) => m.replace(/\s*\(.*?\)\s*/g, '').replace
 export const appliedDiscount = (finalPrice?: number, v?: import('./types').Valuation): number | undefined =>
   finalPrice && v?.perShare ? (1 - finalPrice / v.perShare) * 100 : undefined;
 
-/** 밸류에이션 한 칸: 1줄 방법 'EV/EBITDA', 2줄 '17.9배 · 할인 18.0%', 마우스 설명 */
+/** 밸류에이션 한 칸: 방법 'EV/EBITDA', 그 아래 '17.9배' / '할인 18.0%' (줄바꿈으로 나눔), 마우스 설명 */
 export function valuationText(v?: import('./types').Valuation, finalPrice?: number): { main: string; sub: string; title: string } | undefined {
   if (!v) return undefined;
   const disc = appliedDiscount(finalPrice, v);
   return {
     main: canonModel(v.model),
-    sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null && `할인 ${disc.toFixed(1)}%`].filter(Boolean).join(' · '),
+    sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null && `할인 ${disc.toFixed(1)}%`].filter(Boolean).join('\n'),
     title: [canonModel(v.model), v.basis, v.multiple != null && `배수 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`,
       disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(' · '),
   };
