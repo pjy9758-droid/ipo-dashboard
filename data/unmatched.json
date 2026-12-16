@@ -1,8 +1,23 @@
 [
  {
   "source": "dart",
+  "name": "AP위성통신",
+  "date": "2016-01-18"
+ },
+ {
+  "source": "dart",
   "name": "유니트론텍",
   "date": "2016-01-19"
+ },
+ {
+  "source": "dart",
+  "name": "대림씨엔에스",
+  "date": "2016-02-19"
+ },
+ {
+  "source": "dart",
+  "name": "용평리조트",
+  "date": "2016-04-07"
  },
  {
   "source": "dart",
@@ -11,23 +26,13 @@
  },
  {
   "source": "dart",
+  "name": "로고스바이오",
+  "date": "2016-09-21"
+ },
+ {
+  "source": "dart",
   "name": "컴투스엔",
   "date": "2018-08-02"
- },
- {
-  "source": "dart",
-  "name": "롤링스톤",
-  "date": "2020-08-03"
- },
- {
-  "source": "dart",
-  "name": "셀레스트라",
-  "date": "2020-10-05"
- },
- {
-  "source": "dart",
-  "name": "성원에너텍",
-  "date": "2020-12-24"
  },
  {
   "source": "dart",
@@ -36,8 +41,28 @@
  },
  {
   "source": "dart-result",
+  "name": "AP위성통신",
+  "date": "2016-02-18"
+ },
+ {
+  "source": "dart-result",
   "name": "유니트론텍",
   "date": "2016-01-27"
+ },
+ {
+  "source": "dart-result",
+  "name": "대림씨엔에스",
+  "date": "2016-03-18"
+ },
+ {
+  "source": "dart-result",
+  "name": "용평리조트",
+  "date": "2016-05-13"
+ },
+ {
+  "source": "dart-result",
+  "name": "로고스바이오",
+  "date": "2016-10-25"
  },
  {
   "source": "kind-price",
