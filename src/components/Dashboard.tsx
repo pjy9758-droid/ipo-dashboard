@@ -9,7 +9,9 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf } from '@/lib/format';
-import { toKstDate, daysBetween } from '@/lib/dates';
+import { toKstDate, daysBetween, addMonths } from '@/lib/dates';
+/** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
+const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
 
@@ -166,10 +168,12 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
 }
 
 /** periodStages: periodDate(결과일·상장일)가 기간 필터 안인 것만 보이는 단계 */
-const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean; keep?: (r: IpoRecord, today: string) => boolean }[] = [
   { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
   { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
+  { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월)', live: true, stages: ['approved'],
+    keep: (r, today) => !!r.dates.reviewResult && approvalExpiry(r.dates.reviewResult) >= today, sort: r => r.dates.reviewResult ?? '' },
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
   { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
@@ -213,13 +217,13 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
   const t = TABS.find(x => x.key === tab)!;
   const src = (x: typeof t) => (x.live ? live : periodRows);
   const rowsOf = (x: typeof t) => [
-    ...src(x).filter(r => x.stages.includes(currentStage(r, today))),
+    ...src(x).filter(r => x.stages.includes(currentStage(r, today)) && (!x.keep || x.keep(r, today))),
     // 심사 결과·상장은 그 일이 일어난 날로 기간을 거른다 (작년 청구·올해 승인/상장은 올해에)
     ...(x.periodStages ? live.filter(r => { const d = x.periodDate?.(r);
       return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
   ];
   const fs = focus?.stage;
-  const rv = !fs && (tab === 'review' || tab === 'result');
+  const rv = !fs && (tab === 'review' || tab === 'result' || tab === 'waiting');
   const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
@@ -237,7 +241,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : tab === 'waiting' ? '승인 · 효력 만료' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -272,7 +276,10 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                   <BidCell r={r} />
                 </>}
                 {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>}
-                {(tab === 'review' || tab === 'result')
+                {tab === 'waiting'
+                  ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
+                      <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))} · D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
+                  : (tab === 'review' || tab === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{r.dates.preReviewFiled ? `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일` : ' '}</span></div>
                   : tab === 'now'

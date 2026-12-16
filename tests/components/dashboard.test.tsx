@@ -143,11 +143,28 @@ describe('Dashboard', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
   });
-  it('tab order is 예비심사 중, 심사 결과, 공모 진행, 상장 and 공모 진행 opens first', () => {
+  it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 진행', '상장']);
-    expect(tabs[2].getAttribute('aria-selected')).toBe('true');
+    expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
+    expect(tabs[3].getAttribute('aria-selected')).toBe('true');
+  });
+  it('공모 대기 lists approved companies with no filing yet, within the 6-month validity, with expiry countdown', () => {
+    const rs = [
+      rec({ id: 'w1', name: '대기사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-11-12' } }),
+      rec({ id: 'w2', name: '오래된승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-10-01', reviewResult: '2026-01-10' } }),
+      rec({ id: 'w3', name: '신고한승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-11-30', demandForecastStart: '2026-12-20' } }),
+    ];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /공모 대기/ }));
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('대기사')).toBeTruthy();
+    expect(within(list).queryByText('오래된승인')).toBeNull();
+    expect(within(list).queryByText('신고한승인')).toBeNull();
+    const cell = within(list).getByTestId('approved-at');
+    expect(cell.textContent).toContain('11.12');
+    expect(cell.textContent).toContain('만료 5.12');
+    expect(cell.textContent).toContain('D-148');
   });
   it('home list has a 트랙 column in every tab', () => {
     const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
