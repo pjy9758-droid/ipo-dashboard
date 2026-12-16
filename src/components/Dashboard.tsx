@@ -223,7 +223,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
       return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
   ];
   const fs = focus?.stage;
-  const rv = !fs && (tab === 'review' || tab === 'result' || tab === 'waiting');
+  const rv = !fs && (tab === 'review' || tab === 'result');
   const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
@@ -241,7 +241,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : tab === 'waiting' ? '승인 · 효력 만료' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' || tab === 'waiting' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -275,18 +275,17 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                   <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>
                   <BidCell r={r} />
                 </>}
-                {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>}
-                {tab === 'waiting'
-                  ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
-                      <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))} · D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
-                  : (tab === 'review' || tab === 'result')
+                {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' || tab === 'waiting' ? ' ' : band || ' ')}</span></div>}
+                {(tab === 'review' || tab === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{r.dates.preReviewFiled ? `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일` : ' '}</span></div>
-                  : tab === 'now'
+                  : (tab === 'now' || tab === 'waiting')
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} />}
-                <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>{STAGE_LABEL[st]}{when && <small>{when.trim()}</small>}</span>
+                <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}
+                  title={tab === 'waiting' && r.dates.reviewResult ? `승인 효력 만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))}` : undefined}>
+                  {STAGE_LABEL[st]}{when && <small>{when.trim()}{tab === 'waiting' && r.dates.reviewResult ? ` · D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ''}</small>}</span>
               </Link>
             </li>
           );

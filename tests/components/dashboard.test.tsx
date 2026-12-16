@@ -161,10 +161,13 @@ describe('Dashboard', () => {
     expect(within(list).getByText('대기사')).toBeTruthy();
     expect(within(list).queryByText('오래된승인')).toBeNull();
     expect(within(list).queryByText('신고한승인')).toBeNull();
-    const cell = within(list).getByTestId('approved-at');
-    expect(cell.textContent).toContain('11.12');
-    expect(cell.textContent).toContain('만료 5.12');
-    expect(cell.textContent).toContain('D-148');
+    // 공모 진행과 같은 칸 (희망 공모가 칸 포함), 승인 효력 만료까지 남은 날은 단계 배지에
+    expect(within(list).getByTestId('band')).toBeTruthy();
+    expect(screen.getByText('희망 공모가')).toBeTruthy();
+    const pill = within(list).getByTestId('stage');
+    expect(pill.textContent).toContain('11.12');
+    expect(pill.getAttribute('title')).toContain('효력 만료 5.12');
+    expect(pill.textContent).toContain('D-148');
   });
   it('home list has a 트랙 column in every tab', () => {
     const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
