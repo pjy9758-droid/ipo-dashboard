@@ -54,20 +54,6 @@ export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
   return out;
 }
 
-export interface TrackStats { track: ListingTrack; n: number; avgFirstDay: number | null; avgCurrent: number | null; belowOfferFirstDay: number; medianInst: number | null }
-
-
-/** 2016년 이후 일반 상장(오늘까지)의 상장 트랙별 성과. 트랙을 모르는 회사는 뺀다 */
-export function trackStats(records: IpoRecord[], today: string): TrackStats[] {
-  const gen = records.filter(r => r.listingType === 'general' && r.track && r.dates.listing && r.dates.listing >= `${FIRST_YEAR}` && r.dates.listing <= today);
-  return TRACK_ORDER.map(track => {
-    const rs = gen.filter(r => r.track === track);
-    const fd = nums(rs.map(r => ret(r, r.prices.firstDayClose))).filter(plausibleFirstDay);
-    return { track, n: rs.length, avgFirstDay: mean(fd), avgCurrent: mean(nums(rs.map(r => ret(r, r.prices.latest)))),
-      belowOfferFirstDay: fd.filter(x => x < 0).length, medianInst: medianInstitutionalCompetition(rs) };
-  }).filter(t => t.n > 0);
-}
-
 export type PeriodUnit = 'year' | 'quarter' | 'month';
 export interface PeriodPricing { key: string; label: string; general: number; band: BandMix; medianInst: number | null; avgLockup: number | null; avgFirstDay: number | null }
 

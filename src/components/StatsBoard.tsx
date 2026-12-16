@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { IpoRecord, ListingTrack } from '@/lib/types';
-import { yearlyStats, trackStats, pricingByPeriod, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
+import { yearlyStats, pricingByPeriod, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -22,7 +22,6 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
   // 트랙을 고르면 모든 섹션이 그 트랙 회사만 센다. 예비심사 중인 회사는 기사로 짐작한 트랙도 쓴다
   const records = useMemo(() => (track === 'all' ? all : all.filter(r => (r.track ?? r.trackHint) === track)), [all, track]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
-  const tracks = useMemo(() => trackStats(all, today), [all, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
   const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
@@ -138,26 +137,6 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
         </table>
       </section>
 
-      <section className={s.sec} data-testid="tracks">
-        <h2>상장 트랙별 성과 <small>{first}년 이후 일반 상장, 트랙을 확인한 회사만</small></h2>
-        {tracks.length === 0 ? <p className={s.muted}>트랙을 확인한 회사가 아직 없음</p> : (
-          <table className={s.table}>
-            <thead><tr><th>트랙</th><th className={s.r}>회사 수</th><th className={s.r}>기관경쟁률 중앙값</th><th className={s.r}>첫날 평균</th><th className={s.r}>첫날 공모가 하회</th><th className={s.r}>현재 평균</th></tr></thead>
-            <tbody>
-              {tracks.map(t => (
-                <tr key={t.track}>
-                  <td className={s.yr}>{TRACK_LABEL[t.track]}</td>
-                  <td className={s.r}>{t.n}곳</td>
-                  <td className={s.r}>{fmtComp(t.medianInst)}</td>
-                  <td className={s.r}>{signed(t.avgFirstDay)}</td>
-                  <td className={s.r}>{t.belowOfferFirstDay}곳 ({Math.round((t.belowOfferFirstDay / t.n) * 100)}%)</td>
-                  <td className={s.r}>{signed(t.avgCurrent)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
 
       <p className={s.note}>
         출처: KIND 상장·예비심사 자료, DART 증권신고서·투자설명서. 수익률은 확정공모가 대비이며 평균은 값이 있는 회사만으로 계산함.

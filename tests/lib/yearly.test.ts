@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { yearlyStats, trackStats, pricingByPeriod, yearAsOf, cumulativeListings } from '@/lib/yearly';
+import { yearlyStats, pricingByPeriod, yearAsOf, cumulativeListings } from '@/lib/yearly';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-15';
@@ -76,23 +76,6 @@ describe('track mix per year', () => {
   it('counts general listings by track, unknown separately', () => {
     const rs = [L('t', '2026-01-01', { track: 'tech' }), L('g', '2026-02-01', { track: 'general' }), L('u', '2026-03-01'), L('s', '2026-03-01', { listingType: 'spac' })];
     expect(yearlyStats(rs, T)[0].trackMix).toEqual({ general: 1, tech: 1, growth: 0, unprofitable: 0, bizmodel: 0, unknown: 1 });
-  });
-});
-
-describe('trackStats', () => {
-  it('groups general listings by track with returns, skipping unknown tracks', () => {
-    const rs = [
-      L('t1', '2025-01-01', { track: 'tech', prices: { firstDayClose: 13_000 } }),
-      L('t2', '2026-01-01', { track: 'tech', prices: { firstDayClose: 7_000 } }),
-      L('g1', '2026-01-01', { track: 'general', prices: { firstDayClose: 11_000 } }),
-      L('n', '2026-01-01'),
-    ];
-    const t = trackStats(rs, T);
-    expect(t.map(x => x.track)).toEqual(['general', 'tech']);
-    const tech = t.find(x => x.track === 'tech')!;
-    expect(tech.n).toBe(2);
-    expect(tech.avgFirstDay).toBeCloseTo(0);
-    expect(tech.belowOfferFirstDay).toBe(1);
   });
 });
 

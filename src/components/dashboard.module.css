@@ -210,3 +210,8 @@
   .weekTop .day:first-of-type { border-top: 0; padding-top: 0; }
 }
 .weekTop .d small { display: inline; margin-left: 4px; }
+.pUnits { display: flex; align-items: center; gap: 6px; margin: 12px 0 4px; }
+.pUnits button { border: 0; background: var(--g100); color: var(--g600); font: inherit; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+.pUnits button.on { background: var(--g900); color: #fff; }
+.pUnits select { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; color: var(--g900); margin-left: 6px; cursor: pointer; }
+.pEmpty { color: var(--g500); font-size: 14px; padding: 16px 0; }
