@@ -91,6 +91,14 @@ describe('valuation summary (공모가 산정 요약표)', () => {
     expect(read('demand-20260119000297.xml')).toEqual({
       model: 'EV/EBITDA', basis: '실적치 (2025년 3분기 연환산 기준 EBITDA)', multiple: 30.32, perShare: 13285, discount: [24.73, 36.02] });
   });
+  it('reads multiples written after the number and peers named 비교회사·비교대상회사 (real 2026 filings)', () => {
+    const v = (f: string) => parseOfferingTerms(readFileSync(`tests/fixtures/dart/valuation-${f}.txt`, 'utf-8')).valuation;
+    expect(v('alrobot')).toMatchObject({ model: 'PER', multiple: 37.17, perShare: 23076, discount: [23.73, 31.96] });
+    expect(v('brils')).toMatchObject({ model: 'PSR', multiple: 12.31, perShare: 27837, discount: [29.95, 40.73] });
+    expect(v('bigwave')).toMatchObject({ model: 'PSR', multiple: 11.15, perShare: 22526, discount: [20.11, 33.42] });
+    expect(v('interx')).toMatchObject({ model: 'PER', multiple: 18.99, perShare: 16339, discount: [20.44, 38.8] });
+    expect(v('destin')).toMatchObject({ model: 'PER(주가수익비율)', multiple: 19.92, perShare: 13742, discount: [19.95, 41.78] });
+  });
   it('no summary table → nothing', () => {
     expect(read('demand-20261211000512.xml')).toBeUndefined();
   });

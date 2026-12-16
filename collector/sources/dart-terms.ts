@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio';
 import type { AllotmentGroup, Allotment, AnnualStatement, ListingTrack, Valuation } from '../../src/lib/types';
 
-const plain = (xml: string) => xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+export const plain = (xml: string) => xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 const num = (s?: string) => (s === undefined ? undefined : Number(s.replace(/,/g, '')));
 const last = <T,>(xs: T[]) => xs.at(-1);
 
@@ -24,10 +24,15 @@ export function parseValuation(t: string): Valuation | undefined {
   const model = seg.match(/평가모형\s+(.+?)\s+적용\s*재무수치/)?.[1].trim();
   if (!model) return undefined;
   const basis = seg.match(/적용\s*재무수치\s+(.+?)\s+적용\s*산식/)?.[1].trim();
-  const multiple = seg.match(/유사기업\s*(?:적용\s*)?[A-Za-z/]+\s*(?:\([①-⑩]\))?\s*배\s+([\d.,]+)/)?.[1];
-  // '주당 평가가액[(①×②-③+④)÷⑤] 원 6,950' (참고사항 칸의 '(3) 주당 평가가액 산출'은 건너뛴다)
-  const perShare = seg.match(/주당\s*평가가액\s*(?:\[[^\]]*\])?\s*원\s+([\d,]+)/)?.[1];
-  const d = seg.match(/할인율\s*%\s*([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/);
+  // 배수: '유사기업 EV/EBITDA 배 17.89'(단위 칸이 앞) 또는 '비교회사 PER 37.17배'(숫자 뒤). 적용산식의 'PER(②) ÷'는 숫자가 없어 걸리지 않는다
+  const PEER = '(?:유사기업|유사회사|비교회사|비교기업|비교대상회사|비교대상기업)\\s*(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\([①-⑩]\\))?\\s*';
+  const mm = seg.match(new RegExp(PEER + '(?:배\\s+([\\d.,]+)|([\\d.,]+)\\s*배)'));
+  const multiple = mm?.[1] ?? mm?.[2];
+  // 주당 평가가액: '…[(①×②-③+④)÷⑤] 원 6,950' 또는 '주당 평가 가액 23,076원'. 참고사항 칸의 '주당 평가가액 산출'은 숫자가 바로 오지 않아 건너뛴다
+  const pm = seg.match(/주당\s*평가\s*가액\s*(?:\[[^\]]*\])?\s*(?:원\s+([\d,]+)|([\d,]+)\s*원)/);
+  const perShare = pm?.[1] ?? pm?.[2];
+  // 할인율: '할인율 % 17.99% ~ 32.37%' 또는 '주당 평가가액에 대한 할인율 31.96% ~ 23.73%'
+  const d = seg.match(/할인율\s*(?:%\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/);
   const v: Valuation = { model };
   if (basis) v.basis = basis;
   if (multiple) v.multiple = Number(multiple.replace(/,/g, ''));
