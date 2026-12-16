@@ -9,7 +9,7 @@
 .down { color: var(--down); }
 
 .bars { list-style: none; margin: 8px 0 0; padding: 0; }
-.bars li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 64px 300px 90px; gap: 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--g100); }
+.bars li { display: grid; grid-template-columns: 56px minmax(120px, 1fr) 64px minmax(400px, 1.2fr) 90px; gap: 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--g100); }
 .bars b { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .bars .amt { color: var(--g700); font-weight: 600; }
 .yr { font-weight: 700; font-variant-numeric: tabular-nums; }
