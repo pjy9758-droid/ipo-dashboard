@@ -44,9 +44,9 @@
 .listhead, .row { display: grid; grid-template-columns: 22px minmax(140px, 1.5fr) 72px; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; align-items: center; }
 /* 모든 줄이 같은 칸 폭을 쓰도록 남는 폭을 똑같이 나눈다. 넘치는 글자는 말줄임 */
 .row > div, .listhead > span { min-width: 0; }
-.col b, .col span { overflow: hidden; text-overflow: ellipsis; }
+.col b, .col > span { overflow: hidden; text-overflow: ellipsis; }
 .col b { display: block; }
-.listhead > *, .col b, .col span { white-space: nowrap; }
+.listhead > *, .col b, .col > span { white-space: nowrap; }
 .fy { font-size: 11.5px; font-weight: 500; color: var(--g400); margin-right: 2px; }
 .up { color: var(--up); }
 .down { color: var(--down); }
@@ -69,7 +69,7 @@
 .nm span { display: block; font-size: 13px; color: var(--g500); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .col { text-align: right; }
 .col b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-.col span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
+.col > span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
 .pill { justify-self: end; text-align: center; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; line-height: 1.25; }
 .pill small { display: block; font-size: 11px; font-weight: 500; opacity: .85; }
 .pAccent { background: var(--accent-weak); color: var(--accent); }
@@ -217,9 +217,6 @@
 .pEmpty { color: var(--g500); font-size: 14px; padding: 16px 0; }
 
 /* 기관 신청가격 분포 짧은 막대 (공모 진행·상장 탭) */
-.bidCol { min-width: 0; }
-.bidPct { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--up); }
-.bidBar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--g100); margin-top: 5px; width: 100%; max-width: 110px; margin-left: auto; }
-.bidBar i { display: block; height: 100%; }
-.bid_up2 { background: #8a1527; } .bid_up1 { background: #c8283e; } .bid_mid { background: var(--g400); } .bid_down1 { background: #9cc3f7; } .bid_down2 { background: #3182f6; }
+.bidCol { min-width: 0; grid-column: span 2; }
+.bidCol small { white-space: normal; text-align: right; word-break: keep-all; font-size: 11px; line-height: 1.35; }
 @media (max-width: 1240px) { .bidCol { display: none !important; } }

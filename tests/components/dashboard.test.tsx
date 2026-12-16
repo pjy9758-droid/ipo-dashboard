@@ -201,8 +201,10 @@ describe('Dashboard', () => {
     expect(screen.getAllByRole('tab').map(t => t.textContent)).not.toContain('수요예측');
     const row = (n: string) => screen.getAllByTestId('company-row').find(r => r.textContent?.includes(n))!;
     const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭 (처음 열림)
-    expect(bar.textContent).toContain('상단↑ 97%');
-    expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수): 상단 초과 24 · 상단 1854 · 밴드 내 6 · 하단 52 · 하단 미만 10');
+    // 통계 화면과 같은 누적 막대 + 아래에 건수 설명
+    expect([...bar.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
+    expect(within(bar).getByTestId('stack-caption').textContent).toBe('상단 초과 24 · 상단 1854 · 밴드 내 6 · 하단 52 · 하단 미만 10');
+    expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수) · 상단 이상 97%');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();
     expect(within(row('상장없음')).queryByTestId('bid-bar')).toBeNull();
