@@ -44,7 +44,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
         </div>
       </header>
 
-      <YearCompare years={years} today={today} />
+      <YearCompare records={records} years={years} today={today} />
 
       <section className={s.sec} data-testid="listed">
         <h2>연도별 상장 <small>스팩·리츠·이전상장 포함, 오늘까지 상장한 회사</small></h2>

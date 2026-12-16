@@ -152,3 +152,26 @@ describe('연도 비교 카드', () => {
     expect(within(within(cmp).getByTestId('cmp-listed')).getByTestId('delta').textContent).toBe('+2곳');   // 0 → 2, 비율 없음
   });
 });
+
+describe('같은 시점 비교', () => {
+  const rs2 = [...rs, L('late25', '2025-12-20')];
+  const card = (k: string) => within(screen.getByTestId('compare')).getByTestId(`cmp-${k}`);
+  it('defaults to the same point in both years, and can switch to whole years', () => {
+    render(<StatsBoard records={rs2} today={T} asOf={T} />);
+    const same = within(screen.getByTestId('compare')).getByRole('button', { name: /같은 시점/ });
+    expect(same.getAttribute('aria-pressed')).toBe('true');
+    expect(same.textContent).toContain('1.1~12.15');
+    expect(card('listed').textContent).toMatch(/1곳.*2곳/);          // 2025-12-20 상장은 빠짐
+    fireEvent.click(within(screen.getByTestId('compare')).getByRole('button', { name: '연간 전체' }));
+    expect(card('listed').textContent).toMatch(/2곳.*2곳/);
+  });
+  it('draws cumulative listings by month for both years', () => {
+    render(<StatsBoard records={rs2} today={T} asOf={T} />);
+    const ch = within(screen.getByTestId('compare')).getByTestId('cumulative');
+    expect(ch.querySelector('[data-year="2026"]')).toBeTruthy();
+    expect(ch.querySelector('[data-year="2025"]')).toBeTruthy();
+    expect(within(ch).getByTestId('end-2026').textContent).toBe('2026 2곳');
+    expect(within(ch).getByTestId('end-2025').textContent).toBe('2025 2곳');   // 선은 연말까지
+    expect(within(ch).getByTestId('same-2025').textContent).toContain('12.15 1곳');
+  });
+});

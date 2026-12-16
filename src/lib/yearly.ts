@@ -34,8 +34,10 @@ export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
     const cur = nums(gen.map(r => ret(r, r.prices.latest)));
     const fdAll = nums(gen.map(r => ret(r, r.prices.firstDayClose)));
     const fd = fdAll.filter(plausibleFirstDay);
-    const pre = records.filter(r => r.dates.preReviewFiled?.startsWith(y));
-    const outcome = (o: string) => pre.filter(r => r.reviewOutcome === o).length;
+    // 예비심사: 그해 today까지 청구, 결과도 today까지 난 것만 (같은 시점 비교에서 나중 결과가 섞이지 않게)
+    const pre = records.filter(r => r.dates.preReviewFiled?.startsWith(y) && r.dates.preReviewFiled <= today);
+    const decided = pre.filter(r => r.dates.reviewResult && r.dates.reviewResult <= today);
+    const outcome = (o: string) => decided.filter(r => r.reviewOutcome === o).length;
     out.push({
       year, listed: listed.length, general: gen.length,
       trackMix: Object.fromEntries([...TRACK_ORDER, 'unknown'].map(t => [t, gen.filter(r => (r.track ?? 'unknown') === t).length])) as YearStats['trackMix'],
@@ -46,7 +48,7 @@ export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
       avgFirstDay: mean(fd), firstDayExcluded: fdAll.length - fd.length,
       avgCurrent: mean(cur), withCurrent: cur.length, belowOfferNow: cur.filter(x => x < 0).length,
       filed: pre.length, approved: outcome('approved'), rejected: outcome('rejected'), withdrawn: outcome('withdrawn'),
-      avgReviewDays: avgReviewDays(pre),
+      avgReviewDays: avgReviewDays(decided),
     });
   }
   return out;
@@ -90,4 +92,17 @@ export function pricingByPeriod(records: IpoRecord[], today: string, unit: Perio
       .map(q => row(`${year}Q${q}`, `${q}분기`, inYear.filter(r => Math.ceil(month(r) / 3) === q)));
   return Array.from({ length: lastMonth }, (_, i) => i + 1)
     .map(m => row(`${year}-${String(m).padStart(2, '0')}`, `${m}월`, inYear.filter(r => month(r) === m)));
+}
+
+/** 한 해를 월-일(MM-DD)까지만 센 통계. 같은 시점 비교용 */
+export function yearAsOf(records: IpoRecord[], year: number, mmdd: string): YearStats | undefined {
+  return yearlyStats(records, `${year}-${mmdd}`)[0];
+}
+
+/** 월별 누적 상장 건수 (전체 유형). mmdd를 주면 그 달 뒤는 null */
+export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: string): (number | null)[] {
+  const cut = mmdd ? `${year}-${mmdd}` : `${year}-12-31`;
+  const ds = records.map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
+  const lastMonth = Number(cut.slice(5, 7));
+  return Array.from({ length: 12 }, (_, i) => (i + 1 > lastMonth ? null : ds.filter(d => Number(d.slice(5, 7)) <= i + 1).length));
 }

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from "react";
-import type { YearStats } from '@/lib/yearly';
+import type { IpoRecord } from '@/lib/types';
+import { yearAsOf, cumulativeListings, type YearStats } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import s from './stats.module.css';
 
@@ -48,12 +49,16 @@ function delta(kind: Kind, a: number | null, b: number | null): { txt: string; s
 }
 
 /** 두 해를 골라 핵심 지표를 나란히 비교 (기본: 작년 → 올해) */
-export function YearCompare({ years, today }: { years: YearStats[]; today: string }) {
+export function YearCompare({ records, years, today }: { records: IpoRecord[]; years: YearStats[]; today: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [a, setA] = useState(thisYear - 1);
   const [b, setB] = useState(thisYear);
-  const ya = years.find(y => y.year === a), yb = years.find(y => y.year === b);
-  const until = `${Number(today.slice(5, 7))}.${Number(today.slice(8, 10))}까지`;
+  const [same, setSame] = useState(true);
+  const mmdd = today.slice(5, 10);
+  const md = `${Number(today.slice(5, 7))}.${Number(today.slice(8, 10))}`;
+  const until = `${md}까지`;
+  const ya = same ? yearAsOf(records, a, mmdd) : years.find(y => y.year === a);
+  const yb = same ? yearAsOf(records, b, mmdd) : years.find(y => y.year === b);
   const pick = (label: string, v: number, set: (n: number) => void) => (
     <select aria-label={label} className={s.sel} value={v} onChange={e => set(Number(e.target.value))}>
       {years.map(y => <option key={y.year} value={y.year}>{y.year}년{y.year === thisYear ? ` (${until})` : ''}</option>)}
@@ -62,7 +67,11 @@ export function YearCompare({ years, today }: { years: YearStats[]; today: strin
   return (
     <section className={s.sec} data-testid="compare">
       <h2>연도 비교 <small>수요예측·수익률은 일반 상장 기준, 상장 건수·공모금액은 전체, 심사 지표는 청구 연도 기준</small></h2>
-      <div className={s.cmpPick}>{pick('기준 연도', a, setA)}<span>→</span>{pick('비교 연도', b, setB)}</div>
+      <div className={s.cmpPick}>{pick('기준 연도', a, setA)}<span>→</span>{pick('비교 연도', b, setB)}
+        <span className={s.seg} role="group" aria-label="비교 기간">
+          <button type="button" aria-pressed={same} className={same ? s.on : ''} onClick={() => setSame(true)}>같은 시점 (1.1~{md})</button>
+          <button type="button" aria-pressed={!same} className={!same ? s.on : ''} onClick={() => setSame(false)}>연간 전체</button>
+        </span></div>
       <ul className={s.cards}>
         {METRICS.map(m => {
           const va = ya ? m.get(ya) : null, vb = yb ? m.get(yb) : null;
@@ -76,6 +85,33 @@ export function YearCompare({ years, today }: { years: YearStats[]; today: strin
           );
         })}
       </ul>
+      <Cumulative records={records} a={a} b={b} thisYear={thisYear} mmdd={mmdd} md={md} />
     </section>
+  );
+}
+
+/** 두 해의 월별 누적 상장 건수 선 그래프. 올해 선은 오늘에서 멈춘다 */
+function Cumulative({ records, a, b, thisYear, mmdd, md }: { records: IpoRecord[]; a: number; b: number; thisYear: number; mmdd: string; md: string }) {
+  const line = (y: number) => cumulativeListings(records, y, y === thisYear ? mmdd : undefined);
+  const la = line(a), lb = line(b);
+  const max = Math.max(1, ...[...la, ...lb].map(v => v ?? 0));
+  const W = 1200, H = 200, X = (i: number) => 20 + (i * (W - 40)) / 11, Y = (v: number) => H - 24 - (v / max) * (H - 44);
+  const path = (vs: (number | null)[]) => vs.map((v, i) => (v == null ? '' : `${i && vs[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).join('');
+  const last = (vs: (number | null)[]) => [...vs].reverse().find(v => v != null) ?? 0;
+  const sameA = yearAsOf(records, a, mmdd)?.listed ?? 0;
+  return (
+    <div className={s.cum} data-testid="cumulative">
+      <div className={s.cumHead}>
+        <span>누적 상장</span>
+        <span className={s.cumB} data-testid={`end-${b}`}>{b} {last(lb)}곳</span>
+        <span className={s.cumA} data-testid={`end-${a}`}>{a} {last(la)}곳</span>
+        <span className={s.muted} data-testid={`same-${a}`}>{a}년 같은 시점 {md} {sameA}곳</span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${a}년과 ${b}년 월별 누적 상장`}>
+        {Array.from({ length: 12 }, (_, i) => <text key={i} x={X(i)} y={H - 6} textAnchor="middle" className={s.cumTick}>{i + 1}월</text>)}
+        <path d={path(la)} data-year={a} className={s.cumLineA} />
+        <path d={path(lb)} data-year={b} className={s.cumLineB} />
+      </svg>
+    </div>
   );
 }

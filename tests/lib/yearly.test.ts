@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { yearlyStats, trackStats, pricingByPeriod } from '@/lib/yearly';
+import { yearlyStats, trackStats, pricingByPeriod, yearAsOf, cumulativeListings } from '@/lib/yearly';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-15';
@@ -121,5 +121,26 @@ describe('pricingByPeriod', () => {
     const y = pricingByPeriod(rs, T, 'year');
     expect(y[0]).toMatchObject({ label: '2026', general: 3 });
     expect(y[1]).toMatchObject({ label: '2025', general: 1 });
+  });
+});
+
+describe('same point in the year', () => {
+  const rs = [
+    L('a', '2025-03-01'), L('b', '2025-11-20'),
+    rec({ id: 'p1', dates: { preReviewFiled: '2025-02-01', reviewResult: '2025-06-01' }, reviewOutcome: 'approved' }),
+    rec({ id: 'p2', dates: { preReviewFiled: '2025-04-01', reviewResult: '2025-12-01' }, reviewOutcome: 'approved' }),
+    rec({ id: 'p3', dates: { preReviewFiled: '2025-09-01' } }),
+  ];
+  it('yearAsOf counts only what happened by that month-day', () => {
+    const y = yearAsOf(rs, 2025, '05-31')!;
+    expect(y.listed).toBe(1);
+    expect(y.filed).toBe(2);        // p1, p2 (p3는 9월)
+    expect(y.approved).toBe(0);     // 결과가 6월·12월
+    expect(yearAsOf(rs, 2025, '06-30')!.approved).toBe(1);
+    expect(yearAsOf(rs, 2025, '12-31')!.listed).toBe(2);
+  });
+  it('cumulativeListings: running count per month, stopping at the cutoff', () => {
+    expect(cumulativeListings(rs, 2025)).toEqual([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]);
+    expect(cumulativeListings(rs, 2025, '05-31')).toEqual([0, 0, 1, 1, 1, null, null, null, null, null, null, null]);
   });
 });
