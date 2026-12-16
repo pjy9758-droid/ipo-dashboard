@@ -20,7 +20,10 @@ export async function collectHoldings(records: IpoRecord[], raw: { dart: DartOff
   for (const r of records) {
     if (!r.corpCode || r.listingType !== 'general') continue;
     if (r.dates.listing && r.dates.listing < addDays(today, -RECENT_DAYS)) continue;
-    const d = raw.dart.find(o => o.corpCode === r.corpCode && o.registrationFiled === r.dates.registrationFiled);
+    // KIND 신고일은 정정 신고일일 수 있어 DART 첫 신고일보다 늦다: 그 날까지 나온 이 회사의 마지막 공모를 쓴다
+    const filed = r.dates.registrationFiled ?? '9999';
+    const d = raw.dart.filter(o => o.corpCode === r.corpCode && o.registrationFiled <= filed)
+      .sort((a, b) => a.registrationFiled.localeCompare(b.registrationFiled)).pop();
     if (!d?.bandRceptNo) continue;
     let c = cache[d.bandRceptNo];
     if (!c) {

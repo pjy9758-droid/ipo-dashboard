@@ -42,6 +42,11 @@ describe('collectHoldings', () => {
     expect(asked).toEqual([]);
     expect(rows).toHaveLength(3);
   });
+  it('KIND filing date can be a later amendment than the first DART filing (빅웨이브로보틱스: DART 5.4, KIND 7.1)', async () => {
+    const asked: string[] = [];
+    await collectHoldings([rec({ dates: { registrationFiled: '2026-12-01', listing: '2026-12-20' } })], raw, '2026-12-15', async n => { asked.push(n); return docs[n]; }, {});
+    expect(asked[0]).toBe('20261117000109');
+  });
   it('a document that cannot be read gives no rows for that offering instead of failing', async () => {
     expect(await collectHoldings([rec({})], raw, '2026-12-15', async () => undefined, {})).toEqual([]);
   });
