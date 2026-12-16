@@ -1,4 +1,5 @@
 import type { IpoRecord } from './types';
+import { returnOf } from './format';
 
 export interface QuarterPricing {
   quarter: string; listed: number;
@@ -29,9 +30,8 @@ export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): Qu
     const band = bandMix(rs);
     const firstDay = { down: 0, to50: 0, to100: 0, over100: 0 };
     for (const r of rs) {
-      const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
-      if (p && r.prices.firstDayClose) {
-        const x = r.prices.firstDayClose / p - 1;
+      const x = returnOf(r, r.prices.firstDayClose);
+      if (x !== undefined) {
         firstDay[x < 0 ? 'down' : x < 0.5 ? 'to50' : x < 1 ? 'to100' : 'over100']++;
       }
     }

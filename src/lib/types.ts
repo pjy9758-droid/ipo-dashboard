@@ -38,7 +38,7 @@ export interface IpoRecord {
   /** 예비심사 청구 때 낸 최근 사업연도 실적 (KIND, 백만원) */
   financials?: Financials;
   profile?: Profile;
-  prices: { firstDayClose?: number; month1?: number; month3?: number; month6?: number; year1?: number; latest?: number; latestDate?: string };
+  prices: { firstDayClose?: number; adjOfferPrice?: number; month1?: number; month3?: number; month6?: number; year1?: number; latest?: number; latestDate?: string };
   links: { dart?: string; kind?: string };
   /** KIND 예비심사 원문 값: 상장주선인, 심사결과 문구, 상장유형 문구 */
   preReview?: { sponsors: string[]; result?: string; type?: string };

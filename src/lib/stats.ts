@@ -1,6 +1,7 @@
 import type { Filter, IpoRecord, Market, Stage } from './types';
 import { currentStage } from './stage';
 import { daysBetween } from './dates';
+import { returnOf } from './format';
 
 /** 기간 판단에 쓰는 기준일: 예비심사 청구일 → 신고서 제출일 → 상장일 순. */
 export function anchorDate(r: IpoRecord): string | undefined {
@@ -82,6 +83,5 @@ export function totalOfferAmount(records: IpoRecord[]): number {
 }
 
 export function avgFirstDayReturn(records: IpoRecord[]): number | null {
-  return mean(records.filter((r) => r.offer.finalPrice && r.prices.firstDayClose !== undefined)
-    .map((r) => r.prices.firstDayClose! / r.offer.finalPrice! - 1));
+  return mean(defined(records.map((r) => returnOf(r, r.prices.firstDayClose))));
 }

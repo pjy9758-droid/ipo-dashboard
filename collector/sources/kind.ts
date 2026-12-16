@@ -89,6 +89,7 @@ export function parseKindPrices(html: string): KindPriceResult[] {
     const isur = $(tr).find('td').first().attr('onclick')?.match(/fnDetailView\('([0-9A-Z]{5})'/)?.[1];
     const out: KindPriceResult = { name: c[0], listing: parseDateOpt(c[2]) ?? fail('missing 상장일'), firstDayClose: n(7),
       stockCode: isur ? `${isur}0` : undefined,
+      adjOfferPrice: n(4) && n(3) && n(4) !== n(3) ? n(4) : undefined,
       month1: n(9), month3: n(11), month6: n(13), year1: n(15), latest: n(17), latestDate };
     if (!out.latest) delete out.latestDate;
     return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as unknown as KindPriceResult;

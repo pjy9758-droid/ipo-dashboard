@@ -66,6 +66,11 @@ describe('parseKindPrices', () => {
   it('1개월 price and latest price; 0 means not yet', () =>
     expect(rows.find(r => r.name === '이에스티')).toMatchObject({ name: '이에스티', listing: '2026-11-04', firstDayClose: 9890,
       month1: 3870, latest: 3480, latestDate: '2026-12-11' }));
+  it('(수정) 공모가 is kept only when it differs from 공모가 (split or merger after listing)', () => {
+    const html = fx('pubprc-2026.html').replace(/(엔키화이트햇[\s\S]*?16,500[\s\S]*?)16,500/, '$18,250');
+    expect(parseKindPrices(html).find(r => r.name === '엔키화이트햇')!.adjOfferPrice).toBe(8250);
+    expect(rows.find(r => r.name === '이에스티')!.adjOfferPrice).toBeUndefined();
+  });
   it('empty result → []', () => expect(parseKindPrices(emptied(fx('pubprc-2026.html')))).toEqual([]));
   it('missing header → layout changed', () =>
     expect(() => parseKindPrices(fx('pubprc-2026.html').replace(/<th class="thc" scope="col">종가<\/th>/, ''))).toThrow('KIND layout changed'));

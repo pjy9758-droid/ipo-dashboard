@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem } from '@/lib/types';
 import { toKstDate } from '@/lib/dates';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 
@@ -30,7 +30,7 @@ const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 's
 
 export function CompanyDetail({ record: r, today, news = [] }: { record: IpoRecord; today: string; news?: NewsItem[] }) {
   const st = currentStage(r, today);
-  const ret = r.offer.finalPrice && r.prices.firstDayClose != null ? r.prices.firstDayClose / r.offer.finalPrice - 1 : null;
+  const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
     { stage: 'pre_review', label: '예비심사 청구', when: dot(r.dates.preReviewFiled), done: !!r.dates.preReviewFiled },
     { stage: 'approved', label: r.reviewOutcome === 'rejected' ? '심사 미승인' : r.reviewOutcome === 'withdrawn' ? '철회' : '심사 결과',
@@ -137,12 +137,13 @@ export function CompanyDetail({ record: r, today, news = [] }: { record: IpoReco
             </dl>
             <h2 className={s.h2gap}>상장 후 주가 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
             <dl className={s.dl}>
+              {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
               <dt>첫날 종가</dt><dd>{fmtWon(r.prices.firstDayClose)}</dd>
               <dt>공모가 대비</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>
               {LATER.map(([k, label]) => (
-                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={r.offer.finalPrice} />
+                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} />
               ))}
-              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={r.offer.finalPrice} />
+              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
             </dl>
           </section>
         </div>

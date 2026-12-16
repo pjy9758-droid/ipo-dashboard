@@ -47,3 +47,11 @@ export function bandPosition(r: IpoRecord): string | undefined {
   if (p === lo) return '밴드 하단';
   return '밴드 하단 미만';
 }
+
+/** 수익률 기준 공모가. KIND 주가는 상장 뒤 분할·병합에 맞춰 고친 값이라 공모가도 KIND '(수정) 공모가'로 맞춘다 */
+export const offerBase = (r: IpoRecord): number | undefined => r.prices.adjOfferPrice ?? r.offer.finalPrice;
+/** 공모가 대비 수익률 (예: 0.5 = +50%) */
+export const returnOf = (r: IpoRecord, px?: number): number | undefined => {
+  const b = offerBase(r);
+  return b && px ? px / b - 1 : undefined;
+};

@@ -63,6 +63,15 @@ describe('first-day sanity', () => {
   });
 });
 
+describe('adjusted offer price', () => {
+  it('returns use KIND (수정) 공모가 so a later merger does not look like +700%', () => {
+    const r = L('병합', '2016-11-04', { prices: { adjOfferPrice: 2_400_000, firstDayClose: 2_865_000 } });
+    const y16 = yearlyStats([r], T).find(x => x.year === 2016)!;
+    expect(y16.avgFirstDay).toBeCloseTo(2_865_000 / 2_400_000 - 1);
+    expect(y16.firstDayExcluded).toBe(0);
+  });
+});
+
 describe('trackStats', () => {
   it('groups general listings by track with returns, skipping unknown tracks', () => {
     const rs = [

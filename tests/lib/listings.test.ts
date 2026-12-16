@@ -74,3 +74,11 @@ describe('track column', () => {
     expect(COLUMNS.find(c => c.key === 'track')!.label).toBe('트랙');
   });
 });
+
+describe('adjusted offer price in listings', () => {
+  it('첫날 수익률 column uses KIND (수정) 공모가', () => {
+    const r = rec({ id: 'tw', name: '티웨이', dates: { listing: '2018-08-01' }, offer: { finalPrice: 12_000, underwriters: [] }, prices: { adjOfferPrice: 30_782, firstDayClose: 29_757 } });
+    const col = COLUMNS.find(c => c.key === 'firstDay')!;
+    expect(col.value(r)).toBeCloseTo(29_757 / 30_782 - 1);
+  });
+});

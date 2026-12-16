@@ -111,3 +111,11 @@ describe('CompanyDetail', () => {
     expect(screen.getByRole('link', { name: /KIND/ }).getAttribute('href')).toBe(full.links.kind);
   });
 });
+
+describe('adjusted offer price', () => {
+  it('shows KIND (수정) 공모가 and computes the return from it', () => {
+    render(<CompanyDetail record={rec({ dates: { listing: '2018-08-01' }, offer: { finalPrice: 12_000, underwriters: [] }, prices: { adjOfferPrice: 30_782, firstDayClose: 29_757 } })} today="2026-12-16" />);
+    expect(screen.getByTestId('adj-offer').textContent).toContain('30,782원');
+    expect(screen.getByTestId('first-day-return').textContent).toBe('-3.3%');
+  });
+});

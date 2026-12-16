@@ -1,6 +1,7 @@
 import type { IpoRecord, ListingTrack } from './types';
 import { bandMix, type BandMix } from './pricing';
 import { avgReviewDays, medianInstitutionalCompetition } from './stats';
+import { returnOf } from './format';
 
 export interface YearStats {
   year: number;
@@ -15,7 +16,7 @@ export interface YearStats {
 
 const FIRST_YEAR = 2016;
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-const ret = (r: IpoRecord, px?: number) => (r.offer.finalPrice && px ? px / r.offer.finalPrice - 1 : undefined);
+const ret = returnOf;
 const nums = (xs: (number | undefined)[]) => xs.filter((x): x is number => x !== undefined);
 /** 상장 첫날 가격 범위는 공모가의 60%~400%(2023.6 이전은 더 좁음). 밖이면 이후 분할·병합으로 수정된 값이라 뺀다 */
 export const plausibleFirstDay = (x: number) => x >= -0.4 && x <= 3;

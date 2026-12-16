@@ -109,7 +109,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     const r = findRecord(byName, p.name, p.listing);
     if (!r) { unmatched.push({ source: 'kind-price', name: p.name, date: p.listing }); continue; }
     r.dates.listing = p.listing;
-    for (const k of ['firstDayClose', 'month1', 'month3', 'month6', 'year1', 'latest', 'latestDate'] as const)
+    for (const k of ['firstDayClose', 'adjOfferPrice', 'month1', 'month3', 'month6', 'year1', 'latest', 'latestDate'] as const)
       if (p[k] !== undefined) (r.prices as Record<string, unknown>)[k] = p[k];
   }
 

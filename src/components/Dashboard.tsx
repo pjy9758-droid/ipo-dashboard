@@ -10,7 +10,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf } from '@/lib/format';
 import { toKstDate, daysBetween } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
@@ -182,9 +182,8 @@ const TABS: { key: string; label: string; hint?: string; stages: Stage[]; period
 
 /** 공모가 대비 현재 등락률, 아래에 첫날 종가 기준 */
 function ReturnCell({ r }: { r: IpoRecord }) {
-  const p = r.offer.finalPrice;
-  const now = p && (r.prices.latest ?? r.prices.firstDayClose) ? (r.prices.latest ?? r.prices.firstDayClose)! / p - 1 : undefined;
-  const first = p && r.prices.firstDayClose ? r.prices.firstDayClose / p - 1 : undefined;
+  const now = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
+  const first = returnOf(r, r.prices.firstDayClose);
   const tone = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
   return (
     <div className={`${s.col} ${s.wide}`} data-testid="return">
@@ -321,7 +320,7 @@ function QuarterList({ records }: { records: IpoRecord[] }) {
   return (
     <ul className={s.qList} data-testid="q-list">
       {records.map(r => {
-        const p = r.offer.finalPrice, fd = p && r.prices.firstDayClose ? r.prices.firstDayClose / p - 1 : undefined;
+        const p = r.offer.finalPrice, fd = returnOf(r, r.prices.firstDayClose);
         return (
           <li key={r.id}>
             <Link href={`/company/${r.id}/`} className={s.qItem}>

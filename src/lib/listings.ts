@@ -1,7 +1,7 @@
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition } from './format';
 
 export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
 
@@ -19,7 +19,7 @@ export function listedRows(records: IpoRecord[], f: ListFilter, today: string): 
   }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
 }
 
-const ret = (r: IpoRecord, px?: number) => (r.offer.finalPrice && px ? px / r.offer.finalPrice - 1 : undefined);
+const ret = returnOf;
 const eok = (x?: number) => (x == null ? DASH : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 
 export interface Column {
