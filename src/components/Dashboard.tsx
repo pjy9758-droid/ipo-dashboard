@@ -330,19 +330,29 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   );
 }
 
+const won = (x: number) => `${x.toLocaleString('ko-KR')}원`;
+/** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망 밴드) · 기관경쟁률 · 대표주관 */
+function eventInfo(r: IpoRecord): string {
+  const o = r.offer, price = o.finalPrice != null ? `공모가 ${won(o.finalPrice)}`
+    : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
+  const comp = r.results.institutionalCompetition != null ? `기관 ${fmtComp(r.results.institutionalCompetition)}` : '';
+  return [MARKET_LABEL[r.market], price, comp, leadBrokers(r)[0]].filter(Boolean).join(' · ');
+}
+
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const days = weekSchedule(rows, today);
+  const byId = new Map(rows.map(r => [r.id, r]));
   return (
     <div data-testid="week" className={s.weekTop}>
       <h3 className={s.asideTitle}>이번 주 일정</h3>
       <div className={s.sched}>
         {days.map(d => (
-          <div key={d.date} className={s.day}>
-            <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
+          <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
+            <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayTag}>오늘</em>}</div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link></li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!)}</small>}</li>
               ))}
             </ul>
           </div>

@@ -221,3 +221,9 @@
 .bidCol { min-width: 0; grid-column: span 2; }
 .bidCol small { white-space: normal; text-align: right; word-break: keep-all; font-size: 11px; line-height: 1.35; }
 @media (max-width: 1240px) { .bidCol { display: none !important; } }
+/* 이번 주 일정: 오늘 강조, 한 줄 정보 */
+.weekTop .today .d { color: var(--accent); }
+.todayTag { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 2px 5px; margin-left: 6px; vertical-align: 1px; }
+.weekTop .day li { flex-wrap: wrap; row-gap: 2px; }
+.evInfo { flex-basis: 100%; font-size: 12px; color: var(--g500); padding-left: 14px; line-height: 1.4; }
+.sched li + li { margin-top: 6px; }
