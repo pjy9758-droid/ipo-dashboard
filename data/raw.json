@@ -104685,10 +104685,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250203000294",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-02-07",
    "allotmentNoticeDate": "2025-02-07",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -104724,10 +104726,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20250219001498",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-02-25",
    "allotmentNoticeDate": "2025-02-25",
+   "subscriptionStart": "2025-02-20",
+   "subscriptionEnd": "2025-02-21",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -104794,10 +104798,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250131000259",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-02-06",
    "allotmentNoticeDate": "2025-02-06",
+   "subscriptionStart": "2025-02-03",
+   "subscriptionEnd": "2025-02-04",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -104852,10 +104858,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20250212000695",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-02-18",
    "allotmentNoticeDate": "2025-02-18",
+   "subscriptionStart": "2025-02-13",
+   "subscriptionEnd": "2025-02-14",
    "syndicate": [
     {
      "name": "신영증권",
@@ -104889,10 +104897,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250305000408",
-   "v": 12,
+   "v": 13,
    "faceValue": 5000,
    "paymentDate": "2025-03-11",
    "allotmentNoticeDate": "2025-03-11",
+   "subscriptionStart": "2025-03-06",
+   "subscriptionEnd": "2025-03-07",
    "syndicate": [
     {
      "name": "대신증권",
@@ -104985,10 +104995,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250310000115",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
+   "subscriptionStart": "2025-03-11",
+   "subscriptionEnd": "2025-03-12",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -105083,10 +105095,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250424000315",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-04-30",
    "allotmentNoticeDate": "2025-04-30",
+   "subscriptionStart": "2025-04-25",
+   "subscriptionEnd": "2025-04-28",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -105196,10 +105210,12 @@
     "유진증권"
    ],
    "bandRceptNo": "20250307001078",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-03-13",
    "allotmentNoticeDate": "2025-03-13",
+   "subscriptionStart": "2025-03-10",
+   "subscriptionEnd": "2025-03-11",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -105304,10 +105320,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250311000714",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-03-17",
    "allotmentNoticeDate": "2025-03-17",
+   "subscriptionStart": "2025-03-12",
+   "subscriptionEnd": "2025-03-13",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -105376,10 +105394,14 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250221000431",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-02-12",
+   "demandForecastEnd": "2025-02-18",
    "faceValue": 500,
    "paymentDate": "2025-02-27",
    "allotmentNoticeDate": "2025-02-27",
+   "subscriptionStart": "2025-02-24",
+   "subscriptionEnd": "2025-02-25",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -105468,10 +105490,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250304000156",
-   "v": 12,
+   "v": 13,
    "faceValue": 2500,
    "paymentDate": "2025-03-10",
    "allotmentNoticeDate": "2025-03-10",
+   "subscriptionStart": "2025-03-05",
+   "subscriptionEnd": "2025-03-06",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -105514,10 +105538,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250228005603",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-03-07",
    "allotmentNoticeDate": "2025-03-07",
+   "subscriptionStart": "2025-03-04",
+   "subscriptionEnd": "2025-03-05",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -105550,10 +105576,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250321000213",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
+   "subscriptionStart": "2025-03-25",
+   "subscriptionEnd": "2025-03-26",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -105622,10 +105650,12 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20250310000154",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
+   "subscriptionStart": "2025-03-11",
+   "subscriptionEnd": "2025-03-12",
    "syndicate": [
     {
      "name": "한화투자증권",
@@ -105650,10 +105680,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250422000103",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-04-28",
    "allotmentNoticeDate": "2025-04-28",
+   "subscriptionStart": "2025-04-23",
+   "subscriptionEnd": "2025-04-24",
    "syndicate": [
     {
      "name": "SK증권",
@@ -105708,10 +105740,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20250416000412",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-04-22",
    "allotmentNoticeDate": "2025-04-22",
+   "subscriptionStart": "2025-04-17",
+   "subscriptionEnd": "2025-04-18",
    "syndicate": [
     {
      "name": "신영증권",
@@ -105787,10 +105821,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20250324000424",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
+   "subscriptionStart": "2025-03-25",
+   "subscriptionEnd": "2025-03-26",
    "syndicate": [
     {
      "name": "아이비케이투자증권",
@@ -105857,10 +105893,12 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20250422000537",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
+   "subscriptionStart": "2025-04-24",
+   "subscriptionEnd": "2025-04-25",
    "syndicate": [
     {
      "name": "대신증권",
@@ -105958,10 +105996,12 @@
     "메릴린치증권 서울지점"
    ],
    "bandRceptNo": "20250425000808",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-05-12",
    "allotmentNoticeDate": "2025-05-12",
+   "subscriptionStart": "2025-05-07",
+   "subscriptionEnd": "2025-05-08",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -106057,10 +106097,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250430001250",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-05-21",
    "allotmentNoticeDate": "2026-05-21",
+   "subscriptionStart": "2026-05-13",
+   "subscriptionEnd": "2026-05-14",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -106092,10 +106134,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250515000845",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-05-22",
    "allotmentNoticeDate": "2025-05-22",
+   "subscriptionStart": "2025-05-19",
+   "subscriptionEnd": "2025-05-20",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -106142,10 +106186,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250423000260",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
+   "subscriptionStart": "2025-04-24",
+   "subscriptionEnd": "2025-04-25",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -106239,10 +106285,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250502000293",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-05-13",
    "allotmentNoticeDate": "2025-05-13",
+   "subscriptionStart": "2025-05-08",
+   "subscriptionEnd": "2025-05-09",
    "syndicate": [
     {
      "name": "대신증권",
@@ -106335,10 +106383,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250512000686",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-05-16",
    "allotmentNoticeDate": "2025-05-16",
+   "subscriptionStart": "2025-05-13",
+   "subscriptionEnd": "2025-05-14",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -106410,10 +106460,14 @@
     "하나증권"
    ],
    "bandRceptNo": "20250425000697",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-04-24",
+   "demandForecastEnd": "2025-04-30",
    "faceValue": 5000,
    "paymentDate": "2025-05-15",
    "allotmentNoticeDate": "2025-05-15",
+   "subscriptionStart": "2025-05-12",
+   "subscriptionEnd": "2025-05-13",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -106556,10 +106610,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250508000634",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-05-14",
    "allotmentNoticeDate": "2025-05-14",
+   "subscriptionStart": "2025-05-09",
+   "subscriptionEnd": "2025-05-12",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -106621,10 +106677,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250520000280",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-05-27",
    "allotmentNoticeDate": "2025-05-27",
+   "subscriptionStart": "2025-05-22",
+   "subscriptionEnd": "2025-05-23",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -106681,10 +106739,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20250526000299",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-05-30",
    "allotmentNoticeDate": "2025-05-30",
+   "subscriptionStart": "2025-05-27",
+   "subscriptionEnd": "2025-05-28",
    "syndicate": [
     {
      "name": "신영증권",
@@ -106718,10 +106778,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250527000209",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-06-04",
    "allotmentNoticeDate": "2025-06-04",
+   "subscriptionStart": "2025-05-29",
+   "subscriptionEnd": "2025-05-30",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -106795,10 +106857,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250701000343",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-07-08",
    "allotmentNoticeDate": "2025-07-08",
+   "subscriptionStart": "2025-07-03",
+   "subscriptionEnd": "2025-07-04",
    "syndicate": [
     {
      "name": "대신증권",
@@ -106856,10 +106920,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250620000288",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-06-26",
    "allotmentNoticeDate": "2025-06-26",
+   "subscriptionStart": "2025-06-23",
+   "subscriptionEnd": "2025-06-24",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -106926,10 +106992,12 @@
     "키움증권"
    ],
    "bandRceptNo": "20250711000117",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-07-17",
    "allotmentNoticeDate": "2025-07-17",
+   "subscriptionStart": "2025-07-14",
+   "subscriptionEnd": "2025-07-15",
    "syndicate": [
     {
      "name": "키움증권",
@@ -106996,10 +107064,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250624000255",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-06-30",
    "allotmentNoticeDate": "2025-06-30",
+   "subscriptionStart": "2025-06-25",
+   "subscriptionEnd": "2025-06-26",
    "syndicate": [
     {
      "name": "대신증권",
@@ -107092,10 +107162,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250618000255",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-06-24",
    "allotmentNoticeDate": "2025-06-24",
+   "subscriptionStart": "2025-06-19",
+   "subscriptionEnd": "2025-06-20",
    "syndicate": [
     {
      "name": "대신증권",
@@ -107152,10 +107224,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250716000125",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-07-23",
    "allotmentNoticeDate": "2025-07-23",
+   "subscriptionStart": "2025-07-18",
+   "subscriptionEnd": "2025-07-21",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -107188,10 +107262,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250623000076",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-06-27",
    "allotmentNoticeDate": "2025-06-27",
+   "subscriptionStart": "2025-06-24",
+   "subscriptionEnd": "2025-06-25",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -107217,10 +107293,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250716000293",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-07-22",
    "allotmentNoticeDate": "2025-07-22",
+   "subscriptionStart": "2025-07-17",
+   "subscriptionEnd": "2025-07-18",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -107284,10 +107362,14 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250714000224",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-07-04",
+   "demandForecastEnd": "2025-07-10",
    "faceValue": 1000,
    "paymentDate": "2025-07-18",
    "allotmentNoticeDate": "2025-07-18",
+   "subscriptionStart": "2025-07-15",
+   "subscriptionEnd": "2025-07-16",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -107355,10 +107437,12 @@
     "엘에스증권"
    ],
    "bandRceptNo": "20250707000041",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-07-11",
    "allotmentNoticeDate": "2025-07-11",
+   "subscriptionStart": "2025-07-08",
+   "subscriptionEnd": "2025-07-09",
    "syndicate": [
     {
      "name": "엘에스증권",
@@ -107390,10 +107474,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250725000509",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-07-31",
    "allotmentNoticeDate": "2025-07-31",
+   "subscriptionStart": "2025-07-28",
+   "subscriptionEnd": "2025-07-29",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -107444,10 +107530,12 @@
     "DB증권"
    ],
    "bandRceptNo": "20250709000265",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-07-15",
    "allotmentNoticeDate": "2025-07-15",
+   "subscriptionStart": "2025-07-10",
+   "subscriptionEnd": "2025-07-11",
    "syndicate": [
     {
      "name": "DB증권",
@@ -107495,10 +107583,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250801000255",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
+   "subscriptionStart": "2025-08-05",
+   "subscriptionEnd": "2025-08-06",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -107589,10 +107679,14 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250804000127",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-07-25",
+   "demandForecastEnd": "2025-07-31",
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
+   "subscriptionStart": "2025-08-05",
+   "subscriptionEnd": "2025-08-06",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -107659,10 +107753,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20250721000031",
-   "v": 12,
+   "v": 13,
    "faceValue": 5000,
    "paymentDate": "2025-07-25",
    "allotmentNoticeDate": "2025-07-25",
+   "subscriptionStart": "2025-07-22",
+   "subscriptionEnd": "2025-07-23",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -107713,10 +107809,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250808000191",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
+   "subscriptionStart": "2025-08-11",
+   "subscriptionEnd": "2025-08-12",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -107799,10 +107897,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250805000193",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-08-12",
    "allotmentNoticeDate": "2025-08-12",
+   "subscriptionStart": "2025-08-07",
+   "subscriptionEnd": "2025-08-08",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -107885,10 +107985,12 @@
     "교보증권"
    ],
    "bandRceptNo": "20250731000306",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
+   "subscriptionStart": "2025-08-05",
+   "subscriptionEnd": "2025-08-06",
    "syndicate": [
     {
      "name": "교보증권",
@@ -107913,10 +108015,12 @@
     "키움증권"
    ],
    "bandRceptNo": "20250808000280",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
+   "subscriptionStart": "2025-08-11",
+   "subscriptionEnd": "2025-08-12",
    "syndicate": [
     {
      "name": "키움증권",
@@ -107973,10 +108077,12 @@
     "하나증권"
    ],
    "bandRceptNo": "20250724000460",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-07-30",
    "allotmentNoticeDate": "2025-07-30",
+   "subscriptionStart": "2025-07-25",
+   "subscriptionEnd": "2025-07-28",
    "syndicate": [
     {
      "name": "하나증권",
@@ -108000,10 +108106,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250807000049",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
+   "subscriptionStart": "2025-08-11",
+   "subscriptionEnd": "2025-08-12",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -108040,10 +108148,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250808000359",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
+   "subscriptionStart": "2025-08-11",
+   "subscriptionEnd": "2025-08-12",
    "syndicate": [
     {
      "name": "대신증권",
@@ -108100,10 +108210,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20250909000313",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-09-15",
    "allotmentNoticeDate": "2025-09-15",
+   "subscriptionStart": "2025-09-10",
+   "subscriptionEnd": "2025-09-11",
    "syndicate": [
     {
      "name": "대신증권",
@@ -108170,10 +108282,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250917000210",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-09-23",
    "allotmentNoticeDate": "2025-09-23",
+   "subscriptionStart": "2025-09-18",
+   "subscriptionEnd": "2025-09-19",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -108204,10 +108318,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251022000314",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-10-28",
    "allotmentNoticeDate": "2025-10-28",
+   "subscriptionStart": "2025-10-23",
+   "subscriptionEnd": "2025-10-24",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -108268,10 +108384,12 @@
     "키움증권"
    ],
    "bandRceptNo": "20251103000098",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
+   "subscriptionStart": "2025-11-04",
+   "subscriptionEnd": "2025-11-05",
    "syndicate": [
     {
      "name": "키움증권",
@@ -108337,10 +108455,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250918000257",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-09-24",
    "allotmentNoticeDate": "2025-09-24",
+   "subscriptionStart": "2025-09-19",
+   "subscriptionEnd": "2025-09-22",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -108376,10 +108496,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250918000304",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-09-25",
    "allotmentNoticeDate": "2025-09-25",
+   "subscriptionStart": "2025-09-22",
+   "subscriptionEnd": "2025-09-23",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -108404,10 +108526,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20251024000268",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-10-30",
    "allotmentNoticeDate": "2025-10-30",
+   "subscriptionStart": "2025-10-27",
+   "subscriptionEnd": "2025-10-28",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -108504,10 +108628,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251031000250",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
+   "subscriptionStart": "2025-11-04",
+   "subscriptionEnd": "2025-11-05",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -108610,10 +108736,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20251105000064",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
+   "subscriptionStart": "2025-11-06",
+   "subscriptionEnd": "2025-11-07",
    "syndicate": [
     {
      "name": "신영증권",
@@ -108648,10 +108776,12 @@
     "교보증권"
    ],
    "bandRceptNo": "20251110000233",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
+   "subscriptionStart": "2025-11-11",
+   "subscriptionEnd": "2025-11-12",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -108716,10 +108846,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251105000307",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
+   "subscriptionStart": "2025-11-06",
+   "subscriptionEnd": "2025-11-07",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -108822,10 +108954,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251205000544",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-11",
    "allotmentNoticeDate": "2025-12-11",
+   "subscriptionStart": "2025-12-08",
+   "subscriptionEnd": "2025-12-09",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -108882,10 +109016,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251120000438",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-26",
    "allotmentNoticeDate": "2025-11-26",
+   "subscriptionStart": "2025-11-21",
+   "subscriptionEnd": "2025-11-24",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -108973,10 +109109,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251117000056",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-21",
    "allotmentNoticeDate": "2025-11-21",
+   "subscriptionStart": "2025-11-18",
+   "subscriptionEnd": "2025-11-19",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -109079,10 +109217,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251205000229",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
+   "subscriptionStart": "2025-12-09",
+   "subscriptionEnd": "2025-12-10",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -109136,10 +109276,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251107000432",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-11-13",
    "allotmentNoticeDate": "2025-11-13",
+   "subscriptionStart": "2025-11-10",
+   "subscriptionEnd": "2025-11-11",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -109200,10 +109342,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000475",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
+   "subscriptionStart": "2025-12-02",
+   "subscriptionEnd": "2025-12-03",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -109283,10 +109427,14 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000405",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-11-21",
+   "demandForecastEnd": "2025-11-27",
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
+   "subscriptionStart": "2025-12-02",
+   "subscriptionEnd": "2025-12-03",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -109340,7 +109488,9 @@
    "priceBandHigh": 8000,
    "underwriters": [],
    "bandRceptNo": "20251120000410",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2025-11-13",
+   "demandForecastEnd": "2025-11-19",
    "track": "general",
    "valuation": {
     "model": "PER",
@@ -109389,10 +109539,12 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20251128001952",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
+   "subscriptionStart": "2025-12-01",
+   "subscriptionEnd": "2025-12-02",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -109444,10 +109596,12 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20251110000136",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
+   "subscriptionStart": "2025-11-11",
+   "subscriptionEnd": "2025-11-12",
    "syndicate": [
     {
      "name": "BNK투자증권",
@@ -109520,10 +109674,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251202000348",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-08",
    "allotmentNoticeDate": "2025-12-08",
+   "subscriptionStart": "2025-12-03",
+   "subscriptionEnd": "2025-12-04",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -109563,10 +109719,12 @@
     "유비에스증권리미티드(영업소)"
    ],
    "bandRceptNo": "20251217000146",
-   "v": 12,
+   "v": 13,
    "faceValue": 1000,
    "paymentDate": "2025-12-22",
    "allotmentNoticeDate": "2025-12-22",
+   "subscriptionStart": "2025-12-18",
+   "subscriptionEnd": "2025-12-19",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -109628,10 +109786,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20251112000356",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-18",
    "allotmentNoticeDate": "2025-11-18",
+   "subscriptionStart": "2025-11-13",
+   "subscriptionEnd": "2025-11-14",
    "syndicate": [
     {
      "name": "신영증권",
@@ -109670,10 +109830,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251114003049",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-20",
    "allotmentNoticeDate": "2025-11-20",
+   "subscriptionStart": "2025-11-17",
+   "subscriptionEnd": "2025-11-18",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -109724,10 +109886,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251203000194",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
+   "subscriptionStart": "2025-12-04",
+   "subscriptionEnd": "2025-12-05",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -109785,10 +109949,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251212000518",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-18",
    "allotmentNoticeDate": "2025-12-18",
+   "subscriptionStart": "2025-12-15",
+   "subscriptionEnd": "2025-12-16",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -109861,10 +110027,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251117000033",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
+   "subscriptionStart": "2025-11-19",
+   "subscriptionEnd": "2025-11-20",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -109900,10 +110068,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251118000251",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
+   "subscriptionStart": "2025-11-19",
+   "subscriptionEnd": "2025-11-20",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -109953,10 +110123,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251121000112",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-11-27",
    "allotmentNoticeDate": "2025-11-27",
+   "subscriptionStart": "2025-11-24",
+   "subscriptionEnd": "2025-11-25",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -110000,10 +110172,12 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20251202000410",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
+   "subscriptionStart": "2025-12-04",
+   "subscriptionEnd": "2025-12-05",
    "syndicate": [
     {
      "name": "메리츠증권",
@@ -110062,10 +110236,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20251210000477",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
+   "subscriptionStart": "2025-12-11",
+   "subscriptionEnd": "2025-12-12",
    "syndicate": [
     {
      "name": "대신증권",
@@ -110121,10 +110297,12 @@
     "교보증권"
    ],
    "bandRceptNo": "20251201000391",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
+   "subscriptionStart": "2025-12-02",
+   "subscriptionEnd": "2025-12-03",
    "syndicate": [
     {
      "name": "교보증권",
@@ -110148,10 +110326,12 @@
     "키움증권"
    ],
    "bandRceptNo": "20251128002136",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
+   "subscriptionStart": "2025-12-01",
+   "subscriptionEnd": "2025-12-02",
    "syndicate": [
     {
      "name": "키움증권",
@@ -110224,10 +110404,12 @@
     "유진증권"
    ],
    "bandRceptNo": "20251201000451",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
+   "subscriptionStart": "2025-12-02",
+   "subscriptionEnd": "2025-12-03",
    "syndicate": [
     {
      "name": "유진증권",
@@ -110286,10 +110468,12 @@
     "하나증권"
    ],
    "bandRceptNo": "20251209000219",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
+   "subscriptionStart": "2025-12-11",
+   "subscriptionEnd": "2025-12-12",
    "syndicate": [
     {
      "name": "하나증권",
@@ -110335,10 +110519,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251209000369",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-15",
    "allotmentNoticeDate": "2025-12-15",
+   "subscriptionStart": "2025-12-10",
+   "subscriptionEnd": "2025-12-11",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -110388,10 +110574,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20251208000109",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
+   "subscriptionStart": "2025-12-09",
+   "subscriptionEnd": "2025-12-10",
    "syndicate": [
     {
      "name": "아이비케이투자증권",
@@ -110457,10 +110645,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251211000320",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2025-12-17",
    "allotmentNoticeDate": "2025-12-17",
+   "subscriptionStart": "2025-12-12",
+   "subscriptionEnd": "2025-12-15",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -110510,10 +110700,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260109000085",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-01-15",
    "allotmentNoticeDate": "2026-01-15",
+   "subscriptionStart": "2026-01-12",
+   "subscriptionEnd": "2026-01-13",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -110551,10 +110743,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260119000297",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-01-23",
    "allotmentNoticeDate": "2026-01-23",
+   "subscriptionStart": "2026-01-20",
+   "subscriptionEnd": "2026-01-21",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -110645,10 +110839,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260219002041",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
+   "subscriptionStart": "2026-02-23",
+   "subscriptionEnd": "2026-02-24",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -110705,10 +110901,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260304001111",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-10",
    "allotmentNoticeDate": "2026-03-10",
+   "subscriptionStart": "2026-03-05",
+   "subscriptionEnd": "2026-03-06",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -110743,10 +110941,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260318000036",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
+   "subscriptionStart": "2026-03-19",
+   "subscriptionEnd": "2026-03-20",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -110801,10 +111001,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260212001569",
-   "v": 12,
+   "v": 13,
    "faceValue": 5000,
    "paymentDate": "2026-02-25",
    "allotmentNoticeDate": "2026-02-25",
+   "subscriptionStart": "2026-02-20",
+   "subscriptionEnd": "2026-02-23",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -110893,10 +111095,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260310002450",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-16",
    "allotmentNoticeDate": "2026-03-16",
+   "subscriptionStart": "2026-03-11",
+   "subscriptionEnd": "2026-03-12",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -110949,10 +111153,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260220001649",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
+   "subscriptionStart": "2026-02-23",
+   "subscriptionEnd": "2026-02-24",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -110986,10 +111192,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260313000313",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
+   "subscriptionStart": "2026-03-16",
+   "subscriptionEnd": "2026-03-17",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -111086,10 +111294,12 @@
     "유진증권"
    ],
    "bandRceptNo": "20260319000436",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
+   "subscriptionStart": "2026-03-23",
+   "subscriptionEnd": "2026-03-24",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -111163,10 +111373,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260313000882",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
+   "subscriptionStart": "2026-03-16",
+   "subscriptionEnd": "2026-03-17",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -111218,10 +111430,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260316000194",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-03-20",
    "allotmentNoticeDate": "2026-03-20",
+   "subscriptionStart": "2026-03-17",
+   "subscriptionEnd": "2026-03-18",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -111268,10 +111482,12 @@
     "유안타증권"
    ],
    "bandRceptNo": "20260424000527",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-04-30",
    "allotmentNoticeDate": "2026-04-30",
+   "subscriptionStart": "2026-04-27",
+   "subscriptionEnd": "2026-04-28",
    "syndicate": [
     {
      "name": "유진증권",
@@ -111372,10 +111588,12 @@
     "교보증권"
    ],
    "bandRceptNo": "20260319000747",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
+   "subscriptionStart": "2026-03-23",
+   "subscriptionEnd": "2026-03-24",
    "syndicate": [
     {
      "name": "교보증권",
@@ -111399,10 +111617,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260318000197",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
+   "subscriptionStart": "2026-03-19",
+   "subscriptionEnd": "2026-03-20",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -111452,10 +111672,12 @@
     "하나증권"
    ],
    "bandRceptNo": "20260417000495",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
+   "subscriptionStart": "2026-04-20",
+   "subscriptionEnd": "2026-04-21",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -111542,10 +111764,12 @@
     "키움증권"
    ],
    "bandRceptNo": "20260413001535",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-04-17",
    "allotmentNoticeDate": "2026-04-17",
+   "subscriptionStart": "2026-04-14",
+   "subscriptionEnd": "2026-04-15",
    "syndicate": [
     {
      "name": "키움증권",
@@ -111591,10 +111815,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260417000082",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
+   "subscriptionStart": "2026-04-20",
+   "subscriptionEnd": "2026-04-21",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -111642,10 +111868,12 @@
     "현대차증권"
    ],
    "bandRceptNo": "20260508000911",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-05-14",
    "allotmentNoticeDate": "2026-05-14",
+   "subscriptionStart": "2026-05-11",
+   "subscriptionEnd": "2026-05-12",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -111716,10 +111944,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260430000407",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-05-08",
    "allotmentNoticeDate": "2026-05-08",
+   "subscriptionStart": "2026-05-04",
+   "subscriptionEnd": "2026-05-06",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -111776,10 +112006,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260522000571",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-05-29",
    "allotmentNoticeDate": "2026-05-29",
+   "subscriptionStart": "2026-05-26",
+   "subscriptionEnd": "2026-05-27",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -111833,10 +112065,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260521000525",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-05-28",
    "allotmentNoticeDate": "2026-05-28",
+   "subscriptionStart": "2026-05-22",
+   "subscriptionEnd": "2026-05-26",
    "syndicate": [
     {
      "name": "대신증권",
@@ -111883,10 +112117,14 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260617000168",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2026-06-09",
+   "demandForecastEnd": "2026-06-15",
    "faceValue": 100,
    "paymentDate": "2026-06-23",
    "allotmentNoticeDate": "2026-06-23",
+   "subscriptionStart": "2026-06-18",
+   "subscriptionEnd": "2026-06-19",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -111968,10 +112206,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260622000382",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-06-26",
    "allotmentNoticeDate": "2026-06-26",
+   "subscriptionStart": "2026-06-23",
+   "subscriptionEnd": "2026-06-24",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -112060,10 +112300,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260616000249",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-06-23",
    "allotmentNoticeDate": "2026-06-23",
+   "subscriptionStart": "2026-06-18",
+   "subscriptionEnd": "2026-06-19",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -112097,10 +112339,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260623000235",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-06-29",
    "allotmentNoticeDate": "2026-06-29",
+   "subscriptionStart": "2026-06-24",
+   "subscriptionEnd": "2026-06-25",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -112191,10 +112435,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260914000379",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-09-18",
    "allotmentNoticeDate": "2026-09-18",
+   "subscriptionStart": "2026-09-15",
+   "subscriptionEnd": "2026-09-16",
    "syndicate": [
     {
      "name": "유진증권",
@@ -112295,10 +112541,12 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20260608000229",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-06-12",
    "allotmentNoticeDate": "2026-06-12",
+   "subscriptionStart": "2026-06-09",
+   "subscriptionEnd": "2026-06-10",
    "syndicate": [
     {
      "name": "메리츠증권",
@@ -112358,10 +112606,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260626000241",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-07-06",
    "allotmentNoticeDate": "2026-07-06",
+   "subscriptionStart": "2026-07-01",
+   "subscriptionEnd": "2026-07-02",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -112417,10 +112667,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260619000190",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-06-25",
    "allotmentNoticeDate": "2026-06-25",
+   "subscriptionStart": "2026-06-22",
+   "subscriptionEnd": "2026-06-23",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -112449,7 +112701,7 @@
    "priceBandHigh": 14500,
    "underwriters": [],
    "bandRceptNo": "20260728000400",
-   "v": 12,
+   "v": 13,
    "track": "general",
    "valuation": {
     "model": "PER",
@@ -112473,10 +112725,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260803000165",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-08-07",
    "allotmentNoticeDate": "2026-08-07",
+   "subscriptionStart": "2026-08-04",
+   "subscriptionEnd": "2026-08-05",
    "syndicate": [
     {
      "name": "아이비케이투자증권",
@@ -112544,10 +112798,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260710000294",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-07-16",
    "allotmentNoticeDate": "2026-07-16",
+   "subscriptionStart": "2026-07-13",
+   "subscriptionEnd": "2026-07-14",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -112663,10 +112919,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260731000443",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-08-06",
    "allotmentNoticeDate": "2026-08-06",
+   "subscriptionStart": "2026-08-03",
+   "subscriptionEnd": "2026-08-04",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -112742,10 +113000,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260811000060",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
+   "subscriptionStart": "2026-08-12",
+   "subscriptionEnd": "2026-08-13",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -112826,10 +113086,12 @@
     "DB증권"
    ],
    "bandRceptNo": "20260810000663",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
+   "subscriptionStart": "2026-08-12",
+   "subscriptionEnd": "2026-08-13",
    "syndicate": [
     {
      "name": "DB증권",
@@ -112900,10 +113162,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260810000682",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-08-14",
    "allotmentNoticeDate": "2026-08-14",
+   "subscriptionStart": "2026-08-11",
+   "subscriptionEnd": "2026-08-12",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -112978,10 +113242,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260825000417",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-08-31",
    "allotmentNoticeDate": "2026-08-31",
+   "subscriptionStart": "2026-08-26",
+   "subscriptionEnd": "2026-08-27",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -113037,10 +113303,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260916000234",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-09-22",
    "allotmentNoticeDate": "2026-09-22",
+   "subscriptionStart": "2026-09-17",
+   "subscriptionEnd": "2026-09-18",
    "syndicate": [
     {
      "name": "아이비케이투자증권",
@@ -113134,10 +113402,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260909000307",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
+   "subscriptionStart": "2026-09-10",
+   "subscriptionEnd": "2026-09-11",
    "syndicate": [
     {
      "name": "대신증권",
@@ -113194,10 +113464,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260915000085",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
+   "subscriptionStart": "2026-09-16",
+   "subscriptionEnd": "2026-09-17",
    "syndicate": [
     {
      "name": "대신증권",
@@ -113253,10 +113525,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260915000237",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
+   "subscriptionStart": "2026-09-16",
+   "subscriptionEnd": "2026-09-17",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -113289,10 +113563,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260828000881",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-09-04",
    "allotmentNoticeDate": "2026-09-04",
+   "subscriptionStart": "2026-09-01",
+   "subscriptionEnd": "2026-09-02",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -113345,10 +113621,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260911000209",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-09-17",
    "allotmentNoticeDate": "2026-09-17",
+   "subscriptionStart": "2026-09-14",
+   "subscriptionEnd": "2026-09-15",
    "syndicate": [
     {
      "name": "대신증권",
@@ -113420,10 +113698,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260908000181",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
+   "subscriptionStart": "2026-09-10",
+   "subscriptionEnd": "2026-09-11",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -113447,10 +113727,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260909000276",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
+   "subscriptionStart": "2026-09-10",
+   "subscriptionEnd": "2026-09-11",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -113482,10 +113764,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20260929000191",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-07",
    "allotmentNoticeDate": "2026-10-07",
+   "subscriptionStart": "2026-10-01",
+   "subscriptionEnd": "2026-10-02",
    "syndicate": [
     {
      "name": "대신증권",
@@ -113584,10 +113868,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261006000447",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-13",
    "allotmentNoticeDate": "2026-10-13",
+   "subscriptionStart": "2026-10-07",
+   "subscriptionEnd": "2026-10-08",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -113655,10 +113941,12 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20261021000334",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
+   "subscriptionStart": "2026-10-22",
+   "subscriptionEnd": "2026-10-23",
    "syndicate": [
     {
      "name": "NH투자증권",
@@ -113691,10 +113979,12 @@
     "SK증권"
    ],
    "bandRceptNo": "20261014000196",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-10-20",
    "allotmentNoticeDate": "2026-10-19",
+   "subscriptionStart": "2026-10-15",
+   "subscriptionEnd": "2026-10-16",
    "syndicate": [
     {
      "name": "SK증권",
@@ -113717,10 +114007,12 @@
     "하나증권"
    ],
    "bandRceptNo": "20261001000586",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-08",
    "allotmentNoticeDate": "2026-10-08",
+   "subscriptionStart": "2026-10-02",
+   "subscriptionEnd": "2026-10-06",
    "syndicate": [
     {
      "name": "하나증권",
@@ -113767,10 +114059,12 @@
     "하나증권"
    ],
    "bandRceptNo": "20261110000253",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-17",
    "allotmentNoticeDate": "2026-11-17",
+   "subscriptionStart": "2026-11-12",
+   "subscriptionEnd": "2026-11-13",
    "syndicate": [
     {
      "name": "하나증권",
@@ -113823,10 +114117,12 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20261016000158",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
+   "subscriptionStart": "2026-10-20",
+   "subscriptionEnd": "2026-10-21",
    "syndicate": [
     {
      "name": "신한투자증권",
@@ -113926,10 +114222,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261019000283",
-   "v": 12,
+   "v": 13,
    "faceValue": 200,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
+   "subscriptionStart": "2026-10-20",
+   "subscriptionEnd": "2026-10-21",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -113975,10 +114273,12 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261007000327",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-10-15",
    "allotmentNoticeDate": "2026-10-15",
+   "subscriptionStart": "2026-10-12",
+   "subscriptionEnd": "2026-10-13",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -114045,10 +114345,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261030000396",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
+   "subscriptionStart": "2026-11-02",
+   "subscriptionEnd": "2026-11-03",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -114145,10 +114447,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20261117000109",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-23",
    "allotmentNoticeDate": "2026-11-23",
+   "subscriptionStart": "2026-11-18",
+   "subscriptionEnd": "2026-11-19",
    "syndicate": [
     {
      "name": "유진증권",
@@ -114248,10 +114552,12 @@
     "유진증권"
    ],
    "bandRceptNo": "20261012000308",
-   "v": 12,
+   "v": 13,
    "faceValue": 5000,
    "paymentDate": "2026-10-16",
    "allotmentNoticeDate": "2026-10-16",
+   "subscriptionStart": "2026-10-13",
+   "subscriptionEnd": "2026-10-14",
    "syndicate": [
     {
      "name": "대신증권",
@@ -114346,10 +114652,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20261208000291",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
+   "subscriptionStart": "2026-12-09",
+   "subscriptionEnd": "2026-12-10",
    "syndicate": [
     {
      "name": "대신증권",
@@ -114431,10 +114739,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261020000360",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-10-26",
    "allotmentNoticeDate": "2026-10-26",
+   "subscriptionStart": "2026-10-21",
+   "subscriptionEnd": "2026-10-22",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -114494,10 +114804,12 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20261022000373",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-10-29",
    "allotmentNoticeDate": "2026-10-29",
+   "subscriptionStart": "2026-10-26",
+   "subscriptionEnd": "2026-10-27",
    "syndicate": [
     {
      "name": "아이엠증권",
@@ -114541,10 +114853,12 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20261019000182",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
+   "subscriptionStart": "2026-10-20",
+   "subscriptionEnd": "2026-10-21",
    "syndicate": [
     {
      "name": "한화투자증권",
@@ -114553,8 +114867,7 @@
      "amount": 12000000000,
      "fee": 420000000
     }
-   ],
-   "track": "general"
+   ]
   },
   {
    "corpCode": "01797635",
@@ -114568,10 +114881,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20261104000314",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-11",
    "allotmentNoticeDate": "2026-11-11",
+   "subscriptionStart": "2026-11-06",
+   "subscriptionEnd": "2026-11-09",
    "syndicate": [
     {
      "name": "대신증권",
@@ -114650,10 +114965,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20261021000363",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
+   "subscriptionStart": "2026-10-22",
+   "subscriptionEnd": "2026-10-23",
    "syndicate": [
     {
      "name": "대신증권",
@@ -114710,10 +115027,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261021000239",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
+   "subscriptionStart": "2026-10-22",
+   "subscriptionEnd": "2026-10-23",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -114783,10 +115102,12 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20261109000163",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-11-13",
    "allotmentNoticeDate": "2026-11-13",
+   "subscriptionStart": "2026-11-10",
+   "subscriptionEnd": "2026-11-11",
    "syndicate": [
     {
      "name": "아이비케이투자증권",
@@ -114842,10 +115163,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261030000467",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-06",
    "allotmentNoticeDate": "2026-11-06",
+   "subscriptionStart": "2026-11-03",
+   "subscriptionEnd": "2026-11-04",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -114919,10 +115242,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261029000504",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-11-10",
    "allotmentNoticeDate": "2026-11-10",
+   "subscriptionStart": "2026-11-05",
+   "subscriptionEnd": "2026-11-06",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -114967,10 +115292,12 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261030000113",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
+   "subscriptionStart": "2026-11-02",
+   "subscriptionEnd": "2026-11-03",
    "syndicate": [
     {
      "name": "삼성증권",
@@ -115016,10 +115343,12 @@
     "대신증권"
    ],
    "bandRceptNo": "20261103000312",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-11-09",
    "allotmentNoticeDate": "2026-11-09",
+   "subscriptionStart": "2026-11-04",
+   "subscriptionEnd": "2026-11-05",
    "syndicate": [
     {
      "name": "대신증권",
@@ -115077,10 +115406,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20261130001191",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-12-04",
    "allotmentNoticeDate": "2026-12-04",
+   "subscriptionStart": "2026-12-01",
+   "subscriptionEnd": "2026-12-02",
    "syndicate": [
     {
      "name": "신영증권",
@@ -115114,10 +115445,14 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261019000343",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2026-11-30",
+   "demandForecastEnd": "2026-12-04",
    "faceValue": 500,
    "paymentDate": "2027-01-26",
    "allotmentNoticeDate": "2027-01-26",
+   "subscriptionStart": "2027-01-21",
+   "subscriptionEnd": "2027-01-22",
    "syndicate": [
     {
      "name": "케이비증권",
@@ -115213,10 +115548,14 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261201000052",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2026-11-26",
+   "demandForecastEnd": "2026-12-02",
    "faceValue": 1000,
    "paymentDate": "2026-12-10",
    "allotmentNoticeDate": "2026-12-10",
+   "subscriptionStart": "2026-12-07",
+   "subscriptionEnd": "2026-12-08",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -115292,10 +115631,12 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20261208000137",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
+   "subscriptionStart": "2026-12-09",
+   "subscriptionEnd": "2026-12-10",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -115375,10 +115716,12 @@
     "우리투자증권"
    ],
    "bandRceptNo": "20261130001296",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-12-07",
    "allotmentNoticeDate": "2026-12-07",
+   "subscriptionStart": "2026-12-02",
+   "subscriptionEnd": "2026-12-03",
    "syndicate": [
     {
      "name": "우리투자증권",
@@ -115411,10 +115754,12 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261210000521",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-12-16",
    "allotmentNoticeDate": "2026-12-16",
+   "subscriptionStart": "2026-12-11",
+   "subscriptionEnd": "2026-12-14",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -115487,10 +115832,12 @@
     "신영증권"
    ],
    "bandRceptNo": "20261123000371",
-   "v": 12,
+   "v": 13,
    "faceValue": 100,
    "paymentDate": "2026-11-27",
    "allotmentNoticeDate": "2026-11-27",
+   "subscriptionStart": "2026-11-24",
+   "subscriptionEnd": "2026-11-25",
    "syndicate": [
     {
      "name": "신영증권",
@@ -115530,10 +115877,12 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261211000512",
-   "v": 12,
+   "v": 13,
    "faceValue": 500,
    "paymentDate": "2026-12-17",
    "allotmentNoticeDate": "2026-12-17",
+   "subscriptionStart": "2026-12-14",
+   "subscriptionEnd": "2026-12-15",
    "syndicate": [
     {
      "name": "미래에셋증권",
@@ -115608,18 +115957,22 @@
    "name": "피지티",
    "rceptNo": "20261120000538",
    "registrationFiled": "2026-11-20",
-   "priceBandLow": 18000,
-   "priceBandHigh": 20000,
+   "priceBandLow": 15000,
+   "priceBandHigh": 18000,
    "shares": 1400000,
    "underwriters": [
     "한국투자증권",
     "유안타증권"
    ],
    "bandRceptNo": "20261216000296",
-   "v": 12,
+   "v": 13,
+   "demandForecastStart": "2027-01-15",
+   "demandForecastEnd": "2027-01-21",
    "faceValue": 500,
    "paymentDate": "2027-01-29",
    "allotmentNoticeDate": "2027-01-29",
+   "subscriptionStart": "2027-01-26",
+   "subscriptionEnd": "2027-01-27",
    "syndicate": [
     {
      "name": "한국투자증권",
@@ -136512,16 +136865,7 @@
    "corpCode": "01965157",
    "name": "한화플러스제6호스팩",
    "rceptNo": "20261019000182",
-   "filed": "2026-10-19",
-   "finalPrice": 2000,
-   "bids": {
-    "above": 0,
-    "top": 0,
-    "within": 1903,
-    "bottom": 0,
-    "below": 0
-   },
-   "lockupRatio": 0
+   "filed": "2026-10-19"
   },
   {
    "corpCode": "01965157",
