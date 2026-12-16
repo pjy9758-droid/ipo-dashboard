@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: KIND adjusted offer price for old listings
-        run: python3 repo/.github/probe-kind-prc.py 2016-01-01 2018-12-31 오가닉티코스메틱 에이치엔티 헝셩그룹 장원테크 위지윅스튜디오 엘앤씨바이오 컬러레이 뉴파워프라즈마
+      - name: DART filings of 2026 listings not matched to DART
+        env: { K: "${{ secrets.DART_API_KEY }}" }
+        run: python3 repo/.github/probe-dart-names.py 빅웨이브로보틱스 스트라드비젼 인제니아테라퓨틱스
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
