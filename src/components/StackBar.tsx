@@ -4,7 +4,7 @@ export type Tone = 'ok' | 'strong' | 'mid' | 'light' | 'alert' | 'home' | 'up2' 
 export interface Part { label: string; value: number; tone: Tone }
 
 /** 구성비 막대. scale(0~1)로 막대 전체 길이를 줄여 순위 비교에도 쓴다. 아래 한 줄 설명은 0이 아닌 항목만 */
-export function StackBar({ parts, scale = 1, caption = true, percent = false }: { parts: Part[]; scale?: number; caption?: boolean; percent?: boolean }) {
+export function StackBar({ parts, scale = 1, caption = true, percent = false, breakAt }: { parts: Part[]; scale?: number; caption?: boolean; percent?: boolean; breakAt?: string }) {
   const shown = parts.filter(p => p.value > 0);
   const total = shown.reduce((a, p) => a + p.value, 0);
   if (!total) return <span className={s.track} aria-hidden />;
@@ -16,7 +16,14 @@ export function StackBar({ parts, scale = 1, caption = true, percent = false }: 
           {shown.map(p => <i key={p.label} data-seg={p.label} data-tone={p.tone} className={s[p.tone]} style={{ width: pct(p.value / total) }} />)}
         </span>
       </span>
-      {caption && <small data-testid="stack-caption" className={s.caption}>{shown.map(p => `${p.label} ${percent ? share(p.value / total) : p.value}`).join(' · ')}</small>}
+      {caption && (() => {
+        const txt = (ps: Part[]) => ps.map(p => `${p.label} ${percent ? share(p.value / total) : p.value}`).join(' · ');
+        // breakAt 항목부터는 둘째 줄
+        const cut = breakAt ? parts.findIndex(q => q.label === breakAt) : -1;
+        const i = cut < 0 ? -1 : shown.findIndex(p => parts.indexOf(p) >= cut);
+        const lines = i > 0 ? [shown.slice(0, i), shown.slice(i)] : [shown];
+        return <small data-testid="stack-caption" className={s.caption}>{lines.map((l, k) => <span key={k} data-line className={s.line}>{txt(l)}</span>)}</small>;
+      })()}
     </span>
   );
 }

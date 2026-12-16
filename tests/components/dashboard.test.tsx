@@ -203,7 +203,9 @@ describe('Dashboard', () => {
     const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭 (처음 열림)
     // 통계 화면과 같은 누적 막대 + 아래에 건수 설명
     expect([...bar.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
-    expect(within(bar).getByTestId('stack-caption').textContent).toBe('상단 초과 1% · 상단 95% · 밴드 내 <1% · 하단 3% · 하단 미만 1%');   // 건수 대신 비율
+    // 건수 대신 비율, 하단·하단 미만은 둘째 줄
+    expect([...within(bar).getByTestId('stack-caption').querySelectorAll('[data-line]')].map(e => e.textContent))
+      .toEqual(['상단 초과 1% · 상단 95% · 밴드 내 <1%', '하단 3% · 하단 미만 1%']);
     expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수) · 상단 이상 97%');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();

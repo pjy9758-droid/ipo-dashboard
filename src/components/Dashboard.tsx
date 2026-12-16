@@ -191,7 +191,7 @@ function BidCell({ r }: { r: IpoRecord }) {
   if (!b || !n || r.offer.priceBandHigh == null || r.listingType === 'spac') return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
   return (
     <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수) · 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
-      <StackBar percent parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />
+      <StackBar percent breakAt="하단" parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />
     </div>
   );
 }
