@@ -149,6 +149,7 @@
   "kind": "obligation",
   "shares": 51000,
   "amountKrw": 433500000,
+  "pricePerShare": 8500,
   "sellableFrom": "2025-05-24",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606"
  },
@@ -1857,6 +1858,29 @@
   "sellableFrom": "2027-02-12",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260731000443"
+ },
+ {
+  "recordId": "01013612-20260227",
+  "company": "피지티",
+  "listing": "2026-12-29",
+  "broker": "한투",
+  "kind": "obligation",
+  "shares": 42000,
+  "amountKrw": 630000000,
+  "sellableFrom": "2027-03-29",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000296"
+ },
+ {
+  "recordId": "01013612-20260227",
+  "company": "피지티",
+  "listing": "2026-12-29",
+  "broker": "한투",
+  "kind": "conditional",
+  "shares": 14000,
+  "amountKrw": 210000000,
+  "sellableFrom": "2027-06-29",
+  "note": "의무배정 미달 시에만 취득",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000296"
  },
  {
   "recordId": "01588897-20260323",
