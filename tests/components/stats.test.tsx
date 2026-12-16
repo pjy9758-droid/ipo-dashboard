@@ -105,20 +105,12 @@ describe('quarterly pricing (moved from home)', () => {
   });
 });
 
-describe('track filter', () => {
-  it('filters every section to one listing track', () => {
+describe('트랙은 통계에서 뺌', () => {
+  it('has no track filter and no track mix', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
-    fireEvent.click(screen.getByRole('button', { name: '기술특례' }));
-    expect(within(within(screen.getByTestId('listed')).getByTestId('y-2026')).getByText('1곳')).toBeTruthy();
-    const perf = within(screen.getByTestId('after')).getByTestId('y-2026');
-    expect(perf.textContent).toContain('+100.0%');          // a만 남음
-    fireEvent.click(screen.getByRole('button', { name: '전체' }));
-    expect(within(within(screen.getByTestId('listed')).getByTestId('y-2026')).getByText('2곳')).toBeTruthy();
-  });
-  it('yearly listing rows show the track mix', () => {
-    render(<StatsBoard records={rs} today={T} asOf={T} />);
-    const row = within(screen.getByTestId('listed')).getByTestId('y-2026');
-    expect(row.querySelector('[data-testid="track-mix"]')!.textContent).toContain('기술특례 1');
+    expect(screen.queryByRole('button', { name: '기술특례' })).toBeNull();
+    expect(screen.queryByTestId('track-mix')).toBeNull();
+    expect(document.body.textContent).not.toContain('미확인');
   });
 });
 

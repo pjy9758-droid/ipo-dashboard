@@ -1,4 +1,3 @@
-import { withTrackHints } from './track-hint';
 import { isPolicyNews } from './policy-filter';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +6,7 @@ import type { Holding } from './holdings';
 
 // 빌드 시에만 쓰인다 (정적 내보내기). 저장소의 data/ 폴더를 읽는다
 const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), 'data', f), 'utf-8')) as T;
-export const loadRecords = (): IpoRecord[] => withTrackHints(read<IpoRecord[]>('ipo.json'), loadCompanyNews());
+export const loadRecords = (): IpoRecord[] => read<IpoRecord[]>('ipo.json');
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

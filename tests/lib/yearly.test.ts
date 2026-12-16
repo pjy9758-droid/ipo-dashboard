@@ -72,13 +72,6 @@ describe('adjusted offer price', () => {
   });
 });
 
-describe('track mix per year', () => {
-  it('counts general listings by track, unknown separately', () => {
-    const rs = [L('t', '2026-01-01', { track: 'tech' }), L('g', '2026-02-01', { track: 'general' }), L('u', '2026-03-01'), L('s', '2026-03-01', { listingType: 'spac' })];
-    expect(yearlyStats(rs, T)[0].trackMix).toEqual({ general: 1, tech: 1, growth: 0, unprofitable: 0, bizmodel: 0, unknown: 1 });
-  });
-});
-
 describe('pricingByPeriod', () => {
   const rs = [
     L('a', '2026-01-10', { results: { institutionalCompetition: 900 } }),

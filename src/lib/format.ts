@@ -4,10 +4,11 @@ export const DASH = '—';
 export const MARKET_LABEL: Record<Market, string> = { KOSPI: '코스피', KOSDAQ: '코스닥', KONEX: '코넥스' };
 export const TYPE_LABEL: Record<ListingType, string> = { general: '일반', spac: '스팩', reit: '리츠', transfer: '이전상장', spac_merger: '스팩합병', relisting: '재상장' };
 export const TRACK_LABEL: Record<ListingTrack, string> = { general: '일반', tech: '기술특례', growth: '성장성 추천', unprofitable: '이익미실현', bizmodel: '사업모델 특례' };
-/** 상장 트랙. 일반 상장은 DART 신고서로 판단한 트랙, 스팩·리츠·이전상장 등은 그 유형 */
+/** 상장 트랙. 일반 상장은 DART 신고서에서 확인한 특례 트랙만, 스팩·리츠·이전상장 등은 그 유형 */
 export function trackLabel(r: IpoRecord): string | undefined {
   if (r.listingType !== 'general') return TYPE_LABEL[r.listingType];
-  return r.track ? TRACK_LABEL[r.track] : r.trackHint ? `${TRACK_LABEL[r.trackHint]}(기사)` : undefined;
+  // 증권신고서에서 특례 문구를 직접 찾은 트랙만 보인다. '일반'은 문구가 없다는 짐작이라 보이지 않는다
+  return r.track && r.track !== 'general' ? TRACK_LABEL[r.track] : undefined;
 }
 export const STAGE_LABEL: Record<Stage, string> = {
   pre_review: '예비심사 중', approved: '심사 승인', filed: '신고서 제출', demand_forecast: '수요예측',

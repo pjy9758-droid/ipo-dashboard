@@ -31,8 +31,6 @@ export interface IpoRecord {
   track?: ListingTrack;
   /** 증권신고서를 낸 뒤 공모를 철회함 (DART 철회신고서) */
   offerWithdrawn?: boolean;
-  /** 공시로 모를 때 기사 제목으로 짐작한 트랙 */
-  trackHint?: ListingTrack;
   offer: {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];

@@ -1,4 +1,4 @@
-import type { IpoRecord, ListingTrack } from './types';
+import type { IpoRecord } from './types';
 import { bandMix, type BandMix } from './pricing';
 import { avgReviewDays, medianInstitutionalCompetition } from './stats';
 import { returnOf } from './format';
@@ -9,7 +9,6 @@ export interface YearStats {
   /** 그해 상장(오늘까지), 전체 유형 */
   listed: number; general: number; kospi: number; kosdaq: number; amount: number;
   /** 일반 상장의 상장 트랙별 건수 (트랙을 모르면 unknown) */
-  trackMix: Record<ListingTrack | 'unknown', number>;
   /** 아래는 일반 상장만 */
   band: BandMix; medianInst: number | null; avgLockup: number | null;
   avgFirstDay: number | null; firstDayExcluded: number; avgCurrent: number | null; withCurrent: number; belowOfferNow: number;
@@ -18,7 +17,6 @@ export interface YearStats {
 }
 
 const FIRST_YEAR = 2016;
-export const TRACK_ORDER: ListingTrack[] = ['general', 'tech', 'growth', 'unprofitable', 'bizmodel'];
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 const ret = returnOf;
 const nums = (xs: (number | undefined)[]) => xs.filter((x): x is number => x !== undefined);
@@ -41,7 +39,6 @@ export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
     const outcome = (o: string) => decided.filter(r => r.reviewOutcome === o).length;
     out.push({
       year, listed: listed.length, general: gen.length,
-      trackMix: Object.fromEntries([...TRACK_ORDER, 'unknown'].map(t => [t, gen.filter(r => (r.track ?? 'unknown') === t).length])) as YearStats['trackMix'],
       kospi: listed.filter(r => r.market === 'KOSPI').length, kosdaq: listed.filter(r => r.market === 'KOSDAQ').length,
       amount: nums(listed.map(r => r.offer.amountKrw)).reduce((a, b) => a + b, 0),
       band: bandMix(gen), medianInst: medianInstitutionalCompetition(gen),

@@ -1,8 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
-import type { IpoRecord, ListingTrack } from '@/lib/types';
-import { yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
-import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
+import type { IpoRecord } from '@/lib/types';
+import { yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
+import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
@@ -11,17 +11,8 @@ import { PcNote } from './PcNote';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
-const mixText = (y: YearStats) => {
-  const parts = TRACK_ORDER.filter(t => y.trackMix[t]).map(t => `${TRACK_LABEL[t]} ${y.trackMix[t]}`);
-  if (y.trackMix.unknown) parts.push(`미확인 ${y.trackMix.unknown}`);
-  return parts.join(' · ') || ' ';
-};
-
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
-  const [track, setTrack] = useState<ListingTrack | 'all'>('all');
-  // 트랙을 고르면 모든 섹션이 그 트랙 회사만 센다. 예비심사 중인 회사는 기사로 짐작한 트랙도 쓴다
-  const records = useMemo(() => (track === 'all' ? all : all.filter(r => (r.track ?? r.trackHint) === track)), [all, track]);
+export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
@@ -36,13 +27,6 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
       <header className={s.head}>
         <h1>통계</h1>
         <p className={s.sub}>{first}~{last}년 상장·수요예측·상장 후 주가·예비심사 · 기준 {asOf}</p>
-        <div className={s.filter} role="group" aria-label="상장 트랙">
-          <span className={s.lab}>상장 트랙</span>
-          {(['all', ...TRACK_ORDER] as const).map(t => (
-            <button key={t} type="button" aria-pressed={track === t} className={`${s.chip} ${track === t ? s.on : ''}`} onClick={() => setTrack(t)}>{t === 'all' ? '전체' : TRACK_LABEL[t]}</button>
-          ))}
-          {track !== 'all' && <span className={s.muted}>트랙을 확인한 회사만 셈 (증권신고서 문구, 예비심사 중인 회사는 기사 제목으로 짐작)</span>}
-        </div>
       </header>
       <PcNote />
 
@@ -59,7 +43,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />
               <b>{y.listed}곳</b>
-              <span className={s.muted}>코스피 {y.kospi} · 코스닥 {y.kosdaq}<small className={s.mix} data-testid="track-mix">{mixText(y)}</small></span>
+              <span className={s.muted}>코스피 {y.kospi} · 코스닥 {y.kosdaq}</span>
               <b className={s.amt}>{y.amount ? eok(y.amount) : DASH}</b>
             </li>
           ))}
