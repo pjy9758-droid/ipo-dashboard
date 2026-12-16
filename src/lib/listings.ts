@@ -78,3 +78,16 @@ export function averages(rows: IpoRecord[], keys: string[]): Record<string, numb
   }
   return out;
 }
+
+export interface MonthCount { month: number; count: number; amount: number }
+/** 월별 상장 건수와 공모금액 (1~12월, 상장일 기준) */
+export function monthlyListings(rows: IpoRecord[]): MonthCount[] {
+  const out = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, count: 0, amount: 0 }));
+  for (const r of rows) {
+    const m = Number(r.dates.listing?.slice(5, 7));
+    if (!m) continue;
+    out[m - 1].count++;
+    out[m - 1].amount += r.offer.amountKrw ?? 0;
+  }
+  return out;
+}

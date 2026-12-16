@@ -61,3 +61,17 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .steps i[data-on="below"] { background: #3182f6; }
 .gauge em { font-style: normal; font-size: 13px; color: var(--g700); }
 .mix > span > span:first-child { height: 14px; border-radius: 4px; }
+
+/* 월별 상장 막대 */
+.monthly { margin-top: 32px; }
+.monthlyHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.monthlyHead span { font-size: 14px; color: var(--g600); font-weight: 500; }
+.monthlyHead small { font-size: 12.5px; color: var(--g400); }
+.bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; height: 180px; align-items: end; }
+.barCol { display: grid; grid-template-rows: 18px 1fr 18px 16px; height: 100%; text-align: center; }
+.barCol b { font-size: 13px; font-weight: 700; color: var(--g800); font-variant-numeric: tabular-nums; align-self: end; }
+.bar { align-self: end; justify-self: center; width: min(36px, 70%); min-height: 2px; background: #c8283e; border-radius: 4px 4px 0 0; opacity: .85; }
+.barCol:hover .bar { opacity: 1; }
+.barCol em { font-style: normal; font-size: 12.5px; color: var(--g600); border-top: 1px solid var(--g200); padding-top: 3px; }
+.barCol small { font-size: 11px; color: var(--g400); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 720px) { .bars { gap: 3px; height: 150px; } .barCol small { display: none; } .barCol em { font-size: 11px; } }

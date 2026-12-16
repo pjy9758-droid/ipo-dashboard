@@ -67,3 +67,17 @@ describe('ListingsBoard', () => {
     expect(g.textContent).toContain('상단');
   });
 });
+
+describe('monthly chart', () => {
+  it('shows 12 month bars with counts, above the averages, following the filters', () => {
+    render(<ListingsBoard records={recs} today={T} asOf={T} />);
+    const chart = screen.getByTestId('monthly');
+    expect(chart.compareDocumentPosition(screen.getByTestId('avg-firstDay')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(chart).getAllByTestId(/^m-\d+$/)).toHaveLength(12);
+    expect(within(chart).getByTestId('m-3').textContent).toContain('1');
+    expect(within(chart).getByTestId('m-3').getAttribute('title')).toBe('3월 1곳 · 500억');
+    expect(within(chart).getByTestId('m-7').getAttribute('title')).toBe('7월 1곳 · 100억');
+    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    expect(within(screen.getByTestId('monthly')).getByTestId('m-3').getAttribute('title')).toBe('3월 0곳');
+  });
+});

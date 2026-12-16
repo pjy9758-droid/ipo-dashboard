@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { StackBar } from './StackBar';
 import { bandMix } from '@/lib/pricing';
-import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages } from '@/lib/listings';
+import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListings } from '@/lib/listings';
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
 import s from './listings.module.css';
@@ -72,6 +72,8 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </div>
       </div>
+
+      <MonthlyChart rows={rows} />
 
       <div className={s.avgs}>
         <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}>{pctTxt(avg.firstDay)}</b></div>
@@ -146,5 +148,28 @@ function BandGauge({ r }: { r: IpoRecord }) {
       <span className={s.steps} aria-hidden>{STEPS.map(x => <i key={x.pos} data-on={x.pos === pos ? pos : undefined} />)}</span>
       <em>{STEPS.find(x => x.pos === pos)!.label}</em>
     </span>
+  );
+}
+
+/** 월별 상장 건수 막대 (높이 = 건수), 아래 줄에 공모금액 */
+function MonthlyChart({ rows }: { rows: IpoRecord[] }) {
+  const months = monthlyListings(rows);
+  const max = Math.max(1, ...months.map(m => m.count));
+  const eokTxt = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
+  return (
+    <section className={s.monthly} data-testid="monthly" aria-label="월별 상장">
+      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 아래 숫자는 공모금액</small></div>
+      <div className={s.bars}>
+        {months.map(m => (
+          <div key={m.month} className={s.barCol} data-testid={`m-${m.month}`}
+            title={`${m.month}월 ${m.count}곳${m.count ? ` · ${eokTxt(m.amount)}` : ''}`}>
+            <b>{m.count || ''}</b>
+            <span className={s.bar} style={{ height: `${(m.count / max) * 100}%` }} />
+            <em>{m.month}월</em>
+            <small>{m.amount ? eokTxt(m.amount) : ''}</small>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

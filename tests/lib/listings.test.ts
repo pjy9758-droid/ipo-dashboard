@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { DEFAULT_COLUMNS, listedRows, COLUMNS, sortRows, averages } from '@/lib/listings';
+import { DEFAULT_COLUMNS, listedRows, COLUMNS, sortRows, averages, monthlyListings } from '@/lib/listings';
+import type { IpoRecord } from '@/lib/types';
 import { rec } from '../helpers/record';
 
 const L = (id: string, listing: string, extra: Parameters<typeof rec>[0] = {}) =>
@@ -80,5 +81,20 @@ describe('adjusted offer price in listings', () => {
     const r = rec({ id: 'tw', name: '티웨이', dates: { listing: '2018-08-01' }, offer: { finalPrice: 12_000, underwriters: [] }, prices: { adjOfferPrice: 30_782, firstDayClose: 29_757 } });
     const col = COLUMNS.find(c => c.key === 'firstDay')!;
     expect(col.value(r)).toBeCloseTo(29_757 / 30_782 - 1);
+  });
+});
+
+describe('monthlyListings', () => {
+  it('counts listings and sums offering amount per month, all 12 months', () => {
+    const rs = [
+      { dates: { listing: '2026-01-10' }, offer: { amountKrw: 1e10 } },
+      { dates: { listing: '2026-01-20' }, offer: { amountKrw: 2e10 } },
+      { dates: { listing: '2026-03-05' }, offer: {} },
+    ] as unknown as IpoRecord[];
+    const m = monthlyListings(rs);
+    expect(m).toHaveLength(12);
+    expect(m[0]).toEqual({ month: 1, count: 2, amount: 3e10 });
+    expect(m[1]).toEqual({ month: 2, count: 0, amount: 0 });
+    expect(m[2]).toEqual({ month: 3, count: 1, amount: 0 });
   });
 });
