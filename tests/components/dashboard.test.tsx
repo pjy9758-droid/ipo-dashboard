@@ -64,7 +64,9 @@ describe('Dashboard', () => {
     expect(head.textContent).toContain('희망 공모가');
     expect(head.textContent).not.toContain('공모가 대비');
     const row = screen.getByText('진행중회사').closest('a')!;
-    expect(row.querySelector('[data-testid="band"]')!.textContent).toContain('9,500~11,500');
+    const band = row.querySelector('[data-testid="band"]')!;   // 두 줄: 하단 / ~상단 (원이 혼자 다음 줄로 밀리지 않게)
+    expect(band.querySelector('b')!.textContent).toBe('9,500원');
+    expect(band.querySelector('span')!.textContent).toBe('~11,500원');
     expect(row.querySelector('[data-testid="return"]')).toBeNull();
     expect(row.textContent).not.toContain('밴드 9,500');   // 공모가 칸 아래에 같은 밴드를 다시 쓰지 않는다
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
@@ -202,34 +204,14 @@ describe('Dashboard', () => {
     expect(pill('승인사').querySelector('small')!.textContent).toBe('11.20'); // 날짜는 배지 아래 줄로 (칸 넘침 방지)
     expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
   });
-  it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
-    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
-      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
-    render(<Dashboard records={[...records, L('q1', '2026-11-02', 13000), L('q2', '2026-10-02', 12000), L('q3', '2026-10-05', 12000)]} meta={okMeta} today={TODAY} />);
-    const sec = screen.getByTestId('pricing');
-    const row = within(sec).getByTestId('q-2026 4Q');
-    expect(within(row).getAllByTestId('stack-caption')[0].textContent).toBe('상단 초과 1 · 상단 2');
-    expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('100% 이상 2 · 50~100% 1');   // 높은 쪽부터, 확정가 위치 막대와 같은 방향. 25,000 ÷ 13,000 = +92%
-    expect(row.textContent).toContain('800.0:1');
-  });
-  it('clicking a quarter row opens the list of its companies, linked to their pages', () => {
-    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
-      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
-    render(<Dashboard records={[...records, L('분기회사가', '2026-11-02', 13000), L('분기회사나', '2026-08-02', 12000)]} meta={okMeta} today={TODAY} />);
-    const sec = screen.getByTestId('pricing');
-    expect(within(sec).queryByTestId('q-list')).toBeNull();
-    const btn = within(within(sec).getByTestId('q-2026 4Q')).getByRole('button');
-    expect(btn.getAttribute('aria-expanded')).toBe('false');
-    fireEvent.click(btn);
-    expect(btn.getAttribute('aria-expanded')).toBe('true');
-    const list = within(sec).getByTestId('q-list');
-    const link = within(list).getByRole('link', { name: /분기회사가/ });
-    expect(link.getAttribute('href')).toMatch(/^\/company\/분기회사가\/?$/);
-    expect(list.textContent).toContain('상단 초과');
-    expect(list.textContent).toContain('+92.3%');
-    expect(within(list).queryByText('분기회사나')).toBeNull();
-    fireEvent.click(btn);
-    expect(within(sec).queryByTestId('q-list')).toBeNull();
+  it('home layout: week schedule on top, full-width list, news below; quarterly pricing moved to 통계', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} news={[{ title: '공모주 뉴스', url: 'https://e.com/1', source: '연합뉴스', published: '2026-12-15T00:00:00Z' }]} />);
+    expect(screen.queryByTestId('pricing')).toBeNull();
+    const week = screen.getByTestId('week'), list = screen.getByTestId('company-list'), news = screen.getByTestId('news');
+    expect(week.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.compareDocumentPosition(news) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.closest('aside')).toBeNull();
+    expect(week.closest('aside')).toBeNull();
   });
   it('list shows co-lead managers too (공동주관)', () => {
     const more = [...records, rec({ id: 'g', name: '공동주관사', dates: { preReviewFiled: '2026-11-02' }, offer: { underwriters: ['미래에셋증권 주식회사', '삼성증권(주)'] } })];

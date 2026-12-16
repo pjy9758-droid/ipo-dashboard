@@ -1,10 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { quarterlyPricing } from '@/lib/pricing';
 import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
-import { StackBar, StackLegend } from './StackBar';
 import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
@@ -90,18 +88,15 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
           </p>
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
+        <WeekSchedule rows={live} today={today} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
-          <div>
-            <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} /></div>
-            <Pricing rows={live} today={today} />
-            <Trend rows={rows} today={today} />
-          </div>
-          <aside>
-            <WeekSchedule rows={live} today={today} />
+          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} /></div>
+          <Trend rows={rows} today={today} />
+          <div className={s.bottom}>
             <News items={news} />
             <Facts rows={rows} filter={filter} today={today} />
-          </aside>
+          </div>
         </section>
       </div>
     </>
@@ -264,8 +259,8 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{r.dates.preReviewFiled ? `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일` : ' '}</span></div>
                   : tab === 'now'
-                  ? <div className={`${s.col} ${s.wide}`} data-testid="band"><b className={s.bandTxt}>{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
-                      ? `${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : DASH}</b><span>{r.offer.priceBandLow != null ? '원' : ' '}</span></div>
+                  ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
+                      ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} />}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>{STAGE_LABEL[st]}{when && <small>{when.trim()}</small>}</span>
               </Link>
@@ -279,63 +274,6 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
 }
 
 /** 분기별 확정공모가 위치와 첫날 수익률 (참고 화면 02 방식) */
-function Pricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
-  const qs = quarterlyPricing(rows, today, 8);
-  const [open, setOpen] = useState<string | null>(null);
-  if (!qs.length) return null;
-  return (
-    <section className={s.pricing} data-testid="pricing">
-      <h3>확정 공모가와 첫날 수익률</h3>
-      <p>최근 8개 분기 · 상장일 기준 · 스팩 제외 · 선택한 시장·유형 기준</p>
-      <div className={s.pLegend}>
-        <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
-        <StackLegend items={[{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }]} />
-      </div>
-      <div className={s.pHead}><span>분기</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중앙값</span><span>첫날 종가 수익률</span></div>
-      {qs.map(q => (
-        <div key={q.quarter} data-testid={`q-${q.quarter}`}>
-        <div className={`${s.pRow} ${open === q.quarter ? s.pOpen : ''}`}>
-          <button type="button" className={s.pBtn} aria-expanded={open === q.quarter} onClick={() => setOpen(open === q.quarter ? null : q.quarter)}>
-            <b>{q.quarter}</b><i aria-hidden className={s.chev} />
-          </button>
-          <span className={s.r}><b>{q.listed}건</b></span>
-          <StackBar parts={[
-            { label: '상단 초과', value: q.band.above, tone: 'up2' }, { label: '상단', value: q.band.top, tone: 'up1' },
-            { label: '밴드 내', value: q.band.within, tone: 'mid' }, { label: '하단', value: q.band.bottom, tone: 'down1' },
-            { label: '하단 미만', value: q.band.below, tone: 'down2' }]} />
-          <span className={s.r}><b>{fmtComp(q.medianComp)}</b><small>{q.compCount}건</small></span>
-          <StackBar parts={[
-            { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }, { label: '50~100%', value: q.firstDay.to100, tone: 'up1' },
-            { label: '0~50%', value: q.firstDay.to50, tone: 'up0' }, { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }]} />
-        </div>
-        {open === q.quarter && <QuarterList records={q.records} />}
-        </div>
-      ))}
-    </section>
-  );
-}
-
-/** 분기를 펼쳤을 때의 회사 목록 */
-function QuarterList({ records }: { records: IpoRecord[] }) {
-  return (
-    <ul className={s.qList} data-testid="q-list">
-      {records.map(r => {
-        const p = r.offer.finalPrice, fd = returnOf(r, r.prices.firstDayClose);
-        return (
-          <li key={r.id}>
-            <Link href={`/company/${r.id}/`} className={s.qItem}>
-              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 · {[MARKET_LABEL[r.market], trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
-              <span className={s.r}>{p != null ? fmtWon(p) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
-              <span className={s.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
-              <span className={`${s.r} ${fd == null ? '' : fd > 0 ? s.up : fd < 0 ? s.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const months: string[] = [];
   for (let i = 11; i >= 0; i--) {
@@ -368,7 +306,7 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const days = weekSchedule(rows, today);
   return (
-    <div data-testid="week">
+    <div data-testid="week" className={s.weekTop}>
       <h3 className={s.asideTitle}>이번 주 일정</h3>
       <div className={s.sched}>
         {days.map(d => (

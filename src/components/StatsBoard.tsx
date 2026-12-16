@@ -4,6 +4,7 @@ import type { IpoRecord, ListingTrack } from '@/lib/types';
 import { yearlyStats, trackStats, pricingByPeriod, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
+import { QuarterPricing } from './QuarterPricing';
 import s from './stats.module.css';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
@@ -93,6 +94,8 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
           </tbody>
         </table>
       </section>
+
+      <section className={s.sec}><QuarterPricing rows={records} today={today} /></section>
 
       <section className={s.sec} data-testid="after">
         <h2>상장 후 성과 <small>일반 상장 기준, 확정공모가 대비 평균 수익률</small></h2>

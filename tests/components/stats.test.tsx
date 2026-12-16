@@ -65,6 +65,39 @@ describe('pricing by period', () => {
   });
 });
 
+describe('quarterly pricing (moved from home)', () => {
+  const TODAY = '2026-12-15';
+  it('quarterly pricing section shows the final price position as a stacked bar with a caption', () => {
+    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
+      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
+    render(<StatsBoard records={[L('q1', '2026-11-02', 13000), L('q2', '2026-10-02', 12000), L('q3', '2026-10-05', 12000)]} today={TODAY} asOf={TODAY} />);
+    const sec = screen.getByTestId('quarters');
+    const row = within(sec).getByTestId('q-2026 4Q');
+    expect(within(row).getAllByTestId('stack-caption')[0].textContent).toBe('상단 초과 1 · 상단 2');
+    expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('100% 이상 2 · 50~100% 1');   // 높은 쪽부터, 확정가 위치 막대와 같은 방향. 25,000 ÷ 13,000 = +92%
+    expect(row.textContent).toContain('800.0:1');
+  });
+  it('clicking a quarter row opens the list of its companies, linked to their pages', () => {
+    const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2026-01-01', registrationFiled: '2026-06-01', listing },
+      offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
+    render(<StatsBoard records={[L('분기회사가', '2026-11-02', 13000), L('분기회사나', '2026-08-02', 12000)]} today={TODAY} asOf={TODAY} />);
+    const sec = screen.getByTestId('quarters');
+    expect(within(sec).queryByTestId('q-list')).toBeNull();
+    const btn = within(within(sec).getByTestId('q-2026 4Q')).getByRole('button');
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(btn);
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+    const list = within(sec).getByTestId('q-list');
+    const link = within(list).getByRole('link', { name: /분기회사가/ });
+    expect(link.getAttribute('href')).toMatch(/^\/company\/분기회사가\/?$/);
+    expect(list.textContent).toContain('상단 초과');
+    expect(list.textContent).toContain('+92.3%');
+    expect(within(list).queryByText('분기회사나')).toBeNull();
+    fireEvent.click(btn);
+    expect(within(sec).queryByTestId('q-list')).toBeNull();
+  });
+});
+
 describe('track filter', () => {
   it('filters every section to one listing track', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
