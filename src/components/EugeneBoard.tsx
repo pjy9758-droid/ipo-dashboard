@@ -3,10 +3,11 @@ import { daysBetween } from '@/lib/dates';
 import s from './eugene.module.css';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
-/** 평가손익: 1억 이상은 억(소수 1자리), 그 아래는 만원 */
+/** 평가손익은 억 단위로 통일. 1억 이상은 소수 1자리, 그 아래는 2자리, 0.01억 미만은 3자리 */
 const krwShort = (x: number) => {
-  const a = Math.abs(x), sign = x >= 0 ? '+' : '-';
-  return a >= 1e8 ? `${sign}${(a / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억` : `${sign}${Math.round(a / 1e4).toLocaleString('ko-KR')}만원`;
+  const a = Math.abs(x) / 1e8, sign = x >= 0 ? '+' : '-';
+  const digits = a >= 1 ? 1 : a >= 0.01 ? 2 : 3;
+  return `${sign}${a.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits })}억`;
 };
 const won = (x?: number) => (x === undefined ? '–' : `${(x / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`);
 
