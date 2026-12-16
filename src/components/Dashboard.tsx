@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { StackBar } from './StackBar';
+import { MarketTag } from './MarketTag';
 import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
 import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
@@ -256,7 +257,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
             <li key={r.id} data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b title={r.name}>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></div>
+                <div className={s.nm}><b title={r.name}>{r.name}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}</span></div>
                 <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : '증권신고서 제출 후 확인'}><em>{trackLabel(r) ?? DASH}</em></div>
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>

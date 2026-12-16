@@ -5,6 +5,7 @@ import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
+import { MarketTag } from './MarketTag';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
 const shares = (x?: number) => (x != null ? `${x.toLocaleString('ko-KR')}주` : DASH);
@@ -42,7 +43,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
-  const sub = [MARKET_LABEL[r.market], trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
+  const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
   const split = r.offer.shares && r.offer.secondaryShares != null ? (() => {
@@ -57,7 +58,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
           <h1>{r.name}</h1>
-          <p>{sub}</p>
+          <p><MarketTag market={r.market} /> {sub}</p>
         </header>
 
         <section className={s.timeline}>

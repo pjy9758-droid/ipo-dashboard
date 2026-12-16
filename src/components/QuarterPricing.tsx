@@ -7,6 +7,7 @@ import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, bandPosition, returnOf } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import s from './dashboard.module.css';
+import { MarketTag } from './MarketTag';
 
 type Unit = 'year' | 'quarter' | 'month';
 const UNITS: [Unit, string][] = [['year', '연도별'], ['quarter', '분기별'], ['month', '월별']];
@@ -71,7 +72,7 @@ function QuarterList({ records }: { records: IpoRecord[] }) {
         return (
           <li key={r.id}>
             <Link href={`/company/${r.id}/`} className={s.qItem}>
-              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 · {[MARKET_LABEL[r.market], trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
+              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
               <span className={s.r}>{p != null ? fmtWon(p) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
               <span className={s.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
               <span className={`${s.r} ${fd == null ? '' : fd > 0 ? s.up : fd < 0 ? s.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>

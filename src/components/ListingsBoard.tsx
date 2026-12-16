@@ -1,4 +1,5 @@
 'use client';
+import { MarketTag } from './MarketTag';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
@@ -118,7 +119,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
                   <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link></td>
                   {shown.map(c => {
                     const v = fmt(c.key).value(r);
-                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.format(r)}</td>;
+                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.key === 'market' ? <MarketTag market={r.market} /> : c.format(r)}</td>;
                   })}
                 </tr>
               ))}

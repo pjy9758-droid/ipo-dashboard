@@ -1,0 +1,4 @@
+.tag { display: inline-block; font-size: 11.5px; font-weight: 700; line-height: 1; padding: 3px 6px; border-radius: 5px; letter-spacing: -.01em; white-space: nowrap; vertical-align: 1px; }
+.KOSPI { color: #3d47c9; background: #ecedfc; }
+.KOSDAQ { color: #08806f; background: #e3f5f1; }
+.KONEX { color: var(--g600); background: var(--g100); }
