@@ -58,4 +58,4 @@
 - "유진 물량" → **주관사 물량** (/holdings/, data/holdings.json): 최근 2년 일반 상장 전체, 주관사별 행(broker 칸), 주관사 선택 필터.
   - 문서 캐시: raw.json `holdingsDocs` (발행조건확정 접수번호별). 신주인수권은 대표주관사 몫으로 보고, 공동주관이면 비고에 적음.
 - 주관사·리그테이블: 고정 강조(HOME_BROKER) 삭제 → "강조할 증권사" 선택 (기본: 강조 안 함, 제목은 1위 증권사).
-- 도메인 eugeneipo.com 구매됨. 준법감시 확인 전까지 연결 보류. 연결하면 update.yml 이 configure-pages 의 base_path 로 자동 빌드.
+- 도메인: ipoipoipo.com 으로 연결 예정 (eugeneipo.com 은 쓰지 않음, 자동 갱신 끄기). 연결하면 update.yml 이 configure-pages 의 base_path 로 자동 빌드.

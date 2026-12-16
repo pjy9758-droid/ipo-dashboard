@@ -58,7 +58,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx vitest run
-      # 사이트 주소의 하위 경로: 개인 도메인(eugeneipo.com)이 연결되면 '', 아니면 '/ipo-dashboard'
+      # 사이트 주소의 하위 경로: 개인 도메인(ipoipoipo.com)이 연결되면 '', 아니면 '/ipo-dashboard'
       - id: pagecfg
         uses: actions/configure-pages@v5
       - run: npx next build
