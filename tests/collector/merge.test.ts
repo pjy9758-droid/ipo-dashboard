@@ -79,6 +79,14 @@ describe('mergeSources', () => {
     expect(r.offer.valuation).toEqual({ model: 'PER', multiple: 20.5, perShare: 30000, discount: [20, 35] });
   });
 
+  it('drops a value per share the price band makes impossible (discount over 80%)', () => {
+    const base = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: ['미래'], priceBandLow: 24_000, priceBandHigh: 29_000 };
+    const run = (perShare: number) => mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [off('가나다', '2026-11-20')],
+      dart: [{ ...base, valuation: { model: 'PER', multiple: 20, perShare, discount: [20, 35] } } as DartOffering] }).records[0].offer.valuation;
+    expect(run(417_843)).toEqual({ model: 'PER', multiple: 20, discount: [20, 35] });         // 상단 29,000원이 평가액의 7%: 잘못 읽은 숫자
+    expect(run(40_000)).toMatchObject({ perShare: 40_000 });                                    // 상단이 평가액의 72.5%: 그대로
+  });
+
   it('the actual listing date from the price list replaces the planned one from the offering', () => {
     const { records } = mergeSources({ ...empty,
       offerings: [off('넥스트바이오메디컬', '2024-05-01', { listing: '2024-07-19' })],

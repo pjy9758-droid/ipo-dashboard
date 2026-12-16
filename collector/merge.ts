@@ -89,7 +89,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     if (!r.offer.underwriters.length) r.offer.underwriters = d.underwriters;
     const set = <T extends object>(o: T, k: keyof T, v: unknown) => { if (v !== undefined) (o as Record<keyof T, unknown>)[k] = v; };
     set(r.offer, 'faceValue', d.faceValue); set(r.offer, 'secondaryShares', d.secondaryShares); set(r.offer, 'syndicate', d.syndicate);
-    set(r.offer, 'allotment', d.allotment); set(r.offer, 'depositRate', d.depositRate); set(r.offer, 'valuation', d.valuation);
+    set(r.offer, 'allotment', d.allotment); set(r.offer, 'depositRate', d.depositRate); set(r.offer, 'valuation', saneValuation(d.valuation, r.offer.priceBandHigh));
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;
     if (d.track) r.track = d.track;
@@ -122,4 +122,11 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
 
   for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);
   return { records, unmatched };
+}
+
+/** 희망공모가 상단이 주당 평가가액의 20%도 안 되면(할인율 80% 초과) 다른 숫자를 잘못 읽은 것으로 보고 주당 평가가액을 버린다 */
+function saneValuation(v: DartOffering['valuation'], bandHigh?: number): DartOffering['valuation'] {
+  if (!v?.perShare || !bandHigh || bandHigh / v.perShare >= 0.2) return v;
+  const { perShare: _drop, ...rest } = v;
+  return rest;
 }
