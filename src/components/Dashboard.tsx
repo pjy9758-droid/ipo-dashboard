@@ -256,7 +256,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망 공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -390,7 +390,7 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
 }
 
 const won = (x: number) => `${x.toLocaleString('ko-KR')}원`;
-/** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망 밴드) · 경쟁률(청약은 기관, 상장은 일반청약) · 대표주관 */
+/** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망공모가) · 경쟁률(청약은 기관, 상장은 일반청약) · 대표주관 */
 function eventInfo(r: IpoRecord, kind: string): string {
   const o = r.offer, price = o.finalPrice != null ? `공모가 ${won(o.finalPrice)}`
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';

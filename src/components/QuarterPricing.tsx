@@ -22,7 +22,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
   const years = Array.from({ length: thisYear - 2015 }, (_, i) => thisYear - i);
   return (
     <section className={s.pricing} data-testid="quarters">
-      <h3>확정 공모가와 첫날 수익률</h3>
+      <h3>확정공모가와 첫날 수익률</h3>
       <p>상장일 기준 · 스팩 제외 · 줄을 누르면 회사 목록</p>
       <div className={s.pUnits}>
         {UNITS.map(([u, label]) => (

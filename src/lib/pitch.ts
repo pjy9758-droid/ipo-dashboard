@@ -1,5 +1,5 @@
 import type { IpoRecord, Market } from './types';
-import { offerBase, returnOf } from './format';
+import { canonModel, offerBase, returnOf } from './format';
 import { leadBrokers } from './brokers';
 import { aboveBandRatio, medianInstitutionalCompetition } from './stats';
 
@@ -47,10 +47,10 @@ export function dealSummary(rows: IpoRecord[]): DealSummary {
 
 export interface ModelStat { model: string; count: number; medianMultiple: number | null; medianDiscount: number | null }
 
-/** 평가모형(PER, EV/EBITDA …)별 건수와 배수·할인율 가운데 값 */
+/** 밸류에이션 방법(PER, EV/EBITDA …)별 건수와 배수·할인율 가운데 값 */
 export function modelStats(rows: IpoRecord[]): ModelStat[] {
   const g = new Map<string, IpoRecord[]>();
-  for (const r of rows) { const m = r.offer.valuation?.model.replace(/\s*\(.*?\)\s*/g, '').trim(); if (m) g.set(m, [...(g.get(m) ?? []), r]); }
+  for (const r of rows) { const m = r.offer.valuation && canonModel(r.offer.valuation.model); if (m) g.set(m, [...(g.get(m) ?? []), r]); }
   return [...g].map(([model, rs]) => ({
     model, count: rs.length,
     medianMultiple: median(def(rs.map(r => r.offer.valuation?.multiple))),

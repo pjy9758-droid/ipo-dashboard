@@ -38,7 +38,7 @@ export function fmtMil(x: number | undefined): string {
   return `${n0.format(Math.round(x / 100))}억`;
 }
 
-/** 확정공모가의 희망밴드 안 위치 */
+/** 희망공모가 범위 안 확정공모가 위치 */
 export function bandPosition(r: IpoRecord): string | undefined {
   const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer;
   if (p == null || lo == null || hi == null) return undefined;
@@ -57,12 +57,15 @@ export const returnOf = (r: IpoRecord, px?: number): number | undefined => {
   return b && px ? px / b - 1 : undefined;
 };
 
+/** 밸류에이션 방법 이름 하나로: 'PER(주가수익비율)' → 'PER', 'EV / EBITDA' → 'EV/EBITDA' */
+export const canonModel = (m: string) => m.replace(/\s*\(.*?\)\s*/g, '').replace(/\s*\/\s*/g, '/').trim();
+
 /** 공모가 산정 요약표 한 칸: 'EV/EBITDA 17.9배' / '할인 18.0~32.4%' / 마우스 설명 */
 export function valuationText(v?: import('./types').Valuation): { main: string; sub: string; title: string } | undefined {
   if (!v) return undefined;
   const d = v.discount ? `${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : '';
   return {
-    main: `${v.model}${v.multiple != null ? ` ${v.multiple.toFixed(1)}배` : ''}`,
+    main: `${canonModel(v.model)}${v.multiple != null ? ` ${v.multiple.toFixed(1)}배` : ''}`,
     sub: d ? `할인 ${d}` : '',
     title: [v.model, v.basis, v.multiple != null && `유사기업 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`, d && `할인율 ${d}`]
       .filter(Boolean).join(' · '),

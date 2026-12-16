@@ -69,7 +69,7 @@ describe('quarterly pricing (moved from home)', () => {
     expect(within(row).getAllByTestId('stack-caption')[1].textContent).toBe('100% 이상 2 · 50~100% 1');   // 높은 쪽부터, 확정가 위치 막대와 같은 방향. 25,000 ÷ 13,000 = +92%
     expect(row.textContent).toContain('800.0:1');
   });
-  it('확정 공모가와 첫날 수익률 switches between years, quarters and months', () => {
+  it('확정공모가와 첫날 수익률 switches between years, quarters and months', () => {
     const L = (id: string, listing: string, p: number) => rec({ id, name: id, dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-06-01', listing },
       offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800 }, prices: { firstDayClose: 25000 } });
     render(<StatsBoard records={[L('q1', '2026-11-02', 13000), L('q2', '2026-10-02', 12000), L('q3', '2025-10-05', 12000)]} today={TODAY} asOf={TODAY} />);

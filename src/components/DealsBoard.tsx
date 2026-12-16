@@ -18,7 +18,7 @@ const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v)) ? undefin
 const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
-/** 유사 딜 비교: 조건에 맞는 과거 딜, 평가모형별 배수·할인율, 증권사 비교 */
+/** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
 export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
@@ -49,7 +49,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
     <main className={s.wrap}>
       <header className={s.head}>
         <h1>조건에 맞는 딜 {sum.count}건{sum.medianDiscount != null ? `, 할인율 가운데 ${sum.medianDiscount.toFixed(1)}%` : ''}</h1>
-        <p className={s.sub}>일반 상장만 · 상장일 기준 · {asOf} 수집. 평가모형·배수·할인율은 증권신고서 공모가 산정 요약표</p>
+        <p className={s.sub}>일반 상장만 · 상장일 기준 · {asOf} 수집. 밸류에이션 방법·배수·할인율은 증권신고서 공모가 산정 요약표</p>
       </header>
       <PcNote />
 
@@ -83,10 +83,10 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
 
       <div className={d.two}>
         <section data-testid="models">
-          <h2 className={d.h2}>평가모형별 배수·할인율 <small>가운데 값</small></h2>
+          <h2 className={d.h2}>밸류에이션 방법별 배수·할인율 <small>가운데 값</small></h2>
           {models.length === 0 ? <p className={s.note}>공모가 산정 요약표를 읽은 딜이 없습니다. 수집이 끝나면 채워집니다.</p> : (
             <table className={s.table}>
-              <thead><tr><th>평가모형</th><th className={s.r}>건수</th><th className={s.r}>유사기업 배수</th><th className={s.r}>할인율</th></tr></thead>
+              <thead><tr><th>밸류에이션 방법</th><th className={s.r}>건수</th><th className={s.r}>배수</th><th className={s.r}>할인율</th></tr></thead>
               <tbody>{models.map(m => (
                 <tr key={m.model} data-testid={`m-${m.model}`}>
                   <td>{m.model}</td><td className={s.r}>{m.count}건</td>
@@ -127,7 +127,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         <div className={s.scroll} data-testid="deals">
           <table className={s.table}>
             <thead><tr>
-              <th>회사</th><th>상장일</th><th>업종</th><th className={s.r}>공모금액</th><th className={s.r}>공모가</th><th>밸류에이션</th><th>밴드</th>
+              <th>회사</th><th>상장일</th><th>업종</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
               <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {

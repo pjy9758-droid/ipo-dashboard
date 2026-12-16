@@ -11,3 +11,12 @@ describe('trackLabel', () => {
     expect(trackLabel(rec({}))).toBeUndefined();
   });
 });
+
+describe('valuation method names', () => {
+  it('drops the parenthetical note so one method has one name', async () => {
+    const { valuationText, canonModel } = await import('@/lib/format');
+    expect(canonModel('PER(주가수익비율)')).toBe('PER');
+    expect(canonModel(' EV / EBITDA ')).toBe('EV/EBITDA');
+    expect(valuationText({ model: 'PER(주가수익비율)', multiple: 12.34 })!.main).toBe('PER 12.3배');
+  });
+});

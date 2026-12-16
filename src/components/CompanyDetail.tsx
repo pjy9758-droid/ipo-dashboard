@@ -99,8 +99,8 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
               <dt>총 공모 주식 수</dt><dd>{shares(r.offer.shares)}</dd>
               <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
               <dt>상장 공모</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
-              <dt>희망 공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : DASH}</dd>
-              <dt>확정 공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
+              <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : DASH}</dd>
+              <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
               <dt>공모 금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : DASH}</dd>
               <dt>주간사</dt><dd>{r.offer.underwriters.join(', ') || DASH}</dd>
             </dl>
@@ -132,9 +132,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
           <section>
             <h2>수요예측 · 청약 결과</h2>
             <dl className={s.dl}>
-              <dt>기관 경쟁률</dt><dd data-testid="competition">{fmtComp(r.results.institutionalCompetition)}</dd>
-              <dt>의무보유 확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
-              <dt>일반 청약 경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd>
+              <dt>기관경쟁률</dt><dd data-testid="competition">{fmtComp(r.results.institutionalCompetition)}</dd>
+              <dt>확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
+              <dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd>
             </dl>
             <h2 className={s.h2gap}>상장 후 주가 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
             <dl className={s.dl}>

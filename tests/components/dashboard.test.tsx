@@ -61,7 +61,7 @@ describe('Dashboard', () => {
       offer: { priceBandLow: 9500, priceBandHigh: 11500 } });
     render(<Dashboard records={[...records, live]} meta={okMeta} today={TODAY} />);
     const head = document.querySelector('[class*=listhead]')!;
-    expect(head.textContent).toContain('희망 공모가');
+    expect(head.textContent).toContain('희망공모가');
     expect(head.textContent).not.toContain('공모가 대비');
     const row = screen.getByText('진행중회사').closest('a')!;
     const band = row.querySelector('[data-testid="band"]')!;   // 두 줄: 하단 / ~상단 (원이 혼자 다음 줄로 밀리지 않게)
@@ -315,7 +315,7 @@ describe('Dashboard', () => {
     expect(today.textContent).toContain('15');
     expect(today.textContent).toContain('오늘');
     const info = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.textContent;
-    expect(info('오늘상장')).toBe('코스닥 · 공모가 12,000원 · 일반 1,234.5:1 · 미래');   // 상장은 일반청약 경쟁률, 청약은 기관경쟁률
+    expect(info('오늘상장')).toBe('코스닥 · 공모가 12,000원 · 일반 1,234.5:1 · 미래');   // 상장은 일반경쟁률, 청약은 기관경쟁률
     expect(info('내일청약')).toBe('코스피 · 희망 9,500~11,500원 · 한투');
   });
   it('shows the latest IPO news linking out', () => {

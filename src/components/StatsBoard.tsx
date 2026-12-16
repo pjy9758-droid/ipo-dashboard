@@ -51,7 +51,7 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       </section>
 
       <section className={s.sec} data-testid="pricing">
-        <h2>수요예측 성과 <small>일반 상장 기준, 확정공모가의 희망밴드 안 위치</small></h2>
+        <h2>수요예측 성과 <small>일반 상장 기준, 희망공모가 범위 안 확정공모가 위치</small></h2>
         <div className={s.filter} role="group" aria-label="기간 단위">
           {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
             <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>

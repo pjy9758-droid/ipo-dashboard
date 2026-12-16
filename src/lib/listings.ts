@@ -45,7 +45,7 @@ export const COLUMNS: Column[] = [
   num('amount', '공모금액', r => r.offer.amountKrw, eok),
   num('institutional', '기관경쟁률', r => r.results.institutionalCompetition, fmtComp),
   num('lockup', '확약 비율', r => r.results.lockupRatio, x => fmtPct(x, 2)),
-  num('retail', '일반청약 경쟁률', r => r.results.retailCompetition, fmtComp),
+  num('retail', '일반경쟁률', r => r.results.retailCompetition, fmtComp),
   num('firstDay', '첫날 수익률', r => ret(r, r.prices.firstDayClose), fmtSignedPct, 'signed'),
   num('month1', '1개월 수익률', r => ret(r, r.prices.month1), fmtSignedPct, 'signed'),
   num('current', '현재 수익률', r => ret(r, r.prices.latest), fmtSignedPct, 'signed'),
