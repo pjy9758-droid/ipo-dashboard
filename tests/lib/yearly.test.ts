@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { yearlyStats, trackStats } from '@/lib/yearly';
+import { yearlyStats, trackStats, pricingByPeriod } from '@/lib/yearly';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-15';
@@ -93,5 +93,33 @@ describe('trackStats', () => {
     expect(tech.n).toBe(2);
     expect(tech.avgFirstDay).toBeCloseTo(0);
     expect(tech.belowOfferFirstDay).toBe(1);
+  });
+});
+
+describe('pricingByPeriod', () => {
+  const rs = [
+    L('a', '2026-01-10', { results: { institutionalCompetition: 900 } }),
+    L('b', '2026-02-10', { results: { institutionalCompetition: 100 }, offer: { finalPrice: 8_000 } }),
+    L('c', '2026-05-03', { results: { institutionalCompetition: 300 } }),
+    L('d', '2025-12-01'),
+  ];
+  it('quarters of one year, Q1 first, empty quarters kept', () => {
+    const q = pricingByPeriod(rs, T, 'quarter', 2026);
+    expect(q.map(x => x.label)).toEqual(['1분기', '2분기', '3분기', '4분기']);
+    expect(q[0].general).toBe(2);
+    expect(q[0].medianInst).toBe(500);
+    expect(q[0].band).toMatchObject({ top: 1, bottom: 1 });
+    expect(q[2].general).toBe(0);
+  });
+  it('months of one year stop at the current month', () => {
+    const m = pricingByPeriod(rs, T, 'month', 2026);
+    expect(m).toHaveLength(12);
+    expect(m[4]).toMatchObject({ label: '5월', general: 1 });
+    expect(pricingByPeriod(rs, '2026-03-20', 'month', 2026)).toHaveLength(3);
+  });
+  it('years mode lists every year newest first', () => {
+    const y = pricingByPeriod(rs, T, 'year');
+    expect(y[0]).toMatchObject({ label: '2026', general: 3 });
+    expect(y[1]).toMatchObject({ label: '2025', general: 1 });
   });
 });

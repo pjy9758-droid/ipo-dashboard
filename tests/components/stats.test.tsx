@@ -50,6 +50,21 @@ describe('StatsBoard', () => {
   });
 });
 
+describe('pricing by period', () => {
+  it('switches 수요예측 성과 to quarters or months of a chosen year', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const sec = screen.getByTestId('pricing');
+    fireEvent.click(within(sec).getByRole('button', { name: '분기별' }));
+    expect(within(sec).getByTestId('p-2026Q1').textContent).toContain('1분기');
+    expect(within(sec).getByTestId('p-2026Q1').textContent).toContain('900.0:1');   // a 3.1 상장
+    expect(within(sec).getByTestId('p-2026Q2').textContent).toContain('100.0:1');   // b 5.1 상장
+    fireEvent.change(within(sec).getByLabelText('연도'), { target: { value: '2025' } });
+    expect(within(sec).getByTestId('p-2025Q2')).toBeTruthy();
+    fireEvent.click(within(sec).getByRole('button', { name: '월별' }));
+    expect(within(sec).getAllByTestId(/^p-2025-/)).toHaveLength(12);
+  });
+});
+
 describe('track filter', () => {
   it('filters every section to one listing track', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);

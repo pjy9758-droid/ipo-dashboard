@@ -65,3 +65,29 @@ export function trackStats(records: IpoRecord[], today: string): TrackStats[] {
       belowOfferFirstDay: fd.filter(x => x < 0).length, medianInst: medianInstitutionalCompetition(rs) };
   }).filter(t => t.n > 0);
 }
+
+export type PeriodUnit = 'year' | 'quarter' | 'month';
+export interface PeriodPricing { key: string; label: string; general: number; band: BandMix; medianInst: number | null; avgLockup: number | null; avgFirstDay: number | null }
+
+/** 수요예측 성과(일반 상장, 오늘까지 상장한 회사)를 연도별, 또는 한 해의 분기별·월별로 */
+export function pricingByPeriod(records: IpoRecord[], today: string, unit: PeriodUnit, year = Number(today.slice(0, 4))): PeriodPricing[] {
+  const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today);
+  const row = (key: string, label: string, rs: IpoRecord[]): PeriodPricing => ({
+    key, label, general: rs.length, band: bandMix(rs), medianInst: medianInstitutionalCompetition(rs),
+    avgLockup: mean(nums(rs.map(r => r.results.lockupRatio))),
+    avgFirstDay: mean(nums(rs.map(r => ret(r, r.prices.firstDayClose))).filter(plausibleFirstDay)),
+  });
+  if (unit === 'year') {
+    const out: PeriodPricing[] = [];
+    for (let y = Number(today.slice(0, 4)); y >= FIRST_YEAR; y--) out.push(row(String(y), String(y), gen.filter(r => r.dates.listing!.startsWith(String(y)))));
+    return out;
+  }
+  const inYear = gen.filter(r => r.dates.listing!.startsWith(String(year)));
+  const lastMonth = String(year) === today.slice(0, 4) ? Number(today.slice(5, 7)) : 12;
+  const month = (r: IpoRecord) => Number(r.dates.listing!.slice(5, 7));
+  if (unit === 'quarter')
+    return [1, 2, 3, 4].filter(q => (q - 1) * 3 + 1 <= lastMonth)
+      .map(q => row(`${year}Q${q}`, `${q}분기`, inYear.filter(r => Math.ceil(month(r) / 3) === q)));
+  return Array.from({ length: lastMonth }, (_, i) => i + 1)
+    .map(m => row(`${year}-${String(m).padStart(2, '0')}`, `${m}월`, inYear.filter(r => month(r) === m)));
+}

@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { IpoRecord, ListingTrack } from '@/lib/types';
-import { yearlyStats, trackStats, TRACK_ORDER, type YearStats } from '@/lib/yearly';
+import { yearlyStats, trackStats, pricingByPeriod, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import s from './stats.module.css';
@@ -13,7 +13,6 @@ const mixText = (y: YearStats) => {
   if (y.trackMix.unknown) parts.push(`미확인 ${y.trackMix.unknown}`);
   return parts.join(' · ') || ' ';
 };
-const bandN = (y: YearStats) => y.band.above + y.band.top + y.band.within + y.band.bottom + y.band.below;
 
 /** 2016년 이후 연도별 IPO 시장 통계 */
 export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
@@ -22,6 +21,9 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
   const records = useMemo(() => (track === 'all' ? all : all.filter(r => (r.track ?? r.trackHint) === track)), [all, track]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const tracks = useMemo(() => trackStats(all, today), [all, today]);
+  const [unit, setUnit] = useState<PeriodUnit>('year');
+  const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
+  const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
   const maxListed = Math.max(1, ...years.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
   const first = years.at(-1)!.year, last = years[0].year;
@@ -60,13 +62,23 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
 
       <section className={s.sec} data-testid="pricing">
         <h2>수요예측 성과 <small>일반 상장 기준, 확정공모가의 희망밴드 안 위치</small></h2>
+        <div className={s.filter} role="group" aria-label="기간 단위">
+          {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
+            <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>
+          ))}
+          {unit !== 'year' && (
+            <select className={s.sel} aria-label="연도" value={pYear} onChange={e => setPYear(Number(e.target.value))}>
+              {years.map(y => <option key={y.year} value={y.year}>{y.year}년</option>)}
+            </select>
+          )}
+        </div>
         <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
         <table className={s.table}>
-          <thead><tr><th>연도</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중앙값</th><th className={s.r}>확약 비율 평균</th></tr></thead>
+          <thead><tr><th>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중앙값</th><th className={s.r}>확약 비율 평균</th><th className={s.r}>첫날 평균</th></tr></thead>
           <tbody>
-            {years.map(y => { const n = bandN(y); return (
-              <tr key={y.year} data-testid={`y-${y.year}`}>
-                <td className={s.yr}>{y.year}</td>
+            {periods.map(y => { const n = y.band.above + y.band.top + y.band.within + y.band.bottom + y.band.below; return (
+              <tr key={y.key} data-testid={unit === 'year' ? `y-${y.key}` : `p-${y.key}`}>
+                <td className={s.yr}>{y.label}</td>
                 <td className={s.r}>{y.general || DASH}</td>
                 <td className={s.wideCol}>{n ? <StackBar parts={[
                   { label: '상단 초과', value: y.band.above, tone: 'up2' }, { label: '상단', value: y.band.top, tone: 'up1' },
@@ -75,6 +87,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
                 <td className={s.r}><b>{n ? `상단 이상 ${Math.round(((y.band.above + y.band.top) / n) * 100)}%` : DASH}</b></td>
                 <td className={s.r}>{fmtComp(y.medianInst)}</td>
                 <td className={s.r}>{fmtPct(y.avgLockup, 1)}</td>
+                <td className={s.r}>{signed(y.avgFirstDay)}</td>
               </tr>
             ); })}
           </tbody>
