@@ -17559,58 +17559,6 @@
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221123000115"
   },
   {
-   "name": "피라인모터스",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-27",
-   "reviewResult": "2025-04-07",
-   "outcome": "withdrawn",
-   "resultRaw": "심사 철회",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
-  },
-  {
-   "name": "아이티켐",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-24",
-   "reviewResult": "2025-05-27",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
-  },
-  {
-   "name": "지에프씨생명과학",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-23",
-   "reviewResult": "2025-04-04",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "이전상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
-  },
-  {
-   "name": "오아",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-17",
-   "reviewResult": "2025-04-29",
-   "outcome": "approved",
-   "resultRaw": "상장 승인",
-   "typeHint": "스팩 소멸합병",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
-  },
-  {
    "name": "프로티나",
    "market": "KOSDAQ",
    "preReviewFiled": "2024-12-09",
@@ -20068,6 +20016,58 @@
     "미래에셋증권 주식회사"
    ],
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230728000150"
+  },
+  {
+   "name": "피라인모터스",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-27",
+   "reviewResult": "2025-04-07",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
+  },
+  {
+   "name": "아이티켐",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-24",
+   "reviewResult": "2025-05-27",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "KB증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
+  },
+  {
+   "name": "지에프씨생명과학",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-23",
+   "reviewResult": "2025-04-04",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "이전상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
+  },
+  {
+   "name": "오아",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-17",
+   "reviewResult": "2025-04-29",
+   "outcome": "approved",
+   "resultRaw": "상장 승인",
+   "typeHint": "스팩 소멸합병",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127"
   },
   {
    "name": "넥스트젠바이오",
@@ -36172,52 +36172,6 @@
    ]
   },
   {
-   "name": "대진첨단소재",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-27",
-   "demandForecastStart": "2025-02-11",
-   "demandForecastEnd": "2025-02-17",
-   "subscriptionStart": "2025-02-20",
-   "subscriptionEnd": "2025-02-21",
-   "finalPrice": 9000,
-   "amountKrw": 27000000000,
-   "listing": "2025-03-06",
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ]
-  },
-  {
-   "name": "오름테라퓨틱",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-23",
-   "demandForecastStart": "2025-01-17",
-   "demandForecastEnd": "2025-01-23",
-   "subscriptionStart": "2025-02-04",
-   "subscriptionEnd": "2025-02-05",
-   "finalPrice": 20000,
-   "amountKrw": 50000000000,
-   "listing": "2025-02-14",
-   "underwriters": [
-    "한국투자증권(주)"
-   ]
-  },
-  {
-   "name": "동국생명과학",
-   "market": "KOSDAQ",
-   "registrationFiled": "2024-12-16",
-   "demandForecastStart": "2025-01-20",
-   "demandForecastEnd": "2025-01-24",
-   "subscriptionStart": "2025-02-05",
-   "subscriptionEnd": "2025-02-06",
-   "finalPrice": 9000,
-   "amountKrw": 18000000000,
-   "listing": "2025-02-17",
-   "underwriters": [
-    "엔에이치투자증권(주)",
-    "KB증권(주)"
-   ]
-  },
-  {
    "name": "위너스일렉",
    "market": "KOSDAQ",
    "registrationFiled": "2024-12-13",
@@ -38013,6 +37967,52 @@
    "listing": "2024-02-23",
    "underwriters": [
     "한화투자증권(주)"
+   ]
+  },
+  {
+   "name": "대진첨단소재",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-27",
+   "demandForecastStart": "2025-02-11",
+   "demandForecastEnd": "2025-02-17",
+   "subscriptionStart": "2025-02-20",
+   "subscriptionEnd": "2025-02-21",
+   "finalPrice": 9000,
+   "amountKrw": 27000000000,
+   "listing": "2025-03-06",
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ]
+  },
+  {
+   "name": "오름테라퓨틱",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-23",
+   "demandForecastStart": "2025-01-17",
+   "demandForecastEnd": "2025-01-23",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
+   "finalPrice": 20000,
+   "amountKrw": 50000000000,
+   "listing": "2025-02-14",
+   "underwriters": [
+    "한국투자증권(주)"
+   ]
+  },
+  {
+   "name": "동국생명과학",
+   "market": "KOSDAQ",
+   "registrationFiled": "2024-12-16",
+   "demandForecastStart": "2025-01-20",
+   "demandForecastEnd": "2025-01-24",
+   "subscriptionStart": "2025-02-05",
+   "subscriptionEnd": "2025-02-06",
+   "finalPrice": 9000,
+   "amountKrw": 18000000000,
+   "listing": "2025-02-17",
+   "underwriters": [
+    "엔에이치투자증권(주)",
+    "KB증권(주)"
    ]
   },
   {
@@ -50031,19 +50031,6 @@
    "latestDate": "2026-12-15"
   },
   {
-   "name": "엠앤씨솔루션",
-   "listing": "2024-12-16",
-   "firstDayClose": 17267,
-   "stockCode": "484870",
-   "adjOfferPrice": 21667,
-   "month1": 17800,
-   "month3": 28400,
-   "month6": 44867,
-   "year1": 43800,
-   "latest": 13780,
-   "latestDate": "2026-12-15"
-  },
-  {
    "name": "오상헬스케어",
    "listing": "2024-03-13",
    "firstDayClose": 29350,
@@ -50163,30 +50150,6 @@
    "month6": 9805,
    "year1": 9155,
    "latest": 3610,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "듀켐바이오",
-   "listing": "2024-12-20",
-   "firstDayClose": 9080,
-   "stockCode": "176750",
-   "month1": 7640,
-   "month3": 13500,
-   "month6": 10150,
-   "year1": 8600,
-   "latest": 7050,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "쓰리에이로직스",
-   "listing": "2024-12-24",
-   "firstDayClose": 9130,
-   "stockCode": "177900",
-   "month1": 6110,
-   "month3": 9250,
-   "month6": 7190,
-   "year1": 6180,
-   "latest": 3280,
    "latestDate": "2026-12-15"
   },
   {
@@ -50336,30 +50299,6 @@
    "month6": 9060,
    "year1": 12270,
    "latest": 7630,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "온코크로스",
-   "listing": "2024-12-18",
-   "firstDayClose": 8960,
-   "stockCode": "382150",
-   "month1": 7870,
-   "month3": 10430,
-   "month6": 12710,
-   "year1": 11650,
-   "latest": 3340,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "파인메딕스",
-   "listing": "2024-12-26",
-   "firstDayClose": 16000,
-   "stockCode": "387570",
-   "month1": 8880,
-   "month3": 8950,
-   "month6": 7350,
-   "year1": 7870,
-   "latest": 5300,
    "latestDate": "2026-12-15"
   },
   {
@@ -50578,18 +50517,6 @@
    "month6": 27600,
    "year1": 21550,
    "latest": 7540,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "벡트",
-   "listing": "2024-12-16",
-   "firstDayClose": 7730,
-   "stockCode": "457600",
-   "month1": 3910,
-   "month3": 3750,
-   "month6": 3620,
-   "year1": 2890,
-   "latest": 2895,
    "latestDate": "2026-12-15"
   },
   {
@@ -51058,19 +50985,6 @@
    "latestDate": "2026-12-15"
   },
   {
-   "name": "온코닉테라퓨틱스",
-   "listing": "2024-12-19",
-   "firstDayClose": 4325,
-   "stockCode": "476060",
-   "adjOfferPrice": 3250,
-   "month1": 3688,
-   "month3": 3923,
-   "month6": 5825,
-   "year1": 18740,
-   "latest": 13260,
-   "latestDate": "2026-12-15"
-  },
-  {
    "name": "M83",
    "listing": "2024-08-22",
    "firstDayClose": 22300,
@@ -51290,30 +51204,6 @@
    "latestDate": "2026-12-15"
   },
   {
-   "name": "신한제14호스팩",
-   "listing": "2024-12-23",
-   "firstDayClose": 1903,
-   "stockCode": "487360",
-   "month1": 1949,
-   "month3": 1996,
-   "month6": 2045,
-   "year1": 2040,
-   "latest": 2035,
-   "latestDate": "2026-12-15"
-  },
-  {
-   "name": "키움제10호스팩",
-   "listing": "2024-12-20",
-   "firstDayClose": 1936,
-   "stockCode": "487720",
-   "month1": 1990,
-   "month3": 2055,
-   "month6": 2080,
-   "year1": 2095,
-   "latest": 2195,
-   "latestDate": "2026-12-15"
-  },
-  {
    "name": "신한제15호스팩",
    "listing": "2024-11-15",
    "firstDayClose": 2000,
@@ -51384,6 +51274,116 @@
    "month6": 2010,
    "year1": 2090,
    "latest": 2035,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "엠앤씨솔루션",
+   "listing": "2024-12-16",
+   "firstDayClose": 17267,
+   "stockCode": "484870",
+   "adjOfferPrice": 21667,
+   "month1": 17800,
+   "month3": 28400,
+   "month6": 44867,
+   "year1": 43800,
+   "latest": 13780,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "듀켐바이오",
+   "listing": "2024-12-20",
+   "firstDayClose": 9080,
+   "stockCode": "176750",
+   "month1": 7640,
+   "month3": 13500,
+   "month6": 10150,
+   "year1": 8600,
+   "latest": 7050,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "쓰리에이로직스",
+   "listing": "2024-12-24",
+   "firstDayClose": 9130,
+   "stockCode": "177900",
+   "month1": 6110,
+   "month3": 9250,
+   "month6": 7190,
+   "year1": 6180,
+   "latest": 3280,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "온코크로스",
+   "listing": "2024-12-18",
+   "firstDayClose": 8960,
+   "stockCode": "382150",
+   "month1": 7870,
+   "month3": 10430,
+   "month6": 12710,
+   "year1": 11650,
+   "latest": 3340,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "파인메딕스",
+   "listing": "2024-12-26",
+   "firstDayClose": 16000,
+   "stockCode": "387570",
+   "month1": 8880,
+   "month3": 8950,
+   "month6": 7350,
+   "year1": 7870,
+   "latest": 5300,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "벡트",
+   "listing": "2024-12-16",
+   "firstDayClose": 7730,
+   "stockCode": "457600",
+   "month1": 3910,
+   "month3": 3750,
+   "month6": 3620,
+   "year1": 2890,
+   "latest": 2895,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "온코닉테라퓨틱스",
+   "listing": "2024-12-19",
+   "firstDayClose": 4325,
+   "stockCode": "476060",
+   "adjOfferPrice": 3250,
+   "month1": 3688,
+   "month3": 3923,
+   "month6": 5825,
+   "year1": 18740,
+   "latest": 13260,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "신한제14호스팩",
+   "listing": "2024-12-23",
+   "firstDayClose": 1903,
+   "stockCode": "487360",
+   "month1": 1949,
+   "month3": 1996,
+   "month6": 2045,
+   "year1": 2040,
+   "latest": 2035,
+   "latestDate": "2026-12-15"
+  },
+  {
+   "name": "키움제10호스팩",
+   "listing": "2024-12-20",
+   "firstDayClose": 1936,
+   "stockCode": "487720",
+   "month1": 1990,
+   "month3": 2055,
+   "month6": 2080,
+   "year1": 2095,
+   "latest": 2195,
    "latestDate": "2026-12-15"
   },
   {
@@ -100479,7 +100479,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250131000480",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-02-10",
    "allotmentNoticeDate": "2025-02-10",
@@ -100546,7 +100546,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250203000294",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-02-07",
    "allotmentNoticeDate": "2025-02-07",
@@ -100575,7 +100575,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250219001498",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-02-25",
    "allotmentNoticeDate": "2025-02-25",
@@ -100635,7 +100635,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250131000259",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-02-06",
    "allotmentNoticeDate": "2025-02-06",
@@ -100685,7 +100685,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250212000695",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-02-18",
    "allotmentNoticeDate": "2025-02-18",
@@ -100712,7 +100712,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250305000408",
-   "v": 6,
+   "v": 7,
    "faceValue": 5000,
    "paymentDate": "2025-03-11",
    "allotmentNoticeDate": "2025-03-11",
@@ -100798,7 +100798,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250310000115",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
@@ -100887,7 +100887,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250424000315",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-04-30",
    "allotmentNoticeDate": "2025-04-30",
@@ -100990,7 +100990,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20250307001078",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-03-13",
    "allotmentNoticeDate": "2025-03-13",
@@ -101088,7 +101088,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250311000714",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-03-17",
    "allotmentNoticeDate": "2025-03-17",
@@ -101150,7 +101150,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250221000431",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-02-27",
    "allotmentNoticeDate": "2025-02-27",
@@ -101232,7 +101232,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250304000156",
-   "v": 6,
+   "v": 7,
    "faceValue": 2500,
    "paymentDate": "2025-03-10",
    "allotmentNoticeDate": "2025-03-10",
@@ -101268,7 +101268,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250228005603",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-03-07",
    "allotmentNoticeDate": "2025-03-07",
@@ -101296,7 +101296,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250321000213",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
@@ -101358,7 +101358,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20250310000154",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-03-14",
    "allotmentNoticeDate": "2025-03-14",
@@ -101386,7 +101386,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250422000103",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-04-28",
    "allotmentNoticeDate": "2025-04-28",
@@ -101434,7 +101434,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250416000412",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-04-22",
    "allotmentNoticeDate": "2025-04-22",
@@ -101503,7 +101503,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20250324000424",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-03-28",
    "allotmentNoticeDate": "2025-03-28",
@@ -101564,7 +101564,7 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20250422000537",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
@@ -101657,7 +101657,7 @@
     "메릴린치증권 서울지점"
    ],
    "bandRceptNo": "20250314001121",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-05-12",
    "allotmentNoticeDate": "2025-05-12",
@@ -101746,7 +101746,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250430001250",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-05-21",
    "allotmentNoticeDate": "2026-05-21",
@@ -101771,7 +101771,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250515000845",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-05-22",
    "allotmentNoticeDate": "2025-05-22",
@@ -101821,7 +101821,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250423000260",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-04-29",
    "allotmentNoticeDate": "2025-04-29",
@@ -101908,7 +101908,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250502000293",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-05-13",
    "allotmentNoticeDate": "2025-05-13",
@@ -101994,7 +101994,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250512000686",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-05-16",
    "allotmentNoticeDate": "2025-05-16",
@@ -102061,7 +102061,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20250324000887",
-   "v": 6,
+   "v": 7,
    "faceValue": 5000,
    "paymentDate": "2025-05-15",
    "allotmentNoticeDate": "2025-05-15",
@@ -102197,7 +102197,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250508000634",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-05-14",
    "allotmentNoticeDate": "2025-05-14",
@@ -102252,7 +102252,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250520000280",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-05-27",
    "allotmentNoticeDate": "2025-05-27",
@@ -102303,7 +102303,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250526000299",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-05-30",
    "allotmentNoticeDate": "2025-05-30",
@@ -102330,7 +102330,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250527000209",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-06-04",
    "allotmentNoticeDate": "2025-06-04",
@@ -102397,7 +102397,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250701000343",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-07-08",
    "allotmentNoticeDate": "2025-07-08",
@@ -102448,7 +102448,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250620000288",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-06-26",
    "allotmentNoticeDate": "2025-06-26",
@@ -102508,7 +102508,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20250711000117",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-07-17",
    "allotmentNoticeDate": "2025-07-17",
@@ -102568,7 +102568,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250624000255",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-06-30",
    "allotmentNoticeDate": "2025-06-30",
@@ -102654,7 +102654,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250618000255",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-06-24",
    "allotmentNoticeDate": "2025-06-24",
@@ -102704,7 +102704,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20250716000125",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-07-23",
    "allotmentNoticeDate": "2025-07-23",
@@ -102730,7 +102730,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250623000076",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-06-27",
    "allotmentNoticeDate": "2025-06-27",
@@ -102759,7 +102759,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250716000293",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-07-22",
    "allotmentNoticeDate": "2025-07-22",
@@ -102816,7 +102816,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250714000224",
-   "v": 6,
+   "v": 7,
    "faceValue": 1000,
    "paymentDate": "2025-07-18",
    "allotmentNoticeDate": "2025-07-18",
@@ -102879,7 +102879,7 @@
     "엘에스증권"
    ],
    "bandRceptNo": "20250707000041",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-07-11",
    "allotmentNoticeDate": "2025-07-11",
@@ -102914,7 +102914,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250725000509",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-07-31",
    "allotmentNoticeDate": "2025-07-31",
@@ -102963,7 +102963,7 @@
     "DB증권"
    ],
    "bandRceptNo": "20250709000265",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-07-15",
    "allotmentNoticeDate": "2025-07-15",
@@ -103014,7 +103014,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20250801000255",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -103101,7 +103101,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20250804000127",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -103163,7 +103163,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20250721000031",
-   "v": 6,
+   "v": 7,
    "faceValue": 5000,
    "paymentDate": "2025-07-25",
    "allotmentNoticeDate": "2025-07-25",
@@ -103207,7 +103207,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250808000191",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -103287,7 +103287,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20250805000193",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-08-12",
    "allotmentNoticeDate": "2025-08-12",
@@ -103364,7 +103364,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20250731000306",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-08-08",
    "allotmentNoticeDate": "2025-08-08",
@@ -103392,7 +103392,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20250808000280",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -103442,7 +103442,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20250724000460",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-07-30",
    "allotmentNoticeDate": "2025-07-30",
@@ -103469,7 +103469,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250807000049",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -103509,7 +103509,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250808000359",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-08-14",
    "allotmentNoticeDate": "2025-08-14",
@@ -103559,7 +103559,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20250909000313",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-09-15",
    "allotmentNoticeDate": "2025-09-15",
@@ -103619,7 +103619,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250917000210",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-09-23",
    "allotmentNoticeDate": "2025-09-23",
@@ -103647,7 +103647,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251022000314",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-10-28",
    "allotmentNoticeDate": "2025-10-28",
@@ -103701,7 +103701,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20251103000098",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
@@ -103760,7 +103760,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20250918000257",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-09-24",
    "allotmentNoticeDate": "2025-09-24",
@@ -103799,7 +103799,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20250918000304",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-09-25",
    "allotmentNoticeDate": "2025-09-25",
@@ -103827,7 +103827,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20251024000268",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-10-30",
    "allotmentNoticeDate": "2025-10-30",
@@ -103917,7 +103917,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251031000250",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-07",
    "allotmentNoticeDate": "2025-11-07",
@@ -104013,7 +104013,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20251105000064",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
@@ -104041,7 +104041,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20251110000233",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
@@ -104099,7 +104099,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251105000307",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-11",
    "allotmentNoticeDate": "2025-11-11",
@@ -104195,7 +104195,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251205000544",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-11",
    "allotmentNoticeDate": "2025-12-11",
@@ -104245,7 +104245,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251120000438",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-26",
    "allotmentNoticeDate": "2025-11-26",
@@ -104326,7 +104326,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251117000056",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-21",
    "allotmentNoticeDate": "2025-11-21",
@@ -104423,7 +104423,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251205000229",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
@@ -104470,7 +104470,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251107000432",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-11-13",
    "allotmentNoticeDate": "2025-11-13",
@@ -104524,7 +104524,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000475",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -104599,7 +104599,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251201000405",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -104638,6 +104638,42 @@
    "refundDate": "2025-12-05"
   },
   {
+   "corpCode": "01957282",
+   "name": "테라뷰",
+   "rceptNo": "20251014000384",
+   "registrationFiled": "2025-10-14",
+   "priceBandLow": 7000,
+   "priceBandHigh": 8000,
+   "underwriters": [],
+   "bandRceptNo": "20251120000410",
+   "v": 7,
+   "track": "general",
+   "refundDate": "2025-11-26",
+   "statements": [
+    {
+     "year": 2026,
+     "interim": true,
+     "assets": 5,
+     "revenue": 1
+    },
+    {
+     "year": 2025,
+     "assets": 6,
+     "revenue": 4
+    },
+    {
+     "year": 2024,
+     "assets": 4,
+     "revenue": 4
+    },
+    {
+     "year": 2023,
+     "assets": 4,
+     "revenue": 4
+    }
+   ]
+  },
+  {
    "corpCode": "01817920",
    "name": "페스카로",
    "rceptNo": "20251015000268",
@@ -104650,7 +104686,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20251128001952",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
@@ -104695,7 +104731,7 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20251110000136",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-14",
    "allotmentNoticeDate": "2025-11-14",
@@ -104771,7 +104807,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251202000348",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-08",
    "allotmentNoticeDate": "2025-12-08",
@@ -104804,7 +104840,7 @@
     "유비에스증권리미티드(영업소)"
    ],
    "bandRceptNo": "20251217000146",
-   "v": 6,
+   "v": 7,
    "faceValue": 1000,
    "paymentDate": "2025-12-22",
    "allotmentNoticeDate": "2025-12-22",
@@ -104859,7 +104895,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20251112000356",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-18",
    "allotmentNoticeDate": "2025-11-18",
@@ -104901,7 +104937,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251114003049",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-20",
    "allotmentNoticeDate": "2025-11-20",
@@ -104955,7 +104991,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20251203000194",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
@@ -105006,7 +105042,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251212000518",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-18",
    "allotmentNoticeDate": "2025-12-18",
@@ -105072,7 +105108,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20251117000033",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
@@ -105111,7 +105147,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251118000251",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-24",
    "allotmentNoticeDate": "2025-11-24",
@@ -105164,7 +105200,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20251121000112",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-11-27",
    "allotmentNoticeDate": "2025-11-27",
@@ -105211,7 +105247,7 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20251202000410",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-09",
    "allotmentNoticeDate": "2025-12-09",
@@ -105273,7 +105309,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20251210000477",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
@@ -105322,7 +105358,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20251201000391",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -105349,7 +105385,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20251128002136",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-04",
    "allotmentNoticeDate": "2025-12-04",
@@ -105425,7 +105461,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20251201000451",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-05",
    "allotmentNoticeDate": "2025-12-05",
@@ -105487,7 +105523,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20251209000219",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-16",
    "allotmentNoticeDate": "2025-12-16",
@@ -105536,7 +105572,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251209000369",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-15",
    "allotmentNoticeDate": "2025-12-15",
@@ -105589,7 +105625,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20251208000109",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-12",
    "allotmentNoticeDate": "2025-12-12",
@@ -105658,7 +105694,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20251211000320",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2025-12-17",
    "allotmentNoticeDate": "2025-12-17",
@@ -105711,7 +105747,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260109000085",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-01-15",
    "allotmentNoticeDate": "2026-01-15",
@@ -105752,7 +105788,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260119000297",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-01-23",
    "allotmentNoticeDate": "2026-01-23",
@@ -105836,7 +105872,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260219002041",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
@@ -105886,7 +105922,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260304001111",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-10",
    "allotmentNoticeDate": "2026-03-10",
@@ -105914,7 +105950,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260318000036",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
@@ -105962,7 +105998,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260212001569",
-   "v": 6,
+   "v": 7,
    "faceValue": 5000,
    "paymentDate": "2026-02-25",
    "allotmentNoticeDate": "2026-02-25",
@@ -106044,7 +106080,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260310002450",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-16",
    "allotmentNoticeDate": "2026-03-16",
@@ -106090,7 +106126,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260220001649",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-02-26",
    "allotmentNoticeDate": "2026-02-26",
@@ -106117,7 +106153,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260313000313",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
@@ -106207,7 +106243,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20260319000436",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
@@ -106274,7 +106310,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260313000882",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-03-19",
    "allotmentNoticeDate": "2026-03-19",
@@ -106319,7 +106355,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260316000194",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-03-20",
    "allotmentNoticeDate": "2026-03-20",
@@ -106369,7 +106405,7 @@
     "유안타증권"
    ],
    "bandRceptNo": "20260424000527",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-04-30",
    "allotmentNoticeDate": "2026-04-30",
@@ -106463,7 +106499,7 @@
     "교보증권"
    ],
    "bandRceptNo": "20260319000747",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-03-26",
    "allotmentNoticeDate": "2026-03-26",
@@ -106490,7 +106526,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260318000197",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-03-24",
    "allotmentNoticeDate": "2026-03-24",
@@ -106543,7 +106579,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20260417000495",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
@@ -106623,7 +106659,7 @@
     "키움증권"
    ],
    "bandRceptNo": "20260413001535",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-04-17",
    "allotmentNoticeDate": "2026-04-17",
@@ -106672,7 +106708,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20260417000082",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-04-23",
    "allotmentNoticeDate": "2026-04-23",
@@ -106723,7 +106759,7 @@
     "현대차증권"
    ],
    "bandRceptNo": "20260508000911",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-05-14",
    "allotmentNoticeDate": "2026-05-14",
@@ -106787,7 +106823,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260430000407",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-05-08",
    "allotmentNoticeDate": "2026-05-08",
@@ -106837,7 +106873,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260522000571",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-05-29",
    "allotmentNoticeDate": "2026-05-29",
@@ -106884,7 +106920,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260521000525",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-05-28",
    "allotmentNoticeDate": "2026-05-28",
@@ -106923,6 +106959,85 @@
    "refundDate": "2026-05-28"
   },
   {
+   "corpCode": "01370517",
+   "name": "스트라드비젼",
+   "rceptNo": "20260409002935",
+   "registrationFiled": "2026-04-09",
+   "priceBandLow": 12000,
+   "priceBandHigh": 14000,
+   "shares": 7000000,
+   "underwriters": [
+    "케이비증권"
+   ],
+   "bandRceptNo": "20260617000168",
+   "v": 7,
+   "faceValue": 100,
+   "paymentDate": "2026-06-23",
+   "allotmentNoticeDate": "2026-06-23",
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 7000000,
+     "amount": 84000000000,
+     "fee": 2549999880
+    }
+   ],
+   "track": "general",
+   "allotment": {
+    "institution": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1750000,
+      1750000
+     ]
+    }
+   },
+   "refundDate": "2026-06-23",
+   "statements": [
+    {
+     "year": 2026,
+     "interim": true,
+     "assets": 3443963,
+     "liabilities": 1593357,
+     "equity": 1850606,
+     "revenue": 935709,
+     "operatingIncome": 21175,
+     "netIncome": 17904
+    },
+    {
+     "year": 2025,
+     "assets": 3605191,
+     "liabilities": 1730472,
+     "equity": 1874719,
+     "revenue": 4252067,
+     "operatingIncome": 255302,
+     "netIncome": 182484
+    },
+    {
+     "year": 2024,
+     "assets": 3349517,
+     "liabilities": 1618991,
+     "equity": 1730526,
+     "revenue": 3713617,
+     "operatingIncome": 224434,
+     "netIncome": 170788
+    },
+    {
+     "year": 2023,
+     "assets": 2843057,
+     "liabilities": 1250745,
+     "equity": 1592312,
+     "revenue": 3065015,
+     "operatingIncome": 181414,
+     "netIncome": 137764
+    }
+   ]
+  },
+  {
    "corpCode": "01379129",
    "name": "매드업",
    "rceptNo": "20260413002759",
@@ -106934,7 +107049,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20260622000382",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-06-26",
    "allotmentNoticeDate": "2026-06-26",
@@ -107016,7 +107131,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260616000249",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-06-23",
    "allotmentNoticeDate": "2026-06-23",
@@ -107043,7 +107158,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260623000235",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-06-29",
    "allotmentNoticeDate": "2026-06-29",
@@ -107115,6 +107230,102 @@
    ]
   },
   {
+   "corpCode": "01722066",
+   "name": "빅웨이브로보틱스",
+   "rceptNo": "20260504000390",
+   "registrationFiled": "2026-05-04",
+   "priceBandLow": 15000,
+   "priceBandHigh": 18000,
+   "shares": 1600000,
+   "underwriters": [
+    "유진증권",
+    "미래에셋증권"
+   ],
+   "bandRceptNo": "20260914000379",
+   "v": 7,
+   "faceValue": 100,
+   "paymentDate": "2026-09-18",
+   "allotmentNoticeDate": "2026-09-18",
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표",
+     "shares": 816000,
+     "amount": 12240000000,
+     "fee": 378216000
+    },
+    {
+     "name": "미래에셋증권",
+     "role": "공동",
+     "shares": 784000,
+     "amount": 11760000000,
+     "fee": 363384000
+    }
+   ],
+   "secondaryShares": 80000,
+   "track": "general",
+   "allotment": {
+    "employee": {
+     "pct": [
+      9.83,
+      9.83
+     ],
+     "shares": [
+      157316,
+      157316
+     ]
+    },
+    "institution": {
+     "pct": [
+      65.17,
+      65.17
+     ],
+     "shares": [
+      1042684,
+      1042684
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      400000,
+      400000
+     ]
+    }
+   },
+   "refundDate": "2026-09-18",
+   "statements": [
+    {
+     "year": 2026,
+     "interim": true,
+     "assets": 114029,
+     "liabilities": 21387,
+     "revenue": 14519,
+     "operatingIncome": -5569,
+     "netIncome": -9272
+    },
+    {
+     "year": 2025,
+     "assets": 108221,
+     "liabilities": 18517,
+     "revenue": 36918,
+     "operatingIncome": -12620,
+     "netIncome": -24670
+    },
+    {
+     "year": 2024,
+     "assets": 117411,
+     "liabilities": 22383,
+     "revenue": 35168,
+     "operatingIncome": 395,
+     "netIncome": -9053
+    }
+   ]
+  },
+  {
    "corpCode": "01989041",
    "name": "메리츠제2호스팩",
    "rceptNo": "20260507000501",
@@ -107125,7 +107336,7 @@
     "메리츠증권"
    ],
    "bandRceptNo": "20260608000229",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-06-12",
    "allotmentNoticeDate": "2026-06-12",
@@ -107188,7 +107399,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260626000241",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-07-06",
    "allotmentNoticeDate": "2026-07-06",
@@ -107237,7 +107448,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260619000190",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-06-25",
    "allotmentNoticeDate": "2026-06-25",
@@ -107261,6 +107472,18 @@
    ]
   },
   {
+   "corpCode": "02031369",
+   "name": "인제니아테라퓨틱스",
+   "rceptNo": "20260610000622",
+   "registrationFiled": "2026-06-10",
+   "priceBandLow": 12000,
+   "priceBandHigh": 14500,
+   "underwriters": [],
+   "bandRceptNo": "20260728000400",
+   "v": 7,
+   "track": "general"
+  },
+  {
    "corpCode": "00920731",
    "name": "케이앤에스아이앤씨",
    "rceptNo": "20260612000596",
@@ -107272,7 +107495,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260803000165",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-08-07",
    "allotmentNoticeDate": "2026-08-07",
@@ -107333,7 +107556,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260710000294",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-07-16",
    "allotmentNoticeDate": "2026-07-16",
@@ -107442,7 +107665,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260731000443",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-08-06",
    "allotmentNoticeDate": "2026-08-06",
@@ -107511,7 +107734,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260811000060",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
@@ -107585,7 +107808,7 @@
     "DB증권"
    ],
    "bandRceptNo": "20260810000663",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-08-18",
    "allotmentNoticeDate": "2026-08-18",
@@ -107649,7 +107872,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20260810000682",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-08-14",
    "allotmentNoticeDate": "2026-08-14",
@@ -107717,7 +107940,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260825000417",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-08-31",
    "allotmentNoticeDate": "2026-08-31",
@@ -107766,7 +107989,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20260916000234",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-09-22",
    "allotmentNoticeDate": "2026-09-22",
@@ -107853,7 +108076,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260909000307",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -107903,7 +108126,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260915000085",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
@@ -107953,7 +108176,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260915000237",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-09-21",
    "allotmentNoticeDate": "2026-09-21",
@@ -107979,7 +108202,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20260828000881",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-09-04",
    "allotmentNoticeDate": "2026-09-04",
@@ -108035,7 +108258,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260911000209",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-09-17",
    "allotmentNoticeDate": "2026-09-17",
@@ -108100,7 +108323,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20260908000181",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -108127,7 +108350,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20260909000276",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-09-15",
    "allotmentNoticeDate": "2026-09-15",
@@ -108162,7 +108385,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20260929000191",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-07",
    "allotmentNoticeDate": "2026-10-07",
@@ -108254,7 +108477,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261006000447",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-13",
    "allotmentNoticeDate": "2026-10-13",
@@ -108315,7 +108538,7 @@
     "NH투자증권"
    ],
    "bandRceptNo": "20261021000334",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -108341,7 +108564,7 @@
     "SK증권"
    ],
    "bandRceptNo": "20261014000196",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-10-20",
    "allotmentNoticeDate": "2026-10-19",
@@ -108367,7 +108590,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20261001000586",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-08",
    "allotmentNoticeDate": "2026-10-08",
@@ -108417,7 +108640,7 @@
     "하나증권"
    ],
    "bandRceptNo": "20261110000253",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-17",
    "allotmentNoticeDate": "2026-11-17",
@@ -108467,7 +108690,7 @@
     "신한투자증권"
    ],
    "bandRceptNo": "20261016000158",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -108560,7 +108783,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261019000283",
-   "v": 6,
+   "v": 7,
    "faceValue": 200,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -108599,7 +108822,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261007000327",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-10-15",
    "allotmentNoticeDate": "2026-10-15",
@@ -108659,7 +108882,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261030000396",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
@@ -108749,7 +108972,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261117000109",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-23",
    "allotmentNoticeDate": "2026-11-23",
@@ -108842,7 +109065,7 @@
     "유진증권"
    ],
    "bandRceptNo": "20261012000308",
-   "v": 6,
+   "v": 7,
    "faceValue": 5000,
    "paymentDate": "2026-10-16",
    "allotmentNoticeDate": "2026-10-16",
@@ -108934,7 +109157,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261208000291",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
@@ -109019,7 +109242,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261020000360",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-10-26",
    "allotmentNoticeDate": "2026-10-26",
@@ -109072,7 +109295,7 @@
     "아이엠증권"
    ],
    "bandRceptNo": "20261022000373",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-10-29",
    "allotmentNoticeDate": "2026-10-29",
@@ -109119,7 +109342,7 @@
     "한화투자증권"
    ],
    "bandRceptNo": "20261019000182",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-10-23",
    "allotmentNoticeDate": "2026-10-23",
@@ -109146,7 +109369,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261104000314",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-11",
    "allotmentNoticeDate": "2026-11-11",
@@ -109218,7 +109441,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261021000363",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -109268,7 +109491,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261021000239",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-10-27",
    "allotmentNoticeDate": "2026-10-27",
@@ -109331,7 +109554,7 @@
     "아이비케이투자증권"
    ],
    "bandRceptNo": "20261109000163",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-11-13",
    "allotmentNoticeDate": "2026-11-13",
@@ -109380,7 +109603,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261030000467",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-06",
    "allotmentNoticeDate": "2026-11-06",
@@ -109447,7 +109670,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261029000504",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-11-10",
    "allotmentNoticeDate": "2026-11-10",
@@ -109486,7 +109709,7 @@
     "삼성증권"
    ],
    "bandRceptNo": "20261030000113",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-05",
    "allotmentNoticeDate": "2026-11-05",
@@ -109525,7 +109748,7 @@
     "대신증권"
    ],
    "bandRceptNo": "20261103000312",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-11-09",
    "allotmentNoticeDate": "2026-11-09",
@@ -109576,7 +109799,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261130001191",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-12-04",
    "allotmentNoticeDate": "2026-12-04",
@@ -109603,7 +109826,7 @@
     "케이비증권"
    ],
    "bandRceptNo": "20261019000343",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2027-01-26",
    "allotmentNoticeDate": "2027-01-26",
@@ -109692,7 +109915,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261021000153",
-   "v": 6,
+   "v": 7,
    "faceValue": 1000,
    "paymentDate": "2026-12-10",
    "allotmentNoticeDate": "2026-12-10",
@@ -109760,7 +109983,7 @@
     "BNK투자증권"
    ],
    "bandRceptNo": "20261208000137",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-12-14",
    "allotmentNoticeDate": "2026-12-14",
@@ -109833,7 +110056,7 @@
     "우리투자증권"
    ],
    "bandRceptNo": "20261130001296",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-12-07",
    "allotmentNoticeDate": "2026-12-07",
@@ -109869,7 +110092,7 @@
     "한국투자증권"
    ],
    "bandRceptNo": "20261210000521",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-12-16",
    "allotmentNoticeDate": "2026-12-16",
@@ -109935,7 +110158,7 @@
     "신영증권"
    ],
    "bandRceptNo": "20261123000371",
-   "v": 6,
+   "v": 7,
    "faceValue": 100,
    "paymentDate": "2026-11-27",
    "allotmentNoticeDate": "2026-11-27",
@@ -109978,7 +110201,7 @@
     "미래에셋증권"
    ],
    "bandRceptNo": "20261211000512",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-12-17",
    "allotmentNoticeDate": "2026-12-17",
@@ -110056,7 +110279,7 @@
     "유안타증권"
    ],
    "bandRceptNo": "20261120000538",
-   "v": 6,
+   "v": 7,
    "faceValue": 500,
    "paymentDate": "2026-12-22",
    "allotmentNoticeDate": "2026-12-22",
@@ -122214,11 +122437,40 @@
    "retailCompetition": 1747.7436235294117
   },
   {
+   "corpCode": "01784677",
+   "name": "키움히어로제1호스팩",
+   "rceptNo": "20251128002136",
+   "filed": "2025-11-28",
+   "institutionalCompetition": 1181.37,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1859,
+    "bottom": 0,
+    "below": 0
+   },
+   "lockupRatio": 0.00003787202366023327
+  },
+  {
+   "corpCode": "01784677",
+   "name": "키움히어로제1호스팩",
+   "rceptNo": "20251204000191",
+   "filed": "2025-12-04",
+   "retailCompetition": 538.0875911111111
+  },
+  {
    "corpCode": "01233465",
    "name": "동국생명과학",
    "rceptNo": "20250131000480",
    "filed": "2025-01-31",
    "institutionalCompetition": 117.83,
+   "bids": {
+    "above": 18,
+    "top": 60,
+    "within": 7,
+    "bottom": 47,
+    "below": 572
+   },
    "lockupRatio": 0.01916661755171804
   },
   {
@@ -122234,6 +122486,13 @@
    "rceptNo": "20250203000294",
    "filed": "2025-02-03",
    "institutionalCompetition": 16.93,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 72,
+    "bottom": 0,
+    "below": 264
+   },
    "lockupRatio": 0.1092694788831771
   },
   {
@@ -122249,6 +122508,13 @@
    "rceptNo": "20250219001498",
    "filed": "2025-02-19",
    "institutionalCompetition": 576.65,
+   "bids": {
+    "above": 7,
+    "top": 80,
+    "within": 16,
+    "bottom": 129,
+    "below": 1542
+   },
    "lockupRatio": 0.022784520953944006
   },
   {
@@ -122264,6 +122530,13 @@
    "rceptNo": "20250131000259",
    "filed": "2025-01-31",
    "institutionalCompetition": 1148.16,
+   "bids": {
+    "above": 124,
+    "top": 0,
+    "within": 1927,
+    "bottom": 0,
+    "below": 8
+   },
    "lockupRatio": 0.013018322082931534
   },
   {
@@ -122279,6 +122552,13 @@
    "rceptNo": "20250212000695",
    "filed": "2025-02-12",
    "institutionalCompetition": 1052.62,
+   "bids": {
+    "above": 39,
+    "top": 1938,
+    "within": 123,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.08194389379163411
   },
   {
@@ -122294,6 +122574,13 @@
    "rceptNo": "20250305000408",
    "filed": "2025-03-05",
    "institutionalCompetition": 951.52,
+   "bids": {
+    "above": 422,
+    "top": 0,
+    "within": 2010,
+    "bottom": 0,
+    "below": 1
+   },
    "lockupRatio": 0.11872705018359853
   },
   {
@@ -122309,6 +122596,13 @@
    "rceptNo": "20250310000115",
    "filed": "2025-03-10",
    "institutionalCompetition": 1213.84,
+   "bids": {
+    "above": 210,
+    "top": 1881,
+    "within": 0,
+    "bottom": 19,
+    "below": 3
+   },
    "lockupRatio": 0.0031341300192346037
   },
   {
@@ -122324,6 +122618,13 @@
    "rceptNo": "20250424000315",
    "filed": "2025-04-24",
    "institutionalCompetition": 1066.9,
+   "bids": {
+    "above": 183,
+    "top": 2078,
+    "within": 1,
+    "bottom": 10,
+    "below": 1
+   },
    "lockupRatio": 0.06333632331268467
   },
   {
@@ -122339,6 +122640,13 @@
    "rceptNo": "20250307001078",
    "filed": "2025-03-07",
    "institutionalCompetition": 862.62,
+   "bids": {
+    "above": 288,
+    "top": 0,
+    "within": 1981,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.06099956274156016
   },
   {
@@ -122354,6 +122662,13 @@
    "rceptNo": "20250311000714",
    "filed": "2025-03-11",
    "institutionalCompetition": 461.95,
+   "bids": {
+    "above": 41,
+    "top": 169,
+    "within": 4,
+    "bottom": 166,
+    "below": 976
+   },
    "lockupRatio": 0.007163800146023762
   },
   {
@@ -122369,6 +122684,13 @@
    "rceptNo": "20250221000431",
    "filed": "2025-02-21",
    "institutionalCompetition": 1366.65,
+   "bids": {
+    "above": 177,
+    "top": 0,
+    "within": 841,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.04901515148550601
   },
   {
@@ -122384,6 +122706,13 @@
    "rceptNo": "20250304000156",
    "filed": "2025-03-04",
    "institutionalCompetition": 240.78,
+   "bids": {
+    "above": 16,
+    "top": 153,
+    "within": 54,
+    "bottom": 1230,
+    "below": 25
+   },
    "lockupRatio": 0.16308435243073952
   },
   {
@@ -122399,6 +122728,13 @@
    "rceptNo": "20250228005603",
    "filed": "2025-02-28",
    "institutionalCompetition": 1020.35,
+   "bids": {
+    "above": 119,
+    "top": 1949,
+    "within": 3,
+    "bottom": 5,
+    "below": 5
+   },
    "lockupRatio": 0.23612703230702164
   },
   {
@@ -122414,6 +122750,13 @@
    "rceptNo": "20250321000213",
    "filed": "2025-03-21",
    "institutionalCompetition": 816.22,
+   "bids": {
+    "above": 125,
+    "top": 1687,
+    "within": 3,
+    "bottom": 218,
+    "below": 34
+   },
    "lockupRatio": 0.03210002669216743
   },
   {
@@ -122427,7 +122770,14 @@
    "corpCode": "01881800",
    "name": "한화플러스제5호스팩",
    "rceptNo": "20250310000154",
-   "filed": "2025-03-10"
+   "filed": "2025-03-10",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1825,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01881800",
@@ -122442,6 +122792,13 @@
    "rceptNo": "20250422000103",
    "filed": "2025-04-22",
    "institutionalCompetition": 368.45,
+   "bids": {
+    "above": 64,
+    "top": 236,
+    "within": 357,
+    "bottom": 442,
+    "below": 0
+   },
    "lockupRatio": 0.08505687933786141
   },
   {
@@ -122457,6 +122814,13 @@
    "rceptNo": "20250416000412",
    "filed": "2025-04-16",
    "institutionalCompetition": 1232.54,
+   "bids": {
+    "above": 51,
+    "top": 2101,
+    "within": 43,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.03762069794462919
   },
   {
@@ -122472,6 +122836,13 @@
    "rceptNo": "20250324000424",
    "filed": "2025-03-24",
    "institutionalCompetition": 1214.55,
+   "bids": {
+    "above": 203,
+    "top": 1960,
+    "within": 0,
+    "bottom": 4,
+    "below": 1
+   },
    "lockupRatio": 0.0554561424641434
   },
   {
@@ -122487,6 +122858,13 @@
    "rceptNo": "20250422000537",
    "filed": "2025-04-22",
    "institutionalCompetition": 1394.96,
+   "bids": {
+    "above": 325,
+    "top": 0,
+    "within": 2112,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.1383622428398548
   },
   {
@@ -122501,6 +122879,13 @@
    "rceptNo": "20250430001250",
    "filed": "2025-04-30",
    "institutionalCompetition": 897.45,
+   "bids": {
+    "above": 144,
+    "top": 2012,
+    "within": 1,
+    "bottom": 14,
+    "below": 22
+   },
    "lockupRatio": 0.08218586702941312
   },
   {
@@ -122515,7 +122900,14 @@
    "name": "신한제16호스팩",
    "rceptNo": "20250515000845",
    "filed": "2025-05-15",
-   "institutionalCompetition": 1219.11
+   "institutionalCompetition": 1219.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1935,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01875146",
@@ -122530,6 +122922,13 @@
    "rceptNo": "20250423000260",
    "filed": "2025-04-23",
    "institutionalCompetition": 1308.07,
+   "bids": {
+    "above": 270,
+    "top": 2100,
+    "within": 3,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.2333883480383704
   },
   {
@@ -122545,6 +122944,13 @@
    "rceptNo": "20250502000293",
    "filed": "2025-05-02",
    "institutionalCompetition": 1094.25,
+   "bids": {
+    "above": 277,
+    "top": 2171,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.10137875101378752
   },
   {
@@ -122560,6 +122966,13 @@
    "rceptNo": "20250512000686",
    "filed": "2025-05-12",
    "institutionalCompetition": 1151.5,
+   "bids": {
+    "above": 177,
+    "top": 2169,
+    "within": 1,
+    "bottom": 24,
+    "below": 0
+   },
    "lockupRatio": 0.11959967470897943
   },
   {
@@ -122575,6 +122988,13 @@
    "rceptNo": "20250508000634",
    "filed": "2025-05-08",
    "institutionalCompetition": 1140.88,
+   "bids": {
+    "above": 174,
+    "top": 2027,
+    "within": 5,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.2423584116686096
   },
   {
@@ -122590,6 +123010,13 @@
    "rceptNo": "20250520000280",
    "filed": "2025-05-20",
    "institutionalCompetition": 1140.95,
+   "bids": {
+    "above": 16,
+    "top": 2000,
+    "within": 278,
+    "bottom": 0,
+    "below": 2
+   },
    "lockupRatio": 0.14951429080744644
   },
   {
@@ -122605,6 +123032,13 @@
    "rceptNo": "20250526000299",
    "filed": "2025-05-26",
    "institutionalCompetition": 1159.43,
+   "bids": {
+    "above": 68,
+    "top": 2057,
+    "within": 68,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.01826120289591087
   },
   {
@@ -122619,7 +123053,14 @@
    "name": "지씨지놈",
    "rceptNo": "20250527000209",
    "filed": "2025-05-27",
-   "institutionalCompetition": 547.47
+   "institutionalCompetition": 547.47,
+   "bids": {
+    "above": 128,
+    "top": 0,
+    "within": 1516,
+    "bottom": 0,
+    "below": 35
+   }
   },
   {
    "corpCode": "01432598",
@@ -122633,7 +123074,14 @@
    "name": "아우토크립트",
    "rceptNo": "20250701000343",
    "filed": "2025-07-01",
-   "institutionalCompetition": 995.338
+   "institutionalCompetition": 995.338,
+   "bids": {
+    "above": 124,
+    "top": 0,
+    "within": 2249,
+    "bottom": 0,
+    "below": 23
+   }
   },
   {
    "corpCode": "01649620",
@@ -122648,6 +123096,13 @@
    "rceptNo": "20250620000288",
    "filed": "2025-06-20",
    "institutionalCompetition": 995.61,
+   "bids": {
+    "above": 205,
+    "top": 0,
+    "within": 2164,
+    "bottom": 0,
+    "below": 2
+   },
    "lockupRatio": 0.17183469546815694
   },
   {
@@ -122662,7 +123117,14 @@
    "name": "도우인시스",
    "rceptNo": "20250711000117",
    "filed": "2025-07-11",
-   "institutionalCompetition": 785.41
+   "institutionalCompetition": 785.41,
+   "bids": {
+    "above": 82,
+    "top": 0,
+    "within": 2069,
+    "bottom": 0,
+    "below": 24
+   }
   },
   {
    "corpCode": "01380578",
@@ -122676,7 +123138,14 @@
    "name": "싸이닉솔루션",
    "rceptNo": "20250624000255",
    "filed": "2025-06-24",
-   "institutionalCompetition": 1289.62
+   "institutionalCompetition": 1289.62,
+   "bids": {
+    "above": 228,
+    "top": 0,
+    "within": 2199,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "00874168",
@@ -122691,6 +123160,13 @@
    "rceptNo": "20250618000255",
    "filed": "2025-06-18",
    "institutionalCompetition": 1443.69,
+   "bids": {
+    "above": 191,
+    "top": 0,
+    "within": 2237,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.13554463554463556
   },
   {
@@ -122706,6 +123182,13 @@
    "rceptNo": "20250716000125",
    "filed": "2025-07-16",
    "institutionalCompetition": 1199.2,
+   "bids": {
+    "above": 178,
+    "top": 2144,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.0811220098505731
   },
   {
@@ -122720,7 +123203,14 @@
    "name": "KB제32호스팩",
    "rceptNo": "20250623000076",
    "filed": "2025-06-23",
-   "institutionalCompetition": 1154.52
+   "institutionalCompetition": 1154.52,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1954,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01902990",
@@ -122735,6 +123225,13 @@
    "rceptNo": "20250716000293",
    "filed": "2025-07-16",
    "institutionalCompetition": 800.83,
+   "bids": {
+    "above": 90,
+    "top": 2139,
+    "within": 0,
+    "bottom": 20,
+    "below": 2
+   },
    "lockupRatio": 0.007667461611157976
   },
   {
@@ -122750,6 +123247,13 @@
    "rceptNo": "20250714000224",
    "filed": "2025-07-14",
    "institutionalCompetition": 1087.6,
+   "bids": {
+    "above": 165,
+    "top": 2257,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.12083351054647529
   },
   {
@@ -122764,7 +123268,14 @@
    "name": "엘에스스팩1호",
    "rceptNo": "20250707000041",
    "filed": "2025-07-07",
-   "institutionalCompetition": 1254.36
+   "institutionalCompetition": 1254.36,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1925,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01906552",
@@ -122779,6 +123290,13 @@
    "rceptNo": "20250725000509",
    "filed": "2025-07-25",
    "institutionalCompetition": 1157.98,
+   "bids": {
+    "above": 186,
+    "top": 2098,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.23832765469704345
   },
   {
@@ -122808,6 +123326,13 @@
    "rceptNo": "20250801000255",
    "filed": "2025-08-01",
    "institutionalCompetition": 565.55,
+   "bids": {
+    "above": 209,
+    "top": 0,
+    "within": 2248,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.48365393877412993
   },
   {
@@ -122823,6 +123348,13 @@
    "rceptNo": "20250804000127",
    "filed": "2025-08-04",
    "institutionalCompetition": 810.6,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 0,
+    "bottom": 0,
+    "below": 2174000
+   },
    "lockupRatio": 0.15639456378912403
   },
   {
@@ -122838,6 +123370,13 @@
    "rceptNo": "20250721000031",
    "filed": "2025-07-21",
    "institutionalCompetition": 275.66,
+   "bids": {
+    "above": 162,
+    "top": 1914,
+    "within": 1,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.5685718657742201
   },
   {
@@ -122853,6 +123392,13 @@
    "rceptNo": "20250808000191",
    "filed": "2025-08-08",
    "institutionalCompetition": 182.15,
+   "bids": {
+    "above": 38,
+    "top": 182,
+    "within": 4,
+    "bottom": 133,
+    "below": 296
+   },
    "lockupRatio": 0
   },
   {
@@ -122868,6 +123414,13 @@
    "rceptNo": "20250805000193",
    "filed": "2025-08-05",
    "institutionalCompetition": 739.17,
+   "bids": {
+    "above": 92,
+    "top": 2152,
+    "within": 78,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.2736575779440246
   },
   {
@@ -122883,6 +123436,13 @@
    "rceptNo": "20250731000306",
    "filed": "2025-07-31",
    "institutionalCompetition": 1233.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1822,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0
   },
   {
@@ -122898,6 +123458,13 @@
    "rceptNo": "20250808000280",
    "filed": "2025-08-08",
    "institutionalCompetition": 942.71,
+   "bids": {
+    "above": 46,
+    "top": 0,
+    "within": 2121,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.030265568954204194
   },
   {
@@ -122912,7 +123479,14 @@
    "name": "하나35호스팩",
    "rceptNo": "20250724000460",
    "filed": "2025-07-24",
-   "institutionalCompetition": 1205.51
+   "institutionalCompetition": 1205.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1978,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01906598",
@@ -122926,7 +123500,14 @@
    "name": "삼성스팩10호",
    "rceptNo": "20250807000049",
    "filed": "2025-08-07",
-   "institutionalCompetition": 1017.78
+   "institutionalCompetition": 1017.78,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1733,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01910759",
@@ -122940,7 +123521,14 @@
    "name": "한라캐스트",
    "rceptNo": "20250808000359",
    "filed": "2025-08-08",
-   "institutionalCompetition": 832.887
+   "institutionalCompetition": 832.887,
+   "bids": {
+    "above": 164,
+    "top": 0,
+    "within": 2205,
+    "bottom": 0,
+    "below": 22
+   }
   },
   {
    "corpCode": "00683061",
@@ -122954,7 +123542,14 @@
    "name": "에스투더블유",
    "rceptNo": "20250909000313",
    "filed": "2025-09-09",
-   "institutionalCompetition": 1145.4
+   "institutionalCompetition": 1145.4,
+   "bids": {
+    "above": 146,
+    "top": 0,
+    "within": 2151,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01803635",
@@ -122969,6 +123564,13 @@
    "rceptNo": "20250917000210",
    "filed": "2025-09-17",
    "institutionalCompetition": 488.95,
+   "bids": {
+    "above": 121,
+    "top": 1893,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.6208333424473556
   },
   {
@@ -122983,7 +123585,14 @@
    "name": "노타",
    "rceptNo": "20251022000314",
    "filed": "2025-10-22",
-   "institutionalCompetition": 1058.2
+   "institutionalCompetition": 1058.2,
+   "bids": {
+    "above": 160,
+    "top": 2139,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01810477",
@@ -122998,6 +123607,13 @@
    "rceptNo": "20251103000098",
    "filed": "2025-11-03",
    "institutionalCompetition": 1031.39,
+   "bids": {
+    "above": 96,
+    "top": 0,
+    "within": 2114,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.6757016664613771
   },
   {
@@ -123012,7 +123628,14 @@
    "name": "삼성스팩11호",
    "rceptNo": "20250918000257",
    "filed": "2025-09-18",
-   "institutionalCompetition": 1091.43
+   "institutionalCompetition": 1091.43,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1750,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01935183",
@@ -123026,7 +123649,14 @@
    "name": "KB제33호스팩",
    "rceptNo": "20250918000304",
    "filed": "2025-09-18",
-   "institutionalCompetition": 915.92
+   "institutionalCompetition": 915.92,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1681,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01934935",
@@ -123040,7 +123670,14 @@
    "name": "이노테크",
    "rceptNo": "20251024000268",
    "filed": "2025-10-24",
-   "institutionalCompetition": 1072.41
+   "institutionalCompetition": 1072.41,
+   "bids": {
+    "above": 166,
+    "top": 2043,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01745173",
@@ -123055,6 +123692,13 @@
    "rceptNo": "20251031000250",
    "filed": "2025-10-31",
    "institutionalCompetition": 976.92,
+   "bids": {
+    "above": 80,
+    "top": 2016,
+    "within": 8,
+    "bottom": 8,
+    "below": 20
+   },
    "lockupRatio": 0.17042605861831248
   },
   {
@@ -123070,6 +123714,13 @@
    "rceptNo": "20251105000064",
    "filed": "2025-11-05",
    "institutionalCompetition": 962.34,
+   "bids": {
+    "above": 77,
+    "top": 2115,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.6543356381272631
   },
   {
@@ -123085,6 +123736,13 @@
    "rceptNo": "20251110000233",
    "filed": "2025-11-10",
    "institutionalCompetition": 1015.93,
+   "bids": {
+    "above": 74,
+    "top": 2095,
+    "within": 1,
+    "bottom": 2,
+    "below": 0
+   },
    "lockupRatio": 0.2975614573640562
   },
   {
@@ -123100,6 +123758,13 @@
    "rceptNo": "20251105000307",
    "filed": "2025-11-05",
    "institutionalCompetition": 615.89,
+   "bids": {
+    "above": 60,
+    "top": 2200,
+    "within": 0,
+    "bottom": 1,
+    "below": 1
+   },
    "lockupRatio": 0.30419038588310177
   },
   {
@@ -123115,6 +123780,13 @@
    "rceptNo": "20251205000544",
    "filed": "2025-12-05",
    "institutionalCompetition": 879.08,
+   "bids": {
+    "above": 42,
+    "top": 1771,
+    "within": 129,
+    "bottom": 0,
+    "below": 1
+   },
    "lockupRatio": 0.0563427988983864
   },
   {
@@ -123129,7 +123801,14 @@
    "name": "에임드바이오",
    "rceptNo": "20251120000438",
    "filed": "2025-11-20",
-   "institutionalCompetition": 671.98
+   "institutionalCompetition": 671.98,
+   "bids": {
+    "above": 100,
+    "top": 2293,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   }
   },
   {
    "corpCode": "01781999",
@@ -123143,7 +123822,14 @@
    "name": "아로마티카",
    "rceptNo": "20251117000056",
    "filed": "2025-11-17",
-   "institutionalCompetition": 1152.98
+   "institutionalCompetition": 1152.98,
+   "bids": {
+    "above": 132,
+    "top": 2129,
+    "within": 4,
+    "bottom": 0,
+    "below": 1
+   }
   },
   {
    "corpCode": "01381805",
@@ -123157,7 +123843,14 @@
    "name": "알지노믹스",
    "rceptNo": "20251205000229",
    "filed": "2025-12-05",
-   "institutionalCompetition": 848.91
+   "institutionalCompetition": 848.91,
+   "bids": {
+    "above": 116,
+    "top": 2079,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01596920",
@@ -123171,7 +123864,14 @@
    "name": "씨엠티엑스",
    "rceptNo": "20251107000432",
    "filed": "2025-11-07",
-   "institutionalCompetition": 756.19
+   "institutionalCompetition": 756.19,
+   "bids": {
+    "above": 117,
+    "top": 2283,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01529982",
@@ -123186,6 +123886,13 @@
    "rceptNo": "20251201000475",
    "filed": "2025-12-01",
    "institutionalCompetition": 1139.61,
+   "bids": {
+    "above": 47,
+    "top": 2164,
+    "within": 0,
+    "bottom": 20,
+    "below": 0
+   },
    "lockupRatio": 0.17822601339692595
   },
   {
@@ -123201,6 +123908,13 @@
    "rceptNo": "20251201000405",
    "filed": "2025-12-01",
    "institutionalCompetition": 1109.86,
+   "bids": {
+    "above": 51,
+    "top": 2167,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.06307930484619814
   },
   {
@@ -123211,11 +123925,40 @@
    "retailCompetition": 1
   },
   {
+   "corpCode": "01957282",
+   "name": "테라뷰",
+   "rceptNo": "20251120000410",
+   "filed": "2025-11-20",
+   "institutionalCompetition": 646,
+   "bids": {
+    "above": 12,
+    "top": 1752,
+    "within": 29,
+    "bottom": 5,
+    "below": 0
+   },
+   "lockupRatio": 0.10191694019133618
+  },
+  {
+   "corpCode": "01957282",
+   "name": "테라뷰",
+   "rceptNo": "20251126000196",
+   "filed": "2025-11-26",
+   "retailCompetition": 42.745872
+  },
+  {
    "corpCode": "01817920",
    "name": "페스카로",
    "rceptNo": "20251128001952",
    "filed": "2025-11-28",
    "institutionalCompetition": 1173.21,
+   "bids": {
+    "above": 55,
+    "top": 2166,
+    "within": 8,
+    "bottom": 1,
+    "below": 1
+   },
    "lockupRatio": 0.10431559392416129
   },
   {
@@ -123230,7 +123973,14 @@
    "name": "비엔케이제3호스팩",
    "rceptNo": "20251110000136",
    "filed": "2025-11-10",
-   "institutionalCompetition": 971.64
+   "institutionalCompetition": 971.64,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1510,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01933981",
@@ -123245,6 +123995,13 @@
    "rceptNo": "20251202000348",
    "filed": "2025-12-02",
    "institutionalCompetition": 959.96,
+   "bids": {
+    "above": 81,
+    "top": 2031,
+    "within": 6,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.5341770872184128
   },
   {
@@ -123259,7 +124016,14 @@
    "name": "세미파이브",
    "rceptNo": "20251217000146",
    "filed": "2025-12-17",
-   "institutionalCompetition": 436.89
+   "institutionalCompetition": 436.89,
+   "bids": {
+    "above": 13,
+    "top": 247,
+    "within": 44,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01627363",
@@ -123274,6 +124038,13 @@
    "rceptNo": "20251112000356",
    "filed": "2025-11-12",
    "institutionalCompetition": 1092.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1776,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.025637700894121054
   },
   {
@@ -123288,7 +124059,14 @@
    "name": "미래에셋비전스팩8호",
    "rceptNo": "20251114003049",
    "filed": "2025-11-14",
-   "institutionalCompetition": 1059.29
+   "institutionalCompetition": 1059.29,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1853,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01947072",
@@ -123302,7 +124080,14 @@
    "name": "아크릴",
    "rceptNo": "20251203000194",
    "filed": "2025-12-03",
-   "institutionalCompetition": 790.49
+   "institutionalCompetition": 790.49,
+   "bids": {
+    "above": 103,
+    "top": 2153,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01829819",
@@ -123316,7 +124101,14 @@
    "name": "리브스메드",
    "rceptNo": "20251212000518",
    "filed": "2025-12-12",
-   "institutionalCompetition": 231.87
+   "institutionalCompetition": 231.87,
+   "bids": {
+    "above": 30,
+    "top": 1221,
+    "within": 28,
+    "bottom": 0,
+    "below": 4
+   }
   },
   {
    "corpCode": "01385005",
@@ -123330,7 +124122,14 @@
    "name": "삼성스팩12호",
    "rceptNo": "20251117000033",
    "filed": "2025-11-17",
-   "institutionalCompetition": 1015.37
+   "institutionalCompetition": 1015.37,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1685,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01946532",
@@ -123344,7 +124143,14 @@
    "name": "미래에셋비전스팩9호",
    "rceptNo": "20251118000251",
    "filed": "2025-11-18",
-   "institutionalCompetition": 1114.14
+   "institutionalCompetition": 1114.14,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1845,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01946596",
@@ -123359,6 +124165,13 @@
    "rceptNo": "20251121000112",
    "filed": "2025-11-21",
    "institutionalCompetition": 1098.41,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1827,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.02576686711675029
   },
   {
@@ -123373,7 +124186,14 @@
    "name": "메리츠제1호스팩",
    "rceptNo": "20251202000410",
    "filed": "2025-12-02",
-   "institutionalCompetition": 948.16
+   "institutionalCompetition": 948.16,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1551,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01958111",
@@ -123387,7 +124207,14 @@
    "name": "삼진식품",
    "rceptNo": "20251210000477",
    "filed": "2025-12-10",
-   "institutionalCompetition": 1303.874
+   "institutionalCompetition": 1303.874,
+   "bids": {
+    "above": 126,
+    "top": 0,
+    "within": 2176,
+    "bottom": 0,
+    "below": 3
+   }
   },
   {
    "corpCode": "01370322",
@@ -123402,6 +124229,13 @@
    "rceptNo": "20251201000391",
    "filed": "2025-12-01",
    "institutionalCompetition": 1143.94,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1713,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.005668934240362812
   },
   {
@@ -123412,26 +124246,18 @@
    "retailCompetition": 115.5504
   },
   {
-   "corpCode": "01784677",
-   "name": "키움히어로제1호스팩",
-   "rceptNo": "20251128002136",
-   "filed": "2025-11-28",
-   "institutionalCompetition": 1181.37,
-   "lockupRatio": 0.00003787202366023327
-  },
-  {
-   "corpCode": "01784677",
-   "name": "키움히어로제1호스팩",
-   "rceptNo": "20251204000191",
-   "filed": "2025-12-04",
-   "retailCompetition": 538.0875911111111
-  },
-  {
    "corpCode": "01954832",
    "name": "유진스팩12호",
    "rceptNo": "20251201000451",
    "filed": "2025-12-01",
-   "institutionalCompetition": 1166.41
+   "institutionalCompetition": 1166.41,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1822,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01954832",
@@ -123445,7 +124271,14 @@
    "name": "하나36호스팩",
    "rceptNo": "20251209000219",
    "filed": "2025-12-09",
-   "institutionalCompetition": 1076.96
+   "institutionalCompetition": 1076.96,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1895,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01949195",
@@ -123459,7 +124292,14 @@
    "name": "미래에셋비전스팩11호",
    "rceptNo": "20251209000369",
    "filed": "2025-12-09",
-   "institutionalCompetition": 1144.01
+   "institutionalCompetition": 1144.01,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1993,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01948220",
@@ -123473,7 +124313,14 @@
    "name": "IBKS제25호스팩",
    "rceptNo": "20251208000109",
    "filed": "2025-12-08",
-   "institutionalCompetition": 1144.51
+   "institutionalCompetition": 1144.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1878,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01949584",
@@ -123487,7 +124334,14 @@
    "name": "미래에셋비전스팩10호",
    "rceptNo": "20251211000320",
    "filed": "2025-12-11",
-   "institutionalCompetition": 1137.49
+   "institutionalCompetition": 1137.49,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1984,
+    "bottom": 0,
+    "below": 1
+   }
   },
   {
    "corpCode": "01949469",
@@ -123501,7 +124355,14 @@
    "name": "삼성스팩13호",
    "rceptNo": "20260109000085",
    "filed": "2026-01-09",
-   "institutionalCompetition": 1159.11
+   "institutionalCompetition": 1159.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 149,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01957909",
@@ -123516,6 +124377,13 @@
    "rceptNo": "20260119000297",
    "filed": "2026-01-19",
    "institutionalCompetition": 650.14,
+   "bids": {
+    "above": 55,
+    "top": 2238,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.14379870986159746
   },
   {
@@ -123531,6 +124399,13 @@
    "rceptNo": "20260219002041",
    "filed": "2026-02-19",
    "institutionalCompetition": 1124.21,
+   "bids": {
+    "above": 91,
+    "top": 2302,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.7570061265416262
   },
   {
@@ -123546,6 +124421,13 @@
    "rceptNo": "20260304001111",
    "filed": "2026-03-04",
    "institutionalCompetition": 962.1,
+   "bids": {
+    "above": 98,
+    "top": 2202,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.760965526372525
   },
   {
@@ -123561,6 +124443,13 @@
    "rceptNo": "20260318000036",
    "filed": "2026-03-18",
    "institutionalCompetition": 1352.63,
+   "bids": {
+    "above": 97,
+    "top": 2127,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.6392277056021022
   },
   {
@@ -123575,6 +124464,13 @@
    "name": "케이뱅크",
    "rceptNo": "20260212001569",
    "filed": "2026-02-12",
+   "bids": {
+    "above": 16,
+    "top": 754,
+    "within": 40,
+    "bottom": 1174,
+    "below": 0
+   },
    "lockupRatio": 0.12388511498450921
   },
   {
@@ -123590,6 +124486,13 @@
    "rceptNo": "20260310002450",
    "filed": "2026-03-10",
    "institutionalCompetition": 839.23,
+   "bids": {
+    "above": 87,
+    "top": 2219,
+    "within": 3,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.7600850241865181
   },
   {
@@ -123605,6 +124508,13 @@
    "rceptNo": "20260220001649",
    "filed": "2026-02-20",
    "institutionalCompetition": 1334.91,
+   "bids": {
+    "above": 111,
+    "top": 2128,
+    "within": 1,
+    "bottom": 2,
+    "below": 0
+   },
    "lockupRatio": 0.424526489560935
   },
   {
@@ -123620,6 +124530,13 @@
    "rceptNo": "20260313000313",
    "filed": "2026-03-13",
    "institutionalCompetition": 1108.93,
+   "bids": {
+    "above": 124,
+    "top": 2184,
+    "within": 5,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.7539928162383764
   },
   {
@@ -123635,6 +124552,13 @@
    "rceptNo": "20260319000436",
    "filed": "2026-03-19",
    "institutionalCompetition": 1328.82,
+   "bids": {
+    "above": 63,
+    "top": 2132,
+    "within": 11,
+    "bottom": 1,
+    "below": 5
+   },
    "lockupRatio": 0.43057991835990056
   },
   {
@@ -123650,6 +124574,13 @@
    "rceptNo": "20260313000882",
    "filed": "2026-03-13",
    "institutionalCompetition": 1172.59,
+   "bids": {
+    "above": 74,
+    "top": 2133,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.274344612359809
   },
   {
@@ -123664,6 +124595,13 @@
    "name": "엔에이치스팩33호",
    "rceptNo": "20260316000194",
    "filed": "2026-03-16",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2052,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.00004394918981426545
   },
   {
@@ -123679,6 +124617,13 @@
    "rceptNo": "20260424000527",
    "filed": "2026-04-24",
    "institutionalCompetition": 1140.11,
+   "bids": {
+    "above": 76,
+    "top": 2032,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.7302842677341395
   },
   {
@@ -123694,6 +124639,13 @@
    "rceptNo": "20260319000747",
    "filed": "2026-03-19",
    "institutionalCompetition": 1196.99,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1800,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.01293800539083558
   },
   {
@@ -123708,6 +124660,13 @@
    "name": "신한제17호스팩",
    "rceptNo": "20260318000197",
    "filed": "2026-03-18",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2014,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.01474283192449841
   },
   {
@@ -123722,7 +124681,14 @@
    "name": "채비",
    "rceptNo": "20260417000495",
    "filed": "2026-04-17",
-   "institutionalCompetition": 55.23
+   "institutionalCompetition": 55.23,
+   "bids": {
+    "above": 20,
+    "top": 189,
+    "within": 7,
+    "bottom": 354,
+    "below": 166
+   }
   },
   {
    "corpCode": "01279698",
@@ -123737,6 +124703,13 @@
    "rceptNo": "20260413001535",
    "filed": "2026-04-13",
    "institutionalCompetition": 1271.12,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2054,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.00040384248255085796
   },
   {
@@ -123752,6 +124725,13 @@
    "rceptNo": "20260417000082",
    "filed": "2026-04-17",
    "institutionalCompetition": 1388.6,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2033,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.0026538492854401114
   },
   {
@@ -123765,7 +124745,14 @@
    "corpCode": "01709065",
    "name": "마키나락스",
    "rceptNo": "20260508000911",
-   "filed": "2026-05-08"
+   "filed": "2026-05-08",
+   "bids": {
+    "above": 63,
+    "top": 2338,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01709065",
@@ -123779,6 +124766,13 @@
    "name": "폴레드",
    "rceptNo": "20260430000407",
    "filed": "2026-04-30",
+   "bids": {
+    "above": 66,
+    "top": 2297,
+    "within": 2,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.6723511673359793
   },
   {
@@ -123794,6 +124788,13 @@
    "rceptNo": "20260522000571",
    "filed": "2026-05-22",
    "institutionalCompetition": 847.76,
+   "bids": {
+    "above": 36,
+    "top": 2250,
+    "within": 1,
+    "bottom": 8,
+    "below": 4
+   },
    "lockupRatio": 0.046447443243635485
   },
   {
@@ -123808,7 +124809,14 @@
    "name": "대신밸런스제20호스팩",
    "rceptNo": "20260521000525",
    "filed": "2026-05-21",
-   "institutionalCompetition": 1327.13
+   "institutionalCompetition": 1327.13,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2187,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01976418",
@@ -123818,10 +124826,38 @@
    "retailCompetition": 1468.8778461538461
   },
   {
+   "corpCode": "01370517",
+   "name": "스트라드비젼",
+   "rceptNo": "20260617000168",
+   "filed": "2026-06-17",
+   "institutionalCompetition": 381.3,
+   "bids": {
+    "above": 49,
+    "top": 971,
+    "within": 5,
+    "bottom": 545,
+    "below": 20
+   }
+  },
+  {
+   "corpCode": "01370517",
+   "name": "스트라드비젼",
+   "rceptNo": "20260623000422",
+   "filed": "2026-06-24",
+   "retailCompetition": 45.83258857142857
+  },
+  {
    "corpCode": "01379129",
    "name": "매드업",
    "rceptNo": "20260622000382",
-   "filed": "2026-06-22"
+   "filed": "2026-06-22",
+   "bids": {
+    "above": 56,
+    "top": 2311,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01379129",
@@ -123834,7 +124870,14 @@
    "corpCode": "00577593",
    "name": "져스텍",
    "rceptNo": "20260616000249",
-   "filed": "2026-06-16"
+   "filed": "2026-06-16",
+   "bids": {
+    "above": 39,
+    "top": 2194,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   }
   },
   {
    "corpCode": "00577593",
@@ -123848,7 +124891,14 @@
    "name": "레몬헬스케어",
    "rceptNo": "20260623000235",
    "filed": "2026-06-23",
-   "institutionalCompetition": 1238
+   "institutionalCompetition": 1238,
+   "bids": {
+    "above": 60,
+    "top": 2155,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   }
   },
   {
    "corpCode": "01424261",
@@ -123858,11 +124908,40 @@
    "retailCompetition": 1510.56842
   },
   {
+   "corpCode": "01722066",
+   "name": "빅웨이브로보틱스",
+   "rceptNo": "20260914000379",
+   "filed": "2026-09-14",
+   "institutionalCompetition": 1109.37,
+   "bids": {
+    "above": 77,
+    "top": 2068,
+    "within": 1,
+    "bottom": 4,
+    "below": 1
+   },
+   "lockupRatio": 0.18135008869877342
+  },
+  {
+   "corpCode": "01722066",
+   "name": "빅웨이브로보틱스",
+   "rceptNo": "20260918000412",
+   "filed": "2026-09-18",
+   "retailCompetition": 1307.781225
+  },
+  {
    "corpCode": "01989041",
    "name": "메리츠제2호스팩",
    "rceptNo": "20260608000229",
    "filed": "2026-06-08",
-   "institutionalCompetition": 1087.58
+   "institutionalCompetition": 1087.58,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1797,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "01989041",
@@ -123877,6 +124956,13 @@
    "rceptNo": "20260626000241",
    "filed": "2026-06-26",
    "institutionalCompetition": 1146.41,
+   "bids": {
+    "above": 69,
+    "top": 2160,
+    "within": 0,
+    "bottom": 0,
+    "below": 1
+   },
    "lockupRatio": 0.17931647424614836
   },
   {
@@ -123891,6 +124977,13 @@
    "name": "한국제16호스팩",
    "rceptNo": "20260619000190",
    "filed": "2026-06-19",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2074,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0
   },
   {
@@ -123901,11 +124994,38 @@
    "retailCompetition": 1274.765898181818
   },
   {
+   "corpCode": "02031369",
+   "name": "인제니아테라퓨틱스",
+   "rceptNo": "20260728000400",
+   "filed": "2026-07-28",
+   "bids": {
+    "above": 10,
+    "top": 129,
+    "within": 0,
+    "bottom": 72,
+    "below": 91
+   }
+  },
+  {
+   "corpCode": "02031369",
+   "name": "인제니아테라퓨틱스",
+   "rceptNo": "20260804000371",
+   "filed": "2026-08-04",
+   "retailCompetition": 3.090008
+  },
+  {
    "corpCode": "00920731",
    "name": "케이앤에스아이앤씨",
    "rceptNo": "20260803000165",
    "filed": "2026-08-03",
    "institutionalCompetition": 938.24,
+   "bids": {
+    "above": 25,
+    "top": 1947,
+    "within": 2,
+    "bottom": 32,
+    "below": 0
+   },
    "lockupRatio": 0.00779164327350064
   },
   {
@@ -123921,6 +125041,13 @@
    "rceptNo": "20260710000294",
    "filed": "2026-07-10",
    "institutionalCompetition": 714.52,
+   "bids": {
+    "above": 62,
+    "top": 2054,
+    "within": 3,
+    "bottom": 12,
+    "below": 0
+   },
    "lockupRatio": 0.019090625361482202
   },
   {
@@ -123936,6 +125063,13 @@
    "rceptNo": "20260731000443",
    "filed": "2026-07-31",
    "institutionalCompetition": 184.06,
+   "bids": {
+    "above": 20,
+    "top": 241,
+    "within": 0,
+    "bottom": 158,
+    "below": 17
+   },
    "lockupRatio": 0.001014160378927196
   },
   {
@@ -123949,7 +125083,14 @@
    "corpCode": "01588897",
    "name": "니어스랩",
    "rceptNo": "20260811000060",
-   "filed": "2026-08-11"
+   "filed": "2026-08-11",
+   "bids": {
+    "above": 19,
+    "top": 1685,
+    "within": 5,
+    "bottom": 57,
+    "below": 1
+   }
   },
   {
    "corpCode": "01588897",
@@ -123964,6 +125105,13 @@
    "rceptNo": "20260810000663",
    "filed": "2026-08-10",
    "institutionalCompetition": 101.91,
+   "bids": {
+    "above": 10,
+    "top": 137,
+    "within": 1,
+    "bottom": 93,
+    "below": 69
+   },
    "lockupRatio": 0.1508067730622602
   },
   {
@@ -123978,7 +125126,14 @@
    "name": "기도산업",
    "rceptNo": "20260810000682",
    "filed": "2026-08-10",
-   "institutionalCompetition": 213.31
+   "institutionalCompetition": 213.31,
+   "bids": {
+    "above": 7,
+    "top": 442,
+    "within": 1,
+    "bottom": 165,
+    "below": 8
+   }
   },
   {
    "corpCode": "00229085",
@@ -123993,6 +125148,13 @@
    "rceptNo": "20260825000417",
    "filed": "2026-08-25",
    "institutionalCompetition": 63.41,
+   "bids": {
+    "above": 6,
+    "top": 67,
+    "within": 2,
+    "bottom": 74,
+    "below": 96
+   },
    "lockupRatio": 0.0017242829506266297
   },
   {
@@ -124008,6 +125170,13 @@
    "rceptNo": "20260916000234",
    "filed": "2026-09-16",
    "institutionalCompetition": 1187.74,
+   "bids": {
+    "above": 25,
+    "top": 2130,
+    "within": 6,
+    "bottom": 1,
+    "below": 1
+   },
    "lockupRatio": 0.21747112565790935
   },
   {
@@ -124023,6 +125192,13 @@
    "rceptNo": "20260909000307",
    "filed": "2026-09-09",
    "institutionalCompetition": 219.56,
+   "bids": {
+    "above": 3,
+    "top": 65,
+    "within": 4,
+    "bottom": 426,
+    "below": 546
+   },
    "lockupRatio": 0.0897823228811475
   },
   {
@@ -124038,6 +125214,13 @@
    "rceptNo": "20260915000085",
    "filed": "2026-09-15",
    "institutionalCompetition": 868.64,
+   "bids": {
+    "above": 19,
+    "top": 2185,
+    "within": 3,
+    "bottom": 40,
+    "below": 14
+   },
    "lockupRatio": 0.040500728088029576
   },
   {
@@ -124053,6 +125236,13 @@
    "rceptNo": "20260915000237",
    "filed": "2026-09-15",
    "institutionalCompetition": 123.19,
+   "bids": {
+    "above": 3,
+    "top": 65,
+    "within": 2,
+    "bottom": 55,
+    "below": 829
+   },
    "lockupRatio": 0.0026788758462812333
   },
   {
@@ -124067,6 +125257,13 @@
    "name": "엔에이치스팩34호",
    "rceptNo": "20260828000881",
    "filed": "2026-08-28",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2042,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.0000483971352767687
   },
   {
@@ -124082,6 +125279,13 @@
    "rceptNo": "20260911000209",
    "filed": "2026-09-11",
    "institutionalCompetition": 1248.47,
+   "bids": {
+    "above": 22,
+    "top": 2277,
+    "within": 0,
+    "bottom": 4,
+    "below": 16
+   },
    "lockupRatio": 0.03651874763877338
   },
   {
@@ -124096,7 +125300,14 @@
    "name": "KB제34호스팩",
    "rceptNo": "20260908000181",
    "filed": "2026-09-08",
-   "institutionalCompetition": 1232.51
+   "institutionalCompetition": 1232.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1978,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "02032155",
@@ -124110,6 +125321,13 @@
    "name": "한국제17호스팩",
    "rceptNo": "20260909000276",
    "filed": "2026-09-09",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2025,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 7.780186696472043e-7
   },
   {
@@ -124125,6 +125343,13 @@
    "rceptNo": "20260929000191",
    "filed": "2026-09-29",
    "institutionalCompetition": 1136.84,
+   "bids": {
+    "above": 36,
+    "top": 2359,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   },
    "lockupRatio": 0.3607142478438283
   },
   {
@@ -124139,7 +125364,14 @@
    "name": "엘리스",
    "rceptNo": "20261006000447",
    "filed": "2026-10-06",
-   "institutionalCompetition": 388.84
+   "institutionalCompetition": 388.84,
+   "bids": {
+    "above": 32,
+    "top": 2287,
+    "within": 2,
+    "bottom": 13,
+    "below": 0
+   }
   },
   {
    "corpCode": "01754737",
@@ -124153,6 +125385,13 @@
    "name": "래블업",
    "rceptNo": "20261021000334",
    "filed": "2026-10-21",
+   "bids": {
+    "above": 11,
+    "top": 270,
+    "within": 4,
+    "bottom": 290,
+    "below": 553
+   },
    "lockupRatio": 0.020887026890255782
   },
   {
@@ -124167,7 +125406,14 @@
    "name": "에스케이증권제14호기업인수목적",
    "rceptNo": "20261014000196",
    "filed": "2026-10-14",
-   "institutionalCompetition": 1228.38
+   "institutionalCompetition": 1228.38,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1934,
+    "bottom": 0,
+    "below": 0
+   }
   },
   {
    "corpCode": "02032951",
@@ -124194,6 +125440,13 @@
    "name": "엠비디",
    "rceptNo": "20261110000253",
    "filed": "2026-11-10",
+   "bids": {
+    "above": 4,
+    "top": 57,
+    "within": 1,
+    "bottom": 113,
+    "below": 743
+   },
    "lockupRatio": 0
   },
   {
@@ -124209,6 +125462,13 @@
    "rceptNo": "20261016000158",
    "filed": "2026-10-16",
    "institutionalCompetition": 1041.02,
+   "bids": {
+    "above": 27,
+    "top": 2233,
+    "within": 3,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 1
   },
   {
@@ -124223,7 +125483,14 @@
    "name": "크리에이츠",
    "rceptNo": "20261019000283",
    "filed": "2026-10-19",
-   "institutionalCompetition": 240.46
+   "institutionalCompetition": 240.46,
+   "bids": {
+    "above": 2,
+    "top": 183,
+    "within": 0,
+    "bottom": 207,
+    "below": 434
+   }
   },
   {
    "corpCode": "01540903",
@@ -124238,6 +125505,13 @@
    "rceptNo": "20261007000327",
    "filed": "2026-10-07",
    "institutionalCompetition": 1096.56,
+   "bids": {
+    "above": 53,
+    "top": 2191,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.30615164336992545
   },
   {
@@ -124253,6 +125527,13 @@
    "rceptNo": "20261030000396",
    "filed": "2026-10-30",
    "institutionalCompetition": 152.36,
+   "bids": {
+    "above": 7,
+    "top": 74,
+    "within": 2,
+    "bottom": 285,
+    "below": 444
+   },
    "lockupRatio": 0.000026958973833619998
   },
   {
@@ -124268,6 +125549,13 @@
    "rceptNo": "20261117000109",
    "filed": "2026-11-17",
    "institutionalCompetition": 173.42,
+   "bids": {
+    "above": 2,
+    "top": 79,
+    "within": 15,
+    "bottom": 173,
+    "below": 432
+   },
    "lockupRatio": 0.005737681284779287
   },
   {
@@ -124283,6 +125571,13 @@
    "rceptNo": "20261012000308",
    "filed": "2026-10-12",
    "institutionalCompetition": 983.98,
+   "bids": {
+    "above": 28,
+    "top": 2279,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.13305931681493186
   },
   {
@@ -124298,6 +125593,13 @@
    "rceptNo": "20261208000291",
    "filed": "2026-12-08",
    "institutionalCompetition": 74.28,
+   "bids": {
+    "above": 3,
+    "top": 46,
+    "within": 4,
+    "bottom": 44,
+    "below": 220
+   },
    "lockupRatio": 0.00010558547143912998
   },
   {
@@ -124313,6 +125615,13 @@
    "rceptNo": "20261020000360",
    "filed": "2026-10-20",
    "institutionalCompetition": 1234.3,
+   "bids": {
+    "above": 28,
+    "top": 2304,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.0614337022256252
   },
   {
@@ -124327,6 +125636,13 @@
    "name": "아이엠스팩1호",
    "rceptNo": "20261022000373",
    "filed": "2026-10-22",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1854,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0
   },
   {
@@ -124341,6 +125657,13 @@
    "name": "한화플러스제6호스팩",
    "rceptNo": "20261019000182",
    "filed": "2026-10-19",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1903,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0
   },
   {
@@ -124356,6 +125679,13 @@
    "rceptNo": "20261104000314",
    "filed": "2026-11-04",
    "institutionalCompetition": 871.74,
+   "bids": {
+    "above": 25,
+    "top": 2164,
+    "within": 3,
+    "bottom": 5,
+    "below": 26
+   },
    "lockupRatio": 0.011259040786061655
   },
   {
@@ -124371,6 +125701,13 @@
    "rceptNo": "20261021000363",
    "filed": "2026-10-21",
    "institutionalCompetition": 630.1,
+   "bids": {
+    "above": 18,
+    "top": 1226,
+    "within": 0,
+    "bottom": 234,
+    "below": 93
+   },
    "lockupRatio": 0.002394054204311221
   },
   {
@@ -124386,6 +125723,13 @@
    "rceptNo": "20261021000239",
    "filed": "2026-10-21",
    "institutionalCompetition": 1000.07,
+   "bids": {
+    "above": 28,
+    "top": 2210,
+    "within": 1,
+    "bottom": 20,
+    "below": 0
+   },
    "lockupRatio": 0.008681406652166193
   },
   {
@@ -124401,6 +125745,13 @@
    "rceptNo": "20261109000163",
    "filed": "2026-11-09",
    "institutionalCompetition": 1051.38,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 0,
+    "bottom": 4,
+    "below": 0
+   },
    "lockupRatio": 0.04161938642958
   },
   {
@@ -124416,6 +125767,13 @@
    "rceptNo": "20261030000467",
    "filed": "2026-10-30",
    "institutionalCompetition": 66.58,
+   "bids": {
+    "above": 6,
+    "top": 90,
+    "within": 3,
+    "bottom": 119,
+    "below": 288
+   },
    "lockupRatio": 0.0006488071160523692
   },
   {
@@ -124431,6 +125789,13 @@
    "rceptNo": "20261029000504",
    "filed": "2026-10-29",
    "institutionalCompetition": 1201.81,
+   "bids": {
+    "above": 34,
+    "top": 2267,
+    "within": 0,
+    "bottom": 1,
+    "below": 1
+   },
    "lockupRatio": 0.05619305740903208
   },
   {
@@ -124444,7 +125809,14 @@
    "corpCode": "00784184",
    "name": "동원파츠",
    "rceptNo": "20261030000113",
-   "filed": "2026-10-30"
+   "filed": "2026-10-30",
+   "bids": {
+    "above": 28,
+    "top": 2165,
+    "within": 2,
+    "bottom": 0,
+    "below": 1
+   }
   },
   {
    "corpCode": "00784184",
@@ -124459,6 +125831,13 @@
    "rceptNo": "20261103000312",
    "filed": "2026-11-03",
    "institutionalCompetition": 1163.35,
+   "bids": {
+    "above": 25,
+    "top": 2346,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "lockupRatio": 0.07208279593506285
   },
   {
@@ -124474,6 +125853,13 @@
    "rceptNo": "20261130001191",
    "filed": "2026-11-30",
    "institutionalCompetition": 933.57,
+   "bids": {
+    "above": 11,
+    "top": 1878,
+    "within": 2,
+    "bottom": 21,
+    "below": 7
+   },
    "lockupRatio": 0.017831553044655515
   },
   {
@@ -124489,6 +125875,13 @@
    "rceptNo": "20261208000137",
    "filed": "2026-12-08",
    "institutionalCompetition": 83.81,
+   "bids": {
+    "above": 4,
+    "top": 52,
+    "within": 0,
+    "bottom": 72,
+    "below": 258
+   },
    "lockupRatio": 0.000815366003215061
   },
   {
@@ -124503,6 +125896,13 @@
    "name": "우리투자제1호스팩",
    "rceptNo": "20261130001296",
    "filed": "2026-11-30",
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1889,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0
   },
   {
@@ -124518,6 +125918,13 @@
    "rceptNo": "20261210000521",
    "filed": "2026-12-10",
    "institutionalCompetition": 217.02,
+   "bids": {
+    "above": 2,
+    "top": 77,
+    "within": 1,
+    "bottom": 115,
+    "below": 621
+   },
    "lockupRatio": 0.01851098110350145
   },
   {
@@ -124526,6 +125933,13 @@
    "rceptNo": "20261123000371",
    "filed": "2026-11-23",
    "institutionalCompetition": 1275.8,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1983,
+    "bottom": 0,
+    "below": 0
+   },
    "lockupRatio": 0.0015674793680988018
   },
   {
@@ -124541,6 +125955,13 @@
    "rceptNo": "20261211000512",
    "filed": "2026-12-11",
    "institutionalCompetition": 879.92,
+   "bids": {
+    "above": 24,
+    "top": 1854,
+    "within": 6,
+    "bottom": 52,
+    "below": 10
+   },
    "lockupRatio": 0.01070673646676821
   }
  ],

@@ -88474,6 +88474,13 @@
   "results": {
    "institutionalCompetition": 1148.16,
    "lockupRatio": 0.013018322082931534,
+   "bids": {
+    "above": 124,
+    "top": 0,
+    "within": 1927,
+    "bottom": 0,
+    "below": 8
+   },
    "retailCompetition": 455.8280923076923
   },
   "prices": {
@@ -90131,6 +90138,13 @@
   "results": {
    "institutionalCompetition": 16.93,
    "lockupRatio": 0.1092694788831771,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 72,
+    "bottom": 0,
+    "below": 264
+   },
    "retailCompetition": 2.112096
   },
   "prices": {
@@ -90382,6 +90396,13 @@
   "results": {
    "institutionalCompetition": 1213.84,
    "lockupRatio": 0.0031341300192346037,
+   "bids": {
+    "above": 210,
+    "top": 1881,
+    "within": 0,
+    "bottom": 19,
+    "below": 3
+   },
    "retailCompetition": 913.046652173913
   },
   "prices": {
@@ -90764,6 +90785,13 @@
   "results": {
    "institutionalCompetition": 117.83,
    "lockupRatio": 0.01916661755171804,
+   "bids": {
+    "above": 18,
+    "top": 60,
+    "within": 7,
+    "bottom": 47,
+    "below": 572
+   },
    "retailCompetition": 15.17878
   },
   "prices": {
@@ -91154,6 +91182,13 @@
   "results": {
    "institutionalCompetition": 368.45,
    "lockupRatio": 0.08505687933786141,
+   "bids": {
+    "above": 64,
+    "top": 236,
+    "within": 357,
+    "bottom": 442,
+    "below": 0
+   },
    "retailCompetition": 40.150666666666666
   },
   "prices": {
@@ -91522,6 +91557,13 @@
   "results": {
    "institutionalCompetition": 1066.9,
    "lockupRatio": 0.06333632331268467,
+   "bids": {
+    "above": 183,
+    "top": 2078,
+    "within": 1,
+    "bottom": 10,
+    "below": 1
+   },
    "retailCompetition": 858.5498333333334
   },
   "prices": {
@@ -91825,6 +91867,13 @@
   "results": {
    "institutionalCompetition": 461.95,
    "lockupRatio": 0.007163800146023762,
+   "bids": {
+    "above": 41,
+    "top": 169,
+    "within": 4,
+    "bottom": 166,
+    "below": 976
+   },
    "retailCompetition": 222.009664
   },
   "prices": {
@@ -92012,6 +92061,13 @@
   "results": {
    "institutionalCompetition": 1020.35,
    "lockupRatio": 0.23612703230702164,
+   "bids": {
+    "above": 119,
+    "top": 1949,
+    "within": 3,
+    "bottom": 5,
+    "below": 5
+   },
    "retailCompetition": 1320.6831733333333
   },
   "prices": {
@@ -92271,6 +92327,13 @@
   "results": {
    "institutionalCompetition": 240.78,
    "lockupRatio": 0.16308435243073952,
+   "bids": {
+    "above": 16,
+    "top": 153,
+    "within": 54,
+    "bottom": 1230,
+    "below": 25
+   },
    "retailCompetition": 8.59388498688085
   },
   "prices": {
@@ -92889,6 +92952,13 @@
   "results": {
    "institutionalCompetition": 1151.5,
    "lockupRatio": 0.11959967470897943,
+   "bids": {
+    "above": 177,
+    "top": 2169,
+    "within": 1,
+    "bottom": 24,
+    "below": 0
+   },
    "retailCompetition": 2268.8653066666666
   },
   "prices": {
@@ -93071,6 +93141,13 @@
   "results": {
    "institutionalCompetition": 1366.65,
    "lockupRatio": 0.04901515148550601,
+   "bids": {
+    "above": 177,
+    "top": 0,
+    "within": 841,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1696.194507936508
   },
   "prices": {
@@ -93202,6 +93279,13 @@
   "results": {
    "institutionalCompetition": 1308.07,
    "lockupRatio": 0.2333883480383704,
+   "bids": {
+    "above": 270,
+    "top": 2100,
+    "within": 3,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1312.2094666666667
   },
   "prices": {
@@ -93426,6 +93510,13 @@
   "results": {
    "institutionalCompetition": 862.62,
    "lockupRatio": 0.06099956274156016,
+   "bids": {
+    "above": 288,
+    "top": 0,
+    "within": 1981,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 816.0888469792548
   },
   "prices": {
@@ -93561,6 +93652,13 @@
   "results": {
    "institutionalCompetition": 576.65,
    "lockupRatio": 0.022784520953944006,
+   "bids": {
+    "above": 7,
+    "top": 80,
+    "within": 16,
+    "bottom": 129,
+    "below": 1542
+   },
    "retailCompetition": 1241.44704
   },
   "prices": {
@@ -93667,7 +93765,14 @@
   },
   "results": {
    "institutionalCompetition": 1394.96,
-   "lockupRatio": 0.1383622428398548
+   "lockupRatio": 0.1383622428398548,
+   "bids": {
+    "above": 325,
+    "top": 0,
+    "within": 2112,
+    "bottom": 0,
+    "below": 0
+   }
   },
   "prices": {
    "firstDayClose": 15400,
@@ -94248,6 +94353,13 @@
   "results": {
    "institutionalCompetition": 897.45,
    "lockupRatio": 0.08218586702941312,
+   "bids": {
+    "above": 144,
+    "top": 2012,
+    "within": 1,
+    "bottom": 14,
+    "below": 22
+   },
    "retailCompetition": 913.237180875761
   },
   "prices": {
@@ -94339,6 +94451,13 @@
   "results": {
    "institutionalCompetition": 951.52,
    "lockupRatio": 0.11872705018359853,
+   "bids": {
+    "above": 422,
+    "top": 0,
+    "within": 2010,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 1397.2122091266244
   },
   "prices": {
@@ -94470,6 +94589,13 @@
   "results": {
    "institutionalCompetition": 1052.62,
    "lockupRatio": 0.08194389379163411,
+   "bids": {
+    "above": 39,
+    "top": 1938,
+    "within": 123,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 652.556
   },
   "prices": {
@@ -94560,6 +94686,13 @@
   "results": {
    "institutionalCompetition": 1140.95,
    "lockupRatio": 0.14951429080744644,
+   "bids": {
+    "above": 16,
+    "top": 2000,
+    "within": 278,
+    "bottom": 0,
+    "below": 2
+   },
    "retailCompetition": 2166.0139047619045
   },
   "prices": {
@@ -94711,6 +94844,13 @@
   "results": {
    "institutionalCompetition": 816.22,
    "lockupRatio": 0.03210002669216743,
+   "bids": {
+    "above": 125,
+    "top": 1687,
+    "within": 3,
+    "bottom": 218,
+    "below": 34
+   },
    "retailCompetition": 969.32314
   },
   "prices": {
@@ -95083,6 +95223,13 @@
   },
   "results": {
    "institutionalCompetition": 995.338,
+   "bids": {
+    "above": 124,
+    "top": 0,
+    "within": 2249,
+    "bottom": 0,
+    "below": 23
+   },
    "retailCompetition": 1406.4180857142858
   },
   "prices": {
@@ -95289,6 +95436,13 @@
   "results": {
    "institutionalCompetition": 1159.43,
    "lockupRatio": 0.01826120289591087,
+   "bids": {
+    "above": 68,
+    "top": 2057,
+    "within": 68,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 999.5898666666667
   },
   "prices": {
@@ -95376,6 +95530,13 @@
   },
   "results": {
    "institutionalCompetition": 1219.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1935,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 839.833744
   },
   "prices": {
@@ -95475,6 +95636,13 @@
   "results": {
    "institutionalCompetition": 1094.25,
    "lockupRatio": 0.10137875101378752,
+   "bids": {
+    "above": 277,
+    "top": 2171,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1179.21744
   },
   "prices": {
@@ -95569,6 +95737,13 @@
   "results": {
    "institutionalCompetition": 1140.88,
    "lockupRatio": 0.2423584116686096,
+   "bids": {
+    "above": 174,
+    "top": 2027,
+    "within": 5,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1304.5064831804282
   },
   "prices": {
@@ -95688,6 +95863,13 @@
   "results": {
    "institutionalCompetition": 1232.54,
    "lockupRatio": 0.03762069794462919,
+   "bids": {
+    "above": 51,
+    "top": 2101,
+    "within": 43,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 933.5976
   },
   "prices": {
@@ -95829,6 +96011,13 @@
   "results": {
    "institutionalCompetition": 1214.55,
    "lockupRatio": 0.0554561424641434,
+   "bids": {
+    "above": 203,
+    "top": 1960,
+    "within": 0,
+    "bottom": 4,
+    "below": 1
+   },
    "retailCompetition": 1384.4804307692307
   },
   "prices": {
@@ -95927,6 +96116,13 @@
   },
   "results": {
    "institutionalCompetition": 785.41,
+   "bids": {
+    "above": 82,
+    "top": 0,
+    "within": 2069,
+    "bottom": 0,
+    "below": 24
+   },
    "retailCompetition": 664.2141428571429
   },
   "prices": {
@@ -96089,6 +96285,13 @@
   },
   "results": {
    "institutionalCompetition": 547.47,
+   "bids": {
+    "above": 128,
+    "top": 0,
+    "within": 1516,
+    "bottom": 0,
+    "below": 35
+   },
    "retailCompetition": 484.09074
   },
   "prices": {
@@ -96243,6 +96446,13 @@
   "results": {
    "institutionalCompetition": 995.61,
    "lockupRatio": 0.17183469546815694,
+   "bids": {
+    "above": 205,
+    "top": 0,
+    "within": 2164,
+    "bottom": 0,
+    "below": 2
+   },
    "retailCompetition": 1468.2326846846847
   },
   "prices": {
@@ -96306,6 +96516,13 @@
    ]
   },
   "results": {
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1825,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 113.7667452631579
   },
   "prices": {
@@ -96373,6 +96590,13 @@
   "results": {
    "institutionalCompetition": 1199.2,
    "lockupRatio": 0.0811220098505731,
+   "bids": {
+    "above": 178,
+    "top": 2144,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1797.6138933333334
   },
   "prices": {
@@ -96490,6 +96714,13 @@
   "results": {
    "institutionalCompetition": 1443.69,
    "lockupRatio": 0.13554463554463556,
+   "bids": {
+    "above": 191,
+    "top": 0,
+    "within": 2237,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2161.334642857143
   },
   "prices": {
@@ -96599,6 +96830,13 @@
   "results": {
    "institutionalCompetition": 1157.98,
    "lockupRatio": 0.23832765469704345,
+   "bids": {
+    "above": 186,
+    "top": 2098,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1880.77242
   },
   "prices": {
@@ -96803,6 +97041,13 @@
   },
   "results": {
    "institutionalCompetition": 1289.62,
+   "bids": {
+    "above": 228,
+    "top": 0,
+    "within": 2199,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2148.369017142857
   },
   "prices": {
@@ -96958,6 +97203,13 @@
   "results": {
    "institutionalCompetition": 182.15,
    "lockupRatio": 0,
+   "bids": {
+    "above": 38,
+    "top": 182,
+    "within": 4,
+    "bottom": 133,
+    "below": 296
+   },
    "retailCompetition": 44.354830769230766
   },
   "prices": {
@@ -97193,6 +97445,13 @@
   "results": {
    "institutionalCompetition": 800.83,
    "lockupRatio": 0.007667461611157976,
+   "bids": {
+    "above": 90,
+    "top": 2139,
+    "within": 0,
+    "bottom": 20,
+    "below": 2
+   },
    "retailCompetition": 577.0283047619048
   },
   "prices": {
@@ -97427,6 +97686,13 @@
   "results": {
    "institutionalCompetition": 565.55,
    "lockupRatio": 0.48365393877412993,
+   "bids": {
+    "above": 209,
+    "top": 0,
+    "within": 2248,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 927.5050344827587
   },
   "prices": {
@@ -97569,6 +97835,13 @@
   "results": {
    "institutionalCompetition": 810.6,
    "lockupRatio": 0.15639456378912403,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 0,
+    "bottom": 0,
+    "below": 2174000
+   },
    "retailCompetition": 470.1112
   },
   "prices": {
@@ -97693,6 +97966,13 @@
   "results": {
    "institutionalCompetition": 1087.6,
    "lockupRatio": 0.12083351054647529,
+   "bids": {
+    "above": 165,
+    "top": 2257,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1922.75268
   },
   "prices": {
@@ -97910,6 +98190,13 @@
   },
   "results": {
    "institutionalCompetition": 1145.4,
+   "bids": {
+    "above": 146,
+    "top": 0,
+    "within": 2151,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1972.6178227848102
   },
   "prices": {
@@ -98185,6 +98472,13 @@
   "results": {
    "institutionalCompetition": 275.66,
    "lockupRatio": 0.5685718657742201,
+   "bids": {
+    "above": 162,
+    "top": 1914,
+    "within": 1,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 285.53458
   },
   "prices": {
@@ -98272,6 +98566,13 @@
   },
   "results": {
    "institutionalCompetition": 1154.52,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1954,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 326.26753333333335
   },
   "prices": {
@@ -98377,6 +98678,13 @@
   },
   "results": {
    "institutionalCompetition": 832.887,
+   "bids": {
+    "above": 164,
+    "top": 0,
+    "within": 2205,
+    "bottom": 0,
+    "below": 22
+   },
    "retailCompetition": 972.3669493333333
   },
   "prices": {
@@ -98489,6 +98797,13 @@
   "results": {
    "institutionalCompetition": 739.17,
    "lockupRatio": 0.2736575779440246,
+   "bids": {
+    "above": 92,
+    "top": 2152,
+    "within": 78,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1472.4801052631578
   },
   "prices": {
@@ -98756,6 +99071,13 @@
   },
   "results": {
    "institutionalCompetition": 1254.36,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1925,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 747.34874
   },
   "prices": {
@@ -98868,6 +99190,13 @@
   "results": {
    "institutionalCompetition": 1109.86,
    "lockupRatio": 0.06307930484619814,
+   "bids": {
+    "above": 51,
+    "top": 2167,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1
   },
   "prices": {
@@ -99016,6 +99345,13 @@
   },
   "results": {
    "institutionalCompetition": 1152.98,
+   "bids": {
+    "above": 132,
+    "top": 2129,
+    "within": 4,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 2865.176213333333
   },
   "prices": {
@@ -99139,6 +99475,13 @@
   "results": {
    "institutionalCompetition": 1233.11,
    "lockupRatio": 0,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1822,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 81.25188444444444
   },
   "prices": {
@@ -99252,6 +99595,13 @@
   "results": {
    "institutionalCompetition": 1015.93,
    "lockupRatio": 0.2975614573640562,
+   "bids": {
+    "above": 74,
+    "top": 2095,
+    "within": 1,
+    "bottom": 2,
+    "below": 0
+   },
    "retailCompetition": 761.9996090909091
   },
   "prices": {
@@ -99365,6 +99715,13 @@
   "results": {
    "institutionalCompetition": 942.71,
    "lockupRatio": 0.030265568954204194,
+   "bids": {
+    "above": 46,
+    "top": 0,
+    "within": 2121,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1154.5434936708862
   },
   "prices": {
@@ -99502,6 +99859,13 @@
   },
   "results": {
    "institutionalCompetition": 1205.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1978,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 115.29265454545454
   },
   "prices": {
@@ -99601,6 +99965,13 @@
   },
   "results": {
    "institutionalCompetition": 1017.78,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1733,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 122.75673142857143
   },
   "prices": {
@@ -99684,6 +100055,13 @@
   "results": {
    "institutionalCompetition": 488.95,
    "lockupRatio": 0.6208333424473556,
+   "bids": {
+    "above": 121,
+    "top": 1893,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 704.3963411764706
   },
   "prices": {
@@ -99806,6 +100184,13 @@
   "results": {
    "institutionalCompetition": 1031.39,
    "lockupRatio": 0.6757016664613771,
+   "bids": {
+    "above": 96,
+    "top": 0,
+    "within": 2114,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2203.9742333333334
   },
   "prices": {
@@ -99935,6 +100320,13 @@
   },
   "results": {
    "institutionalCompetition": 231.87,
+   "bids": {
+    "above": 30,
+    "top": 1221,
+    "within": 28,
+    "bottom": 0,
+    "below": 4
+   },
    "retailCompetition": 390.1783157894737
   },
   "prices": {
@@ -100044,6 +100436,13 @@
   },
   "results": {
    "institutionalCompetition": 790.49,
+   "bids": {
+    "above": 103,
+    "top": 2153,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1130.3272037037036
   },
   "prices": {
@@ -100149,7 +100548,7 @@
   }
  },
  {
-  "id": "ndaa6390e-20250516",
+  "id": "01957282-20250516",
   "name": "테라뷰",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -100161,16 +100560,30 @@
    "demandForecastEnd": "2025-11-19",
    "subscriptionStart": "2025-11-21",
    "subscriptionEnd": "2025-11-24",
-   "listing": "2025-12-09"
+   "listing": "2025-12-09",
+   "refund": "2025-11-26"
   },
   "offer": {
    "underwriters": [
     "삼성증권(주)"
    ],
    "finalPrice": 8000,
-   "amountKrw": 40000000000
+   "amountKrw": 40000000000,
+   "priceBandLow": 7000,
+   "priceBandHigh": 8000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 646,
+   "lockupRatio": 0.10191694019133618,
+   "bids": {
+    "above": 12,
+    "top": 1752,
+    "within": 29,
+    "bottom": 5,
+    "below": 0
+   },
+   "retailCompetition": 42.745872
+  },
   "prices": {
    "firstDayClose": 16000,
    "month1": 10420,
@@ -100181,7 +100594,8 @@
    "latestDate": "2026-12-15"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250121000231"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250121000231",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251014000384"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -100207,7 +100621,32 @@
    "auditor": "삼일회계법인",
    "listingShares": 35517731,
    "offerShares": 5000000
-  }
+  },
+  "corpCode": "01957282",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "assets": 5,
+    "revenue": 1
+   },
+   {
+    "year": 2025,
+    "assets": 6,
+    "revenue": 4
+   },
+   {
+    "year": 2024,
+    "assets": 4,
+    "revenue": 4
+   },
+   {
+    "year": 2023,
+    "assets": 4,
+    "revenue": 4
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "n4176ca6e-20250519",
@@ -100303,6 +100742,13 @@
   },
   "results": {
    "institutionalCompetition": 1058.2,
+   "bids": {
+    "above": 160,
+    "top": 2139,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2781.5034842249656
   },
   "prices": {
@@ -100461,6 +100907,13 @@
   },
   "results": {
    "institutionalCompetition": 1072.41,
+   "bids": {
+    "above": 166,
+    "top": 2043,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2427.234409090909
   },
   "prices": {
@@ -100712,6 +101165,13 @@
   "results": {
    "institutionalCompetition": 615.89,
    "lockupRatio": 0.30419038588310177,
+   "bids": {
+    "above": 60,
+    "top": 2200,
+    "within": 0,
+    "bottom": 1,
+    "below": 1
+   },
    "retailCompetition": 846.86576
   },
   "prices": {
@@ -100983,6 +101443,13 @@
   "results": {
    "institutionalCompetition": 1173.21,
    "lockupRatio": 0.10431559392416129,
+   "bids": {
+    "above": 55,
+    "top": 2166,
+    "within": 8,
+    "bottom": 1,
+    "below": 1
+   },
    "retailCompetition": 1429.6295692307692
   },
   "prices": {
@@ -101223,6 +101690,13 @@
   "results": {
    "institutionalCompetition": 976.92,
    "lockupRatio": 0.17042605861831248,
+   "bids": {
+    "above": 80,
+    "top": 2016,
+    "within": 8,
+    "bottom": 8,
+    "below": 20
+   },
    "retailCompetition": 884.8824285714286
   },
   "prices": {
@@ -101425,6 +101899,13 @@
   "results": {
    "institutionalCompetition": 1181.37,
    "lockupRatio": 0.00003787202366023327,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1859,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 538.0875911111111
   },
   "prices": {
@@ -101560,6 +102041,13 @@
   },
   "results": {
    "institutionalCompetition": 971.64,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1510,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 82.45993
   },
   "prices": {
@@ -101665,6 +102153,13 @@
   },
   "results": {
    "institutionalCompetition": 915.92,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1681,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 202.62997866666666
   },
   "prices": {
@@ -101760,6 +102255,13 @@
   },
   "results": {
    "institutionalCompetition": 1091.43,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1750,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 70.389448
   },
   "prices": {
@@ -101865,6 +102367,13 @@
   },
   "results": {
    "institutionalCompetition": 1303.874,
+   "bids": {
+    "above": 126,
+    "top": 0,
+    "within": 2176,
+    "bottom": 0,
+    "below": 3
+   },
    "retailCompetition": 3224.75944
   },
   "prices": {
@@ -101950,6 +102459,13 @@
   "results": {
    "institutionalCompetition": 1334.91,
    "lockupRatio": 0.424526489560935,
+   "bids": {
+    "above": 111,
+    "top": 2128,
+    "within": 1,
+    "bottom": 2,
+    "below": 0
+   },
    "retailCompetition": 1960.8698444444444
   },
   "prices": {
@@ -102060,6 +102576,13 @@
   "results": {
    "institutionalCompetition": 879.08,
    "lockupRatio": 0.0563427988983864,
+   "bids": {
+    "above": 42,
+    "top": 1771,
+    "within": 129,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 699.6369302325581
   },
   "prices": {
@@ -102264,6 +102787,13 @@
   "results": {
    "institutionalCompetition": 1352.63,
    "lockupRatio": 0.6392277056021022,
+   "bids": {
+    "above": 97,
+    "top": 2127,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2094.085771428571
   },
   "prices": {
@@ -102400,6 +102930,13 @@
   "results": {
    "institutionalCompetition": 962.34,
    "lockupRatio": 0.6543356381272631,
+   "bids": {
+    "above": 77,
+    "top": 2115,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1199.94218
   },
   "prices": {
@@ -102647,6 +103184,13 @@
   "results": {
    "institutionalCompetition": 1139.61,
    "lockupRatio": 0.17822601339692595,
+   "bids": {
+    "above": 47,
+    "top": 2164,
+    "within": 0,
+    "bottom": 20,
+    "below": 0
+   },
    "retailCompetition": 607.3875294117647
   },
   "prices": {
@@ -102756,6 +103300,13 @@
   "results": {
    "institutionalCompetition": 959.96,
    "lockupRatio": 0.5341770872184128,
+   "bids": {
+    "above": 81,
+    "top": 2031,
+    "within": 6,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1566.5619344262295
   },
   "prices": {
@@ -102873,6 +103424,13 @@
   },
   "results": {
    "institutionalCompetition": 436.89,
+   "bids": {
+    "above": 13,
+    "top": 247,
+    "within": 44,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 967.6042148148148
   },
   "prices": {
@@ -103030,6 +103588,13 @@
   "results": {
    "institutionalCompetition": 1328.82,
    "lockupRatio": 0.43057991835990056,
+   "bids": {
+    "above": 63,
+    "top": 2132,
+    "within": 11,
+    "bottom": 1,
+    "below": 5
+   },
    "retailCompetition": 1913.4413559322034
   },
   "prices": {
@@ -103154,6 +103719,13 @@
   },
   "results": {
    "institutionalCompetition": 55.23,
+   "bids": {
+    "above": 20,
+    "top": 189,
+    "within": 7,
+    "bottom": 354,
+    "below": 166
+   },
    "retailCompetition": 302.11319555555554
   },
   "prices": {
@@ -103292,6 +103864,13 @@
   },
   "results": {
    "institutionalCompetition": 756.19,
+   "bids": {
+    "above": 117,
+    "top": 2283,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1833.02352
   },
   "prices": {
@@ -103404,6 +103983,13 @@
   },
   "results": {
    "institutionalCompetition": 671.98,
+   "bids": {
+    "above": 100,
+    "top": 2293,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1736.7704074650078
   },
   "prices": {
@@ -103541,6 +104127,13 @@
   },
   "results": {
    "institutionalCompetition": 848.91,
+   "bids": {
+    "above": 116,
+    "top": 2079,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1865.9616116504853
   },
   "prices": {
@@ -103810,6 +104403,13 @@
   "results": {
    "institutionalCompetition": 650.14,
    "lockupRatio": 0.14379870986159746,
+   "bids": {
+    "above": 55,
+    "top": 2238,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1353.123648
   },
   "prices": {
@@ -103923,6 +104523,13 @@
   "results": {
    "institutionalCompetition": 1092.11,
    "lockupRatio": 0.025637700894121054,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1776,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 415.44636551724136
   },
   "prices": {
@@ -104144,6 +104751,13 @@
   },
   "results": {
    "institutionalCompetition": 1059.29,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1853,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 166.54097333333334
   },
   "prices": {
@@ -104287,6 +104901,13 @@
   },
   "results": {
    "institutionalCompetition": 1015.37,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1685,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 120.35741333333333
   },
   "prices": {
@@ -104395,6 +105016,13 @@
   },
   "results": {
    "institutionalCompetition": 1114.14,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1845,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 203.006056
   },
   "prices": {
@@ -104490,6 +105118,13 @@
   "results": {
    "institutionalCompetition": 1098.41,
    "lockupRatio": 0.02576686711675029,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1827,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 210.22731650485437
   },
   "prices": {
@@ -104579,6 +105214,13 @@
   "results": {
    "institutionalCompetition": 1143.94,
    "lockupRatio": 0.005668934240362812,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1713,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 115.5504
   },
   "prices": {
@@ -104807,6 +105449,13 @@
   },
   "results": {
    "institutionalCompetition": 1144.01,
+   "bids": {
+    "above": 1,
+    "top": 0,
+    "within": 1993,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 593.86366
   },
   "prices": {
@@ -104914,6 +105563,13 @@
   },
   "results": {
    "institutionalCompetition": 1144.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1878,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 646.622184
   },
   "prices": {
@@ -105062,6 +105718,13 @@
   },
   "results": {
    "institutionalCompetition": 1076.96,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1895,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 421.70394285714286
   },
   "prices": {
@@ -105169,6 +105832,13 @@
   "results": {
    "institutionalCompetition": 1172.59,
    "lockupRatio": 0.274344612359809,
+   "bids": {
+    "above": 74,
+    "top": 2133,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1671.4567272727272
   },
   "prices": {
@@ -105305,6 +105975,13 @@
   "results": {
    "institutionalCompetition": 1140.11,
    "lockupRatio": 0.7302842677341395,
+   "bids": {
+    "above": 76,
+    "top": 2032,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2013.8038465227817
   },
   "prices": {
@@ -105445,6 +106122,13 @@
   "results": {
    "institutionalCompetition": 983.98,
    "lockupRatio": 0.13305931681493186,
+   "bids": {
+    "above": 28,
+    "top": 2279,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 986.8876585969887
   },
   "prices": {
@@ -105587,6 +106271,13 @@
   "results": {
    "institutionalCompetition": 1124.21,
    "lockupRatio": 0.7570061265416262,
+   "bids": {
+    "above": 91,
+    "top": 2302,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2711.060539130435
   },
   "prices": {
@@ -105683,6 +106374,13 @@
   },
   "results": {
    "institutionalCompetition": 1166.41,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1822,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 239.60184
   },
   "prices": {
@@ -105857,6 +106555,13 @@
   "results": {
    "institutionalCompetition": 1108.93,
    "lockupRatio": 0.7539928162383764,
+   "bids": {
+    "above": 124,
+    "top": 2184,
+    "within": 5,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2428.254750929368
   },
   "prices": {
@@ -105994,6 +106699,13 @@
   },
   "results": {
    "institutionalCompetition": 948.16,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1551,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 194.48497454545455
   },
   "prices": {
@@ -106130,6 +106842,13 @@
   "results": {
    "institutionalCompetition": 962.1,
    "lockupRatio": 0.760965526372525,
+   "bids": {
+    "above": 98,
+    "top": 2202,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1899.28934
   },
   "prices": {
@@ -106237,6 +106956,13 @@
   "results": {
    "institutionalCompetition": 839.23,
    "lockupRatio": 0.7600850241865181,
+   "bids": {
+    "above": 87,
+    "top": 2219,
+    "within": 3,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1805.80208
   },
   "prices": {
@@ -106336,6 +107062,13 @@
   },
   "results": {
    "institutionalCompetition": 1159.11,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 149,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1870.3838666666666
   },
   "prices": {
@@ -106378,7 +107111,7 @@
   "track": "general"
  },
  {
-  "id": "n9daa3792-20251030",
+  "id": "01370517-20251030",
   "name": "스트라드비젼",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -106390,16 +107123,54 @@
    "demandForecastEnd": "2026-06-15",
    "subscriptionStart": "2026-06-18",
    "subscriptionEnd": "2026-06-19",
-   "listing": "2026-06-30"
+   "listing": "2026-06-30",
+   "payment": "2026-06-23",
+   "refund": "2026-06-23",
+   "allotmentNotice": "2026-06-23"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
    "finalPrice": 12000,
-   "amountKrw": 84000000000
+   "amountKrw": 84000000000,
+   "priceBandLow": 12000,
+   "priceBandHigh": 14000,
+   "shares": 7000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 7000000,
+     "amount": 84000000000,
+     "fee": 2549999880
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      1750000,
+      1750000
+     ]
+    }
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 381.3,
+   "bids": {
+    "above": 49,
+    "top": 971,
+    "within": 5,
+    "bottom": 545,
+    "below": 20
+   },
+   "retailCompetition": 45.83258857142857
+  },
   "prices": {
    "firstDayClose": 7200,
    "month1": 2615,
@@ -106408,7 +107179,8 @@
    "latestDate": "2026-12-15"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250730000176"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250730000176",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260409002935"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -106439,7 +107211,48 @@
    "auditor": "삼일회계법인",
    "listingShares": 53165213,
    "offerShares": 7000000
-  }
+  },
+  "corpCode": "01370517",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "assets": 3443963,
+    "liabilities": 1593357,
+    "equity": 1850606,
+    "revenue": 935709,
+    "operatingIncome": 21175,
+    "netIncome": 17904
+   },
+   {
+    "year": 2025,
+    "assets": 3605191,
+    "liabilities": 1730472,
+    "equity": 1874719,
+    "revenue": 4252067,
+    "operatingIncome": 255302,
+    "netIncome": 182484
+   },
+   {
+    "year": 2024,
+    "assets": 3349517,
+    "liabilities": 1618991,
+    "equity": 1730526,
+    "revenue": 3713617,
+    "operatingIncome": 224434,
+    "netIncome": 170788
+   },
+   {
+    "year": 2023,
+    "assets": 2843057,
+    "liabilities": 1250745,
+    "equity": 1592312,
+    "revenue": 3065015,
+    "operatingIncome": 181414,
+    "netIncome": 137764
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "01949469-20251104",
@@ -106506,6 +107319,13 @@
   },
   "results": {
    "institutionalCompetition": 1137.49,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1984,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 914.50372
   },
   "prices": {
@@ -106774,6 +107594,13 @@
    ]
   },
   "results": {
+   "bids": {
+    "above": 39,
+    "top": 2194,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   },
    "retailCompetition": 2783.88665
   },
   "prices": {
@@ -106876,6 +107703,13 @@
   },
   "results": {
    "lockupRatio": 0.12388511498450921,
+   "bids": {
+    "above": 16,
+    "top": 754,
+    "within": 40,
+    "bottom": 1174,
+    "below": 0
+   },
    "retailCompetition": 157.92421066666665
   },
   "prices": {
@@ -107027,6 +107861,13 @@
   "results": {
    "institutionalCompetition": 868.64,
    "lockupRatio": 0.040500728088029576,
+   "bids": {
+    "above": 19,
+    "top": 2185,
+    "within": 3,
+    "bottom": 40,
+    "below": 14
+   },
    "retailCompetition": 332.81970666666666
   },
   "prices": {
@@ -107131,6 +107972,13 @@
   },
   "results": {
    "institutionalCompetition": 1238,
+   "bids": {
+    "above": 60,
+    "top": 2155,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   },
    "retailCompetition": 1510.56842
   },
   "prices": {
@@ -107333,6 +108181,13 @@
    ]
   },
   "results": {
+   "bids": {
+    "above": 63,
+    "top": 2338,
+    "within": 1,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 2807.7898747628083
   },
   "prices": {
@@ -107471,6 +108326,13 @@
   },
   "results": {
    "lockupRatio": 0.01474283192449841,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2014,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1403.74224
   },
   "prices": {
@@ -107563,6 +108425,13 @@
   },
   "results": {
    "lockupRatio": 0.00004394918981426545,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2052,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 569.2726614173229
   },
   "prices": {
@@ -107675,6 +108544,13 @@
   "results": {
    "institutionalCompetition": 1388.6,
    "lockupRatio": 0.0026538492854401114,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2033,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1601.36588
   },
   "prices": {
@@ -107848,6 +108724,13 @@
   },
   "results": {
    "lockupRatio": 0.6723511673359793,
+   "bids": {
+    "above": 66,
+    "top": 2297,
+    "within": 2,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 3169.8560615384617
   },
   "prices": {
@@ -107960,6 +108843,13 @@
    }
   },
   "results": {
+   "bids": {
+    "above": 56,
+    "top": 2311,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 3304.7602
   },
   "prices": {
@@ -108103,6 +108993,13 @@
   "results": {
    "institutionalCompetition": 1196.99,
    "lockupRatio": 0.01293800539083558,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1800,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 747.8515037037037
   },
   "prices": {
@@ -108256,6 +109153,13 @@
   "results": {
    "institutionalCompetition": 1271.12,
    "lockupRatio": 0.00040384248255085796,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2054,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1727.58812
   },
   "prices": {
@@ -108300,7 +109204,7 @@
   "track": "general"
  },
  {
-  "id": "n903d65dd-20251216",
+  "id": "01722066-20251216",
   "name": "빅웨이브로보틱스",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -108312,7 +109216,10 @@
    "demandForecastEnd": "2026-09-11",
    "subscriptionStart": "2026-09-15",
    "subscriptionEnd": "2026-09-16",
-   "listing": "2026-09-29"
+   "listing": "2026-09-29",
+   "payment": "2026-09-18",
+   "refund": "2026-09-18",
+   "allotmentNotice": "2026-09-18"
   },
   "offer": {
    "underwriters": [
@@ -108320,9 +109227,73 @@
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 18000,
-   "amountKrw": 28800000000
+   "amountKrw": 28800000000,
+   "priceBandLow": 15000,
+   "priceBandHigh": 18000,
+   "shares": 1600000,
+   "faceValue": 100,
+   "secondaryShares": 80000,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표",
+     "shares": 816000,
+     "amount": 12240000000,
+     "fee": 378216000
+    },
+    {
+     "name": "미래에셋증권",
+     "role": "공동",
+     "shares": 784000,
+     "amount": 11760000000,
+     "fee": 363384000
+    }
+   ],
+   "allotment": {
+    "employee": {
+     "pct": [
+      9.83,
+      9.83
+     ],
+     "shares": [
+      157316,
+      157316
+     ]
+    },
+    "institution": {
+     "pct": [
+      65.17,
+      65.17
+     ],
+     "shares": [
+      1042684,
+      1042684
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      400000,
+      400000
+     ]
+    }
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1109.37,
+   "lockupRatio": 0.18135008869877342,
+   "bids": {
+    "above": 77,
+    "top": 2068,
+    "within": 1,
+    "bottom": 4,
+    "below": 1
+   },
+   "retailCompetition": 1307.781225
+  },
   "prices": {
    "firstDayClose": 29900,
    "month1": 29450,
@@ -108330,7 +109301,8 @@
    "latestDate": "2026-12-15"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20251002000228"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20251002000228",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260504000390"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -108363,7 +109335,36 @@
    "auditor": "삼일회계법인",
    "listingShares": 10647865,
    "offerShares": 2000000
-  }
+  },
+  "corpCode": "01722066",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "assets": 114029,
+    "liabilities": 21387,
+    "revenue": 14519,
+    "operatingIncome": -5569,
+    "netIncome": -9272
+   },
+   {
+    "year": 2025,
+    "assets": 108221,
+    "liabilities": 18517,
+    "revenue": 36918,
+    "operatingIncome": -12620,
+    "netIncome": -24670
+   },
+   {
+    "year": 2024,
+    "assets": 117411,
+    "liabilities": 22383,
+    "revenue": 35168,
+    "operatingIncome": 395,
+    "netIncome": -9053
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "01755259-20251217",
@@ -108427,6 +109428,13 @@
   "results": {
    "institutionalCompetition": 847.76,
    "lockupRatio": 0.046447443243635485,
+   "bids": {
+    "above": 36,
+    "top": 2250,
+    "within": 1,
+    "bottom": 8,
+    "below": 4
+   },
    "retailCompetition": 1191.1540059138272
   },
   "prices": {
@@ -108641,6 +109649,13 @@
   "results": {
    "institutionalCompetition": 938.24,
    "lockupRatio": 0.00779164327350064,
+   "bids": {
+    "above": 25,
+    "top": 1947,
+    "within": 2,
+    "bottom": 32,
+    "below": 0
+   },
    "retailCompetition": 1079.54825
   },
   "prices": {
@@ -108799,6 +109814,13 @@
   },
   "results": {
    "institutionalCompetition": 1327.13,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2187,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1468.8778461538461
   },
   "prices": {
@@ -108903,6 +109925,13 @@
   "results": {
    "institutionalCompetition": 1146.41,
    "lockupRatio": 0.17931647424614836,
+   "bids": {
+    "above": 69,
+    "top": 2160,
+    "within": 0,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 1706.7105333333334
   },
   "prices": {
@@ -108990,6 +110019,13 @@
   "results": {
    "institutionalCompetition": 63.41,
    "lockupRatio": 0.0017242829506266297,
+   "bids": {
+    "above": 6,
+    "top": 67,
+    "within": 2,
+    "bottom": 74,
+    "below": 96
+   },
    "retailCompetition": 2.84906
   },
   "prices": {
@@ -109058,7 +110094,7 @@
   "track": "general"
  },
  {
-  "id": "nad440378-20260130",
+  "id": "02031369-20260130",
   "name": "인제니아테라퓨틱스",
   "market": "KOSDAQ",
   "listingType": "general",
@@ -109077,9 +110113,20 @@
     "삼성증권(주)"
    ],
    "finalPrice": 12000,
-   "amountKrw": 60000000000
+   "amountKrw": 60000000000,
+   "priceBandLow": 12000,
+   "priceBandHigh": 14500
   },
-  "results": {},
+  "results": {
+   "bids": {
+    "above": 10,
+    "top": 129,
+    "within": 0,
+    "bottom": 72,
+    "below": 91
+   },
+   "retailCompetition": 3.090008
+  },
   "prices": {
    "firstDayClose": 17990,
    "month1": 14250,
@@ -109088,7 +110135,8 @@
    "latestDate": "2026-12-15"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250923000002"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250923000002",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260610000622"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -109115,7 +110163,9 @@
    "auditor": "삼일회계법인",
    "listingShares": 49439111,
    "offerShares": 5000000
-  }
+  },
+  "corpCode": "02031369",
+  "track": "general"
  },
  {
   "id": "n86921d8d-20260212",
@@ -109198,6 +110248,13 @@
   "results": {
    "institutionalCompetition": 184.06,
    "lockupRatio": 0.001014160378927196,
+   "bids": {
+    "above": 20,
+    "top": 241,
+    "within": 0,
+    "bottom": 158,
+    "below": 17
+   },
    "retailCompetition": 10.292
   },
   "prices": {
@@ -109418,6 +110475,13 @@
   },
   "results": {
    "institutionalCompetition": 1087.58,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1797,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1
   },
   "prices": {
@@ -109521,6 +110585,13 @@
   },
   "results": {
    "lockupRatio": 0,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2074,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1274.765898181818
   },
   "prices": {
@@ -109622,6 +110693,13 @@
    }
   },
   "results": {
+   "bids": {
+    "above": 19,
+    "top": 1685,
+    "within": 5,
+    "bottom": 57,
+    "below": 1
+   },
    "retailCompetition": 529.9858461538462
   },
   "prices": {
@@ -109747,6 +110825,13 @@
   "results": {
    "institutionalCompetition": 101.91,
    "lockupRatio": 0.1508067730622602,
+   "bids": {
+    "above": 10,
+    "top": 137,
+    "within": 1,
+    "bottom": 93,
+    "below": 69
+   },
    "retailCompetition": 25.73092
   },
   "prices": {
@@ -109891,6 +110976,13 @@
   "results": {
    "institutionalCompetition": 1234.3,
    "lockupRatio": 0.0614337022256252,
+   "bids": {
+    "above": 28,
+    "top": 2304,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1410.875584
   },
   "prices": {
@@ -110057,6 +111149,13 @@
   "results": {
    "institutionalCompetition": 714.52,
    "lockupRatio": 0.019090625361482202,
+   "bids": {
+    "above": 62,
+    "top": 2054,
+    "within": 3,
+    "bottom": 12,
+    "below": 0
+   },
    "retailCompetition": 667.1794463937622
   },
   "prices": {
@@ -110207,6 +111306,13 @@
   },
   "results": {
    "institutionalCompetition": 240.46,
+   "bids": {
+    "above": 2,
+    "top": 183,
+    "within": 0,
+    "bottom": 207,
+    "below": 434
+   },
    "retailCompetition": 6.921914285714286
   },
   "prices": {
@@ -110303,6 +111409,13 @@
   "results": {
    "institutionalCompetition": 1201.81,
    "lockupRatio": 0.05619305740903208,
+   "bids": {
+    "above": 34,
+    "top": 2267,
+    "within": 0,
+    "bottom": 1,
+    "below": 1
+   },
    "retailCompetition": 1343.3241818181818
   },
   "prices": {
@@ -110410,6 +111523,13 @@
   },
   "results": {
    "lockupRatio": 0,
+   "bids": {
+    "above": 4,
+    "top": 57,
+    "within": 1,
+    "bottom": 113,
+    "below": 743
+   },
    "retailCompetition": 172.91568
   },
   "prices": {
@@ -110495,6 +111615,13 @@
   "results": {
    "institutionalCompetition": 123.19,
    "lockupRatio": 0.0026788758462812333,
+   "bids": {
+    "above": 3,
+    "top": 65,
+    "within": 2,
+    "bottom": 55,
+    "below": 829
+   },
    "retailCompetition": 57.1497
   },
   "prices": {
@@ -110603,6 +111730,13 @@
   "results": {
    "institutionalCompetition": 1248.47,
    "lockupRatio": 0.03651874763877338,
+   "bids": {
+    "above": 22,
+    "top": 2277,
+    "within": 0,
+    "bottom": 4,
+    "below": 16
+   },
    "retailCompetition": 1477.64905
   },
   "prices": {
@@ -110736,6 +111870,13 @@
   "results": {
    "institutionalCompetition": 1187.74,
    "lockupRatio": 0.21747112565790935,
+   "bids": {
+    "above": 25,
+    "top": 2130,
+    "within": 6,
+    "bottom": 1,
+    "below": 1
+   },
    "retailCompetition": 1676.2621
   },
   "prices": {
@@ -110879,6 +112020,13 @@
   "results": {
    "institutionalCompetition": 1096.56,
    "lockupRatio": 0.30615164336992545,
+   "bids": {
+    "above": 53,
+    "top": 2191,
+    "within": 0,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1542.35512
   },
   "prices": {
@@ -111005,6 +112153,13 @@
   },
   "results": {
    "institutionalCompetition": 213.31,
+   "bids": {
+    "above": 7,
+    "top": 442,
+    "within": 1,
+    "bottom": 165,
+    "below": 8
+   },
    "retailCompetition": 5.509858823529412
   },
   "prices": {
@@ -111115,6 +112270,13 @@
   "results": {
    "institutionalCompetition": 219.56,
    "lockupRatio": 0.0897823228811475,
+   "bids": {
+    "above": 3,
+    "top": 65,
+    "within": 4,
+    "bottom": 426,
+    "below": 546
+   },
    "retailCompetition": 1047.78082
   },
   "prices": {
@@ -111232,6 +112394,13 @@
   "results": {
    "institutionalCompetition": 1136.84,
    "lockupRatio": 0.3607142478438283,
+   "bids": {
+    "above": 36,
+    "top": 2359,
+    "within": 0,
+    "bottom": 3,
+    "below": 0
+   },
    "retailCompetition": 1741.476304
   },
   "prices": {
@@ -111421,6 +112590,13 @@
   "results": {
    "institutionalCompetition": 152.36,
    "lockupRatio": 0.000026958973833619998,
+   "bids": {
+    "above": 7,
+    "top": 74,
+    "within": 2,
+    "bottom": 285,
+    "below": 444
+   },
    "retailCompetition": 19.27458426966292
   },
   "prices": {
@@ -111699,6 +112875,13 @@
   },
   "results": {
    "institutionalCompetition": 388.84,
+   "bids": {
+    "above": 32,
+    "top": 2287,
+    "within": 2,
+    "bottom": 13,
+    "below": 0
+   },
    "retailCompetition": 408.1682088208821
   },
   "prices": {
@@ -111831,6 +113014,13 @@
   },
   "results": {
    "lockupRatio": 0.020887026890255782,
+   "bids": {
+    "above": 11,
+    "top": 270,
+    "within": 4,
+    "bottom": 290,
+    "below": 553
+   },
    "retailCompetition": 3.552697247706422
   },
   "prices": {
@@ -112031,6 +113221,13 @@
   "results": {
    "institutionalCompetition": 871.74,
    "lockupRatio": 0.011259040786061655,
+   "bids": {
+    "above": 25,
+    "top": 2164,
+    "within": 3,
+    "bottom": 5,
+    "below": 26
+   },
    "retailCompetition": 834.73035
   },
   "prices": {
@@ -112161,6 +113358,13 @@
   "results": {
    "institutionalCompetition": 74.28,
    "lockupRatio": 0.00010558547143912998,
+   "bids": {
+    "above": 3,
+    "top": 46,
+    "within": 4,
+    "bottom": 44,
+    "below": 220
+   },
    "retailCompetition": 5.217694117647059
   },
   "prices": {},
@@ -112335,6 +113539,13 @@
   },
   "results": {
    "lockupRatio": 0.0000483971352767687,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2042,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 356.99786352941175
   },
   "prices": {
@@ -112461,6 +113672,13 @@
   "results": {
    "institutionalCompetition": 173.42,
    "lockupRatio": 0.005737681284779287,
+   "bids": {
+    "above": 2,
+    "top": 79,
+    "within": 15,
+    "bottom": 173,
+    "below": 432
+   },
    "retailCompetition": 0.8853
   },
   "prices": {
@@ -112590,6 +113808,13 @@
   "results": {
    "institutionalCompetition": 83.81,
    "lockupRatio": 0.000815366003215061,
+   "bids": {
+    "above": 4,
+    "top": 52,
+    "within": 0,
+    "bottom": 72,
+    "below": 258
+   },
    "retailCompetition": 1.6071
   },
   "prices": {},
@@ -112781,6 +114006,13 @@
   "results": {
    "institutionalCompetition": 1051.38,
    "lockupRatio": 0.04161938642958,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 0,
+    "bottom": 4,
+    "below": 0
+   },
    "retailCompetition": 1851.1420454545455
   },
   "prices": {
@@ -112960,6 +114192,13 @@
   },
   "results": {
    "institutionalCompetition": 1228.38,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1934,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1
   },
   "prices": {
@@ -113081,6 +114320,13 @@
   },
   "results": {
    "lockupRatio": 7.780186696472043e-7,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 2025,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 494.62186285714284
   },
   "prices": {
@@ -113168,6 +114414,13 @@
   },
   "results": {
    "lockupRatio": 0,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1903,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 185.74816666666666
   },
   "prices": {
@@ -113274,6 +114527,13 @@
   "results": {
    "institutionalCompetition": 1041.02,
    "lockupRatio": 1,
+   "bids": {
+    "above": 27,
+    "top": 2233,
+    "within": 3,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1253.3942666666667
   },
   "prices": {
@@ -113402,6 +114662,13 @@
   "results": {
    "institutionalCompetition": 1000.07,
    "lockupRatio": 0.008681406652166193,
+   "bids": {
+    "above": 28,
+    "top": 2210,
+    "within": 1,
+    "bottom": 20,
+    "below": 0
+   },
    "retailCompetition": 684.7336814159293
   },
   "prices": {
@@ -113623,6 +114890,13 @@
   "results": {
    "institutionalCompetition": 630.1,
    "lockupRatio": 0.002394054204311221,
+   "bids": {
+    "above": 18,
+    "top": 1226,
+    "within": 0,
+    "bottom": 234,
+    "below": 93
+   },
    "retailCompetition": 28.949690909090908
   },
   "prices": {
@@ -113979,7 +115253,14 @@
   },
   "results": {
    "institutionalCompetition": 879.92,
-   "lockupRatio": 0.01070673646676821
+   "lockupRatio": 0.01070673646676821,
+   "bids": {
+    "above": 24,
+    "top": 1854,
+    "within": 6,
+    "bottom": 52,
+    "below": 10
+   }
   },
   "prices": {},
   "links": {
@@ -114319,6 +115600,13 @@
   "results": {
    "institutionalCompetition": 933.57,
    "lockupRatio": 0.017831553044655515,
+   "bids": {
+    "above": 11,
+    "top": 1878,
+    "within": 2,
+    "bottom": 21,
+    "below": 7
+   },
    "retailCompetition": 523.6271529411765
   },
   "prices": {
@@ -114402,6 +115690,13 @@
   },
   "results": {
    "lockupRatio": 0,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1854,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 1112.730312
   },
   "prices": {
@@ -114552,6 +115847,13 @@
   "results": {
    "institutionalCompetition": 66.58,
    "lockupRatio": 0.0006488071160523692,
+   "bids": {
+    "above": 6,
+    "top": 90,
+    "within": 3,
+    "bottom": 119,
+    "below": 288
+   },
    "retailCompetition": 13.261496
   },
   "prices": {
@@ -114965,7 +116267,14 @@
   },
   "results": {
    "institutionalCompetition": 217.02,
-   "lockupRatio": 0.01851098110350145
+   "lockupRatio": 0.01851098110350145,
+   "bids": {
+    "above": 2,
+    "top": 77,
+    "within": 1,
+    "bottom": 115,
+    "below": 621
+   }
   },
   "prices": {},
   "links": {
@@ -115205,6 +116514,13 @@
   "results": {
    "institutionalCompetition": 1163.35,
    "lockupRatio": 0.07208279593506285,
+   "bids": {
+    "above": 25,
+    "top": 2346,
+    "within": 0,
+    "bottom": 1,
+    "below": 0
+   },
    "retailCompetition": 1342.6622086956522
   },
   "prices": {
@@ -115396,6 +116712,13 @@
    }
   },
   "results": {
+   "bids": {
+    "above": 28,
+    "top": 2165,
+    "within": 2,
+    "bottom": 0,
+    "below": 1
+   },
    "retailCompetition": 1219.3739310344827
   },
   "prices": {
@@ -115481,6 +116804,13 @@
   },
   "results": {
    "lockupRatio": 0,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1889,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 145.33396923076924
   },
   "prices": {
@@ -115567,6 +116897,13 @@
   "results": {
    "institutionalCompetition": 1275.8,
    "lockupRatio": 0.0015674793680988018,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1983,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 253.2465792
   },
   "prices": {
@@ -126529,6 +127866,13 @@
   },
   "results": {
    "institutionalCompetition": 1232.51,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1978,
+    "bottom": 0,
+    "below": 0
+   },
    "retailCompetition": 397.32881142857144
   },
   "prices": {
