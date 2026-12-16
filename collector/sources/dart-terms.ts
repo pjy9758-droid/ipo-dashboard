@@ -16,29 +16,50 @@ export interface OfferingTerms {
   valuation?: Valuation;
 }
 
-/** 공모가 산정 요약표: 평가모형, 적용 재무수치, 유사기업 배수, 주당 평가가액, 할인율. 정정 전·후가 함께 실리면 마지막 표 */
+const METHOD = '(PER|EV\\/EBITDA|PSR|PBR|EV\\/Sales)';
+const PEER = '(?:유사기업|유사회사|비교회사|비교기업|비교대상회사|비교대상기업)';
+const toNum = (x?: string) => (x ? Number(x.replace(/,/g, '')) : undefined);
+const lastOf = (t: string, re: RegExp) => [...t.matchAll(re)].at(-1);
+function build(model: string, o: { basis?: string; multiple?: string; perShare?: string; d?: RegExpMatchArray | null }): Valuation {
+  const v: Valuation = { model };
+  if (o.basis) v.basis = o.basis;
+  if (o.multiple) v.multiple = toNum(o.multiple);
+  if (o.perShare) v.perShare = toNum(o.perShare);
+  if (o.d) { const a = Number(o.d[1]), b = Number(o.d[2]); v.discount = [Math.min(a, b), Math.max(a, b)]; }
+  return v;
+}
+
+/** 공모가 산정 요약표(2024년쯤부터)로 읽고, 없으면 예전 신고서 문구로 읽는다. 정정 전·후가 함께 실리면 마지막 것 */
 export function parseValuation(t: string): Valuation | undefined {
-  const at = [...t.matchAll(/공모가\s*산정\s*요약표/g)].at(-1)?.index;
-  if (at === undefined) return undefined;
-  const seg = t.slice(at, at + 4000);
+  const at = lastOf(t, /공모가\s*산정\s*요약표/g)?.index;
+  return at === undefined ? parseOldValuation(t) : parseSummaryTable(t.slice(at, at + 4000));
+}
+
+function parseSummaryTable(seg: string): Valuation | undefined {
   const model = seg.match(/평가모형\s+(.+?)\s+적용\s*재무수치/)?.[1].trim();
   if (!model) return undefined;
   const basis = seg.match(/적용\s*재무수치\s+(.+?)\s+적용\s*산식/)?.[1].trim();
-  // 배수: '유사기업 EV/EBITDA 배 17.89'(단위 칸이 앞) 또는 '비교회사 PER 37.17배'(숫자 뒤). 적용산식의 'PER(②) ÷'는 숫자가 없어 걸리지 않는다
-  const PEER = '(?:유사기업|유사회사|비교회사|비교기업|비교대상회사|비교대상기업)\\s*(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\([①-⑩]\\))?\\s*';
-  const mm = seg.match(new RegExp(PEER + '(?:배\\s+([\\d.,]+)|([\\d.,]+)\\s*배)'));
-  const multiple = mm?.[1] ?? mm?.[2];
+  // 배수: '유사기업 EV/EBITDA 배 17.89'(단위 칸이 앞), '비교회사 PER 37.17배', '유사기업 PER 27.39'(단위 없음), '유사기업 PBR 1.31x'.
+  // 적용산식의 'PER(②) ÷'는 숫자가 없어 걸리지 않는다
+  const mm = seg.match(new RegExp(PEER + '\\s*(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\(배\\)\\s*)?(?:\\([①-⑩]\\))?\\s*(?:배\\s+([\\d.,]+)|([\\d.,]*\\d)\\s*(?:배|x|X)?)'));
   // 주당 평가가액: '…[(①×②-③+④)÷⑤] 원 6,950' 또는 '주당 평가 가액 23,076원'. 참고사항 칸의 '주당 평가가액 산출'은 숫자가 바로 오지 않아 건너뛴다
   const pm = seg.match(/주당\s*평가\s*가액\s*(?:\[[^\]]*\])?\s*(?:원\s+([\d,]+)|([\d,]+)\s*원)/);
-  const perShare = pm?.[1] ?? pm?.[2];
-  // 할인율: '할인율 % 17.99% ~ 32.37%' 또는 '주당 평가가액에 대한 할인율 31.96% ~ 23.73%'
-  const d = seg.match(/할인율\s*(?:%\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/);
-  const v: Valuation = { model };
-  if (basis) v.basis = basis;
-  if (multiple) v.multiple = Number(multiple.replace(/,/g, ''));
-  if (perShare) v.perShare = Number(perShare.replace(/,/g, ''));
-  if (d) { const a = Number(d[1]), b = Number(d[2]); v.discount = [Math.min(a, b), Math.max(a, b)]; }
-  return v;
+  // 할인율: '할인율 % 17.99% ~ 32.37%', '주당 평가가액에 대한 할인율 31.96% ~ 23.73%', '할인율* 40.65%~24.28%'
+  const d = seg.match(/할인율\s*\*?\s*(?:%\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/);
+  return build(model, { basis, multiple: mm?.[1] ?? mm?.[2], perShare: pm?.[1] ?? pm?.[2], d });
+}
+
+/** 요약표 전 신고서(2021~2023): '상기 PER Valuation 결과', '적용 PER (H) 22.51 배', '유사회사 평균 PER(배) (E) 28.85',
+ *  '주당 평가가액 19,379원 평가액 대비 할인율 32.9% ~ 43.2%'. 방법 이름이 없으면 읽지 않는다 */
+function parseOldValuation(t: string): Valuation | undefined {
+  const named = lastOf(t, new RegExp('상기\\s*' + METHOD + '\\s*(?:Valuation|상대가치|방식|평가)', 'g'))?.[1];
+  const mm = lastOf(t, new RegExp('(?:적용|' + PEER + '\\s*평균)\\s*' + METHOD + '\\s*(?:배수\\s*)?(?:\\(배\\)\\s*)?(?:\\([A-Z]\\)\\s*)?(\\d+(?:\\.\\d+)?)\\s*배?', 'g'));
+  const model = named ?? mm?.[1];
+  if (!model) return undefined;
+  const perShare = lastOf(t, /주당\s*평가\s*가액\s*([\d,]+)\s*원\s*평가액\s*대비\s*할인율/g)?.[1]
+    ?? lastOf(t, /주당\s*평가\s*가액\s*(?:\([A-Z]\)\s*(?:=[^원\d]{0,30})?)?\s*([\d,]+)\s*원/g)?.[1];
+  const d = lastOf(t, /평가액\s*대비\s*할인율\s*(?:주\s*\d\)\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/g);
+  return build(model, { multiple: mm?.[1] === model ? mm[2] : undefined, perShare, d });
 }
 
 const TRACKS: [ListingTrack, RegExp][] = [

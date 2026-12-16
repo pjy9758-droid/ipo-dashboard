@@ -99,6 +99,19 @@ describe('valuation summary (공모가 산정 요약표)', () => {
     expect(v('interx')).toMatchObject({ model: 'PER', multiple: 18.99, perShare: 16339, discount: [20.44, 38.8] });
     expect(v('destin')).toMatchObject({ model: 'PER(주가수익비율)', multiple: 19.92, perShare: 13742, discount: [19.95, 41.78] });
   });
+  it('reads multiples with no unit or with x (2024 summary tables)', () => {
+    const v = (f: string) => parseOfferingTerms(readFileSync(`tests/fixtures/dart/valuation-${f}.txt`, 'utf-8')).valuation;
+    expect(v('e8')).toMatchObject({ model: 'PER', multiple: 27.39, perShare: 24431, discount: [24.28, 40.65] });
+    expect(v('nobrand')).toMatchObject({ model: 'PBR', multiple: 1.31, perShare: 12858, discount: [14.45, 32.34] });
+  });
+  it('reads filings from before the summary table (2021–2023)', () => {
+    const v = (f: string) => parseOfferingTerms(readFileSync(`tests/fixtures/dart/old-${f}.txt`, 'utf-8')).valuation;
+    expect(v('wider')).toEqual({ model: 'PER', perShare: 17270, discount: [13.14, 30.51] });
+    expect(v('curacle')).toEqual({ model: 'PER', multiple: 28.85, perShare: 33990, discount: [26.45, 41.16] });   // '유사회사 평균 PER(배) (E) 28.85'
+    expect(v('gaonchips')).toEqual({ model: 'PER', perShare: 19379, discount: [32.9, 43.2] });
+    expect(v('fadu')).toEqual({ model: 'PER', multiple: 22.51, perShare: 40912, discount: [24.2, 36.5] });       // '적용 PER (H) 22.51 배'
+    expect(v('gi')).toBeUndefined();                                                                              // 방법 이름이 없는 문서
+  });
   it('no summary table → nothing', () => {
     expect(read('demand-20261211000512.xml')).toBeUndefined();
   });
