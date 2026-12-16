@@ -254,7 +254,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
-      <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망 공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망 공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -364,7 +364,8 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
   return (
     <div className={s.watch}>
       <section data-testid="watch-listed" className={s.wCard}>
-        <h3>최근 상장 성적 <small>일반 상장 10곳 · 밴드 위치 · 기관경쟁률 · 첫날 · 현재</small></h3>
+        <h3>최근 상장 성적 <small>일반 상장 최근 10곳 · 수익률은 확정공모가 대비</small></h3>
+        <div data-testid="watch-head" className={s.wHead}><span>회사</span><span>상장일</span><span>밴드</span><span>기관경쟁률</span><span>첫날</span><span>현재</span></div>
         <ul className={s.wGrid}>{listed.map(r => { const f = returnOf(r, r.prices.firstDayClose), c = returnOf(r, r.prices.latest); return (
           <li key={r.id}>{name(r)}<span className={s.wDim}>{fmtMD(r.dates.listing!)}</span><span>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</span>
             <span>{fmtComp(r.results.institutionalCompetition)}</span><b className={sign(f)}>{f == null ? DASH : fmtSignedPct(f)}</b><b className={sign(c)}>{c == null ? DASH : fmtSignedPct(c)}</b></li>

@@ -132,7 +132,7 @@ describe('Dashboard', () => {
       profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
-    const head = screen.getByText('회사').parentElement!.textContent!;
+    const head = screen.getByTestId('list-head').textContent!;
     expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).not.toContain('최대주주'); expect(head).not.toContain('공모가');
     expect(head).not.toContain('기관경쟁률');
     const row = listRow('심사사');
@@ -176,7 +176,7 @@ describe('Dashboard', () => {
       rec({ id: 't2', name: '스팩사', listingType: 'spac', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } }),
       rec({ id: 't3', name: '모름사', dates: { preReviewFiled: '2026-12-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    expect(screen.getByText('회사').parentElement!.textContent).toContain('트랙');
+    expect(screen.getByTestId('list-head').textContent).toContain('트랙');
     expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
     expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
@@ -184,7 +184,7 @@ describe('Dashboard', () => {
   });
   it('other tabs keep 공모가', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
-    expect(screen.getByText('회사').parentElement!.textContent).toContain('공모가');
+    expect(screen.getByTestId('list-head').textContent).toContain('공모가');
   });
   it('SPACs (fixed price, no band) get no bid bar', () => {
     const sp = rec({ id: 'sp', name: '어떤스팩', listingType: 'spac', dates: { registrationFiled: '2026-10-01', demandForecastStart: '2026-11-01', listing: '2026-12-20' },
@@ -428,6 +428,7 @@ describe('홈 관리 카드 3개', () => {
     const card = screen.getByTestId('watch-listed');
     const rows = within(card).getAllByRole('listitem').map(li => li.textContent);
     expect(rows).toEqual(['최근상장12.10상단900.0:1+50.0%+20.0%']);
+    expect(within(card).getByTestId('watch-head').textContent).toBe('회사상장일밴드기관경쟁률첫날현재');
   });
   it('승인 효력 만료 임박: approved without a filing, expiring within 60 days', () => {
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
