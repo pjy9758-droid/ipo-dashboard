@@ -15,6 +15,14 @@ describe('parseDartDemandResult', () => {
     expect(parseDartDemandResult('<DOCUMENT><P>수요예측 결과를 반영하여 결정할 예정</P></DOCUMENT>')).toEqual({}));
 });
 
+describe('bid price distribution (수요예측 신청가격 분포)', () => {
+  it('counts bids by price against the band, from the 합계 건수 column', () =>
+    // 상단초과 24, 상단 1,854, 밴드 내 (중간값 1 + 하위 25~50% 5), 하단 52, 하단미만 10. 가격미제시 16은 뺀다
+    expect(parseDartDemandResult(fx('demand-20261211000512.xml')).bids).toEqual({ above: 24, top: 1854, within: 6, bottom: 52, below: 10 }));
+  it('2026-01 layout with spaces in labels', () =>
+    expect(parseDartDemandResult(fx('demand-20260119000297.xml')).bids).toEqual({ above: 55, top: 2238, within: 0, bottom: 0, below: 0 }));
+});
+
 describe('parseDartDemandResult on a 2016 prospectus', () => {
   // 2016년 무렵: 경쟁률이 '단순경쟁률' 열에 "531.1 : 1"로, 확약은 '총 건수 대비율' 줄에 실린다
   const r = parseDartDemandResult(fx('prospectus-2016-20160129000151.xml'));

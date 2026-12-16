@@ -49,6 +49,7 @@ export interface DartOffering {
 export interface DartDemandResult {
   corpCode: string; name: string; rceptNo: string; filed: string;
   institutionalCompetition?: number; lockupRatio?: number; retailCompetition?: number;
+  bids?: import('../../src/lib/types').BidMix;
 }
 
 /** KIND 예비심사 상세의 최근 사업연도 실적. 금액 단위는 백만원 */

@@ -2,7 +2,7 @@
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
-import type { Meta } from '@/lib/types';
+import type { BidMix, Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
 
 // 브라우저의 실제 날짜가 지나도 결과가 같도록 시계를 TODAY(KST 정오)에 고정
@@ -143,10 +143,10 @@ describe('Dashboard', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
   });
-  it('tab order is 예비심사 중, 심사 결과, 공모 진행, 상장 and 공모 진행 opens first', () => {
+  it('tab order is 예비심사 중, 심사 결과, 공모 진행, 수요예측, 상장 and 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 진행', '상장']);
+    expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 진행', '수요예측', '상장']);
     expect(tabs[2].getAttribute('aria-selected')).toBe('true');
   });
   it('home list has a 트랙 column in every tab', () => {
@@ -163,6 +163,24 @@ describe('Dashboard', () => {
   it('other tabs keep 공모가', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByText('회사').parentElement!.textContent).toContain('공모가');
+  });
+  it('수요예측 tab: companies that finished the forecast in the period, with the bid price distribution bar', () => {
+    const d = (id: string, end: string, bids?: BidMix) => rec({ id, name: id, dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-10-01', demandForecastStart: end, demandForecastEnd: end },
+      offer: { priceBandLow: 9500, priceBandHigh: 11500, finalPrice: 11500, underwriters: ['미래에셋증권'] },
+      results: { institutionalCompetition: 879.92, lockupRatio: 0.0107, ...(bids ? { bids } : {}) } });
+    render(<Dashboard records={[d('분포있음', '2026-12-11', { above: 24, top: 1854, within: 6, bottom: 52, below: 10 }), d('분포없음', '2026-12-01'), d('작년수요', '2025-12-01'), d('예정수요', '2026-12-20')]} meta={okMeta} today={TODAY} />);
+    const tabs = screen.getAllByRole('tab').map(t => t.textContent?.replace(/\s*\d+$/, ''));
+    expect(tabs).toEqual(['예비심사 중', '심사 결과', '공모 진행', '수요예측', '상장']);
+    fireEvent.click(screen.getByRole('tab', { name: /^수요예측/ }));
+    const list = screen.getByTestId('demand-list');
+    const rows = within(list).getAllByTestId('demand-row');
+    expect(rows.map(r => r.querySelector('b')!.textContent)).toEqual(['분포있음', '분포없음']);   // 최근 수요예측 먼저, 예정·작년 제외
+    expect(rows[0].textContent).toContain('12.11');
+    expect(rows[0].textContent).toContain('879.9:1');
+    expect(rows[0].textContent).toContain('9,500~11,500');
+    expect(within(rows[0]).getByTestId('stack-caption').textContent).toBe('상단 초과 24 · 상단 1854 · 밴드 내 6 · 하단 52 · 하단 미만 10');
+    expect(rows[0].textContent).toContain('상단 이상 97%');                 // (24+1854)/1946 = 96.5%
+    expect(rows[1].textContent).toContain('분포 수집 전');
   });
   it('home list shows which fiscal year the figures are', () => {
     const r = rec({ id: 'fy', name: '실적사', dates: { preReviewFiled: '2026-10-16' }, financials: { revenue: 6323, netIncome: -100 } });

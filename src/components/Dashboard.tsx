@@ -8,6 +8,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
+import { StackBar } from './StackBar';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf } from '@/lib/format';
 import { toKstDate, daysBetween } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
@@ -166,12 +167,15 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
 }
 
 /** periodStages: periodDate(결과일·상장일)가 기간 필터 안인 것만 보이는 단계 */
-const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
+const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; select?: (r: IpoRecord, today: string, period: { from: string; to: string }) => boolean; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean }[] = [
   { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
   { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
+  { key: 'demand', label: '수요예측', hint: '기간 안에 수요예측을 마친 회사, 기관 신청가격 분포', stages: [],
+    select: (r, today, p) => { const d = r.dates.demandForecastEnd; return r.listingType !== 'spac' && !!d && d <= today && d >= p.from && d <= p.to; },
+    sort: r => r.dates.demandForecastEnd ?? '' },
   { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
 
@@ -201,6 +205,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
     // 심사 결과·상장은 그 일이 일어난 날로 기간을 거른다 (작년 청구·올해 승인/상장은 올해에)
     ...(x.periodStages ? live.filter(r => { const d = x.periodDate?.(r);
       return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
+    ...(x.select ? live.filter(r => x.select!(r, today, period)) : []),
   ];
   const fs = focus?.stage;
   const rv = !fs && (tab === 'review' || tab === 'result');
@@ -221,6 +226,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
           </button>
         ))}
       </div>
+      {tab === 'demand' && !fs ? <DemandList list={list} /> : <>
       <div className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>공모가</span>}<span className={`${s.r} ${(tab === 'review' || tab === 'result') ? '' : s.wide}`}>{tab === 'now' ? '희망 공모가' : (tab === 'review' || tab === 'result') ? '청구일' : '공모가 대비'}</span><span className={s.r}>단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
@@ -269,7 +275,48 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
         })}
       </ul>
       {list.length > limit && <button className={s.more} onClick={() => setLimit(limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
+      </>}
     </div>
+  );
+}
+
+/** 수요예측 탭: 회사마다 기관 신청가격 분포 막대 (참여 건수 기준) */
+function DemandList({ list }: { list: IpoRecord[] }) {
+  const [limit, setLimit] = useState(20);
+  return (
+    <>
+      <div className={`${s.listhead} ${s.dmList}`}><span /><span>회사</span><span>수요예측</span><span className={s.r}>희망 공모가 → 확정</span><span className={s.r}>기관경쟁률</span><span>기관 신청가격 분포 (참여 건수)</span></div>
+      {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
+      <ul className={`${s.list} ${s.dmList}`} data-testid="demand-list">
+        {list.slice(0, limit).map((r, i) => {
+          const b = r.results.bids, n = b ? b.above + b.top + b.within + b.bottom + b.below : 0;
+          const lo = r.offer.priceBandLow, hi = r.offer.priceBandHigh;
+          return (
+            <li key={r.id} data-testid="demand-row">
+              <Link href={`/company/${r.id}/`} className={s.row}>
+                <span className={s.rank}>{i + 1}</span>
+                <span className={s.nm}><b>{r.name}</b><span>{[MARKET_LABEL[r.market], leadBrokers(r).join(' · ')].filter(Boolean).join(' · ')}</span></span>
+                <div className={s.col}><b>{fmtMD(r.dates.demandForecastEnd)}</b><span>{trackLabel(r) ?? ' '}</span></div>
+                <div className={`${s.col} ${s.r}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b>
+                  <span>{lo != null && hi != null ? `${lo.toLocaleString('ko-KR')}~${hi.toLocaleString('ko-KR')}` : ' '}</span></div>
+                <div className={`${s.col} ${s.r}`}><b>{fmtComp(r.results.institutionalCompetition)}</b>
+                  <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</span></div>
+                <div className={s.dmBar}>
+                  {b && n > 0 ? <>
+                    <em className={s.up}>상단 이상 {Math.round(((b.above + b.top) / n) * 100)}%</em>
+                    <StackBar parts={[
+                      { label: '상단 초과', value: b.above, tone: 'up2' }, { label: '상단', value: b.top, tone: 'up1' },
+                      { label: '밴드 내', value: b.within, tone: 'mid' }, { label: '하단', value: b.bottom, tone: 'down1' },
+                      { label: '하단 미만', value: b.below, tone: 'down2' }]} />
+                  </> : <span className={s.dmNone}>분포 수집 전</span>}
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {list.length > limit && <button className={s.more} onClick={() => setLimit(limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
+    </>
   );
 }
 

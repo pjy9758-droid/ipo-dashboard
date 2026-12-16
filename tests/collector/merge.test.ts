@@ -46,7 +46,8 @@ describe('mergeSources', () => {
     const dart: DartOffering = { corpCode: '00566418', name: '엠디에스코리아', rceptNo: '20261120000001',
       registrationFiled: '2026-11-20', priceBandLow: 9500, priceBandHigh: 11500, shares: 2250000, underwriters: ['미래에셋증권'] };
     const result: DartDemandResult = { corpCode: '00566418', name: '엠디에스코리아', rceptNo: '20261211000512',
-      filed: '2026-12-11', institutionalCompetition: 879.92, lockupRatio: 0.0109 };
+      filed: '2026-12-11', institutionalCompetition: 879.92, lockupRatio: 0.0109,
+      bids: { above: 24, top: 1854, within: 6, bottom: 52, below: 10 } };
     const price: KindPriceResult = { name: '엠디에스코리아', listing: '2026-12-23', firstDayClose: 20000, month1: 15000, latest: 14000, latestDate: '2027-01-30' };
     const { records, unmatched } = mergeSources({ ...empty,
       preReviews: [pr('엠디에스코리아', '2026-07-01', 'approved')],
@@ -58,6 +59,7 @@ describe('mergeSources', () => {
     expect(r.offer.shares).toBe(2250000);
     expect(r.results.institutionalCompetition).toBe(879.92);
     expect(r.results.lockupRatio).toBe(0.0109);
+    expect(r.results.bids).toEqual({ above: 24, top: 1854, within: 6, bottom: 52, below: 10 });
     expect(r.prices).toEqual({ firstDayClose: 20000, month1: 15000, latest: 14000, latestDate: '2027-01-30' });
     expect(r.links.dart).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261120000001');
     expect(unmatched).toEqual([]);

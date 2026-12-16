@@ -4,7 +4,8 @@ import * as cheerio from 'cheerio';
 import { parseNumber } from '../parse';
 
 export interface DartListRow { corpCode: string; name: string; rceptNo: string; reportName: string; filed: string; corpCls: string }
-export interface DemandResult { institutionalCompetition?: number; lockupRatio?: number }
+import type { BidMix } from '../../src/lib/types';
+export interface DemandResult { institutionalCompetition?: number; lockupRatio?: number; bids?: BidMix }
 
 /** DART list.json 응답. 013(자료 없음)은 빈 배열, 그 밖의 오류는 상태코드만 담아 throw (키는 넣지 않는다) */
 export function parseDartList(json: unknown): DartListRow[] {
@@ -99,6 +100,19 @@ export function parseDartDemandResult(xml: string): DemandResult {
       if (pct !== undefined) out.lockupRatio = pct / 100;
     }
     if (before.includes('의무보유확약기간별') && rows.some(r => label(r) === '합계')) lockTables.push(rows);
+    // 신청가격 분포: 각 줄의 마지막 두 칸이 합계 건수·수량. 정정 문서면 마지막 표가 남는다
+    if (before.includes('신청가격분포')) {
+      const bids: BidMix = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
+      let seen = false;
+      for (const r of rows) {
+        const l = label(r);
+        if (!l.startsWith('밴드')) continue;
+        const k: keyof BidMix = l.includes('상단초과') ? 'above' : l === '밴드상단' ? 'top' : l.includes('하단미만') ? 'below' : l === '밴드하단' ? 'bottom' : 'within';
+        bids[k] += parseNumber(r[r.length - 2]) ?? 0;
+        seen = true;
+      }
+      if (seen) out.bids = bids;
+    }
   }
   // 확약 표는 '국내 기관'과 '외국 기관 + 합계'로 나뉘어 실리기도 한다.
   // 머리줄에 '합계' 열이 있는 표가 있으면 그 열(행의 마지막 건수·수량·가격 묶음)만 쓰고, 없으면 모든 열의 수량을 더한다
@@ -213,7 +227,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 6;   // 6: 트랙 문구 보강 (기술성장기업에 해당)
+const DETAIL_V = 7;   // 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */

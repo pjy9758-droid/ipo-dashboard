@@ -7,6 +7,9 @@ export type Stage =
   | 'subscription' | 'listing_scheduled' | 'listed' | 'rejected' | 'withdrawn';
 export type ReviewOutcome = 'approved' | 'rejected' | 'withdrawn';
 
+/** 기관 수요예측 신청가격 분포 (참여 건수, 가격 미제시 제외) */
+export interface BidMix { above: number; top: number; within: number; bottom: number; below: number }
+
 export interface IpoRecord {
   id: string;
   name: string;
@@ -34,7 +37,7 @@ export interface IpoRecord {
   };
   /** 요약재무정보 (DART 증권신고서, 백만원). 분기·반기 열이 맨 앞에 올 수 있다 */
   statements?: AnnualStatement[];
-  results: { institutionalCompetition?: number; retailCompetition?: number; lockupRatio?: number };
+  results: { institutionalCompetition?: number; retailCompetition?: number; lockupRatio?: number; bids?: BidMix };
   /** 예비심사 청구 때 낸 최근 사업연도 실적 (KIND, 백만원) */
   financials?: Financials;
   profile?: Profile;
