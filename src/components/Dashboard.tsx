@@ -9,9 +9,9 @@ import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } fr
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
-import { makeHeadline, upcomingEvents, weekSchedule } from '@/lib/headline';
+import { todayHeadline, weekSchedule } from '@/lib/headline';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf } from '@/lib/format';
-import { toKstDate, daysBetween, addMonths } from '@/lib/dates';
+import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
 const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
@@ -61,16 +61,19 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
   const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
   const counts = useMemo(() => pipelineCounts(live, today), [live, today]);
-  const upcoming = useMemo(() => upcomingEvents(live, today), [live, today]);
   // 맨 위 문구는 오늘이 실제 일정(시작~끝) 안에 드는 회사만 센다 (수요예측 끝나고 청약 기다리는 회사는 빼기)
   const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
   const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
-  const head = makeHeadline({ demand_forecast: inDemand.length, subscription: inSub.length }, upcoming);
+  const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!r.dates.reviewResult && approvalExpiry(r.dates.reviewResult) >= today).length;
+  const head = todayHeadline(live, today, waiting);
+  // 이번 주(월요일~오늘) 변화
+  const monday = addDays(today, -((new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7));
+  const inWeek = (d?: string) => !!d && d >= monday && d <= today;
+  const wkFiled = live.filter(r => inWeek(r.dates.preReviewFiled)).length;
+  const wkApproved = live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).length;
+  const wkOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).length;
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
-  const month = today.slice(0, 7);
-  const thisMonthOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult?.startsWith(month)).length;
-  const yearListed = live.filter(r => r.dates.listing?.startsWith(today.slice(0, 4)) && r.dates.listing <= today).length;
 
   return (
     <>
@@ -78,7 +81,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
       <div className={s.wrap}>
         <section className={s.hero}>
           <LastUpdated meta={meta} />
-          <h1>{head.parts.map((p, i) => (/\d곳$|^(수요예측|청약|상장)$/.test(p) ? <em key={i}>{p}</em> : <span key={i}>{p}</span>))}</h1>
+          <h1>{head.map((p, i) => (p.em ? <em key={i}>{p.text}</em> : <span key={i}>{p.text}</span>))}</h1>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">
               {inDemand.length > 0 && <div><span className={s.heroKind}>수요예측</span>{inDemand.map(r => (
@@ -87,10 +90,10 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
                 <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
             </div>
           )}
-          <p>
-            <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>예비심사 대기 {counts.pre_review}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>이번 달 미승인·철회 {thisMonthOut}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'listed' })}>올해 상장 {yearListed}곳</button>
+          <p data-testid="hero-week">
+            <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>이번 주 신규 청구 {wkFiled}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>승인 {wkApproved}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>미승인·철회 {wkOut}곳</button>
           </p>
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />

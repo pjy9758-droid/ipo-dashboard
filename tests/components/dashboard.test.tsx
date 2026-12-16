@@ -293,9 +293,9 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: '전체 보기' }));
     expect(screen.queryByTestId('focus-chip')).toBeNull();
   });
-  it('the 예비심사 대기 number in the summary line opens that list too', () => {
+  it('the 이번 주 신규 청구 number in the summary line opens the 예비심사 list', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('button', { name: /예비심사 대기/ }));
+    fireEvent.click(screen.getByRole('button', { name: /이번 주 신규 청구/ }));
     expect(within(screen.getByTestId('company-list')).getByText('심사중테크')).toBeTruthy();
   });
   it('이번 주 일정 items link to the company page', () => {
@@ -359,8 +359,30 @@ describe('맨 위 진행 중 문구', () => {
     render(<Dashboard records={[done]} meta={okMeta} today="2026-12-16" />);
     const h1 = screen.getByRole('heading', { level: 1 }).textContent ?? '';
     expect(h1).not.toContain('수요예측 1곳');
-    expect(h1).toContain('청약');                   // 다음 일정: 12월 17일 끝난수요 청약
+    expect(h1).toContain('이번 주 청약 1곳');
     expect(screen.queryByText('12.8~12.14')).toBeNull();
+  });
+});
+
+describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () => {
+  it('h1 counts today, the rest of the week and 공모 대기; the line below counts this week\'s filings and results', () => {
+    const T = '2026-12-16';   // 수요일, 이번 주 월요일 12.14
+    const rs = [
+      rec({ id: 'a', name: '오늘상장', dates: { preReviewFiled: '2026-06-01', listing: T } }),
+      rec({ id: 'b', name: '목청약', dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-11-20', subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18' } }),
+      rec({ id: 'c', name: '금상장', dates: { preReviewFiled: '2026-06-01', listing: '2026-12-18' } }),
+      rec({ id: 'd', name: '대기', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01' } }),
+      rec({ id: 'e', name: '새청구', dates: { preReviewFiled: '2026-12-15' } }),
+      rec({ id: 'f', name: '새승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-14' } }),
+      rec({ id: 'g', name: '지난주청구', dates: { preReviewFiled: '2026-12-11' } }),
+    ];
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 상장 1곳 · 이번 주 청약 1곳, 상장 1곳 · 공모 대기 2곳');
+    expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳 · 승인 1곳 · 미승인·철회 0곳');
+  });
+  it('quiet day: says so instead of an empty count', () => {
+    render(<Dashboard records={[rec({ id: 'x', name: '조용', dates: { preReviewFiled: '2026-01-01' } })]} meta={okMeta} today="2026-12-16" />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘·이번 주 공모 일정 없음 · 공모 대기 0곳');
   });
 });
 

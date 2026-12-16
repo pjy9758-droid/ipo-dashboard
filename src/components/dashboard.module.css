@@ -227,3 +227,4 @@
 .weekTop .day li { flex-wrap: wrap; row-gap: 2px; }
 .evInfo { flex-basis: 100%; font-size: 12px; color: var(--g500); padding-left: 14px; line-height: 1.4; }
 .sched li + li { margin-top: 6px; }
+.hero h1 { word-break: keep-all; }

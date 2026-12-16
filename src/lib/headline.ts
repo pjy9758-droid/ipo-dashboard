@@ -33,15 +33,26 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
   return days;
 }
 
-const md = (d: string) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
+export interface HeadPart { text: string; em?: boolean }
 
-/** 맨 위 한 문장. parts 중 강조할 조각은 'N곳'으로 끝나는 것 */
-export function makeHeadline(counts: { demand_forecast: number; subscription: number }, upcoming: IpoEvent[]): { parts: string[] } {
-  const { demand_forecast: d, subscription: s } = counts;
-  if (d && s) return { parts: ['이번 주 ', `수요예측 ${d}곳`, ', ', `청약 ${s}곳`, ' 진행 중'] };
-  if (d) return { parts: ['지금 ', `수요예측 ${d}곳`, ' 진행 중'] };
-  if (s) return { parts: ['지금 ', `청약 ${s}곳`, ' 진행 중'] };
-  const next = upcoming[0];
-  if (next) return { parts: [`다음 일정: ${md(next.date)} ${next.name} `, next.kind] };
-  return { parts: ['진행 중인 공모 일정 없음'] };
+/** 맨 위 제목: 오늘 진행 중인 일정(강조) · 이번 주 남은 일정 · 공모 대기 회사 수 */
+export function todayHeadline(records: IpoRecord[], today: string, waiting: number): HeadPart[] {
+  const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
+  const now: [EventKind, number][] = [
+    ['수요예측', records.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd)).length],
+    ['청약', records.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd)).length],
+    ['상장', records.filter(r => r.dates.listing === today).length],
+  ];
+  const rest = weekSchedule(records, today).filter(d => d.date > today).flatMap(d => d.events);
+  const later: [EventKind, number][] = (['수요예측', '청약', '상장'] as EventKind[])
+    .map(k => [k, new Set(rest.filter(e => e.kind === k).map(e => e.id)).size]);
+  const list = (xs: [EventKind, number][], em: boolean): HeadPart[] => xs.filter(([, n]) => n > 0)
+    .flatMap(([k, n], i) => [...(i ? [{ text: ', ' }] : []), { text: `${k} ${n}곳`, em }]);
+  const out: HeadPart[] = [];
+  const a = list(now, true), b = list(later, false);
+  if (a.length) out.push({ text: '오늘 ' }, ...a);
+  if (b.length) out.push({ text: `${a.length ? ' · ' : ''}이번 주 ` }, ...b);
+  if (!a.length && !b.length) out.push({ text: '오늘·이번 주 공모 일정 없음' });
+  out.push({ text: ` · 공모 대기 ${waiting}곳` });
+  return out;
 }
