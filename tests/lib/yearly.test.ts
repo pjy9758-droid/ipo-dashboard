@@ -25,12 +25,12 @@ describe('yearlyStats', () => {
     expect(y.at(-1)!.year).toBe(2016);
     expect(y).toHaveLength(11);
   });
-  it('counts listings by market and type, only already listed', () => {
-    expect(y26.listed).toBe(3);
+  it('counts general listings only (스팩·리츠·이전상장 제외), only already listed', () => {
+    expect(y26.listed).toBe(2);
     expect(y26.general).toBe(2);
     expect(y26.kospi).toBe(1);
-    expect(y26.kosdaq).toBe(2);
-    expect(y26.amount).toBe(250e8);
+    expect(y26.kosdaq).toBe(1);
+    expect(y26.amount).toBe(200e8);
   });
   it('pricing and after-market figures use general listings only', () => {
     expect(y26.band).toEqual({ above: 0, top: 1, within: 0, bottom: 1, below: 0 });
@@ -118,6 +118,11 @@ describe('same point in the year', () => {
   it('cumulativeListings: running count per month, stopping at the cutoff', () => {
     expect(cumulativeListings(rs, 2025)).toEqual([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]);
     expect(cumulativeListings(rs, 2025, '05-31')).toEqual([0, 0, 1, 1, 1, null, null, null, null, null, null, null]);
+  });
+  it('스팩·리츠·이전상장 are left out of listing counts', () => {
+    const more = [...rs, L('스팩', '2025-04-01', { listingType: 'spac' }), L('리츠', '2025-04-02', { listingType: 'reit' }), L('이전', '2025-04-03', { listingType: 'transfer' })];
+    expect(yearAsOf(more, 2025, '12-31')!.listed).toBe(2);
+    expect(cumulativeListings(more, 2025)[11]).toBe(2);
   });
 });
 

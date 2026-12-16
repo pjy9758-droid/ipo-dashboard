@@ -28,8 +28,9 @@ export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
   const out: YearStats[] = [];
   for (let year = Number(today.slice(0, 4)); year >= FIRST_YEAR; year--) {
     const y = String(year);
-    const listed = records.filter(r => r.dates.listing?.startsWith(y) && r.dates.listing <= today);
-    const gen = listed.filter(r => r.listingType === 'general');
+    // 상장 건수는 일반 상장만 (스팩·리츠·이전상장 제외)
+    const gen = records.filter(r => r.listingType === 'general' && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
+    const listed = gen;
     const cur = nums(gen.map(r => ret(r, r.prices.latest)));
     const fdAll = nums(gen.map(r => ret(r, r.prices.firstDayClose)));
     const fd = fdAll.filter(plausibleFirstDay);
@@ -83,10 +84,10 @@ export function yearAsOf(records: IpoRecord[], year: number, mmdd: string): Year
   return yearlyStats(records, `${year}-${mmdd}`)[0];
 }
 
-/** 월별 누적 상장 건수 (전체 유형). mmdd를 주면 그 달 뒤는 null */
+/** 월별 누적 상장 건수 (일반 상장만). mmdd를 주면 그 달 뒤는 null */
 export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: string): (number | null)[] {
   const cut = mmdd ? `${year}-${mmdd}` : `${year}-12-31`;
-  const ds = records.map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
+  const ds = records.filter(r => r.listingType === 'general').map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
   const lastMonth = Number(cut.slice(5, 7));
   return Array.from({ length: 12 }, (_, i) => (i + 1 > lastMonth ? null : ds.filter(d => Number(d.slice(5, 7)) <= i + 1).length));
 }

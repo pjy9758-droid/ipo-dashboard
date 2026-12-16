@@ -33,7 +33,7 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       <YearCompare records={records} years={years} today={today} />
 
       <section className={s.sec} data-testid="listed">
-        <h2>연도별 상장 <small>스팩·리츠·이전상장 포함, 오늘까지 상장한 회사</small></h2>
+        <h2>연도별 상장 <small>스팩·리츠·이전상장 제외, 오늘까지 상장한 회사</small></h2>
         <StackLegend items={[{ label: '코스피', tone: 'strong' }, { label: '코스닥', tone: 'mid' }, { label: '코넥스 등', tone: 'light' }]} />
         <ul className={s.bars}>
           {years.map(y => (
