@@ -46,21 +46,32 @@ describe('PolicyBoard', () => {
   });
 });
 
-describe('보도자료 section', () => {
-  const press = [{ org: '금융위' as const, title: '코너스톤투자자 제도 도입 자본시장법 개정안 통과', url: 'https://www.fsc.go.kr/no010101/1', date: '2026-12-01',
-    files: [{ name: '261201(보도자료) 코너스톤.pdf', url: 'https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1&fileTy=ATTACH&fileNo=2' },
-      { name: '261201(보도자료) 코너스톤.hwpx', url: 'https://www.fsc.go.kr/comm/getFile?srvcId=BBSTY1&upperNo=1&fileTy=ATTACH&fileNo=1' }] }];
-  it('lists regulator press releases first, with links to the release and its attachments', () => {
-    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} press={press} />);
-    const sec = screen.getByTestId('press');
-    expect(sec.compareDocumentPosition(screen.getByTestId(`issue-${POLICY_ISSUES[0].id}`)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(sec).getByRole('link', { name: /코너스톤투자자 제도 도입/ }).getAttribute('href')).toBe('https://www.fsc.go.kr/no010101/1');
-    expect(within(sec).getByRole('link', { name: 'PDF' }).getAttribute('href')).toMatch(/fileNo=2$/);
-    expect(within(sec).getByRole('link', { name: 'HWP' }).getAttribute('href')).toMatch(/fileNo=1$/);
-    expect(sec.textContent).toContain('2026.12.01');
+describe('보도자료 attached to each issue', () => {
+  const issue = { ...POLICY_ISSUES[0], id: 'x', press: ['88071'] };
+  const other = { ...POLICY_ISSUES[1], id: 'y', press: undefined };
+  const press = [{ org: '금융위' as const, title: '코너스톤투자자 제도 시행령 의결', url: 'https://www.fsc.go.kr/no010101/88071', date: '2026-11-03',
+    files: [{ name: '261103(보도자료) 코너스톤.hwpx', url: 'https://www.fsc.go.kr/comm/getFile?upperNo=88071&fileNo=1' },
+      { name: '261103(보도자료) 코너스톤.pdf', url: 'https://www.fsc.go.kr/comm/getFile?upperNo=88071&fileNo=2' }] }];
+  it('no separate press list at the top', () => {
+    render(<PolicyBoard issues={[issue, other]} news={[]} press={press} />);
+    expect(screen.queryByTestId('press')).toBeNull();
   });
-  it('says so when nothing has been collected yet', () => {
-    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} press={[]} />);
-    expect(screen.getByTestId('press').textContent).toContain('수집 전');
+  it('an issue shows one attachment of its press release, PDF first', () => {
+    render(<PolicyBoard issues={[issue, other]} news={[]} press={press} />);
+    const att = within(screen.getByTestId('issue-x')).getByTestId('press-file');
+    expect(att.getAttribute('href')).toMatch(/fileNo=2$/);
+    expect(att.textContent).toContain('금융위 보도자료');
+    expect(att.textContent).toContain('PDF');
+    expect(att.getAttribute('title')).toContain('2026.11.03');
+    expect(within(screen.getByTestId('issue-x')).getAllByTestId('press-file')).toHaveLength(1);
+    expect(within(screen.getByTestId('issue-y')).queryByTestId('press-file')).toBeNull();
+  });
+  it('press not collected yet → links the release page', () => {
+    render(<PolicyBoard issues={[issue]} news={[]} press={[]} />);
+    expect(within(screen.getByTestId('issue-x')).getByTestId('press-file').getAttribute('href')).toBe('https://www.fsc.go.kr/no010101/88071');
+  });
+  it('mapped releases exist for the FSC issues', () => {
+    const ids = POLICY_ISSUES.flatMap(i => i.press ?? []);
+    expect(ids).toEqual(expect.arrayContaining(['88071', '87456', '86875', '83895']));
   });
 });

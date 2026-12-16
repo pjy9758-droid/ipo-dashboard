@@ -6,6 +6,18 @@ import s from './policy.module.css';
 
 const TARGETS: Target[] = ['발행사', '주관사', '기관투자자', '일반투자자'];
 const fmtDate = (d: string) => d.slice(0, 10).replaceAll('-', '.');
+const FSC_PAGE = (no: string) => `https://www.fsc.go.kr/no010101/${no}`;
+/** 쟁점에 붙일 보도자료 첨부 하나: 연결된 글 중 수집된 첫 글의 PDF (없으면 첫 파일, 수집 전이면 글 페이지) */
+function pressFile(ids: string[] | undefined, press: PressRelease[]) {
+  if (!ids?.length) return undefined;
+  for (const no of ids) {
+    const p = press.find(x => x.url.endsWith(`/${no}`));
+    if (!p) continue;
+    const f = p.files.find(x => /\.pdf$/i.test(x.name)) ?? p.files[0];
+    return { href: f?.url ?? p.url, kind: f ? fileKind(f.name) : '원문', title: `${fmtDate(p.date)} ${p.title}` };
+  }
+  return { href: FSC_PAGE(ids[0]), kind: '원문', title: '금융위원회 보도자료' };
+}
 const fileKind = (name: string) => /\.pdf$/i.test(name) ? 'PDF' : /\.hwpx?$/i.test(name) ? 'HWP' : (name.split('.').pop() ?? '파일').toUpperCase();
 
 /** 금융위·금감원·거래소 제도 변화와 쟁점 요약, 최근 관련 보도 */
@@ -19,21 +31,6 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
         <h1>IPO에 영향을 주는 제도 변화 {issues.length}건, 그중 {live}건 시행 중</h1>
         <p className={s.sub}>금융위원회·금융감독원·한국거래소 발표를 쟁점 위주로 요약. 원문은 각 항목의 출처에서 확인</p>
       </header>
-      <section className={s.press} data-testid="press">
-        <h2>금융위 보도자료</h2>
-        {press.length === 0
-          ? <p className={s.empty}>보도자료 수집 전. 하루 두 번 수집할 때 금융위원회 사이트에서 IPO 관련 자료를 새로 채움</p>
-          : <ul>{press.slice(0, 12).map(p => (
-              <li key={p.url}>
-                <time dateTime={p.date}>{fmtDate(p.date)}</time>
-                <a className={s.pressTitle} href={p.url} target="_blank" rel="noreferrer">{p.title}</a>
-                <span className={s.files}>{p.files.map(f => (
-                  <a key={f.url} href={f.url} target="_blank" rel="noreferrer" title={f.name}>{fileKind(f.name)}</a>
-                ))}</span>
-              </li>
-            ))}</ul>}
-        <p className={s.note}>제목에 상장·공모·증권신고서 등 IPO 관련 단어가 있는 자료만. 첨부는 원문 파일(PDF·한글)</p>
-      </section>
       <div className={s.filters} role="group" aria-label="영향 대상">
         <button type="button" className={target === null ? s.on : ''} onClick={() => setTarget(null)}>전체</button>
         {TARGETS.map(t => (
@@ -43,7 +40,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
       </div>
       <div className={s.main}>
         <ol className={s.issues}>
-          {shown.map(i => (
+          {shown.map(i => { const pf = pressFile(i.press, press); return (
             <li key={i.id} className={s.issue} data-testid={`issue-${i.id}`} data-targets={i.targets.join(',')}>
               <div className={s.when}>
                 <time dateTime={i.date}>{fmtDate(i.date)}</time>
@@ -59,10 +56,12 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
                   <span className={s.links}>출처 {i.sources.map(x => (
                     <a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.label}</a>
                   ))}</span>
+                  {pf && <a className={s.pressFile} data-testid="press-file" href={pf.href} target="_blank" rel="noreferrer" title={pf.title}>
+                    금융위 보도자료 <b>{pf.kind}</b></a>}
                 </p>
               </div>
             </li>
-          ))}
+          ); })}
         </ol>
         <aside className={s.side} data-testid="policy-news">
           <h3>최근 관련 보도</h3>

@@ -15,6 +15,7 @@ export interface PolicyIssue {
   impact: string;        // IPO 실무 영향
   targets: Target[];
   sources: PolicySource[];
+  press?: string[];      // 금융위 보도자료 글번호 (fsc.go.kr/no010101/<번호>), 앞쪽 우선
 }
 
 export const POLICY_ISSUES: PolicyIssue[] = [
@@ -30,6 +31,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
     ],
     impact: '밴드 산정 전에 수요를 확인할 수 있어 공모가 산정 방식과 주관사 영업 일정이 바뀜. 첫 적용 사례는 아직 확인되지 않음',
     targets: ['주관사', '기관투자자', '발행사'],
+    press: ['88071', '87440', '86769'],
     sources: [
       { label: '데일리안 (입법예고)', url: 'https://www.dailian.co.kr/news/view/1672705/' },
       { label: '법률신문', url: 'https://www.lawtimes.co.kr/news/articleView.html?idxno=230114' },
@@ -64,6 +66,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
     ],
     impact: '대기업 자회사 IPO는 모회사 주주동의 절차가 일정의 관문이 됨. 해외 상장에도 같은 의무',
     targets: ['발행사', '주관사'],
+    press: ['87456', '87260'],
     sources: [
       { label: '뉴시스', url: 'https://www.newsis.com/view/NISX20260706_0003697201' },
       { label: '삼일PwC 이슈브리프', url: 'https://www.pwc.com/kr/ko/insights/issue-brief/samilpwc_duplicate-listing-guidelines.pdf' },
@@ -81,6 +84,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
     ],
     impact: '특례 상장 기업의 상장 후 부담이 커져 공모가 산정과 상장 이후 관리 계획을 더 깐깐하게 봄',
     targets: ['발행사', '주관사', '일반투자자'],
+    press: ['86875'],
     sources: [
       { label: '파이낸셜뉴스', url: 'https://www.fnnews.com/news/202607021744081070' },
       { label: '경향신문', url: 'https://www.khan.co.kr/article/202607022030025' },
@@ -112,6 +116,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
     ],
     impact: '확약이 부족한 딜은 주관사 자기자본이 묶임. 유진 물량 화면의 "1% 의무취득분"이 이 규정',
     targets: ['주관사', '기관투자자'],
+    press: ['83895'],
     sources: [
       { label: '인베스트조선', url: 'https://www.investchosun.com/m/article.html?contid=2025012180033' },
       { label: '한국금융경제신문', url: 'https://www.kfenews.co.kr/news/articleView.html?idxno=640807' },
