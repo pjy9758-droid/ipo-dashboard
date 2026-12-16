@@ -63,3 +63,22 @@ describe('listing track', () => {
     expect(parseOfferingTerms(doc('공모 시 상장규정: 상장일부터 6개월(기술성장기업 또는 제31조제1항에 따른 신속이전기업은 1년으로 한다)')).track).toBe('general');
   });
 });
+
+describe('listing track: 2025 wording (실제 신고서 문장)', () => {
+  const doc = (body: string) => `<P>공모 개요</P><P>${body}</P>`;
+  const table = '[코스닥시장 상장예비심사 신청기업 유형별 주요 외형요건 비교] 구 분 일반기업(벤처기업 포함) 기술성장기업 수익성ㆍ매출액 기준 시장평가ㆍ성장성기준 전문평가 (기술/사업모델) 성장성 추천 주식 분산';
+  it('the requirements comparison table alone is not 성장성 추천', () =>
+    expect(parseOfferingTerms(doc(table)).track).toBe('general'));
+  it('기술성장특례 요건을 기반으로 / 기술평가특례 기준에 부합 → 기술특례 (오름테라퓨틱·이뮨온시아·알지노믹스)', () => {
+    expect(parseOfferingTerms(doc(`${table} 당사는 코스닥시장 기술성장특례 요건을 기반으로 상장을 추진하기 위해 기술평가를 신청하였으며`)).track).toBe('tech');
+    expect(parseOfferingTerms(doc('당사는 외부 전문평가 기관으로부터 사전 기술평가를 진행 후 기술성장기업 중 기술평가특례 기준에 부합하여')).track).toBe('tech');
+  });
+  it('기술성장특례를 적용한 기술성장기업으로서 / 혁신기술기업 → 기술특례 (아이스티이·에임드바이오)', () => {
+    expect(parseOfferingTerms(doc(`${table} 당사는 코스닥시장 상장요건 중 기술성장특례를 적용한 기술성장기업으로서, 전문평가기관 2개 기관`)).track).toBe('tech');
+    expect(parseOfferingTerms(doc('당사는 코스닥시장 상장요건 중 기술성장기업에 대한 특례를 적용한 혁신기술기업으로서')).track).toBe('tech');
+  });
+  it('a real 성장성 추천 company still reads as 성장성 추천', () =>
+    expect(parseOfferingTerms(doc('당사는 상장주선인의 성장성 추천을 받아 기술성장기업으로 상장을 추진합니다')).track).toBe('growth'));
+  it('regulation quotes in an ordinary filing stay 일반 (달바글로벌)', () =>
+    expect(parseOfferingTerms(doc('4. 한국거래소의 「코스닥시장 상장규정」제2조제31항제2호에 따른 기술성장기업의 상장을 위하여 주식을 인수하는 경우 타. 특례상장기업의 사후정보 당사는 증권신고서 제출일 현재 해당사항 없습니다.')).track).toBe('general'));
+});
