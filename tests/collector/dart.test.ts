@@ -94,7 +94,7 @@ describe('parseDartIssuanceResult scope', () => {
     expect(parseDartIssuanceResult('<DOCUMENT><SECTION-2><TITLE>배정 방법</TITLE><TABLE><TR><TD>일반청약자</TD><TD>11,500</TD><TD>1</TD><TD>2</TD><TD>11,500</TD></TR></TABLE></SECTION-2></DOCUMENT>')).toEqual({}));
 });
 
-import { groupDartFilings, parseDartCorpCodes } from '../../collector/sources/dart';
+import { groupDartFilings, parseDartCorpCodes, finalTerms } from '../../collector/sources/dart';
 
 describe('groupDartFilings', () => {
   const groups = groupDartFilings(parseDartList(JSON.parse(fx('list-C001.json'))));
@@ -208,5 +208,21 @@ describe('DART corp codes and renamed companies', () => {
     expect(g).toHaveLength(1);
     expect(g[0].name).toBe('녹십자랩셀');
     expect(g[0].final?.rceptNo).toBe('20160610000002');
+  });
+  it('with no final-terms filing, a prospectus filed after the first filing carries the final terms (피지티)', () => {
+    const row = (no: string, report: string) => ({ corpCode: '01013612', name: '피지티', corpCls: 'E', rceptNo: no, reportName: report, filed: `${no.slice(0, 4)}-${no.slice(4, 6)}-${no.slice(6, 8)}` });
+    const [g] = groupDartFilings([row('20261120000538', '증권신고서(지분증권)'), row('20261207000174', '[기재정정]증권신고서(지분증권)'), row('20261214000035', '투자설명서')]);
+    expect(finalTerms(g)?.rceptNo).toBe('20261214000035');
+    const [h] = groupDartFilings([row('20261120000538', '증권신고서(지분증권)'), row('20261211000001', '[발행조건확정]증권신고서(지분증권)'), row('20261214000035', '투자설명서')]);
+    expect(finalTerms(h)?.rceptNo).toBe('20261211000001');
+  });
+});
+
+
+describe('final offer price in the final-terms document', () => {
+  it('reads 확정공모가액 (last mention, after any 정정 전 table)', () => {
+    expect(parseDartDemandResult(fx('demand-hanaaero-20261109000163.xml')).finalPrice).toBe(5700);
+    expect(parseDartDemandResult(fx('demand-20260119000297.xml')).finalPrice).toBe(10000);
+    expect(parseDartDemandResult(fx('demand-20261211000512.xml')).finalPrice).toBeUndefined();
   });
 });

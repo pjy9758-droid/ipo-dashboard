@@ -115,4 +115,22 @@ describe('mergeSources', () => {
       preReviews: [pr('에이비씨', '2024-03-01', 'withdrawn'), pr('에이비씨', '2025-06-01')] });
     expect(new Set(records.map(r => r.id)).size).toBe(2);
   });
+  it('a withdrawn offering keeps no schedule (KIND list may still show its old dates)', () => {
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: [], withdrawn: true };
+    const o = off('가나다', '2026-11-20', { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-16' } as Partial<KindOffering>);
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [o], dart: [dart] }).records[0];
+    expect(r.offerWithdrawn).toBe(true);
+    expect(r.dates.listing).toBeUndefined();
+    expect(r.dates.subscriptionStart).toBeUndefined();
+  });
+});
+
+
+describe('final price from DART', () => {
+  it('fills the final price when KIND has none yet', () => {
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: [] };
+    const res = { corpCode: '1', name: '가나다', rceptNo: '20261214000035', filed: '2026-11-21', finalPrice: 20000 };
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [off('가나다', '2026-11-20')], dart: [dart], results: [res] }).records[0];
+    expect(r.offer.finalPrice).toBe(20000);
+  });
 });

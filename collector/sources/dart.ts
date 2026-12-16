@@ -5,7 +5,7 @@ import { parseNumber } from '../parse';
 
 export interface DartListRow { corpCode: string; name: string; rceptNo: string; reportName: string; filed: string; corpCls: string }
 import type { BidMix } from '../../src/lib/types';
-export interface DemandResult { institutionalCompetition?: number; lockupRatio?: number; bids?: BidMix }
+export interface DemandResult { institutionalCompetition?: number; lockupRatio?: number; bids?: BidMix; finalPrice?: number }
 
 /** DART list.json 응답. 013(자료 없음)은 빈 배열, 그 밖의 오류는 상태코드만 담아 throw (키는 넣지 않는다) */
 export function parseDartList(json: unknown): DartListRow[] {
@@ -69,6 +69,9 @@ export function parseDartDemandResult(xml: string): DemandResult {
   const $ = cheerio.load(xml, { xml: { xmlMode: true, lowerCaseTags: true, decodeEntities: true } });
   const tables = $('table').toArray();
   const out: DemandResult = {};
+  // 확정공모가액: 정정 전 표('-')를 건너뛰고 숫자가 적힌 마지막 것
+  const fp = [...$.root().text().replace(/\s+/g, ' ').matchAll(/(?:공모\s*확정가액|확정\s*공모가액)\s*(?:을|은|:)?\s*(?:1주당\s*)?([\d,]+)\s*원/g)].at(-1);
+  if (fp) out.finalPrice = Number(fp[1].replace(/,/g, ''));
   // 정정 문서에는 같은 표가 정정 전/후로 반복되므로 마지막 것을 쓴다
   const precedingText = (t: unknown) => {
     const prev = $(t as never).prevAll('p').slice(0, 3).text();
@@ -233,6 +236,13 @@ const DETAIL_V = 10;   // 10: 공모가 산정 요약표, 6: 트랙 문구 보�
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
+/** 확정 공모조건이 실린 문서: [발행조건확정] 정정. 없으면 최초 신고서 뒤에 낸 투자설명서 (예비투자설명서 제외) */
+export function finalTerms(g: DartCompanyFilings): DartListRow | undefined {
+  if (g.final) return g.final;
+  const p = g.prospectus;
+  return p && g.initial && p.filed > g.initial.filed && !p.reportName.includes('예비') ? p : undefined;
+}
+
 export async function fetchDartList(from: string, to: string, key: string): Promise<DartListRow[]> {
   const out: DartListRow[] = [];
   for (let s = from; s <= to; s = addDays(s, 90)) {
@@ -278,19 +288,20 @@ export async function fetchDartData(from: string, to: string, key: string,
   const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);
   for (const g of groups) {
     if (!g.initial) continue;
-    const bandRceptNo = (g.final ?? g.initial).rceptNo;
+    const fin = finalTerms(g);
+    const bandRceptNo = (fin ?? g.initial).rceptNo;
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
     const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing && o.v === DETAIL_V);
     if (cached) {
-      offerings.push(cached);
-      const r = g.final && prevResult(g.final.rceptNo);
+      offerings.push(g.withdrawn ? { ...cached, withdrawn: true } : cached);
+      const r = fin && prevResult(fin.rceptNo);
       if (r) results.push(r);
     } else {
       const estk = parseDartEstk(JSON.parse(await fetchText(
         `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
       // 2016~2020년 초 발행조건확정 문서는 DART에 파일이 없다(014). 그때는 같은 날 이후 낸 투자설명서를 읽는다
-      const bandFiled = (g.final ?? g.initial).filed;
+      const bandFiled = (fin ?? g.initial).filed;
       const bandDoc = await fetchDocument(bandRceptNo, key)
         ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
       const band = bandDoc ? parsePriceBand(bandDoc.replace(/<[^>]+>/g, ' ')) : {};
@@ -305,8 +316,8 @@ export async function fetchDartData(from: string, to: string, key: string,
       const { shares, underwriters, priceAtFiling, ...estkMore } = estk;
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
-        ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }) });
-      if (g.final && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.final.rceptNo, filed: g.final.filed, ...parseDartDemandResult(bandDoc) });
+        ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
+      if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc) });
     }
     if (g.issuance) {
       const cachedIssuance = prevResult(g.issuance.rceptNo);

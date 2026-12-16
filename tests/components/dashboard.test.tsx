@@ -306,7 +306,7 @@ describe('Dashboard', () => {
   });
   it('이번 주 일정: today is marked, and each item has a short info line', () => {
     const more = [...records,
-      rec({ id: 'w2', name: '오늘상장', market: 'KOSDAQ', dates: { preReviewFiled: '2026-05-01', listing: TODAY }, offer: { finalPrice: 12_000, underwriters: ['미래에셋증권'] }, results: { institutionalCompetition: 879.9 } }),
+      rec({ id: 'w2', name: '오늘상장', market: 'KOSDAQ', dates: { preReviewFiled: '2026-05-01', listing: TODAY }, offer: { finalPrice: 12_000, underwriters: ['미래에셋증권'] }, results: { institutionalCompetition: 879.9, retailCompetition: 1234.5 } }),
       rec({ id: 'w3', name: '내일청약', market: 'KOSPI', dates: { preReviewFiled: '2026-05-01', subscriptionStart: '2026-12-16', subscriptionEnd: '2026-12-17' }, offer: { priceBandLow: 9_500, priceBandHigh: 11_500, underwriters: ['한국투자증권'] } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
     const week = screen.getByTestId('week');
@@ -314,7 +314,7 @@ describe('Dashboard', () => {
     expect(today.textContent).toContain('15');
     expect(today.textContent).toContain('오늘');
     const info = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.textContent;
-    expect(info('오늘상장')).toBe('코스닥 · 공모가 12,000원 · 기관 879.9:1 · 미래');
+    expect(info('오늘상장')).toBe('코스닥 · 공모가 12,000원 · 일반 1,234.5:1 · 미래');   // 상장은 일반청약 경쟁률, 청약은 기관경쟁률
     expect(info('내일청약')).toBe('코스피 · 희망 9,500~11,500원 · 한투');
   });
   it('shows the latest IPO news linking out', () => {

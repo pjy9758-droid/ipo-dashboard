@@ -94,6 +94,11 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     if (d.statements?.length) r.statements = d.statements;
     if (d.track) r.track = d.track;
     r.links.dart = `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`;
+    // 공모 철회: KIND 공모기업 목록에 옛 일정이 남아 있어도 일정은 지운다
+    if (d.withdrawn) {
+      r.offerWithdrawn = true;
+      for (const k of ['demandForecastStart', 'demandForecastEnd', 'subscriptionStart', 'subscriptionEnd', 'listing', 'payment', 'refund', 'allotmentNotice'] as const) delete r.dates[k];
+    }
   }
 
   for (const x of input.results) {
@@ -103,6 +108,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
     if (x.lockupRatio !== undefined) r.results.lockupRatio = x.lockupRatio;
     if (x.retailCompetition !== undefined) r.results.retailCompetition = x.retailCompetition;
     if (x.bids) r.results.bids = x.bids;
+    if (x.finalPrice !== undefined && r.offer.finalPrice === undefined) r.offer.finalPrice = x.finalPrice;   // KIND에 아직 없을 때
   }
 
   // 공모 목록의 상장일은 '예정일'이다. 공모가 대비 주가 목록에 실린 날이 실제 상장일이다

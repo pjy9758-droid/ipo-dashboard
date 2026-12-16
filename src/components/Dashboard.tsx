@@ -350,11 +350,12 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
 }
 
 const won = (x: number) => `${x.toLocaleString('ko-KR')}원`;
-/** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망 밴드) · 기관경쟁률 · 대표주관 */
-function eventInfo(r: IpoRecord): string {
+/** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망 밴드) · 경쟁률(청약은 기관, 상장은 일반청약) · 대표주관 */
+function eventInfo(r: IpoRecord, kind: string): string {
   const o = r.offer, price = o.finalPrice != null ? `공모가 ${won(o.finalPrice)}`
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
-  const comp = r.results.institutionalCompetition != null ? `기관 ${fmtComp(r.results.institutionalCompetition)}` : '';
+  const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
+  const comp = x != null ? `${kind === '상장' ? '일반' : '기관'} ${fmtComp(x)}` : '';
   return [MARKET_LABEL[r.market], price, comp, leadBrokers(r)[0]].filter(Boolean).join(' · ');
 }
 
@@ -371,7 +372,7 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayTag}>오늘</em>}</div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!)}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind)}</small>}</li>
               ))}
             </ul>
           </div>

@@ -43,7 +43,8 @@ export interface DartOffering {
   statements?: import('../../src/lib/types').AnnualStatement[];
   track?: import('../../src/lib/types').ListingTrack;
   valuation?: import('../../src/lib/types').Valuation;
-  docMissing?: boolean;          // 원문을 못 받음: 다음 수집 때 다시 받는다
+  docMissing?: boolean;
+  withdrawn?: boolean;            // 철회신고서를 냄          // 원문을 못 받음: 다음 수집 때 다시 받는다
 }
 
 /** DART 공시 원문에서 뽑은 수요예측·청약 결과 */
@@ -51,6 +52,7 @@ export interface DartDemandResult {
   corpCode: string; name: string; rceptNo: string; filed: string;
   institutionalCompetition?: number; lockupRatio?: number; retailCompetition?: number;
   bids?: import('../../src/lib/types').BidMix;
+  finalPrice?: number;
 }
 
 /** KIND 예비심사 상세의 최근 사업연도 실적. 금액 단위는 백만원 */
