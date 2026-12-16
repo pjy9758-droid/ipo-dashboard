@@ -12,14 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw final-terms documents whose valuation multiple was not read, plus 피지티 list
+      - name: Raw filings by year whose valuation was not read
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20261104000314 20260916000234 20260914000379 20261208000137 20261210000521 20261216000296"
+          PROBE_RAW: "20160426000421 20161118000255 20190114000229 20190927000461 20210121000390 20210712000094 20220114000401 20220506000110 20230320000170 20230726000458 20240510000090 20240206000477 20240419000507 20240208000055 20240229001814"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
-          curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&corp_code=01013612&bgn_de=20261101&end_de=20261216&page_count=100" -o out/list-01013612.json
           ls -la out out/docs
       - name: Save responses to probe-data branch
         run: |
