@@ -1,6 +1,8 @@
-import { HOLDING_LABEL, visibleHoldings, valueHolding, type EugeneHolding } from '@/lib/eugene';
+'use client';
+import { useState } from 'react';
+import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
-import s from './eugene.module.css';
+import s from './holdings.module.css';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
 /** 평가손익은 억 단위로 통일. 1억 이상은 소수 1자리, 그 아래는 2자리, 0.01억 미만은 3자리 */
@@ -10,7 +12,7 @@ const krwShort = (x: number) => {
 };
 const won = (x?: number) => (x === undefined ? '–' : `${(x / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`);
 
-function When({ h, today }: { h: EugeneHolding; today: string }) {
+function When({ h, today }: { h: Holding; today: string }) {
   if (!h.sellableFrom) return <td data-testid="when" className={s.when}><span className={s.wait}>상장 전</span></td>;
   const d = daysBetween(today, h.sellableFrom);
   return (
@@ -21,25 +23,35 @@ function When({ h, today }: { h: EugeneHolding; today: string }) {
   );
 }
 
-/** 유진투자증권 보유 물량과 매도(행사) 가능일 */
-export function EugeneBoard({ holdings, today, asOf, prices = {} }: { holdings: EugeneHolding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
-  const rows = visibleHoldings(holdings, today);
+/** 주관사가 공모에서 받은 물량과 매도(행사) 가능일 */
+export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
+  const [broker, setBroker] = useState('');
+  const all = visibleHoldings(holdings, today);
+  const brokers = [...new Set(all.flatMap(h => h.broker.split('·')))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const rows = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
   const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>유진 물량</h1>
-        <p>유진투자증권이 주관한 공모에서 받은 물량과 팔 수 있는 날 · 공시에서 확인할 수 있는 물량만 표시 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
+        <h1>주관사 물량</h1>
+        <p>주관사가 공모에서 받은 물량과 팔 수 있는 날 · 공시에서 확인할 수 있는 물량만 표시 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
       </header>
-      {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안에 유진투자증권이 주관한 공모의 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
+      <label className={s.pick}>주관사
+        <select aria-label="주관사" value={broker} onChange={e => setBroker(e.target.value)}>
+          <option value="">전체</option>
+          {brokers.map(b => <option key={b} value={b}>{b}</option>)}
+        </select>
+      </label>
+      {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>매도 가능일</th><th>회사</th><th>구분</th><th>수량(주)</th><th>취득가</th><th>현재가</th><th>수익률</th><th>취득금액</th><th>평가손익</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
+            <thead><tr><th>매도 가능일</th><th>회사</th><th>주관사</th><th>구분</th><th>수량(주)</th><th>취득가</th><th>현재가</th><th>수익률</th><th>취득금액</th><th>평가손익</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
             <tbody>
               {rows.map((h, i) => { const v = valueHolding(h, prices[h.recordId]); return (
                 <tr key={`${h.recordId}-${h.kind}-${i}`} data-testid="holding">
                   <When h={h} today={today} />
                   <td data-testid="company" className={s.company}>{h.company}</td>
+                  <td data-testid="broker">{h.broker}</td>
                   <td><span className={`${s.kind} ${s[h.kind]}`}>{HOLDING_LABEL[h.kind]}</span></td>
                   <td className={s.num}>{num(h.shares)}</td>
                   <td className={s.num} data-testid="cost">{v.cost ? `${num(v.cost)}원` : '–'}</td>

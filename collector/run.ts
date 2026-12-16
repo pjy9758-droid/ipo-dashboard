@@ -3,7 +3,8 @@ import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
 import { normalizeName } from './normalize';
 import { validateRecords } from './validate';
-import type { EugeneHolding } from '../src/lib/eugene';
+import type { Holding } from '../src/lib/holdings';
+import type { HoldingsCache } from './holdings';
 import type { NewsItem } from './sources/news';
 import type { PressRelease, Disclosure } from '../src/lib/types';
 import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
@@ -14,6 +15,8 @@ export interface RawData {
   dart: DartOffering[]; results: DartDemandResult[];
   /** 예비심사 상세 URL → 실적. 한 번 받은 회사는 다시 받지 않는다 */
   financials?: Record<string, KindFinancials>;
+  /** 주관사 물량: 발행조건확정 문서별로 읽은 결과. 다시 받지 않으려고 남긴다 */
+  holdingsDocs?: HoldingsCache;
 }
 
 export interface CollectDeps {
@@ -27,8 +30,8 @@ export interface CollectDeps {
     dartCorpCodes?(): Promise<Record<string, string>>;
     dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
       kindOfferings: { name: string; registrationFiled: string; corpCode?: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
-    /** 유진 물량. 없거나 실패하면 data/eugene.json 은 그대로 둔다 */
-    eugene?(records: IpoRecord[], raw: RawData, today: string): Promise<EugeneHolding[]>;
+    /** 주관사 물량. 없거나 실패하면 data/holdings.json 은 그대로 둔다 */
+    holdings?(records: IpoRecord[], raw: RawData, today: string): Promise<Holding[]>;
     /** IPO 뉴스. 실패하면 data/news.json 은 그대로 둔다 */
     news?(): Promise<NewsItem[]>;
     /** 금융위·금감원·거래소 IPO 관련 보도. 실패하면 data/policy-news.json 은 그대로 둔다 */
@@ -40,7 +43,7 @@ export interface CollectDeps {
     disclosures?(corpCode: string): Promise<Disclosure[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]>; disclosures?: Record<string, Disclosure[]> }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; holdings?: Holding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]>; disclosures?: Record<string, Disclosure[]> }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -149,9 +152,9 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
           + raw.results.filter(x => x.filed >= deps.from).length },
       },
     };
-    let eugene: EugeneHolding[] | undefined;
-    try { eugene = await deps.fetch.eugene?.(records, raw, today); }
-    catch (e) { console.error(`eugene holdings skipped: ${(e as Error).message}`); }
+    let holdings: Holding[] | undefined;
+    try { holdings = await deps.fetch.holdings?.(records, raw, today); }
+    catch (e) { console.error(`holdings skipped: ${(e as Error).message}`); }
     let news: NewsItem[] | undefined;
     try { news = await deps.fetch.news?.(); }
     catch (e) { console.error(`news skipped: ${(e as Error).message}`); }
@@ -184,7 +187,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       }
       if (okCount) disclosures = got;
     }
-    deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
+    deps.write({ ipo: records, meta, unmatched, raw, ...(holdings ? { holdings } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
       ...(companyNews ? { companyNews } : {}), ...(disclosures ? { disclosures } : {}) });
     return 0;
   } catch (e) {
@@ -198,7 +201,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument, fetchDartCorpCodes, fetchDartDisclosures } from './sources/dart';
-import { collectEugene } from './eugene';
+import { collectHoldings } from './holdings';
 import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
 import { fetchFscPress } from './sources/fsc';
 
@@ -214,7 +217,7 @@ export function fileDeps(from: string): CollectDeps {
       kindDetail: fetchKindPreReviewDetail,
       dartCorpCodes: () => fetchDartCorpCodes(key),
       dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
-      eugene: (records, raw, today) => collectEugene(records, raw, today, n => fetchDocument(n, key)),
+      holdings: (records, raw, today) => collectHoldings(records, raw, today, n => fetchDocument(n, key), raw.holdingsDocs ??= {}),
       news: () => fetchNews(),
       policyNews: () => fetchPolicyNews(),
       press: () => fetchFscPress(),
@@ -222,8 +225,8 @@ export function fileDeps(from: string): CollectDeps {
       disclosures: corp => fetchDartDisclosures(corp, key, todayKst(new Date())),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, press, companyNews, disclosures }) => {
-      if (eugene) writeFileSync('data/eugene.json', json(eugene));
+    write: ({ ipo, meta, unmatched, raw, holdings, news, policyNews, press, companyNews, disclosures }) => {
+      if (holdings) writeFileSync('data/holdings.json', json(holdings));
       if (news) writeFileSync('data/news.json', json(news));
       if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
       if (press) writeFileSync('data/press.json', json(press));

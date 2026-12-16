@@ -29,9 +29,18 @@ describe('BrokerBoard', () => {
     expect(screen.getByText('25년 누적')).toBeTruthy();
     expect(screen.getByText('26년 누적')).toBeTruthy();
   });
-  it('home broker badge and row', () => {
+  it('no broker is fixed: headline follows the top broker, and picking one highlights its row and headline', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    const h = () => screen.getByRole('heading', { level: 1 }).textContent ?? '';
+    expect(h()).toMatch(/^유진 /);                       // 왼쪽 연도 1위 (회사 이름에 '투자증권'을 붙이지 않음)
+    expect(screen.getByTestId('row-유진').className).not.toMatch(/home/);
+    fireEvent.change(screen.getByRole('combobox', { name: '강조할 증권사' }), { target: { value: '상상인' } });
+    expect(h()).toMatch(/^상상인 /);
+    expect(screen.getByTestId('row-상상인').className).toMatch(/home/);
     expect(screen.getByTestId('home-badge').textContent).toBe('26년 승인 0건');
+  });
+  it('rate and no company names in the row', () => {
+    render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     const row = screen.getByTestId('row-유진');
     expect(within(row).getAllByTestId('rate')[0].textContent).toBe('50%');
     expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)

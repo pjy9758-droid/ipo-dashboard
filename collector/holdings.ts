@@ -1,0 +1,43 @@
+import type { IpoRecord } from '../src/lib/types';
+import { addDays } from '../src/lib/dates';
+import { leadBrokers } from '../src/lib/brokers';
+import { buildHoldings, type Holding, type FinalTermsHoldings, type IssuanceHoldings } from '../src/lib/holdings';
+import { parseFinalTermsHoldings, parseIssuanceHoldings } from './sources/holdings';
+import type { DartOffering, DartDemandResult } from './sources/types';
+
+const RECENT_DAYS = 730; // 상장 2년 이내 (신주인수권 행사 기간 18개월 + 여유)
+
+/** 발행조건확정 문서 접수번호 → 읽은 결과. 한 번 읽은 문서는 다시 받지 않는다 (data/raw.json 에 남는다) */
+export type HoldingsCache = Record<string, { final: FinalTermsHoldings; issRceptNo?: string; iss?: IssuanceHoldings }>;
+
+/**
+ * 최근 공모(일반 상장)마다 발행조건확정 문서와 증권발행실적보고서를 읽어 주관사별 물량을 만든다.
+ * 문서를 못 받은 공모는 건너뛴다 (그 공모만 표에서 빠진다).
+ */
+export async function collectHoldings(records: IpoRecord[], raw: { dart: DartOffering[]; results: DartDemandResult[] },
+  today: string, fetchDoc: (rceptNo: string) => Promise<string | undefined>, cache: HoldingsCache): Promise<Holding[]> {
+  const out: Holding[] = [];
+  for (const r of records) {
+    if (!r.corpCode || r.listingType !== 'general') continue;
+    if (r.dates.listing && r.dates.listing < addDays(today, -RECENT_DAYS)) continue;
+    const d = raw.dart.find(o => o.corpCode === r.corpCode && o.registrationFiled === r.dates.registrationFiled);
+    if (!d?.bandRceptNo) continue;
+    let c = cache[d.bandRceptNo];
+    if (!c) {
+      const final = await fetchDoc(d.bandRceptNo);
+      if (!final) continue;
+      c = cache[d.bandRceptNo] = { final: parseFinalTermsHoldings(final) };
+    }
+    // 증권발행실적보고서: 같은 회사의 결과 중 발행조건확정 문서 뒤에 나온 마지막 것
+    const issuance = raw.results.filter(x => x.corpCode === r.corpCode && x.rceptNo > d.bandRceptNo!).sort((a, b) => a.rceptNo.localeCompare(b.rceptNo)).pop();
+    if (issuance && issuance.rceptNo !== c.issRceptNo) {
+      const issDoc = await fetchDoc(issuance.rceptNo);
+      if (issDoc) { c.issRceptNo = issuance.rceptNo; c.iss = parseIssuanceHoldings(issDoc); }
+    }
+    out.push(...buildHoldings(
+      { id: r.id, name: r.name, listing: r.dates.listing, finalPrice: r.offer.finalPrice, brokers: leadBrokers(r),
+        dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.bandRceptNo}` },
+      c.final, c.iss));
+  }
+  return out;
+}

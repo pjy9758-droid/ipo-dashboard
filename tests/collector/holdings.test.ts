@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseLockup, parseFinalTermsHoldings, parseIssuanceHoldings } from '../../collector/sources/eugene';
+import { parseLockup, parseFinalTermsHoldings, parseIssuanceHoldings } from '../../collector/sources/holdings';
 
 const fx = (f: string) => readFileSync(`tests/fixtures/dart/${f}`, 'utf-8');
 
@@ -13,25 +13,29 @@ describe('parseLockup', () => {
   });
 });
 
-describe('parseFinalTermsHoldings (유캐스트, 유진 단독 대표주관)', () => {
+describe('parseFinalTermsHoldings (유캐스트, 단독 대표주관)', () => {
   const h = parseFinalTermsHoldings(fx('final-ucast-20261117000109.xml'));
-  it('상장주선인 의무인수분: 수량·금액·보유기간', () =>
-    expect(h.obligation).toEqual({ shares: 24_000, amountKrw: 456_000_000, lockup: { months: 6 } }));
+  it('상장주선인 의무인수분: 회사별 수량·금액·보유기간', () =>
+    expect(h.obligation).toEqual([{ firm: '유진투자증권㈜', shares: 24_000, amountKrw: 456_000_000, lockup: { months: 6 } }]));
   it('의무배정 미달 시 1% 의무취득분 (조건부)', () =>
-    expect(h.conditional).toEqual({ shares: 8_000, amountKrw: 152_000_000 }));
-  it('상장 전 투자분: 주주별 매각제한 표의 유진투자증권 줄', () =>
-    expect(h.investment).toEqual({ shares: 76_923, lockup: { months: 6 } }));
+    expect(h.conditional).toEqual([{ firm: '유진투자증권㈜', shares: 8_000, amountKrw: 152_000_000 }]));
+  it('상장 전 투자분: 주주별 매각제한 표의 증권사 줄 전부 (주관사인지는 나중에 거른다)', () =>
+    expect(h.investment).toEqual([
+      { firm: '하나증권', shares: 110_912, lockup: { days: 15 } },   // 공모 후 보유 주식 수
+      { firm: '유진투자증권', shares: 76_923, lockup: { months: 6 } }]));
   it('신주인수권: 수량, 행사 가능 기간(상장 후 개월), 행사가격', () =>
     expect(h.warrant).toEqual({ shares: 40_000, fromMonths: 3, toMonths: 18, price: 19_000 }));
 });
 
-describe('parseFinalTermsHoldings (인벤테라, 공동주관에서 유진 몫)', () => {
+describe('parseFinalTermsHoldings (인벤테라, 공동주관)', () => {
   const h = parseFinalTermsHoldings(fx('final-inventera-20260319000436.xml'));
-  it('takes only the 유진 row of the 의무인수 table', () =>
-    expect(h.obligation).toEqual({ shares: 10_620, amountKrw: 176_292_000, lockup: { months: 12 } }));
-  it('no 유진 1% 의무취득분, 투자분, 신주인수권', () => {
-    expect(h.conditional).toBeUndefined();
-    expect(h.investment).toBeUndefined();
+  it('의무인수 표의 모든 회사, 정정 후 금액', () =>
+    expect(h.obligation).toEqual([
+      { firm: '엔에이치투자증권㈜', shares: 24_780, amountKrw: 411_348_000, lockup: { months: 12 } },
+      { firm: '유진투자증권㈜', shares: 10_620, amountKrw: 176_292_000, lockup: { months: 12 } }]));
+  it('1% 의무취득분, 투자분, 신주인수권 없음', () => {
+    expect(h.conditional).toEqual([]);
+    expect(h.investment).toEqual([]);
     expect(h.warrant).toBeUndefined();
   });
 });

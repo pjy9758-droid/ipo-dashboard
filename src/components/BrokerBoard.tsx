@@ -2,7 +2,7 @@
 import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { brokerTable, MAIN_BROKERS, HOME_BROKER, type BrokerRow, type Bucket } from '@/lib/brokers';
+import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
 
@@ -72,7 +72,9 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
     .sort((a, b) => v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
       || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b));
   const yy = (y: number) => String(y).slice(2);
-  const home = find(cur, HOME_BROKER);
+  // 강조할 증권사: 고르지 않으면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
+  const [focus, setFocus] = useState('');
+  const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);
   const toggle = (broker: string, side: 0 | 1, kind: Kind) =>
     setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
@@ -82,13 +84,17 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{HOME_BROKER}투자증권{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, HOME_BROKER); return (
+        <h1>{head1}{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, head1); return (
           <span key={k}>{k ? ' · ' : ' '}<span className={s.hl} data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</span>
         ); })}</h1>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
       <div className={s.pick}>
         {picker('비교 연도 1', yearA, setYearA)}<span>와</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
+        <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
+          <option value="">강조 안 함</option>
+          {[...brokers].sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
+        </select>
       </div>
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
@@ -110,12 +116,12 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
               const picked = (opRow?.companies ?? []).filter(c => op?.kind === 'filed' || c.bucket === 'approved');
               return (
                 <Fragment key={b}>
-                  <tr data-testid={`row-${b}`} className={b === HOME_BROKER ? s.home : ''}>
+                  <tr data-testid={`row-${b}`} className={b === focus ? s.home : ''}>
                     <td className={s.idx}>{i + 1}</td>
                     <th className={s.broker}>{b}</th>
-                    <YearCells row={find(prev, b)} home={b === HOME_BROKER} now={false} label={`${yy(yearA)}년`}
+                    <YearCells row={find(prev, b)} home={b === focus} now={false} label={`${yy(yearA)}년`}
                       open={op?.side === 0 ? op.kind : undefined} onPick={k => toggle(b, 0, k)} />
-                    <YearCells row={find(cur, b)} home={b === HOME_BROKER} now label={`${yy(year)}년`}
+                    <YearCells row={find(cur, b)} home={b === focus} now label={`${yy(year)}년`}
                       open={op?.side === 1 ? op.kind : undefined} onPick={k => toggle(b, 1, k)} />
                   </tr>
                   {op && (

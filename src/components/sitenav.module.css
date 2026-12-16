@@ -11,4 +11,3 @@
 @media (max-width: 960px) { .tabs { padding: 20px 20px 0; } }
 
 .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-right: 4px; }
-.eugene { width: 22px; height: 22px; display: block; }

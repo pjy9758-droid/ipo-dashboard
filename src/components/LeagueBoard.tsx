@@ -3,7 +3,6 @@ import { Fragment, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
-import { HOME_BROKER } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
 
@@ -27,7 +26,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const t = leagueTable(records, year, key, today);
   const top = t.rows[0];
   const maxV = Math.max(...t.rows.map(r => r.amount), 1);
-  const homeIdx = t.rows.findIndex(r => r.broker === HOME_BROKER);
+  const [focus, setFocus] = useState('');
+  const homeIdx = focus ? t.rows.findIndex(r => r.broker === focus) : -1;
   const home = t.rows[homeIdx];
   const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
   const keyLabel = KEYS.find(k => k.key === key)!.label;
@@ -38,7 +38,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <h1>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</h1>
         <p className={s.sub}>
           {label} 상장 {t.deals}건 · 증권사 {t.rows.length}곳 · 인수 총액 {eok(t.total)}
-          {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{HOME_BROKER} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
+          {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
         </p>
       </header>
 
@@ -46,6 +46,10 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <select aria-label="상장 연도" className={s.year} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>
           <option value="all">전체</option>
           {years.map(y => <option key={y} value={y}>{y}년</option>)}
+        </select>
+        <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
+          <option value="">강조 안 함</option>
+          {t.rows.map(r => r.broker).sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
         </select>
         <span className={s.sep} />
         {KEYS.map(k => (
@@ -67,12 +71,12 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
             </div>
             {t.rows.map((r, i) => (
               <Fragment key={r.broker}>
-              <div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === HOME_BROKER ? s.home : ''}`}>
+              <div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === focus ? s.home : ''}`}>
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
                   <b>{r.broker}</b>
                   <StackBar caption={false} scale={r.amount / maxV} parts={[
-                    { label: '대표', value: r.byRole.lead, tone: r.broker === HOME_BROKER ? 'home' : 'strong' },
+                    { label: '대표', value: r.byRole.lead, tone: r.broker === focus ? 'home' : 'strong' },
                     { label: '공동', value: r.byRole.co, tone: 'mid' },
                     { label: '인수', value: r.byRole.under, tone: 'light' },
                   ]} />

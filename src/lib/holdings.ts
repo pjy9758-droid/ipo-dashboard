@@ -1,12 +1,16 @@
 import { addDays, addMonths } from './dates';
 
-/** 유진투자증권이 주관한 공모에서 유진이 갖게 되는 물량 (data/eugene.json) */
+import { brokerShort } from './brokers';
+
+/** 공모에서 주관사가 갖게 되는 물량 (data/holdings.json). 공시에서 확인할 수 있는 물량만 */
 
 export type Lockup = { months: number } | { days: number };
+/** 공시 표의 회사 한 줄 */
+export interface FirmLot { firm: string; shares: number; amountKrw?: number; lockup?: Lockup }
 export interface FinalTermsHoldings {
-  obligation?: { shares: number; amountKrw?: number; lockup?: Lockup };   // 상장주선인 의무인수분
-  conditional?: { shares: number; amountKrw?: number };                   // 의무배정 미달 시 1% 의무취득분
-  investment?: { shares: number; lockup?: Lockup };                       // 상장 전 투자분
+  obligation: FirmLot[];    // 상장주선인 의무인수분
+  conditional: FirmLot[];   // 의무배정 미달 시 1% 의무취득분
+  investment: FirmLot[];    // 상장 전 투자분 (주주별 매각제한 표의 증권사 줄)
   warrant?: { shares: number; fromMonths: number; toMonths: number; price?: number }; // 주관사 신주인수권
 }
 export interface IssuanceHoldings {
@@ -19,8 +23,10 @@ export const HOLDING_LABEL: Record<HoldingKind, string> = {
   obligation: '의무인수분', conditional: '1% 의무취득분', investment: '상장 전 투자분', warrant: '신주인수권', unsubscribed: '실권주 인수분',
 };
 
-export interface EugeneHolding {
+export interface Holding {
   recordId: string; company: string; listing?: string;
+  /** 증권사 짧은 이름. 여러 회사가 함께 인수한 실권주는 '유진·신영' */
+  broker: string;
   kind: HoldingKind; shares: number; pricePerShare?: number; amountKrw?: number;
   /** 팔 수 있게 되는 날 (신주인수권은 행사 시작일). 상장 전이면 없음 */
   sellableFrom?: string;
@@ -34,34 +40,41 @@ export interface EugeneHolding {
 const after = (listing: string | undefined, l?: Lockup) =>
   !listing ? undefined : !l ? listing : 'months' in l ? addMonths(listing, l.months) : addDays(listing, l.days);
 
-export function buildEugeneHoldings(
-  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string },
+/** brokers: 이 공모의 대표·공동주관사 짧은 이름 (첫째가 대표주관사) */
+export function buildHoldings(
+  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string; brokers: string[] },
   f: FinalTermsHoldings, iss?: IssuanceHoldings,
-): EugeneHolding[] {
+): Holding[] {
   const base = { recordId: r.id, company: r.name, ...(r.listing ? { listing: r.listing } : {}) };
-  const rows: EugeneHolding[] = [];
-  const push = (h: Omit<EugeneHolding, 'recordId' | 'company' | 'listing' | 'source'>) => rows.push({ ...base, ...h, source: r.dart });
-  if (f.obligation && !iss?.obligationCancelled)
-    push({ kind: 'obligation', shares: f.obligation.shares, amountKrw: f.obligation.amountKrw,
-      ...(r.finalPrice ? { pricePerShare: r.finalPrice } : {}), sellableFrom: after(r.listing, f.obligation.lockup) });
-  if (f.conditional && !iss?.conditionalCancelled)
+  const rows: Holding[] = [];
+  const push = (broker: string, h: Omit<Holding, 'recordId' | 'company' | 'listing' | 'source' | 'broker'>) =>
+    rows.push({ ...base, broker, ...h, source: r.dart });
+  if (!iss?.obligationCancelled) for (const x of f.obligation)
+    push(brokerShort(x.firm), { kind: 'obligation', shares: x.shares, amountKrw: x.amountKrw,
+      ...(r.finalPrice ? { pricePerShare: r.finalPrice } : {}), sellableFrom: after(r.listing, x.lockup) });
+  if (!iss?.conditionalCancelled) for (const x of f.conditional)
     // 「증권 인수업무 등에 관한 규정」 제9조제14항: 상장일부터 6개월 이상 보유
-    push({ kind: 'conditional', shares: f.conditional.shares, amountKrw: f.conditional.amountKrw,
+    push(brokerShort(x.firm), { kind: 'conditional', shares: x.shares, amountKrw: x.amountKrw,
       sellableFrom: after(r.listing, { months: 6 }), note: '의무배정 미달 시에만 취득' });
-  if (f.investment)
-    push({ kind: 'investment', shares: f.investment.shares, sellableFrom: after(r.listing, f.investment.lockup) });
-  if (f.warrant)
-    push({ kind: 'warrant', shares: f.warrant.shares, ...(f.warrant.price ? { pricePerShare: f.warrant.price } : {}),
-      sellableFrom: after(r.listing, { months: f.warrant.fromMonths }), until: after(r.listing, { months: f.warrant.toMonths }) });
-  if (iss?.unsubscribed && iss.unsubscribedBy.some(b => b.includes('유진')))
-    push({ kind: 'unsubscribed', shares: iss.unsubscribed, sellableFrom: r.listing,
-      ...(iss.unsubscribedBy.length > 1 ? { note: `${iss.unsubscribedBy.join('·')} 공동 인수 (회사별 수량은 공시에 없음)` } : {}) });
-  for (const x of rows) for (const k of Object.keys(x) as (keyof EugeneHolding)[]) if (x[k] === undefined) delete x[k];
+  for (const x of f.investment) {
+    const b = brokerShort(x.firm);
+    if (r.brokers.includes(b)) push(b, { kind: 'investment', shares: x.shares, sellableFrom: after(r.listing, x.lockup) });
+  }
+  if (f.warrant && r.brokers.length)
+    push(r.brokers[0], { kind: 'warrant', shares: f.warrant.shares, ...(f.warrant.price ? { pricePerShare: f.warrant.price } : {}),
+      sellableFrom: after(r.listing, { months: f.warrant.fromMonths }), until: after(r.listing, { months: f.warrant.toMonths }),
+      ...(r.brokers.length > 1 ? { note: `공동주관 (${r.brokers.join('·')}): 회사별 배분은 공시 확인` } : {}) });
+  if (iss?.unsubscribed && iss.unsubscribedBy.length) {
+    const by = [...new Set(iss.unsubscribedBy.map(brokerShort))].join('·');
+    push(by, { kind: 'unsubscribed', shares: iss.unsubscribed, sellableFrom: r.listing,
+      ...(iss.unsubscribedBy.length > 1 ? { note: `${by} 공동 인수 (회사별 수량은 공시에 없음)` } : {}) });
+  }
+  for (const x of rows) for (const k of Object.keys(x) as (keyof Holding)[]) if (x[k] === undefined) delete x[k];
   return rows;
 }
 
 /** 아직 못 파는 물량, 최근 1년 안에 풀린 물량, 행사 기간이 남은 신주인수권, 상장 전 물량. 매도 가능일 순 */
-export function visibleHoldings(rows: EugeneHolding[], today: string): EugeneHolding[] {
+export function visibleHoldings(rows: Holding[], today: string): Holding[] {
   const yearAgo = addDays(today, -365);
   return rows
     .filter(r => !r.sellableFrom || r.sellableFrom >= yearAgo || (r.until !== undefined && r.until >= today))
@@ -70,7 +83,7 @@ export function visibleHoldings(rows: EugeneHolding[], today: string): EugeneHol
 
 export interface HoldingValue { cost?: number; price?: number; priceDate?: string; ret?: number; gain?: number; belowStrike?: boolean }
 /** 취득가(주당) · 현재가 · 수익률 · 평가손익. 신주인수권은 행사가를 취득가로 본다 */
-export function valueHolding(h: EugeneHolding, p?: { latest?: number; latestDate?: string; offerPrice?: number }): HoldingValue {
+export function valueHolding(h: Holding, p?: { latest?: number; latestDate?: string; offerPrice?: number }): HoldingValue {
   const cost = h.pricePerShare ?? (h.amountKrw && h.shares ? Math.round(h.amountKrw / h.shares) : undefined)
     ?? (h.kind === 'unsubscribed' ? p?.offerPrice : undefined);   // 실권주는 공모가로 인수
   const price = p?.latest;

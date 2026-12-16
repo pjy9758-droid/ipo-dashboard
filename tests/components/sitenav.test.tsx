@@ -26,22 +26,16 @@ describe('removed pages', () => {
 });
 
 describe('brand', () => {
-  it('shows the 유진투자증권 logo left of IPO.현황', () => {
-    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/ipo-dashboard');
+  it('no company logo or company name: brand text only', () => {
     render(<SiteNav current="home" />);
-    const img = screen.getByRole('img', { name: '유진투자증권' });
-    expect(img.getAttribute('src')).toBe('/ipo-dashboard/eugene-symbol.png');
-    vi.unstubAllEnvs();
-    const logo = screen.getByRole('link', { name: /IPO.*현황/ });
-    expect(img.compareDocumentPosition(logo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(screen.getByRole('link', { name: /IPO.*현황/ })).toBeTruthy();
+    expect(document.body.textContent).not.toContain('유진');
   });
-});
-
-describe('custom domain', () => {
-  it('logo path has no prefix when the site is built for its own domain', () => {
-    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '');
-    render(<SiteNav current="home" />);
-    expect(screen.getByRole('img', { name: '유진투자증권' }).getAttribute('src')).toBe('/eugene-symbol.png');
-    vi.unstubAllEnvs();
+  it('holdings menu is 주관사 물량 at /holdings/', () => {
+    render(<SiteNav current="holdings" />);
+    const m = screen.getByRole('link', { name: '주관사 물량' });
+    expect(m.getAttribute('href')).toMatch(/^\/holdings\/?$/);
+    expect(m.className).toMatch(/on/);
   });
 });

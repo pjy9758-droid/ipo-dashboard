@@ -20,7 +20,6 @@ export function brokerShort(raw: string): string {
 
 /** 0건이어도 항상 보여 줄 주요 증권사 */
 export const MAIN_BROKERS = ['NH', '미래', 'KB', '한투', '대신', '삼성', '신한', '하나', '유진', '신영', '키움', 'IBK', '교보', '한화', 'DB'];
-export const HOME_BROKER = '유진';
 
 /** 대표주관 + 공동대표·공동주관 (인수단 제외). DART 인수인 구분이 있으면 그것으로, 없으면 KIND 주관사 목록 */
 export function leadBrokers(r: IpoRecord): string[] {

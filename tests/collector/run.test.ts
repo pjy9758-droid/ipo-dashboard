@@ -71,22 +71,22 @@ describe('runCollect', () => {
     expect(written[0].meta.sources.dart).toEqual({ ok: true, count: 0 });
   });
 
-  it('writes the Eugene holdings it is given the merged records for', async () => {
+  it('writes the broker holdings it is given the merged records for', async () => {
     const { d, written } = deps();
     let seen = -1;
-    d.fetch.eugene = async (records, _raw, today) => { seen = records.length; expect(today).toBe('2026-12-15');
-      return [{ recordId: 'r', company: 'c', kind: 'warrant', shares: 1, source: '' }]; };
+    d.fetch.holdings = async (records, _raw, today) => { seen = records.length; expect(today).toBe('2026-12-15');
+      return [{ recordId: 'r', company: 'c', broker: '유진', kind: 'warrant', shares: 1, source: '' }]; };
     await runCollect(d);
     expect(seen).toBe(1);
-    expect(written[0].eugene).toHaveLength(1);
+    expect(written[0].holdings).toHaveLength(1);
   });
 
-  it('a failing Eugene step leaves its file as it was and the rest is still written', async () => {
+  it('a failing holdings step leaves its file as it was and the rest is still written', async () => {
     const { d, written } = deps();
-    d.fetch.eugene = async () => { throw new Error('DART down'); };
+    d.fetch.holdings = async () => { throw new Error('DART down'); };
     expect(await runCollect(d)).toBe(0);
     expect(written[0].ipo).toHaveLength(1);
-    expect(written[0].eugene).toBeUndefined();
+    expect(written[0].holdings).toBeUndefined();
   });
 
   it('a failing source → nothing written, exit code 1', async () => {

@@ -2,18 +2,22 @@ import * as cheerio from 'cheerio';
 import { parseNumber } from '../parse';
 
 /**
- * 유진투자증권이 주관한 공모에서 유진이 갖게 되는 물량을 공시 원문에서 읽는다.
+ * 공모에서 증권사(주관사)가 갖게 되는 물량을 공시 원문에서 읽는다. 회사별로 모두 읽고, 누가 주관사인지는 나중에 거른다.
  * - 발행조건확정 신고서(또는 같은 날 투자설명서): 상장주선인 의무인수분, 1% 의무취득분(조건부), 상장 전 투자분, 신주인수권
  * - 증권발행실적보고서: 실권주 인수, 그리고 그 때문에 의무인수·의무취득 신주를 발행하지 않았는지
  */
 
-import type { Lockup, FinalTermsHoldings, IssuanceHoldings } from '../../src/lib/eugene';
+import type { Lockup, FinalTermsHoldings, IssuanceHoldings, FirmLot } from '../../src/lib/holdings';
+import { brokerShort } from '../../src/lib/brokers';
 export type { Lockup, FinalTermsHoldings, IssuanceHoldings };
 
-const EUGENE = /유진투자증권/;
+/** 증권사 이름: '…증권', '…금융투자' 로 끝남 (투자조합·펀드 이름은 빼려고 끝을 본다) */
+const FIRM = /(증권|금융투자)\s*(㈜|\(주\)|주식회사)?$/;
 const squash = (s: string) => s.replace(/\s/g, '');
 
 /** "상장 후 6개월", "1년", "15일" → 기간. 읽을 수 없으면 undefined */
+const opt = <K extends string, V>(k: K, v: V | undefined) => (v === undefined ? {} : { [k]: v } as Record<K, V>);
+
 export function parseLockup(raw: string): Lockup | undefined {
   const s = squash(raw);
   const y = /(\d+)년/.exec(s), m = /(\d+)개월/.exec(s), d = /(\d+)일/.exec(s);
@@ -30,29 +34,30 @@ function tables(xml: string): Rows[] {
     .map(tr => $(tr).find('td,th,te,tu').toArray().map(c => $(c).text().replace(/\s+/g, ' ').trim())));
 }
 const header = (rows: Rows) => squash((rows[0] ?? []).join('|'));
-const firmRow = (rows: Rows) => rows.find(r => EUGENE.test(r[0] ?? ''));
+/** 회사별 줄 (머리줄·합계 제외) */
+const firmRows = (rows: Rows) => rows.slice(1).filter(r => FIRM.test(r[0] ?? '') && !/합계|^계$/.test(squash(r[0] ?? '')) && parseNumber(r[2]) != null);
+/** 같은 회사의 줄은 뒤에 나온 것(정정 후)이 이긴다. 회사 이름 표기는 달라도 같은 회사로 묶는다 */
+function put(m: Map<string, FirmLot>, lot: FirmLot) { m.set(brokerShort(lot.firm), lot); }
 
 export function parseFinalTermsHoldings(xml: string): FinalTermsHoldings {
-  const out: FinalTermsHoldings = {};
-  // 정정 문서는 같은 표가 정정 전/후로 반복된다. 뒤에 나온 것(정정 후)이 이긴다
+  const ob = new Map<string, FirmLot>(), cond = new Map<string, FirmLot>(), inv = new Map<string, FirmLot>();
   for (const rows of tables(xml)) {
     const h = header(rows);
     if (h.startsWith('취득자') && h.includes('의무보유기간')) {
-      const r = firmRow(rows);
-      if (r) out.obligation = { shares: parseNumber(r[2])!, amountKrw: parseNumber(r[3]), lockup: parseLockup(r[4] ?? '') };
+      for (const r of firmRows(rows)) put(ob, { firm: r[0], shares: parseNumber(r[2])!, ...opt('amountKrw', parseNumber(r[3])), ...opt('lockup', parseLockup(r[4] ?? '')) });
     } else if (h.startsWith('취득자') && rows.some(r => squash(r.join('')).includes('의무배정수량미달'))) {
-      const r = firmRow(rows);
-      if (r) out.conditional = { shares: parseNumber(r[2])!, amountKrw: parseNumber(r[3]) };
+      for (const r of firmRows(rows)) put(cond, { firm: r[0], shares: parseNumber(r[2])!, ...opt('amountKrw', parseNumber(r[3])) });
     } else if (h.includes('성명') && /매각제한기간|의무보유기간/.test(h)) {
-      // 주주별 매각제한 표: 첫 칸(구분)이 합쳐져 있어 줄마다 칸 수가 다르다. 이름 칸을 기준으로 읽는다
+      // 주주별 매각제한 표: 첫 칸(구분)이 합쳐져 있어 줄마다 칸 수가 다르다. 증권사 이름 칸을 기준으로 읽는다
       for (const r of rows) {
-        const i = r.findIndex(c => EUGENE.test(c));
+        const i = r.findIndex(c => FIRM.test(c) && c.length <= 20);
         if (i < 0 || r.some(c => c.includes('의무인수'))) continue;
         const after = parseNumber(r[i + 5]);
-        if (after) out.investment = { shares: after, lockup: parseLockup(r[r.length - 2] ?? '') };
+        if (after) put(inv, { firm: r[i], shares: after, ...opt('lockup', parseLockup(r[r.length - 2] ?? '')) });
       }
     }
   }
+  const out: FinalTermsHoldings = { obligation: [...ob.values()], conditional: [...cond.values()], investment: [...inv.values()] };
   const text = squash(cheerio.load(xml, { xml: true }).text());
   const w = [...text.matchAll(/행사가능주식수([\d,]+)주행사가능기간상장일로부터(\d+)개월이후(\d+)개월이내행사가격(?:확정공모가액)?([\d,]+원)?/g)].pop();
   if (w) out.warrant = { shares: parseNumber(w[1])!, fromMonths: Number(w[2]), toMonths: Number(w[3]),
