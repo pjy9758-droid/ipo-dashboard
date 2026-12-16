@@ -59,3 +59,4 @@
   - 문서 캐시: raw.json `holdingsDocs` (발행조건확정 접수번호별). 신주인수권은 대표주관사 몫으로 보고, 공동주관이면 비고에 적음.
 - 주관사·리그테이블: 고정 강조(HOME_BROKER) 삭제 → "강조할 증권사" 선택 (기본: 강조 안 함, 제목은 1위 증권사).
 - 도메인: ipoipoipo.com 으로 연결 예정 (eugeneipo.com 은 쓰지 않음, 자동 갱신 끄기). 연결하면 update.yml 이 configure-pages 의 base_path 로 자동 빌드.
+- 2026-12-16: ipoipoipo.com 연결 (GitHub Pages Custom domain). 빈 커밋은 배포를 일으키지 않음 (paths-ignore).
