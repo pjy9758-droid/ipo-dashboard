@@ -54,9 +54,10 @@ describe('modelStats', () => {
       D('b', '2026-01-02', { offer: { valuation: { model: 'PER', multiple: 30, discount: [30, 40] } } }),
       D('c', '2026-01-03', { offer: { valuation: { model: 'EV/EBITDA', multiple: 12 } } }),
       D('d', '2026-01-04'),
+      D('e', '2026-01-05', { offer: { valuation: { model: 'PER(주가수익비율)' } } }),   // 괄호 설명은 같은 모형으로
     ];
     expect(modelStats(rs)).toEqual([
-      { model: 'PER', count: 2, medianMultiple: 25, medianDiscount: 30 },
+      { model: 'PER', count: 3, medianMultiple: 25, medianDiscount: 30 },
       { model: 'EV/EBITDA', count: 1, medianMultiple: 12, medianDiscount: null },
     ]);
   });

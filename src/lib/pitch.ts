@@ -50,7 +50,7 @@ export interface ModelStat { model: string; count: number; medianMultiple: numbe
 /** 평가모형(PER, EV/EBITDA …)별 건수와 배수·할인율 가운데 값 */
 export function modelStats(rows: IpoRecord[]): ModelStat[] {
   const g = new Map<string, IpoRecord[]>();
-  for (const r of rows) { const m = r.offer.valuation?.model; if (m) g.set(m, [...(g.get(m) ?? []), r]); }
+  for (const r of rows) { const m = r.offer.valuation?.model.replace(/\s*\(.*?\)\s*/g, '').trim(); if (m) g.set(m, [...(g.get(m) ?? []), r]); }
   return [...g].map(([model, rs]) => ({
     model, count: rs.length,
     medianMultiple: median(def(rs.map(r => r.offer.valuation?.multiple))),
