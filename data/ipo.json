@@ -107,7 +107,7 @@
   "id": "nca2b7484-20160223",
   "name": "샘표식품",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-02-23",
    "reviewResult": "2016-04-19"
@@ -384,7 +384,7 @@
   "id": "nfc683ccf-20160309",
   "name": "일동제약",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-03-09",
    "reviewResult": "2016-04-19"
@@ -6718,7 +6718,7 @@
   "id": "nd4c950c1-20161007",
   "name": "유비쿼스",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-10-07",
    "reviewResult": "2016-12-08"
@@ -6802,7 +6802,7 @@
   "id": "ncfb1486b-20161014",
   "name": "AP시스템",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-10-14",
    "reviewResult": "2016-12-14"
@@ -6858,7 +6858,7 @@
   "id": "n6a90cdc5-20161021",
   "name": "크라운제과",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-10-21",
    "reviewResult": "2016-12-16"
@@ -7450,7 +7450,7 @@
   "id": "n862d0864-20161110",
   "name": "경동도시가스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-10",
    "reviewResult": "2017-01-12"
@@ -7506,7 +7506,7 @@
   "id": "n3c24ef59-20161115",
   "name": "현대건설기계",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-15",
    "reviewResult": "2017-01-12"
@@ -7534,7 +7534,7 @@
   "id": "n2d6994a8-20161115",
   "name": "현대로보틱스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-15",
    "reviewResult": "2017-01-12"
@@ -7562,7 +7562,7 @@
   "id": "n2ac39ce4-20161115",
   "name": "현대일렉트릭",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-15",
    "reviewResult": "2017-01-12"
@@ -7618,7 +7618,7 @@
   "id": "n0a7ea928-20161122",
   "name": "매일유업",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-22",
    "reviewResult": "2017-01-19"
@@ -7646,7 +7646,7 @@
   "id": "n9a012d3e-20161122",
   "name": "오리온",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-11-22",
    "reviewResult": "2017-01-12"
@@ -7773,7 +7773,7 @@
   "id": "ne296e0bf-20161201",
   "name": "파인테크닉스",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-12-01",
    "reviewResult": "2017-04-13"
@@ -8068,7 +8068,7 @@
   "id": "nf9171c4f-20161212",
   "name": "미원에스씨",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2016-12-12",
    "reviewResult": "2017-02-13"
@@ -8414,7 +8414,7 @@
   "id": "neb3dd32b-20170106",
   "name": "이녹스첨단소재",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-01-06",
    "reviewResult": "2017-03-09"
@@ -8505,7 +8505,7 @@
   "id": "n84ac52fd-20170116",
   "name": "제일약품",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-01-16",
    "reviewResult": "2017-03-21"
@@ -10471,7 +10471,7 @@
   "id": "nb9297df4-20170426",
   "name": "롯데제과",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-04-26",
    "reviewResult": "2017-07-03"
@@ -11849,7 +11849,7 @@
   "id": "n988e1b41-20170608",
   "name": "BGF리테일",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-06-08",
    "reviewResult": "2017-08-01"
@@ -12105,7 +12105,7 @@
   "id": "n3e94888c-20170612",
   "name": "케이씨텍",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-06-12",
    "reviewResult": "2017-08-09"
@@ -12133,7 +12133,7 @@
   "id": "n30fe15f8-20170614",
   "name": "동아타이어공업",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-06-14",
    "reviewResult": "2017-08-09"
@@ -12498,7 +12498,7 @@
   "id": "n44f377d2-20170621",
   "name": "SK케미칼",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-06-21",
    "reviewResult": "2017-08-22"
@@ -13063,7 +13063,7 @@
   "id": "n7701016f-20170713",
   "name": "쿠쿠홈시스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-07-13",
    "reviewResult": "2017-09-12"
@@ -15905,7 +15905,7 @@
   "id": "n10d4c4e9-20171205",
   "name": "HDC현대산업개발",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2017-12-05",
    "reviewResult": "2018-01-04"
@@ -16309,7 +16309,7 @@
   "id": "ne7e730f1-20180103",
   "name": "효성중공업",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-01-03",
    "reviewResult": "2018-03-12"
@@ -16339,7 +16339,7 @@
   "id": "nbbd8bbef-20180103",
   "name": "효성첨단소재",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-01-03",
    "reviewResult": "2018-03-12"
@@ -16369,7 +16369,7 @@
   "id": "n7b7146f1-20180103",
   "name": "효성티앤씨",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-01-03",
    "reviewResult": "2018-03-12"
@@ -16399,7 +16399,7 @@
   "id": "nf2fe69ec-20180103",
   "name": "효성화학",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-01-03",
    "reviewResult": "2018-03-12"
@@ -16429,7 +16429,7 @@
   "id": "nfcd02072-20180126",
   "name": "한일시멘트",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-01-26",
    "reviewResult": "2018-02-27"
@@ -17824,7 +17824,7 @@
   "id": "n7ac0556e-20180409",
   "name": "세아제강",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-04-09",
    "reviewResult": "2018-05-23"
@@ -23676,7 +23676,7 @@
   "id": "n459169be-20180927",
   "name": "피에스케이",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-09-27",
    "reviewResult": "2018-11-29"
@@ -23922,7 +23922,7 @@
   "id": "nf7b25f11-20181015",
   "name": "서울도시가스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2018-10-15",
    "reviewResult": "2018-12-05"
@@ -27125,7 +27125,7 @@
   "id": "n1a30ec53-20190415",
   "name": "두산솔루스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2019-04-15",
    "reviewResult": "2019-06-19"
@@ -27155,7 +27155,7 @@
   "id": "nfa8186d3-20190415",
   "name": "두산퓨얼셀",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2019-04-15",
    "reviewResult": "2019-06-19"
@@ -30050,7 +30050,7 @@
   "id": "n8a8fa349-20190711",
   "name": "케이씨씨글라스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2019-07-11",
    "reviewResult": "2019-09-10"
@@ -33724,7 +33724,7 @@
   "id": "n86d08137-20191104",
   "name": "이지바이오",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2019-11-04",
    "reviewResult": "2020-01-09"
@@ -34119,7 +34119,7 @@
   "id": "n5835b59c-20191202",
   "name": "대덕전자",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2019-12-02",
    "reviewResult": "2020-02-06"
@@ -34625,7 +34625,7 @@
   "id": "nee92ef25-20200122",
   "name": "솔브레인",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-01-22",
    "reviewResult": "2020-03-26"
@@ -34797,7 +34797,7 @@
   "id": "nb14b7403-20200122",
   "name": "티와이홀딩스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-01-22",
    "reviewResult": "2020-04-02"
@@ -41627,7 +41627,7 @@
   "id": "n29dc4b52-20200910",
   "name": "DL이앤씨",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-09-10",
    "reviewResult": "2020-10-13"
@@ -42635,7 +42635,7 @@
   "id": "n2e8b18a4-20200928",
   "name": "화승알앤에이",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-09-28",
    "reviewResult": "2020-12-04"
@@ -43471,7 +43471,7 @@
   "id": "n1e2a1ca8-20201103",
   "name": "AJ네트웍스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-11-03",
    "reviewResult": "2021-01-20"
@@ -43499,7 +43499,7 @@
   "id": "n9bc1a72e-20201105",
   "name": "에코프로에이치엔",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-11-05",
    "reviewResult": "2021-02-04"
@@ -43744,7 +43744,7 @@
   "id": "ncf44f3d0-20201120",
   "name": "F&F",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-11-20",
    "reviewResult": "2021-01-26"
@@ -43954,7 +43954,7 @@
   "id": "nd127abc3-20201126",
   "name": "엘엑스홀딩스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2020-11-26",
    "reviewResult": "2021-02-09"
@@ -46605,7 +46605,7 @@
   "id": "n6a5bc393-20210415",
   "name": "오스템임플란트",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2021-04-15",
    "reviewResult": "2021-06-14"
@@ -49744,7 +49744,7 @@
   "id": "n9651bbec-20210610",
   "name": "SK스퀘어",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2021-06-10",
    "reviewResult": "2021-07-08"
@@ -58889,7 +58889,7 @@
   "id": "n7df479a4-20220414",
   "name": "파인엠텍",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-04-14",
    "reviewResult": "2022-06-23"
@@ -62020,7 +62020,7 @@
   "id": "ndd25e736-20220531",
   "name": "유니드비티플러스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-05-31",
    "reviewResult": "2022-08-04"
@@ -64302,7 +64302,7 @@
   "id": "n38b368b0-20220720",
   "name": "코오롱모빌리티그룹",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-07-20",
    "reviewResult": "2022-09-20"
@@ -66711,7 +66711,7 @@
   "id": "nfdac3c3e-20220916",
   "name": "현대그린푸드",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-09-16",
    "reviewResult": "2022-11-21"
@@ -66739,7 +66739,7 @@
   "id": "n0509f987-20220916",
   "name": "현대백화점",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-09-16",
    "reviewResult": "2022-11-21"
@@ -66928,7 +66928,7 @@
   "id": "n92a192ae-20220923",
   "name": "한화갤러리아",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-09-23",
    "reviewResult": "2022-11-21"
@@ -67684,7 +67684,7 @@
   "id": "n1e2a1ca8-20221018",
   "name": "AJ네트웍스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-10-18",
    "reviewResult": "2022-12-15"
@@ -68783,7 +68783,7 @@
   "id": "n0ea0eca5-20221123",
   "name": "OCI",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-11-23",
    "reviewResult": "2023-01-27"
@@ -68839,7 +68839,7 @@
   "id": "nf3cadf1a-20221124",
   "name": "대한제강",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-11-24"
   },
@@ -69152,7 +69152,7 @@
   "id": "n87c7f9c8-20221129",
   "name": "이수스페셜티케미컬",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-11-29",
    "reviewResult": "2023-02-09"
@@ -69430,7 +69430,7 @@
   "id": "nc45d50eb-20221209",
   "name": "동국씨엠",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-12-09",
    "reviewResult": "2023-02-24"
@@ -69458,7 +69458,7 @@
   "id": "n27b440db-20221209",
   "name": "동국제강",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2022-12-09",
    "reviewResult": "2023-02-24"
@@ -70350,7 +70350,7 @@
   "id": "n5b1fc9cb-20230110",
   "name": "조선내화",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2023-01-10",
    "reviewResult": "2023-04-11"
@@ -71539,7 +71539,7 @@
   "id": "ncf517875-20230320",
   "name": "STX그린로지스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2023-03-20",
    "reviewResult": "2023-07-12"
@@ -77806,7 +77806,7 @@
   "id": "naaaa87bc-20230727",
   "name": "폰드그룹",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2023-07-27",
    "reviewResult": "2023-10-12"
@@ -79577,7 +79577,7 @@
   "id": "n8d0e0de8-20230915",
   "name": "SK이터닉스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2023-09-15",
    "reviewResult": "2023-12-06"
@@ -84466,7 +84466,7 @@
   "id": "n26116a57-20240223",
   "name": "에이치에스효성",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-02-23",
    "reviewResult": "2024-04-29"
@@ -86115,7 +86115,7 @@
   "id": "nf8895d44-20240405",
   "name": "한화인더스트리얼솔루션즈",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-04-05",
    "reviewResult": "2024-06-13"
@@ -88169,7 +88169,7 @@
   "id": "n30eaa556-20240502",
   "name": "주성엔지니어링",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-05-02",
    "reviewResult": "2024-08-12"
@@ -88613,7 +88613,7 @@
   "id": "nbb9f1f5e-20240508",
   "name": "서진시스템",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-05-08",
    "reviewResult": "2024-05-13"
@@ -89928,7 +89928,7 @@
   "id": "n244a450f-20240603",
   "name": "지에스피앤엘",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-06-03",
    "reviewResult": "2024-07-26"
@@ -90133,7 +90133,11 @@
      "amount": 60000000000,
      "fee": 2700000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
+   }
   },
   "results": {
    "institutionalCompetition": 16.93,
@@ -90391,6 +90395,10 @@
       230000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -90780,6 +90788,10 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치(2024년 3분기말 기준 연환산 EBITDA)"
    }
   },
   "results": {
@@ -91177,7 +91189,11 @@
      "amount": 1716000000,
      "fee": 85800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 368.45,
@@ -91552,7 +91568,11 @@
      "amount": 20400000000,
      "fee": 945540000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 1066.9,
@@ -91862,7 +91882,11 @@
      "amount": 26250000000,
      "fee": 811125000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
+   }
   },
   "results": {
    "institutionalCompetition": 461.95,
@@ -92322,7 +92346,16 @@
      "amount": 90768080000,
      "fee": 408456360
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PBR",
+    "basis": "실적치 (2024년 3분기 말 기준 지배주주 귀속 자본총계)",
+    "multiple": 0.61,
+    "discount": [
+     29.36,
+     42.24
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 240.78,
@@ -93136,6 +93169,10 @@
       315000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -93274,6 +93311,10 @@
       300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치( 2024년 온기 당기순이익)"
    }
   },
   "results": {
@@ -93505,6 +93546,10 @@
       768850
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -93647,6 +93692,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치(2024년 3분기 기준 연환산 EBITDA)"
    }
   },
   "results": {
@@ -94200,15 +94249,7 @@
   "dates": {
    "preReviewFiled": "2024-10-08",
    "reviewResult": "2024-12-11",
-   "registrationFiled": "2025-03-14",
-   "demandForecastStart": "2025-04-22",
-   "demandForecastEnd": "2025-04-28",
-   "subscriptionStart": "2025-05-07",
-   "subscriptionEnd": "2025-05-08",
-   "listing": "2025-05-16",
-   "payment": "2025-05-12",
-   "refund": "2025-05-12",
-   "allotmentNotice": "2025-05-12"
+   "registrationFiled": "2025-03-14"
   },
   "offer": {
    "underwriters": [
@@ -94291,6 +94332,14 @@
       5261100
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2024년 온기 조정순이익)",
+    "discount": [
+     29.1,
+     48.6
+    ]
    }
   },
   "results": {},
@@ -94312,7 +94361,8 @@
    "type": "신규상장"
   },
   "corpCode": "01217245",
-  "track": "general"
+  "track": "general",
+  "offerWithdrawn": true
  },
  {
   "id": "01203659-20241011",
@@ -94348,7 +94398,11 @@
      "shares": 16830200,
      "amount": 119999326000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 897.45,
@@ -94446,6 +94500,10 @@
       827250
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -94584,7 +94642,11 @@
      "amount": 18000000000,
      "fee": 741600000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
+   }
   },
   "results": {
    "institutionalCompetition": 1052.62,
@@ -94681,6 +94743,10 @@
       1575000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2024년 온기 기준 당기순이익)"
    }
   },
   "results": {
@@ -94839,7 +94905,11 @@
      "amount": 28000000000,
      "fee": 721000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
+   }
   },
   "results": {
    "institutionalCompetition": 816.22,
@@ -94948,15 +95018,7 @@
   "dates": {
    "preReviewFiled": "2024-10-24",
    "reviewResult": "2024-12-27",
-   "registrationFiled": "2025-03-24",
-   "demandForecastStart": "2025-04-24",
-   "demandForecastEnd": "2025-04-30",
-   "subscriptionStart": "2025-05-12",
-   "subscriptionEnd": "2025-05-13",
-   "listing": "2025-05-21",
-   "payment": "2025-05-15",
-   "refund": "2025-05-15",
-   "allotmentNotice": "2025-05-15"
+   "registrationFiled": "2025-03-24"
   },
   "offer": {
    "underwriters": [
@@ -95058,6 +95120,15 @@
       4483297
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "2024년 온기 기준 EBITDA",
+    "multiple": 6.4,
+    "discount": [
+     11.55,
+     24.65
+    ]
    }
   },
   "results": {},
@@ -95103,7 +95174,8 @@
     "netIncome": 0
    }
   ],
-  "track": "general"
+  "track": "general",
+  "offerWithdrawn": true
  },
  {
   "id": "n45ab7fe2-20241025",
@@ -95219,6 +95291,10 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2027년 말 기준 추정 당기순이익)"
    }
   },
   "results": {
@@ -95431,7 +95507,11 @@
      "amount": 18000000000,
      "fee": 927000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 1159.43,
@@ -95631,6 +95711,10 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -95732,7 +95816,16 @@
      "amount": 35643000000,
      "fee": 285144000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2024년 온기 기준 지배주주 순이익)",
+    "multiple": 20.99,
+    "discount": [
+     17.1,
+     31.8
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1140.88,
@@ -95858,7 +95951,11 @@
      "amount": 15600000000,
      "fee": 803400000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 1232.54,
@@ -96006,6 +96103,14 @@
       325000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2024년 3분기 기준 최근 12개월(LTM) EBITDA)",
+    "discount": [
+     31.87,
+     43.43
+    ]
    }
   },
   "results": {
@@ -96112,6 +96217,10 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치(2024년 온기 기준 EBITDA)"
    }
   },
   "results": {
@@ -96153,7 +96262,7 @@
   "id": "ned594922-20241122",
   "name": "빙그레",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2024-11-22",
    "reviewResult": "2025-01-24"
@@ -96281,6 +96390,10 @@
       1000000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -96441,6 +96554,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -96585,7 +96702,11 @@
      "amount": 16500000000,
      "fee": 764775000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 1199.2,
@@ -96709,6 +96830,10 @@
       196000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -96825,6 +96950,10 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "추정치 (2025년 온기 EBITDA)"
    }
   },
   "results": {
@@ -97037,6 +97166,10 @@
       875000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -97198,6 +97331,10 @@
       487500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -97285,7 +97422,7 @@
   "id": "n2e75ab1f-20250117",
   "name": "하나마이크론",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2025-01-17",
    "reviewResult": "2025-05-14"
@@ -97440,6 +97577,16 @@
       525000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2025년 1분기 LTM 기준 EBITDA)",
+    "multiple": 16.08,
+    "perShare": 23330,
+    "discount": [
+     9.99,
+     22.85
+    ]
    }
   },
   "results": {
@@ -98186,6 +98333,10 @@
       395000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -98467,7 +98618,16 @@
      "amount": 50400000000,
      "fee": 453600000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PBR",
+    "basis": "실적치 (2025년 1분기 말 기준 지배주주 귀속 자본총계)",
+    "multiple": 4.58,
+    "discount": [
+     28.39,
+     39.85
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 275.66,
@@ -98674,6 +98834,10 @@
       1875000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -98792,6 +98956,10 @@
       475000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년 1분기 기준 과거 12개월(LTM) 당기순이익)"
    }
   },
   "results": {
@@ -99185,6 +99353,10 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -99341,6 +99513,10 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년 반기 LTM 기준 당기순이익)"
    }
   },
   "results": {
@@ -99590,6 +99766,10 @@
       1100000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2027년 온기 기준 당기순이익)"
    }
   },
   "results": {
@@ -99710,6 +99890,10 @@
       395000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2025년 1분기 기준 최근 12개월(LTM) 순이익)"
    }
   },
   "results": {
@@ -100050,7 +100234,11 @@
      "amount": 153000000000,
      "fee": 1836000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2025년 반기 기준 과거 12개월(LTM) EBITDA)"
+   }
   },
   "results": {
    "institutionalCompetition": 488.95,
@@ -100179,6 +100367,10 @@
       300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -100316,6 +100508,10 @@
       617500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -100432,6 +100628,10 @@
       540000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2027년 추정 당기순이익)"
    }
   },
   "results": {
@@ -100570,7 +100770,11 @@
    "finalPrice": 8000,
    "amountKrw": 40000000000,
    "priceBandLow": 7000,
-   "priceBandHigh": 8000
+   "priceBandHigh": 8000,
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 646,
@@ -100738,6 +100942,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -100801,7 +101009,7 @@
   "id": "n5774b8c8-20250522",
   "name": "삼성에피스홀딩스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2025-05-22",
    "reviewResult": "2025-08-21"
@@ -100903,6 +101111,14 @@
       440000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025 년도 상반기 기준 과거 12개월(LTM) 당기순이익 )",
+    "discount": [
+     20.27,
+     30.03
+    ]
    }
   },
   "results": {
@@ -101160,6 +101376,16 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2025년 반기 LTM 기준 EBITDA)",
+    "multiple": null,
+    "perShare": 44864,
+    "discount": [
+     15.3,
+     28.67
+    ]
    }
   },
   "results": {
@@ -101292,7 +101518,7 @@
   "id": "n10f3f233-20250530",
   "name": "삼양바이오팜",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2025-05-30",
    "reviewResult": "2025-07-31"
@@ -101438,6 +101664,10 @@
       325000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -101577,7 +101807,7 @@
   "id": "n71965b8a-20250613",
   "name": "파마리서치",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2025-06-13",
    "reviewResult": "2025-07-08"
@@ -101685,6 +101915,10 @@
       140000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -102363,6 +102597,10 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -102454,7 +102692,11 @@
      "amount": 12600000000,
      "fee": 648900000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치(2025년 3분기 LTM 기준 EBITDA)"
+   }
   },
   "results": {
    "institutionalCompetition": 1334.91,
@@ -102571,6 +102813,10 @@
       430000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -102782,6 +103028,10 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -102925,7 +103175,11 @@
      "amount": 28000000000,
      "fee": 1297800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 962.34,
@@ -103295,6 +103549,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "2024년 온기 EBITDA와 2025년 반기 연환산 EBITDA의 평균",
+    "perShare": 10593,
+    "discount": [
+     12.2,
+     24.5
+    ]
    }
   },
   "results": {
@@ -103420,6 +103683,10 @@
       1350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -103583,6 +103850,10 @@
       295000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -103715,6 +103986,14 @@
       2250000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "추정치 (2028년 온기 EBITDA)",
+    "discount": [
+     25.4,
+     40
+    ]
    }
   },
   "results": {
@@ -103860,6 +104139,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "2025년 반기 연환산 조정 당기순이익"
    }
   },
   "results": {
@@ -103979,6 +104262,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -104123,6 +104410,10 @@
       515000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2027년, 20208년 및 2029년 추정 당기순이익)"
    }
   },
   "results": {
@@ -104398,6 +104689,16 @@
       1875000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2025년 3분기 연환산 기준 EBITDA)",
+    "multiple": 30.32,
+    "perShare": 13285,
+    "discount": [
+     24.73,
+     36.02
+    ]
    }
   },
   "results": {
@@ -105827,6 +106128,10 @@
       275000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년 3분기 연환산 조정 당기순이익)"
    }
   },
   "results": {
@@ -105970,6 +106275,10 @@
       1042500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -106117,6 +106426,10 @@
       557230
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -106266,6 +106579,16 @@
       575000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년 3분기 연환산 기준 순이익)",
+    "multiple": 27.6,
+    "perShare": 15014,
+    "discount": [
+     23.4,
+     32.73
+    ]
    }
   },
   "results": {
@@ -106550,6 +106873,10 @@
       336250
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2028년 추정 당기순이익)"
    }
   },
   "results": {
@@ -106837,7 +107164,11 @@
      "amount": 32000000000,
      "fee": 1648000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 962.1,
@@ -106951,6 +107282,10 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -107158,6 +107493,10 @@
       1750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -107420,7 +107759,7 @@
   "id": "n95123014-20251105",
   "name": "네오뷰",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2025-11-05",
    "reviewResult": "2026-03-12"
@@ -107591,7 +107930,11 @@
      "amount": 16800000000,
      "fee": 865200000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "bids": {
@@ -107699,7 +108042,16 @@
      "amount": 19920000000,
      "fee": 139440000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PBR",
+    "basis": "실적치 (2025년 3분기 기준 자본총계)",
+    "multiple": 1.8,
+    "discount": [
+     7.65,
+     19.32
+    ]
+   }
   },
   "results": {
    "lockupRatio": 0.12388511498450921,
@@ -107968,6 +108320,14 @@
       1500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2027 년도 온기 당기순이익 )",
+    "discount": [
+     32.63,
+     49.47
+    ]
    }
   },
   "results": {
@@ -108178,7 +108538,11 @@
      "amount": 4940625000,
      "fee": 98812500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "bids": {
@@ -108720,6 +109084,16 @@
       650000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년 당기순이익)",
+    "multiple": 19.05,
+    "perShare": 6178,
+    "discount": [
+     19.07,
+     33.64
+    ]
    }
   },
   "results": {
@@ -108840,6 +109214,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2025년 지배기업지분 조정 당기순이익)"
    }
   },
   "results": {
@@ -109280,6 +109658,10 @@
       400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -109423,6 +109805,14 @@
       568160
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2025년도 온기 조정 당기순이익)",
+    "discount": [
+     13.66,
+     23.7
+    ]
    }
   },
   "results": {
@@ -109532,7 +109922,7 @@
   "id": "n6a4e4199-20260114",
   "name": "한화머시너리앤서비스홀딩스",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2026-01-14",
    "reviewResult": "2026-04-23"
@@ -109644,6 +110034,10 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -109920,6 +110314,10 @@
       900000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -110014,7 +110412,11 @@
      "amount": 26000000000,
      "fee": 1071200000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 63.41,
@@ -110115,7 +110517,11 @@
    "finalPrice": 12000,
    "amountKrw": 60000000000,
    "priceBandLow": 12000,
-   "priceBandHigh": 14500
+   "priceBandHigh": 14500,
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "bids": {
@@ -110243,6 +110649,10 @@
       550000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -110345,16 +110755,14 @@
    "subscriptionStart": "2026-12-17",
    "subscriptionEnd": "2026-12-18",
    "listing": "2026-12-29",
-   "payment": "2026-12-22",
-   "refund": "2026-12-22",
-   "allotmentNotice": "2026-12-22"
+   "payment": "2027-01-29",
+   "allotmentNotice": "2027-01-29"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
-   "priceBandLow": 18000,
-   "priceBandHigh": 20000,
+   "priceBandLow": 15000,
    "shares": 1400000,
    "faceValue": 500,
    "syndicate": [
@@ -110362,29 +110770,17 @@
      "name": "한국투자증권",
      "role": "대표",
      "shares": 1330000,
-     "amount": 23940000000,
-     "fee": 1111320000
+     "amount": 19950000000,
+     "fee": 926100000
     },
     {
      "name": "유안타증권",
      "role": "인수",
      "shares": 70000,
-     "amount": 1260000000,
-     "fee": 56700000
+     "amount": 1050000000,
+     "fee": 47250000
     }
-   ],
-   "allotment": {
-    "institution": {
-     "pct": [
-      25,
-      30
-     ],
-     "shares": [
-      350000,
-      420000
-     ]
-    }
-   }
+   ]
   },
   "results": {},
   "prices": {},
@@ -110421,8 +110817,7 @@
    "listingShares": 13749097,
    "offerShares": 1400000
   },
-  "corpCode": "01013612",
-  "track": "tech"
+  "corpCode": "01013612"
  },
  {
   "id": "01989041-20260304",
@@ -110690,6 +111085,10 @@
       227500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -110820,6 +111219,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2028년 추정 당기순이익)"
    }
   },
   "results": {
@@ -110971,6 +111374,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2026년 반기말 기준 직전 4분기(LTM) 당기순이익)"
    }
   },
   "results": {
@@ -111144,6 +111551,14 @@
       1923750
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2026년 1분기 기준 과거 12개월(LTM) EBITDA)",
+    "discount": [
+     20,
+     31.1
+    ]
    }
   },
   "results": {
@@ -111302,6 +111717,14 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2026년 상반기 기준 과거 12개월(LTM) 당기순이익)",
+    "discount": [
+     48.98,
+     57.48
+    ]
    }
   },
   "results": {
@@ -111404,6 +111827,14 @@
       550000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2026년 반기 기준 과거 12개월(LTM) EBITDA, 연결기준)",
+    "discount": [
+     17.8,
+     31
+    ]
    }
   },
   "results": {
@@ -111519,6 +111950,10 @@
       1500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -111610,7 +112045,11 @@
      "amount": 52000000000,
      "fee": 2119999960
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 123.19,
@@ -111725,6 +112164,10 @@
       400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2026년 반기 LTM 기준 지배기업지분 당기순이익)"
    }
   },
   "results": {
@@ -111865,6 +112308,10 @@
       300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -112015,6 +112462,14 @@
       1000000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2026년 2분기말 기준 직전 4분기(LTM) 조정 당기순이익)",
+    "discount": [
+     16.55,
+     27.25
+    ]
    }
   },
   "results": {
@@ -112149,6 +112604,10 @@
       425000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2026년 1분기 기준 LTM 지배기업지분 조정 당기순이익)"
    }
   },
   "results": {
@@ -112265,6 +112724,10 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -112389,6 +112852,10 @@
       625000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -112585,6 +113052,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -112871,6 +113342,16 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2026년 반기 LTM 기준 EBITDA)",
+    "multiple": 27.13,
+    "perShare": 106109,
+    "discount": [
+     14.7,
+     33.65
+    ]
    }
   },
   "results": {
@@ -113010,7 +113491,11 @@
      "amount": 41420000000,
      "fee": 1908899000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "lockupRatio": 0.020887026890255782,
@@ -113216,6 +113701,10 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -113667,6 +114156,10 @@
       200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -113803,7 +114296,11 @@
      "amount": 3000000000,
      "fee": 60000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 83.81,
@@ -114001,15 +114498,25 @@
       1100000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 2026년 반기 LTM EBITDA",
+    "multiple": 17.89,
+    "perShare": 6950,
+    "discount": [
+     17.99,
+     32.37
+    ]
    }
   },
   "results": {
    "institutionalCompetition": 1051.38,
    "lockupRatio": 0.04161938642958,
    "bids": {
-    "above": 0,
-    "top": 0,
-    "within": 0,
+    "above": 21,
+    "top": 2109,
+    "within": 1,
     "bottom": 4,
     "below": 0
    },
@@ -114522,6 +115029,10 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2027년 추정 당기순이익)"
    }
   },
   "results": {
@@ -114657,7 +115168,11 @@
      "amount": 31640000000,
      "fee": 977676000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치(2026년 반기말 기준 직전 12개월(LTM) EBITDA)"
+   }
   },
   "results": {
    "institutionalCompetition": 1000.07,
@@ -114885,6 +115400,10 @@
       550000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {
@@ -115481,6 +116000,10 @@
       1200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
    }
   },
   "results": {},
@@ -115595,7 +116118,11 @@
      "amount": 22100000000,
      "fee": 1138150000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 933.57,
@@ -115842,7 +116369,11 @@
      "amount": 52500000000,
      "fee": 2407500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2030년 추정 당기순이익)"
+   }
   },
   "results": {
    "institutionalCompetition": 66.58,
@@ -116123,15 +116654,7 @@
   "dates": {
    "preReviewFiled": "2026-07-27",
    "reviewResult": "2026-10-15",
-   "registrationFiled": "2026-10-21",
-   "demandForecastStart": "2026-11-26",
-   "demandForecastEnd": "2026-12-02",
-   "subscriptionStart": "2026-12-07",
-   "subscriptionEnd": "2026-12-08",
-   "listing": "2026-12-16",
-   "payment": "2026-12-10",
-   "refund": "2026-12-10",
-   "allotmentNotice": "2026-12-10"
+   "registrationFiled": "2026-10-21"
   },
   "offer": {
    "underwriters": [
@@ -116149,7 +116672,11 @@
      "amount": 44000000000,
      "fee": 2025000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치 (2029년 추정 당기순이익)"
+   }
   },
   "results": {},
   "prices": {},
@@ -116225,7 +116752,8 @@
     "netIncome": 136198
    }
   ],
-  "track": "tech"
+  "track": "tech",
+  "offerWithdrawn": true
  },
  {
   "id": "01135039-20260730",
@@ -116263,7 +116791,11 @@
      "amount": 17600000000,
      "fee": 906400000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER(주가수익비율)",
+    "basis": "추정치"
+   }
   },
   "results": {
    "institutionalCompetition": 217.02,
@@ -116509,6 +117041,10 @@
       575000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치"
    }
   },
   "results": {
@@ -116709,6 +117245,14 @@
       507500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2026년 상반기 기준 과거 12개월(LTM) 당기순이익)",
+    "discount": [
+     19.17,
+     29.84
+    ]
    }
   },
   "results": {
@@ -117060,7 +117604,7 @@
   "id": "nb8423e84-20260821",
   "name": "카카오",
   "market": "KOSPI",
-  "listingType": "general",
+  "listingType": "relisting",
   "dates": {
    "preReviewFiled": "2026-08-21"
   },
