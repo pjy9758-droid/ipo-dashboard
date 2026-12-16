@@ -188,4 +188,22 @@ describe('runCollect', () => {
     expect(await runCollect(bad.d)).toBe(0);
     expect(bad.written[0].companyNews).toBeUndefined();   // 모두 실패하면 이전 파일을 그대로 둔다
   });
+  it('collects recent DART filings per active company with a DART code, newest first', async () => {
+    const withCode = (d: CollectDeps) => {
+      d.fetch.kindOfferings = async () => [{ name: '신규', registrationFiled: '2026-12-05', underwriters: [] } as never];
+      d.fetch.dart = async () => ({ offerings: [{ corpCode: 'C9', name: '신규', rceptNo: 'R9', registrationFiled: '2026-12-05', underwriters: [], bandRceptNo: 'R9' }], results: [] });
+    };
+    const ok = deps(); withCode(ok.d);
+    const asked: string[] = [];
+    ok.d.fetch.disclosures = async corp => { asked.push(corp);
+      return [{ rceptNo: '20261201000001', date: '2026-12-01', title: '증권신고서(지분증권)' }, { rceptNo: '20261210000001', date: '2026-12-10', title: '[발행조건확정]증권신고서(지분증권)' }]; };
+    expect(await runCollect(ok.d)).toBe(0);
+    expect(asked).toEqual(['C9']);
+    const by = ok.written[0].disclosures!;
+    expect(Object.values(by)[0].map(x => x.date)).toEqual(['2026-12-10', '2026-12-01']);
+    const bad = deps(); withCode(bad.d);
+    bad.d.fetch.disclosures = async () => { throw new Error('020'); };
+    expect(await runCollect(bad.d)).toBe(0);
+    expect(bad.written[0].disclosures).toBeUndefined();   // 모두 실패하면 이전 파일을 그대로 둔다
+  });
 });

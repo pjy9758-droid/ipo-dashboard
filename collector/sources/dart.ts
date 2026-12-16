@@ -316,3 +316,13 @@ export async function fetchDartData(from: string, to: string, key: string,
   }
   return { offerings, results };
 }
+
+/** 회사의 최근 1년 DART 공시 (전체 종류, 최신 30건) */
+export async function fetchDartDisclosures(corpCode: string, key: string, today: string): Promise<import('../../src/lib/types').Disclosure[]> {
+  const from = addDays(today, -365);
+  const json = JSON.parse(await fetchText(
+    `${DART}/list.json?crtfc_key=${key}&corp_code=${corpCode}&bgn_de=${compact(from)}&end_de=${compact(today)}&page_count=30`, { minIntervalMs: 300 }));
+  const raw = (json as { list?: Record<string, string>[] }).list ?? [];
+  return parseDartList(json).map((x, i) => ({ rceptNo: x.rceptNo, date: x.filed, title: x.reportName,
+    ...(raw[i]?.flr_nm ? { filer: raw[i].flr_nm.trim() } : {}), ...(raw[i]?.rm?.trim() ? { rm: raw[i].rm.trim() } : {}) }));
+}

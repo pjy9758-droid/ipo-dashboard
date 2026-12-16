@@ -10,6 +10,9 @@ export type ReviewOutcome = 'approved' | 'rejected' | 'withdrawn';
 /** 기관 수요예측 신청가격 분포 (참여 건수, 가격 미제시 제외) */
 export interface BidMix { above: number; top: number; within: number; bottom: number; below: number }
 
+/** DART 공시 한 건 (기업 페이지 '최근 공시') */
+export interface Disclosure { rceptNo: string; date: string; title: string; filer?: string; rm?: string }
+
 export interface IpoRecord {
   id: string;
   name: string;

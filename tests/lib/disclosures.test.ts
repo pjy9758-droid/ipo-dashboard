@@ -1,0 +1,35 @@
+import { describe, it, expect } from 'vitest';
+import { classifyDisclosure, searchDisclosures, DISCLOSURE_KINDS } from '@/lib/disclosures';
+
+describe('classifyDisclosure', () => {
+  it('sorts report names into DART disclosure kinds', () => {
+    expect(classifyDisclosure({ title: '분기보고서 (2026.09)' })).toBe('정기공시');
+    expect(classifyDisclosure({ title: '[기재정정]사업보고서 (2025.12)' })).toBe('정기공시');
+    expect(classifyDisclosure({ title: '주요사항보고서(유상증자결정)' })).toBe('주요사항보고');
+    expect(classifyDisclosure({ title: '[발행조건확정]증권신고서(지분증권)' })).toBe('발행공시');
+    expect(classifyDisclosure({ title: '증권발행실적보고서' })).toBe('발행공시');
+    expect(classifyDisclosure({ title: '임원ㆍ주요주주특정증권등소유상황보고서' })).toBe('지분공시');
+    expect(classifyDisclosure({ title: '주식등의대량보유상황보고서(일반)' })).toBe('지분공시');
+    expect(classifyDisclosure({ title: '감사보고서 (2025.12)' })).toBe('외부감사관련');
+    expect(classifyDisclosure({ title: '단일판매ㆍ공급계약체결', filer: '코스닥시장본부' })).toBe('거래소공시');
+    expect(classifyDisclosure({ title: '대규모기업집단현황공시', rm: '공' })).toBe('공정위공시');
+    expect(classifyDisclosure({ title: '주주명부폐쇄기간또는기준일설정' })).toBe('기타공시');
+  });
+  it('kinds follow DART order', () => {
+    expect(DISCLOSURE_KINDS).toEqual(['정기공시', '주요사항보고', '발행공시', '지분공시', '기타공시', '외부감사관련', '거래소공시', '공정위공시']);
+  });
+});
+
+describe('searchDisclosures', () => {
+  const rows = [
+    { recordId: 'a', company: '빅웨이브로보틱스', rceptNo: '20261214900462', date: '2026-12-14', title: '주주명부폐쇄기간또는기준일설정' },
+    { recordId: 'a', company: '빅웨이브로보틱스', rceptNo: '20260918000412', date: '2026-09-18', title: '증권발행실적보고서' },
+    { recordId: 'b', company: '스트라드비젼', rceptNo: '20260617000168', date: '2026-06-17', title: '[발행조건확정]증권신고서(지분증권)' },
+  ];
+  it('newest first; filters by company name (spaces and case ignored) and kinds', () => {
+    expect(searchDisclosures(rows, '', []).map(x => x.rceptNo)).toEqual(['20261214900462', '20260918000412', '20260617000168']);
+    expect(searchDisclosures(rows, '빅웨이브 로보', []).length).toBe(2);
+    expect(searchDisclosures(rows, '', ['발행공시']).map(x => x.company)).toEqual(['빅웨이브로보틱스', '스트라드비젼']);
+    expect(searchDisclosures(rows, '스트라드', ['기타공시'])).toEqual([]);
+  });
+});

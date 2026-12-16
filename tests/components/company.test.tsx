@@ -107,7 +107,7 @@ describe('CompanyDetail', () => {
   });
   it('links to DART and KIND originals', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
-    expect(screen.getByRole('link', { name: /DART/ }).getAttribute('href')).toBe(full.links.dart);
+    expect(screen.getAllByRole('link', { name: /DART/ }).map(a => a.getAttribute('href'))).toContain(full.links.dart);   // 메뉴에도 'DART 공시'가 있음
     expect(screen.getByRole('link', { name: /KIND/ }).getAttribute('href')).toBe(full.links.kind);
   });
 });
@@ -117,5 +117,19 @@ describe('adjusted offer price', () => {
     render(<CompanyDetail record={rec({ dates: { listing: '2018-08-01' }, offer: { finalPrice: 12_000, underwriters: [] }, prices: { adjOfferPrice: 30_782, firstDayClose: 29_757 } })} today="2026-12-16" />);
     expect(screen.getByTestId('adj-offer').textContent).toContain('30,782원');
     expect(screen.getByTestId('first-day-return').textContent).toBe('-3.3%');
+  });
+});
+
+describe('DART 공시', () => {
+  it('lists recent DART filings linked to the DART viewer, or nothing when none', () => {
+    const ds = [{ rceptNo: '20261210000001', date: '2026-12-10', title: '[발행조건확정]증권신고서(지분증권)' }];
+    render(<CompanyDetail record={rec({})} today="2026-12-15" disclosures={ds} />);
+    const sec = screen.getByTestId('disclosures');
+    const a = within(sec).getByRole('link', { name: /발행조건확정/ });
+    expect(a.getAttribute('href')).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000001');
+    expect(sec.textContent).toContain('12.10');
+    cleanup();
+    render(<CompanyDetail record={rec({})} today="2026-12-15" />);
+    expect(screen.queryByTestId('disclosures')).toBeNull();
   });
 });

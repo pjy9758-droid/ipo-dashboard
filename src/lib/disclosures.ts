@@ -1,0 +1,32 @@
+import type { Disclosure } from './types';
+
+/** DART 공시통합검색의 공시 종류 (펀드·자산유동화는 IPO 회사와 관계가 적어 뺀다) */
+export const DISCLOSURE_KINDS = ['정기공시', '주요사항보고', '발행공시', '지분공시', '기타공시', '외부감사관련', '거래소공시', '공정위공시'] as const;
+export type DisclosureKind = typeof DISCLOSURE_KINDS[number];
+
+/**
+ * 보고서명·제출인·비고로 공시 종류를 정한다. DART 목록에는 종류가 따로 오지 않아 이름으로 나눈다.
+ * 거래소공시는 제출인이 거래소(시장본부)인 것, 공정위공시는 비고에 '공'이 있는 것.
+ */
+export function classifyDisclosure(d: { title: string; filer?: string; rm?: string }): DisclosureKind {
+  const t = d.title.replace(/^\[[^\]]*\]/, '').replace(/\s/g, '');
+  if (d.rm?.includes('공')) return '공정위공시';
+  if (d.filer && /거래소|시장본부/.test(d.filer)) return '거래소공시';
+  if (/^(사업|반기|분기)보고서/.test(t)) return '정기공시';
+  if (t.startsWith('주요사항보고서')) return '주요사항보고';
+  if (/증권신고서|투자설명서|증권발행실적보고서|일괄신고|소액공모|철회신고서/.test(t)) return '발행공시';
+  if (/대량보유|소유상황보고서|공개매수|의결권대리행사/.test(t)) return '지분공시';
+  if (/감사보고서|감사인/.test(t)) return '외부감사관련';
+  return '기타공시';
+}
+
+export interface DisclosureRow extends Disclosure { recordId: string; company: string }
+
+/** 회사명(공백·대소문자 무시)과 종류로 거르고 최신순으로 */
+export function searchDisclosures<T extends DisclosureRow>(rows: T[], q: string, kinds: DisclosureKind[]): T[] {
+  const key = q.replace(/\s/g, '').toLowerCase();
+  return rows
+    .filter(r => !key || r.company.replace(/\s/g, '').toLowerCase().includes(key))
+    .filter(r => !kinds.length || kinds.includes(classifyDisclosure(r)))
+    .sort((a, b) => b.rceptNo.localeCompare(a.rceptNo));
+}

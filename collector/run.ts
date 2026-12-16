@@ -5,7 +5,7 @@ import { normalizeName } from './normalize';
 import { validateRecords } from './validate';
 import type { EugeneHolding } from '../src/lib/eugene';
 import type { NewsItem } from './sources/news';
-import type { PressRelease } from '../src/lib/types';
+import type { PressRelease, Disclosure } from '../src/lib/types';
 import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
 
 /** 출처별로 파싱한 행 전체. data/raw.json 에 보관해 매 수집 때 최근 구간만 다시 받는다 */
@@ -36,9 +36,11 @@ export interface CollectDeps {
     press?(): Promise<PressRelease[]>;
     /** 회사 한 곳의 최근 기사. 실패한 회사는 건너뛴다 */
     companyNews?(name: string): Promise<NewsItem[]>;
+    /** 회사의 최근 DART 공시 */
+    disclosures?(corpCode: string): Promise<Disclosure[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]> }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; eugene?: EugeneHolding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]>; disclosures?: Record<string, Disclosure[]> }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -169,8 +171,21 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       }
       if (okCount) companyNews = got;   // 모두 실패하면 이전 파일을 그대로 둔다
     }
+    // 최근 DART 공시: 기사와 같은 대상 중 DART 회사번호가 있는 회사
+    let disclosures: Record<string, Disclosure[]> | undefined;
+    if (deps.fetch.disclosures) {
+      const got: Record<string, Disclosure[]> = {};
+      let okCount = 0;
+      for (const r of newsTargets(records, today).filter(x => x.corpCode)) {
+        try {
+          const items = await deps.fetch.disclosures(r.corpCode!); okCount++;
+          if (items.length) got[r.id] = [...items].sort((a, b) => b.rceptNo.localeCompare(a.rceptNo));
+        } catch (e) { console.error(`disclosures skipped (${r.name}): ${(e as Error).message}`); }
+      }
+      if (okCount) disclosures = got;
+    }
     deps.write({ ipo: records, meta, unmatched, raw, ...(eugene ? { eugene } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
-      ...(companyNews ? { companyNews } : {}) });
+      ...(companyNews ? { companyNews } : {}), ...(disclosures ? { disclosures } : {}) });
     return 0;
   } catch (e) {
     console.error(`collect failed: ${(e as Error).message}`);
@@ -182,7 +197,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
-import { fetchDartData, fetchDocument, fetchDartCorpCodes } from './sources/dart';
+import { fetchDartData, fetchDocument, fetchDartCorpCodes, fetchDartDisclosures } from './sources/dart';
 import { collectEugene } from './eugene';
 import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
 import { fetchFscPress } from './sources/fsc';
@@ -204,14 +219,16 @@ export function fileDeps(from: string): CollectDeps {
       policyNews: () => fetchPolicyNews(),
       press: () => fetchFscPress(),
       companyNews: name => fetchCompanyNews(name),
+      disclosures: corp => fetchDartDisclosures(corp, key, todayKst(new Date())),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, press, companyNews }) => {
+    write: ({ ipo, meta, unmatched, raw, eugene, news, policyNews, press, companyNews, disclosures }) => {
       if (eugene) writeFileSync('data/eugene.json', json(eugene));
       if (news) writeFileSync('data/news.json', json(news));
       if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
       if (press) writeFileSync('data/press.json', json(press));
       if (companyNews) writeFileSync('data/company-news.json', json(companyNews));
+      if (disclosures) writeFileSync('data/disclosures.json', json(disclosures));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));
       writeFileSync('data/ipo.json', json(ipo));

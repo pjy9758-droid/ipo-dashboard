@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { IpoRecord, Stage, AllotmentGroup, NewsItem } from '@/lib/types';
+import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
 import { toKstDate } from '@/lib/dates';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase } from '@/lib/format';
@@ -28,7 +28,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [] }: { record: IpoRecord; today: string; news?: NewsItem[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [] }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[] }) {
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
@@ -155,6 +155,19 @@ export function CompanyDetail({ record: r, today, news = [] }: { record: IpoReco
           {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : <span>KIND 예비심사 상세 {DASH}</span>}
           <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
         </section>
+        {disclosures.length > 0 && (
+          <section className={s.full} data-testid="disclosures">
+            <h2>DART 공시 <small className={s.unit}>최근 1년, 최신 30건</small></h2>
+            <ul className={s.news}>
+              {disclosures.map(d => (
+                <li key={d.rceptNo}>
+                  <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`} target="_blank" rel="noopener noreferrer">{d.title}</a>
+                  <span>{d.date.slice(5).replace('-', '.')}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {news.length > 0 && (
           <section className={s.full} data-testid="company-news">
             <h2>최근 기사 <small className={s.unit}>주요 언론사, 최근 180일</small></h2>
