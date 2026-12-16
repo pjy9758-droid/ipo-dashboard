@@ -45,3 +45,4 @@
   .when { white-space: normal !important; }
   .company { white-space: normal !important; word-break: keep-all; }
 }
+@media (max-width: 960px) { .when b { white-space: nowrap; display: block; margin-right: 0; } .when span { white-space: nowrap; } }

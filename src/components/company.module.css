@@ -22,9 +22,9 @@
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
 .grid h2, .links h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
 .h2gap { margin-top: 36px; }
-.dl { display: grid; grid-template-columns: 140px 1fr; }
+.dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; column-gap: 16px; }
 .dl dt, .dl dd { padding: 13px 0; border-bottom: 1px solid var(--g100); font-size: 15px; }
-.dl dt { color: var(--g600); }
+.dl dt { color: var(--g600); white-space: nowrap; }
 .dl dd { font-weight: 600; text-align: right; }
 .dl dd small { font-size: 12.5px; color: var(--g500); font-weight: 500; margin-left: 6px; }
 .up { color: var(--up); }
@@ -59,3 +59,8 @@
 .news a:hover { text-decoration: underline; }
 .news span { font-size: 13px; color: var(--g500); white-space: nowrap; }
 @media (max-width: 960px) { .news li { flex-direction: column; gap: 4px; } }
+
+/* 날짜·금액은 한 줄로 */
+.timeline b { white-space: nowrap; letter-spacing: -.02em; }
+.dl dd b, .dl dd span { white-space: nowrap; }
+@media (max-width: 960px) { .timeline { grid-template-columns: repeat(2, 1fr); } .timeline b { font-size: 14px; } }

@@ -117,7 +117,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
               {rows.map((r, i) => (
                 <tr key={r.id} data-testid="listing-row">
                   <td className={s.idx}>{i + 1}</td>
-                  <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link></td>
+                  <td className={s.name}><Link href={`/company/${r.id}/`} title={r.name}>{r.name}</Link></td>
                   {shown.map(c => {
                     const v = fmt(c.key).value(r);
                     return <td key={c.key} data-col={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.key === 'market' ? <MarketTag market={r.market} /> : c.format(r)}</td>;

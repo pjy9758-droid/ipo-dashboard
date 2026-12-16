@@ -83,6 +83,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
   .table { width: 100%; font-size: 13px; }
   .table th, .table td { padding: 10px 4px; }
   .table th { white-space: normal; word-break: keep-all; }
-  .table td.name { white-space: normal; word-break: keep-all; max-width: 88px; }
+  .table td.name { white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+  .table td.name a { white-space: nowrap; }
   .idx { display: none; }
 }
