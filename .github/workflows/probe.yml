@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: DART filings of 2026 listings not matched to DART
+      - name: Demand result documents whose bid table was misread (하나에어로)
         env: { K: "${{ secrets.DART_API_KEY }}" }
-        run: python3 repo/.github/probe-dart-names.py 빅웨이브로보틱스 스트라드비젼 인제니아테라퓨틱스
+        run: python3 repo/.github/probe-track.py 하나에어로1:20261109000163 하나에어로2:20261113000458
       - name: Save responses to probe-data branch
         run: |
           grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
