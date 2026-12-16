@@ -203,7 +203,7 @@ describe('Dashboard', () => {
     const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭 (처음 열림)
     // 통계 화면과 같은 누적 막대 + 아래에 건수 설명
     expect([...bar.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
-    expect(within(bar).getByTestId('stack-caption').textContent).toBe('상단 초과 24 · 상단 1854 · 밴드 내 6 · 하단 52 · 하단 미만 10');
+    expect(within(bar).getByTestId('stack-caption').textContent).toBe('상단 초과 1% · 상단 95% · 밴드 내 <1% · 하단 3% · 하단 미만 1%');   // 건수 대신 비율
     expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수) · 상단 이상 97%');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();
@@ -336,3 +336,16 @@ describe('Dashboard', () => {
     expect(listRow('일반바이오').getAttribute('href')).toMatch(/^\/company\/a\/?$/);
   });
 });
+
+describe('맨 위 진행 중 문구', () => {
+  it('counts only companies whose forecast window includes today, not ones waiting for subscription', () => {
+    const done = rec({ id: 'pgt', name: '끝난수요', listingType: 'general', market: 'KOSDAQ',
+      dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-11-10', demandForecastStart: '2026-12-08', demandForecastEnd: '2026-12-14', subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18' } });
+    render(<Dashboard records={[done]} meta={okMeta} today="2026-12-16" />);
+    const h1 = screen.getByRole('heading', { level: 1 }).textContent ?? '';
+    expect(h1).not.toContain('수요예측 1곳');
+    expect(h1).toContain('청약');                   // 다음 일정: 12월 17일 끝난수요 청약
+    expect(screen.queryByText('12.8~12.14')).toBeNull();
+  });
+});
+

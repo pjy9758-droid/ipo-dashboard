@@ -101,34 +101,25 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
       <section className={s.sec}><QuarterPricing rows={records} today={today} /></section>
 
       <section className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>일반 상장 기준, 확정공모가 대비 평균 수익률</small></h2>
-        <table className={s.table}>
-          <thead><tr><th>연도</th><th className={s.r}>첫날 종가</th><th className={s.r}>현재가</th><th className={s.r}>현재 공모가 하회</th></tr></thead>
+        <h2>상장 후 성과 <small>일반 상장 기준, 확정공모가 대비 평균 수익률 · 1개월~1년은 그 기간이 지난 회사만</small></h2>
+        <div className={s.scroll}>
+        <table className={s.table} data-testid="horizons">
+          <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th></tr></thead>
           <tbody>
-            {years.map(y => (
+            {years.map(y => { const hz = horizons.find(h => h.year === y.year); return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
                 <td className={s.r}>{signed(y.avgFirstDay)}{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
+                {HORIZONS.map(h => { const c = hz?.cells.find(x => x.key === h.key); return (
+                  <td key={h.key} className={s.r}>{c?.n ? <>{signed(c.avg)}<small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
+                ); })}
                 <td className={s.r}>{signed(y.avgCurrent)}</td>
-                <td className={s.r}>{y.withCurrent ? `${y.belowOfferNow}곳 / ${y.withCurrent}곳 (${Math.round((y.belowOfferNow / y.withCurrent) * 100)}%)` : DASH}</td>
+                <td className={s.r}>{y.withCurrent ? <>{y.belowOfferNow}/{y.withCurrent}<small className={s.excl}>{Math.round((y.belowOfferNow / y.withCurrent) * 100)}%</small></> : DASH}</td>
               </tr>
-            ))}
+            ); })}
           </tbody>
         </table>
-        <h3 className={s.subH}>기간별 수익률 <small>상장 후 1·3·6개월·1년 뒤 주가, 확정공모가 대비 평균 · 그 기간이 지난 회사만</small></h3>
-        <table className={s.table} data-testid="horizons">
-          <thead><tr><th>연도</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}</tr></thead>
-          <tbody>
-            {horizons.map(y => (
-              <tr key={y.year} data-testid={`h-${y.year}`}>
-                <td className={s.yr}>{y.year}</td>
-                {y.cells.map(c => (
-                  <td key={c.key} className={s.r}>{c.n ? <>{signed(c.avg)}<small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        </div>
         <p className={s.secNote}>2년·3년 뒤 수익률은 일별 주가 자료가 필요해 아직 넣지 못했습니다 (KIND 자료는 상장 후 1년까지).</p>
       </section>
 

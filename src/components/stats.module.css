@@ -66,3 +66,4 @@
 .cumTick { font-size: 12px; fill: var(--g400); }
 .subH { font-size: 15px; font-weight: 700; margin: 28px 0 8px; } .subH small { font-weight: 500; color: var(--g500); font-size: 12.5px; margin-left: 6px; }
 .secNote { margin-top: 10px; font-size: 12.5px; color: var(--g500); }
+.scroll { overflow-x: auto; }

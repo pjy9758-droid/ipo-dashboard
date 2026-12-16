@@ -62,9 +62,11 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
   const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
   const counts = useMemo(() => pipelineCounts(live, today), [live, today]);
   const upcoming = useMemo(() => upcomingEvents(live, today), [live, today]);
-  const head = makeHeadline(counts, upcoming);
-  const inDemand = live.filter(r => currentStage(r, today) === 'demand_forecast');
-  const inSub = live.filter(r => currentStage(r, today) === 'subscription');
+  // 맨 위 문구는 오늘이 실제 일정(시작~끝) 안에 드는 회사만 센다 (수요예측 끝나고 청약 기다리는 회사는 빼기)
+  const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
+  const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
+  const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
+  const head = makeHeadline({ demand_forecast: inDemand.length, subscription: inSub.length }, upcoming);
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
   const month = today.slice(0, 7);
   const thisMonthOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult?.startsWith(month)).length;
@@ -189,7 +191,7 @@ function BidCell({ r }: { r: IpoRecord }) {
   if (!b || !n || r.offer.priceBandHigh == null || r.listingType === 'spac') return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
   return (
     <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수) · 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
-      <StackBar parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />
+      <StackBar percent parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />
     </div>
   );
 }
@@ -320,7 +322,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
           <div key={m} className={i === 11 ? s.now : ''}>
             <em>{approved[i] ? `승인 ${approved[i]}` : ''}</em>
             <i style={{ height: `${(filed[i] / max) * 100}%` }} title={`${m} 청구 ${filed[i]}건`} />
-            <span>{Number(m.slice(5))}월 {filed[i]}</span>
+            <span>{Number(m.slice(5))}월<b>{filed[i]}</b></span>
           </div>
         ))}
       </div>
