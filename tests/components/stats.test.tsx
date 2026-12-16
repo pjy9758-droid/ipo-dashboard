@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup, within } from '@testing-library/react';
+import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { StatsBoard } from '@/components/StatsBoard';
 import { SiteNav } from '@/components/SiteNav';
 import { rec } from '../helpers/record';
@@ -47,6 +47,23 @@ describe('StatsBoard', () => {
     const t = screen.getByTestId('tracks');
     expect(t.textContent).toContain('기술특례');
     expect(t.textContent).toContain('일반');
+  });
+});
+
+describe('track filter', () => {
+  it('filters every section to one listing track', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '기술특례' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('기술특례 상장 1곳');
+    const perf = within(screen.getByTestId('after')).getByTestId('y-2026');
+    expect(perf.textContent).toContain('+100.0%');          // a만 남음
+    fireEvent.click(screen.getByRole('button', { name: '전체' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('상장 3곳');
+  });
+  it('yearly listing rows show the track mix', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const row = within(screen.getByTestId('listed')).getByTestId('y-2026');
+    expect(row.querySelector('[data-testid="track-mix"]')!.textContent).toContain('기술특례 1');
   });
 });
 
