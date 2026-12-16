@@ -117,6 +117,29 @@ describe('groupDartFilings with KIND offerings', () => {
     ], [{ name: '다비오', registrationFiled: '2026-09-15' }]);
     expect(g.map(x => [x.initial?.rceptNo, x.final?.rceptNo])).toEqual([['20260915000390', '20261201000001']]);
   });
+  it('KIND lists a correction date long after the first filing (빅웨이브로보틱스: 5.4 → KIND 7.1)', () => {
+    const g = groupDartFilings([
+      row('4', '빅웨이브로보틱스', '20260504000390', '[첨부추가]증권신고서(지분증권)'),
+      row('4', '빅웨이브로보틱스', '20260701000455', '[기재정정]증권신고서(지분증권)'),
+      row('4', '빅웨이브로보틱스', '20260914000379', '[발행조건확정]증권신고서(지분증권)'),
+    ], [{ name: '빅웨이브로보틱스', registrationFiled: '2026-07-01' }]);
+    expect(g.map(x => [x.initial?.rceptNo, x.final?.rceptNo])).toEqual([['20260504000390', '20260914000379']]);
+  });
+  it('foreign issuers file for depositary receipts (인제니아테라퓨틱스, 증권예탁증권)', () => {
+    const g = groupDartFilings([
+      row('5', '인제니아테라퓨틱스', '20260610000622', '증권신고서(증권예탁증권)'),
+      row('5', '인제니아테라퓨틱스', '20260728000400', '[발행조건확정]증권신고서(증권예탁증권)'),
+      row('5', '인제니아테라퓨틱스', '20260804000371', '증권발행실적보고서'),
+    ], [{ name: '인제니아테라퓨틱스', registrationFiled: '2026-06-10' }]);
+    expect(g.map(x => [x.initial?.rceptNo, x.final?.rceptNo, x.issuance?.rceptNo])).toEqual([['20260610000622', '20260728000400', '20260804000371']]);
+  });
+  it('a KIND date after the final terms is not this offering', () => {
+    const g = groupDartFilings([
+      row('6', '가나다', '20260104000001', '증권신고서(지분증권)'),
+      row('6', '가나다', '20260201000001', '[발행조건확정]증권신고서(지분증권)'),
+    ], [{ name: '가나다', registrationFiled: '2026-05-01' }]);
+    expect(g).toEqual([]);
+  });
   it('drops an issuer with no KIND offering near the filing', () => {
     const g = groupDartFilings([row('2', '라마바', '20200110000001', '증권신고서(지분증권)', 'E')],
       [{ name: '가나다', registrationFiled: '2020-01-10' }]);

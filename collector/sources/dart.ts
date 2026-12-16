@@ -144,6 +144,8 @@ export interface DartCompanyFilings {
   initial?: DartListRow; final?: DartListRow; issuance?: DartListRow; withdrawn: boolean;
   /** 같은 공모의 마지막 투자설명서. 2016~2020년 초 발행조건확정 문서는 DART에서 받을 수 없어(014) 대신 읽는다 */
   prospectus?: DartListRow;
+  /** 같은 공모의 마지막 정정 신고서 제출일 (KIND는 정정일을 신고서 제출일로 적기도 한다) */
+  lastFiled?: string;
 }
 
 const CYCLE_DAYS = 365;   // 최초 신고서 후 이 기간 안의 정정·확정·실적보고서만 같은 공모로 본다
@@ -163,19 +165,24 @@ export function groupDartFilings(rows: DartListRow[],
     const n = r.reportName.replace(/\s/g, '');
     let g = current.get(r.corpCode);
     const inCycle = !!g?.initial && r.filed <= addDays(g.initial.filed, CYCLE_DAYS);
-    if (/^(\[첨부(추가|정정)\])?증권신고서\(지분증권\)$/.test(n)) {
+    if (/^(\[첨부(추가|정정)\])?증권신고서\((지분증권|증권예탁증권)\)$/.test(n)) {
       if (g && inCycle && !g.withdrawn) continue;
       g = { corpCode: r.corpCode, name: r.name, corpCls: r.corpCls, initial: r, withdrawn: false };
       current.set(r.corpCode, g); cycles.push(g);
     } else if (!g || !inCycle) continue;
     else if (n.startsWith('[발행조건확정]')) g.final = r;
+    else if (/^\[(기재|첨부)정정\]증권신고서/.test(n)) g.lastFiled = r.filed;
     else if (n.endsWith('증권발행실적보고서')) g.issuance = r;
     else if (n.endsWith('투자설명서')) g.prospectus = r;
     else if (n.startsWith('철회신고서')) g.withdrawn = true;
   }
   if (!kindOfferings) return cycles.filter(g => g.corpCls === 'E' || g.corpCls === 'N');
   // DART 공시 목록의 회사명은 "지금" 이름이다. 상장 뒤 이름을 바꾼 회사는 회사번호로 맞추고, 이름은 KIND(상장 당시) 것을 쓴다
-  const near = (g: DartCompanyFilings, d: string) => d >= addDays(g.initial!.filed, -KIND_MATCH_DAYS) && d <= addDays(g.initial!.filed, KIND_MATCH_DAYS);
+  // KIND 제출일은 최초 신고서 ±45일, 또는 최초 신고서와 마지막 정정(확정 전) 사이
+  const near = (g: DartCompanyFilings, d: string) => {
+    const end = [addDays(g.initial!.filed, KIND_MATCH_DAYS), g.lastFiled ?? ''].sort().pop()!;
+    return d >= addDays(g.initial!.filed, -KIND_MATCH_DAYS) && d <= end;
+  };
   const out: DartCompanyFilings[] = [];
   for (const g of cycles) {
     const byCode = kindOfferings.find(k => k.corpCode === g.corpCode && near(g, k.registrationFiled));
