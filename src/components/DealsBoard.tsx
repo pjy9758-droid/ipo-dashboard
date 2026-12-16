@@ -12,7 +12,7 @@ import d from './deals.module.css';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const SLOTS = 4;
+const TOP = 5;
 const eok = (x?: number | null) => (x == null ? DASH : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v)) ? undefined : Number(v));
 const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
@@ -31,17 +31,12 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
   const sum = dealSummary(rows);
   const models = modelStats(rows);
 
-  // 비교할 증권사 후보: 2016년 이후 대표주관 건수 순
-  const brokers = useMemo(() => {
-    const n = new Map<string, number>();
-    for (const r of similarDeals(records, { ...EMPTY_DEAL_FILTER, from: FIRST_YEAR }, today)) for (const b of leadBrokers(r)) n.set(b, (n.get(b) ?? 0) + 1);
-    return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
-  }, [records, today]);
-  const [picks, setPicks] = useState<string[]>(() => {
-    const rest = brokers.filter(b => b !== DEFAULT_FOCUS);
-    return [DEFAULT_FOCUS, ...rest].slice(0, SLOTS);
-  });
-  const cmp = brokerCompare(rows, [...new Set(picks.filter(Boolean))]);
+  // 증권사 비교: 지금 조건에 맞는 딜에서 대표주관 건수가 많은 순 (같으면 공모금액, 이름 순)
+  const cmp = useMemo(() => {
+    const all = brokerCompare(rows, [...new Set(rows.flatMap(leadBrokers))])
+      .sort((x, y) => y.count - x.count || y.amount - x.amount || x.broker.localeCompare(y.broker, 'ko'));
+    return all.slice(0, TOP);
+  }, [rows]);
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const toggle = (m: Market) => setMarkets(markets.includes(m) ? markets.filter(x => x !== m) : [...markets, m]);
 
@@ -98,15 +93,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         </section>
 
         <section data-testid="broker-compare">
-          <h2 className={d.h2}>증권사 비교 <small>대표주관 기준, 위 조건 안에서</small></h2>
-          <div className={d.picks}>
-            {Array.from({ length: SLOTS }, (_, i) => (
-              <select key={i} aria-label={`비교 증권사 ${i + 1}`} className={s.sel} value={picks[i] ?? ''} onChange={e => setPicks(Object.assign([...picks], { [i]: e.target.value }))}>
-                <option value="">선택 안 함</option>
-                {brokers.map(b => <option key={b} value={b}>{b}</option>)}
-              </select>
-            ))}
-          </div>
+          <h2 className={d.h2}>증권사 비교 <small>위 조건의 딜에서 대표주관 건수 상위 {TOP}곳, 공동 대표주관은 각각 셈</small></h2>
           <div className={s.scroll}>
             <table className={s.table}>
               <thead><tr><th>증권사</th><th className={s.r}>딜</th><th className={s.r}>공모금액</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>공모가 하회</th></tr></thead>

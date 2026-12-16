@@ -42,13 +42,18 @@ describe('유사 딜', () => {
     expect(within(t).getByTestId('m-PSR').textContent).toContain('5.0배');
     expect(within(t).getByTestId('m-EV/EBITDA').textContent).toContain('20.0%');
   });
-  it('compares brokers, 유진 first by default, and lets the user change them', () => {
-    render(<DealsBoard records={rs} today={T} asOf={T} />);
+  it('broker comparison follows the search: top brokers by deal count only', () => {
+    const more = [...rs,
+      D('라', '2026-06-01', { offer: { underwriters: ['NH투자증권'] } }),
+      D('마', '2026-07-01', { offer: { underwriters: ['삼성증권'] } })];
+    render(<DealsBoard records={more} today={T} asOf={T} />);
     const t = screen.getByTestId('broker-compare');
-    expect((within(t).getByLabelText('비교 증권사 1') as HTMLSelectElement).value).toBe('유진');
-    expect(within(t).getByTestId('b-유진').textContent).toContain('1건');
-    fireEvent.change(within(t).getByLabelText('비교 증권사 1'), { target: { value: 'NH' } });
-    expect(within(t).getByTestId('b-NH').textContent).toContain('2,000억');
+    const order = () => within(t).getAllByRole('row').slice(1).map(r => r.getAttribute('data-testid'));
+    expect(order()).toEqual(['b-NH', 'b-삼성', 'b-유진']);          // NH 2건, 삼성 1건, 유진 1건 (같으면 금액 큰 순)
+    expect(within(t).getByTestId('b-NH').textContent).toContain('2건');
+    expect(within(t).queryByLabelText('비교 증권사 1')).toBeNull();  // 고르는 칸 없음
+    fireEvent.change(screen.getByLabelText('회사명·업종·제품 검색'), { target: { value: '마' } });
+    expect(order()).toEqual(['b-삼성']);                            // 검색 결과에 딜이 없는 증권사(유진 포함)는 안 보임
   });
   it('company names link to the company page', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);
