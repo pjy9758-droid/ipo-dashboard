@@ -2,7 +2,7 @@ import Link from 'next/link';
 import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
 
-type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'holdings' | 'policy' | 'disclosures' | 'company';
+type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'holdings' | 'deals' | 'policy' | 'disclosures' | 'company';
 
 export function SiteNav({ current }: { current: Page }) {
   const broker = current === 'brokers' || current === 'league';
@@ -17,6 +17,7 @@ export function SiteNav({ current }: { current: Page }) {
         <Link href="/listings/" className={current === 'listings' ? s.on : ''} aria-current={current === 'listings' ? 'page' : undefined}>상장 리스트</Link>
         <Link href="/stats/" className={current === 'stats' ? s.on : ''} aria-current={current === 'stats' ? 'page' : undefined}>통계</Link>
         <Link href="/brokers/" className={broker ? s.on : ''} aria-current={broker ? 'page' : undefined}>주관사</Link>
+        <Link href="/deals/" className={current === 'deals' ? s.on : ''} aria-current={current === 'deals' ? 'page' : undefined}>유사 딜</Link>
         <Link href="/holdings/" className={current === 'holdings' ? s.on : ''} aria-current={current === 'holdings' ? 'page' : undefined}>주관사 물량</Link>
         <Link href="/disclosures/" className={current === 'disclosures' ? s.on : ''} aria-current={current === 'disclosures' ? 'page' : undefined}>DART 공시</Link>
         <Link href="/policy/" className={current === 'policy' ? s.on : ''} aria-current={current === 'policy' ? 'page' : undefined}>정책·규제</Link>

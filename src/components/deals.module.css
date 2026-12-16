@@ -1,0 +1,14 @@
+.six { grid-template-columns: repeat(6, 1fr); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; margin-top: 48px; }
+.h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
+.two .h2 { margin-top: 0; }
+.h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.picks select { margin-right: 0; }
+.amt { width: 96px; }
+.tilde { color: var(--g500); margin: 0 2px; }
+.tr { display: block; font-size: 12px; color: var(--g500); font-weight: 500; margin-top: 2px; }
+.table td.ind, td.ind { white-space: normal; min-width: 150px; max-width: 220px; line-height: 1.35; color: var(--g600) !important; }
+.focus td { background: #fcecee; }
+@media (max-width: 1240px) { .two { grid-template-columns: 1fr; } .six { grid-template-columns: repeat(3, 1fr); } .six > div:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media (max-width: 960px) { .six { grid-template-columns: repeat(2, 1fr); } .six > div:nth-child(odd) { padding-left: 0; border-left: 0; } .six > div:nth-child(4) { padding-left: 24px; border-left: 1px solid var(--g100); } }
