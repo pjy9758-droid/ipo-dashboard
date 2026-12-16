@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { IpoRecord, ListingTrack } from '@/lib/types';
-import { yearlyStats, pricingByPeriod, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
+import { yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, TRACK_ORDER, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -22,6 +22,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
   // 트랙을 고르면 모든 섹션이 그 트랙 회사만 센다. 예비심사 중인 회사는 기사로 짐작한 트랙도 쓴다
   const records = useMemo(() => (track === 'all' ? all : all.filter(r => (r.track ?? r.trackHint) === track)), [all, track]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
+  const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
   const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
@@ -114,6 +115,21 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
             ))}
           </tbody>
         </table>
+        <h3 className={s.subH}>기간별 수익률 <small>상장 후 1·3·6개월·1년 뒤 주가, 확정공모가 대비 평균 · 그 기간이 지난 회사만</small></h3>
+        <table className={s.table} data-testid="horizons">
+          <thead><tr><th>연도</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}</tr></thead>
+          <tbody>
+            {horizons.map(y => (
+              <tr key={y.year} data-testid={`h-${y.year}`}>
+                <td className={s.yr}>{y.year}</td>
+                {y.cells.map(c => (
+                  <td key={c.key} className={s.r}>{c.n ? <>{signed(c.avg)}<small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className={s.secNote}>2년·3년 뒤 수익률은 일별 주가 자료가 필요해 아직 넣지 못했습니다 (KIND 자료는 상장 후 1년까지).</p>
       </section>
 
       <section className={s.sec} data-testid="review">

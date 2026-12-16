@@ -182,3 +182,17 @@ describe('같은 시점 비교', () => {
     expect(within(ch).getByTestId('same-2025').textContent).toContain('12.15 1곳');
   });
 });
+
+describe('기간별 수익률', () => {
+  it('상장 후 성과 has a table of average returns 1·3·6개월·1년 after listing, with counts', () => {
+    const P = (id: string, listing: string, prices: Record<string, number>) => rec({ id, name: id, dates: { listing }, offer: { finalPrice: 10_000 }, prices });
+    render(<StatsBoard records={[P('a', '2025-01-10', { month1: 12_000, month3: 11_000, month6: 9_000, year1: 8_000 }),
+      P('b', '2025-03-10', { month1: 10_000, month3: 13_000, month6: 11_000, year1: 12_000 })]} today="2026-12-15" asOf="2026-12-15" />);
+    const t = screen.getByTestId('horizons');
+    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['연도', '1개월', '3개월', '6개월', '1년']);
+    const row = within(t).getByTestId('h-2025');
+    expect(row.textContent).toContain('+10.0%');
+    expect(row.textContent).toContain('+20.0%');
+    expect(row.textContent).toContain('하회 1/2');
+  });
+});

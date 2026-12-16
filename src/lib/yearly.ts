@@ -2,6 +2,7 @@ import type { IpoRecord, ListingTrack } from './types';
 import { bandMix, type BandMix } from './pricing';
 import { avgReviewDays, medianInstitutionalCompetition } from './stats';
 import { returnOf } from './format';
+import { addMonths } from './dates';
 
 export interface YearStats {
   year: number;
@@ -91,4 +92,25 @@ export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: st
   const ds = records.map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
   const lastMonth = Number(cut.slice(5, 7));
   return Array.from({ length: 12 }, (_, i) => (i + 1 > lastMonth ? null : ds.filter(d => Number(d.slice(5, 7)) <= i + 1).length));
+}
+
+export type Horizon = 'month1' | 'month3' | 'month6' | 'year1';
+export const HORIZONS: { key: Horizon; label: string; months: number }[] = [
+  { key: 'month1', label: '1개월', months: 1 }, { key: 'month3', label: '3개월', months: 3 },
+  { key: 'month6', label: '6개월', months: 6 }, { key: 'year1', label: '1년', months: 12 },
+];
+export interface HorizonRow { year: number; cells: { key: Horizon; avg: number | null; n: number; below: number }[] }
+
+/** 상장 연도별, 상장 후 1·3·6개월·1년 뒤 주가의 확정공모가(수정 공모가) 대비 평균 수익률. 일반 상장만, 그 기간이 지난 회사만 */
+export function horizonReturns(records: IpoRecord[], today: string): HorizonRow[] {
+  const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today);
+  const years = [...new Set(gen.map(r => Number(r.dates.listing!.slice(0, 4))))].sort((a, b) => b - a);
+  return years.map(year => {
+    const inYear = gen.filter(r => r.dates.listing!.startsWith(String(year)));
+    return { year, cells: HORIZONS.map(({ key, months }) => {
+      const xs = inYear.filter(r => addMonths(r.dates.listing!, months) <= today)
+        .map(r => returnOf(r, r.prices[key])).filter((x): x is number => x != null && Number.isFinite(x));
+      return { key, avg: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, n: xs.length, below: xs.filter(x => x < 0).length };
+    }) };
+  });
 }

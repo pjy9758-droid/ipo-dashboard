@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { yearlyStats, pricingByPeriod, yearAsOf, cumulativeListings } from '@/lib/yearly';
+import { yearlyStats, pricingByPeriod, yearAsOf, cumulativeListings, horizonReturns } from '@/lib/yearly';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-15';
@@ -125,5 +125,20 @@ describe('same point in the year', () => {
   it('cumulativeListings: running count per month, stopping at the cutoff', () => {
     expect(cumulativeListings(rs, 2025)).toEqual([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2]);
     expect(cumulativeListings(rs, 2025, '05-31')).toEqual([0, 0, 1, 1, 1, null, null, null, null, null, null, null]);
+  });
+});
+
+describe('horizonReturns', () => {
+  const P = (id: string, listing: string, prices: Record<string, number>) => L(id, listing, { offer: { finalPrice: 10_000 }, prices });
+  it('average return vs offer price at 1/3/6 months and 1 year, per listing year, with how many companies each average covers', () => {
+    const rs = [P('a', '2025-01-10', { month1: 12_000, month3: 11_000, month6: 9_000, year1: 8_000 }),
+      P('b', '2025-03-10', { month1: 10_000, month3: 13_000, month6: 11_000, year1: 12_000 }),
+      P('c', '2026-11-01', { month1: 15_000 })];
+    const rows = horizonReturns(rs, '2026-12-15');
+    const y25 = rows.find(r => r.year === 2025)!;
+    expect(y25.cells.map(c => [c.key, c.avg && Math.round(c.avg * 1000) / 1000, c.n, c.below])).toEqual([
+      ['month1', 0.1, 2, 0], ['month3', 0.2, 2, 0], ['month6', 0, 2, 1], ['year1', 0, 2, 1]]);
+    const y26 = rows.find(r => r.year === 2026)!;
+    expect(y26.cells.map(c => c.n)).toEqual([1, 0, 0, 0]);   // 3개월이 아직 안 지남
   });
 });
