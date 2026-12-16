@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useState } from 'react';
+import { DEFAULT_FOCUS } from '@/lib/brokers';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
@@ -72,8 +73,8 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
     .sort((a, b) => v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
       || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b));
   const yy = (y: number) => String(y).slice(2);
-  // 강조할 증권사: 고르지 않으면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
-  const [focus, setFocus] = useState('');
+  // 강조할 증권사: 처음엔 유진. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
+  const [focus, setFocus] = useState(DEFAULT_FOCUS);
   const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);
   const toggle = (broker: string, side: 0 | 1, kind: Kind) =>

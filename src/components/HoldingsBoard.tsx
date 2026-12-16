@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { DEFAULT_FOCUS } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
 import s from './holdings.module.css';
@@ -25,7 +26,8 @@ function When({ h, today }: { h: Holding; today: string }) {
 
 /** 주관사가 공모에서 받은 물량과 매도(행사) 가능일 */
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
-  const [broker, setBroker] = useState('');
+  // 처음엔 유진 물량 (유진 줄이 없으면 전체)
+  const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
   const all = visibleHoldings(holdings, today);
   const brokers = [...new Set(all.flatMap(h => h.broker.split('·')))].sort((a, b) => a.localeCompare(b, 'ko'));
   const rows = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;

@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useState } from 'react';
+import { DEFAULT_FOCUS } from '@/lib/brokers';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
@@ -26,7 +27,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const t = leagueTable(records, year, key, today);
   const top = t.rows[0];
   const maxV = Math.max(...t.rows.map(r => r.amount), 1);
-  const [focus, setFocus] = useState('');
+  const [focus, setFocus] = useState(DEFAULT_FOCUS);
   const homeIdx = focus ? t.rows.findIndex(r => r.broker === focus) : -1;
   const home = t.rows[homeIdx];
   const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
