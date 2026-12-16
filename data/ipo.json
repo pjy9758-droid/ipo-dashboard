@@ -44,7 +44,16 @@
      "amount": 35854500000,
      "fee": 609526500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.55,
+    "perShare": 17117,
+    "discount": [
+     11.78,
+     28.14
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 342.99
@@ -566,6 +575,11 @@
       2798400
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.4,
+    "perShare": 29084
    }
   },
   "results": {
@@ -625,6 +639,15 @@
      "amount": 42067000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.22,
+    "perShare": 8583,
+    "discount": [
+     31.26,
+     41.75
+    ]
+   },
    "finalPrice": 5900
   },
   "results": {
@@ -739,6 +762,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.16,
+    "perShare": 11955
    }
   },
   "results": {
@@ -915,7 +943,16 @@
      "amount": 23850000000,
      "fee": 565006500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.15,
+    "perShare": 14414,
+    "discount": [
+     29.24,
+     37.56
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 306.39
@@ -1126,6 +1163,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.02,
+    "perShare": 12294,
+    "discount": [
+     6.5,
+     18.7
+    ]
+   },
    "finalPrice": 8000
   },
   "results": {
@@ -1241,6 +1287,10 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.79
+   },
    "finalPrice": 6800
   },
   "results": {
@@ -1322,6 +1372,10 @@
       436000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 11.7
    },
    "finalPrice": 5800
   },
@@ -1417,7 +1471,12 @@
      "amount": 35239310550,
      "fee": 1057179320
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 11.9,
+    "perShare": 2576
+   }
   },
   "results": {
    "institutionalCompetition": 455.1
@@ -1520,7 +1579,15 @@
      "amount": 4500000000,
      "fee": 103500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 9.48,
+    "discount": [
+     35.06,
+     44.34
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 216.32
@@ -1911,7 +1978,12 @@
      "amount": 2737500000,
      "fee": 41062500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 9,
+    "perShare": 10069
+   }
   },
   "results": {
    "institutionalCompetition": 71.69
@@ -1989,6 +2061,11 @@
       880000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.89,
+    "perShare": 33050
    }
   },
   "results": {
@@ -2077,6 +2154,15 @@
       1938300
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.56,
+    "perShare": 6741,
+    "discount": [
+     22.86,
+     31.76
+    ]
    }
   },
   "results": {
@@ -2205,7 +2291,11 @@
      "amount": 22680000000,
      "fee": 430920000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 9.03
+   }
   },
   "results": {
    "institutionalCompetition": 224.57
@@ -2300,7 +2390,16 @@
      "amount": 54600000000,
      "fee": 1365000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.84,
+    "perShare": 21080,
+    "discount": [
+     31.2,
+     38.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 406.09
@@ -2745,7 +2844,12 @@
    "finalPrice": 6000,
    "amountKrw": 25200000000,
    "priceBandLow": 5700,
-   "priceBandHigh": 6700
+   "priceBandHigh": 6700,
+   "valuation": {
+    "model": "PER",
+    "multiple": 35.07,
+    "perShare": 7783
+   }
   },
   "results": {},
   "prices": {
@@ -2870,6 +2974,11 @@
       332934
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 10.59,
+    "perShare": 42257
    }
   },
   "results": {
@@ -2964,6 +3073,15 @@
       1050000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.83,
+    "perShare": 12877,
+    "discount": [
+     10.69,
+     20.01
+    ]
    }
   },
   "results": {
@@ -3030,7 +3148,16 @@
      "amount": 21820032000,
      "fee": 545500800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.6,
+    "perShare": 27444,
+    "discount": [
+     18,
+     30
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 95.67
@@ -3164,7 +3291,11 @@
      "amount": 3800,
      "fee": 870742093
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 22
+   }
   },
   "results": {
    "institutionalCompetition": 73.1
@@ -3308,7 +3439,12 @@
      "amount": 17917000000,
      "fee": 405999220
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.33,
+    "perShare": 51616
+   }
   },
   "results": {
    "institutionalCompetition": 492.1
@@ -3387,6 +3523,15 @@
       6272000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.23,
+    "perShare": 18473,
+    "discount": [
+     10.7,
+     21
+    ]
    }
   },
   "results": {
@@ -3667,7 +3812,16 @@
      "amount": 14446355000,
      "fee": 144463550
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.72,
+    "perShare": 33800,
+    "discount": [
+     9.2,
+     29.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 274.19
@@ -3792,6 +3946,11 @@
       3368000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15,
+    "perShare": 10360
    }
   },
   "results": {
@@ -4087,6 +4246,10 @@
       18016908
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.22
    }
   },
   "results": {
@@ -4148,6 +4311,15 @@
      "fee": 300000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.96,
+    "perShare": 6989,
+    "discount": [
+     19.88,
+     35.62
+    ]
+   },
    "finalPrice": 5600
   },
   "results": {
@@ -4260,6 +4432,15 @@
       286000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.22,
+    "perShare": 40582,
+    "discount": [
+     38.4,
+     48.25
+    ]
    }
   },
   "results": {
@@ -4451,6 +4632,11 @@
       899520
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.68,
+    "perShare": 45500
    }
   },
   "results": {
@@ -4643,6 +4829,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.32,
+    "perShare": 8162,
+    "discount": [
+     19.14,
+     33.84
+    ]
    },
    "finalPrice": 6600
   },
@@ -4981,7 +5176,15 @@
      "amount": 6578400000,
      "fee": 118411200
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 15200,
+    "discount": [
+     7.89,
+     21.05
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 57.64
@@ -5444,6 +5647,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.64,
+    "perShare": 17210,
+    "discount": [
+     33.18,
+     41.89
+    ]
+   },
    "finalPrice": 11500
   },
   "results": {
@@ -5731,6 +5943,11 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.97,
+    "perShare": 1708
+   },
    "finalPrice": 1300
   },
   "results": {
@@ -5825,7 +6042,16 @@
      "amount": 19175000000,
      "fee": 478756250
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.97,
+    "perShare": 7465,
+    "discount": [
+     10.25,
+     20.96
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 40.88
@@ -6086,6 +6312,10 @@
       2000000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.7
    }
   },
   "results": {
@@ -6272,7 +6502,12 @@
      "shares": 2080000,
      "amount": 9245600000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.05,
+    "perShare": 15582
+   }
   },
   "results": {
    "institutionalCompetition": 6.61
@@ -6359,6 +6594,11 @@
       1920000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.77,
+    "perShare": 8952
    }
   },
   "results": {
@@ -6585,6 +6825,14 @@
       3390723
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.68,
+    "discount": [
+     20.86,
+     39.01
+    ]
    },
    "finalPrice": 157000
   },
@@ -7033,6 +7281,15 @@
       376628
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.64,
+    "perShare": 4686,
+    "discount": [
+     25.31,
+     35.98
+    ]
    }
   },
   "results": {
@@ -7383,6 +7640,11 @@
       700000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.69,
+    "perShare": 16575
    }
   },
   "results": {
@@ -7497,6 +7759,15 @@
       3600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.42,
+    "perShare": 25027,
+    "discount": [
+     28.08,
+     40.06
+    ]
    }
   },
   "results": {
@@ -8093,6 +8364,15 @@
       388000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.01,
+    "perShare": 15031,
+    "discount": [
+     20.16,
+     33.47
+    ]
    }
   },
   "results": {
@@ -8248,6 +8528,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.76,
+    "perShare": 20581,
+    "discount": [
+     30.52,
+     39.27
+    ]
    }
   },
   "results": {
@@ -8354,7 +8643,12 @@
    "finalPrice": 41000,
    "amountKrw": 1008764000000,
    "priceBandLow": 32500,
-   "priceBandHigh": 41000
+   "priceBandHigh": 41000,
+   "valuation": {
+    "model": "PER",
+    "multiple": 63.64,
+    "perShare": 47480
+   }
   },
   "results": {
    "institutionalCompetition": 38.06,
@@ -8476,6 +8770,11 @@
       812000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.31,
+    "perShare": 54300
    }
   },
   "results": {
@@ -8654,6 +8953,15 @@
      "amount": 23999240000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.6,
+    "perShare": 29502,
+    "discount": [
+     30.2,
+     43.4
+    ]
+   },
    "finalPrice": 16700
   },
   "results": {
@@ -8812,6 +9120,10 @@
      "fee": 527625000
     }
    ],
+   "valuation": {
+    "model": "PBR",
+    "multiple": 0.72
+   },
    "finalPrice": 33000
   },
   "results": {
@@ -8918,6 +9230,10 @@
       11200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.39
    }
   },
   "results": {
@@ -9218,7 +9534,16 @@
      "amount": 3720000000,
      "fee": 130200000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.57,
+    "perShare": 22104,
+    "discount": [
+     14.95,
+     29.88
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 729.64
@@ -9381,7 +9706,15 @@
      "amount": 27800800000,
      "fee": 834024000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 22514,
+    "discount": [
+     21.4,
+     32.5
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 557.47,
@@ -9525,6 +9858,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.88,
+    "perShare": 51101,
+    "discount": [
+     13.9,
+     27.59
+    ]
    }
   },
   "results": {
@@ -9729,7 +10071,12 @@
      "amount": 12420000000,
      "fee": 383778000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.6,
+    "perShare": 4175
+   }
   },
   "results": {
    "institutionalCompetition": 395.83,
@@ -9992,6 +10339,15 @@
       304000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.25,
+    "perShare": 13151,
+    "discount": [
+     23.95,
+     42.96
+    ]
    }
   },
   "results": {
@@ -10185,6 +10541,11 @@
       1598400
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.97,
+    "perShare": 6896
    },
    "finalPrice": 5000
   },
@@ -10507,7 +10868,12 @@
      "shares": 5440000,
      "amount": 11696000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.79,
+    "perShare": 46739
+   }
   },
   "results": {
    "institutionalCompetition": 357.12,
@@ -10717,6 +11083,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 22,
+    "perShare": 25482,
+    "discount": [
+     29.4,
+     45.1
+    ]
+   },
    "finalPrice": 11000
   },
   "results": {
@@ -10820,7 +11195,15 @@
      "shares": 3536700,
      "amount": 35154798000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 7838,
+    "discount": [
+     23.5,
+     33.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 656.89,
@@ -11038,6 +11421,11 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.9,
+    "perShare": 18230
    }
   },
   "results": {
@@ -11104,7 +11492,12 @@
      "amount": 8120000000,
      "fee": 334544000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.91,
+    "perShare": 17096
+   }
   },
   "results": {
    "institutionalCompetition": 601.54,
@@ -11369,6 +11762,10 @@
       136149
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 37.9
    }
   },
   "results": {
@@ -11442,7 +11839,16 @@
      "amount": 144000000000,
      "fee": 2448000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 35.39,
+    "perShare": 112823,
+    "discount": [
+     8.71,
+     29.09
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 62.4,
@@ -11806,7 +12212,16 @@
      "amount": 19090000000,
      "fee": 286350000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.53,
+    "perShare": 31611,
+    "discount": [
+     17.75,
+     27.24
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 16.81,
@@ -12256,6 +12671,15 @@
       492800
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.01,
+    "perShare": 17773,
+    "discount": [
+     12.8,
+     29.7
+    ]
    }
   },
   "results": {
@@ -12474,6 +12898,14 @@
       179200
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.74,
+    "discount": [
+     14,
+     27
+    ]
    }
   },
   "results": {
@@ -12607,6 +13039,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.29,
+    "perShare": 8721,
+    "discount": [
+     16.3,
+     34.64
+    ]
    },
    "finalPrice": 5700
   },
@@ -12771,7 +13212,16 @@
      "amount": 46350000000,
      "fee": 370800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 18.2,
+    "perShare": 41112,
+    "discount": [
+     14.9,
+     24.8
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 536.68,
@@ -13088,6 +13538,15 @@
       1400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PBR",
+    "multiple": 0.88,
+    "perShare": 17900,
+    "discount": [
+     16.2,
+     27.37
+    ]
    }
   },
   "results": {
@@ -13163,6 +13622,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 6488
    }
   },
   "results": {
@@ -13483,6 +13946,11 @@
       400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.63,
+    "perShare": 33407
    }
   },
   "results": {
@@ -13667,6 +14135,11 @@
       1270220
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.18,
+    "perShare": 12368
    }
   },
   "results": {
@@ -13841,7 +14314,16 @@
      "amount": 15373800000,
      "fee": 522709200
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.88,
+    "perShare": 9499,
+    "discount": [
+     5.26,
+     14.73
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 513.97,
@@ -14052,7 +14534,15 @@
      "name": "교보증권",
      "role": "인수"
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 33507,
+    "discount": [
+     5,
+     20
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 274.55,
@@ -14173,7 +14663,12 @@
    "priceBandLow": 8000,
    "priceBandHigh": 10000,
    "shares": 2800000,
-   "faceValue": 500
+   "faceValue": 500,
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.2,
+    "perShare": 10913
+   }
   },
   "results": {
    "bids": {
@@ -14352,6 +14847,11 @@
       3128834
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 11,
+    "perShare": 4210
    }
   },
   "results": {
@@ -14488,6 +14988,11 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.43,
+    "perShare": 13854
+   },
    "finalPrice": 12000
   },
   "results": {
@@ -14594,6 +15099,11 @@
      "fee": 128800000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.19,
+    "perShare": 68840
+   },
    "finalPrice": 55000
   },
   "results": {
@@ -14816,6 +15326,15 @@
       406000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.46,
+    "perShare": 14446,
+    "discount": [
+     5.16,
+     25.24
+    ]
    }
   },
   "results": {
@@ -14977,6 +15496,11 @@
       556710
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.13,
+    "perShare": 78273
    }
   },
   "results": {
@@ -15074,6 +15598,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.9,
+    "perShare": 14741,
+    "discount": [
+     11.81,
+     32.16
+    ]
    }
   },
   "results": {
@@ -15208,6 +15741,10 @@
       120389
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.6
    }
   },
   "results": {
@@ -15470,6 +16007,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.84,
+    "perShare": 8573
    }
   },
   "results": {
@@ -15652,6 +16194,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PSR",
+    "multiple": 4.9,
+    "perShare": 67367
    }
   },
   "results": {
@@ -15913,6 +16460,11 @@
       240000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.5,
+    "perShare": 11892
    }
   },
   "results": {
@@ -15978,6 +16530,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9461,
+    "discount": [
+     10.16,
+     36.58
+    ]
    },
    "finalPrice": 5200
   },
@@ -16196,6 +16756,15 @@
      "fee": 780000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.79,
+    "perShare": 25747,
+    "discount": [
+     30.09,
+     41.74
+    ]
+   },
    "finalPrice": 20000
   },
   "results": {
@@ -16535,6 +17104,11 @@
       1068324
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 11.17,
+    "perShare": 10180
    }
   },
   "results": {
@@ -16687,6 +17261,14 @@
       1440000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 43.96,
+    "discount": [
+     3.63,
+     20.54
+    ]
    }
   },
   "results": {
@@ -16959,6 +17541,15 @@
       240000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 41.1,
+    "perShare": 28032,
+    "discount": [
+     39.36,
+     53.63
+    ]
    }
   },
   "results": {
@@ -17135,6 +17726,15 @@
       60000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 36.46,
+    "perShare": 76936,
+    "discount": [
+     28.51,
+     42.81
+    ]
    }
   },
   "results": {
@@ -17372,6 +17972,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.2,
+    "perShare": 7435,
+    "discount": [
+     15.3,
+     24.7
+    ]
    }
   },
   "results": {
@@ -17468,6 +18077,11 @@
       240000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 40.15,
+    "perShare": 54203
    }
   },
   "results": {
@@ -17563,6 +18177,11 @@
       1136000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.23,
+    "perShare": 9428
    }
   },
   "results": {
@@ -17753,6 +18372,10 @@
       751500
      ]
     }
+   },
+   "valuation": {
+    "model": "PBR",
+    "multiple": 2.2
    }
   },
   "results": {
@@ -17851,6 +18474,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.2,
+    "perShare": 13554,
+    "discount": [
+     15.15,
+     25.48
+    ]
    },
    "finalPrice": 11500
   },
@@ -18028,6 +18660,14 @@
      "amount": 43766228325
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 21200,
+    "discount": [
+     21.23,
+     31.13
+    ]
+   },
    "finalPrice": 12000
   },
   "results": {
@@ -18450,6 +19090,11 @@
       300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.07,
+    "perShare": 37522
    }
   },
   "results": {
@@ -18668,6 +19313,15 @@
       378000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.71,
+    "perShare": 15044,
+    "discount": [
+     6.94,
+     29.54
+    ]
    },
    "finalPrice": 16500
   },
@@ -18959,6 +19613,14 @@
       192000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 27746,
+    "discount": [
+     13.5,
+     31.52
+    ]
    }
   },
   "results": {
@@ -19074,6 +19736,15 @@
       24000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.84,
+    "perShare": 38134,
+    "discount": [
+     37.06,
+     47.55
+    ]
    }
   },
   "results": {
@@ -19249,6 +19920,14 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17720,
+    "discount": [
+     25.22,
+     33.85
+    ]
+   },
    "finalPrice": 9000
   },
   "results": {
@@ -19354,6 +20033,11 @@
       916400
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.72,
+    "perShare": 18005
    }
   },
   "results": {
@@ -19546,7 +20230,16 @@
      "amount": 11954400000,
      "fee": 143452800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.2,
+    "perShare": 61044,
+    "discount": [
+     37.4,
+     44.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 7.89,
@@ -19762,6 +20455,15 @@
       201600
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.68,
+    "perShare": 11999,
+    "discount": [
+     19.16,
+     29.16
+    ]
    }
   },
   "results": {
@@ -19857,7 +20559,15 @@
      "amount": 63690000000,
      "fee": 955350000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 35425,
+    "discount": [
+     31.97,
+     45.52
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 7.04,
@@ -20058,6 +20768,14 @@
    "priceBandHigh": 18700,
    "shares": 2200000,
    "faceValue": 500,
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.24,
+    "discount": [
+     11.5,
+     23.81
+    ]
+   },
    "finalPrice": 20000
   },
   "results": {
@@ -20187,6 +20905,11 @@
       589178
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 46.6,
+    "perShare": 14217
    }
   },
   "results": {
@@ -20286,7 +21009,12 @@
      "shares": 1349528,
      "amount": 100000024800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.92,
+    "perShare": 18976
+   }
   },
   "results": {
    "institutionalCompetition": 958.6,
@@ -20370,6 +21098,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.51
    },
    "finalPrice": 8500
   },
@@ -20480,7 +21212,15 @@
      "amount": 4364019000,
      "fee": 74188800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 26616,
+    "discount": [
+     17.3,
+     29.7
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 791.08,
@@ -20554,7 +21294,15 @@
      "amount": 99995770000,
      "fee": 1749936550
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 34114,
+    "discount": [
+     18,
+     28.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 101.5,
@@ -20675,7 +21423,10 @@
    "amountKrw": 20400000000,
    "priceBandLow": 2000,
    "priceBandHigh": 3000,
-   "shares": 2050000
+   "shares": 2050000,
+   "valuation": {
+    "model": "PER"
+   }
   },
   "results": {
    "institutionalCompetition": 131.15,
@@ -20830,6 +21581,15 @@
       300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.89,
+    "perShare": 8878,
+    "discount": [
+     21.15,
+     43.68
+    ]
    }
   },
   "results": {
@@ -21022,6 +21782,15 @@
       200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.46,
+    "perShare": 22247,
+    "discount": [
+     10.1,
+     19.09
+    ]
    }
   },
   "results": {
@@ -21139,6 +21908,10 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 7.01
+   },
    "finalPrice": 3000
   },
   "results": {
@@ -21223,6 +21996,10 @@
       828520
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "multiple": 22.01
    }
   },
   "results": {
@@ -21342,6 +22119,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.07,
+    "perShare": 13656,
+    "discount": [
+     8.53,
+     26.84
+    ]
+   },
    "finalPrice": 11000
   },
   "results": {
@@ -21438,6 +22224,11 @@
       164000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.11,
+    "perShare": 40660
    }
   },
   "results": {
@@ -21530,6 +22321,15 @@
       800000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.29,
+    "perShare": 5524,
+    "discount": [
+     5.87,
+     23.97
+    ]
    }
   },
   "results": {
@@ -21632,6 +22432,10 @@
       761600
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 27657
    }
   },
   "results": {
@@ -21717,6 +22521,15 @@
       40000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.26,
+    "perShare": 20115,
+    "discount": [
+     10.51,
+     20.46
+    ]
    }
   },
   "results": {
@@ -21792,6 +22605,10 @@
      "fee": 129024000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 78154
+   },
    "finalPrice": 35000
   },
   "results": {
@@ -22023,6 +22840,15 @@
       909110
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.57,
+    "perShare": 17267,
+    "discount": [
+     24.71,
+     36.3
+    ]
    }
   },
   "results": {
@@ -22096,6 +22922,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.58,
+    "perShare": 11368
    },
    "finalPrice": 10100
   },
@@ -22184,6 +23015,15 @@
       240000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.8,
+    "perShare": 27168,
+    "discount": [
+     15.3,
+     33.7
+    ]
    }
   },
   "results": {
@@ -22353,6 +23193,11 @@
       5257060
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32,
+    "perShare": 5442
    }
   },
   "results": {
@@ -22432,7 +23277,11 @@
      "shares": 3150000,
      "amount": 29515500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.08
+   }
   },
   "results": {
    "institutionalCompetition": 764.16,
@@ -22514,7 +23363,16 @@
      "amount": 14640000000,
      "fee": 204960000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.47,
+    "perShare": 3219,
+    "discount": [
+     25.4,
+     37.9
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 40.55,
@@ -22698,7 +23556,10 @@
      "amount": 25331817000,
      "fee": 782753580
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER"
+   }
   },
   "results": {
    "institutionalCompetition": 765.22,
@@ -22883,7 +23744,12 @@
      "amount": 26624000000,
      "fee": 754124800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 9.14,
+    "perShare": 8784
+   }
   },
   "results": {
    "institutionalCompetition": 749.57,
@@ -23032,7 +23898,11 @@
      "amount": 32799000000,
      "fee": 844574250
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 19608
+   }
   },
   "results": {
    "institutionalCompetition": 28.68,
@@ -23192,6 +24062,11 @@
       403880
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.13,
+    "perShare": 10333
    }
   },
   "results": {
@@ -23291,7 +24166,16 @@
    "finalPrice": 4500,
    "amountKrw": 20250000000,
    "priceBandLow": 3700,
-   "priceBandHigh": 4500
+   "priceBandHigh": 4500,
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.2,
+    "perShare": 6391,
+    "discount": [
+     29.6,
+     42.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 441.4,
@@ -23435,6 +24319,11 @@
       670000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.62,
+    "perShare": 23597
    }
   },
   "results": {
@@ -23532,6 +24421,14 @@
       1200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.65,
+    "discount": [
+     25.95,
+     43.38
+    ]
    }
   },
   "results": {
@@ -23613,7 +24510,15 @@
      "amount": 4984100000,
      "fee": 149523000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 40,
+    "discount": [
+     32.3,
+     53.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 177.33,
@@ -23765,6 +24670,15 @@
       82001
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.22,
+    "perShare": 36626,
+    "discount": [
+     21.64,
+     39.66
+    ]
    }
   },
   "results": {
@@ -23878,6 +24792,14 @@
       1041400
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 5840,
+    "discount": [
+     31.5,
+     38.35
+    ]
    }
   },
   "results": {
@@ -23976,6 +24898,10 @@
       825600
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.43
    }
   },
   "results": {
@@ -24151,6 +25077,11 @@
       145400
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.15,
+    "perShare": 68293
    }
   },
   "results": {
@@ -24277,6 +25208,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.55,
+    "perShare": 36500
    },
    "finalPrice": 18000
   },
@@ -24642,6 +25578,11 @@
       1750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.31,
+    "perShare": 50131
    }
   },
   "results": {
@@ -24770,6 +25711,11 @@
       240000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 37.63,
+    "perShare": 44256
    }
   },
   "results": {
@@ -24942,6 +25888,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 21.91,
+    "perShare": 60040,
+    "discount": [
+     28.5,
+     37.5
+    ]
    }
   },
   "results": {
@@ -25095,6 +26050,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.71,
+    "perShare": 21400,
+    "discount": [
+     15.9,
+     25.7
+    ]
    }
   },
   "results": {
@@ -25190,6 +26154,15 @@
       800000
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "multiple": 15.91,
+    "perShare": 36275,
+    "discount": [
+     31.1,
+     53.1
+    ]
    }
   },
   "results": {
@@ -25498,6 +26471,11 @@
       553000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 39.7,
+    "perShare": 44533
    }
   },
   "results": {
@@ -25619,6 +26597,14 @@
       702000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.04,
+    "discount": [
+     26.36,
+     33.05
+    ]
    }
   },
   "results": {
@@ -25703,7 +26689,11 @@
      "amount": 13130000000,
      "fee": 405717000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 14758
+   }
   },
   "results": {
    "institutionalCompetition": 1108.03,
@@ -25883,6 +26873,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.1,
+    "perShare": 26228,
+    "discount": [
+     27.6,
+     39
+    ]
+   },
    "finalPrice": 12000
   },
   "results": {
@@ -25978,6 +26977,11 @@
       1050000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 37.44,
+    "perShare": 25762
    }
   },
   "results": {
@@ -26081,6 +27085,11 @@
       436000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 35.5,
+    "perShare": 34624
    }
   },
   "results": {
@@ -26214,6 +27223,15 @@
       476000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.38,
+    "perShare": 9943,
+    "discount": [
+     15.51,
+     25.57
+    ]
    }
   },
   "results": {
@@ -26694,6 +27712,15 @@
       784320
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.11,
+    "perShare": 27277,
+    "discount": [
+     17.51,
+     28.51
+    ]
    }
   },
   "results": {
@@ -26817,6 +27844,15 @@
       160000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.54,
+    "perShare": 73258,
+    "discount": [
+     29.02,
+     37.21
+    ]
    }
   },
   "results": {
@@ -26899,6 +27935,10 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 36.71
+   },
    "finalPrice": 55000
   },
   "results": {
@@ -26980,6 +28020,11 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.69,
+    "perShare": 33213
+   },
    "finalPrice": 27000
   },
   "results": {
@@ -27054,7 +28099,16 @@
      "amount": 116150000000,
      "fee": 1171499940
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 15.8,
+    "perShare": 29877,
+    "discount": [
+     13,
+     23
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1078.5,
@@ -27208,6 +28262,15 @@
       294697
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 31.57,
+    "perShare": 29066,
+    "discount": [
+     20.89,
+     34.65
+    ]
    }
   },
   "results": {
@@ -27309,7 +28372,15 @@
      "amount": 21692000000,
      "fee": 670282800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 19448,
+    "discount": [
+     26.47,
+     40.35
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 614.25,
@@ -27401,6 +28472,10 @@
       430000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 6773
    }
   },
   "results": {
@@ -27487,6 +28562,11 @@
       409600
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.32,
+    "perShare": 401318
    }
   },
   "results": {
@@ -27649,6 +28729,15 @@
       179438
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 38.54,
+    "perShare": 56639,
+    "discount": [
+     24.08,
+     47.03
+    ]
    }
   },
   "results": {
@@ -27718,6 +28807,15 @@
      "fee": 328320000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.2,
+    "perShare": 30452,
+    "discount": [
+     27.8,
+     40.9
+    ]
+   },
    "finalPrice": 16000
   },
   "results": {
@@ -27808,6 +28906,10 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18
+   },
    "finalPrice": 12500
   },
   "results": {
@@ -27889,7 +28991,12 @@
      "amount": 37400000000,
      "fee": 1007200000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.5,
+    "perShare": 12342
+   }
   },
   "results": {
    "institutionalCompetition": 1077.88,
@@ -27961,6 +29068,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.25,
+    "perShare": 6718,
+    "discount": [
+     15.16,
+     30.04
+    ]
    },
    "finalPrice": 6000
   },
@@ -28267,6 +29383,15 @@
       400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.26,
+    "perShare": 6325,
+    "discount": [
+     22.5,
+     32
+    ]
    }
   },
   "results": {
@@ -28563,6 +29688,15 @@
       812370
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.21,
+    "perShare": 23957,
+    "discount": [
+     20.69,
+     29.04
+    ]
    }
   },
   "results": {
@@ -28709,7 +29843,12 @@
      "amount": 11840000000,
      "fee": 695126400
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.33,
+    "perShare": 66143
+   }
   },
   "results": {
    "institutionalCompetition": 11.07,
@@ -28851,6 +29990,15 @@
       200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.89,
+    "perShare": 27313,
+    "discount": [
+     26.77,
+     37.76
+    ]
    }
   },
   "results": {
@@ -28962,6 +30110,15 @@
       509098
      ]
     }
+   },
+   "valuation": {
+    "model": "PSR",
+    "multiple": 3.68,
+    "perShare": 35000,
+    "discount": [
+     22.29,
+     31.43
+    ]
    }
   },
   "results": {
@@ -29067,6 +30224,10 @@
       1760000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.33
    }
   },
   "results": {
@@ -29200,7 +30361,10 @@
      "name": "유진증권",
      "role": "대표"
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER"
+   }
   },
   "results": {
    "institutionalCompetition": 1056.91,
@@ -29267,7 +30431,16 @@
      "amount": 7353964800,
      "fee": 400000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.3,
+    "perShare": 13560,
+    "discount": [
+     18.9,
+     38.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1144.3,
@@ -29413,6 +30586,14 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 12722,
+    "discount": [
+     29.3,
+     45
+    ]
+   },
    "finalPrice": 9000
   },
   "results": {
@@ -29524,6 +30705,15 @@
       320000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.3,
+    "perShare": 12538,
+    "discount": [
+     16.26,
+     36.2
+    ]
    }
   },
   "results": {
@@ -29748,6 +30938,15 @@
       310000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25,
+    "perShare": 12024,
+    "discount": [
+     4.4,
+     16.8
+    ]
    }
   },
   "results": {
@@ -29888,6 +31087,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.35,
+    "perShare": 17485
    }
   },
   "results": {
@@ -29993,6 +31197,10 @@
       2925000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.37
    }
   },
   "results": {
@@ -30062,6 +31270,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15049,
+    "discount": [
+     19.93,
+     29.9
+    ]
    },
    "finalPrice": 12050
   },
@@ -30257,6 +31473,11 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.28,
+    "perShare": 35960
+   },
    "finalPrice": 18000
   },
   "results": {
@@ -30355,6 +31576,15 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.32,
+    "perShare": 23153,
+    "discount": [
+     13.6,
+     26.6
+    ]
+   },
    "finalPrice": 20000
   },
   "results": {
@@ -30427,6 +31657,15 @@
       483340
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.7,
+    "perShare": 114008,
+    "discount": [
+     21.06,
+     29.83
+    ]
    }
   },
   "results": {
@@ -30562,6 +31801,11 @@
       140000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.91,
+    "perShare": 18533
    }
   },
   "results": {
@@ -30954,6 +32198,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 12801,
+    "discount": [
+     19.54,
+     35.94
+    ]
    }
   },
   "results": {
@@ -31532,6 +32784,15 @@
       192000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.84,
+    "perShare": 53389,
+    "discount": [
+     10.09,
+     32.57
+    ]
    }
   },
   "results": {
@@ -31625,6 +32886,10 @@
       256000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.37
    }
   },
   "results": {
@@ -31716,6 +32981,14 @@
    ],
    "priceBandLow": 5000,
    "priceBandHigh": 6000,
+   "valuation": {
+    "model": "PER",
+    "perShare": 7319,
+    "discount": [
+     18.02,
+     31.68
+    ]
+   },
    "finalPrice": 6000
   },
   "results": {
@@ -31858,6 +33131,15 @@
       164000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.68,
+    "perShare": 51620,
+    "discount": [
+     25.22,
+     38.01
+    ]
    }
   },
   "results": {
@@ -32172,6 +33454,11 @@
       1000000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 9.3,
+    "perShare": 4858
    }
   },
   "results": {
@@ -32272,6 +33559,11 @@
       302200
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.26,
+    "perShare": 57161
    }
   },
   "results": {
@@ -32465,7 +33757,16 @@
      "shares": 1800000,
      "amount": 4860000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.39,
+    "perShare": 25019,
+    "discount": [
+     24.06,
+     40.05
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 75.61,
@@ -32580,6 +33881,14 @@
       6572285
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 12.27,
+    "discount": [
+     26.5,
+     35.69
+    ]
    }
   },
   "results": {
@@ -32888,6 +34197,11 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.42,
+    "perShare": 107200
+   },
    "finalPrice": 60000
   },
   "results": {
@@ -32996,6 +34310,11 @@
       344000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.55,
+    "perShare": 109739
    },
    "finalPrice": 40000
   },
@@ -33108,6 +34427,11 @@
       1600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.09,
+    "perShare": 15468
    },
    "finalPrice": 9000
   },
@@ -33283,7 +34607,11 @@
      "amount": 20400000000,
      "fee": 525300000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 15976
+   }
   },
   "results": {},
   "prices": {},
@@ -33454,6 +34782,11 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.47,
+    "perShare": 17540
+   },
    "finalPrice": 13000
   },
   "results": {
@@ -33526,7 +34859,15 @@
      "amount": 17612218000,
      "fee": 725623600
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 17160,
+    "discount": [
+     13.17,
+     24.24
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 926.11,
@@ -33652,7 +34993,16 @@
      "shares": 5000000,
      "amount": 16075000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 24.9,
+    "perShare": 9598,
+    "discount": [
+     25,
+     35.4
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 426,
@@ -33756,7 +35106,12 @@
      "amount": 25087376000,
      "fee": 413440000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.7,
+    "perShare": 9625
+   }
   },
   "results": {
    "institutionalCompetition": 1270.7,
@@ -34044,6 +35399,11 @@
       438100
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.4,
+    "perShare": 23914
    }
   },
   "results": {},
@@ -34154,6 +35514,11 @@
       1510000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.83,
+    "perShare": 9420
    },
    "finalPrice": 5400
   },
@@ -34688,6 +36053,11 @@
       2800000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 14.25,
+    "perShare": 4031
    }
   },
   "results": {
@@ -34864,6 +36234,15 @@
       1024920
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 12.68,
+    "perShare": 19670,
+    "discount": [
+     23.7,
+     33.9
+    ]
    }
   },
   "results": {
@@ -34935,7 +36314,12 @@
      "amount": 13000000000,
      "fee": 669500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.03,
+    "perShare": 11120
+   }
   },
   "results": {
    "institutionalCompetition": 1119,
@@ -35235,6 +36619,14 @@
      "amount": 21120000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 19603,
+    "discount": [
+     13.28,
+     28.58
+    ]
+   },
    "finalPrice": 17000
   },
   "results": {
@@ -35541,7 +36933,11 @@
      "amount": 18200000000,
      "fee": 656110000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 22445
+   }
   },
   "results": {
    "institutionalCompetition": 1272.9,
@@ -35735,7 +37131,15 @@
      "amount": 11120000000,
      "fee": 263432800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 21477,
+    "discount": [
+     26,
+     35.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1033.41,
@@ -35910,6 +37314,14 @@
      "fee": 350000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 8902,
+    "discount": [
+     28.11,
+     41.59
+    ]
+   },
    "finalPrice": 6800
   },
   "results": {
@@ -36211,6 +37623,14 @@
      "fee": 618000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 17270,
+    "discount": [
+     13.14,
+     30.51
+    ]
+   },
    "finalPrice": 16000
   },
   "results": {
@@ -36312,6 +37732,14 @@
      "fee": 2206271520
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 67957,
+    "discount": [
+     20.1,
+     36.7
+    ]
+   },
    "finalPrice": 54300
   },
   "results": {
@@ -36382,7 +37810,12 @@
      "shares": 6474000,
      "amount": 19810440000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.4,
+    "perShare": 40800
+   }
   },
   "results": {
    "institutionalCompetition": 77.03,
@@ -36515,7 +37948,15 @@
      "amount": 18000000000,
      "fee": 834300000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 36931,
+    "discount": [
+     18.77,
+     35.01
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 528.17,
@@ -36661,7 +38102,15 @@
      "amount": 25990423000,
      "fee": 669253625
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 26685,
+    "discount": [
+     19.06,
+     28.8
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1090.8,
@@ -36738,6 +38187,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 30753
    }
   },
   "results": {
@@ -36921,7 +38374,15 @@
      "amount": 13852500000,
      "fee": 484837500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 10911,
+    "discount": [
+     12.93,
+     31.26
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1283.73,
@@ -36995,7 +38456,16 @@
      "amount": 54000000000,
      "fee": 1350000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.55,
+    "perShare": 64616,
+    "discount": [
+     22.6,
+     30.4
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 97.21,
@@ -37147,6 +38617,14 @@
      "fee": 1325649780
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 22244,
+    "discount": [
+     15,
+     29.9
+    ]
+   },
    "finalPrice": 15600
   },
   "results": {
@@ -37401,6 +38879,14 @@
      "fee": 1801355960
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 11618,
+    "discount": [
+     5.32,
+     16.51
+    ]
+   },
    "finalPrice": 11000
   },
   "results": {
@@ -38113,7 +39599,12 @@
      "amount": 61480000000,
      "fee": 1537000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.1,
+    "perShare": 15403
+   }
   },
   "results": {
    "institutionalCompetition": 999.44,
@@ -38233,7 +39724,15 @@
      "amount": 13500000000,
      "fee": 417150000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.53,
+    "discount": [
+     18.9,
+     31.5
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1098.1,
@@ -38547,7 +40046,16 @@
      "amount": 27200000000,
      "fee": 840480000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 33.23,
+    "perShare": 63945,
+    "discount": [
+     40.5,
+     46.8
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 338.91,
@@ -38686,6 +40194,14 @@
      "amount": 45000009000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 21339,
+    "discount": [
+     32.51,
+     42.12
+    ]
+   },
    "finalPrice": 14400
   },
   "results": {
@@ -38772,6 +40288,10 @@
      "amount": 48060000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 18874
+   },
    "finalPrice": 15000
   },
   "results": {
@@ -39176,7 +40696,12 @@
      "amount": 30000000000,
      "fee": 927000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 19.65,
+    "perShare": 24064
+   }
   },
   "results": {
    "institutionalCompetition": 1210.28,
@@ -39279,7 +40804,15 @@
      "amount": 1495000000,
      "fee": 76992500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 29249,
+    "discount": [
+     4.27,
+     21.36
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1221.45,
@@ -39739,6 +41272,15 @@
      "fee": 118320000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.75,
+    "perShare": 33930,
+    "discount": [
+     49.9,
+     55.79
+    ]
+   },
    "finalPrice": 17000
   },
   "results": {
@@ -39833,7 +41375,11 @@
      "amount": 16120000000,
      "fee": 664144000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16876
+   }
   },
   "results": {
    "institutionalCompetition": 848.37,
@@ -39935,7 +41481,11 @@
      "amount": 4384000000,
      "fee": 30688000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 21182
+   }
   },
   "results": {
    "institutionalCompetition": 1167.55,
@@ -40008,7 +41558,11 @@
      "amount": 19680000000,
      "fee": 1013520000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 90985
+   }
   },
   "results": {
    "institutionalCompetition": 30.25,
@@ -40213,7 +41767,12 @@
      "amount": 16900000000,
      "fee": 522210000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 37.08,
+    "perShare": 20300
+   }
   },
   "results": {
    "institutionalCompetition": 1453.12,
@@ -40285,7 +41844,14 @@
      "amount": 22260000000,
      "fee": 687834000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     26.7,
+     38.43
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1336.49,
@@ -40366,7 +41932,11 @@
      "amount": 16000000000,
      "fee": 192000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 29950
+   }
   },
   "results": {
    "institutionalCompetition": 1478.53,
@@ -40511,6 +42081,14 @@
       447694
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 19119,
+    "discount": [
+     35.67,
+     45.08
+    ]
    }
   },
   "results": {
@@ -40997,6 +42575,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.09,
+    "perShare": 32739,
+    "discount": [
+     28,
+     43.65
+    ]
    }
   },
   "results": {
@@ -41155,6 +42742,10 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18606
+   },
    "finalPrice": 13900
   },
   "results": {
@@ -41234,7 +42825,15 @@
      "amount": 1890000000,
      "fee": 37800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 15511,
+    "discount": [
+     9.74,
+     32.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1407.53,
@@ -41422,7 +43021,15 @@
      "amount": 14233349000,
      "fee": 540977377
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16364,
+    "discount": [
+     8.3,
+     20.6
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1447.07,
@@ -41654,7 +43261,16 @@
      "amount": 15750000000,
      "fee": 567787500
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.51,
+    "perShare": 18443,
+    "discount": [
+     32.22,
+     43.07
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1231.23,
@@ -41726,7 +43342,16 @@
      "amount": 54765360000,
      "fee": 1533430080
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 9.2,
+    "perShare": 35535,
+    "discount": [
+     25.4,
+     34.1
+    ]
+   }
   },
   "results": {
    "bids": {
@@ -41809,7 +43434,11 @@
      "shares": 1260000,
      "amount": 6274800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 28315
+   }
   },
   "results": {
    "institutionalCompetition": 1457.21,
@@ -41942,7 +43571,11 @@
    "finalPrice": 7500,
    "amountKrw": 112500000000,
    "priceBandLow": 5400,
-   "priceBandHigh": 6400
+   "priceBandHigh": 6400,
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.3
+   }
   },
   "results": {
    "institutionalCompetition": 1374.09,
@@ -42075,7 +43708,12 @@
      "shares": 7150000,
      "amount": 7679100000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 40.04,
+    "perShare": 19891
+   }
   },
   "results": {
    "institutionalCompetition": 1006.96,
@@ -42178,7 +43816,11 @@
      "amount": 10982400000,
      "fee": 565593600
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 22588
+   }
   },
   "results": {
    "institutionalCompetition": 1425.3,
@@ -42569,7 +44211,11 @@
      "amount": 19183500000,
      "fee": 876757203
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16976
+   }
   },
   "results": {
    "institutionalCompetition": 369.91,
@@ -42668,6 +44314,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.76,
+    "perShare": 37550
    }
   },
   "results": {
@@ -42788,7 +44439,11 @@
      "amount": 9275000000,
      "fee": 343917000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 13185
+   }
   },
   "results": {
    "institutionalCompetition": 1489.9,
@@ -42989,6 +44644,10 @@
      "fee": 1456000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 64651
+   },
    "finalPrice": 32000
   },
   "results": {
@@ -43222,6 +44881,14 @@
       130000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 32955,
+    "discount": [
+     6.14,
+     30.4
+    ]
    }
   },
   "results": {
@@ -43335,7 +45002,15 @@
      "amount": 72000000000,
      "fee": 3501499248
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 53917,
+    "discount": [
+     25.81,
+     33.23
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1163.49,
@@ -43510,7 +45185,15 @@
      "amount": 8000000000,
      "fee": 412000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 12673,
+    "discount": [
+     21.09,
+     36.87
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1390.29,
@@ -43614,6 +45297,13 @@
       1128624
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     27.01,
+     43.43
+    ]
    }
   },
   "results": {
@@ -43785,6 +45475,14 @@
       172000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 27359,
+    "discount": [
+     37.86,
+     48.83
+    ]
    }
   },
   "results": {
@@ -44023,6 +45721,14 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14073,
+    "discount": [
+     11.18,
+     36.05
+    ]
+   },
    "finalPrice": 12500
   },
   "results": {
@@ -44125,7 +45831,16 @@
    "finalPrice": 9500,
    "amountKrw": 12930000000,
    "priceBandLow": 7600,
-   "priceBandHigh": 8300
+   "priceBandHigh": 8300,
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.4,
+    "perShare": 10847,
+    "discount": [
+     23.5,
+     29.9
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1303.1,
@@ -44387,6 +46102,10 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 20327
    },
    "finalPrice": 13000
   },
@@ -45022,7 +46741,12 @@
      "amount": 34470239200,
      "fee": 689404784
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.26,
+    "perShare": 20492
+   }
   },
   "results": {
    "institutionalCompetition": 116.79,
@@ -45450,7 +47174,15 @@
      "amount": 8619000000,
      "fee": 355102800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 12144,
+    "discount": [
+     17.66,
+     35.77
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1762.39,
@@ -45661,6 +47393,14 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 3726,
+    "discount": [
+     22.17,
+     30.22
+    ]
+   },
    "finalPrice": 3200
   },
   "results": {
@@ -45759,6 +47499,14 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 5718,
+    "discount": [
+     42.29,
+     49.28
+    ]
+   },
    "finalPrice": 3800
   },
   "results": {
@@ -45853,6 +47601,10 @@
      "fee": 428480000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 20456
+   },
    "finalPrice": 18000
   },
   "results": {
@@ -46195,6 +47947,10 @@
       444000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 50482
    }
   },
   "results": {
@@ -46299,7 +48055,15 @@
      "shares": 6835444,
      "amount": 21463294160
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 44067,
+    "discount": [
+     4.69,
+     28.52
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1179.07,
@@ -46493,7 +48257,11 @@
      "amount": 17705077200,
      "fee": 265576158
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 30256
+   }
   },
   "results": {
    "institutionalCompetition": 252.13,
@@ -46639,7 +48407,15 @@
      "amount": 33368400000,
      "fee": 266947200
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 130572,
+    "discount": [
+     19.6,
+     40.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1882.88,
@@ -46735,6 +48511,9 @@
       427500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER"
    }
   },
   "results": {
@@ -46820,6 +48599,14 @@
       210000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 21921,
+    "discount": [
+     17.89,
+     36.13
+    ]
    }
   },
   "results": {
@@ -46974,7 +48761,12 @@
      "amount": 60000000000,
      "fee": 1525000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.48,
+    "perShare": 7555
+   }
   },
   "results": {
    "institutionalCompetition": 1537.67,
@@ -47079,6 +48871,15 @@
       619310
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.13,
+    "perShare": 21623,
+    "discount": [
+     33.87,
+     42.65
+    ]
    }
   },
   "results": {
@@ -47166,6 +48967,15 @@
       4479120
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.68,
+    "perShare": 86244,
+    "discount": [
+     39.7,
+     47.8
+    ]
    }
   },
   "results": {
@@ -47529,6 +49339,13 @@
      "fee": 432000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     13.85,
+     26.16
+    ]
+   },
    "finalPrice": 14000
   },
   "results": {
@@ -47915,6 +49732,15 @@
       336000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.1,
+    "perShare": 47527,
+    "discount": [
+     22.78,
+     31.4
+    ]
    }
   },
   "results": {
@@ -47996,7 +49822,15 @@
      "amount": 765000000,
      "fee": 21420000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 12710,
+    "discount": [
+     21.32,
+     33.12
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1631,
@@ -48095,6 +49929,15 @@
       533333
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.85,
+    "perShare": 33990,
+    "discount": [
+     26.45,
+     41.16
+    ]
    }
   },
   "results": {
@@ -48193,7 +50036,15 @@
      "amount": 27997554300,
      "fee": 223980434
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 42845,
+    "discount": [
+     20,
+     40
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1471.01,
@@ -48516,7 +50367,16 @@
      "amount": 12000000000,
      "fee": 400000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 27.1,
+    "perShare": 26887,
+    "discount": [
+     16.3,
+     25.6
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1428.8,
@@ -48686,7 +50546,14 @@
      "amount": 43197000000,
      "fee": 345576000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PBR",
+    "discount": [
+     18.8,
+     31.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1732.83,
@@ -48961,7 +50828,15 @@
      "amount": 88106250000,
      "fee": 1762125000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 18393,
+    "discount": [
+     17.9,
+     31
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1776.9,
@@ -49224,6 +51099,14 @@
       496200
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 45061,
+    "discount": [
+     39.64,
+     47.18
+    ]
    }
   },
   "results": {
@@ -49300,7 +51183,15 @@
      "amount": 20423690400,
      "fee": 750571185
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 32596,
+    "discount": [
+     30.67,
+     38.34
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 685.6,
@@ -49373,7 +51264,15 @@
      "amount": 12600000000,
      "fee": 584010000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 28584,
+    "discount": [
+     12.54,
+     26.53
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1696.19,
@@ -49798,6 +51697,14 @@
       1492650
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14905,
+    "discount": [
+     34.92,
+     41.63
+    ]
    },
    "finalPrice": 11000
   },
@@ -50408,6 +52315,15 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.02,
+    "perShare": 29439,
+    "discount": [
+     16.78,
+     26.97
+    ]
    }
   },
   "results": {
@@ -51129,6 +53045,10 @@
       181500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 24698
    }
   },
   "results": {
@@ -51210,7 +53130,15 @@
      "amount": 13575750000,
      "fee": 366545250
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 45602,
+    "discount": [
+     23.3,
+     34.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1647.4,
@@ -51352,6 +53280,15 @@
       251202
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.89,
+    "perShare": 89393,
+    "discount": [
+     32.88,
+     41.83
+    ]
    }
   },
   "results": {
@@ -51594,6 +53531,14 @@
       356250
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 24304,
+    "discount": [
+     28.41,
+     41.16
+    ]
    },
    "finalPrice": 17400
   },
@@ -51868,7 +53813,15 @@
      "amount": 109225000000,
      "fee": 764575000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 479514,
+    "discount": [
+     37.4,
+     46.4
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 2023.37,
@@ -52149,6 +54102,10 @@
       810000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15583
    }
   },
   "results": {
@@ -52210,7 +54167,15 @@
    "finalPrice": 26000,
    "amountKrw": 85800000000,
    "priceBandLow": 18000,
-   "priceBandHigh": 24000
+   "priceBandHigh": 24000,
+   "valuation": {
+    "model": "PER",
+    "perShare": 27332,
+    "discount": [
+     12.2,
+     34.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 2001.11,
@@ -52368,7 +54333,11 @@
      "amount": 26775000000,
      "fee": 803250000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 7600
+   }
   },
   "results": {
    "institutionalCompetition": 1565.03,
@@ -52574,6 +54543,15 @@
       204800
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.54,
+    "perShare": 61603,
+    "discount": [
+     22.08,
+     36.69
+    ]
    }
   },
   "results": {
@@ -52747,6 +54725,14 @@
       386750
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 12606,
+    "discount": [
+     30.99,
+     39.71
+    ]
    }
   },
   "results": {
@@ -53049,6 +55035,14 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 38696,
+    "discount": [
+     22.47,
+     32.81
+    ]
+   },
    "finalPrice": 30000
   },
   "results": {
@@ -53349,6 +55343,14 @@
       313250
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 30190,
+    "discount": [
+     29.18,
+     38.13
+    ]
    }
   },
   "results": {
@@ -53584,7 +55586,10 @@
      "amount": 22212500000,
      "fee": 666375000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER"
+   }
   },
   "results": {
    "institutionalCompetition": 1601.14,
@@ -53800,6 +55805,14 @@
       495000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 33374,
+    "discount": [
+     34.08,
+     43.09
+    ]
    }
   },
   "results": {
@@ -53902,6 +55915,11 @@
       719395
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 35.6,
+    "perShare": 5872
    }
   },
   "results": {
@@ -54097,6 +56115,14 @@
      "fee": 300000000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 12289,
+    "discount": [
+     30.83,
+     38.97
+    ]
+   },
    "finalPrice": 7500
   },
   "results": {
@@ -54342,6 +56368,14 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9945,
+    "discount": [
+     27.6,
+     41.68
+    ]
+   },
    "finalPrice": 5800
   },
   "results": {
@@ -54443,6 +56477,10 @@
       400000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18094
    }
   },
   "results": {
@@ -54550,6 +56588,13 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     16.51,
+     36.15
+    ]
    }
   },
   "results": {
@@ -54618,7 +56663,15 @@
      "amount": 15000000000,
      "fee": 463500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 20295,
+    "discount": [
+     3.9,
+     26.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 190.59,
@@ -54713,6 +56766,14 @@
       325000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 72464,
+    "discount": [
+     36.52,
+     44.8
+    ]
    }
   },
   "results": {
@@ -54856,6 +56917,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.6,
+    "perShare": 41478,
+    "discount": [
+     25.26,
+     37.32
+    ]
+   },
    "finalPrice": 20000
   },
   "results": {
@@ -54951,6 +57021,14 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14425,
+    "discount": [
+     20.27,
+     37.61
+    ]
    }
   },
   "results": {
@@ -55183,6 +57261,14 @@
       83100
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 37534,
+    "discount": [
+     28.1,
+     38.7
+    ]
    }
   },
   "results": {
@@ -55257,7 +57343,11 @@
      "amount": 54250000000,
      "fee": 1657499550
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 27400
+   }
   },
   "results": {
    "institutionalCompetition": 102,
@@ -55330,7 +57420,15 @@
      "amount": 16340000000,
      "fee": 589057000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16543,
+    "discount": [
+     44.4,
+     54.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1756.45,
@@ -55478,7 +57576,14 @@
      "amount": 14000000000,
      "fee": 576800000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     18,
+     28.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1618.26,
@@ -55588,6 +57693,14 @@
       250000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 167343,
+    "discount": [
+     28.29,
+     40.24
+    ]
    }
   },
   "results": {
@@ -55705,6 +57818,14 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 33286,
+    "discount": [
+     15.9,
+     27.9
+    ]
    }
   },
   "results": {
@@ -55849,6 +57970,14 @@
      "fee": 434700000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 18501,
+    "discount": [
+     29.73,
+     37.84
+    ]
+   },
    "finalPrice": 15000
   },
   "results": {
@@ -55986,7 +58115,15 @@
      "amount": 3584250000,
      "fee": 147671100
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 17429,
+    "discount": [
+     5.91,
+     22.54
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1729.63,
@@ -56061,7 +58198,16 @@
      "amount": 39600000000,
      "fee": 633600000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 21.54,
+    "perShare": 19679,
+    "discount": [
+     22.76,
+     32.92
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1556.53,
@@ -56145,6 +58291,14 @@
       80000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.85,
+    "discount": [
+     20.39,
+     36.86
+    ]
    }
   },
   "results": {
@@ -56381,6 +58535,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.7,
+    "perShare": 15371,
+    "discount": [
+     31.69,
+     41.45
+    ]
    }
   },
   "results": {
@@ -56507,6 +58670,10 @@
       625000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 30888
    }
   },
   "results": {
@@ -56957,6 +59124,14 @@
       462000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 21500,
+    "discount": [
+     25.6,
+     34.9
+    ]
    }
   },
   "results": {
@@ -57083,6 +59258,14 @@
       534000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 55374,
+    "discount": [
+     27.76,
+     41.85
+    ]
    }
   },
   "results": {
@@ -57246,6 +59429,11 @@
       324000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 29.58,
+    "perShare": 38515
    }
   },
   "results": {
@@ -57543,6 +59731,15 @@
       667500
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 31.6,
+    "perShare": 65833,
+    "discount": [
+     27.84,
+     38.17
+    ]
    }
   },
   "results": {
@@ -57695,6 +59892,14 @@
       650000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17181,
+    "discount": [
+     32.5,
+     42.4
+    ]
    }
   },
   "results": {
@@ -57794,6 +59999,9 @@
       1662500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER"
    },
    "finalPrice": 4400
   },
@@ -57909,6 +60117,14 @@
       3424511
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 13042,
+    "discount": [
+     23.86,
+     33.38
+    ]
    }
   },
   "results": {
@@ -58087,6 +60303,11 @@
       200000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.61,
+    "perShare": 29452
    },
    "finalPrice": 10000
   },
@@ -58434,6 +60655,15 @@
       303950
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 34.82,
+    "perShare": 79100,
+    "discount": [
+     38.11,
+     44.43
+    ]
    }
   },
   "results": {
@@ -58567,7 +60797,15 @@
      "shares": 1000000,
      "amount": 29050000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 33648,
+    "discount": [
+     25.7,
+     37.59
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1482.6,
@@ -58821,6 +61059,10 @@
      "fee": 1698365412
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 12.41
+   },
    "finalPrice": 16200
   },
   "results": {
@@ -59049,6 +61291,15 @@
      ]
     }
    },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.25,
+    "perShare": 25158,
+    "discount": [
+     26.07,
+     40.3
+    ]
+   },
    "finalPrice": 18600
   },
   "results": {
@@ -59238,6 +61489,15 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 20.5,
+    "perShare": 11263,
+    "discount": [
+     20.9,
+     32.8
+    ]
    }
   },
   "results": {
@@ -59343,6 +61603,11 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 16.6,
+    "perShare": 39397
    }
   },
   "results": {
@@ -59468,6 +61733,14 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 19379,
+    "discount": [
+     32.9,
+     43.2
+    ]
    }
   },
   "results": {
@@ -59702,7 +61975,15 @@
      "amount": 1547000000,
      "fee": 18564000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/Sales",
+    "perShare": 61934,
+    "discount": [
+     31.1,
+     48
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 56.07,
@@ -59808,6 +62089,10 @@
       686750
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15758
    }
   },
   "results": {
@@ -60487,6 +62772,14 @@
       1800000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 134303,
+    "discount": [
+     24.8,
+     39.9
+    ]
    }
   },
   "results": {
@@ -61175,6 +63468,15 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.41,
+    "perShare": 24177,
+    "discount": [
+     29.69,
+     41.69
+    ]
    }
   },
   "results": {
@@ -61285,6 +63587,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 15.2,
+    "perShare": 10700
    }
   },
   "results": {
@@ -61583,6 +63890,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18470
    }
   },
   "results": {
@@ -61719,6 +64030,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 40292,
+    "discount": [
+     32.99,
+     40.43
+    ]
    }
   },
   "results": {
@@ -61924,7 +64243,16 @@
      "amount": 1762800000,
      "fee": 30000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 25.95,
+    "perShare": 20036,
+    "discount": [
+     25.1,
+     35.1
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1480.78,
@@ -62067,6 +64395,15 @@
       846250
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 38.52,
+    "perShare": 22718,
+    "discount": [
+     20.77,
+     33.97
+    ]
    }
   },
   "results": {
@@ -62224,6 +64561,11 @@
       288686
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.51,
+    "perShare": 15131
    },
    "finalPrice": 12500
   },
@@ -62555,7 +64897,11 @@
      "amount": 14001750000,
      "fee": 210026250
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 51468
+   }
   },
   "results": {
    "institutionalCompetition": 130.37,
@@ -62689,6 +65035,14 @@
       442750
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 16057,
+    "discount": [
+     31.49,
+     43.95
+    ]
    }
   },
   "results": {
@@ -62950,7 +65304,15 @@
      "amount": 14880000000,
      "fee": 689688000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 27089,
+    "discount": [
+     26.14,
+     40.91
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1702.43,
@@ -63045,6 +65407,14 @@
       514000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9996,
+    "discount": [
+     15.97,
+     36.97
+    ]
    }
   },
   "results": {
@@ -63221,7 +65591,16 @@
      "amount": 80172000000,
      "fee": 1202580000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.74,
+    "perShare": 20109,
+    "discount": [
+     36.84,
+     49.28
+    ]
+   }
   },
   "results": {},
   "prices": {},
@@ -63448,7 +65827,16 @@
      "amount": 40000000000,
      "fee": 820000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/EBITDA",
+    "multiple": 29.36,
+    "perShare": 21162,
+    "discount": [
+     38.57,
+     52.75
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 352.61,
@@ -63550,7 +65938,11 @@
      "amount": 24700000000,
      "fee": 890435000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 28453
+   }
   },
   "results": {
    "institutionalCompetition": 14.37,
@@ -63754,7 +66146,15 @@
      "amount": 54000000000,
      "fee": 1924999965
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 37885,
+    "discount": [
+     20.81,
+     28.73
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 451.49,
@@ -63875,6 +66275,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 19055
    }
   },
   "results": {
@@ -64282,6 +66686,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17290
    }
   },
   "results": {
@@ -64409,6 +66817,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 37480
    }
   },
   "results": {
@@ -64567,6 +66979,14 @@
       275000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 13617,
+    "discount": [
+     19.22,
+     26.56
+    ]
    }
   },
   "results": {
@@ -64761,6 +67181,14 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 38371,
+    "discount": [
+     30.5,
+     43.71
+    ]
    }
   },
   "results": {
@@ -64834,7 +67262,15 @@
      "amount": 13967208000,
      "fee": 791242650
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 30843,
+    "discount": [
+     22.19,
+     41.64
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 98.49,
@@ -65365,7 +67801,15 @@
      "amount": 23575000000,
      "fee": 971290000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16712,
+    "discount": [
+     22.21,
+     31.19
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1723.21,
@@ -65470,6 +67914,10 @@
       4250000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 3558
    }
   },
   "results": {
@@ -65598,6 +68046,14 @@
       3120000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 34979,
+    "discount": [
+     37.11,
+     48.54
+    ]
    }
   },
   "results": {
@@ -65718,6 +68174,14 @@
       888010
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18536,
+    "discount": [
+     10.98,
+     25.51
+    ]
    },
    "finalPrice": 11000
   },
@@ -66272,6 +68736,14 @@
       498691
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 72710,
+    "discount": [
+     14.73,
+     27.11
+    ]
    }
   },
   "results": {
@@ -66600,6 +69072,15 @@
      "fee": 77400000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 31.75,
+    "perShare": 34778,
+    "discount": [
+     33.29,
+     50.54
+    ]
+   },
    "finalPrice": 15000
   },
   "results": {
@@ -66673,7 +69154,15 @@
      "amount": 70400000000,
      "fee": 1785000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 47325,
+    "discount": [
+     19.7,
+     32.38
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 31.33,
@@ -66993,6 +69482,10 @@
       690000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 2214
    }
   },
   "results": {
@@ -67100,6 +69593,15 @@
       675000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.87,
+    "perShare": 11190,
+    "discount": [
+     6.16,
+     19.57
+    ]
    }
   },
   "results": {
@@ -67414,6 +69916,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 11.53,
+    "perShare": 12013
    }
   },
   "results": {
@@ -67697,6 +70204,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 4572,
+    "discount": [
+     32.2,
+     40.95
+    ]
    }
   },
   "results": {
@@ -68286,6 +70801,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 79111
    }
   },
   "results": {
@@ -68472,6 +70991,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15680
    }
   },
   "results": {
@@ -68766,7 +71289,15 @@
      "amount": 19600000000,
      "fee": 1110340000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 32357,
+    "discount": [
+     44.37,
+     56.73
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 303.31,
@@ -68875,6 +71406,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 24603,
+    "discount": [
+     20.8,
+     38
+    ]
    }
   },
   "results": {
@@ -69037,6 +71576,14 @@
       372500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 27182,
+    "discount": [
+     30.8,
+     41.1
+    ]
    }
   },
   "results": {
@@ -69181,6 +71728,15 @@
       650000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.78,
+    "perShare": 3212,
+    "discount": [
+     6.6,
+     22.17
+    ]
    }
   },
   "results": {
@@ -69446,6 +72002,11 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 4.94,
+    "perShare": 6721
    }
   },
   "results": {
@@ -69546,7 +72107,15 @@
      "amount": 79849000000,
      "fee": 1596980000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "EV/Sales",
+    "perShare": 51126,
+    "discount": [
+     22.7,
+     40.3
+    ]
+   }
   },
   "results": {},
   "prices": {},
@@ -69709,7 +72278,15 @@
      "amount": 13500000000,
      "fee": 417150000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 19670,
+    "discount": [
+     21.2,
+     31.37
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1716.98,
@@ -70403,7 +72980,15 @@
      "amount": 15300000000,
      "fee": 472770000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 6123,
+    "discount": [
+     31.4,
+     41.2
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1595.7,
@@ -70721,7 +73306,15 @@
      "amount": 1450000000,
      "fee": 36250000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 30580,
+    "discount": [
+     21.52,
+     34.6
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 178.47,
@@ -71216,6 +73809,15 @@
       180000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.1,
+    "perShare": 38982,
+    "discount": [
+     23,
+     35.9
+    ]
    }
   },
   "results": {},
@@ -71314,6 +73916,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 37844,
+    "discount": [
+     20.7,
+     30.5
+    ]
    }
   },
   "results": {
@@ -72172,6 +74782,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 5685
    }
   },
   "results": {
@@ -72642,7 +75256,15 @@
      "amount": 2400000000,
      "fee": 84000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 22337,
+    "discount": [
+     37.32,
+     46.28
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1800.47,
@@ -72823,6 +75445,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 27146
    }
   },
   "results": {
@@ -73025,6 +75651,15 @@
       250000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 13.7,
+    "perShare": 54790,
+    "discount": [
+     17.87,
+     26.99
+    ]
    }
   },
   "results": {
@@ -73281,6 +75916,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 65082,
+    "discount": [
+     39,
+     47.14
+    ]
    }
   },
   "results": {
@@ -73366,6 +76009,14 @@
       225000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 33651,
+    "discount": [
+     40.57,
+     46.51
+    ]
    }
   },
   "results": {
@@ -73580,6 +76231,10 @@
       333471
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14313
    }
   },
   "results": {
@@ -73651,7 +76306,15 @@
      "amount": 21000000000,
      "fee": 1081500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 10470,
+    "discount": [
+     23.59,
+     33.14
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1821.64,
@@ -73983,6 +76646,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 25722,
+    "discount": [
+     6.69,
+     18.36
+    ]
    }
   },
   "results": {
@@ -74172,6 +76843,14 @@
       480000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17408,
+    "discount": [
+     21.88,
+     33.94
+    ]
    }
   },
   "results": {
@@ -74267,6 +76946,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 19.93,
     "perShare": 45464,
     "discount": [
      23.02,
@@ -74603,6 +77283,15 @@
       1562500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 22.51,
+    "perShare": 40912,
+    "discount": [
+     24.2,
+     36.5
+    ]
    }
   },
   "results": {
@@ -74709,6 +77398,14 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17136,
+    "discount": [
+     35.8,
+     47.5
+    ]
    }
   },
   "results": {
@@ -75022,6 +77719,14 @@
       250000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 6750,
+    "discount": [
+     14.08,
+     28.89
+    ]
    }
   },
   "results": {
@@ -75434,6 +78139,14 @@
       666000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 11773,
+    "discount": [
+     42.24,
+     50.73
+    ]
    }
   },
   "results": {
@@ -75538,6 +78251,14 @@
       1750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 1874,
+    "discount": [
+     20,
+     36
+    ]
    }
   },
   "results": {
@@ -75611,7 +78332,15 @@
      "amount": 10285000000,
      "fee": 370774250
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 13242,
+    "discount": [
+     24.48,
+     35.81
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1888.91,
@@ -75776,6 +78505,15 @@
       519750
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.24,
+    "perShare": 41085,
+    "discount": [
+     15.6,
+     30.7
+    ]
    }
   },
   "results": {
@@ -76001,7 +78739,15 @@
      "amount": 500000000,
      "fee": 15000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 15071,
+    "discount": [
+     23.69,
+     33.65
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1836.61,
@@ -76069,6 +78815,14 @@
      "fee": 906400000
     }
    ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 39320,
+    "discount": [
+     38.96,
+     49.14
+    ]
+   },
    "finalPrice": 24000
   },
   "results": {
@@ -76397,6 +79151,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 35360,
+    "discount": [
+     29.3,
+     37.78
+    ]
    }
   },
   "results": {
@@ -76486,6 +79248,7 @@
    "valuation": {
     "model": "PBR",
     "basis": "실적치",
+    "multiple": 1.31,
     "perShare": 12858,
     "discount": [
      14.45,
@@ -76735,7 +79498,15 @@
      "amount": 80500000000,
      "fee": 1610000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 13273,
+    "discount": [
+     5.83,
+     13.36
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 235.56,
@@ -76948,6 +79719,14 @@
       410000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17545,
+    "discount": [
+     20.2,
+     37.3
+    ]
    }
   },
   "results": {
@@ -77077,6 +79856,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 10167
    }
   },
   "results": {
@@ -77239,6 +80022,14 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 13752,
+    "discount": [
+     20,
+     35.3
+    ]
    }
   },
   "results": {
@@ -77360,6 +80151,14 @@
       3474240
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 49913,
+    "discount": [
+     11.8,
+     27.5
+    ]
    }
   },
   "results": {
@@ -77476,6 +80275,14 @@
       787111
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 20879,
+    "discount": [
+     30.55,
+     38.69
+    ]
    }
   },
   "results": {
@@ -77950,6 +80757,14 @@
       1275000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 7760,
+    "discount": [
+     22.68,
+     32.99
+    ]
    }
   },
   "results": {
@@ -78490,6 +81305,14 @@
       117050
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 29323,
+    "discount": [
+     21.56,
+     28.38
+    ]
    }
   },
   "results": {
@@ -78671,6 +81494,14 @@
       560000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17016,
+    "discount": [
+     22.43,
+     32.42
+    ]
    }
   },
   "results": {
@@ -78934,7 +81765,12 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
-    "perShare": 24431
+    "multiple": 27.39,
+    "perShare": 24431,
+    "discount": [
+     24.28,
+     40.65
+    ]
    },
    "finalPrice": 20000
   },
@@ -79095,6 +81931,14 @@
       900000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9277,
+    "discount": [
+     24.55,
+     46.1
+    ]
    }
   },
   "results": {
@@ -79190,6 +82034,15 @@
       659083
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 53.7,
+    "perShare": 30998,
+    "discount": [
+     30.96,
+     38.38
+    ]
    }
   },
   "results": {
@@ -79357,6 +82210,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 28.18,
     "perShare": 43566
    }
   },
@@ -79455,6 +82309,14 @@
       399000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 4229,
+    "discount": [
+     14.87,
+     24.32
+    ]
    }
   },
   "results": {
@@ -79555,6 +82417,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 32033
    }
   },
   "results": {
@@ -79841,6 +82707,10 @@
     "institution": 0,
     "retail": 50
    },
+   "valuation": {
+    "model": "PER",
+    "perShare": 37193
+   },
    "finalPrice": 23000
   },
   "results": {
@@ -80064,6 +82934,15 @@
       1300000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 30.79,
+    "perShare": 4989,
+    "discount": [
+     19.83,
+     29.85
+    ]
    }
   },
   "results": {
@@ -80257,7 +83136,15 @@
      "amount": 3402000000,
      "fee": 34020000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 34136,
+    "discount": [
+     23.8,
+     38.5
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 272.03,
@@ -80465,6 +83352,9 @@
       247500
      ]
     }
+   },
+   "valuation": {
+    "model": "PBR"
    }
   },
   "results": {
@@ -80579,6 +83469,14 @@
       162500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 40043,
+    "discount": [
+     25.08,
+     42.56
+    ]
    }
   },
   "results": {
@@ -80721,7 +83619,12 @@
      "amount": 41818000000,
      "fee": 1712720000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.04,
+    "perShare": 29668
+   }
   },
   "results": {
    "institutionalCompetition": 198.93,
@@ -80932,6 +83835,14 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14090,
+    "discount": [
+     21.93,
+     34.71
+    ]
    }
   },
   "results": {
@@ -81036,6 +83947,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 21.96,
     "perShare": 28327,
     "discount": [
      22.34,
@@ -81383,6 +84295,14 @@
       3656250
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 6367,
+    "discount": [
+     13.62,
+     30.89
+    ]
    }
   },
   "results": {
@@ -81579,6 +84499,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 30.47,
     "perShare": 19988,
     "discount": [
      23.46,
@@ -81747,6 +84668,14 @@
       1102800
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 50310,
+    "discount": [
+     27.61,
+     35.43
+    ]
    }
   },
   "results": {
@@ -81821,7 +84750,15 @@
      "amount": 40000000000,
      "fee": 1558000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 28685,
+    "discount": [
+     12.93,
+     30.28
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 649.11,
@@ -82115,6 +85052,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 25.03,
     "perShare": 15151,
     "discount": [
      7.6,
@@ -82407,6 +85345,14 @@
       150000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 16796,
+    "discount": [
+     16.65,
+     28.56
+    ]
    }
   },
   "results": {
@@ -82550,6 +85496,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 20526,
+    "discount": [
+     19.62,
+     29.36
+    ]
    }
   },
   "results": {
@@ -82649,6 +85603,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 13160,
+    "discount": [
+     24.77,
+     41.49
+    ]
    }
   },
   "results": {
@@ -82777,6 +85739,14 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9841,
+    "discount": [
+     27.91,
+     40.78
+    ]
    }
   },
   "results": {
@@ -82882,6 +85852,14 @@
       515000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 5756,
+    "discount": [
+     14.9,
+     25.3
+    ]
    }
   },
   "results": {
@@ -83183,6 +86161,14 @@
       305000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 104953,
+    "discount": [
+     15.2,
+     24.73
+    ]
    }
   },
   "results": {
@@ -83696,7 +86682,15 @@
      "amount": 9468000000,
      "fee": 438841800
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16029,
+    "discount": [
+     31.37,
+     43.85
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 873.2,
@@ -84033,7 +87027,15 @@
      "amount": 11142600000,
      "fee": 334278000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 246237,
+    "discount": [
+     18.78,
+     40.3
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 663.18,
@@ -84109,7 +87111,15 @@
      "amount": 17600000000,
      "fee": 815760000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 18030,
+    "discount": [
+     16.81,
+     38.99
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1157,
@@ -84770,6 +87780,14 @@
       492500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18828,
+    "discount": [
+     15,
+     31
+    ]
    }
   },
   "results": {
@@ -84893,6 +87911,14 @@
       600000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 17139,
+    "discount": [
+     17,
+     36
+    ]
    }
   },
   "results": {
@@ -85045,6 +88071,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 23.49,
     "perShare": 13747,
     "discount": [
      34.53,
@@ -85496,6 +88523,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 18.76,
     "perShare": 417843,
     "discount": [
      30.6,
@@ -85604,6 +88632,14 @@
       404500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 10186,
+    "discount": [
+     24.4,
+     39.13
+    ]
    }
   },
   "results": {
@@ -85924,6 +88960,14 @@
       324500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 14197,
+    "discount": [
+     10.54,
+     26.75
+    ]
    }
   },
   "results": {
@@ -86625,6 +89669,14 @@
       372500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15238,
+    "discount": [
+     18.35,
+     28.15
+    ]
    }
   },
   "results": {
@@ -87147,6 +90199,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 42.3,
     "perShare": 57754,
     "discount": [
      25,
@@ -87669,6 +90722,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 16.93,
     "perShare": 25245,
     "discount": [
      24.72,
@@ -87800,6 +90854,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 18.55,
     "perShare": 14502,
     "discount": [
      15.18,
@@ -88567,6 +91622,9 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER"
    }
   },
   "results": {
@@ -88753,6 +91811,14 @@
       350000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 26361,
+    "discount": [
+     27.93,
+     39.31
+    ]
    }
   },
   "results": {
@@ -89010,6 +92076,14 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 7646,
+    "discount": [
+     25.45,
+     35.91
+    ]
    }
   },
   "results": {
@@ -89183,6 +92257,14 @@
       1812500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 70421,
+    "discount": [
+     14.8,
+     33.26
+    ]
    }
   },
   "results": {
@@ -90264,6 +93346,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 28.45,
     "perShare": 27878,
     "discount": [
      30.8,
@@ -90405,6 +93488,14 @@
       477750
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 20449,
+    "discount": [
+     40.5,
+     51
+    ]
    }
   },
   "results": {
@@ -90612,6 +93703,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 25.3,
     "perShare": 19588,
     "discount": [
      33.63,
@@ -91006,6 +94098,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 21.5,
     "perShare": 44374,
     "discount": [
      9.41,
@@ -91120,7 +94213,15 @@
      "amount": 7296000000,
      "fee": 145920000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 34984,
+    "discount": [
+     14.2,
+     31.4
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 413.86,
@@ -91213,7 +94314,15 @@
      "amount": 42471570000,
      "fee": 1274147100
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 19253,
+    "discount": [
+     18.46,
+     28.32
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 870.2,
@@ -91308,6 +94417,14 @@
       500000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 15675,
+    "discount": [
+     14.51,
+     30.46
+    ]
    }
   },
   "results": {
@@ -91479,6 +94596,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 39.62,
     "perShare": 14576,
     "discount": [
      25.22,
@@ -91829,6 +94947,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 28.63,
     "perShare": 44411,
     "discount": [
      23.44,
@@ -92310,6 +95429,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 26.68,
     "perShare": 7315,
     "discount": [
      11.15,
@@ -92563,6 +95683,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 26.88,
     "perShare": 17878,
     "discount": [
      18.9,
@@ -92722,6 +95843,7 @@
    "valuation": {
     "model": "PSR",
     "basis": "실적치",
+    "multiple": 6.65,
     "perShare": 16438,
     "discount": [
      20.91,
@@ -93313,6 +96435,14 @@
       325000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18535,
+    "discount": [
+     38,
+     47.5
+    ]
    }
   },
   "results": {
@@ -93391,6 +96521,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 17.86,
     "perShare": 14883,
     "discount": [
      32.81,
@@ -94102,6 +97233,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 26.17,
     "perShare": 9584,
     "discount": [
      26.96,
@@ -94293,6 +97425,7 @@
    "valuation": {
     "model": "PSR",
     "basis": "추정치(연환산)",
+    "multiple": 3.33,
     "perShare": 31097,
     "discount": [
      14.14,
@@ -94529,7 +97662,15 @@
      "amount": 27600000000,
      "fee": 734160000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 30465,
+    "discount": [
+     8.09,
+     24.5
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 734.67,
@@ -94661,6 +97802,14 @@
       282500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 40220,
+    "discount": [
+     24.7,
+     32.2
+    ]
    }
   },
   "results": {
@@ -95749,6 +98898,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치 (2024년 3분기 기준 LTM 당기순이익)",
+    "multiple": 24.4,
     "perShare": 10264,
     "discount": [
      17.19,
@@ -97230,7 +100380,15 @@
      "amount": 20250000000,
      "fee": 607500000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "perShare": 16174,
+    "discount": [
+     7.26,
+     16.53
+    ]
+   }
   },
   "results": {
    "institutionalCompetition": 1020.35,
@@ -97920,6 +101078,14 @@
       720000
      ]
     }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "perShare": 115412,
+    "discount": [
+     19.16,
+     30.68
+    ]
    }
   },
   "results": {
@@ -98193,6 +101359,14 @@
       375000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 22900,
+    "discount": [
+     25.76,
+     45.41
+    ]
    }
   },
   "results": {
@@ -99064,6 +102238,14 @@
       625000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 9087,
+    "discount": [
+     25.17,
+     35.07
+    ]
    }
   },
   "results": {
@@ -99944,6 +103126,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치",
+    "multiple": 23.42,
     "perShare": 29883,
     "discount": [
      29.73,
@@ -103207,6 +106390,13 @@
       3625000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "discount": [
+     25.25,
+     35.92
+    ]
    }
   },
   "results": {
@@ -103356,6 +106546,14 @@
       225000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 101600,
+    "discount": [
+     42.91,
+     52.76
+    ]
    }
   },
   "results": {
@@ -103487,6 +106685,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18608,
+    "discount": [
+     24.76,
+     38.74
+    ]
    }
   },
   "results": {
@@ -104754,6 +107960,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 26.86,
     "perShare": 18150,
     "discount": [
      17.36,
@@ -108667,6 +111874,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 25.41,
     "perShare": 21211,
     "discount": [
      24.57,
@@ -108926,6 +112134,14 @@
       425000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 18579,
+    "discount": [
+     19.27,
+     35.41
+    ]
    }
   },
   "results": {
@@ -109354,6 +112570,7 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
+    "multiple": 24.34,
     "perShare": 21257,
     "discount": [
      21.91,
@@ -113774,6 +116991,15 @@
       750000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 32.57,
+    "perShare": 19544,
+    "discount": [
+     25.3,
+     36.55
+    ]
    }
   },
   "results": {
@@ -119589,7 +122815,7 @@
    "sponsors": [
     "대신증권(주)"
    ],
-   "result": "심사 승인",
+   "result": "상장 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -121521,6 +124747,14 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "perShare": 13648,
+    "discount": [
+     15.7,
+     30.4
+    ]
    }
   },
   "results": {
@@ -125376,6 +128610,23 @@
    ],
    "result": "청구서 접수",
    "type": "신규상장"
+  },
+  "financials": {
+   "industry": "금융 지원 서비스업"
+  },
+  "profile": {
+   "ceo": "황영만",
+   "companyType": "일반",
+   "address": "서울특별시 영등포구 의사당대로 96",
+   "mainProducts": "기업 인수합병",
+   "founded": "2026-11-20",
+   "employees": 5,
+   "largestHolder": "에이온인베스트먼트",
+   "largestHolderPct": 97,
+   "faceValue": 100,
+   "auditor": "삼정회계법인",
+   "listingShares": 6500000,
+   "offerShares": 6200000
   }
  },
  {
@@ -126007,6 +129258,10 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 36.01
    }
   },
   "results": {
@@ -126103,6 +129358,15 @@
    "depositRate": {
     "institution": 0,
     "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 11.43,
+    "perShare": 14153,
+    "discount": [
+     18,
+     29.3
+    ]
    }
   },
   "results": {
@@ -126271,7 +129535,11 @@
      "name": "NH투자증권",
      "role": "대표"
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.38
+   }
   },
   "results": {
    "lockupRatio": 0.266
@@ -126426,7 +129694,11 @@
      "amount": 68000000000,
      "fee": 3947999977
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.89
+   }
   },
   "results": {},
   "prices": {
@@ -126581,7 +129853,12 @@
      "amount": 6000000000,
      "fee": 72000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 23.42,
+    "perShare": 26991
+   }
   },
   "results": {},
   "prices": {},
@@ -126898,6 +130175,11 @@
       290000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 17.34,
+    "perShare": 22345
    }
   },
   "results": {
@@ -126951,7 +130233,11 @@
      "amount": 67500000000,
      "fee": 3850000000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "multiple": 26.93
+   }
   },
   "results": {
    "institutionalCompetition": 140.75,
@@ -128242,7 +131528,11 @@
    "finalPrice": 27000,
    "amountKrw": 202500000000,
    "priceBandLow": 16000,
-   "priceBandHigh": 27000
+   "priceBandHigh": 27000,
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.6
+   }
   },
   "results": {
    "institutionalCompetition": 299.49,
@@ -129841,6 +133131,15 @@
       800000
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 18.4,
+    "perShare": 7306,
+    "discount": [
+     45.25,
+     50.72
+    ]
    }
   },
   "results": {
