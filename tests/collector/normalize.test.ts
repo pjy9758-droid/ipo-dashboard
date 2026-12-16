@@ -12,6 +12,7 @@ describe('normalizeName', () => {
 });
 
 describe('classifyListingType', () => {
+  it('재상장 (분할·합병 등) from the KIND 상장유형 칸', () => expect(classifyListingType('카카오', '재상장')).toBe('relisting'));
   it('spac by name', () => expect(classifyListingType('엔에이치스팩30호')).toBe('spac'));
   it('spac by 기업인수목적', () => expect(classifyListingType('하나기업인수목적10호')).toBe('spac'));
   it('reit by name', () => expect(classifyListingType('제이알글로벌리츠')).toBe('reit'));
@@ -25,7 +26,6 @@ describe('classifyListingType', () => {
     expect(classifyListingType('엔에이치스팩30호', '스팩 존속합병')).toBe('spac_merger'));
   it('general otherwise', () => {
     expect(classifyListingType('에이비씨', '신규상장')).toBe('general');
-    expect(classifyListingType('에이비씨', '재상장')).toBe('general');
   });
 });
 

@@ -16,6 +16,7 @@ export function classifyListingType(name: string, hint?: string): ListingType {
   const h = (hint ?? '').replace(/\s/g, '');
   if (h.includes('스팩') && h.includes('합병')) return 'spac_merger';
   if (h.includes('이전상장')) return 'transfer';
+  if (h.includes('재상장')) return 'relisting';   // 분할·합병 등으로 다시 상장 (공모 없음)
   if (/스팩|기업인수목적/.test(name)) return 'spac';
   if (/리츠|부동산투자회사/.test(name) || /REIT/i.test(name)) return 'reit';
   return 'general';

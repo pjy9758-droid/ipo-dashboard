@@ -71,3 +71,11 @@ describe('review statistics', () => {
     expect(rows).toContainEqual({ month: '2026-01', market: 'KOSDAQ', filed: 1, approved: 0 });
   });
 });
+
+describe('withoutRelisting', () => {
+  it('drops 분할·재상장 records so they do not count as new IPOs', async () => {
+    const { withoutRelisting } = await import('@/lib/stats');
+    const rs = [rec({ id: 'a', listingType: 'general' }), rec({ id: 'k', listingType: 'relisting' }), rec({ id: 's', listingType: 'spac' })];
+    expect(withoutRelisting(rs).map(r => r.id)).toEqual(['a', 's']);
+  });
+});

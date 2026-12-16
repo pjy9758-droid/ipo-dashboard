@@ -13,7 +13,7 @@ import { PcNote } from './PcNote';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger'];
+const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
 
 /** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
 export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {

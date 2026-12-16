@@ -1,6 +1,7 @@
 import { SiteNav } from '@/components/SiteNav';
 import { StatsBoard } from '@/components/StatsBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
+import { withoutRelisting } from '@/lib/stats';
 import { todayKst, toKstDate } from '@/lib/dates';
 
 export const metadata = { title: '통계 · IPO 현황' };
@@ -10,7 +11,7 @@ export default function StatsPage() {
   return (
     <>
       <SiteNav current="stats" />
-      <StatsBoard records={loadRecords()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
+      <StatsBoard records={withoutRelisting(loadRecords())} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );
 }

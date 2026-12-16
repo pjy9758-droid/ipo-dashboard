@@ -85,3 +85,8 @@ export function totalOfferAmount(records: IpoRecord[]): number {
 export function avgFirstDayReturn(records: IpoRecord[]): number | null {
   return mean(defined(records.map((r) => returnOf(r, r.prices.firstDayClose))));
 }
+
+/** 분할·재상장은 공모가 없는 상장이라 IPO 통계·주관사 순위에서 뺀다 */
+export function withoutRelisting(records: IpoRecord[]): IpoRecord[] {
+  return records.filter(r => r.listingType !== 'relisting');
+}

@@ -2,7 +2,7 @@ import type { IpoRecord, ListingTrack, ListingType, Market, Stage } from './type
 
 export const DASH = '—';
 export const MARKET_LABEL: Record<Market, string> = { KOSPI: '코스피', KOSDAQ: '코스닥', KONEX: '코넥스' };
-export const TYPE_LABEL: Record<ListingType, string> = { general: '일반', spac: '스팩', reit: '리츠', transfer: '이전상장', spac_merger: '스팩합병' };
+export const TYPE_LABEL: Record<ListingType, string> = { general: '일반', spac: '스팩', reit: '리츠', transfer: '이전상장', spac_merger: '스팩합병', relisting: '재상장' };
 export const TRACK_LABEL: Record<ListingTrack, string> = { general: '일반', tech: '기술특례', growth: '성장성 추천', unprofitable: '이익미실현', bizmodel: '사업모델 특례' };
 /** 상장 트랙. 일반 상장은 DART 신고서로 판단한 트랙, 스팩·리츠·이전상장 등은 그 유형 */
 export function trackLabel(r: IpoRecord): string | undefined {

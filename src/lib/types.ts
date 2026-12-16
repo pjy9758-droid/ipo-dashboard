@@ -1,7 +1,7 @@
 export type Market = 'KOSPI' | 'KOSDAQ' | 'KONEX';
 /** 상장 트랙: 일반, 기술특례(기술평가·성장성 포함 아님), 성장성 추천, 이익미실현(테슬라), 사업모델 특례 */
 export type ListingTrack = 'general' | 'tech' | 'growth' | 'unprofitable' | 'bizmodel';
-export type ListingType = 'general' | 'spac' | 'reit' | 'transfer' | 'spac_merger';
+export type ListingType = 'general' | 'spac' | 'reit' | 'transfer' | 'spac_merger' | 'relisting';
 export type Stage =
   | 'pre_review' | 'approved' | 'filed' | 'demand_forecast'
   | 'subscription' | 'listing_scheduled' | 'listed' | 'rejected' | 'withdrawn';

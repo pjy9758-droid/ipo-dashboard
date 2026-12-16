@@ -18,7 +18,9 @@ import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger'];
+const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
+/** 처음 켜 둘 유형: 재상장(분할·합병, 공모 없음)은 IPO가 아니라 꺼 둔다 */
+const DEFAULT_TYPES = TYPES.filter(t => t !== 'relisting');
 const START = '2016-01-01';
 /** 기본 기간: 올해 1월 1일부터 */
 const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
@@ -26,13 +28,13 @@ const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
 // ---------- 필터 ↔ URL ----------
 function readFilter(today: string): Filter {
   const q = new URLSearchParams(window.location.search);
-  const list = <T extends string>(k: string, all: T[]) => { const v = q.get(k); return v === null ? all : (v.split(',').filter(x => (all as string[]).includes(x)) as T[]); };
-  return { markets: list('markets', MARKETS), types: list('types', TYPES), from: q.get('from') ?? yearStart(today), to: q.get('to') ?? today };
+  const list = <T extends string>(k: string, all: T[], def: T[] = all) => { const v = q.get(k); return v === null ? def : (v.split(',').filter(x => (all as string[]).includes(x)) as T[]); };
+  return { markets: list('markets', MARKETS), types: list('types', TYPES, DEFAULT_TYPES), from: q.get('from') ?? yearStart(today), to: q.get('to') ?? today };
 }
 function writeFilter(f: Filter, today: string) {
   const q = new URLSearchParams();
   if (f.markets.length !== MARKETS.length) q.set('markets', f.markets.join(','));
-  if (f.types.length !== TYPES.length) q.set('types', f.types.join(','));
+  if (f.types.length !== DEFAULT_TYPES.length || !DEFAULT_TYPES.every(t => f.types.includes(t))) q.set('types', f.types.join(','));
   if (f.from !== yearStart(today)) q.set('from', f.from);
   if (f.to !== today) q.set('to', f.to);
   const qs = q.toString();
@@ -43,7 +45,7 @@ const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) 
 // ---------- 화면 ----------
 export function Dashboard({ records, meta, today: buildToday, news = [] }: { records: IpoRecord[]; meta: Meta; today: string; news?: NewsItem[] }) {
   const [today, setToday] = useState(buildToday);
-  const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: TYPES, from: yearStart(buildToday), to: buildToday });
+  const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: DEFAULT_TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
   useEffect(() => {
     const now = toKstDate(new Date().toISOString());

@@ -443,3 +443,17 @@ describe('홈 관리 카드 3개', () => {
   });
 });
 
+describe('재상장 유형', () => {
+  it('is off by default (not counted as an IPO) and can be turned on', () => {
+    const rs = [rec({ id: 'k', name: '분할재상장', listingType: 'relisting', dates: { preReviewFiled: '2026-08-21' } }),
+      rec({ id: 'n', name: '신규청구', dates: { preReviewFiled: '2026-09-01' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const pre = () => within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent;
+    expect(pre()).toContain('1');
+    const chip = screen.getByRole('button', { name: '재상장' });
+    expect(chip.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(chip);
+    expect(pre()).toContain('2');
+  });
+});
+
