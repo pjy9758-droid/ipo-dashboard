@@ -216,11 +216,10 @@
 .pUnits select { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 6px 12px; font: inherit; font-size: 13px; font-weight: 600; color: var(--g900); margin-left: 6px; cursor: pointer; }
 .pEmpty { color: var(--g500); font-size: 14px; padding: 16px 0; }
 
-/* 수요예측 탭: 회사 · 수요예측일 · 공모가 · 경쟁률 · 신청가격 분포 막대 */
-.dmList .row, .listhead.dmList { grid-template-columns: 32px minmax(160px, 1.2fr) 96px 150px 130px minmax(240px, 2.4fr); }
-.dmBar { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-left: 16px; }
-.dmBar em { font-style: normal; font-size: 12.5px; font-weight: 700; }
-.dmNone { font-size: 13px; color: var(--g400); }
-@media (max-width: 960px) { .dmList .row, .listhead.dmList { grid-template-columns: 24px minmax(0, 1fr) 80px minmax(0, 1.4fr); } .dmList .row > :nth-child(4), .dmList .row > :nth-child(5), .listhead.dmList > :nth-child(4), .listhead.dmList > :nth-child(5) { display: none; } }
-.dmList .row > :nth-child(3), .listhead.dmList > :nth-child(3) { text-align: left; align-items: flex-start; }
-@media (max-width: 960px) { .dmList .row, .listhead.dmList { grid-template-columns: 20px minmax(0, 1fr) 56px minmax(0, 1.2fr); gap: 6px; } .dmBar { padding-left: 0; } .dmList .nm b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+/* 기관 신청가격 분포 짧은 막대 (공모 진행·상장 탭) */
+.bidCol { min-width: 0; }
+.bidPct { font-style: normal; font-size: 12.5px; font-weight: 700; color: var(--up); }
+.bidBar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--g100); margin-top: 5px; width: 100%; max-width: 110px; margin-left: auto; }
+.bidBar i { display: block; height: 100%; }
+.bid_up2 { background: #c8283e; } .bid_up1 { background: #ec8a95; } .bid_mid { background: var(--g400); } .bid_down1 { background: #9cc3f7; } .bid_down2 { background: #3182f6; }
+@media (max-width: 1240px) { .bidCol { display: none !important; } }
