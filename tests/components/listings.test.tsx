@@ -90,3 +90,18 @@ describe('휴대폰 간소화', () => {
     expect(screen.getByTestId('pc-note')).toBeTruthy();
   });
 });
+
+describe('주소로 연도·유형 열기 (통계 연도별 상장에서 넘어옴)', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+  it('opens on ?year=2025&type=general', async () => {
+    window.history.replaceState(null, '', '/listings/?year=2025&type=general');
+    const rs = [rec({ id: 'g25', name: '작년일반', dates: { listing: '2025-05-01' } }),
+      rec({ id: 's25', name: '작년스팩', listingType: 'spac', dates: { listing: '2025-06-01' } }),
+      rec({ id: 'g26', name: '올해일반', dates: { listing: '2026-05-01' } })];
+    render(<ListingsBoard records={rs} today={T} asOf={T} />);
+    expect((screen.getByLabelText('상장 연도') as HTMLSelectElement).value).toBe('2025');
+    expect(await screen.findByText('작년일반')).toBeTruthy();
+    expect(screen.queryByText('작년스팩')).toBeNull();
+    expect(screen.queryByText('올해일반')).toBeNull();
+  });
+});

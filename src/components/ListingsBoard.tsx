@@ -1,6 +1,6 @@
 'use client';
 import { MarketTag } from './MarketTag';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { StackBar } from './StackBar';
@@ -24,6 +24,16 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const [broker, setBroker] = useState('');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
+  // 통계 '연도별 상장'에서 넘어오면 주소의 year·type으로 연다 (?year=2025&type=general)
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const y = Number(p.get('year'));
+    /* eslint-disable react-hooks/set-state-in-effect -- 주소는 브라우저에서만 읽을 수 있다 */
+    if (y >= FIRST_YEAR && y <= thisYear) setYear(y);
+    const t = p.getAll('type').filter((x): x is ListingType => (TYPES as string[]).includes(x));
+    if (t.length) setTypes(t);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [thisYear]);
 
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const brokers = useMemo(() => {

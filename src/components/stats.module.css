@@ -12,7 +12,8 @@
 .bars li { display: grid; grid-template-columns: 56px minmax(0, 1fr) 64px 220px 90px; gap: 16px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--g100); }
 .bars b { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .bars .amt { color: var(--g700); font-weight: 600; }
-.yr { font-weight: 700; font-variant-numeric: tabular-nums; }
+.yr { font-weight: 700; font-variant-numeric: tabular-nums; color: inherit; text-decoration: none; }
+a.yr:hover { color: var(--blue); text-decoration: underline; }
 
 .table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
 .table th { font-size: 13px; font-weight: 600; color: var(--g500); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--g200); white-space: nowrap; }

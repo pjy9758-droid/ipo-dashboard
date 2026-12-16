@@ -1,5 +1,6 @@
 'use client';
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
@@ -38,7 +39,7 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         <ul className={s.bars}>
           {years.map(y => (
             <li key={y.year} data-testid={`y-${y.year}`}>
-              <span className={s.yr}>{y.year}</span>
+              <Link className={s.yr} href={`/listings/?year=${y.year}&type=general`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
               <StackBar scale={y.listed / maxListed} caption={false} parts={[
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />

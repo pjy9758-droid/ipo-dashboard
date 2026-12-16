@@ -190,3 +190,11 @@ describe('기간별 수익률', () => {
     expect(row.textContent).toContain('하회 1/2');
   });
 });
+
+describe('연도별 상장 → 상장 리스트', () => {
+  it('each year links to that year\'s general listings', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const a = within(screen.getAllByTestId('y-2026')[0]).getByRole('link', { name: '2026' });
+    expect(a.getAttribute('href')).toMatch(/^\/listings\/?\?year=2026&type=general$/);
+  });
+});
