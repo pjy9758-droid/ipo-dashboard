@@ -50,3 +50,20 @@ describe('CalendarBoard', () => {
     expect(screen.getByRole('link', { name: '공모 캘린더' }).getAttribute('href')).toMatch(/^\/calendar\/?$/);
   });
 });
+
+describe('휴대폰용 날짜별 목록', () => {
+  it('lists this month\'s events by start date, today marked, linking to the company', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    const list = screen.getByTestId('cal-list');
+    const items = within(list).getAllByTestId('cal-item').map(li => li.textContent);
+    expect(items).toEqual([
+      '12.1 화수요예측가나 ~12.7코스닥 · 유진',
+      '12.10 목청약가나 ~12.11코스닥 · 유진',
+      '12.15 화청약다라 ~12.16코스피 · 삼성',
+      '12.18 금상장가나코스닥 · 유진',
+    ]);
+    expect(within(list).getAllByTestId('cal-item')[2].hasAttribute('data-today')).toBe(true);
+    expect(within(list).getByRole('link', { name: /다라/ }).getAttribute('href')).toMatch(/\/company\/b\/?$/);
+  });
+});
+

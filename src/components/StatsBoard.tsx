@@ -7,6 +7,7 @@ import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
 import s from './stats.module.css';
+import { PcNote } from './PcNote';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
@@ -43,6 +44,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
           {track !== 'all' && <span className={s.muted}>트랙을 확인한 회사만 셈 (증권신고서 문구, 예비심사 중인 회사는 기사 제목으로 짐작)</span>}
         </div>
       </header>
+      <PcNote />
 
       <YearCompare records={records} years={years} today={today} />
 

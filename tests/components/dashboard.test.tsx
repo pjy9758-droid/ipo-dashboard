@@ -386,3 +386,14 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
   });
 });
 
+describe('예비심사 월별 그래프', () => {
+  it('each month has a 청구 bar and a 승인 bar side by side, with counts', () => {
+    const rs = [rec({ id: 'p1', name: '청구1', dates: { preReviewFiled: '2026-12-02' } }), rec({ id: 'p2', name: '청구2', dates: { preReviewFiled: '2026-12-05' } }),
+      rec({ id: 'p3', name: '승인1', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-03' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const dec = within(screen.getByTestId('trend')).getByTestId('m-2026-12');
+    expect([...dec.querySelectorAll('[data-kind]')].map(b => `${b.getAttribute('data-kind')} ${b.getAttribute('data-n')}`)).toEqual(['filed 2', 'approved 1']);
+    expect(within(screen.getByTestId('trend')).getByText('청구')).toBeTruthy();   // 범례
+  });
+});
+

@@ -81,3 +81,12 @@ describe('monthly chart', () => {
     expect(within(screen.getByTestId('monthly')).getByTestId('m-3').getAttribute('title')).toBe('3월 0곳');
   });
 });
+
+describe('휴대폰 간소화', () => {
+  it('cells carry their column key so phones can keep only the key columns, with a note', () => {
+    render(<ListingsBoard records={[L('올해가', '2026-03-02')]} today={T} asOf={T} />);
+    const row = screen.getAllByTestId('listing-row')[0];
+    expect([...row.querySelectorAll('[data-col]')].map(td => td.getAttribute('data-col'))).toContain('current');
+    expect(screen.getByTestId('pc-note')).toBeTruthy();
+  });
+});

@@ -6,6 +6,7 @@ import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
+import { PcNote } from './PcNote';
 
 const ROLE_LABEL = { lead: '대표', co: '공동', under: '인수' } as const;
 
@@ -42,6 +43,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
         </p>
       </header>
+      <PcNote />
 
       <div className={s.controls}>
         <select aria-label="상장 연도" className={s.year} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>

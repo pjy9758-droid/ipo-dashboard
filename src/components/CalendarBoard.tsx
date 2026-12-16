@@ -5,6 +5,7 @@ import type { IpoRecord, Market } from '@/lib/types';
 import { MARKET_LABEL } from '@/lib/format';
 import { addDays } from '@/lib/dates';
 import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type CalKind } from '@/lib/calendar';
+import { brokerShort } from '@/lib/brokers';
 import s from './calendar.module.css';
 
 const LANES = 4;
@@ -93,6 +94,22 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
           );
         })}
       </div>
+      {/* 휴대폰: 달력 대신 날짜별 목록 (시작일 기준) */}
+      <ol data-testid="cal-list" className={s.list}>
+        {events.filter(e => e.start.slice(0, 7) === mm).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)).map(e => {
+          const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
+          const on = e.start <= today && e.end >= today;
+          return (
+            <li key={`${e.id}-${e.kind}`} data-testid="cal-item" data-today={on ? '' : undefined} className={on ? s.liOn : ''}>
+              <span className={s.liDate}>{md(e.start)} {DOW[new Date(`${e.start}T00:00:00Z`).getUTCDay()]}</span>
+              <b className={`${s.liKind} ${s[e.kind]}`}>{CAL_KINDS.find(k => k.key === e.kind)!.label}</b>
+              <Link href={`/company/${e.id}/`} className={s.liName}>{e.name}</Link>
+              {e.end !== e.start && <small> ~{md(e.end)}</small>}
+              <em className={s.liInfo}>{[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])].filter(Boolean).join(' · ')}</em>
+            </li>
+          );
+        })}
+      </ol>
       <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준 · 막대를 누르면 기업 페이지 · 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
     </main>
   );

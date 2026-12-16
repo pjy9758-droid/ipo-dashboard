@@ -9,6 +9,7 @@ import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListin
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL } from '@/lib/format';
 import s from './listings.module.css';
+import { PcNote } from './PcNote';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -104,7 +105,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
                 <th className={s.idx} />
                 <th className={s.nameH}>회사</th>
                 {shown.map(c => (
-                  <th key={c.key} className={c.numeric ? s.r : ''} aria-sort={sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
+                  <th key={c.key} data-col={c.key} className={c.numeric ? s.r : ''} aria-sort={sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                     <button type="button" className={s.sortBtn} onClick={() => onSort(c.key)}>
                       {c.label}{sort.key === c.key ? <i aria-hidden>{sort.dir === 'desc' ? ' ↓' : ' ↑'}</i> : null}
                     </button>
@@ -119,7 +120,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
                   <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link></td>
                   {shown.map(c => {
                     const v = fmt(c.key).value(r);
-                    return <td key={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.key === 'market' ? <MarketTag market={r.market} /> : c.format(r)}</td>;
+                    return <td key={c.key} data-col={c.key} className={`${c.numeric ? s.r : ''} ${c.tone === 'signed' && typeof v === 'number' ? (v > 0 ? s.up : v < 0 ? s.down : '') : ''}`}>{c.key === 'band' ? <BandGauge r={r} /> : c.key === 'market' ? <MarketTag market={r.market} /> : c.format(r)}</td>;
                   })}
                 </tr>
               ))}
@@ -127,6 +128,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           </table>
         </div>
       )}
+      <PcNote>휴대폰에서는 상장일·공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
       <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만</p>
     </main>
   );

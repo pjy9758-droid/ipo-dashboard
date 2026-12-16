@@ -106,6 +106,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
             <News items={news} />
             <Facts rows={rows} filter={filter} today={today} />
           </div>
+          <p className={s.pcOnlyNote}>단계별 숫자, 필터, 그래프, 뉴스는 PC 화면에서 볼 수 있습니다.</p>
         </section>
       </div>
     </>
@@ -313,19 +314,26 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   }
   const filed = months.map(m => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length);
   const approved = months.map(m => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length);
-  const max = Math.max(1, ...filed);
+  const max = Math.max(1, ...filed, ...approved);
   const recent = (filed[9] + filed[10] + filed[11]) / 3, before = (filed[6] + filed[7] + filed[8]) / 3;
   const title = recent > before * 1.15 ? '예비심사 청구 증가 추세' : recent < before * 0.85 ? '예비심사 청구 감소 추세' : '예비심사 청구 예년 수준 유지';
   return (
-    <div className={s.trend}>
+    <div className={s.trend} data-testid="trend">
       <h3>{title}</h3>
-      <p>최근 12개월 월별 예비심사 청구 건수 · 막대 위 숫자는 그 달 심사 승인 건수 · 선택한 필터 기준</p>
-      <div className={s.bars}>
+      <p>최근 12개월 월별 예비심사 청구와 심사 승인 건수 · 선택한 필터 기준</p>
+      <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span></p>
+      <div className={s.pairs}>
         {months.map((m, i) => (
-          <div key={m} className={i === 11 ? s.now : ''}>
-            <em>{approved[i] ? `승인 ${approved[i]}` : ''}</em>
-            <i style={{ height: `${(filed[i] / max) * 100}%` }} title={`${m} 청구 ${filed[i]}건`} />
-            <span>{Number(m.slice(5))}월<b>{filed[i]}</b></span>
+          <div key={m} data-testid={`m-${m}`} className={i === 11 ? s.now : ''}>
+            <div className={s.pairBars}>
+              {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
+                <div key={k} className={s.pairCol}>
+                  <em>{n || ''}</em>
+                  <i data-kind={k} data-n={n} className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
+                </div>
+              ))}
+            </div>
+            <span>{Number(m.slice(5))}월</span>
           </div>
         ))}
       </div>

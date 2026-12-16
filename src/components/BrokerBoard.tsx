@@ -6,6 +6,7 @@ import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
+import { PcNote } from './PcNote';
 
 const n = (x: number) => (x ? String(x) : '–');
 const rankText = (r: { rank: number; tied: boolean }) => `${r.tied ? '공동 ' : ''}${r.rank}위`;
@@ -90,6 +91,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         ); })}</h1>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
+      <PcNote />
       <div className={s.pick}>
         {picker('비교 연도 1', yearA, setYearA)}<span>와</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
         <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>

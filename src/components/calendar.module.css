@@ -45,3 +45,18 @@
   .wrap { padding: 40px 12px 80px; } .head h1 { font-size: 28px; }
   .bar { font-size: 11px; padding: 0 4px; margin: 0 1px; } .bar span { display: none; } .day { padding: 4px; }
 }
+
+/* 휴대폰: 달력 대신 날짜별 목록 */
+.list { display: none; list-style: none; padding: 0; margin: 16px 0 0; }
+.list li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 3px; padding: 12px 6px; border-bottom: 1px solid var(--g100); font-size: 14.5px; }
+.liDate { width: 54px; font-size: 13px; font-weight: 700; color: var(--g700); }
+.liKind { font-size: 11.5px; font-weight: 700; color: #fff; padding: 2px 6px; border-radius: 5px; justify-self: start; }
+.liName { font-weight: 600; color: var(--g900); }
+.list small { color: var(--g500); font-size: 12.5px; }
+.liInfo { flex-basis: 100%; padding-left: 62px; font-style: normal; font-size: 12.5px; color: var(--g500); }
+.liOn { background: #fcecee; border-radius: 10px; }
+.liOn .liDate { color: var(--accent); }
+@media (max-width: 960px) {
+  .cal { display: none; }
+  .list { display: block; }
+}

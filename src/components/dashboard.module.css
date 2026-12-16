@@ -228,3 +228,26 @@
 .evInfo { flex-basis: 100%; font-size: 12px; color: var(--g500); padding-left: 14px; line-height: 1.4; }
 .sched li + li { margin-top: 6px; }
 .hero h1 { word-break: keep-all; }
+
+/* 휴대폰 간소화: 제목 · 이번 주 일정 · 회사 목록만 (숫자판·필터·그래프·뉴스·시장 숫자는 PC에서) */
+.pcOnlyNote { display: none; }
+@media (max-width: 960px) {
+  .flow, .chips, .trend, .bottom { display: none !important; }
+  .pcOnlyNote { display: block; margin: 20px 0 0; font-size: 12.5px; color: var(--g500); text-align: center; }
+}
+
+/* 예비심사 월별: 청구·승인 막대 한 쌍 */
+.pairLegend { display: flex; gap: 14px; margin-top: 10px !important; font-size: 12.5px; color: var(--g600); }
+.pairLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.pairLegend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.pairs { display: flex; align-items: flex-end; gap: 10px; height: 220px; margin-top: 18px; }
+.pairs > div { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pairBars { flex: 1; width: 100%; display: flex; justify-content: center; align-items: flex-end; gap: 3px; }
+.pairCol { height: 100%; width: 42%; max-width: 22px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.pairCol em { font-style: normal; font-size: 11px; color: var(--g600); font-weight: 600; margin-bottom: 3px; }
+.pairCol i { width: 100%; min-height: 2px; border-radius: 5px 5px 2px 2px; }
+.pFiled { background: var(--g300); }
+.pApproved { background: var(--ok); }
+.pairs > div > span { font-size: 12.5px; color: var(--g500); }
+.pairs > div.now > span { color: var(--g900); font-weight: 700; }
+.pairs > div.now .pFiled { background: var(--g500); }
