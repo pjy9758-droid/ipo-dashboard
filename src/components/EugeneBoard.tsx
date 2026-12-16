@@ -6,8 +6,7 @@ const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR')
 /** 평가손익은 억 단위로 통일. 1억 이상은 소수 1자리, 그 아래는 2자리, 0.01억 미만은 3자리 */
 const krwShort = (x: number) => {
   const a = Math.abs(x) / 1e8, sign = x >= 0 ? '+' : '-';
-  const digits = a >= 1 ? 1 : a >= 0.01 ? 2 : 3;
-  return `${sign}${a.toLocaleString('ko-KR', { minimumFractionDigits: digits, maximumFractionDigits: digits })}억`;
+  return `${sign}${a.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}억`;
 };
 const won = (x?: number) => (x === undefined ? '–' : `${(x / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`);
 

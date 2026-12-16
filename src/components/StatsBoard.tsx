@@ -5,6 +5,7 @@ import { yearlyStats, trackStats, pricingByPeriod, TRACK_ORDER, type YearStats, 
 import { DASH, TRACK_LABEL, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
+import { YearCompare } from './YearCompare';
 import s from './stats.module.css';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
@@ -42,6 +43,8 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
           {track !== 'all' && <span className={s.muted}>트랙을 확인한 회사만 셈 (증권신고서 문구, 예비심사 중인 회사는 기사 제목으로 짐작)</span>}
         </div>
       </header>
+
+      <YearCompare years={years} today={today} />
 
       <section className={s.sec} data-testid="listed">
         <h2>연도별 상장 <small>스팩·리츠·이전상장 포함, 오늘까지 상장한 회사</small></h2>

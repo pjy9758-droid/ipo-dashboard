@@ -36,3 +36,19 @@
 .chip:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 .mix { display: block; margin-top: 2px; font-size: 12px; color: var(--g400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sel { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; color: var(--g900); cursor: pointer; margin-left: 8px; }
+
+/* 연도 비교 카드 */
+.cmpPick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+.cmpPick .sel { margin-left: 0; }
+.cmpPick > span:not(.muted) { color: var(--g400); }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--g200); }
+.cards li { padding: 16px 16px 18px; border-bottom: 1px solid var(--g100); }
+.cards li:not(:nth-child(5n + 1)) { border-left: 1px solid var(--g100); }
+.cardLab { font-size: 13.5px; color: var(--g600); font-weight: 500; }
+.cardVals { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.cardVals span { font-size: 14px; color: var(--g400); }
+.cardVals span::after { content: '→'; margin-left: 8px; color: var(--g300); }
+.cardVals b { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--g900); }
+.cards em { display: block; margin-top: 4px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--g500); font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards li:not(:nth-child(5n + 1)) { border-left: 0; } .cards li:nth-child(2n) { border-left: 1px solid var(--g100); } }
+.cards em.up { color: var(--up); } .cards em.down { color: var(--down); }

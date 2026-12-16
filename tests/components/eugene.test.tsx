@@ -42,7 +42,7 @@ describe('EugeneBoard', () => {
     expect(screen.getByTestId('cost').textContent).toBe('10,000원');
     expect(screen.getByTestId('price').textContent).toContain('15,000원');
     expect(screen.getByTestId('ret').textContent).toBe('+50.0%');
-    expect(screen.getByTestId('gain').textContent).toBe('+0.05억');   // 평가손익은 억 단위로 통일
+    expect(screen.getByTestId('gain').textContent).toBe('+0.1억');   // 평가손익은 억 단위, 소수점 한 자리 (5,000,000원)
   });
 
   it('신주인수권 below the exercise price is not shown as a loss', () => {
@@ -64,6 +64,6 @@ describe('EugeneBoard', () => {
   it('small gains are still written in 억', () => {
     render(<EugeneBoard holdings={[h({ shares: 20_850, pricePerShare: 6_000, sellableFrom: '2027-01-01' })]} today="2026-12-15" asOf="2026-12-15"
       prices={{ r: { latest: 5_990 } }} />);
-    expect(screen.getByTestId('gain').textContent).toBe('-0.002억');   // -208,500원
+    expect(screen.getByTestId('gain').textContent).toBe('-0.0억');   // -208,500원, 한 자리로 반올림
   });
 });

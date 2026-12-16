@@ -123,3 +123,32 @@ describe('nav', () => {
     expect(a.className).not.toBe('');
   });
 });
+
+describe('연도 비교 카드', () => {
+  it('sits right under the header and compares last year with this year by default', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const cmp = screen.getByTestId('compare');
+    expect(cmp.compareDocumentPosition(screen.getByTestId('listed')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect((within(cmp).getByLabelText('기준 연도') as HTMLSelectElement).value).toBe('2025');
+    expect((within(cmp).getByLabelText('비교 연도') as HTMLSelectElement).value).toBe('2026');
+    expect(cmp.textContent).toContain('12.15까지');            // 올해는 진행 중
+  });
+  it('each card shows both years and the change', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const card = (k: string) => within(screen.getByTestId('compare')).getByTestId(`cmp-${k}`);
+    expect(card('listed').textContent).toContain('1곳');
+    expect(card('listed').textContent).toContain('2곳');
+    expect(within(card('listed')).getByTestId('delta').textContent).toBe('+1곳 (+100%)');
+    expect(within(card('amount')).getByTestId('delta').textContent).toBe('+100억 (+100%)');
+    expect(within(card('topShare')).getByTestId('delta').textContent).toBe('-50.0%p');
+    expect(within(card('medianInst')).getByTestId('delta').textContent).toBe('—');   // 2025 값 없음
+    expect(card('medianInst').textContent).toContain('500.0:1');
+    expect(within(card('approved')).getByTestId('delta').textContent).toBe('+1곳');
+  });
+  it('changing a year updates the cards', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const cmp = screen.getByTestId('compare');
+    fireEvent.change(within(cmp).getByLabelText('기준 연도'), { target: { value: '2024' } });
+    expect(within(within(cmp).getByTestId('cmp-listed')).getByTestId('delta').textContent).toBe('+2곳');   // 0 → 2, 비율 없음
+  });
+});
