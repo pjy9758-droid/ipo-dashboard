@@ -22,8 +22,6 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
   const records = useMemo(() => (track === 'all' ? all : all.filter(r => (r.track ?? r.trackHint) === track)), [all, track]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const tracks = useMemo(() => trackStats(all, today), [all, today]);
-  const total = years.reduce((a, y) => a + y.listed, 0);
-  const amount = years.reduce((a, y) => a + y.amount, 0);
   const maxListed = Math.max(1, ...years.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
   const first = years.at(-1)!.year, last = years[0].year;
@@ -31,8 +29,8 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{first}~{last}년 {track === 'all' ? '' : `${TRACK_LABEL[track]} `}상장 {total.toLocaleString('ko-KR')}곳, 공모금액 {eok(amount)}</h1>
-        <p className={s.sub}>연도별 상장, 수요예측, 상장 후 주가, 예비심사 · 기준 {asOf}</p>
+        <h1>통계</h1>
+        <p className={s.sub}>{first}~{last}년 상장·수요예측·상장 후 주가·예비심사 · 기준 {asOf}</p>
         <div className={s.filter} role="group" aria-label="상장 트랙">
           <span className={s.lab}>상장 트랙</span>
           {(['all', ...TRACK_ORDER] as const).map(t => (

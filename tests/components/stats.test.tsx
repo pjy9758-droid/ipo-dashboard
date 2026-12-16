@@ -17,9 +17,9 @@ const rs = [
 ];
 
 describe('StatsBoard', () => {
-  it('headline sums listings since 2016', () => {
+  it('page title is plain, without a summary sentence', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('2016~2026년 상장 3곳');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('통계');
   });
   it('has the five sections', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
@@ -54,11 +54,11 @@ describe('track filter', () => {
   it('filters every section to one listing track', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     fireEvent.click(screen.getByRole('button', { name: '기술특례' }));
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('기술특례 상장 1곳');
+    expect(within(within(screen.getByTestId('listed')).getByTestId('y-2026')).getByText('1곳')).toBeTruthy();
     const perf = within(screen.getByTestId('after')).getByTestId('y-2026');
     expect(perf.textContent).toContain('+100.0%');          // a만 남음
     fireEvent.click(screen.getByRole('button', { name: '전체' }));
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('상장 3곳');
+    expect(within(within(screen.getByTestId('listed')).getByTestId('y-2026')).getByText('2곳')).toBeTruthy();
   });
   it('yearly listing rows show the track mix', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
