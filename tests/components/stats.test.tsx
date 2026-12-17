@@ -195,7 +195,7 @@ describe('연도별 상장 → 상장 리스트', () => {
   it('each year links to that year\'s general listings', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     const a = within(screen.getAllByTestId('y-2026')[0]).getByRole('link', { name: '2026' });
-    expect(a.getAttribute('href')).toMatch(/^\/listings\/?\?year=2026&type=general$/);
+    expect(a.getAttribute('href')).toMatch(/^\/listings\/?\?year=2026&type=general&type=spac_merger$/);
   });
 });
 
@@ -210,5 +210,15 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
     expect(within(screen.getAllByTestId('y-2026')[0]).getByText('2곳')).toBeTruthy();
+  });
+});
+
+describe('스팩합병 포함', () => {
+  it('SPAC-merger listings and their pre-reviews are counted; the note says so', () => {
+    const more = [...rs, rec({ id: 'mg', listingType: 'spac_merger', dates: { preReviewFiled: '2026-01-10', reviewResult: '2026-03-01', listing: '2026-06-01' }, reviewOutcome: 'approved' })];
+    render(<StatsBoard records={more} today={T} asOf={T} />);
+    expect(within(screen.getAllByTestId('y-2026')[0]).getByText('3곳')).toBeTruthy();
+    expect(screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent).toBe('2');
+    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩합병 상장은 포함');
   });
 });

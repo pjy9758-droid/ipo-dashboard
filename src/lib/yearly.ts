@@ -24,13 +24,16 @@ const nums = (xs: (number | undefined)[]) => xs.filter((x): x is number => x !==
 export const plausibleFirstDay = (x: number) => x >= -0.4 && x <= 3;
 
 /** 2016년부터 올해까지 연도별 상장·수요예측·상장 후 성과·예비심사 통계. 최신 연도가 먼저 */
+/** 통계에 세는 상장 유형: 일반 상장과 스팩합병 상장 */
+export const COUNTED: IpoRecord['listingType'][] = ['general', 'spac_merger'];
+
 export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
   const out: YearStats[] = [];
   for (let year = Number(today.slice(0, 4)); year >= FIRST_YEAR; year--) {
     const y = String(year);
-    // 상장 건수는 일반 상장만 (스팩·리츠·이전상장 제외)
-    const gen = records.filter(r => r.listingType === 'general' && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
-    const listed = gen;
+    // 상장 건수는 일반 상장과 스팩합병 상장 (스팩·리츠·이전상장 제외). 수요예측·수익률은 일반 상장만
+    const listed = records.filter(r => COUNTED.includes(r.listingType) && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
+    const gen = listed.filter(r => r.listingType === 'general');
     const cur = nums(gen.map(r => ret(r, r.prices.latest)));
     const fdAll = nums(gen.map(r => ret(r, r.prices.firstDayClose)));
     const fd = fdAll.filter(plausibleFirstDay);
@@ -84,10 +87,10 @@ export function yearAsOf(records: IpoRecord[], year: number, mmdd: string): Year
   return yearlyStats(records, `${year}-${mmdd}`)[0];
 }
 
-/** 월별 누적 상장 건수 (일반 상장만). mmdd를 주면 그 달 뒤는 null */
+/** 월별 누적 상장 건수 (일반 상장과 스팩합병 상장). mmdd를 주면 그 달 뒤는 null */
 export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: string): (number | null)[] {
   const cut = mmdd ? `${year}-${mmdd}` : `${year}-12-31`;
-  const ds = records.filter(r => r.listingType === 'general').map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
+  const ds = records.filter(r => COUNTED.includes(r.listingType)).map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
   const lastMonth = Number(cut.slice(5, 7));
   return Array.from({ length: 12 }, (_, i) => (i + 1 > lastMonth ? null : ds.filter(d => Number(d.slice(5, 7)) <= i + 1).length));
 }

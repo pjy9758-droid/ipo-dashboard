@@ -140,3 +140,14 @@ describe('horizonReturns', () => {
     expect(y26.cells.map(c => c.n)).toEqual([1, 0, 0, 0]);   // 3개월이 아직 안 지남
   });
 });
+
+describe('스팩합병 상장은 상장 건수에 포함', () => {
+  it('counts SPAC-merger listings but keeps pricing on general listings', () => {
+    const rs = [L('g', '2026-03-01', { results: { institutionalCompetition: 500 } }), L('m', '2026-04-01', { listingType: 'spac_merger' }), L('s', '2026-05-01', { listingType: 'spac' })];
+    const y = yearlyStats(rs, '2026-12-15')[0];
+    expect(y.listed).toBe(2);
+    expect(y.general).toBe(1);
+    expect(y.medianInst).toBe(500);
+    expect(cumulativeListings(rs, 2026)[11]).toBe(2);
+  });
+});

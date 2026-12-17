@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
+import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -14,8 +14,8 @@ const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
 export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
-  // 통계는 일반 상장만 (스팩·리츠·이전상장·스팩합병·재상장 제외)
-  const records = useMemo(() => all.filter(r => r.listingType === 'general'), [all]);
+  // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
+  const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
@@ -30,7 +30,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
       <header className={s.head}>
         <h1>통계</h1>
         <p className={s.sub}>{first}~{last}년 상장·수요예측·상장 후 주가·예비심사 · 기준 {asOf}</p>
-        <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외 · 모든 통계는 일반 상장 기준 (스팩합병·재상장도 제외)</p>
+        <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외 · 스팩합병 상장은 포함 (수요예측·상장 후 성과는 일반 상장만)</p>
       </header>
       <PcNote />
 
@@ -42,7 +42,7 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
         <ul className={s.bars}>
           {years.map(y => (
             <li key={y.year} data-testid={`y-${y.year}`}>
-              <Link className={s.yr} href={`/listings/?year=${y.year}&type=general`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
+              <Link className={s.yr} href={`/listings/?year=${y.year}&type=general&type=spac_merger`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
               <StackBar scale={y.listed / maxListed} caption={false} parts={[
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />
