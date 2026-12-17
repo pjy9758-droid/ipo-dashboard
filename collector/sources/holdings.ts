@@ -38,7 +38,8 @@ const header = (rows: Rows) => squash((rows[0] ?? []).join('|'));
 const firmRows = (rows: Rows) => {
   const width = rows[0]?.length ?? 0;
   return rows.slice(1).filter(r => FIRM.test(r[0] ?? '') && !/합계|^계$/.test(squash(r[0] ?? '')))
-    .map(r => (r.length < width ? [r[0], ...Array(width - r.length).fill(''), ...r.slice(1)] : r))
+    // 짧은 줄은 합쳐진 '증권의 종류' 칸만 채운다 (뒤쪽 비고 칸이 빠진 것은 그대로 둔다)
+    .map(r => (r.length < width ? [r[0], '', ...r.slice(1)] : r))
     .filter(r => parseNumber(r[2]) != null);
 };
 /** 같은 회사의 줄은 뒤에 나온 것(정정 후)이 이긴다. 회사 이름 표기는 달라도 같은 회사로 묶는다 */

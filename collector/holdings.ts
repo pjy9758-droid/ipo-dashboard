@@ -10,7 +10,7 @@ const RECENT_DAYS = 730; // 상장 2년 이내 (신주인수권 행사 기간 18
 /** 발행조건확정 문서 접수번호 → 읽은 결과. 한 번 읽은 문서는 다시 받지 않는다 (data/raw.json 에 남는다) */
 export type HoldingsCache = Record<string, { final: FinalTermsHoldings; issRceptNo?: string; iss?: IssuanceHoldings; v?: number }>;
 /** 읽는 방법 버전. 올리면 저장해 둔 문서를 다시 읽는다 (2: 합쳐진 칸이 빠진 둘째 증권사 줄) */
-const HOLDINGS_V = 2;
+const HOLDINGS_V = 3;
 
 /**
  * 최근 공모(일반 상장)마다 발행조건확정 문서와 증권발행실적보고서를 읽어 주관사별 물량을 만든다.
