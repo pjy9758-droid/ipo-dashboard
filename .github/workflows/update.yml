@@ -29,8 +29,12 @@ jobs:
       - name: Collect last 2 years
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
+      - name: KRX index closes (지수 대비 성과)
+        continue-on-error: true   # 지수 수집이 실패해도 나머지 데이터는 올린다
+        env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
+        run: npm run index
       - name: Check no key in data
-        run: if grep -rqF "${{ secrets.DART_API_KEY }}" data; then echo "key found in data"; exit 1; fi
+        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" data; then echo "key found in data"; exit 1; fi
       - name: Commit data
         run: |
           git config user.name "ipo-data-bot"

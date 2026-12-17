@@ -182,7 +182,7 @@ describe('기간별 수익률', () => {
       P('b', '2025-03-10', { month1: 10_000, month3: 13_000, month6: 11_000, year1: 12_000 })]} today="2026-12-15" asOf="2026-12-15" />);
     const t = screen.getByTestId('horizons');
     // 첫날·기간별·현재를 한 표에
-    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['연도', '첫날', '1개월', '3개월', '6개월', '1년', '현재', '현재 공모가 하회']);
+    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['연도', '첫날', '1개월', '3개월', '6개월', '1년', '현재', '현재 공모가 하회', '같은 기간 지수', '지수 대비']);
     expect(within(screen.getByTestId('after')).getAllByRole('table')).toHaveLength(1);
     const row = within(t).getByTestId('y-2025');
     expect(row.textContent).toContain('+10.0%');
@@ -220,5 +220,16 @@ describe('스팩합병 포함', () => {
     expect(within(screen.getAllByTestId('y-2026')[0]).getByText('3곳')).toBeTruthy();
     expect(screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent).toBe('2');
     expect(screen.getByTestId('stats-scope').textContent).toContain('스팩합병 상장은 포함');
+  });
+});
+
+describe('지수 대비 성과', () => {
+  it('shows the same-period index return and the gap next to the current return', () => {
+    const idx = { latest: '2026-12-15', KOSPI: { '2026-03-01': 5000, '2026-12-15': 5500 }, KOSDAQ: { '2026-05-01': 800, '2026-12-15': 720 } };
+    render(<StatsBoard records={rs} today={T} asOf={T} index={idx} />);
+    const row = within(screen.getByTestId('horizons')).getByText('2026').closest('tr')!;
+    // a: 공모가 대비 +20%, 같은 기간 코스피 +10% (b는 현재가가 없어 빠짐)
+    expect(row.querySelector('[data-col="index"]')!.textContent).toBe('+10.0%');
+    expect(row.querySelector('[data-col="excess"]')!.textContent).toBe('+10.0%p');
   });
 });

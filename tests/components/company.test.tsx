@@ -149,3 +149,12 @@ describe('일정 연기 안내', () => {
   });
 });
 
+
+describe('같은 기간 지수', () => {
+  it('shows the same-market index return since listing and the gap', () => {
+    const r = rec({ id: 'z', market: 'KOSDAQ', dates: { listing: '2025-05-02' }, offer: { finalPrice: 10_000 }, prices: { latest: 12_000, latestDate: '2026-12-16' } });
+    const idx = { latest: '2026-12-16', KOSPI: {}, KOSDAQ: { '2025-05-02': 800, '2026-12-16': 720 } };
+    render(<CompanyDetail record={r} today="2026-12-17" index={idx} />);
+    expect(screen.getByTestId('index-return').textContent).toBe('코스닥 -10.0% (지수 대비 +30.0%p)');
+  });
+});

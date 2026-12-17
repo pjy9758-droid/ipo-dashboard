@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
+import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
 import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
@@ -13,10 +14,11 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+export function StatsBoard({ records: all, today, asOf, index }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData }) {
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
+  const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
   const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
@@ -94,9 +96,9 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
         <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~1년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={s.table} data-testid="horizons">
-          <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th></tr></thead>
+          <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
           <tbody>
-            {years.map(y => { const hz = horizons.find(h => h.year === y.year); return (
+            {years.map(y => { const hz = horizons.find(h => h.year === y.year); const bm = bench.find(b => b.year === y.year); return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
                 <td className={s.r}>{signed(y.avgFirstDay)}{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
@@ -105,12 +107,14 @@ export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]
                 ); })}
                 <td className={s.r}>{signed(y.avgCurrent)}</td>
                 <td className={s.r}>{y.withCurrent ? <>{y.belowOfferNow}/{y.withCurrent}<small className={s.excl}>{Math.round((y.belowOfferNow / y.withCurrent) * 100)}%</small></> : DASH}</td>
+                <td className={s.r} data-col="index">{bm ? signed(bm.avgIndex) : DASH}</td>
+                <td className={s.r} data-col="excess">{bm?.excess != null ? <b className={bm.excess >= 0 ? s.up : s.down}>{`${bm.excess >= 0 ? '+' : ''}${(bm.excess * 100).toFixed(1)}%p`}</b> : DASH}</td>
               </tr>
             ); })}
           </tbody>
         </table>
         </div>
-        <p className={s.secNote}>2년·3년 뒤 수익률은 일별 주가 자료가 필요해 아직 넣지 못했습니다 (KIND 자료는 상장 후 1년까지).</p>
+        <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 2년·3년 뒤 수익률은 아직 넣지 않았습니다.</p>
       </section>
 
       <section className={s.sec} data-testid="review">

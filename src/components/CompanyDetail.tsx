@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
 import { toKstDate } from '@/lib/dates';
 import { currentStage } from '@/lib/stage';
@@ -29,7 +30,9 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [] }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData }) {
+  const idxRet = indexReturn(r, index);
+  const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
@@ -146,6 +149,8 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
                 <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} />
               ))}
               <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
+              {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
+                <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
             </dl>
           </section>
         </div>

@@ -25,3 +25,9 @@ export const loadPress = (): PressRelease[] =>
   existsSync(join(process.cwd(), 'data', 'press.json')) ? read<PressRelease[]>('press.json') : [];
 export const loadPolicyNews = (): NewsItem[] =>
   existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json').filter(x => isPolicyNews(x.title)) : [];
+
+/** KRX 지수 종가 (지수 대비 성과). 아직 없으면 undefined */
+export function loadIndex(): import('./benchmark').IndexData | undefined {
+  return existsSync(join(process.cwd(), 'data', 'index.json')) ? read('index.json') : undefined;
+}
+
