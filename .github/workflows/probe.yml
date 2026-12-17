@@ -12,17 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: KRX Open API (approved services)
-        env:
-          K: "${{ secrets.KRX_API_KEY }}"
-        run: |
-          mkdir -p out/krx
-          B=https://data-dbg.krx.co.kr/svc/apis
-          for ep in idx/kospi_dd_trd idx/kosdaq_dd_trd sto/stk_bydd_trd sto/ksq_bydd_trd sto/stk_isu_base_info sto/ksq_isu_base_info sto/knx_isu_base_info; do
-            f=out/krx/$(echo $ep | tr / _).json
-            code=$(curl -s -o "$f" -w "%{http_code}" -H "AUTH_KEY: $K" "$B/$ep?basDd=20261216")
-            echo "$ep $code $(wc -c < "$f")"; head -c 300 "$f"; echo
-          done
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
