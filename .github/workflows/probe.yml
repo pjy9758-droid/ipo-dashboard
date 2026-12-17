@@ -12,6 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
+      - name: Raw DART filing (더핑크퐁컴퍼니 final terms)
+        env:
+          K: "${{ secrets.DART_API_KEY }}"
+          PROBE_RAW: "20251105000307"
+        run: |
+          mkdir -p out
+          python3 repo/.github/probe-docs.py
+          ls -la out out/docs
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
