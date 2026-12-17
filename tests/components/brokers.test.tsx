@@ -107,3 +107,11 @@ describe('BrokerBoard', () => {
     expect(opts.at(-1)).toBe('2026년');
   });
 });
+
+describe('연도 고르기 문구', () => {
+  it('reads "2025년 과 2026년" (받침 있는 년 뒤에는 과)', () => {
+    render(<BrokerBoard records={[]} today="2026-12-15" asOf="2026-12-15" />);
+    expect(screen.getByText('과')).toBeTruthy();
+    expect(screen.queryByText('와')).toBeNull();
+  });
+});

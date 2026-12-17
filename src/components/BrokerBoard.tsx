@@ -93,7 +93,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       </header>
       <PcNote />
       <div className={s.pick}>
-        {picker('비교 연도 1', yearA, setYearA)}<span>와</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
+        {picker('비교 연도 1', yearA, setYearA)}<span>과</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
         <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
           <option value="">강조 안 함</option>
           {[...brokers].sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
