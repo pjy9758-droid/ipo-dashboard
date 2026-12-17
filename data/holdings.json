@@ -693,17 +693,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000518"
  },
  {
-  "recordId": "01385005-20250507",
-  "company": "리브스메드",
-  "listing": "2025-12-24",
-  "broker": "미래",
-  "kind": "conditional",
-  "shares": 407550000,
-  "sellableFrom": "2026-06-24",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251212000518"
- },
- {
   "recordId": "01829819-20250509",
   "company": "아크릴",
   "listing": "2025-12-16",
@@ -787,17 +776,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105000307"
  },
  {
-  "recordId": "01138364-20250529",
-  "company": "더핑크퐁컴퍼니",
-  "listing": "2025-11-18",
-  "broker": "삼성",
-  "kind": "conditional",
-  "shares": 285000000,
-  "sellableFrom": "2026-05-18",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251105000307"
- },
- {
   "recordId": "01817920-20250609",
   "company": "페스카로",
   "listing": "2025-12-10",
@@ -817,17 +795,6 @@
   "kind": "conditional",
   "shares": 3360,
   "amountKrw": 190848000,
-  "sellableFrom": "2026-05-14",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251031000250"
- },
- {
-  "recordId": "01010615-20250618",
-  "company": "세나테크놀로지",
-  "listing": "2025-11-14",
-  "broker": "신한",
-  "kind": "conditional",
-  "shares": 127232000,
   "sellableFrom": "2026-05-14",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251031000250"
@@ -936,17 +903,6 @@
   "kind": "conditional",
   "shares": 7000,
   "amountKrw": 77000000,
-  "sellableFrom": "2026-09-30",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000036"
- },
- {
-  "recordId": "01685677-20250702",
-  "company": "리센스메디컬",
-  "listing": "2026-03-31",
-  "broker": "KB",
-  "kind": "conditional",
-  "shares": 77000000,
   "sellableFrom": "2026-09-30",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000036"
@@ -1071,39 +1027,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000495"
  },
  {
-  "recordId": "01279698-20250721",
-  "company": "채비",
-  "listing": "2026-04-29",
-  "broker": "삼성",
-  "kind": "conditional",
-  "shares": 415125000,
-  "sellableFrom": "2026-10-29",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000495"
- },
- {
-  "recordId": "01279698-20250721",
-  "company": "채비",
-  "listing": "2026-04-29",
-  "broker": "대신",
-  "kind": "conditional",
-  "shares": 138375000,
-  "sellableFrom": "2026-10-29",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000495"
- },
- {
-  "recordId": "01279698-20250721",
-  "company": "채비",
-  "listing": "2026-04-29",
-  "broker": "하나",
-  "kind": "conditional",
-  "shares": 138375000,
-  "sellableFrom": "2026-10-29",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260417000495"
- },
- {
   "recordId": "01529982-20250724",
   "company": "씨엠티엑스",
   "listing": "2025-11-20",
@@ -1176,17 +1099,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000229"
  },
  {
-  "recordId": "01596920-20250725",
-  "company": "알지노믹스",
-  "listing": "2025-12-18",
-  "broker": "NH",
-  "kind": "conditional",
-  "shares": 231750000,
-  "sellableFrom": "2026-06-18",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251205000229"
- },
- {
   "recordId": "01516933-20250804",
   "company": "덕양에너젠",
   "listing": "2026-01-30",
@@ -1218,17 +1130,6 @@
   "kind": "conditional",
   "shares": 37500,
   "amountKrw": 375000000,
-  "sellableFrom": "2026-07-30",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000297"
- },
- {
-  "recordId": "01516933-20250804",
-  "company": "덕양에너젠",
-  "listing": "2026-01-30",
-  "broker": "미래",
-  "kind": "conditional",
-  "shares": 375000000,
   "sellableFrom": "2026-07-30",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260119000297"
@@ -1323,7 +1224,8 @@
   "listing": "2026-05-11",
   "broker": "NH",
   "kind": "conditional",
-  "shares": 125100000,
+  "shares": 20850,
+  "amountKrw": 125100000,
   "sellableFrom": "2026-11-11",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260424000527"
@@ -1450,18 +1352,6 @@
   "recordId": "01859500-20251028",
   "company": "아이엠바이오로직스",
   "listing": "2026-03-20",
-  "broker": "신한",
-  "kind": "obligation",
-  "shares": 11538,
-  "amountKrw": 299988000,
-  "pricePerShare": 26000,
-  "sellableFrom": "2026-03-20",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260310002450"
- },
- {
-  "recordId": "01859500-20251028",
-  "company": "아이엠바이오로직스",
-  "listing": "2026-03-20",
   "broker": "한투",
   "kind": "conditional",
   "shares": 20000,
@@ -1526,17 +1416,6 @@
   "kind": "conditional",
   "shares": 188253,
   "amountKrw": 1562499900,
-  "sellableFrom": "2026-09-05",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260212001569"
- },
- {
-  "recordId": "01203312-20251110",
-  "company": "케이뱅크",
-  "listing": "2026-03-05",
-  "broker": "삼성",
-  "kind": "conditional",
-  "shares": 1437501900,
   "sellableFrom": "2026-09-05",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260212001569"
@@ -1712,32 +1591,9 @@
   "company": "피스피스스튜디오",
   "listing": "2026-06-08",
   "broker": "NH",
-  "kind": "obligation",
-  "shares": 23255,
-  "amountKrw": 499982500,
-  "pricePerShare": 21500,
-  "sellableFrom": "2026-06-08",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522000571"
- },
- {
-  "recordId": "01755259-20251217",
-  "company": "피스피스스튜디오",
-  "listing": "2026-06-08",
-  "broker": "NH",
   "kind": "conditional",
   "shares": 11364,
   "amountKrw": 244326000,
-  "sellableFrom": "2026-12-08",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522000571"
- },
- {
-  "recordId": "01755259-20251217",
-  "company": "피스피스스튜디오",
-  "listing": "2026-06-08",
-  "broker": "미래",
-  "kind": "conditional",
-  "shares": 244304500,
   "sellableFrom": "2026-12-08",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522000571"
@@ -1820,17 +1676,6 @@
   "kind": "conditional",
   "shares": 50000,
   "amountKrw": 600000000,
-  "sellableFrom": "2027-02-18",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000400"
- },
- {
-  "recordId": "02031369-20260130",
-  "company": "인제니아테라퓨틱스",
-  "listing": "2026-08-18",
-  "broker": "증권예탁",
-  "kind": "conditional",
-  "shares": 600000000,
   "sellableFrom": "2027-02-18",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260728000400"
@@ -1970,18 +1815,6 @@
   "kind": "conditional",
   "shares": 23085,
   "amountKrw": 496327500,
-  "sellableFrom": "2027-01-24",
-  "note": "의무배정 미달 시에만 취득",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000294"
- },
- {
-  "recordId": "00624244-20260403",
-  "company": "에이치엘지노믹스",
-  "listing": "2026-07-24",
-  "broker": "IBK",
-  "kind": "conditional",
-  "shares": 2565,
-  "amountKrw": 55147500,
   "sellableFrom": "2027-01-24",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000294"
@@ -2599,6 +2432,30 @@
   "sellableFrom": "2027-05-12",
   "note": "의무배정 미달 시에만 취득",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000467"
+ },
+ {
+  "recordId": "01950720-20260723",
+  "company": "제논",
+  "listing": "2026-12-24",
+  "broker": "삼성",
+  "kind": "obligation",
+  "shares": 52800,
+  "amountKrw": 422400000,
+  "pricePerShare": 8000,
+  "sellableFrom": "2027-03-24",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000401"
+ },
+ {
+  "recordId": "01950720-20260723",
+  "company": "제논",
+  "listing": "2026-12-24",
+  "broker": "삼성",
+  "kind": "conditional",
+  "shares": 17600,
+  "amountKrw": 140800000,
+  "sellableFrom": "2027-06-24",
+  "note": "의무배정 미달 시에만 취득",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261211000401"
  },
  {
   "recordId": "01783687-20260727",

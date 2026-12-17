@@ -122503,7 +122503,8 @@
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
-   "preReviewFiled": "2026-05-21"
+   "preReviewFiled": "2026-05-21",
+   "reviewResult": "2026-12-17"
   },
   "offer": {
    "underwriters": [
@@ -122515,11 +122516,12 @@
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260128000281"
   },
+  "reviewOutcome": "approved",
   "preReview": {
    "sponsors": [
     "미래에셋증권 주식회사"
    ],
-   "result": "청구서 접수",
+   "result": "심사 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -123290,7 +123292,7 @@
    "sponsors": [
     "한국투자증권(주)"
    ],
-   "result": "심사 승인",
+   "result": "상장 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -125522,23 +125524,89 @@
   }
  },
  {
-  "id": "n9889ae6d-20260723",
+  "id": "01950720-20260723",
   "name": "제논",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-07-23",
-   "reviewResult": "2026-09-21"
+   "reviewResult": "2026-09-21",
+   "registrationFiled": "2026-10-07",
+   "demandForecastStart": "2026-12-03",
+   "demandForecastEnd": "2026-12-09",
+   "subscriptionStart": "2026-12-14",
+   "subscriptionEnd": "2026-12-15",
+   "listing": "2026-12-24",
+   "payment": "2026-12-17",
+   "allotmentNotice": "2026-12-17"
   },
   "offer": {
    "underwriters": [
     "삼성증권(주)"
-   ]
+   ],
+   "finalPrice": 8000,
+   "amountKrw": 14080000000,
+   "priceBandLow": 9700,
+   "priceBandHigh": 12200,
+   "shares": 2200000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "삼성증권",
+     "role": "대표",
+     "shares": 2200000,
+     "amount": 21340000000,
+     "fee": 835247600
+    }
+   ],
+   "allotment": {
+    "employee": {
+     "pct": [
+      5.68,
+      5.68
+     ],
+     "shares": [
+      100000,
+      100000
+     ]
+    },
+    "institution": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      440000,
+      440000
+     ]
+    }
+   },
+   "valuation": {
+    "model": "PER",
+    "multiple": 40.96,
+    "perShare": 14244,
+    "discount": [
+     14.35,
+     31.9
+    ]
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 65.52,
+   "lockupRatio": 0.000025022019377051804,
+   "bids": {
+    "above": 3,
+    "top": 31,
+    "within": 0,
+    "bottom": 53,
+    "below": 344
+   },
+   "retailCompetition": 123.88054545454546
+  },
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260121000230"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260121000230",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000505"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -125567,7 +125635,9 @@
    "auditor": "대주회계법인",
    "listingShares": 14332500,
    "offerShares": 2200000
-  }
+  },
+  "corpCode": "01950720",
+  "track": "general"
  },
  {
   "id": "ncbca4230-20260724",

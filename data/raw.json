@@ -22981,7 +22981,7 @@
    "preReviewFiled": "2026-05-29",
    "reviewResult": "2026-10-15",
    "outcome": "approved",
-   "resultRaw": "심사 승인",
+   "resultRaw": "상장 승인",
    "typeHint": "신규상장",
    "underwriters": [
     "한국투자증권(주)"
@@ -23082,7 +23082,9 @@
    "name": "비앤비코리아",
    "market": "KOSDAQ",
    "preReviewFiled": "2026-05-21",
-   "resultRaw": "청구서 접수",
+   "reviewResult": "2026-12-17",
+   "outcome": "approved",
+   "resultRaw": "심사 승인",
    "typeHint": "신규상장",
    "underwriters": [
     "미래에셋증권 주식회사"
@@ -39565,6 +39567,21 @@
    "listing": "2026-12-11",
    "underwriters": [
     "신영증권(주)"
+   ]
+  },
+  {
+   "name": "제논",
+   "market": "KOSDAQ",
+   "registrationFiled": "2026-10-07",
+   "demandForecastStart": "2026-12-03",
+   "demandForecastEnd": "2026-12-09",
+   "subscriptionStart": "2026-12-14",
+   "subscriptionEnd": "2026-12-15",
+   "finalPrice": 8000,
+   "amountKrw": 14080000000,
+   "listing": "2026-12-24",
+   "underwriters": [
+    "삼성증권(주)"
    ]
   },
   {
@@ -115332,6 +115349,66 @@
    }
   },
   {
+   "corpCode": "01950720",
+   "name": "제논",
+   "rceptNo": "20261007000505",
+   "registrationFiled": "2026-10-07",
+   "priceBandLow": 9700,
+   "priceBandHigh": 12200,
+   "shares": 2200000,
+   "underwriters": [
+    "삼성증권"
+   ],
+   "bandRceptNo": "20261211000401",
+   "v": 14,
+   "faceValue": 500,
+   "paymentDate": "2026-12-17",
+   "allotmentNoticeDate": "2026-12-17",
+   "subscriptionStart": "2026-12-14",
+   "subscriptionEnd": "2026-12-15",
+   "syndicate": [
+    {
+     "name": "삼성증권",
+     "role": "대표",
+     "shares": 2200000,
+     "amount": 21340000000,
+     "fee": 835247600
+    }
+   ],
+   "track": "general",
+   "valuation": {
+    "model": "PER",
+    "multiple": 40.96,
+    "perShare": 14244,
+    "discount": [
+     14.35,
+     31.9
+    ]
+   },
+   "allotment": {
+    "employee": {
+     "pct": [
+      5.68,
+      5.68
+     ],
+     "shares": [
+      100000,
+      100000
+     ]
+    },
+    "institution": {
+     "pct": [
+      25,
+      25
+     ],
+     "shares": [
+      440000,
+      440000
+     ]
+    }
+   }
+  },
+  {
    "corpCode": "00960234",
    "name": "영광와이케이엠씨",
    "rceptNo": "20261008000649",
@@ -137040,6 +137117,29 @@
    "retailCompetition": 1219.3739310344827
   },
   {
+   "corpCode": "01950720",
+   "name": "제논",
+   "rceptNo": "20261211000401",
+   "filed": "2026-12-11",
+   "finalPrice": 8000,
+   "institutionalCompetition": 65.52,
+   "bids": {
+    "above": 3,
+    "top": 31,
+    "within": 0,
+    "bottom": 53,
+    "below": 344
+   },
+   "lockupRatio": 0.000025022019377051804
+  },
+  {
+   "corpCode": "01950720",
+   "name": "제논",
+   "rceptNo": "20261217000319",
+   "filed": "2026-12-17",
+   "retailCompetition": 123.88054545454546
+  },
+  {
    "corpCode": "00960234",
    "name": "영광와이케이엠씨",
    "rceptNo": "20261103000312",
@@ -141729,6 +141829,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20201126000049",
    "iss": {
     "obligationCancelled": false,
@@ -141741,35 +141842,40 @@
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20221228000599": {
    "final": {
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20221011000005": {
    "final": {
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20230207000020": {
    "final": {
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20240222002455": {
    "final": {
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20241205000549": {
    "final": {
@@ -141786,6 +141892,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20241212000146",
    "iss": {
     "obligationCancelled": false,
@@ -141808,6 +141915,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250120000409",
    "iss": {
     "obligationCancelled": false,
@@ -141859,6 +141967,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20250206000139",
    "iss": {
     "obligationCancelled": false,
@@ -141881,6 +141990,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20241219000098",
    "iss": {
     "obligationCancelled": false,
@@ -141903,6 +142013,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250116000090",
    "iss": {
     "obligationCancelled": false,
@@ -141925,6 +142036,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20241213000339",
    "iss": {
     "obligationCancelled": false,
@@ -141947,6 +142059,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250123000268",
    "iss": {
     "obligationCancelled": false,
@@ -141960,6 +142073,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250120000324",
    "iss": {
     "obligationCancelled": false,
@@ -141990,6 +142104,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20241218000273",
    "iss": {
     "obligationCancelled": false,
@@ -142003,6 +142118,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250207000188",
    "iss": {
     "obligationCancelled": false,
@@ -142025,6 +142141,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250206000508",
    "iss": {
     "obligationCancelled": false,
@@ -142047,6 +142164,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250314000975",
    "iss": {
     "obligationCancelled": false,
@@ -142069,6 +142187,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250218000018",
    "iss": {
     "obligationCancelled": false,
@@ -142082,6 +142201,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250210000693",
    "iss": {
     "obligationCancelled": false,
@@ -142104,6 +142224,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250428000707",
    "iss": {
     "obligationCancelled": false,
@@ -142126,6 +142247,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250214000304",
    "iss": {
     "obligationCancelled": false,
@@ -142148,6 +142270,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250430001326",
    "iss": {
     "obligationCancelled": false,
@@ -142170,6 +142293,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250317000685",
    "iss": {
     "obligationCancelled": false,
@@ -142183,6 +142307,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250307000559",
    "iss": {
     "obligationCancelled": false,
@@ -142205,6 +142330,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250123000207",
    "iss": {
     "obligationCancelled": false,
@@ -142218,6 +142344,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250310000183",
    "iss": {
     "obligationCancelled": false,
@@ -142240,6 +142367,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250121000382",
    "iss": {
     "obligationCancelled": false,
@@ -142262,6 +142390,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250516000408",
    "iss": {
     "obligationCancelled": false,
@@ -142284,6 +142413,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250227005984",
    "iss": {
     "obligationCancelled": false,
@@ -142306,6 +142436,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250429000162",
    "iss": {
     "obligationCancelled": false,
@@ -142319,6 +142450,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250117000237",
    "iss": {
     "obligationCancelled": false,
@@ -142349,6 +142481,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250313001398",
    "iss": {
     "obligationCancelled": false,
@@ -142362,6 +142495,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250225003476",
    "iss": {
     "obligationCancelled": false,
@@ -142392,6 +142526,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250430000650",
    "iss": {
     "obligationCancelled": false,
@@ -142405,6 +142540,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250124000891",
    "iss": {
     "obligationCancelled": false,
@@ -142417,7 +142553,8 @@
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20250430001250": {
    "final": {
@@ -142434,6 +142571,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250512000574",
    "iss": {
     "obligationCancelled": false,
@@ -142447,6 +142585,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250311000902",
    "iss": {
     "obligationCancelled": false,
@@ -142469,6 +142608,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250218001236",
    "iss": {
     "obligationCancelled": false,
@@ -142482,6 +142622,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250527000474",
    "iss": {
     "obligationCancelled": false,
@@ -142504,6 +142645,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250328002248",
    "iss": {
     "obligationCancelled": false,
@@ -142516,7 +142658,8 @@
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20250701000343": {
    "final": {
@@ -142533,6 +142676,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250708000371",
    "iss": {
     "obligationCancelled": false,
@@ -142555,6 +142699,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250530002147",
    "iss": {
     "obligationCancelled": false,
@@ -142577,6 +142722,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250513000768",
    "iss": {
     "obligationCancelled": false,
@@ -142590,6 +142736,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250519000048",
    "iss": {
     "obligationCancelled": false,
@@ -142612,6 +142759,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250422000278",
    "iss": {
     "obligationCancelled": false,
@@ -142634,6 +142782,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250717000250",
    "iss": {
     "obligationCancelled": false,
@@ -142656,6 +142805,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250604000287",
    "iss": {
     "obligationCancelled": false,
@@ -142678,6 +142828,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250626000474",
    "iss": {
     "obligationCancelled": false,
@@ -142700,6 +142851,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250723000351",
    "iss": {
     "obligationCancelled": false,
@@ -142721,6 +142873,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250731000455",
    "iss": {
     "obligationCancelled": false,
@@ -142743,6 +142896,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250630000288",
    "iss": {
     "obligationCancelled": false,
@@ -142756,6 +142910,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250826000264",
    "iss": {
     "obligationCancelled": false,
@@ -142778,6 +142933,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250722000150",
    "iss": {
     "obligationCancelled": false,
@@ -142808,6 +142964,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250808000484",
    "iss": {
     "obligationCancelled": false,
@@ -142836,6 +142993,7 @@
      "price": 58000
     }
    },
+   "v": 2,
    "issRceptNo": "20250808000117",
    "iss": {
     "obligationCancelled": false,
@@ -142858,6 +143016,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250718000445",
    "iss": {
     "obligationCancelled": false,
@@ -142880,6 +143039,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250915000298",
    "iss": {
     "obligationCancelled": false,
@@ -142893,6 +143053,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250725000629",
    "iss": {
     "obligationCancelled": false,
@@ -142915,6 +143076,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250814001376",
    "iss": {
     "obligationCancelled": false,
@@ -142937,6 +143099,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250812000765",
    "iss": {
     "obligationCancelled": false,
@@ -142959,6 +143122,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251205000422",
    "iss": {
     "obligationCancelled": false,
@@ -142987,6 +143151,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251121000203",
    "iss": {
     "obligationCancelled": false,
@@ -143015,6 +143180,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251114002314",
    "iss": {
     "obligationCancelled": false,
@@ -143037,6 +143203,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250814001459",
    "iss": {
     "obligationCancelled": false,
@@ -143050,6 +143217,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20250923000309",
    "iss": {
     "obligationCancelled": false,
@@ -143072,6 +143240,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251107000220",
    "iss": {
     "obligationCancelled": false,
@@ -143104,14 +143273,11 @@
       "firm": "삼성증권㈜",
       "shares": 17290,
       "amountKrw": 950950000
-     },
-     {
-      "firm": "미래에셋증권㈜",
-      "shares": 407550000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251218000187",
    "iss": {
     "obligationCancelled": false,
@@ -143140,6 +143306,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251209000239",
    "iss": {
     "obligationCancelled": false,
@@ -143159,6 +143326,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251126000196",
    "iss": {
     "obligationCancelled": false,
@@ -143187,6 +143355,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251028000334",
    "iss": {
     "obligationCancelled": false,
@@ -143208,6 +143377,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251030000489",
    "iss": {
     "obligationCancelled": false,
@@ -143223,14 +143393,11 @@
       "firm": "미래에셋증권㈜",
       "shares": 12500,
       "amountKrw": 475000000
-     },
-     {
-      "firm": "삼성증권㈜",
-      "shares": 285000000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251111000120",
    "iss": {
     "obligationCancelled": false,
@@ -143250,6 +143417,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251204000409",
    "iss": {
     "obligationCancelled": false,
@@ -143265,14 +143433,11 @@
       "firm": "KB증권㈜",
       "shares": 3360,
       "amountKrw": 190848000
-     },
-     {
-      "firm": "신한투자증권㈜",
-      "shares": 127232000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251107000275",
    "iss": {
     "obligationCancelled": false,
@@ -143301,6 +143466,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251216000347",
    "iss": {
     "obligationCancelled": false,
@@ -143329,6 +143495,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260303002175",
    "iss": {
     "obligationCancelled": false,
@@ -143357,6 +143524,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251211000109",
    "iss": {
     "obligationCancelled": false,
@@ -143389,14 +143557,11 @@
       "firm": "한국투자증권㈜",
       "shares": 7000,
       "amountKrw": 77000000
-     },
-     {
-      "firm": "KB증권㈜",
-      "shares": 77000000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260324000387",
    "iss": {
     "obligationCancelled": false,
@@ -143419,6 +143584,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251111000104",
    "iss": {
     "obligationCancelled": false,
@@ -143446,6 +143612,7 @@
      "toMonths": 18
     }
    },
+   "v": 2,
    "issRceptNo": "20251205000407",
    "iss": {
     "obligationCancelled": false,
@@ -143465,6 +143632,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251208000371",
    "iss": {
     "obligationCancelled": false,
@@ -143493,6 +143661,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251222000160",
    "iss": {
     "obligationCancelled": false,
@@ -143529,6 +143698,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260326001120",
    "iss": {
     "obligationCancelled": false,
@@ -143544,22 +143714,11 @@
       "firm": "KB증권",
       "shares": 33750,
       "amountKrw": 415125000
-     },
-     {
-      "firm": "삼성증권",
-      "shares": 415125000
-     },
-     {
-      "firm": "대신증권",
-      "shares": 138375000
-     },
-     {
-      "firm": "하나증권",
-      "shares": 138375000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260424000220",
    "iss": {
     "obligationCancelled": false,
@@ -143588,6 +143747,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251114003028",
    "iss": {
     "obligationCancelled": false,
@@ -143607,6 +143767,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251126000523",
    "iss": {
     "obligationCancelled": false,
@@ -143639,14 +143800,11 @@
       "firm": "삼성증권㈜",
       "shares": 10300,
       "amountKrw": 231750000
-     },
-     {
-      "firm": "NH투자증권㈜",
-      "shares": 231750000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20251212000302",
    "iss": {
     "obligationCancelled": false,
@@ -143679,10 +143837,6 @@
       "firm": "NH투자증권㈜",
       "shares": 37500,
       "amountKrw": 375000000
-     },
-     {
-      "firm": "미래에셋증권㈜",
-      "shares": 375000000
      }
     ],
     "investment": [],
@@ -143692,6 +143846,7 @@
      "toMonths": 18
     }
    },
+   "v": 2,
    "issRceptNo": "20260123000364",
    "iss": {
     "obligationCancelled": false,
@@ -143728,6 +143883,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260319000561",
    "iss": {
     "obligationCancelled": false,
@@ -143763,11 +143919,13 @@
      },
      {
       "firm": "NH투자증권",
-      "shares": 125100000
+      "shares": 20850,
+      "amountKrw": 125100000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260430001330",
    "iss": {
     "obligationCancelled": false,
@@ -143828,6 +143986,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20261016000472",
    "iss": {
     "obligationCancelled": false,
@@ -143856,6 +144015,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260226002277",
    "iss": {
     "obligationCancelled": false,
@@ -143884,6 +144044,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260319000286",
    "iss": {
     "obligationCancelled": false,
@@ -143912,6 +144073,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260310002388",
    "iss": {
     "obligationCancelled": false,
@@ -143929,11 +144091,6 @@
       "lockup": {
        "months": 3
       }
-     },
-     {
-      "firm": "신한투자증권㈜",
-      "shares": 11538,
-      "amountKrw": 299988000
      }
     ],
     "conditional": [
@@ -143945,6 +144102,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260316001249",
    "iss": {
     "obligationCancelled": false,
@@ -143973,6 +144131,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260623000422",
    "iss": {
     "obligationCancelled": false,
@@ -144001,6 +144160,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260623000136",
    "iss": {
     "obligationCancelled": false,
@@ -144016,14 +144176,11 @@
       "firm": "NH투자증권",
       "shares": 188253,
       "amountKrw": 1562499900
-     },
-     {
-      "firm": "삼성증권",
-      "shares": 1437501900
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260225005229",
    "iss": {
     "obligationCancelled": false,
@@ -144067,6 +144224,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20260921000143",
    "iss": {
     "obligationCancelled": false,
@@ -144095,6 +144253,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260629000505",
    "iss": {
     "obligationCancelled": false,
@@ -144123,6 +144282,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260514001096",
    "iss": {
     "obligationCancelled": false,
@@ -144142,6 +144302,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260508000515",
    "iss": {
     "obligationCancelled": false,
@@ -144170,6 +144331,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260626000469",
    "iss": {
     "obligationCancelled": false,
@@ -144206,6 +144368,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260918000412",
    "iss": {
     "obligationCancelled": false,
@@ -144223,11 +144386,6 @@
       "lockup": {
        "months": 3
       }
-     },
-     {
-      "firm": "NH투자증권㈜",
-      "shares": 23255,
-      "amountKrw": 499982500
      }
     ],
     "conditional": [
@@ -144235,14 +144393,11 @@
       "firm": "NH투자증권㈜",
       "shares": 11364,
       "amountKrw": 244326000
-     },
-     {
-      "firm": "미래에셋증권㈜",
-      "shares": 244304500
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260529001298",
    "iss": {
     "obligationCancelled": false,
@@ -144284,6 +144439,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20260807000525",
    "iss": {
     "obligationCancelled": false,
@@ -144312,6 +144468,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260706000401",
    "iss": {
     "obligationCancelled": false,
@@ -144340,6 +144497,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260831001467",
    "iss": {
     "obligationCancelled": false,
@@ -144355,14 +144513,11 @@
       "firm": "삼성증권㈜",
       "shares": 50000,
       "amountKrw": 600000000
-     },
-     {
-      "firm": "증권예탁증권",
-      "shares": 600000000
      }
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260804000371",
    "iss": {
     "obligationCancelled": false,
@@ -144391,6 +144546,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260806000333",
    "iss": {
     "obligationCancelled": false,
@@ -144418,7 +144574,8 @@
      }
     ],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20260811000060": {
    "final": {
@@ -144447,6 +144604,7 @@
      "price": 41200
     }
    },
+   "v": 2,
    "issRceptNo": "20260818000030",
    "iss": {
     "obligationCancelled": false,
@@ -144475,6 +144633,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260818000023",
    "iss": {
     "obligationCancelled": false,
@@ -144503,6 +144662,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261026000059",
    "iss": {
     "obligationCancelled": false,
@@ -144518,11 +144678,6 @@
       "firm": "KB증권㈜",
       "shares": 23085,
       "amountKrw": 496327500
-     },
-     {
-      "firm": "IBK투자증권㈜",
-      "shares": 2565,
-      "amountKrw": 55147500
      }
     ],
     "investment": [
@@ -144542,6 +144697,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20260716000654",
    "iss": {
     "obligationCancelled": false,
@@ -144570,6 +144726,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261023000137",
    "iss": {
     "obligationCancelled": false,
@@ -144598,6 +144755,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261110000258",
    "iss": {
     "obligationCancelled": false,
@@ -144626,6 +144784,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261117000038",
    "iss": {
     "obligationCancelled": false,
@@ -144654,6 +144813,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260921000349",
    "iss": {
     "obligationCancelled": false,
@@ -144682,6 +144842,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260917000071",
    "iss": {
     "obligationCancelled": false,
@@ -144710,6 +144871,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260922000214",
    "iss": {
     "obligationCancelled": false,
@@ -144738,6 +144900,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261015000326",
    "iss": {
     "obligationCancelled": false,
@@ -144757,6 +144920,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260814001904",
    "iss": {
     "obligationCancelled": false,
@@ -144785,6 +144949,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20260915000379",
    "iss": {
     "obligationCancelled": false,
@@ -144813,6 +144978,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261007000189",
    "iss": {
     "obligationCancelled": false,
@@ -144841,6 +145007,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261105000006",
    "iss": {
     "obligationCancelled": false,
@@ -144871,6 +145038,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261013000356",
    "iss": {
     "obligationCancelled": false,
@@ -144890,6 +145058,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261027000261",
    "iss": {
     "obligationCancelled": false,
@@ -144926,6 +145095,7 @@
      }
     ]
    },
+   "v": 2,
    "issRceptNo": "20261111000281",
    "iss": {
     "obligationCancelled": false,
@@ -144945,6 +145115,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261214000447",
    "iss": {
     "obligationCancelled": false,
@@ -144994,6 +145165,7 @@
      "price": 19000
     }
    },
+   "v": 2,
    "issRceptNo": "20261123000249",
    "iss": {
     "obligationCancelled": true,
@@ -145026,6 +145198,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261214000462",
    "iss": {
     "obligationCancelled": false,
@@ -145055,6 +145228,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261113000458",
    "iss": {
     "obligationCancelled": false,
@@ -145083,6 +145257,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261023000136",
    "iss": {
     "obligationCancelled": false,
@@ -145111,6 +145286,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261027000139",
    "iss": {
     "obligationCancelled": false,
@@ -145139,6 +145315,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261027000044",
    "iss": {
     "obligationCancelled": false,
@@ -145164,6 +145341,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261217000189",
    "iss": {
     "obligationCancelled": false,
@@ -145191,7 +145369,8 @@
      }
     ],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20261130001191": {
    "final": {
@@ -145214,6 +145393,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261204000207",
    "iss": {
     "obligationCancelled": false,
@@ -145242,7 +145422,37 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261106000215",
+   "iss": {
+    "obligationCancelled": false,
+    "conditionalCancelled": false,
+    "unsubscribedBy": []
+   }
+  },
+  "20261211000401": {
+   "final": {
+    "obligation": [
+     {
+      "firm": "삼성증권㈜",
+      "shares": 52800,
+      "amountKrw": 422400000,
+      "lockup": {
+       "months": 3
+      }
+     }
+    ],
+    "conditional": [
+     {
+      "firm": "삼성증권㈜",
+      "shares": 17600,
+      "amountKrw": 140800000
+     }
+    ],
+    "investment": []
+   },
+   "v": 2,
+   "issRceptNo": "20261217000319",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
@@ -145269,7 +145479,8 @@
      }
     ],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20261210000521": {
    "final": {
@@ -145292,6 +145503,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261216000247",
    "iss": {
     "obligationCancelled": false,
@@ -145320,6 +145532,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261109000183",
    "iss": {
     "obligationCancelled": false,
@@ -145348,6 +145561,7 @@
     ],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20261105000056",
    "iss": {
     "obligationCancelled": false,
@@ -145360,7 +145574,8 @@
     "obligation": [],
     "conditional": [],
     "investment": []
-   }
+   },
+   "v": 2
   },
   "20200221000955": {
    "final": {
@@ -145368,6 +145583,7 @@
     "conditional": [],
     "investment": []
    },
+   "v": 2,
    "issRceptNo": "20200914000368",
    "iss": {
     "obligationCancelled": false,
