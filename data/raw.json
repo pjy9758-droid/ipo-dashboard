@@ -137199,6 +137199,13 @@
    "lockupRatio": 0.01070673646676821
   },
   {
+   "corpCode": "00566418",
+   "name": "엠디에스코리아",
+   "rceptNo": "20261217000189",
+   "filed": "2026-12-17",
+   "retailCompetition": 1795.5660266666666
+  },
+  {
    "corpCode": "01013612",
    "name": "피지티",
    "rceptNo": "20261216000296",
@@ -145156,6 +145163,12 @@
      }
     ],
     "investment": []
+   },
+   "issRceptNo": "20261217000189",
+   "iss": {
+    "obligationCancelled": false,
+    "conditionalCancelled": false,
+    "unsubscribedBy": []
    }
   },
   "20261019000343": {
