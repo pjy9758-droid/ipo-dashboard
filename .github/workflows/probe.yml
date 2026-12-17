@@ -15,7 +15,7 @@ jobs:
       - name: Raw 피지티 filing of 12.16 (final price not read)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20261216000296"
+          PROBE_RAW: "20261214000035 20261216000283"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
