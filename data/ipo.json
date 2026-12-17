@@ -119684,6 +119684,12 @@
    "offerShares": 1400000
   },
   "corpCode": "01013612",
+  "postponed": {
+   "demandForecastStart": "2026-12-08",
+   "subscriptionStart": "2026-12-17",
+   "priceBandLow": 18000,
+   "priceBandHigh": 20000
+  },
   "track": "tech"
  },
  {
