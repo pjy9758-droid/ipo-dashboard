@@ -37,10 +37,10 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } .head h1 { font-size: 30px; } .avgs { grid-template-columns: 1fr 1fr; } .avgs > div:nth-child(3) { padding-left: 0; border-left: 0; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
-@media (min-width: 1200px) { .scroll { overflow-x: visible; } }
+@media (min-width: 1440px) { .scroll { overflow-x: visible; } }
 .table thead th { position: sticky; top: var(--stick); z-index: 2; background: #fff; box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
-@media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
+@media (max-width: 1439px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 
 /* 밴드 위치 구성비 (상장통계 시안의 확정가 위치 막대) */
 .mix { padding: 20px 0 22px; border-bottom: 1px solid var(--g200); }
@@ -96,3 +96,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .kRejected { background: #fdecec; color: #d22030; }
 .kWithdrawn { background: var(--g100); color: var(--g600); }
 .ind { max-width: 220px; word-break: keep-all; }
+
+/* 표가 화면 밖으로 넘치지 않게: 밸류에이션은 두 줄, 주관사는 줄바꿈 */
+.table td[data-col="valuation"] { white-space: pre; line-height: 1.4; }
+.table td[data-col="broker"] { white-space: normal; min-width: 72px; max-width: 128px; word-break: keep-all; line-height: 1.4; }
+.table th, .table td { padding-left: 8px; padding-right: 8px; }

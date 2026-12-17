@@ -106,6 +106,10 @@ describe('밸류에이션 항목', () => {
     expect(c.label).toBe('밸류에이션');
     expect(c.format(rec({ offer: { underwriters: [], valuation: { model: 'PER', multiple: 21.04, discount: [20, 30] } } }))).toBe('PER 21.0배');
   });
+  it('puts the applied discount on a second line so the table stays narrow', () => {
+    const c = COLUMNS.find(x => x.key === 'valuation')!;
+    expect(c.format(rec({ offer: { underwriters: [], finalPrice: 8_000, valuation: { model: 'PER', multiple: 21.04, perShare: 10_000 } } }))).toBe('PER 21.0배\n할인 20.0%');
+  });
 });
 
 import { reviewRows } from '@/lib/listings';
