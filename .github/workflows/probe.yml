@@ -12,18 +12,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw 피지티 filing of 12.16 (final price not read)
+      - name: KRX Open API (approved services)
         env:
-          K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20261214000035 20261216000283"
+          K: "${{ secrets.KRX_API_KEY }}"
         run: |
-          mkdir -p out
-          python3 repo/.github/probe-docs.py
-          curl -s "https://opendart.fss.or.kr/api/list.json?crtfc_key=$K&corp_code=01013612&bgn_de=20261101&end_de=20261217&page_count=100" -o out/list-01013612.json
-          ls -la out out/docs
+          mkdir -p out/krx
+          B=https://data-dbg.krx.co.kr/svc/apis
+          for ep in idx/kospi_dd_trd idx/kosdaq_dd_trd sto/stk_bydd_trd sto/ksq_bydd_trd sto/stk_isu_base_info sto/ksq_isu_base_info sto/knx_isu_base_info; do
+            f=out/krx/$(echo $ep | tr / _).json
+            code=$(curl -s -o "$f" -w "%{http_code}" -H "AUTH_KEY: $K" "$B/$ep?basDd=20261216")
+            echo "$ep $code $(wc -c < "$f")"; head -c 300 "$f"; echo
+          done
       - name: Save responses to probe-data branch
         run: |
-          grep -rl "${{ secrets.DART_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
+          grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
           cd out && git init -q -b probe-data && git add -A
           git -c user.name=probe -c user.email=probe@users.noreply.github.com commit -qm "probe $(date -u +%FT%TZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
