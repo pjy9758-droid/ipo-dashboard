@@ -8,7 +8,9 @@ import type { DartOffering, DartDemandResult } from './sources/types';
 const RECENT_DAYS = 730; // 상장 2년 이내 (신주인수권 행사 기간 18개월 + 여유)
 
 /** 발행조건확정 문서 접수번호 → 읽은 결과. 한 번 읽은 문서는 다시 받지 않는다 (data/raw.json 에 남는다) */
-export type HoldingsCache = Record<string, { final: FinalTermsHoldings; issRceptNo?: string; iss?: IssuanceHoldings }>;
+export type HoldingsCache = Record<string, { final: FinalTermsHoldings; issRceptNo?: string; iss?: IssuanceHoldings; v?: number }>;
+/** 읽는 방법 버전. 올리면 저장해 둔 문서를 다시 읽는다 (2: 합쳐진 칸이 빠진 둘째 증권사 줄) */
+const HOLDINGS_V = 2;
 
 /**
  * 최근 공모(일반 상장)마다 발행조건확정 문서와 증권발행실적보고서를 읽어 주관사별 물량을 만든다.
@@ -26,10 +28,10 @@ export async function collectHoldings(records: IpoRecord[], raw: { dart: DartOff
       .sort((a, b) => a.registrationFiled.localeCompare(b.registrationFiled)).pop();
     if (!d?.bandRceptNo) continue;
     let c = cache[d.bandRceptNo];
-    if (!c) {
+    if (!c || c.v !== HOLDINGS_V) {
       const final = await fetchDoc(d.bandRceptNo);
       if (!final) continue;
-      c = cache[d.bandRceptNo] = { final: parseFinalTermsHoldings(final) };
+      c = cache[d.bandRceptNo] = { final: parseFinalTermsHoldings(final), v: HOLDINGS_V };
     }
     // 증권발행실적보고서: 같은 회사의 결과 중 발행조건확정 문서 뒤에 나온 마지막 것
     const issuance = raw.results.filter(x => x.corpCode === r.corpCode && x.rceptNo > d.bandRceptNo!).sort((a, b) => a.rceptNo.localeCompare(b.rceptNo)).pop();

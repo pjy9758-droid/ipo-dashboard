@@ -34,8 +34,13 @@ function tables(xml: string): Rows[] {
     .map(tr => $(tr).find('td,th,te,tu').toArray().map(c => $(c).text().replace(/\s+/g, ' ').trim())));
 }
 const header = (rows: Rows) => squash((rows[0] ?? []).join('|'));
-/** 회사별 줄 (머리줄·합계 제외) */
-const firmRows = (rows: Rows) => rows.slice(1).filter(r => FIRM.test(r[0] ?? '') && !/합계|^계$/.test(squash(r[0] ?? '')) && parseNumber(r[2]) != null);
+/** 회사별 줄 (머리줄·합계 제외). 위 줄과 합쳐진 칸(rowspan)이 빠진 줄은 칸이 적으니, 머리줄 칸 수에 맞게 증권사 이름 뒤에 빈 칸을 채운다 */
+const firmRows = (rows: Rows) => {
+  const width = rows[0]?.length ?? 0;
+  return rows.slice(1).filter(r => FIRM.test(r[0] ?? '') && !/합계|^계$/.test(squash(r[0] ?? '')))
+    .map(r => (r.length < width ? [r[0], ...Array(width - r.length).fill(''), ...r.slice(1)] : r))
+    .filter(r => parseNumber(r[2]) != null);
+};
 /** 같은 회사의 줄은 뒤에 나온 것(정정 후)이 이긴다. 회사 이름 표기는 달라도 같은 회사로 묶는다 */
 function put(m: Map<string, FirmLot>, lot: FirmLot) { m.set(brokerShort(lot.firm), lot); }
 

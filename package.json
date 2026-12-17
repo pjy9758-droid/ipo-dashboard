@@ -8,7 +8,8 @@
     "test": "vitest run",
     "collect": "tsx collector/run.ts",
     "backfill": "tsx collector/backfill.ts",
-    "index": "tsx collector/index-bench.ts"
+    "index": "tsx collector/index-bench.ts",
+    "industry": "tsx collector/industry-codes.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

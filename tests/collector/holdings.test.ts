@@ -48,3 +48,16 @@ describe('parseIssuanceHoldings', () => {
     expect(parseIssuanceHoldings(fx('issuance-cosmo-20260430001330.xml'))).toEqual({
       obligationCancelled: false, conditionalCancelled: false, unsubscribedBy: [] }));
 });
+
+describe('1% 의무취득분 표: 두 번째 증권사 줄은 합쳐진 칸(rowspan)이 빠져 칸이 하나 적다', () => {
+  // 더핑크퐁컴퍼니·케이뱅크·알지노믹스 모양: 두 번째 줄의 금액(원)을 주식 수로 읽던 문제
+  const xml = `<TABLE><TR><TH>취득자</TH><TH>증권의 종류</TH><TH>취득수량</TH><TH>취득금액</TH></TR>
+    <TR><TD>미래에셋증권</TD><TD ROWSPAN="2">기명식 보통주</TD><TD>12,500</TD><TD>475,000,000</TD></TR>
+    <TR><TD>삼성증권</TD><TD>7,500</TD><TD>285,000,000</TD></TR>
+    <TR><TD colspan="4">의무배정수량 미달 시에만 취득</TD></TR></TABLE>`;
+  it('reads shares and amount from the shifted row', () => {
+    expect(parseFinalTermsHoldings(xml).conditional).toEqual([
+      { firm: '미래에셋증권', shares: 12500, amountKrw: 475000000 },
+      { firm: '삼성증권', shares: 7500, amountKrw: 285000000 }]);
+  });
+});

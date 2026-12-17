@@ -51,3 +51,15 @@ describe('collectHoldings', () => {
     expect(await collectHoldings([rec({})], raw, '2026-12-15', async () => undefined, {})).toEqual([]);
   });
 });
+
+describe('읽는 방법이 바뀌면 저장해 둔 결과를 다시 읽는다', () => {
+  it('a cache entry from an older parser version is read again', async () => {
+    const asked: string[] = [];
+    const old: HoldingsCache = { '20261117000109': { final: { obligation: [], conditional: [], investment: [] }, issRceptNo: '20261123000249', iss: { obligationCancelled: false, conditionalCancelled: false, unsubscribedBy: [] } } };
+    await collectHoldings([rec({})], raw, '2026-12-15', async n => { asked.push(n); return docs[n]; }, old);
+    expect(asked).toEqual(['20261117000109', '20261123000249']);
+    const again: string[] = [];
+    await collectHoldings([rec({})], raw, '2026-12-15', async n => { again.push(n); return docs[n]; }, old);
+    expect(again).toEqual([]);
+  });
+});
