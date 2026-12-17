@@ -158,3 +158,17 @@ describe('같은 기간 지수', () => {
     expect(screen.getByTestId('index-return').textContent).toBe('코스닥 -10.0% (지수 대비 +30.0%p)');
   });
 });
+
+describe('2년·3년 후 주가', () => {
+  it('shows the KRX close and return 2 and 3 years after listing, with the date', () => {
+    const r = rec({ id: 'a', dates: { listing: '2023-03-10' }, offer: { finalPrice: 10_000 } });
+    render(<CompanyDetail record={r} today="2026-12-15"
+      long={{ now: { a: 1 }, byId: { a: { year2: { date: '2025-03-10', close: 15_000, shares: 1 }, year3: { missing: true } } } }} />);
+    expect(screen.getByTestId('price-year2').textContent).toBe('15,000원 +50.0% (2025-03-10)');
+    expect(screen.getByTestId('price-year3').textContent).toBe('—');
+  });
+  it('leaves the rows out before the company is 2 years listed', () => {
+    render(<CompanyDetail record={rec({ id: 'b', dates: { listing: '2026-03-10' }, offer: { finalPrice: 10_000 } })} today="2026-12-15" />);
+    expect(screen.queryByTestId('price-year2')).toBeNull();
+  });
+});

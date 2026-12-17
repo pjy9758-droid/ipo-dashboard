@@ -182,12 +182,21 @@ describe('기간별 수익률', () => {
       P('b', '2025-03-10', { month1: 10_000, month3: 13_000, month6: 11_000, year1: 12_000 })]} today="2026-12-15" asOf="2026-12-15" />);
     const t = screen.getByTestId('horizons');
     // 첫날·기간별·현재를 한 표에
-    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['연도', '첫날', '1개월', '3개월', '6개월', '1년', '현재', '현재 공모가 하회', '같은 기간 지수', '지수 대비']);
+    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['연도', '첫날', '1개월', '3개월', '6개월', '1년', '2년', '3년', '현재', '현재 공모가 하회', '같은 기간 지수', '지수 대비']);
     expect(within(screen.getByTestId('after')).getAllByRole('table')).toHaveLength(1);
     const row = within(t).getByTestId('y-2025');
     expect(row.textContent).toContain('+10.0%');
     expect(row.textContent).toContain('+20.0%');
     expect(row.textContent).toContain('하회 1/2');
+  });
+  it('2년·3년 come from the KRX closes', () => {
+    const a = rec({ id: 'a', name: 'a', dates: { listing: '2023-03-10' }, offer: { finalPrice: 10_000 } });
+    render(<StatsBoard records={[a]} today="2026-12-15" asOf="2026-12-15"
+      long={{ now: { a: 1 }, byId: { a: { year2: { date: '2025-03-10', close: 15_000, shares: 1 }, year3: { date: '2026-03-10', close: 7_000, shares: 1 } } } }} />);
+    const row = within(screen.getByTestId('horizons')).getByTestId('y-2023');
+    expect(row.textContent).toContain('+50.0%');
+    expect(row.textContent).toContain('-30.0%');
+    expect(screen.getByTestId('after').textContent).not.toContain('아직 넣지 않았습니다');
   });
 });
 

@@ -1,6 +1,8 @@
 import type { IpoRecord } from '../../src/lib/types';
 import { addDays } from '../../src/lib/dates';
 import type { IndexData } from '../../src/lib/benchmark';
+import type { LongPoint, LongPrices } from '../../src/lib/yearly';
+export type { LongPoint, LongPrices };
 export type { IndexData };
 
 type IndexMarket = 'KOSPI' | 'KOSDAQ';
@@ -42,6 +44,79 @@ export async function updateIndex(records: IpoRecord[], prev: IndexData, today: 
     const [m, d] = k.split(' ') as [IndexMarket, string];
     const v = await get(m, d);
     if (v != null) out[m][d] = v;
+  }
+  return out;
+}
+
+export interface StockRow { close: number; shares: number }
+
+/** KRX 유가증권·코스닥 일별매매정보 응답: 단축코드 → 종가, 상장주식수. 휴장일은 빈 표 */
+export function parseStockRows(json: unknown): Map<string, StockRow> {
+  const rows = (json as { OutBlock_1?: { ISU_CD: string; TDD_CLSPRC: string; LIST_SHRS: string }[] }).OutBlock_1 ?? [];
+  const out = new Map<string, StockRow>();
+  for (const x of rows) {
+    const close = Number(x.TDD_CLSPRC?.replace(/,/g, '')), shares = Number(x.LIST_SHRS?.replace(/,/g, ''));
+    if (x.ISU_CD && close > 0 && shares > 0) out.set(x.ISU_CD, { close, shares });
+  }
+  return out;
+}
+
+const addMonthsIso = (d: string, n: number) => {
+  const [y, m, day] = d.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1 + n, 1));
+  const last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, '0')}-${String(Math.min(day, last)).padStart(2, '0')}`;
+};
+
+/**
+ * 일반 상장의 상장 2·3년 뒤 종가(그날이 휴장이면 앞 거래일)와 상장주식수, 최근 거래일 상장주식수를 채운다.
+ * 시장을 옮긴 회사는 다른 시장 표에서 찾는다. 이미 받은 날짜는 다시 받지 않고, 한 번에 limit 번까지만 부른다
+ */
+export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string) => string | undefined, prev: LongPrices, today: string,
+  fetchTable: (m: IndexMarket, date: string) => Promise<Map<string, StockRow>>, limit: number): Promise<LongPrices> {
+  const out: LongPrices = { latest: prev.latest, now: { ...prev.now }, byId: Object.fromEntries(Object.entries(prev.byId).map(([k, v]) => [k, { ...v }])) };
+  const memo = new Map<string, Map<string, StockRow>>();
+  let calls = 0;
+  const table = async (m: IndexMarket, d: string) => {
+    const k = `${m} ${d}`;
+    if (!memo.has(k)) { if (calls >= limit) return undefined; calls++; memo.set(k, await fetchTable(m, d)); }
+    return memo.get(k)!;
+  };
+  const other = (m: IndexMarket): IndexMarket => (m === 'KOSPI' ? 'KOSDAQ' : 'KOSPI');
+  const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today
+    && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && codeOf(r.id));
+  // 최근 거래일 상장주식수 (분할·무상증자 보정용)
+  if (out.latest !== today) {
+    for (let d = today, i = 0; i < 10; i++, d = addDays(d, -1)) {
+      const p = await table('KOSPI', d);
+      if (!p) break;
+      if (!p.size) continue;
+      const q = await table('KOSDAQ', d);
+      if (!q) break;
+      for (const r of gen) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) out.now[r.id] = x.shares; }
+      out.latest = d;
+      break;
+    }
+  }
+  const need: { r: IpoRecord; key: 'year2' | 'year3'; target: string }[] = [];
+  for (const r of gen) for (const [key, months] of [['year2', 24], ['year3', 36]] as const) {
+    const target = addMonthsIso(r.dates.listing!, months);
+    if (target <= today && !out.byId[r.id]?.[key]) need.push({ r, key, target });
+  }
+  need.sort((a, b) => a.target.localeCompare(b.target));
+  for (const { r, key, target } of need) {
+    const m = r.market as IndexMarket, code = codeOf(r.id)!;
+    let point: LongPoint | undefined, stopped = false;
+    for (let d = target, i = 0; i < 7; i++, d = addDays(d, -1)) {
+      const t = await table(m, d);
+      if (!t) { stopped = true; break; }
+      if (!t.size) continue;                      // 휴장
+      const hit = t.get(code) ?? (await table(other(m), d))?.get(code);
+      point = hit ? { date: d, ...hit } : { missing: true };
+      break;
+    }
+    if (stopped) break;
+    (out.byId[r.id] ??= {})[key] = point ?? { missing: true };
   }
   return out;
 }

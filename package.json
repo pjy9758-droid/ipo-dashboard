@@ -9,7 +9,8 @@
     "collect": "tsx collector/run.ts",
     "backfill": "tsx collector/backfill.ts",
     "index": "tsx collector/index-bench.ts",
-    "industry": "tsx collector/industry-codes.ts"
+    "industry": "tsx collector/industry-codes.ts",
+    "longprices": "tsx collector/long-prices.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

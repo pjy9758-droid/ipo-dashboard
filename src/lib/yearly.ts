@@ -96,21 +96,38 @@ export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: st
 }
 
 export type Horizon = 'month1' | 'month3' | 'month6' | 'year1';
-export const HORIZONS: { key: Horizon; label: string; months: number }[] = [
+export const HORIZONS: { key: Horizon | LongKey; label: string; months: number }[] = [
   { key: 'month1', label: '1개월', months: 1 }, { key: 'month3', label: '3개월', months: 3 },
   { key: 'month6', label: '6개월', months: 6 }, { key: 'year1', label: '1년', months: 12 },
+  { key: 'year2', label: '2년', months: 24 }, { key: 'year3', label: '3년', months: 36 },
 ];
-export interface HorizonRow { year: number; cells: { key: Horizon; avg: number | null; n: number; below: number }[] }
+export type LongKey = 'year2' | 'year3';
+export type LongPoint = { date: string; close: number; shares: number } | { missing: true };
+export interface LongPrices { latest?: string; now: Record<string, number>; byId: Record<string, { year2?: LongPoint; year3?: LongPoint }> }
+
+/**
+ * KRX 종가(수정 전)로 본 확정공모가 대비 수익률. 분할·무상증자가 있으면(수정 공모가 ≠ 확정공모가)
+ * 그날 상장주식수가 지금 주식수에 가까우면 이미 분할된 뒤로 보고 수정 공모가와, 아니면 확정공모가와 비교한다
+ */
+export function longReturn(r: IpoRecord, p: LongPoint | undefined, nowShares: number | undefined): number | undefined {
+  const fin = r.offer.finalPrice, adj = r.prices.adjOfferPrice;
+  if (!p || 'missing' in p || !fin) return undefined;
+  if (!adj || Math.abs(fin / adj - 1) < 0.01) return p.close / fin - 1;
+  if (!nowShares || !p.shares) return undefined;
+  const rr = Math.log(nowShares / p.shares), f = Math.log(fin / adj);
+  return p.close / (Math.abs(rr) <= Math.abs(rr - f) ? adj : fin) - 1;
+}
+export interface HorizonRow { year: number; cells: { key: Horizon | LongKey; avg: number | null; n: number; below: number }[] }
 
 /** 상장 연도별, 상장 후 1·3·6개월·1년 뒤 주가의 확정공모가(수정 공모가) 대비 평균 수익률. 일반 상장만, 그 기간이 지난 회사만 */
-export function horizonReturns(records: IpoRecord[], today: string): HorizonRow[] {
+export function horizonReturns(records: IpoRecord[], today: string, long?: LongPrices): HorizonRow[] {
   const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today);
   const years = [...new Set(gen.map(r => Number(r.dates.listing!.slice(0, 4))))].sort((a, b) => b - a);
   return years.map(year => {
     const inYear = gen.filter(r => r.dates.listing!.startsWith(String(year)));
     return { year, cells: HORIZONS.map(({ key, months }) => {
       const xs = inYear.filter(r => addMonths(r.dates.listing!, months) <= today)
-        .map(r => returnOf(r, r.prices[key])).filter((x): x is number => x != null && Number.isFinite(x));
+        .map(r => (key === 'year2' || key === 'year3' ? longReturn(r, long?.byId[r.id]?.[key], long?.now[r.id]) : returnOf(r, r.prices[key]))).filter((x): x is number => x != null && Number.isFinite(x));
       return { key, avg: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, n: xs.length, below: xs.filter(x => x < 0).length };
     }) };
   });

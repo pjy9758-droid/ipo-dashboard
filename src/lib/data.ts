@@ -36,3 +36,7 @@ export function loadIndustry(): Record<string, string> {
   return existsSync(join(process.cwd(), 'data', 'industry.json')) ? read('industry.json') : {};
 }
 
+/** KRX 종가로 본 상장 2·3년 뒤 주가 (data/long-prices.json). 아직 없으면 undefined */
+export function loadLongPrices(): import('./yearly').LongPrices | undefined {
+  return existsSync(join(process.cwd(), 'data', 'long-prices.json')) ? read('long-prices.json') : undefined;
+}

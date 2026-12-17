@@ -1,7 +1,9 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
-import { toKstDate } from '@/lib/dates';
+import { addMonths, toKstDate } from '@/lib/dates';
+import { longReturn, type LongPrices } from '@/lib/yearly';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText } from '@/lib/format';
 import { SiteNav } from './SiteNav';
@@ -30,7 +32,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -148,6 +150,11 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               {LATER.map(([k, label]) => (
                 <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} />
               ))}
+              {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
+                const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
+                return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
+                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({p.date})</small></> : DASH}</dd></Fragment>;
+              })}
               <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
               {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
                 <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}

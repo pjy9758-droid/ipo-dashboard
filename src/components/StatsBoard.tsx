@@ -4,7 +4,7 @@ import { sectorStats } from '@/lib/sector';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
-import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit } from '@/lib/yearly';
+import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -15,12 +15,12 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf, index, industry = {} }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string> }) {
+export function StatsBoard({ records: all, today, asOf, index, industry = {}, long }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; long?: LongPrices }) {
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
-  const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
+  const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
   const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
@@ -94,7 +94,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {} }: 
       <section className={s.sec}><QuarterPricing rows={records} today={today} /></section>
 
       <section className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~1년은 그 기간이 지난 회사만</small></h2>
+        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={s.table} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
@@ -115,7 +115,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {} }: 
           </tbody>
         </table>
         </div>
-        <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 2년·3년 뒤 수익률은 아직 넣지 않았습니다.</p>
+        <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
       </section>
 
       <SectorSection records={records} industry={industry} today={today} years={years.map(y => y.year)} />

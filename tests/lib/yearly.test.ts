@@ -135,9 +135,9 @@ describe('horizonReturns', () => {
     const rows = horizonReturns(rs, '2026-12-15');
     const y25 = rows.find(r => r.year === 2025)!;
     expect(y25.cells.map(c => [c.key, c.avg && Math.round(c.avg * 1000) / 1000, c.n, c.below])).toEqual([
-      ['month1', 0.1, 2, 0], ['month3', 0.2, 2, 0], ['month6', 0, 2, 1], ['year1', 0, 2, 1]]);
+      ['month1', 0.1, 2, 0], ['month3', 0.2, 2, 0], ['month6', 0, 2, 1], ['year1', 0, 2, 1], ['year2', null, 0, 0], ['year3', null, 0, 0]]);
     const y26 = rows.find(r => r.year === 2026)!;
-    expect(y26.cells.map(c => c.n)).toEqual([1, 0, 0, 0]);   // 3개월이 아직 안 지남
+    expect(y26.cells.map(c => c.n)).toEqual([1, 0, 0, 0, 0, 0]);   // 3개월이 아직 안 지남
   });
 });
 
@@ -149,5 +149,38 @@ describe('스팩합병 상장은 상장 건수에 포함', () => {
     expect(y.general).toBe(1);
     expect(y.medianInst).toBe(500);
     expect(cumulativeListings(rs, 2026)[11]).toBe(2);
+  });
+});
+
+import { longReturn } from '@/lib/yearly';
+
+describe('2·3년 수익률 (KRX 종가, 분할·무상증자 보정)', () => {
+  const R = (adj?: number) => L('x', '2022-01-10', { offer: { finalPrice: 10_000 }, prices: adj ? { adjOfferPrice: adj } : {} });
+  it('no share event: compares with the final offer price', () => {
+    expect(longReturn(R(), { date: '2024-01-10', close: 15_000, shares: 100 }, 100)).toBeCloseTo(0.5);
+  });
+  it('split before the 2-year date (shares at that date already grew): compares with the adjusted offer price', () => {
+    // 1:5 분할 → 수정 공모가 2,000원. 2년 뒤 주식수가 이미 지금과 같음
+    expect(longReturn(R(2_000), { date: '2024-01-10', close: 3_000, shares: 500 }, 500)).toBeCloseTo(0.5);
+  });
+  it('split after the 2-year date (shares grew later): compares with the final offer price', () => {
+    expect(longReturn(R(2_000), { date: '2024-01-10', close: 15_000, shares: 100 }, 500)).toBeCloseTo(0.5);
+  });
+  it('a share event without share counts, or no price, gives nothing', () => {
+    expect(longReturn(R(2_000), { date: '2024-01-10', close: 3_000, shares: 500 }, undefined)).toBeUndefined();
+    expect(longReturn(R(), { missing: true }, 100)).toBeUndefined();
+    expect(longReturn(R(), undefined, 100)).toBeUndefined();
+  });
+
+  it('horizonReturns adds 2년 and 3년 columns from the KRX closes, only for companies past that date', () => {
+    const rs = [L('a', '2023-03-10', { offer: { finalPrice: 10_000 } }), L('b', '2024-06-03', { offer: { finalPrice: 10_000 } })];
+    const long = { now: { a: 1, b: 1 }, byId: {
+      a: { year2: { date: '2025-03-10', close: 12_000, shares: 1 }, year3: { date: '2026-03-10', close: 7_000, shares: 1 } },
+      b: { year2: { date: '2026-06-03', close: 9_000, shares: 1 } } } };
+    const rows = horizonReturns(rs, '2026-12-15', long);
+    const cell = (y: number, k: string) => rows.find(r => r.year === y)!.cells.find(c => c.key === k)!;
+    expect([cell(2023, 'year2').avg, cell(2023, 'year2').n]).toEqual([expect.closeTo(0.2), 1]);
+    expect([cell(2023, 'year3').avg, cell(2023, 'year3').below]).toEqual([expect.closeTo(-0.3), 1]);
+    expect([cell(2024, 'year2').avg, cell(2024, 'year3').n]).toEqual([expect.closeTo(-0.1), 0]);
   });
 });
