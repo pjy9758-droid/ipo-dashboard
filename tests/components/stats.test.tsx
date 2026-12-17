@@ -233,3 +233,14 @@ describe('지수 대비 성과', () => {
     expect(row.querySelector('[data-col="excess"]')!.textContent).toBe('+10.0%p');
   });
 });
+
+describe('섹터별 통계', () => {
+  it('lists sectors with counts and lets you pick a year', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} industry={{ a: '26111', b: '21210', c: '21100' }} />);
+    const sec = screen.getByTestId('sectors');
+    const rows = within(sec).getAllByTestId('sector-row').map(r => r.textContent);
+    expect(rows[0]).toContain('바이오·헬스케어'); expect(rows[0]).toContain('2곳');
+    fireEvent.change(within(sec).getByLabelText('섹터 통계 연도'), { target: { value: '2025' } });
+    expect(within(sec).getAllByTestId('sector-row').map(r => r.textContent!.slice(0, 8))).toEqual([expect.stringContaining('바이오')]);
+  });
+});

@@ -70,3 +70,12 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 금액·분기 이름은 한 줄로 */
 .bars .amt, .cardVals span, .cardVals b, .pBtn b { white-space: nowrap; }
 .scope { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-radius: 8px; background: var(--g100); color: var(--g700); font-size: 13px; font-weight: 600; }
+/* 섹터별 상장 */
+.clickRow { cursor: pointer; }
+.clickRow:hover td { background: var(--g50); }
+.sectorBar { display: block; height: 10px; border-radius: 3px; background: var(--accent); min-width: 2px; }
+.sectorList { background: var(--g50); padding: 12px 16px !important; line-height: 2; }
+.sectorList a { display: inline-block; margin-right: 14px; color: var(--g900); text-decoration: none; font-weight: 600; white-space: nowrap; }
+.sectorList a:hover { color: var(--accent); }
+.sectorList a small { margin-left: 4px; color: var(--g500); font-weight: 500; }
+.pickRow { margin: 4px 0 12px; } .pickRow .sel { margin-left: 0; }

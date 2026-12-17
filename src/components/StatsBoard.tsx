@@ -1,5 +1,6 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
+import { sectorStats } from '@/lib/sector';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
@@ -14,7 +15,7 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf, index }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData }) {
+export function StatsBoard({ records: all, today, asOf, index, industry = {} }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string> }) {
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
@@ -117,6 +118,8 @@ export function StatsBoard({ records: all, today, asOf, index }: { records: IpoR
         <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 2년·3년 뒤 수익률은 아직 넣지 않았습니다.</p>
       </section>
 
+      <SectorSection records={records} industry={industry} today={today} years={years.map(y => y.year)} />
+
       <section className={s.sec} data-testid="review">
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
@@ -148,3 +151,47 @@ export function StatsBoard({ records: all, today, asOf, index }: { records: IpoR
     </main>
   );
 }
+
+/** 섹터별 상장 (DART 기업개황의 표준산업분류 코드를 섹터로 묶음). 줄을 누르면 회사 목록 */
+function SectorSection({ records, industry, today, years }: { records: IpoRecord[]; industry: Record<string, string>; today: string; years: number[] }) {
+  const [year, setYear] = useState<number | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const rows = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
+  const max = Math.max(1, ...rows.map(r => r.count));
+  return (
+    <section className={s.sec} data-testid="sectors">
+      <h2>섹터별 상장 <small>표준산업분류(DART 기업개황)를 섹터로 묶음 · 줄을 누르면 회사 목록</small></h2>
+      <div className={s.pickRow}>
+        <select aria-label="섹터 통계 연도" className={s.sel} value={year ?? 'all'} onChange={e => { setYear(e.target.value === 'all' ? null : Number(e.target.value)); setOpen(null); }}>
+          <option value="all">{years.at(-1)}년 이후 전체</option>
+          {years.map(y => <option key={y} value={y}>{y}년</option>)}
+        </select>
+      </div>
+      <div className={s.scroll}>
+        <table className={s.table}>
+          <thead><tr><th>섹터</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 가운데</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
+          <tbody>
+            {rows.map(r => (
+              <Fragment key={r.sector}>
+                <tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.sector ? null : r.sector)} aria-expanded={open === r.sector}>
+                  <td><b>{r.sector}</b></td>
+                  <td className={s.r}>{r.count}곳</td>
+                  <td className={s.wideCol}><span className={s.sectorBar} style={{ width: `${(r.count / max) * 100}%` }} /></td>
+                  <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
+                  <td className={s.r}>{fmtComp(r.medianInst)}</td>
+                  <td className={s.r}>{signed(r.avgFirstDay)}</td>
+                  <td className={s.r}>{signed(r.avgCurrent)}</td>
+                </tr>
+                {open === r.sector && <tr><td colSpan={7} className={s.sectorList}>
+                  {r.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}<small>{c.dates.listing!.slice(2, 7).replace('-', '.')}</small></Link>)}
+                </td></tr>}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={s.secNote}>섹터 묶음은 이 사이트 기준입니다 (예: 자연과학·공학 연구개발업은 바이오·헬스케어, 반도체 제조용 기계는 반도체). 미분류는 DART 업종 코드를 아직 받지 못한 회사입니다. 수요예측·수익률은 일반 상장만.</p>
+    </section>
+  );
+}
+

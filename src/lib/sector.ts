@@ -1,3 +1,7 @@
+import type { IpoRecord } from './types';
+import { returnOf } from './format';
+import { medianInstitutionalCompetition } from './stats';
+
 /** 한국표준산업분류(KSIC) 코드를 IPO 통계용 섹터로 묶는다. 앞자리가 가장 길게 맞는 규칙을 쓴다 */
 export const SECTORS = ['바이오·헬스케어', '반도체', '2차전지', '전자·전기장비', 'IT·소프트웨어', '기계·운송장비',
   '화학·소재', '소비재·유통', '콘텐츠·미디어', '금융', '기타'] as const;
@@ -26,4 +30,36 @@ const SORTED = [...RULES].sort((a, b) => b[0].length - a[0].length);
 export function sectorOf(code?: string): Sector | undefined {
   if (!code) return undefined;
   return SORTED.find(([p]) => code.startsWith(p))?.[1] ?? '기타';
+}
+
+
+export interface SectorRow {
+  sector: Sector | '미분류'; count: number; amount: number;
+  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null;
+  companies: IpoRecord[];
+}
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const fin = (x: number | undefined): x is number => x != null && Number.isFinite(x);
+
+/** 섹터별 상장 통계 (일반·스팩합병 상장, 오늘까지 상장). year 가 있으면 그해 상장만. 수요예측·수익률은 일반 상장만 */
+export function sectorStats(records: IpoRecord[], codes: Record<string, string>, year: number | null, today: string): SectorRow[] {
+  const listed = records.filter(r => (r.listingType === 'general' || r.listingType === 'spac_merger') && r.dates.listing
+    && r.dates.listing <= today && (year === null || r.dates.listing.startsWith(String(year))));
+  const groups = new Map<SectorRow['sector'], IpoRecord[]>();
+  for (const r of listed) {
+    const s = sectorOf(codes[r.id]) ?? '미분류';
+    groups.set(s, [...(groups.get(s) ?? []), r]);
+  }
+  const order = (s: SectorRow['sector']) => (s === '미분류' ? 99 : SECTORS.indexOf(s));
+  return [...groups].map(([sector, rs]) => {
+    const gen = rs.filter(r => r.listingType === 'general');
+    return {
+      sector, count: rs.length, amount: rs.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0),
+      medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
+      avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
+      avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
+      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)),
+    };
+  }).sort((a, b) => (a.sector === '미분류' ? 1 : 0) - (b.sector === '미분류' ? 1 : 0) || b.count - a.count || order(a.sector) - order(b.sector));
 }

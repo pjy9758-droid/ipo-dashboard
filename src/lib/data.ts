@@ -31,3 +31,8 @@ export function loadIndex(): import('./benchmark').IndexData | undefined {
   return existsSync(join(process.cwd(), 'data', 'index.json')) ? read('index.json') : undefined;
 }
 
+/** 회사 id → 표준산업분류 코드 (섹터별 통계). 아직 없으면 빈 값 */
+export function loadIndustry(): Record<string, string> {
+  return existsSync(join(process.cwd(), 'data', 'industry.json')) ? read('industry.json') : {};
+}
+
