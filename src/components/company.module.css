@@ -64,3 +64,5 @@
 .timeline b { white-space: nowrap; letter-spacing: -.02em; }
 .dl dd b, .dl dd span { white-space: nowrap; }
 @media (max-width: 960px) { .timeline { grid-template-columns: repeat(2, 1fr); } .timeline b { font-size: 14px; } }
+.postponedNote { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: #fff4e5; color: #6b3a00; font-size: 14px; }
+.postponedNote b { color: #b85c00; margin-right: 8px; }

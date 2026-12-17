@@ -280,3 +280,5 @@
 .wGrid li:first-child { border-top: 0; }
 /* 제목 조각("공모 대기 14곳")이 중간에서 갈리지 않게 */
 .hero h1 span, .hero h1 em { white-space: nowrap; }
+/* 정정신고서로 일정을 미룬 회사 */
+.postponed { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: #fff4e5; color: #b85c00; font-style: normal; font-size: 11.5px; font-weight: 700; white-space: nowrap; vertical-align: 1px; }

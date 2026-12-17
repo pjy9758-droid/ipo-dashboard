@@ -247,3 +247,20 @@ describe('정정 문서 (정정 전·후 표가 앞에 있음)', () => {
     expect(correctedBody(plainDoc)).toBe(plainDoc);
   });
 });
+
+import { parsePostponement } from '../../collector/sources/dart';
+
+describe('일정 연기 (정정표의 정정 전 일정이 더 이름)', () => {
+  const doc = '<P>정정 전 희망공모가액인 18,000원 ~ 20,000원 수요예측 일시 2026년 12월 08일(화) ~ 2026년 12월 14일(월) 청약기일 납입기일 2026년 12월 17일(목) ~ 2026년 12월 18일(금)</P>'
+    + '<P>정정 후 희망공모가액인 15,000원 ~ 18,000원 수요예측 일시 2027년 01월 15일(금) ~ 2027년 01월 21일(목) 청약기일 납입기일 2027년 01월 26일(화) ~ 2027년 01월 27일(수)</P>'
+    + '<P>【 대표이사 등의 확인 】</P><P>희망공모가액인 15,000원 ~ 18,000원 중 최저가액</P>'
+    + '<P>수요예측 일시 2027년 01월 15일(금) ~ 2027년 01월 21일(목)</P><P>청약기일 납입기일 2027년 01월 26일(화) ~ 2027년 01월 27일(수)</P>';
+  it('returns the earlier schedule and band', () => {
+    expect(parsePostponement(doc)).toEqual({ demandForecastStart: '2026-12-08', subscriptionStart: '2026-12-17', priceBandLow: 18000, priceBandHigh: 20000 });
+  });
+  it('no correction table, or the schedule did not move later → nothing', () => {
+    expect(parsePostponement('<P>수요예측 일시 2027년 01월 15일 ~ 2027년 01월 21일</P><P>【 대표이사 등의 확인 】</P>')).toBeUndefined();
+    const sameDates = doc.replace('2026년 12월 08일(화) ~ 2026년 12월 14일(월)', '2027년 01월 15일(금) ~ 2027년 01월 21일(목)');
+    expect(parsePostponement(sameDates)).toBeUndefined();
+  });
+});

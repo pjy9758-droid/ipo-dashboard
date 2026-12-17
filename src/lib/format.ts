@@ -75,3 +75,16 @@ export function valuationText(v?: import('./types').Valuation, finalPrice?: numb
       disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(' · '),
   };
 }
+
+/** 일정 연기 설명: '수요예측 12.8 → 1.15 · 청약 12.17 → 1.26 · 희망공모가 18,000~20,000원 → 15,000~18,000원' */
+export function postponedText(r: IpoRecord): string | undefined {
+  const p = r.postponed; if (!p) return undefined;
+  const md = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}` : undefined);
+  const parts: string[] = [];
+  if (p.demandForecastStart && r.dates.demandForecastStart) parts.push(`수요예측 ${md(p.demandForecastStart)} → ${md(r.dates.demandForecastStart)}`);
+  if (p.subscriptionStart && r.dates.subscriptionStart) parts.push(`청약 ${md(p.subscriptionStart)} → ${md(r.dates.subscriptionStart)}`);
+  if (p.priceBandLow && p.priceBandHigh && r.offer.priceBandLow && r.offer.priceBandHigh)
+    parts.push(`희망공모가 ${n0.format(p.priceBandLow)}~${n0.format(p.priceBandHigh)}원 → ${n0.format(r.offer.priceBandLow)}~${n0.format(r.offer.priceBandHigh)}원`);
+  return parts.join(' · ');
+}
+

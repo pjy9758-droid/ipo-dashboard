@@ -79,6 +79,27 @@ export function parseDemandDates(text: string): { start?: string; end?: string }
   return { start: a, end: b };
 }
 
+const subscriptionStartOf = (text: string) => {
+  const m = /청약기일[^0-9]{0,80}?(\d{4}년\s*\d{1,2}월\s*\d{1,2}일|\d{4}\.\d{1,2}\.\d{1,2})/.exec(text);
+  if (!m) return undefined;
+  const d = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(m[1])!;
+  return `${d[1]}-${d[2].padStart(2, '0')}-${d[3].padStart(2, '0')}`;
+};
+
+/** 정정 문서의 정정표에서 바뀌기 전 일정이 지금 본문보다 이르면 일정 연기로 보고, 바뀌기 전 수요예측·청약 시작일과 밴드를 돌려준다 */
+export function parsePostponement(doc: string): import('../../src/lib/types').Postponed | undefined {
+  const body = correctedBody(doc);
+  if (body === doc) return undefined;
+  const text = (x: string) => x.replace(/<[^>]+>/g, ' ');
+  const head = text(doc.slice(0, doc.length - body.length)), now = text(body);
+  const before = parseDemandDates(head).start, after = parseDemandDates(now).start;
+  if (!before || !after || before >= after) return undefined;
+  const oldBand = parsePriceBand(head), newBand = parsePriceBand(now);
+  const out = { demandForecastStart: before, subscriptionStart: subscriptionStartOf(head),
+    ...(oldBand.low && (oldBand.low !== newBand.low || oldBand.high !== newBand.high) ? { priceBandLow: oldBand.low, priceBandHigh: oldBand.high } : {}) };
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined)) as import('../../src/lib/types').Postponed;
+}
+
 export function parsePriceBand(text: string): { low?: number; high?: number } {
   const m = /(?:희망공모가액|공모희망가액)\s*(?:인|은|:)?\s*([\d,]+)\s*원\s*~\s*([\d,]+)\s*원/.exec(text);
   return m ? { low: parseNumber(m[1]), high: parseNumber(m[2]) } : {};
@@ -254,7 +275,7 @@ import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 13;   // 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
+const DETAIL_V = 14;   // 14: 일정 연기(정정 전 일정·밴드), 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
@@ -330,6 +351,8 @@ export async function fetchDartData(from: string, to: string, key: string,
       const bandText = bandDoc ? bandDoc.replace(/<[^>]+>/g, ' ') : '';
       const band = bandDoc ? parsePriceBand(bandText) : {};
       const demand = parseDemandDates(bandText);
+      // 일정 연기는 그 뒤 정정 문서에서는 안 보일 수 있어, 앞서 읽은 값을 이어 쓴다
+      const postponed = (rawDoc && parsePostponement(rawDoc)) || prev.dart.find(o => o.rceptNo === g.initial!.rceptNo)?.postponed;
       const terms = bandDoc ? parseOfferingTerms(bandDoc) : {};
       // 요약재무정보는 제2부(회사에 관한 사항)에 있다. 발행조건확정 문서에는 없으므로 최근 투자설명서(없으면 최초 신고서)를 읽는다
       let statements = bandDoc ? parseSummaryFinancials(bandDoc, { interim: true }) : undefined;
@@ -342,6 +365,7 @@ export async function fetchDartData(from: string, to: string, key: string,
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
         ...(demand.start ? { demandForecastStart: demand.start, demandForecastEnd: demand.end } : {}),
+        ...(postponed ? { postponed } : {}),
         ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
       if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc) });
     }

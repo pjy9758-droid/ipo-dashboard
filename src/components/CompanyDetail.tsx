@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
 import { toKstDate } from '@/lib/dates';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 import { MarketTag } from './MarketTag';
@@ -61,6 +61,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [] }:
           <p><MarketTag market={r.market} /> {sub}</p>
         </header>
 
+        {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸 · {postponedText(r)}</p>}
         <section className={s.timeline}>
           {steps.map(x => (
             <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && ORDER.indexOf(x.stage) === ORDER.indexOf(st === 'listing_scheduled' ? 'listed' : st) ? s.cur : ''}`}>

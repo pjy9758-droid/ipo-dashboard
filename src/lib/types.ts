@@ -31,6 +31,8 @@ export interface IpoRecord {
   track?: ListingTrack;
   /** 증권신고서를 낸 뒤 공모를 철회함 (DART 철회신고서) */
   offerWithdrawn?: boolean;
+  /** 정정신고서로 일정을 미룬 경우 바뀌기 전 일정·밴드 */
+  postponed?: Postponed;
   offer: {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];
@@ -89,3 +91,5 @@ export interface PressRelease { org: '금융위' | '금감원'; title: string; u
 
 /** 증권신고서 '공모가 산정 요약표'. 할인율은 % (작은 값, 큰 값) */
 export interface Valuation { model: string; basis?: string; multiple?: number; perShare?: number; discount?: [number, number] }
+
+export interface Postponed { demandForecastStart?: string; subscriptionStart?: string; priceBandLow?: number; priceBandHigh?: number }

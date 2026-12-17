@@ -163,3 +163,12 @@ describe('정정신고서로 일정이 바뀐 공모', () => {
     expect(r.dates.listing).toBe('2026-12-29');
   });
 });
+
+describe('일정 연기 표시', () => {
+  it('keeps the earlier schedule on the record', () => {
+    const postponed = { demandForecastStart: '2026-12-08', subscriptionStart: '2026-12-17', priceBandLow: 18000, priceBandHigh: 20000 };
+    const dart: DartOffering = { corpCode: '1', name: '가나다', rceptNo: '20261120000001', registrationFiled: '2026-11-20', underwriters: [], postponed };
+    const r = mergeSources({ ...empty, preReviews: [pr('가나다', '2026-07-01', 'approved')], offerings: [off('가나다', '2026-11-20')], dart: [dart] }).records[0];
+    expect(r.postponed).toEqual(postponed);
+  });
+});

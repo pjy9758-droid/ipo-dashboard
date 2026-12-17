@@ -133,3 +133,19 @@ describe('DART 공시', () => {
     expect(screen.queryByTestId('disclosures')).toBeNull();
   });
 });
+
+describe('일정 연기 안내', () => {
+  it('shows the earlier and new schedule and band', () => {
+    const p = rec({ id: 'pgt', name: '연기사', reviewOutcome: 'approved',
+      dates: { registrationFiled: '2026-11-20', demandForecastStart: '2027-01-15', subscriptionStart: '2027-01-26', subscriptionEnd: '2027-01-27' },
+      offer: { priceBandLow: 15000, priceBandHigh: 18000 },
+      postponed: { demandForecastStart: '2026-12-08', subscriptionStart: '2026-12-17', priceBandLow: 18000, priceBandHigh: 20000 } });
+    render(<CompanyDetail record={p} today="2026-12-17" />);
+    const n = screen.getByTestId('postponed-note').textContent!;
+    expect(n).toContain('일정 연기');
+    expect(n).toContain('수요예측 12.8 → 1.15');
+    expect(n).toContain('청약 12.17 → 1.26');
+    expect(n).toContain('희망공모가 18,000~20,000원 → 15,000~18,000원');
+  });
+});
+

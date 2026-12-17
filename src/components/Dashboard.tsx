@@ -10,7 +10,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
 import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
 const approvalExpiry = (d: string) => addMonths(d, 6);
@@ -303,7 +303,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} />}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
-                  {STAGE_LABEL[st]}{tab === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
+                  {STAGE_LABEL[st]}{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{tab === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>
                     : when && <small>{when.trim()}</small>}</span>
               </Link>

@@ -465,3 +465,16 @@ describe('재상장 유형', () => {
   });
 });
 
+describe('일정 연기 표시', () => {
+  const p = rec({ id: 'pgt', name: '연기사', reviewOutcome: 'approved',
+    dates: { preReviewFiled: '2026-02-27', reviewResult: '2026-11-19', registrationFiled: '2026-11-20', demandForecastStart: '2027-01-15', demandForecastEnd: '2027-01-21', subscriptionStart: '2027-01-26', subscriptionEnd: '2027-01-27' },
+    offer: { priceBandLow: 15000, priceBandHigh: 18000, underwriters: ['한국투자증권'] },
+    postponed: { demandForecastStart: '2026-12-08', subscriptionStart: '2026-12-17', priceBandLow: 18000, priceBandHigh: 20000 } });
+  it('the 공모 진행 row says 일정 연기', () => {
+    render(<Dashboard records={[p]} meta={okMeta} today={TODAY} />);
+    const row = within(screen.getByTestId('company-list')).getByText('연기사').closest('li')!;
+    expect(within(row).getByTestId('postponed').textContent).toBe('일정 연기');
+    expect(within(row).getByTestId('postponed').getAttribute('title')).toContain('청약 12.17 → 1.26');
+  });
+});
+

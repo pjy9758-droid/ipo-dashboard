@@ -96,6 +96,7 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
       if (d.demandForecastStart) Object.assign(r.dates, { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd });
       delete r.dates.listing;
     }
+    if (d.postponed && !d.withdrawn) r.postponed = d.postponed;
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;
     if (d.track) r.track = d.track;

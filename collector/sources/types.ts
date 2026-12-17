@@ -45,6 +45,7 @@ export interface DartOffering {
   track?: import('../../src/lib/types').ListingTrack;
   valuation?: import('../../src/lib/types').Valuation;
   docMissing?: boolean;
+  postponed?: import('../../src/lib/types').Postponed;
   withdrawn?: boolean;            // 철회신고서를 냄          // 원문을 못 받음: 다음 수집 때 다시 받는다
 }
 
