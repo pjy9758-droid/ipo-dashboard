@@ -66,3 +66,13 @@
 @media (max-width: 960px) { .timeline { grid-template-columns: repeat(2, 1fr); } .timeline b { font-size: 14px; } }
 .postponedNote { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: #fff4e5; color: #6b3a00; font-size: 14px; }
 .postponedNote b { color: #b85c00; margin-right: 8px; }
+
+/* 핵심 숫자: 타임라인 바로 아래 한 줄 */
+.keyfacts { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 32px; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.keyfacts > div { padding: 18px 0 18px 20px; }
+.keyfacts > div:first-child { padding-left: 0; }
+.keyfacts > div + div { border-left: 1px solid var(--g100); }
+.keyfacts dt { font-size: 13.5px; color: var(--g600); font-weight: 500; }
+.keyfacts dd { margin-top: 6px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.keyfacts dd small { font-size: 15px; font-weight: 600; color: var(--g700); }
+@media (max-width: 960px) { .keyfacts { grid-template-columns: 1fr 1fr; } .keyfacts > div { padding-left: 0; border-left: 0 !important; } .keyfacts dd { font-size: 20px; } }
