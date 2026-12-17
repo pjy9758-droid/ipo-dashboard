@@ -13,7 +13,9 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+export function StatsBoard({ records: all, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+  // 통계는 일반 상장만 (스팩·리츠·이전상장·스팩합병·재상장 제외)
+  const records = useMemo(() => all.filter(r => r.listingType === 'general'), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
   const horizons = useMemo(() => horizonReturns(records, today), [records, today]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
@@ -28,13 +30,14 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       <header className={s.head}>
         <h1>통계</h1>
         <p className={s.sub}>{first}~{last}년 상장·수요예측·상장 후 주가·예비심사 · 기준 {asOf}</p>
+        <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외 · 모든 통계는 일반 상장 기준 (스팩합병·재상장도 제외)</p>
       </header>
       <PcNote />
 
       <YearCompare records={records} years={years} today={today} />
 
       <section className={s.sec} data-testid="listed">
-        <h2>연도별 상장 <small>스팩·리츠·이전상장 제외, 오늘까지 상장한 회사</small></h2>
+        <h2>연도별 상장 <small>오늘까지 상장한 회사</small></h2>
         <StackLegend items={[{ label: '코스피', tone: 'strong' }, { label: '코스닥', tone: 'mid' }, { label: '코넥스 등', tone: 'light' }]} />
         <ul className={s.bars}>
           {years.map(y => (
@@ -52,7 +55,7 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       </section>
 
       <section className={s.sec} data-testid="pricing">
-        <h2>수요예측 성과 <small>일반 상장 기준, 희망공모가 범위 안 확정공모가 위치</small></h2>
+        <h2>수요예측 성과 <small>희망공모가 범위 안 확정공모가 위치</small></h2>
         <div className={s.filter} role="group" aria-label="기간 단위">
           {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
             <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>
@@ -88,7 +91,7 @@ export function StatsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       <section className={s.sec}><QuarterPricing rows={records} today={today} /></section>
 
       <section className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>일반 상장 기준, 확정공모가 대비 평균 수익률 · 1개월~1년은 그 기간이 지난 회사만</small></h2>
+        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~1년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={s.table} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th></tr></thead>

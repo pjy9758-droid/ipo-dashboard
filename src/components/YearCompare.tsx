@@ -66,7 +66,7 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
   );
   return (
     <section className={s.sec} data-testid="compare">
-      <h2>연도 비교 <small>수요예측·수익률은 일반 상장 기준, 상장 건수·공모금액은 전체, 심사 지표는 청구 연도 기준</small></h2>
+      <h2>연도 비교 <small>심사 지표는 청구 연도 기준</small></h2>
       <div className={s.cmpPick}>{pick('기준 연도', a, setA)}<span>→</span>{pick('비교 연도', b, setB)}
         <span className={s.seg} role="group" aria-label="비교 기간">
           <button type="button" aria-pressed={same} className={same ? s.on : ''} onClick={() => setSame(true)}>같은 시점 (1.1~{md})</button>

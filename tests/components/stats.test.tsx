@@ -198,3 +198,17 @@ describe('연도별 상장 → 상장 리스트', () => {
     expect(a.getAttribute('href')).toMatch(/^\/listings\/?\?year=2026&type=general$/);
   });
 });
+
+describe('통계 전체 스팩·리츠·이전상장 제외', () => {
+  it('says so at the top and leaves them out of every count, 예비심사 included', () => {
+    const more = [...rs,
+      rec({ id: 'sp', listingType: 'spac', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-04-01', listing: '2026-05-01' }, reviewOutcome: 'approved' }),
+      rec({ id: 'rt', listingType: 'reit', dates: { preReviewFiled: '2026-03-02' } }),
+      rec({ id: 'tr', listingType: 'transfer', dates: { preReviewFiled: '2026-03-03', listing: '2026-06-01' } })];
+    render(<StatsBoard records={more} today={T} asOf={T} />);
+    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩·리츠·이전상장 제외');
+    const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
+    expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
+    expect(within(screen.getAllByTestId('y-2026')[0]).getByText('2곳')).toBeTruthy();
+  });
+});
