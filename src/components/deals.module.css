@@ -8,10 +8,12 @@
 .tr { display: block; white-space: pre-line; font-size: 12px; color: var(--g500); font-weight: 500; margin-top: 2px; }
 .table td.ind, td.ind { white-space: normal; min-width: 150px; max-width: 220px; line-height: 1.35; color: var(--g600) !important; }
 .focus td { background: #fcecee; }
-@media (max-width: 1240px) { .two { grid-template-columns: 1fr; } .six { grid-template-columns: repeat(3, 1fr); } .six > div:nth-child(4) { padding-left: 0; border-left: 0; } }
+@media (max-width: 1240px) { .two { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(3, 1fr); } .six > div:nth-child(4) { padding-left: 0; border-left: 0; } }
 @media (max-width: 960px) { .six { grid-template-columns: repeat(2, 1fr); } .six > div:nth-child(odd) { padding-left: 0; border-left: 0; } .six > div:nth-child(4) { padding-left: 24px; border-left: 1px solid var(--g100); } }
 
 /* 회사명·업종·제품 검색: 눈에 띄게 */
 .qbox { width: 280px; background: var(--accent-weak); border: 1.5px solid var(--accent); color: var(--g900); font-weight: 600; }
 .qbox::placeholder { color: var(--accent); font-weight: 600; opacity: 1; }
 .qbox:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(200, 40, 62, .18); background: #fff; }
+.two > * { min-width: 0; }
+@media (max-width: 600px) { .two > * { overflow-x: auto; } .h2 small { display: block; margin: 4px 0 0; } }

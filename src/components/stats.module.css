@@ -112,3 +112,5 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .rankCell { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
 .rankCell span { white-space: nowrap; }
 .mine { color: #c8283e; font-weight: 700; }
+
+@media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }

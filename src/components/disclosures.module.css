@@ -12,9 +12,9 @@
 .list { list-style: none; border-top: 1px solid var(--g200); }
 .list li { display: grid; grid-template-columns: 96px 180px minmax(0, 1fr) 96px; gap: 16px; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--g100); font-size: 15px; }
 .list time { color: var(--g500); font-variant-numeric: tabular-nums; font-size: 14px; }
-.co { color: var(--g900); font-weight: 600; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co { color: var(--g900); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
 .co:hover, .title:hover { text-decoration: underline; }
-.title { color: var(--g800); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.title { color: var(--g800); text-decoration: none; overflow-wrap: anywhere; line-height: 1.45; }
 .kind { justify-self: end; font-size: 12.5px; font-weight: 600; color: var(--g600); background: var(--g100); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
 .empty { padding: 28px 0; color: var(--g600); }
 .empty a { color: var(--accent); font-weight: 600; }
