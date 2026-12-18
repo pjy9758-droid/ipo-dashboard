@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
@@ -515,5 +516,23 @@ describe('IPO 뉴스 더보기', () => {
   it('marks policy and big-IPO stories with a small tag', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={many} />);
     expect(screen.getByTestId('news').querySelector('li [data-testid="news-tag"]')!.textContent).toBe('정책');
+  });
+});
+
+describe('휴대폰 목록 한 칸', () => {
+  it('each row carries a phone-only summary for its tab', () => {
+    const r = rec({ id: 'mk', name: '모바일사', dates: { preReviewFiled: '2026-10-02' } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
+    const key = listRow('모바일사').querySelector('[data-testid="m-key"]')!;
+    expect(key.textContent).toContain('청구 10.2');
+    expect(key.textContent).toMatch(/\d+일째/);
+  });
+  it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    const phone = css.slice(css.indexOf('/* 휴대폰 목록'));
+    expect(phone).toMatch(/\.mKey \{ display: (block|flex)/);
+    expect(phone).toMatch(/\.list \.col, \.list \.pill, \.list \.rank/);
+    expect(phone).toMatch(/\.nm b \{[^}]*white-space: normal/);
   });
 });
