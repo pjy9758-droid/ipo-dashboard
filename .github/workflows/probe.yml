@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw DART filing (더핑크퐁컴퍼니 final terms)
+      - name: Raw DART filings (issuance reports, 1% acquisition wording)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20251105000307"
+          PROBE_RAW: "20260303002175 20260310002388 20260316001249 20260319000561 20260324000387"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
