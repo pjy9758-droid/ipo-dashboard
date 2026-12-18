@@ -12,7 +12,8 @@
     "industry": "tsx collector/industry-codes.ts",
     "longprices": "tsx collector/long-prices.ts",
     "themes": "tsx collector/themes.ts",
-    "dhistory": "tsx collector/disclosure-history.ts"
+    "dhistory": "tsx collector/disclosure-history.ts",
+    "admin": "tsx collector/admin-pack.ts"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

@@ -1,0 +1,40 @@
+.wrap { max-width: 1100px; margin: 0 auto; padding: 56px 32px 120px; }
+.wrap h1 { font-size: 28px; font-weight: 800; margin: 0 0 24px; }
+.wrap h1 small, .sec h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.lock { max-width: 360px; margin: 10vh auto 0; display: flex; flex-direction: column; gap: 10px; }
+.lock label { font-size: 13px; color: var(--g600); }
+.lock input { height: 44px; padding: 0 14px; border: 1px solid var(--g200); border-radius: 10px; font-size: 16px; }
+.lock input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+.lock button { height: 44px; border: 0; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+.lock button:disabled { opacity: .5; cursor: default; }
+.err { color: #d22; font-size: 14px; margin: 4px 0 0; }
+.back { font-size: 13px; color: var(--g500); margin-top: 8px; }
+.sec { margin-top: 40px; }
+.sec h2 { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+.muted { color: var(--g500); font-size: 14px; }
+.kpis { display: flex; gap: 40px; margin-bottom: 16px; }
+.kpis b { display: block; font-size: 26px; font-weight: 800; }
+.kpis span { font-size: 13px; color: var(--g500); }
+.days { display: flex; align-items: flex-end; gap: 3px; height: 120px; border-bottom: 1px solid var(--g200); margin-bottom: 20px; }
+.day { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.day i { width: 100%; background: var(--blue); border-radius: 3px 3px 0 0; min-height: 2px; }
+.day span { font-size: 10px; color: var(--g500); margin-top: 4px; }
+.two { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-weight: 600; color: var(--g500); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--g200); }
+.table td { padding: 9px 10px; border-bottom: 1px solid var(--g100); word-break: break-all; }
+.table td[data-result="성공"] { color: #1a8f4c; font-weight: 600; }
+.table td[data-result="실패"] { color: #d22; font-weight: 600; }
+.cov { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cov li { display: grid; grid-template-columns: 110px 1fr 120px 48px; align-items: center; gap: 14px; font-size: 14px; }
+.cov b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.cov em { font-style: normal; color: var(--g500); text-align: right; }
+.bar { height: 10px; background: var(--g100); border-radius: 5px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #1a8f4c; }
+.bar i[data-low] { background: #d98a1f; }
+@media (max-width: 760px) {
+  .wrap { padding: 32px 16px 100px; }
+  .two { grid-template-columns: 1fr; }
+  .cov li { grid-template-columns: 84px 1fr 48px; }
+  .cov b { display: none; }
+}

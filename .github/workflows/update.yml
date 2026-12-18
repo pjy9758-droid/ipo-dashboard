@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths-ignore: ['data/**']
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -81,8 +82,21 @@ jobs:
       # 사이트 주소의 하위 경로: 개인 도메인(ipoipoipo.com)이 연결되면 '', 아니면 '/ipo-dashboard'
       - id: pagecfg
         uses: actions/configure-pages@v5
+      # 관리자 페이지 데이터: 수집 이력 + 방문자 통계를 ADMIN_PASSWORD로 잠근다 (저장소에는 올리지 않음)
+      - name: Lock admin data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          RUNS_FILE: /tmp/runs.json
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow update.yml --limit 40 --json createdAt,updatedAt,event,status,conclusion > /tmp/runs.json || echo '[]' > /tmp/runs.json
+          npm run -s admin
       - run: npx next build
-        env: { BASE_PATH: "${{ steps.pagecfg.outputs.base_path }}" }
+        env:
+          BASE_PATH: "${{ steps.pagecfg.outputs.base_path }}"
+          NEXT_PUBLIC_CF_BEACON: "${{ secrets.CF_BEACON_TOKEN }}"
       - uses: actions/upload-pages-artifact@v3
         with: { path: out }
       - id: pages

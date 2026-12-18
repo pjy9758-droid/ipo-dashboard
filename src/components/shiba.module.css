@@ -1,7 +1,7 @@
 /* 모든 페이지 맨 아래, 유의사항 밑 띠(84px) 안에서만 오간다 (스크롤을 따라오지 않는다).
    시트 한 칸 94px을 0.75배(약 70px)로, 왕복 40초, 오른쪽 끝에서 뒤돈다 */
 .track { --size: 70.5px; --trip: 40s; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--size) + 6px); pointer-events: none; overflow: hidden; }
-.walker { position: absolute; bottom: 2px; left: 0; width: var(--size); height: var(--size); animation: move var(--trip) linear infinite; }
+.walker { display: block; pointer-events: auto; cursor: pointer; position: absolute; bottom: 2px; left: 0; width: var(--size); height: var(--size); animation: move var(--trip) linear infinite; }
 .sprite { width: 100%; height: 100%; background-repeat: no-repeat; background-position: 0 0; background-size: calc(var(--size) * 8) var(--size);
   animation: steps8 1s steps(8) infinite, face var(--trip) step-end infinite; }
 @keyframes steps8 { to { background-position-x: calc(var(--size) * -8); } }

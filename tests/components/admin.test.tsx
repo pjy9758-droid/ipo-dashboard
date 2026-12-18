@@ -1,0 +1,71 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { AdminBoard } from '@/components/AdminBoard';
+import { encryptJson } from '@/lib/admin-crypto';
+import { ShibaWalker } from '@/components/ShibaWalker';
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+const payload = {
+  builtAt: '2026-12-18T07:00:00Z',
+  stats: { asOf: '2026-12-18', total: 900, listed: 700, byType: { general: 650, spac: 200 },
+    coverage: [{ label: '확정공모가', filled: 690, total: 700 }, { label: '테마', filled: 220, total: 700 }],
+    gaps: [{ id: 'x', name: '빈칸회사', listing: '2026-11-01', missing: ['밸류에이션', '재무제표'] }] },
+  runs: [{ createdAt: '2026-12-18T03:35:00Z', event: 'schedule', status: 'completed', conclusion: 'success', minutes: 180 }],
+  visitors: { daily: [{ date: '2026-12-17', views: 30, visits: 10 }], pages: [{ path: '/', views: 20 }], devices: [{ type: 'desktop', views: 25 }] },
+};
+
+async function setup(pw = 'right') {
+  const pack = await encryptJson(payload, pw);
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(pack), { status: 200 })));
+  render(<AdminBoard />);
+}
+const login = (pw: string) => {
+  fireEvent.change(screen.getByLabelText('비밀번호'), { target: { value: pw } });
+  fireEvent.click(screen.getByRole('button', { name: '들어가기' }));
+};
+
+describe('관리자 페이지', () => {
+  it('asks for a password first and shows nothing else', async () => {
+    await setup();
+    expect(screen.getByLabelText('비밀번호')).toBeTruthy();
+    expect(screen.queryByText('빈칸회사')).toBeNull();
+  });
+  it('refuses a wrong password', async () => {
+    await setup(); login('nope');
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('비밀번호가 맞지 않습니다'), { timeout: 5000 });
+  });
+  it('shows collection and visitor stats with the right password', async () => {
+    await setup(); login('right');
+    await waitFor(() => expect(screen.getByText('빈칸회사')).toBeTruthy(), { timeout: 5000 });
+    expect(screen.getByTestId('cov-테마').textContent).toContain('220 / 700');
+    expect(screen.getByTestId('visitors').textContent).toContain('30');
+    expect(screen.getByTestId('runs').textContent).toContain('성공');
+  });
+  it('says when there is no locked data yet', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));
+    render(<AdminBoard />); login('x');
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('관리자 데이터가 아직 없습니다'));
+  });
+});
+
+describe('숨은 입구', () => {
+  it('the Shiba links to the admin page', () => {
+    const { container } = render(<ShibaWalker />);
+    expect(container.querySelector('a')!.getAttribute('href')).toMatch(/^\/admin\/?$/);
+  });
+  it('admin page is hidden from search engines and the menu', () => {
+    expect(readFileSync('src/app/admin/page.tsx', 'utf-8')).toMatch(/robots:\s*\{\s*index:\s*false/);
+    expect(readFileSync('src/components/SiteNav.tsx', 'utf-8')).not.toContain('/admin');
+  });
+});
+
+describe('방문자 집계 스크립트', () => {
+  it('layout adds the Cloudflare beacon only when a token is set at build time', () => {
+    const src = readFileSync('src/app/layout.tsx', 'utf-8');
+    expect(src).toContain('NEXT_PUBLIC_CF_BEACON');
+    expect(src).toContain('static.cloudflareinsights.com/beacon.min.js');
+  });
+});

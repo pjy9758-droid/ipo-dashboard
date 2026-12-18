@@ -1,0 +1,99 @@
+'use client';
+import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { decryptJson, type AdminPack } from '@/lib/admin-crypto';
+import type { AdminStats } from '@/lib/admin-stats';
+import s from './admin.module.css';
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+interface Run { createdAt: string; event: string; status: string; conclusion: string; minutes?: number }
+interface Visitors { daily: { date: string; views: number; visits: number }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[] }
+interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string } }
+
+const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_merger: '스팩합병', reit: '리츠', transfer: '이전상장', relisting: '재상장' };
+const EVENT: Record<string, string> = { schedule: '정기', workflow_dispatch: '수동', push: '배포만' };
+const DEVICE: Record<string, string> = { desktop: 'PC', mobile: '휴대폰', tablet: '태블릿' };
+const kst = (iso: string) => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+const result = (r: Run) => r.status !== 'completed' ? '진행 중' : r.conclusion === 'success' ? '성공' : r.conclusion === 'cancelled' ? '취소' : '실패';
+
+export function AdminBoard() {
+  const [pw, setPw] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const [data, setData] = useState<Payload>();
+
+  async function open(e: FormEvent) {
+    e.preventDefault(); setBusy(true); setErr('');
+    try {
+      const res = await fetch(`${BASE}/admin.enc.json`, { cache: 'no-store' });
+      if (!res.ok) { setErr('관리자 데이터가 아직 없습니다. GitHub에 ADMIN_PASSWORD를 넣고 다시 배포하면 생깁니다.'); return; }
+      const pack = await res.json() as AdminPack;
+      try { setData(await decryptJson<Payload>(pack, pw)); } catch { setErr('비밀번호가 맞지 않습니다.'); }
+    } finally { setBusy(false); }
+  }
+
+  if (!data) return (
+    <main className={s.wrap}>
+      <form className={s.lock} onSubmit={open}>
+        <h1>관리자</h1>
+        <label htmlFor="admin-pw">비밀번호</label>
+        <input id="admin-pw" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} autoFocus />
+        <button type="submit" disabled={busy || !pw}>{busy ? '여는 중' : '들어가기'}</button>
+        {err && <p role="alert" className={s.err}>{err}</p>}
+        <Link href="/" className={s.back}>홈으로</Link>
+      </form>
+    </main>
+  );
+
+  const { stats, runs = [], visitors } = data;
+  const v = visitors && 'daily' in visitors ? visitors : undefined;
+  const maxDay = Math.max(1, ...(v?.daily.map(d => d.views) ?? [1]));
+  const sum = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
+  return (
+    <main className={s.wrap}>
+      <h1>관리자 <small>{kst(data.builtAt)} 기준</small></h1>
+
+      <section className={s.sec} data-testid="visitors">
+        <h2>방문자 <small>최근 30일</small></h2>
+        {!v ? <p className={s.muted}>{visitors && 'error' in visitors ? `불러오지 못함: ${visitors.error}` : '방문자 통계 설정 전 (Cloudflare 웹 애널리틱스)'}</p> : <>
+          <div className={s.kpis}><div><b>{sum('views').toLocaleString()}</b><span>페이지 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>방문</span></div></div>
+          <div className={s.days} aria-label="일별 조회">
+            {v.daily.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views} · 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
+          </div>
+          <div className={s.two}>
+            <table className={s.table}><thead><tr><th>많이 본 페이지</th><th>조회</th></tr></thead>
+              <tbody>{v.pages.slice(0, 10).map(p => <tr key={p.path}><td>{p.path}</td><td>{p.views.toLocaleString()}</td></tr>)}</tbody></table>
+            <table className={s.table}><thead><tr><th>기기</th><th>조회</th></tr></thead>
+              <tbody>{v.devices.map(d => <tr key={d.type}><td>{DEVICE[d.type] ?? d.type}</td><td>{d.views.toLocaleString()}</td></tr>)}</tbody></table>
+          </div>
+        </>}
+      </section>
+
+      <section className={s.sec}>
+        <h2>데이터 채움 <small>2016년 이후 일반·스팩합병 상장 {stats.listed.toLocaleString()}곳</small></h2>
+        <ul className={s.cov}>
+          {stats.coverage.map(c => {
+            const p = c.total ? c.filled / c.total : 0;
+            return <li key={c.label} data-testid={`cov-${c.label}`}><span>{c.label}</span><div className={s.bar}><i style={{ width: `${p * 100}%` }} data-low={p < 0.5 || undefined} /></div><b>{c.filled.toLocaleString()} / {c.total.toLocaleString()}</b><em>{(p * 100).toFixed(0)}%</em></li>;
+          })}
+        </ul>
+        <p className={s.muted}>전체 {stats.total.toLocaleString()}건 · {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${TYPE[k] ?? k} ${n}`).join(' · ')}</p>
+      </section>
+
+      <section className={s.sec} data-testid="runs">
+        <h2>수집 이력 <small>최근 {runs.length}번</small></h2>
+        {runs.length === 0 ? <p className={s.muted}>이력 없음</p> :
+          <table className={s.table}><thead><tr><th>시작</th><th>종류</th><th>결과</th><th>걸린 시간</th></tr></thead>
+            <tbody>{runs.map(r => <tr key={r.createdAt}><td>{kst(r.createdAt)}</td><td>{EVENT[r.event] ?? r.event}</td><td data-result={result(r)}>{result(r)}</td><td>{r.minutes != null ? `${r.minutes}분` : '-'}</td></tr>)}</tbody></table>}
+      </section>
+
+      <section className={s.sec}>
+        <h2>빈칸이 많은 회사 <small>최근 2년 일반 상장 중 핵심 칸 2개 이상 빔 · {stats.gaps.length}곳</small></h2>
+        {stats.gaps.length === 0 ? <p className={s.muted}>없음</p> :
+          <table className={s.table}><thead><tr><th>회사</th><th>상장일</th><th>빈 칸</th></tr></thead>
+            <tbody>{stats.gaps.slice(0, 40).map(g => <tr key={g.id}><td><Link href={`/company/${g.id}/`}>{g.name}</Link></td><td>{g.listing}</td><td>{g.missing.join(', ')}</td></tr>)}</tbody></table>}
+      </section>
+    </main>
+  );
+}

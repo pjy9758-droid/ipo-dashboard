@@ -6,3 +6,4 @@ out/
 .env*
 next-env.d.ts
 *.tsbuildinfo
+public/admin.enc.json

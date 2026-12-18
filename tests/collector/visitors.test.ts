@@ -1,0 +1,26 @@
+import { describe, it, expect } from 'vitest';
+import { parseVisitors } from '../../collector/sources/visitors';
+
+describe('parseVisitors (Cloudflare Web Analytics)', () => {
+  const body = { data: { viewer: { accounts: [{
+    daily: [
+      { count: 30, sum: { visits: 10 }, dimensions: { date: '2026-12-17' } },
+      { count: 12, sum: { visits: 5 }, dimensions: { date: '2026-12-16' } },
+    ],
+    pages: [
+      { count: 8, dimensions: { requestPath: '/stats/' } },
+      { count: 20, dimensions: { requestPath: '/' } },
+    ],
+    devices: [{ count: 25, dimensions: { deviceType: 'desktop' } }, { count: 17, dimensions: { deviceType: 'mobile' } }],
+  }] } }, errors: null };
+
+  it('turns the response into days, pages and devices', () => {
+    const v = parseVisitors(body);
+    expect(v.daily).toEqual([{ date: '2026-12-16', views: 12, visits: 5 }, { date: '2026-12-17', views: 30, visits: 10 }]);
+    expect(v.pages[0]).toEqual({ path: '/', views: 20 });
+    expect(v.devices).toEqual([{ type: 'desktop', views: 25 }, { type: 'mobile', views: 17 }]);
+  });
+  it('throws on API errors', () => {
+    expect(() => parseVisitors({ data: null, errors: [{ message: 'not authorized' }] })).toThrow('not authorized');
+  });
+});
