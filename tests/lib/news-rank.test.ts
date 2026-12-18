@@ -46,5 +46,12 @@ describe('rankNews', () => {
     expect(out.map(x => x.tag)).toEqual(['대형', undefined, undefined, undefined]);
     expect(out[0].title).toBe('내년 상장 시한 돌아오는 프리IPO 1.4조원');
   });
+  it('policy stories count only when they are about offerings or listing review, not delisting or accounting', () => {
+    const out = rankNews([n('상장폐지 피하려 매출 뻥튀기…금감원, 회계부정 4건 공개', '2026-12-17')],
+      [n('금감원, 합병·상폐 증권신고서 83% 정정요구', '2026-12-16'), n('거래소, 상장폐지 무효 소송 제기돼', '2026-12-15'),
+       n('금융위, IPO 수요예측 제도 개선 추진', '2026-12-14')], [], T);
+    expect(out.map(x => x.title)).toEqual(['금융위, IPO 수요예측 제도 개선 추진', '상장폐지 피하려 매출 뻥튀기…금감원, 회계부정 4건 공개']);
+    expect(out.map(x => x.tag)).toEqual(['정책', undefined]);
+  });
 });
 
