@@ -3,7 +3,7 @@ import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
 import { SearchBox } from './SearchBox';
 
-type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'deals' | 'policy' | 'disclosures' | 'company';
+type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'deals' | 'policy' | 'disclosures' | 'company';
 
 export function SiteNav({ current }: { current: Page }) {
   const broker = current === 'brokers' || current === 'league' || current === 'compete';
@@ -15,6 +15,7 @@ export function SiteNav({ current }: { current: Page }) {
       <NavScroll className={s.links}>
         <Link href="/" className={current === 'home' ? s.on : ''} aria-current={current === 'home' ? 'page' : undefined}>홈</Link>
         <Link href="/calendar/" className={current === 'calendar' ? s.on : ''} aria-current={current === 'calendar' ? 'page' : undefined}>공모 캘린더</Link>
+        <Link href="/overhang/" className={current === 'overhang' ? s.on : ''} aria-current={current === 'overhang' ? 'page' : undefined}>오버행</Link>
         <Link href="/listings/" className={current === 'listings' ? s.on : ''} aria-current={current === 'listings' ? 'page' : undefined}>상장 리스트</Link>
         <Link href="/stats/" className={current === 'stats' ? s.on : ''} aria-current={current === 'stats' ? 'page' : undefined}>통계</Link>
         <Link href="/brokers/" className={broker ? s.on : ''} aria-current={broker ? 'page' : undefined}>주관사</Link>

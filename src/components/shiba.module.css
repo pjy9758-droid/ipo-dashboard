@@ -1,16 +1,11 @@
-/* 유의사항 아래 60px 띠 안에서만 움직인다. 한쪽 끝까지 45초, 잠깐 쉬고 돌아서 다시 45초 */
-.track { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none; overflow: hidden; }
-.walker { position: absolute; bottom: 4px; left: 8px; animation: walk 90s linear infinite; }
-.flip { animation: turn 90s step-end infinite; }
-.dog { display: block; animation: bob .7s steps(2) infinite; }
-@keyframes walk {
-  0%, 4% { left: 8px; }
-  48%, 54% { left: calc(100% - 44px); }
-  100% { left: 8px; }
-}
-/* 오른쪽으로 걸을 때는 그대로, 돌아올 때는 좌우를 뒤집는다 */
-@keyframes turn { 0% { transform: scaleX(1); } 51% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
-@keyframes bob { 0% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@media (prefers-reduced-motion: reduce) { .walker, .flip, .dog { animation: none; } }
+/* 시트 한 칸 94px을 0.75배(약 70px)로. 왕복 한 번 40초, 오른쪽 끝에서 뒤돈다 */
+.track { --size: 70.5px; --trip: 40s; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--size) + 6px); pointer-events: none; overflow: hidden; }
+.walker { position: absolute; bottom: 2px; left: 0; width: var(--size); height: var(--size); animation: move var(--trip) linear infinite; }
+.sprite { width: 100%; height: 100%; background-repeat: no-repeat; background-position: 0 0; background-size: calc(var(--size) * 8) var(--size);
+  animation: steps8 1s steps(8) infinite, face var(--trip) step-end infinite; }
+@keyframes steps8 { to { background-position-x: calc(var(--size) * -8); } }
+@keyframes move { 0%, 100% { left: 0; } 50% { left: calc(100% - var(--size)); } }
+@keyframes face { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@media (prefers-reduced-motion: reduce) { .walker, .sprite { animation: none; } }
 @media print { .track { display: none; } }
-@media (max-width: 960px) { .dog { width: 26px; height: auto; } }
+@media (max-width: 960px) { .track { --size: 52px; --trip: 30s; } }

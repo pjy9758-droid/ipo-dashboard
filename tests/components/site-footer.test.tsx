@@ -27,7 +27,7 @@ describe('SiteFooter (유의사항)', () => {
 describe('footer Shiba', () => {
   it('walks inside the footer, below the notes', () => {
     render(<SiteFooter />);
-    expect(screen.getByRole('contentinfo').querySelector('img[src$="shiba.png"]')).toBeTruthy();
+    expect(screen.getByRole('contentinfo').querySelector('[data-testid="shiba-sprite"]')).toBeTruthy();
   });
 });
 

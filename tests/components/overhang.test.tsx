@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
+import { OverhangBoard } from '@/components/OverhangBoard';
+import { SiteNav } from '@/components/SiteNav';
+import type { Holding } from '@/lib/holdings';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+const T = '2026-12-18';
+const a = rec({ id: 'a', name: '가나', market: 'KOSDAQ', dates: { listing: '2026-11-20' }, offer: { finalPrice: 10_000 }, results: { lockupRatio: 0.3 }, prices: { latest: 15_000, latestDate: '2026-12-17' } });
+const b = rec({ id: 'b', name: '다라', dates: { listing: '2026-12-10' }, offer: { finalPrice: 20_000 }, results: { lockupRatio: 0 }, prices: { latest: 18_000 } });
+const hs: Holding[] = [{ recordId: 'b', company: '다라', broker: '유진', kind: 'warrant', shares: 50_000, pricePerShare: 20_000, sellableFrom: '2027-03-10', source: '' }];
+
+describe('OverhangBoard', () => {
+  it('defaults to the next 30 days and widens to 90 days', () => {
+    render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('30일');
+    expect(screen.getAllByTestId('oh-row')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: '90일' }));
+    expect(screen.getAllByTestId('oh-row')).toHaveLength(3);
+  });
+  it('each row: date with D-day, company link, what is released, size, offer and latest price with return', () => {
+    render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '90일' }));
+    const [first] = screen.getAllByTestId('oh-row');
+    expect(first.textContent).toContain('12.20'); expect(first.textContent).toContain('D-2');
+    expect(first.textContent).toContain('기관 확약 1개월'); expect(first.textContent).toContain('확약 비율 30.0%');
+    expect(first.textContent).toContain('+50.0%');
+    expect(within(first).getByRole('link', { name: '가나' }).getAttribute('href')).toMatch(/\/company\/a\/?$/);
+    const w = screen.getAllByTestId('oh-row').find(r => r.textContent!.includes('신주인수권'))!;
+    expect(w.textContent).toContain('50,000주'); expect(w.textContent).toContain('10.0억');
+  });
+  it('can show only rows above the offer price (more reason to sell)', () => {
+    render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '90일' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: '공모가보다 높은 종목만' }));
+    expect(screen.getAllByTestId('oh-row').every(r => r.textContent!.includes('가나'))).toBe(true);
+  });
+  it('explains that institutional release sizes are not known, only the overall ratio', () => {
+    render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
+    expect(screen.getByTestId('oh-note').textContent).toContain('기간별 수량');
+  });
+});
+
+describe('nav', () => {
+  it('has an 오버행 link', () => {
+    render(<SiteNav current="home" />);
+    expect(screen.getByRole('link', { name: '오버행' }).getAttribute('href')).toMatch(/^\/overhang\/?$/);
+  });
+});
