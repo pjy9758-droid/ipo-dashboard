@@ -50,3 +50,8 @@ export function loadThemes(): Record<string, string[]> {
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = themesOf(e.h);
   return out;
 }
+
+/** 공시 10년치를 받아 둔 회사 (data/disclosure-index.json): id → 받은 날·건수 */
+export function loadDisclosureIndex(): Record<string, { through: string; n: number }> {
+  return existsSync(join(process.cwd(), 'data', 'disclosure-index.json')) ? read('disclosure-index.json') : {};
+}

@@ -41,24 +41,28 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run themes
+      - name: DART filings for ten years, one file per company (공시 10년치)
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run dhistory
       - name: KRX closes 2·3 years after listing (기간별 수익률)
         continue-on-error: true
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run longprices
       - name: Check no key in data
-        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" data; then echo "key found in data"; exit 1; fi
+        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" data public; then echo "key found in data"; exit 1; fi
       - name: Commit data
         run: |
           git config user.name "ipo-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          mkdir -p public && git add data public
           git diff --cached --quiet && { echo "no change"; exit 0; }
           MSG="data: update $(TZ=Asia/Seoul date '+%F %H:%M') KST"
           # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
-          cp -r data /tmp/fresh-data
+          cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
           for i in 1 2 3 4; do
-            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && rm -rf data && cp -r /tmp/fresh-data data \
-              && git add -A data && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && rm -rf data && cp -r /tmp/fresh-data data && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
+              && git add -A data public && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
           done
           exit 1

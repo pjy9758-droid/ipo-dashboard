@@ -44,3 +44,25 @@ describe('DisclosureSearch', () => {
     expect(screen.getByRole('link', { name: 'DART 공시' }).getAttribute('href')).toMatch(/^\/disclosures\/?$/);
   });
 });
+
+import { vi } from 'vitest';
+import { waitFor } from '@testing-library/react';
+
+describe('회사별 10년 공시', () => {
+  it('offers matching companies, loads that company\'s file, and filters by year', async () => {
+    const file = { name: '빅웨이브로보틱스', items: [['20261214900462', '주주명부폐쇄기간또는기준일설정'], ['20190320000111', '감사보고서제출'], ['20170102000222', '최대주주변경', '홍길동']] };
+    const fetchMock = vi.fn(async (_url: string) => ({ ok: true, json: async () => file }));
+    vi.stubGlobal('fetch', fetchMock);
+    render(<DisclosureSearch rows={rows} asOf="2026-12-16" companies={2} history={[{ id: 'a', name: '빅웨이브로보틱스', n: 3 }, { id: 'c', name: '빅텐츠', n: 9 }]} />);
+    fireEvent.change(screen.getByRole('searchbox', { name: '회사명' }), { target: { value: '빅웨이브' } });
+    fireEvent.click(screen.getByRole('button', { name: /빅웨이브로보틱스 10년 공시/ }));
+    await waitFor(() => expect(screen.getAllByTestId('disclosure-row')).toHaveLength(3));
+    expect(fetchMock.mock.calls[0][0]).toMatch(/\/disclosures\/a\.json$/);
+    expect(screen.getByTestId('history-head').textContent).toContain('빅웨이브로보틱스 공시 3건');
+    fireEvent.click(screen.getByRole('button', { name: '2017' }));
+    expect(screen.getAllByTestId('disclosure-row')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: '최근 공시로' }));
+    expect(screen.getAllByTestId('disclosure-row')).toHaveLength(2);   // 최근 1년 목록에서 '빅웨이브' 검색 결과
+    vi.unstubAllGlobals();
+  });
+});

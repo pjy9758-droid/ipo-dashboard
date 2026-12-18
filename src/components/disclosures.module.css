@@ -26,3 +26,16 @@
   .list time { grid-column: 1; } .kind { grid-column: 2; grid-row: 1; }
   .co { grid-column: 1 / -1; } .title { grid-column: 1 / -1; white-space: normal; }
 }
+.matches { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0 4px; }
+.matches > span { font-size: 13px; font-weight: 600; color: var(--g500); margin-right: 4px; }
+.match { font: inherit; font-size: 14px; color: var(--g800); background: var(--accent-weak); border: 1px solid var(--accent); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.match b { color: var(--accent); }
+.match small { color: var(--g500); margin-left: 4px; }
+.match:disabled { opacity: .6; cursor: progress; }
+.histHead { margin: 24px 0 0; }
+.histHead h2 { display: inline; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.histHead h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
+.back { font: inherit; font-size: 13px; color: var(--g600); background: none; border: 0; text-decoration: underline; cursor: pointer; margin-left: 12px; }
+.years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.yearBtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.yearOn { color: #fff; background: var(--g900); }
