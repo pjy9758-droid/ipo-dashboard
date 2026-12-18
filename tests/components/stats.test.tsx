@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
+import { existsSync } from 'node:fs';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { StatsBoard } from '@/components/StatsBoard';
 import { SiteNav } from '@/components/SiteNav';
@@ -280,5 +281,20 @@ describe('딜 성과 분석 on 통계', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     const after = screen.getByTestId('after');
     expect(after.nextElementSibling?.getAttribute('data-testid')).toBe('performance');
+  });
+});
+
+describe('통계 탭별 페이지', () => {
+  const ids = () => [...document.querySelectorAll('main > section[data-testid]')].map(e => e.getAttribute('data-testid'));
+  it('each tab shows only its own sections instead of one long page', () => {
+    const one = (view: 'overview' | 'pricing' | 'after' | 'review' | 'sectors') => { cleanup(); render(<StatsBoard records={rs} today={T} asOf={T} view={view} />); return ids(); };
+    expect(one('overview')).toEqual(['compare', 'listed']);
+    expect(one('pricing')).toEqual(['pricing', 'qpricing']);
+    expect(one('after')).toEqual(['after', 'performance']);
+    expect(one('review')).toEqual(['review']);
+    expect(one('sectors')).toEqual(['sectors']);
+  });
+  it('every tab has its own route', () => {
+    for (const r of ['pricing', 'after', 'review', 'sectors']) expect(existsSync(`src/app/stats/${r}/page.tsx`)).toBe(true);
   });
 });

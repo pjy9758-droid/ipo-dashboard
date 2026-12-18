@@ -17,7 +17,11 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf, index, industry = {}, themes = {}, long }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices }) {
+export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
+
+/** view를 주면 그 탭의 섹션만 (통계 탭마다 따로 페이지), 없으면 전부 */
+export function StatsBoard({ records: all, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
+  const show = (v: StatsView) => !view || view === v;
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
@@ -39,6 +43,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
       </header>
       <PcNote />
 
+{show('overview') && <>
       <YearCompare records={records} years={years} today={today} />
 
       <section className={s.sec} data-testid="listed">
@@ -59,6 +64,9 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         </ul>
       </section>
 
+</>}
+
+      {show('pricing') && <>
       <section className={s.sec} data-testid="pricing">
         <h2>수요예측 성과 <small>희망공모가 범위 안 확정공모가 위치</small></h2>
         <div className={s.filter} role="group" aria-label="기간 단위">
@@ -93,8 +101,11 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         </table>
       </section>
 
-      <section className={s.sec}><QuarterPricing rows={records} today={today} /></section>
+      <section className={s.sec} data-testid="qpricing"><QuarterPricing rows={records} today={today} /></section>
 
+</>}
+
+      {show('after') && <>
       <section className={s.sec} data-testid="after">
         <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
@@ -122,8 +133,14 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       <PerformanceSection records={records} today={today} />
 
+</>}
+
+      {show('sectors') && <>
       <SectorSection records={records} industry={industry} themes={themes} today={today} years={years.map(y => y.year)} />
 
+</>}
+
+      {show('review') && <>
       <section className={s.sec} data-testid="review">
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
@@ -144,6 +161,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
           </tbody>
         </table>
       </section>
+      </>}
 
 
       <p className={s.note}>

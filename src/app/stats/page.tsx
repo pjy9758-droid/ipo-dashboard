@@ -11,7 +11,7 @@ export default function StatsPage() {
   return (
     <>
       <SiteNav current="stats" />
-      <StatsBoard records={withoutRelisting(loadRecords())} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} index={loadIndex()} industry={loadIndustry()} themes={loadThemes()} long={loadLongPrices()} />
+      <StatsBoard records={withoutRelisting(loadRecords())} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} index={loadIndex()} industry={loadIndustry()} themes={loadThemes()} long={loadLongPrices()} view="overview" />
     </>
   );
 }
