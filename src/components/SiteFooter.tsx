@@ -1,5 +1,4 @@
 import s from './sitefooter.module.css';
-import { ShibaWalker } from './ShibaWalker';
 
 const kst = (iso: string) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
@@ -19,7 +18,6 @@ export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
           <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'} · 하루 2번(오전 7시, 오후 7시) 갱신합니다.</li>
         </ul>
       </div>
-      <ShibaWalker />
     </footer>
   );
 }

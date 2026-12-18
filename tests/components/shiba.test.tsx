@@ -14,3 +14,14 @@ describe('ShibaWalker', () => {
     expect(container.querySelector('[data-testid="shiba-sprite"]')).toBeTruthy();
   });
 });
+
+import { readFileSync } from 'node:fs';
+describe('Shiba on every page', () => {
+  it('is rendered by the root layout, outside the footer, so it walks on every page without scrolling down', () => {
+    const layout = readFileSync('src/app/layout.tsx', 'utf-8');
+    expect(layout).toContain('<ShibaWalker />');
+    expect(readFileSync('src/components/SiteFooter.tsx', 'utf-8')).not.toContain('ShibaWalker');
+    expect(readFileSync('src/components/shiba.module.css', 'utf-8')).toMatch(/\.track \{[^}]*position: fixed/);
+  });
+});
+
