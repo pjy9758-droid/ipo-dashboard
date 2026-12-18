@@ -487,3 +487,14 @@ describe('월별 예비심사 차트 제목', () => {
     expect(screen.getByTestId('trend').textContent).not.toMatch(/추세|예년 수준/);
   });
 });
+
+describe('테마 under 업종 on the home list', () => {
+  it('shows the company themes on a second line under the industry, and nothing when there are none', () => {
+    const a = rec({ id: 'ta', name: '테마사', dates: { preReviewFiled: '2026-12-01' }, financials: { industry: '소프트웨어 개발 및 공급업' } });
+    const b = rec({ id: 'tb', name: '무테마사', dates: { preReviewFiled: '2026-12-02' }, financials: { industry: '기타 금융업' } });
+    render(<Dashboard records={[a, b]} meta={okMeta} today={TODAY} themes={{ ta: ['AI', '로봇'] }} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
+    expect(listRow('테마사').querySelector('[data-testid="themes"]')!.textContent).toBe('AI · 로봇');
+    expect(listRow('무테마사').querySelector('[data-testid="themes"]')).toBeNull();
+  });
+});

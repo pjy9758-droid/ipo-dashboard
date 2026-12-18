@@ -43,7 +43,7 @@ function writeFilter(f: Filter, today: string) {
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x]);
 
 // ---------- 화면 ----------
-export function Dashboard({ records, meta, today: buildToday, news = [] }: { records: IpoRecord[]; meta: Meta; today: string; news?: NewsItem[] }) {
+export function Dashboard({ records, meta, today: buildToday, news = [], themes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: NewsItem[]; themes?: Record<string, string[]> }) {
   const [today, setToday] = useState(buildToday);
   const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: DEFAULT_TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
@@ -102,7 +102,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [] }: { rec
         <WeekSchedule rows={live} today={today} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} /></div>
           <HomeWatch rows={live} today={today} />
           <Trend rows={rows} today={today} />
           <div className={s.bottom}>
@@ -223,8 +223,8 @@ function ReturnCell({ r }: { r: IpoRecord }) {
   );
 }
 
-function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
-  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void }) {
+function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, themes }:
+  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); setFocus(null); } }, [focus, setFocus]);
@@ -278,7 +278,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus }:
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {rv ? <>
-                  <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b><span> </span></div>
+                  <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b>{themes[r.id]?.length ? <span className={s.themes} data-testid="themes">{themes[r.id].join(' · ')}</span> : <span> </span>}</div>
                   <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
                     <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
                 </> : <>
