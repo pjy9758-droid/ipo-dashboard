@@ -2,10 +2,10 @@ import Link from 'next/link';
 import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
 
-type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'holdings' | 'deals' | 'policy' | 'disclosures' | 'company';
+type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'deals' | 'policy' | 'disclosures' | 'company';
 
 export function SiteNav({ current }: { current: Page }) {
-  const broker = current === 'brokers' || current === 'league';
+  const broker = current === 'brokers' || current === 'league' || current === 'compete';
   return (
     <nav className={s.nav}>
       <span className={s.brand}>
@@ -27,9 +27,9 @@ export function SiteNav({ current }: { current: Page }) {
 }
 
 /** 주관사 메뉴 안의 하위 탭 */
-export function BrokerTabs({ current }: { current: 'brokers' | 'league' }) {
-  const tab = (href: string, key: 'brokers' | 'league', label: string) => (
+export function BrokerTabs({ current }: { current: 'brokers' | 'league' | 'compete' }) {
+  const tab = (href: string, key: 'brokers' | 'league' | 'compete', label: string) => (
     <Link href={href} className={current === key ? s.tabOn : ''} aria-current={current === key ? 'page' : undefined}>{label}</Link>
   );
-  return <div className={s.tabs}>{tab('/brokers/', 'brokers', '예비심사 동향')}{tab('/league/', 'league', '리그테이블')}</div>;
+  return <div className={s.tabs}>{tab('/brokers/', 'brokers', '예비심사 동향')}{tab('/league/', 'league', '리그테이블')}{tab('/compete/', 'compete', '경쟁력')}</div>;
 }

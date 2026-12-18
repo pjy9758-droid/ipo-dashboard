@@ -86,3 +86,17 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .perfSel { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--g900); cursor: pointer; }
 .perfTo { color: var(--g500); }
 .few td { opacity: .45; }
+
+/* 주관사 경쟁력 */
+.zero { color: var(--g300); }
+.allRow td { background: var(--g50); font-weight: 600; }
+.sizeGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 8px; }
+.sizeGrid h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.sizeGrid h3 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
+.sizeGrid ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.sizeGrid li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; font-size: 14px; }
+.sizeGrid li span { font-weight: 600; }
+.sizeGrid li i { height: 10px; border-radius: 3px; background: #c8283e; opacity: .8; min-width: 2px; }
+.sizeGrid li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--g700); white-space: nowrap; }
+@media (max-width: 960px) { .sizeGrid { grid-template-columns: 1fr; } }
+.panelCap { font-size: 13px; color: var(--g500); margin: 4px 0 6px; }

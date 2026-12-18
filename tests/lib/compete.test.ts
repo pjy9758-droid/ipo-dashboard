@@ -1,0 +1,55 @@
+import { describe, it, expect } from 'vitest';
+import { sectorExpertise, sizeShare, approvalRates, durations } from '@/lib/compete';
+import { rec } from '../helpers/record';
+
+const R = { from: 2024, to: 2026 };
+const L = (id: string, uw: string[], listing: string, p: Parameters<typeof rec>[0] = {}) => rec({ id, name: id, ...p,
+  dates: { listing, ...p.dates }, offer: { underwriters: uw, finalPrice: 10_000, amountKrw: 200e8, ...p.offer } });
+
+describe('sectorExpertise', () => {
+  it('counts each lead broker\'s listings by sector, busiest broker first, and names its top sector', () => {
+    const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권'], '2025-02-10'), L('c', ['NH투자증권', '삼성증권'], '2025-03-10'),
+      L('old', ['NH투자증권'], '2019-01-10')];
+    const codes = { a: '21210', b: '21300', c: '26110', old: '21210' };   // 바이오 2, 반도체 1
+    const t = sectorExpertise(rs, codes, R);
+    expect(t.rows[0]).toMatchObject({ broker: 'NH', total: 3, top: '바이오·헬스케어' });
+    expect(t.rows[0].cells['바이오·헬스케어']).toBe(2);
+    expect(t.rows[1]).toMatchObject({ broker: '삼성', total: 1, top: '반도체' });
+    expect(t.sectors[0]).toBe('바이오·헬스케어');                       // 딜이 많은 섹터부터
+  });
+});
+
+describe('sizeShare', () => {
+  it('ranks brokers inside each size band by deal count with their share', () => {
+    const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10'),
+      L('big', ['KB증권'], '2025-04-10', { offer: { amountKrw: 2_000e8 } })];
+    const bands = sizeShare(rs, R);
+    expect(bands.map(b => [b.label, b.deals])).toEqual([['300억 이하', 3], ['300억~1,000억', 0], ['1,000억 이상', 1]]);
+    expect(bands[0].ranks.slice(0, 2)).toEqual([{ broker: 'NH', n: 2, share: 2 / 3 }, { broker: '삼성', n: 1, share: 1 / 3 }]);
+  });
+});
+
+describe('approvalRates', () => {
+  it('per listing sponsor: approved, rejected and withdrawn by result date; approval rate leaves withdrawals out', () => {
+    const P = (id: string, sp: string[], out: 'approved' | 'rejected' | 'withdrawn', d = '2025-06-01') =>
+      rec({ id, dates: { preReviewFiled: '2025-01-01', reviewResult: d }, reviewOutcome: out, preReview: { sponsors: sp } });
+    const rs = [P('a', ['엔에이치투자증권(주)'], 'approved'), P('b', ['엔에이치투자증권(주)'], 'approved'), P('c', ['엔에이치투자증권(주)'], 'rejected'),
+      P('d', ['엔에이치투자증권(주)'], 'withdrawn'), P('old', ['엔에이치투자증권(주)'], 'rejected', '2020-01-01')];
+    const nh = approvalRates(rs, R).find(x => x.broker === 'NH')!;
+    expect(nh).toMatchObject({ total: 4, approved: 2, rejected: 1, withdrawn: 1 });
+    expect(nh.approvalRate).toBeCloseTo(2 / 3);
+    expect(nh.withdrawalRate).toBeCloseTo(1 / 4);
+  });
+});
+
+describe('durations', () => {
+  it('median days per step for listings in the range, overall first then each broker', () => {
+    const D = (id: string, uw: string, pre: string, res: string, reg: string, listing: string) =>
+      L(id, [uw], listing, { dates: { preReviewFiled: pre, reviewResult: res, registrationFiled: reg, listing }, reviewOutcome: 'approved' });
+    const rs = [D('a', 'NH투자증권', '2025-01-01', '2025-03-02', '2025-04-01', '2025-05-01'),   // 60, 30, 30, 120
+      D('b', 'NH투자증권', '2025-01-01', '2025-05-01', '2025-06-10', '2025-07-20')];            // 120, 40, 40, 200
+    const [all, nh] = durations(rs, R);
+    expect(all.broker).toBe('전체');
+    expect(nh).toMatchObject({ broker: 'NH', n: 2, review: 90, toFiling: 35, toListing: 35, total: 160 });
+  });
+});

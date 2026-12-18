@@ -39,3 +39,14 @@ describe('brand', () => {
     expect(m.className).toMatch(/on/);
   });
 });
+
+describe('경쟁력 tab', () => {
+  it('sits after 리그테이블 and keeps 주관사 highlighted', () => {
+    render(<BrokerTabs current="compete" />);
+    expect(screen.getAllByRole('link').map(a => a.textContent)).toEqual(['예비심사 동향', '리그테이블', '경쟁력']);
+    expect(screen.getByRole('link', { name: '경쟁력' }).getAttribute('aria-current')).toBe('page');
+    cleanup();
+    render(<SiteNav current="compete" />);
+    expect(screen.getByRole('link', { name: '주관사' }).className).toMatch(/on/);
+  });
+});
