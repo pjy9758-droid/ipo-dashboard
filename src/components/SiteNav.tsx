@@ -3,7 +3,7 @@ import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
 import { SearchBox } from './SearchBox';
 
-type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'weekly' | 'deals' | 'policy' | 'disclosures' | 'company';
+type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'weekly' | 'queue' | 'deals' | 'policy' | 'disclosures' | 'company';
 
 export function SiteNav({ current }: { current: Page }) {
   const broker = current === 'brokers' || current === 'league' || current === 'compete';
@@ -18,6 +18,7 @@ export function SiteNav({ current }: { current: Page }) {
         <Link href="/weekly/" className={current === 'weekly' ? s.on : ''} aria-current={current === 'weekly' ? 'page' : undefined}>주간 리포트</Link>
         <Link href="/overhang/" className={current === 'overhang' ? s.on : ''} aria-current={current === 'overhang' ? 'page' : undefined}>오버행</Link>
         <Link href="/listings/" className={current === 'listings' ? s.on : ''} aria-current={current === 'listings' ? 'page' : undefined}>상장 리스트</Link>
+        <Link href="/queue/" className={current === 'queue' ? s.on : ''} aria-current={current === 'queue' ? 'page' : undefined}>심사 대기</Link>
         <Link href="/stats/" className={current === 'stats' ? s.on : ''} aria-current={current === 'stats' ? 'page' : undefined}>통계</Link>
         <Link href="/brokers/" className={broker ? s.on : ''} aria-current={broker ? 'page' : undefined}>주관사</Link>
         <Link href="/deals/" className={current === 'deals' ? s.on : ''} aria-current={current === 'deals' ? 'page' : undefined}>유사 딜</Link>
