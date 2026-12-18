@@ -14,7 +14,8 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   if (tab === 'review') return { main: d.preReviewFiled ? `${daysBetween(d.preReviewFiled, today)}일째` : '—', sub: `청구 ${md(d.preReviewFiled)}` };
   if (tab === 'result') {
     const o = r.reviewOutcome;
-    return { main: o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인', sub: md(d.reviewResult), tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
+    const label = o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인';
+    return { main: d.reviewResult ? `${label} ${md(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${md(d.preReviewFiled)}` : '', tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
   }
   if (tab === 'waiting') {
     const exp = d.reviewResult ? addMonths(d.reviewResult, 6) : undefined;

@@ -295,10 +295,11 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('button', { name: '전체 보기' }));
     expect(screen.queryByTestId('focus-chip')).toBeNull();
   });
-  it('the 이번 주 신규 청구 number in the summary line opens the 예비심사 list', () => {
+  it('the 이번 주 신규 청구 number in the summary line opens a list of just those filings', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('button', { name: /이번 주 신규 청구/ }));
-    expect(within(screen.getByTestId('company-list')).getByText('심사중테크')).toBeTruthy();
+    expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 신규 청구');
+    expect(within(screen.getByTestId('company-list')).queryByText('심사중테크')).toBeNull();   // 이번 주 청구가 아님
   });
   it('이번 주 일정 items link to the company page', () => {
     const more = [...records, rec({ id: 'w1', name: '이번주상장', dates: { preReviewFiled: '2026-05-01', listing: '2026-12-17' } })];
@@ -381,6 +382,34 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 상장 1곳 · 이번 주 청약 1곳, 상장 1곳 · 공모 대기 2곳');
     expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳 · 승인 1곳 · 미승인·철회 0곳');
+  });
+  it('clicking 이번 주 신규 청구 lists only this week\'s filings, each with its filing date', () => {
+    const T = '2026-12-16';
+    const rs = [
+      rec({ id: 'e', name: '새청구', dates: { preReviewFiled: '2026-12-15' } }),
+      rec({ id: 'g', name: '지난주청구', dates: { preReviewFiled: '2026-12-11' } }),
+    ];
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('button', { name: /이번 주 신규 청구/ }));
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('새청구')).toBeTruthy();
+    expect(within(list).queryByText('지난주청구')).toBeNull();
+    expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 신규 청구 1곳');
+    expect(within(list).getByTestId('m-key').textContent).toContain('청구 12.15');
+    expect(within(list).getByTestId('filed').textContent).toContain('12.15');
+  });
+  it('clicking 이번 주 승인 lists only this week\'s approvals', () => {
+    const T = '2026-12-16';
+    const rs = [
+      rec({ id: 'f', name: '새승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-14' } }),
+      rec({ id: 'h', name: '지난승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-11-02' } }),
+    ];
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('button', { name: /승인 1곳/ }));
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('새승인')).toBeTruthy();
+    expect(within(list).queryByText('지난승인')).toBeNull();
+    expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 승인 1곳');
   });
   it('quiet day: says so instead of an empty count', () => {
     render(<Dashboard records={[rec({ id: 'x', name: '조용', dates: { preReviewFiled: '2026-01-01' } })]} meta={okMeta} today="2026-12-16" />);

@@ -7,11 +7,11 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
   it('예비심사 중: filing date and days waited', () => {
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02' } }), 'review', T)).toEqual({ main: '77일째', sub: '청구 10.2' });
   });
-  it('심사 결과: the result, coloured, with its date', () => {
+  it('심사 결과: the result and its date, the filing date below', () => {
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-17' }, reviewOutcome: 'approved' }), 'result', T))
-      .toEqual({ main: '승인', sub: '12.17', tone: 'green' });
+      .toEqual({ main: '승인 12.17', sub: '청구 10.2', tone: 'green' });
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-10' }, reviewOutcome: 'withdrawn' }), 'result', T))
-      .toEqual({ main: '철회', sub: '12.10', tone: 'gray' });
+      .toEqual({ main: '철회 12.10', sub: '청구 10.2', tone: 'gray' });
   });
   it('공모 대기: days left on the approval', () => {
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-17' }, reviewOutcome: 'approved' }), 'waiting', T))

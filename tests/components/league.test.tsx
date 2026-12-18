@@ -60,3 +60,12 @@ describe('LeagueBoard', () => {
     expect(screen.getByText('이 해에 인수 정보가 있는 상장 없음')).toBeTruthy();
   });
 });
+
+describe('league title on one line', () => {
+  it('the headline is fitted to one line (shrinks instead of wrapping)', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    const h = screen.getByRole('heading', { level: 1 });
+    expect(h.getAttribute('data-fit')).toBe('line');
+    expect(h.style.whiteSpace).toBe('nowrap');
+  });
+});

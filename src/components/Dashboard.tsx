@@ -95,9 +95,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
             </div>
           )}
           <p data-testid="hero-week">
-            <button type="button" className={s.link} onClick={() => open({ stage: 'pre_review' })}>이번 주 신규 청구 {wkFiled}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>승인 {wkApproved}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result' })}>미승인·철회 {wkOut}곳</button>
+            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: '이번 주 신규 청구', ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>이번 주 신규 청구 {wkFiled}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 승인', ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 미승인·철회', ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
           </p>
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
@@ -132,7 +132,10 @@ function LastUpdated({ meta }: { meta: Meta }) {
 
 const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled'];
 
-type Focus = { stage?: Stage; tab?: string };
+/** 목록 좁히기: 단계 하나(stage), 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
+type Focus = { stage?: Stage; tab?: string; pick?: { label: string; ids: string[] } };
+/** 단계로 좁힌 목록의 휴대폰 요약 값은 그 단계에 맞는 탭 모양을 따른다 */
+const STAGE_TAB: Partial<Record<Stage, string>> = { pre_review: 'review', approved: 'waiting', rejected: 'result', withdrawn: 'result', listed: 'listed' };
 
 function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string; onPick: (st: Stage) => void }) {
   const sub = (st: Stage): string => {
@@ -229,7 +232,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
   { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
-  useEffect(() => { if (focus?.tab) { setTab(focus.tab); setFocus(null); } }, [focus, setFocus]);
+  useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
   const [limit, setLimit] = useState(20);
   const t = TABS.find(x => x.key === tab)!;
   const src = (x: typeof t) => (x.live ? live : periodRows);
@@ -240,20 +243,21 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
       return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
   ];
   const fs = focus?.stage;
+  const pk = focus?.pick;
   const rv = !fs && (tab === 'review' || tab === 'result' || tab === 'waiting');
-  const list = (fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
+  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
     .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
-      {fs && (
+      {(fs || pk) && (
         <div className={s.focus} data-testid="focus-chip">
-          <b>{STAGE_LABEL[fs]} {list.length}곳</b>
+          <b>{pk ? pk.label : STAGE_LABEL[fs!]} {list.length}곳</b>
           <button type="button" onClick={() => setFocus(null)}>전체 보기</button>
         </div>
       )}
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
-          <button key={x.key} role="tab" title={x.hint} aria-selected={!fs && x.key === tab} className={!fs && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
+          <button key={x.key} role="tab" title={x.hint} aria-selected={!fs && !pk && x.key === tab} className={!fs && !pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
             {x.label} <small>{rowsOf(x).length}</small>
           </button>
         ))}
@@ -304,7 +308,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} />}
-                {(() => { const k = mobileKey(r, fs ? 'now' : tab, today); return (
+                {(() => { const k = mobileKey(r, fs ? (STAGE_TAB[fs] ?? 'now') : tab, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span></div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{tab === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult

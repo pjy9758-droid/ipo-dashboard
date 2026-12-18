@@ -1,6 +1,7 @@
 'use client';
 import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS } from '@/lib/brokers';
+import { FitLine } from './FitLine';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
@@ -37,7 +38,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</h1>
+        <FitLine>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</FitLine>
         <p className={s.sub}>
           {label} 상장 {t.deals}건 · 증권사 {t.rows.length}곳 · 인수 총액 {eok(t.total)}
           {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
