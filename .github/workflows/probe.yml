@@ -15,7 +15,7 @@ jobs:
       - name: Raw DART filings (business section for themes)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20241015000370 20250620000288 20230113000114 20250508000634 20160129000145"
+          PROBE_RAW: "20240826000451 20250422000501 20221219000248 20250325000608 20160105000511"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
