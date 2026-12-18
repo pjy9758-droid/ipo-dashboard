@@ -14,6 +14,8 @@ const VIEWS: { key: View; label: string }[] = [
   { key: 'approval', label: '예비심사 승인율' }, { key: 'durations', label: '청구→상장 기간' },
 ];
 const pct = (x: number | null) => (x == null ? DASH : `${(x * 100).toFixed(0)}%`);
+/** 비율이 클수록 진한 빨강 (글씨가 읽히게 최대 0.55) */
+const heat = (share: number) => `rgba(200, 40, 62, ${Math.min(0.55, 0.06 + share * 0.9).toFixed(3)})`;
 const eok = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
 const days = (x: number | null) => (x == null ? DASH : `${Math.round(x)}일`);
 
@@ -56,14 +58,18 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
-          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 가장 많은 섹터 표시</p>
+          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시</p>
         <div className={s.scroll}>
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={s.r}>{x}</th>)}</tr></thead>
             <tbody>{sector.rows.map(r => (
               <tr key={r.broker} data-few={r.total < FEW} className={r.total < FEW ? s.few : ''}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
-                {sector.sectors.map(x => <td key={x} className={s.r}>{r.cells[x] ? <>{r.cells[x]}<small className={s.excl}>{pct(r.cells[x] / r.total)}</small></> : <span className={s.zero}>·</span>}</td>)}
+                {sector.sectors.map(x => {
+                  const share = r.cells[x] ? r.cells[x] / r.total : 0;
+                  return <td key={x} className={`${s.r} ${s.heat}`} {...(share ? { 'data-share': String(Math.round(share * 1000) / 1000), style: { backgroundColor: heat(share) } } : {})}>
+                    {r.cells[x] ? <>{r.cells[x]}<small className={s.excl}>{pct(share)}</small></> : <span className={s.zero}>·</span>}</td>;
+                })}
               </tr>
             ))}</tbody>
           </table>

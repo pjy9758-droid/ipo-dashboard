@@ -64,3 +64,15 @@ describe('규모별 점유율', () => {
     expect(within(band).getAllByRole('listitem')[0].textContent).toContain('1,200억');
   });
 });
+
+describe('업종 전문성 색칠', () => {
+  it('shades each sector cell by its share of the broker\'s deals, stronger for bigger shares', () => {
+    const L2 = (id: string, uw: string) => rec({ id, name: id, dates: { listing: '2025-01-10' }, offer: { underwriters: [uw] } });
+    const rs = [L2('a', 'NH투자증권'), L2('b', 'NH투자증권'), L2('c', 'NH투자증권'), L2('d', 'NH투자증권')];
+    render(<CompeteBoard records={rs} codes={{ a: '21210', b: '21210', c: '21210', d: '26110' }} today="2026-12-18" asOf="2026-12-18" />);
+    const cells = [...screen.getByTestId('sector').querySelectorAll('td[data-share]')] as HTMLElement[];
+    const bio = cells.find(c => c.dataset.share === '0.75')!, semi = cells.find(c => c.dataset.share === '0.25')!;
+    const alpha = (c: HTMLElement) => Number(c.style.backgroundColor.match(/[\d.]+\)$/)![0].slice(0, -1));
+    expect(alpha(bio)).toBeGreaterThan(alpha(semi));
+  });
+});
