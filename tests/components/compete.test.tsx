@@ -32,3 +32,35 @@ describe('주관사 경쟁력', () => {
     expect(within(screen.getByTestId('approval')).getByText('삼성')).toBeTruthy();
   });
 });
+
+describe('업종 전문성 테마 보기', () => {
+  it('switches from sectors to themes and filters by theme group', () => {
+    const rs = [rec({ id: 'a', name: 'a', dates: { listing: '2025-01-10' }, offer: { underwriters: ['유진투자증권'] } }),
+      rec({ id: 'b', name: 'b', dates: { listing: '2025-02-10' }, offer: { underwriters: ['NH투자증권'] } })];
+    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['휴머노이드'], b: ['HBM·첨단 패키징'] }} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '테마별' }));
+    const tb = screen.getByTestId('themes');
+    expect(within(tb).getByText('휴머노이드')).toBeTruthy();
+    expect(within(tb).getByText('HBM·첨단 패키징')).toBeTruthy();
+    fireEvent.click(within(tb).getByRole('button', { name: '로봇' }));
+    expect(within(tb).queryByText('HBM·첨단 패키징')).toBeNull();
+    expect(within(tb).getByText('휴머노이드').closest('tr')!.textContent).toContain('유진');
+  });
+});
+
+describe('규모별 점유율', () => {
+  const B = ['NH투자증권', '삼성증권', '미래에셋증권', '한국투자증권', 'KB증권', '대신증권', '신한투자증권', '하나증권', '키움증권', '신영증권', 'DB금융투자'];
+  const rs = [...B.flatMap((b, i) => Array.from({ length: 12 - i }, (_, k) => rec({ id: `${i}-${k}`, name: `${i}-${k}`, dates: { listing: '2025-03-10' }, offer: { underwriters: [b], amountKrw: 100e8 } }))),
+    rec({ id: 'eu', name: 'eu', dates: { listing: '2025-03-10' }, offer: { underwriters: ['유진투자증권'], amountKrw: 100e8 } })];
+  it('shows ten brokers, adds 유진 at the end when it is outside the top ten, and switches to offering amounts', () => {
+    render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '규모별 점유율' }));
+    const band = within(screen.getByTestId('sizes')).getByTestId('band-s');
+    const names = within(band).getAllByRole('listitem').map(li => li.querySelector('span')!.textContent);
+    expect(names).toHaveLength(11);
+    expect(names[10]).toBe('유진');
+    expect(band.textContent).toContain('중간값 100억');
+    fireEvent.click(screen.getByRole('button', { name: '공모금액' }));
+    expect(within(band).getAllByRole('listitem')[0].textContent).toContain('1,200억');
+  });
+});

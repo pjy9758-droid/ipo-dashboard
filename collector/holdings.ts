@@ -40,7 +40,7 @@ export async function collectHoldings(records: IpoRecord[], raw: { dart: DartOff
       if (issDoc) { c.issRceptNo = issuance.rceptNo; c.iss = parseIssuanceHoldings(issDoc); }
     }
     out.push(...buildHoldings(
-      { id: r.id, name: r.name, listing: r.dates.listing, finalPrice: r.offer.finalPrice, brokers: leadBrokers(r), filed: d.registrationFiled,
+      { id: r.id, name: r.name, listing: r.dates.listing, finalPrice: r.offer.finalPrice, brokers: leadBrokers(r), filed: d.registrationFiled, syndicate: d.syndicate,
         dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.bandRceptNo}` },
       c.final, c.iss));
   }

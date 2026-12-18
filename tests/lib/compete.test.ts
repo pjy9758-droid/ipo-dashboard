@@ -25,7 +25,12 @@ describe('sizeShare', () => {
       L('big', ['KB증권'], '2025-04-10', { offer: { amountKrw: 2_000e8 } })];
     const bands = sizeShare(rs, R);
     expect(bands.map(b => [b.label, b.deals])).toEqual([['300억 이하', 3], ['300억~1,000억', 0], ['1,000억 이상', 1]]);
-    expect(bands[0].ranks.slice(0, 2)).toEqual([{ broker: 'NH', n: 2, share: 2 / 3 }, { broker: '삼성', n: 1, share: 1 / 3 }]);
+    expect(bands[0].ranks.slice(0, 2)).toEqual([{ broker: 'NH', n: 2, share: 2 / 3, amount: 400e8, amountShare: 400 / 600 }, { broker: '삼성', n: 1, share: 1 / 3, amount: 200e8, amountShare: 200 / 600 }]);
+    expect(bands[0]).toMatchObject({ amount: 600e8, median: 200e8 });
+  });
+  it('co-lead deals split the amount evenly so amount shares add up to 100%', () => {
+    const b = sizeShare([L('a', ['NH투자증권', '삼성증권'], '2025-01-10', { offer: { amountKrw: 100e8 } })], R)[0];
+    expect(b.ranks.map(x => [x.broker, x.n, x.amount])).toEqual([['NH', 1, 50e8], ['삼성', 1, 50e8]]);
   });
 });
 
@@ -51,5 +56,23 @@ describe('durations', () => {
     const [all, nh] = durations(rs, R);
     expect(all.broker).toBe('전체');
     expect(nh).toMatchObject({ broker: 'NH', n: 2, review: 90, toFiling: 35, toListing: 35, total: 160 });
+  });
+});
+
+import { themeExpertise } from '@/lib/compete';
+
+describe('themeExpertise', () => {
+  it('per theme: deal count and lead brokers by deals; a company can sit in two themes', () => {
+    const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권', '유진투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10'),
+      L('old', ['삼성증권'], '2019-01-10'), L('none', ['KB증권'], '2025-04-10')];
+    const themes = { a: ['협동로봇'], b: ['협동로봇', 'AI 반도체'], c: ['AI 반도체'], old: ['협동로봇'] };
+    const t = themeExpertise(rs, themes, R);
+    expect(t.covered).toBe(3);            // 테마를 확인한 상장 (none은 수집 전)
+    expect(t.listed).toBe(4);
+    const robot = t.rows.find(r => r.theme === '협동로봇')!;
+    expect(robot.group).toBe('로봇');
+    expect(robot.deals).toBe(2);
+    expect(robot.ranks).toEqual([{ broker: 'NH', n: 2 }, { broker: '유진', n: 1 }]);
+    expect(t.rows.map(r => r.theme)).toEqual(['AI 반도체', '협동로봇']);   // 딜 많은 순, 같으면 테마 목록 순서
   });
 });

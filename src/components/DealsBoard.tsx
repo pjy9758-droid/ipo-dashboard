@@ -43,7 +43,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>조건에 맞는 딜 {sum.count}건{sum.medianDiscount != null ? `, 할인율 가운데 ${sum.medianDiscount.toFixed(1)}%` : ''}</h1>
+        <h1>유사 딜 비교</h1>
         <p className={s.sub}>일반 상장만 · 상장일 기준 · {asOf} 수집. 밸류에이션 방법·배수·할인율은 증권신고서 공모가 산정 요약표</p>
       </header>
       <PcNote />
@@ -69,8 +69,8 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
 
       <div className={`${s.avgs} ${d.six}`}>
         <div data-testid="sum-count"><span>딜 수</span><b>{sum.count}건</b></div>
-        <div data-testid="sum-discount"><span>할인율 가운데</span><b>{pctPt(sum.medianDiscount)}</b></div>
-        <div><span>기관경쟁률 가운데</span><b>{fmtComp(sum.medianComp)}</b></div>
+        <div data-testid="sum-discount"><span>할인율 중간값</span><b>{pctPt(sum.medianDiscount)}</b></div>
+        <div><span>기관경쟁률 중간값</span><b>{fmtComp(sum.medianComp)}</b></div>
         <div><span>첫날 수익률 평균</span><b className={tone(sum.avgFirstDay)}>{fmtSignedPct(sum.avgFirstDay)}</b></div>
         <div><span>밴드 상단 이상</span><b>{fmtPct(sum.aboveBand, 0)}</b></div>
         <div><span>현재 공모가 하회</span><b>{fmtPct(sum.belowOffer, 0)}</b></div>
@@ -78,7 +78,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
 
       <div className={d.two}>
         <section data-testid="models">
-          <h2 className={d.h2}>밸류에이션 방법별 배수·할인율 <small>가운데 값</small></h2>
+          <h2 className={d.h2}>밸류에이션 방법별 배수·할인율 <small>중간값</small></h2>
           {models.length === 0 ? <p className={s.note}>공모가 산정 요약표를 읽은 딜이 없습니다. 수집이 끝나면 채워집니다.</p> : (
             <table className={s.table}>
               <thead><tr><th>밸류에이션 방법</th><th className={s.r}>건수</th><th className={s.r}>배수</th><th className={s.r}>할인율</th></tr></thead>

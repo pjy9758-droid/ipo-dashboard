@@ -46,7 +46,7 @@ const after = (listing: string | undefined, l?: Lockup) =>
 
 /** brokers: 이 공모의 대표·공동주관사 짧은 이름 (첫째가 대표주관사) */
 export function buildHoldings(
-  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string; brokers: string[]; filed?: string },
+  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string; brokers: string[]; filed?: string; syndicate?: { name: string; shares?: number }[] },
   f: FinalTermsHoldings, iss?: IssuanceHoldings,
 ): Holding[] {
   const base = { recordId: r.id, company: r.name, ...(r.listing ? { listing: r.listing } : {}) };
@@ -75,9 +75,20 @@ export function buildHoldings(
       sellableFrom: after(r.listing, { months: f.warrant.fromMonths }), until: after(r.listing, { months: f.warrant.toMonths }),
       ...(r.brokers.length > 1 ? { note: `공동주관 (${r.brokers.join('·')}): 회사별 배분은 공시 확인` } : {}) });
   if (iss?.unsubscribed && iss.unsubscribedBy.length) {
-    const by = [...new Set(iss.unsubscribedBy.map(brokerShort))].join('·');
-    push(by, { kind: 'unsubscribed', shares: iss.unsubscribed, sellableFrom: r.listing,
-      ...(iss.unsubscribedBy.length > 1 ? { note: `${by} 공동 인수 (회사별 수량은 공시에 없음)` } : {}) });
+    const firms = [...new Set(iss.unsubscribedBy.map(brokerShort))];
+    const by = firms.join('·');
+    const notes: string[] = [];
+    if (firms.length > 1) {
+      // 회사별 수량은 공시에 없어서 인수단 표의 인수 주식 비율로 나눈 추정치를 적는다
+      const sh = firms.map(f => r.syndicate?.find(x => brokerShort(x.name) === f)?.shares);
+      const sum = sh.reduce<number>((a, x) => a + (x ?? 0), 0);
+      notes.push(sh.every(x => x) && sum
+        ? `${by} 공동 인수 · 인수 비율로 나누면 ${firms.map((f, i) => `${f} 약 ${Math.round(iss.unsubscribed! * sh[i]! / sum).toLocaleString('ko-KR')}주`).join(', ')} (추정)`
+        : `${by} 공동 인수 (회사별 수량은 공시에 없음)`);
+    }
+    const gone = [iss.obligationCancelled && f.obligation.length && '의무인수분', iss.conditionalCancelled && f.conditional.length && '1% 의무취득분'].filter(Boolean);
+    if (gone.length) notes.push(`실권주가 ${gone.join('·')}보다 많아 ${gone.length > 1 ? '둘 다 ' : ''}발행 안 함`);
+    push(by, { kind: 'unsubscribed', shares: iss.unsubscribed, sellableFrom: r.listing, ...(notes.length ? { note: notes.join(' · ') } : {}) });
   }
   for (const x of rows) for (const k of Object.keys(x) as (keyof Holding)[]) if (x[k] === undefined) delete x[k];
   return rows;

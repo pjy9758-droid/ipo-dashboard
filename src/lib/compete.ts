@@ -2,6 +2,7 @@ import type { IpoRecord } from './types';
 import { brokerShort, leadBrokers } from './brokers';
 import { SECTORS, sectorOf } from './sector';
 import { daysBetween } from './dates';
+import { THEMES, groupOf } from './themes';
 
 /** 고른 기간 (연도, 양 끝 포함) */
 export interface YearRange { from: number; to: number }
@@ -30,17 +31,33 @@ export function sectorExpertise(records: IpoRecord[], codes: Record<string, stri
   return { sectors, rows };
 }
 
+/** 테마별 딜 수와 대표주관 순위. 한 회사가 여러 테마에 들어갈 수 있다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
+export function themeExpertise(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange) {
+  const rs = listedIn(records, range);
+  const covered = rs.filter(r => themes[r.id]);
+  const rows = THEMES.map(theme => {
+    const xs = covered.filter(r => themes[r.id].includes(theme));
+    return { theme, group: groupOf(theme)!, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length })) };
+  }).filter(r => r.deals).sort((a, b) => b.deals - a.deals || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
+  return { rows, covered: covered.length, listed: rs.length };
+}
+
 export const SIZE_BANDS = [
   { key: 's', label: '300억 이하', test: (a: number) => a <= 300e8 },
   { key: 'm', label: '300억~1,000억', test: (a: number) => a > 300e8 && a < 1000e8 },
   { key: 'l', label: '1,000억 이상', test: (a: number) => a >= 1000e8 },
 ];
-/** 공모 규모 구간별 주관사 점유율 (딜 건수 기준, 공동주관은 각자 1건) */
+/** 공모 규모 구간별 주관사 점유율. 건수는 공동주관 각자 1건, 공모금액은 공동주관끼리 똑같이 나눈다 */
 export function sizeShare(records: IpoRecord[], range: YearRange) {
   const rs = listedIn(records, range).filter(r => r.offer.amountKrw != null);
   return SIZE_BANDS.map(b => {
     const xs = rs.filter(r => b.test(r.offer.amountKrw!));
-    return { key: b.key, label: b.label, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length, share: ys.length / xs.length })) };
+    const amount = xs.reduce((a, r) => a + r.offer.amountKrw!, 0);
+    const ranks = byLead(xs).map(([broker, ys]) => {
+      const amt = ys.reduce((a, r) => a + r.offer.amountKrw! / leadBrokers(r).length, 0);
+      return { broker, n: ys.length, share: ys.length / xs.length, amount: amt, amountShare: amount ? amt / amount : 0 };
+    });
+    return { key: b.key, label: b.label, deals: xs.length, amount, median: median(xs.map(r => r.offer.amountKrw!)), ranks };
   });
 }
 

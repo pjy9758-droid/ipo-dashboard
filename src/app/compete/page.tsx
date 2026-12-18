@@ -1,6 +1,6 @@
 import { SiteNav, BrokerTabs } from '@/components/SiteNav';
 import { CompeteBoard } from '@/components/CompeteBoard';
-import { loadIndustry, loadMeta, loadRecords } from '@/lib/data';
+import { loadIndustry, loadMeta, loadRecords, loadThemes } from '@/lib/data';
 import { withoutRelisting } from '@/lib/stats';
 import { todayKst, toKstDate } from '@/lib/dates';
 
@@ -12,7 +12,7 @@ export default function CompetePage() {
     <>
       <SiteNav current="compete" />
       <BrokerTabs current="compete" />
-      <CompeteBoard records={withoutRelisting(loadRecords())} codes={loadIndustry()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
+      <CompeteBoard records={withoutRelisting(loadRecords())} codes={loadIndustry()} themes={loadThemes()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );
 }

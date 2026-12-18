@@ -39,7 +39,14 @@ describe('buildHoldings', () => {
       { ...E, obligation: [lot('유진투자증권㈜', 24_000, { lockup: { months: 6 } })], conditional: [lot('유진투자증권㈜', 8_000)] },
       { obligationCancelled: true, conditionalCancelled: true, unsubscribed: 111_447, unsubscribedBy: ['유진투자증권', '신영증권'] });
     expect(rows.map(r => r.kind)).toEqual(['unsubscribed']);
-    expect(rows[0]).toMatchObject({ broker: '유진·신영', shares: 111_447, sellableFrom: '2026-11-30', note: '유진·신영 공동 인수 (회사별 수량은 공시에 없음)' });
+    expect(rows[0]).toMatchObject({ broker: '유진·신영', shares: 111_447, sellableFrom: '2026-11-30', note: '유진·신영 공동 인수 (회사별 수량은 공시에 없음) · 실권주가 의무인수분·1% 의무취득분보다 많아 둘 다 발행 안 함' });
+  });
+
+  it('says why the 1% and obligation shares are gone, and splits shared unsubscribed shares by underwriting share as an estimate', () => {
+    const rows = buildHoldings({ ...rec, syndicate: [{ name: '유진증권', shares: 760_000 }, { name: '신영증권', shares: 40_000 }] },
+      { ...E, obligation: [lot('유진투자증권㈜', 24_000)], conditional: [lot('유진투자증권㈜', 8_000)] },
+      { obligationCancelled: true, conditionalCancelled: true, unsubscribed: 111_447, unsubscribedBy: ['유진투자증권', '신영증권'] });
+    expect(rows[0].note).toBe('유진·신영 공동 인수 · 인수 비율로 나누면 유진 약 105,875주, 신영 약 5,572주 (추정) · 실권주가 의무인수분·1% 의무취득분보다 많아 둘 다 발행 안 함');
   });
 
   it('1% shares without an issuance report yet are kept but marked unconfirmed', () => {

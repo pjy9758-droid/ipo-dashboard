@@ -94,9 +94,21 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .sizeGrid h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
 .sizeGrid h3 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
 .sizeGrid ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.sizeGrid li { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 10px; font-size: 14px; }
+.sizeGrid li { display: grid; grid-template-columns: 20px 44px 1fr auto; align-items: center; gap: 8px; font-size: 14px; padding: 2px 4px; border-radius: 6px; }
+.sizeGrid li em { font-style: normal; color: var(--g500); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
+.sizeGrid li.mineRow { background: #fcecee; }
+.sizeGrid li.mineRow span { color: #c8283e; }
+.sizeGrid li.outside { margin-top: 6px; border-top: 1px dashed var(--g200); border-radius: 0 0 6px 6px; padding-top: 8px; }
+.bandSub { font-size: 13px; color: var(--g500); margin: -4px 0 12px; }
 .sizeGrid li span { font-weight: 600; }
 .sizeGrid li i { height: 10px; border-radius: 3px; background: #c8283e; opacity: .8; min-width: 2px; }
 .sizeGrid li b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--g700); white-space: nowrap; }
 @media (max-width: 960px) { .sizeGrid { grid-template-columns: 1fr; } }
 .panelCap { font-size: 13px; color: var(--g500); margin: 4px 0 6px; }
+.subBar { display: flex; gap: 6px; margin: 4px 0 10px; }
+.groupBar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.small { font-size: 12.5px; padding: 4px 10px; }
+.muted { color: var(--g500); font-size: 13px; }
+.rankCell { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
+.rankCell span { white-space: nowrap; }
+.mine { color: #c8283e; font-weight: 700; }

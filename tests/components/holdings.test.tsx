@@ -100,3 +100,13 @@ describe('취득 여부 미확인 물량', () => {
     expect(screen.getByText('모름')).toBeTruthy();
   });
 });
+
+describe('비고 줄바꿈', () => {
+  it('puts each note part and anything in parentheses on its own line', () => {
+    const h = { recordId: 'r', company: '유캐스트', listing: '2026-11-30', broker: '유진·신영', kind: 'unsubscribed' as const, shares: 111_447, sellableFrom: '2026-11-30',
+      note: '유진·신영 공동 인수 (회사별 수량은 공시에 없음) · 실권주가 의무인수분보다 많아 발행 안 함', source: 'x' };
+    render(<HoldingsBoard holdings={[h]} today="2026-12-18" asOf="2026-12-18" />);
+    const lines = [...screen.getByTestId('memo').querySelectorAll('span')].map(x => x.textContent);
+    expect(lines).toEqual(['유진·신영 공동 인수', '(회사별 수량은 공시에 없음)', '실권주가 의무인수분보다 많아 발행 안 함']);
+  });
+});

@@ -26,6 +26,12 @@ function When({ h, today }: { h: Holding; today: string }) {
 }
 
 /** 주관사가 공모에서 받은 물량과 매도(행사) 가능일 */
+/** 비고: 부분마다, 괄호 설명도 따로 한 줄씩 (칸 안에서 어색하게 끊기지 않게) */
+function memoLines(h: { until?: string; note?: string }): string[] {
+  const parts = [h.until ? `${h.until}까지 행사` : '', ...(h.note ?? '').split(' · ')].filter(Boolean);
+  return parts.flatMap(p => p.split(/\s(?=\()/));
+}
+
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
   // 처음엔 유진 물량 (유진 줄이 없으면 전체)
   const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
@@ -70,7 +76,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
                   <td className={s.num}>{won(h.amountKrw ?? (v.cost ? v.cost * h.shares : undefined))}</td>
                   <td className={`${s.num} ${v.gain == null ? '' : v.gain >= 0 ? s.up : s.down}`} data-testid="gain">{v.gain == null ? '–' : krwShort(v.gain)}</td>
                   <td>{h.listing ?? '–'}</td>
-                  <td className={s.memo}>{[h.until ? `${h.until}까지 행사` : '', h.note ?? ''].filter(Boolean).join(' · ') || '–'}</td>
+                  <td className={s.memo} data-testid="memo">{memoLines(h).length ? memoLines(h).map((l, i) => <span key={i}>{l}</span>) : '–'}</td>
                   <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
                 </tr>
               ); })}

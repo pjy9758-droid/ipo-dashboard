@@ -172,7 +172,7 @@ function SectorSection({ records, industry, today, years }: { records: IpoRecord
       </div>
       <div className={s.scroll}>
         <table className={s.table}>
-          <thead><tr><th>섹터</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 가운데</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
+          <thead><tr><th>섹터</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
           <tbody>
             {rows.map(r => (
               <Fragment key={r.sector}>

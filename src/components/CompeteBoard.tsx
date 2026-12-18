@@ -1,7 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { IpoRecord } from '@/lib/types';
-import { approvalRates, durations, sectorExpertise, sizeShare } from '@/lib/compete';
+import { approvalRates, durations, sectorExpertise, sizeShare, themeExpertise } from '@/lib/compete';
+import { THEME_GROUPS } from '@/lib/themes';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
 
@@ -13,17 +14,23 @@ const VIEWS: { key: View; label: string }[] = [
   { key: 'approval', label: '예비심사 승인율' }, { key: 'durations', label: '청구→상장 기간' },
 ];
 const pct = (x: number | null) => (x == null ? DASH : `${(x * 100).toFixed(0)}%`);
+const eok = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
 const days = (x: number | null) => (x == null ? DASH : `${Math.round(x)}일`);
 
 /** 주관사 경쟁력: 업종 전문성 · 공모 규모별 점유율 · 예비심사 승인율 · 청구부터 상장까지 걸린 기간 */
-export function CompeteBoard({ records, codes, today, asOf }: { records: IpoRecord[]; codes: Record<string, string>; today: string; asOf: string }) {
+export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { records: IpoRecord[]; codes: Record<string, string>; themes?: Record<string, string[]>; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
   const [to, setTo] = useState(thisYear);
   const [view, setView] = useState<View>('sector');
   const range = useMemo(() => ({ from, to }), [from, to]);
   const sector = useMemo(() => sectorExpertise(records, codes, range), [records, codes, range]);
+  const [by, setBy] = useState<'sector' | 'theme'>('sector');
+  const [group, setGroup] = useState<string>('전체');
+  const theme = useMemo(() => themeExpertise(records, themes, range), [records, themes, range]);
+  const themeRows = theme.rows.filter(r => group === '전체' || r.group === group);
   const sizes = useMemo(() => sizeShare(records, range), [records, range]);
+  const [sizeBy, setSizeBy] = useState<'n' | 'amount'>('n');
   const approval = useMemo(() => approvalRates(records, range), [records, range]);
   const dur = useMemo(() => durations(records, range), [records, range]);
   const years = Array.from({ length: thisYear - FIRST + 1 }, (_, i) => thisYear - i);
@@ -43,6 +50,11 @@ export function CompeteBoard({ records, codes, today, asOf }: { records: IpoReco
         <span className={s.perfTo}>5건 미만은 흐리게</span>
       </div>
       {view === 'sector' && (
+        <div className={s.subBar}>
+          {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
+        </div>
+      )}
+      {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 가장 많은 섹터 표시</p>
         <div className={s.scroll}>
@@ -58,18 +70,60 @@ export function CompeteBoard({ records, codes, today, asOf }: { records: IpoReco
         </div>
         </div>
       )}
+      {view === 'sector' && by === 'theme' && (
+        <div data-testid="themes">
+          <div className={s.groupBar}>
+            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}
+          </div>
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 테마 확인 {theme.covered}곳 / 상장 {theme.listed}곳</p>
+          {themeRows.length ? (
+        <div className={s.scroll}>
+          <table className={s.table}>
+            <thead><tr><th>테마</th><th>분야</th><th className={s.r}>상장</th><th>대표주관 순위</th><th className={s.r}>유진</th></tr></thead>
+            <tbody>{themeRows.map(r => {
+              const eu = r.ranks.find(x => x.broker === '유진');
+              return (
+                <tr key={r.theme} data-few={r.deals < FEW} className={r.deals < FEW ? s.few : ''}>
+                  <td className={s.yr}>{r.theme}</td><td className={s.muted}>{r.group}</td><td className={s.r}>{r.deals}</td>
+                  <td className={s.rankCell}>{r.ranks.slice(0, 4).map((x, i) => <span key={x.broker} className={x.broker === '유진' ? s.mine : ''}>{i + 1}. {x.broker} {x.n}</span>)}</td>
+                  <td className={s.r}>{eu ? <b className={s.mine}>{eu.n}</b> : <span className={s.zero}>·</span>}</td>
+                </tr>
+              );
+            })}</tbody>
+          </table>
+        </div>
+          ) : <p className={s.secNote}>{theme.covered ? '이 분야 상장 없음' : '테마 수집 중 (몇 번의 수집에 걸쳐 채워짐)'}</p>}
+        </div>
+      )}
       {view === 'sizes' && (
         <div data-testid="sizes">
-          <p className={s.panelCap}>딜 건수 기준 상위 5곳</p>
+          <div className={s.subBar}>
+            {(['n', 'amount'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${sizeBy === k ? s.on : ''}`} aria-pressed={sizeBy === k} onClick={() => setSizeBy(k)}>{k === 'n' ? '딜 건수' : '공모금액'}</button>)}
+          </div>
+          <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳 · 공동주관은 각자 1건' : '공모금액 기준 상위 10곳 · 공동주관은 금액을 똑같이 나눔'} · 유진이 10위 밖이면 맨 아래에 표시</p>
         <div className={s.sizeGrid}>
-          {sizes.map(b => (
-            <div key={b.key}>
-              <h3>{b.label} <small>{b.deals}건</small></h3>
-              {b.ranks.length ? <ol>{b.ranks.slice(0, 5).map(x => (
-                <li key={x.broker}><span>{x.broker}</span><i style={{ width: `${x.share * 100}%` }} /><b>{x.n}건 · {pct(x.share)}</b></li>
-              ))}</ol> : <p className={s.secNote}>딜 없음</p>}
-            </div>
-          ))}
+          {sizes.map(b => {
+            const ranked = [...b.ranks].sort((x, y) => (sizeBy === 'n' ? y.n - x.n : y.amount - x.amount));
+            const top = ranked.slice(0, 10);
+            const eu = ranked.findIndex(x => x.broker === '유진');
+            const list = eu >= 10 ? [...top, ranked[eu]] : top;
+            const max = Math.max(...top.map(x => (sizeBy === 'n' ? x.share : x.amountShare)), 0.0001);
+            return (
+              <div key={b.key} data-testid={`band-${b.key}`}>
+                <h3>{b.label} <small>{b.deals}건 · {eok(b.amount)}</small></h3>
+                <p className={s.bandSub}>공모금액 중간값 {b.median == null ? DASH : eok(b.median)}</p>
+                {list.length ? <ol>{list.map(x => {
+                  const v = sizeBy === 'n' ? x.share : x.amountShare;
+                  return (
+                    <li key={x.broker} className={`${x.broker === '유진' ? s.mineRow : ''} ${ranked.indexOf(x) >= 10 ? s.outside : ''}`}>
+                      <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i style={{ width: `${(v / max) * 100}%` }} />
+                      <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)} · {pct(v)}</b>
+                    </li>
+                  );
+                })}</ol> : <p className={s.secNote}>딜 없음</p>}
+              </div>
+            );
+          })}
         </div>
         </div>
       )}

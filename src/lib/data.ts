@@ -1,4 +1,5 @@
 import { isPolicyNews } from './policy-filter';
+import { themesOf } from './themes';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem, PressRelease, Disclosure } from './types';
@@ -39,4 +40,13 @@ export function loadIndustry(): Record<string, string> {
 /** KRX 종가로 본 상장 2·3년 뒤 주가 (data/long-prices.json). 아직 없으면 undefined */
 export function loadLongPrices(): import('./yearly').LongPrices | undefined {
   return existsSync(join(process.cwd(), 'data', 'long-prices.json')) ? read('long-prices.json') : undefined;
+}
+
+/** 회사 id → 테마 (data/themes.json의 낱말 수로 계산). 아직 없으면 빈 값 */
+export function loadThemes(): Record<string, string[]> {
+  if (!existsSync(join(process.cwd(), 'data', 'themes.json'))) return {};
+  const f = read('themes.json') as { byId: Record<string, { h?: Record<string, [number, number]> }> };
+  const out: Record<string, string[]> = {};
+  for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = themesOf(e.h);
+  return out;
 }
