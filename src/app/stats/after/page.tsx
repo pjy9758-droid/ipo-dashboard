@@ -4,7 +4,7 @@ import { loadIndex, loadIndustry, loadLongPrices, loadMeta, loadRecords, loadThe
 import { withoutRelisting } from '@/lib/stats';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '상장 후 성과 · IPO 현황' };
+export const metadata = { title: '상장 후 성과 · ipoipoipo' };
 
 export default function StatsPage() {
   const meta = loadMeta();

@@ -2,6 +2,7 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { SiteNav } from '@/components/SiteNav';
 
 afterEach(cleanup);
@@ -49,7 +50,7 @@ describe('brand and search', () => {
   it('brand text only, no company name', () => {
     render(<SiteNav current="home" />);
     expect(screen.queryByRole('img')).toBeNull();
-    expect(screen.getByRole('link', { name: /IPO.*현황/ })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'ipoipoipo' }).getAttribute('href')).toMatch(/^\/?$/);
     expect(document.body.textContent).not.toContain('유진');
   });
   it('every page has the company search box', () => {
@@ -63,3 +64,12 @@ describe('brand and search', () => {
     expect(m.className).toMatch(/on/i);
   });
 });
+
+describe('사이트 이름 ipoipoipo', () => {
+  it('no page title or code still says IPO 현황', () => {
+    const files = execSync('grep -rl "IPO 현황" src || true', { encoding: 'utf-8' }).trim();
+    expect(files).toBe('');
+    expect(readFileSync('src/app/layout.tsx', 'utf-8')).toContain("title: 'ipoipoipo'");
+  });
+});
+

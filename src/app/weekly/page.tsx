@@ -3,7 +3,7 @@ import { WeeklyBoard } from '@/components/WeeklyBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '주간 리포트 · IPO 현황' };
+export const metadata = { title: '주간 리포트 · ipoipoipo' };
 
 export default function WeeklyPage() {
   const meta = loadMeta();

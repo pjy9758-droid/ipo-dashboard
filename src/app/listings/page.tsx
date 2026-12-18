@@ -3,7 +3,7 @@ import { ListingsBoard } from '@/components/ListingsBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '상장 리스트 · IPO 현황' };
+export const metadata = { title: '상장 리스트 · ipoipoipo' };
 
 export default function ListingsPage() {
   const meta = loadMeta();

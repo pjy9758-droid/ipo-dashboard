@@ -3,7 +3,7 @@ import { DealsBoard } from '@/components/DealsBoard';
 import { loadMeta, loadRecords, loadThemeInfo } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '유사 딜 · IPO 현황' };
+export const metadata = { title: '유사 딜 · ipoipoipo' };
 
 export default function DealsPage() {
   const meta = loadMeta();

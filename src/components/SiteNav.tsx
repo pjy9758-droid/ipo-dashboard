@@ -21,7 +21,7 @@ export function SiteNav({ current }: { current: Page }) {
     <>
       <nav className={s.nav}>
         <span className={s.brand}>
-          <Link href="/" className={s.logo}>IPO<b>.</b>현황</Link>
+          <Link href="/" className={s.logo} aria-label="ipoipoipo">ipo<b>ipo</b>ipo</Link>
         </span>
         <div className={s.links} data-testid="nav-top">
           {GROUPS.map(g => {

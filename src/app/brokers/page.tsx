@@ -4,7 +4,7 @@ import { loadMeta, loadRecords } from '@/lib/data';
 import { withoutRelisting } from '@/lib/stats';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '예비심사 동향 · 주관사 · IPO 현황' };
+export const metadata = { title: '예비심사 동향 · 주관사 · ipoipoipo' };
 
 export default function BrokersPage() {
   const meta = loadMeta();

@@ -15,7 +15,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const r = loadRecords().find(x => x.id === id);
-  return { title: r ? `${r.name} · IPO 현황` : 'IPO 현황' };
+  return { title: r ? `${r.name} · ipoipoipo` : 'ipoipoipo' };
 }
 
 export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {

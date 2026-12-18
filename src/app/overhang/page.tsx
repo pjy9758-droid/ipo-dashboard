@@ -3,7 +3,7 @@ import { OverhangBoard } from '@/components/OverhangBoard';
 import { loadHoldings, loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '오버행 · IPO 현황' };
+export const metadata = { title: '오버행 · ipoipoipo' };
 
 export default function OverhangPage() {
   const meta = loadMeta();

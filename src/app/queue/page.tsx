@@ -3,7 +3,7 @@ import { QueueBoard } from '@/components/QueueBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '예비심사 대기 · IPO 현황' };
+export const metadata = { title: '예비심사 대기 · ipoipoipo' };
 
 export default function QueuePage() {
   const meta = loadMeta();

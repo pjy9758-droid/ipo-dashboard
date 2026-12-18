@@ -3,7 +3,7 @@ import { HoldingsBoard } from '@/components/HoldingsBoard';
 import { loadHoldings, loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '주관사 물량 · IPO 현황' };
+export const metadata = { title: '주관사 물량 · ipoipoipo' };
 
 export default function HoldingsPage() {
   const meta = loadMeta();
