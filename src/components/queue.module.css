@@ -1,5 +1,5 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 40px; }
-.head h1 { font-size: 36px; font-weight: 700; letter-spacing: -.035em; }
+.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .head p { margin-top: 10px; font-size: 16px; color: var(--g600); word-break: keep-all; }
 .head .bench { font-size: 14px; color: var(--g500); margin-top: 6px; }
 .check { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-size: 14px; color: var(--g700); cursor: pointer; }

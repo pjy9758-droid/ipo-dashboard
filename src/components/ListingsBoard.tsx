@@ -59,10 +59,6 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
 
   return (
     <main className={s.wrap}>
-      <div className={s.views} role="group" aria-label="보기">
-        <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>
-        <button type="button" aria-pressed={view === 'review'} className={view === 'review' ? s.viewOn : ''} onClick={() => setView('review')}>미승인·철회</button>
-      </div>
       <header className={s.head}>
         {view === 'listed' ? <>
           <h1>{label} 상장 {rows.length}곳, 공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</h1>
@@ -72,6 +68,10 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
           <p className={s.sub}>미승인 {review.filter(x => x.kind === 'rejected').length} · 심사 철회 {review.filter(x => x.kind === 'withdrawn').length} · 공모 철회 {review.filter(x => x.kind === 'offerWithdrawn').length} · 미승인·심사 철회는 결과일, 공모 철회는 증권신고서 제출일 기준 · {asOf} 수집</p>
         </>}
       </header>
+      <div className={s.views} role="group" aria-label="보기">
+        <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>
+        <button type="button" aria-pressed={view === 'review'} className={view === 'review' ? s.viewOn : ''} onClick={() => setView('review')}>미승인·철회</button>
+      </div>
 
       <div className={s.filters}>
         <div className={s.line}>

@@ -1,5 +1,5 @@
-.wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 96px; }
-.head h1 { font-size: 40px; font-weight: 700; letter-spacing: -.03em; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
+.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.03em; }
 .sub { margin-top: 8px; color: var(--g600); font-size: 15px; }
 .box { margin-top: 28px; padding: 22px 24px; border: 1px solid var(--g200); border-radius: 14px; }
 .search { width: 100%; border: 2px solid var(--accent); border-radius: 10px; padding: 12px 16px; font: inherit; font-size: 16px; outline: none; }

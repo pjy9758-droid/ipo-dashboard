@@ -1,4 +1,4 @@
-.wrap { max-width: 1440px; margin: 0 auto; padding: 64px 48px 96px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
 .head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .sub { margin-top: 14px; font-size: 16px; color: var(--g600); }
 .filters { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
@@ -96,7 +96,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 }
 
 /* 상장 / 미승인·철회 보기 전환 */
-.views { display: inline-flex; gap: 4px; padding: 4px; background: var(--g100); border-radius: 12px; margin-bottom: 16px; }
+.views { display: inline-flex; gap: 4px; padding: 4px; background: var(--g100); border-radius: 12px; margin: 16px 0 8px; }
 .views button { border: 0; background: transparent; padding: 8px 16px; border-radius: 9px; font: inherit; font-weight: 600; color: var(--g600); cursor: pointer; }
 .views .viewOn { background: #fff; color: var(--g900); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .kind { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
