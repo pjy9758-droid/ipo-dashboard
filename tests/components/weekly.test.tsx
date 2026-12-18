@@ -41,7 +41,7 @@ describe('WeeklyBoard', () => {
 
 describe('nav', () => {
   it('has a 주간 리포트 link', () => {
-    render(<SiteNav current="home" />);
+    render(<SiteNav current="weekly" />);
     expect(screen.getByRole('link', { name: '주간 리포트' }).getAttribute('href')).toMatch(/^\/weekly\/?$/);
   });
 });

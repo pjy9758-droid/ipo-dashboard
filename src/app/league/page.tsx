@@ -1,4 +1,4 @@
-import { SiteNav, BrokerTabs } from '@/components/SiteNav';
+import { SiteNav } from '@/components/SiteNav';
 import { LeagueBoard } from '@/components/LeagueBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { withoutRelisting } from '@/lib/stats';
@@ -11,7 +11,6 @@ export default function LeaguePage() {
   return (
     <>
       <SiteNav current="league" />
-      <BrokerTabs current="league" />
       <LeagueBoard records={withoutRelisting(loadRecords())} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );

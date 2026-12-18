@@ -1,4 +1,4 @@
-import { SiteNav, BrokerTabs } from '@/components/SiteNav';
+import { SiteNav } from '@/components/SiteNav';
 import { BrokerBoard } from '@/components/BrokerBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { withoutRelisting } from '@/lib/stats';
@@ -11,7 +11,6 @@ export default function BrokersPage() {
   return (
     <>
       <SiteNav current="brokers" />
-      <BrokerTabs current="brokers" />
       <BrokerBoard records={withoutRelisting(loadRecords())} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );
