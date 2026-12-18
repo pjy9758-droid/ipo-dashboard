@@ -77,9 +77,7 @@ describe('HoldingsBoard', () => {
     render(<HoldingsBoard holdings={rows} today="2026-12-15" asOf="2026-12-15" />);
     const names = () => screen.getAllByTestId('holding').map(r => within(r).getByTestId('company').textContent);
     const pick0 = screen.getByRole('combobox', { name: '주관사' });
-    expect(pick0).toHaveProperty('value', '유진');            // 처음엔 유진 물량
-    expect(names()).toEqual(['B사', 'C사']);
-    fireEvent.change(pick0, { target: { value: '' } });
+    expect(pick0).toHaveProperty('value', '');               // 처음엔 전체
     expect(names()).toEqual(['A사', 'B사', 'C사']);
     expect(within(screen.getAllByTestId('holding')[0]).getByTestId('broker').textContent).toBe('NH');
     const pick = screen.getByRole('combobox', { name: '주관사' });

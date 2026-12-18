@@ -91,4 +91,4 @@ export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerR
 }
 
 /** 주관사·리그테이블·주관사 물량을 처음 열 때 고를 증권사 (사용자 요청) */
-export const DEFAULT_FOCUS = '유진';
+export const DEFAULT_FOCUS = '';   // 처음엔 어느 증권사도 강조하지 않음

@@ -82,3 +82,12 @@ describe('유사 딜 테마', () => {
     expect(names()).toEqual(['가바이오']);
   });
 });
+
+describe('no house broker', () => {
+  it('no broker row is highlighted', () => {
+    render(<DealsBoard records={rs} today={T} asOf={T} />);
+    expect(screen.getByTestId('b-유진')).toBeTruthy();
+    expect(document.querySelector('[data-testid^="b-"][class*="focus"]')).toBeNull();
+  });
+});
+

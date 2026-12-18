@@ -32,9 +32,8 @@ describe('BrokerBoard', () => {
   it('no broker is fixed: headline follows the top broker, and picking one highlights its row and headline', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     const h = () => screen.getByRole('heading', { level: 1 }).textContent ?? '';
-    expect(screen.getByRole('combobox', { name: '강조할 증권사' })).toHaveProperty('value', '유진');   // 처음엔 유진 강조
-    expect(h()).toMatch(/^유진 /);
-    expect(screen.getByTestId('row-유진').className).toMatch(/home/);
+    expect(screen.getByRole('combobox', { name: '강조할 증권사' })).toHaveProperty('value', '');   // 처음엔 강조 없음
+    expect(screen.getByTestId('row-유진').className).not.toMatch(/home/);
     fireEvent.change(screen.getByRole('combobox', { name: '강조할 증권사' }), { target: { value: '상상인' } });
     expect(h()).toMatch(/^상상인 /);
     expect(screen.getByTestId('row-상상인').className).toMatch(/home/);

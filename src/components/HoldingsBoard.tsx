@@ -33,7 +33,7 @@ function memoLines(h: { until?: string; note?: string }): string[] {
 }
 
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
-  // 처음엔 유진 물량 (유진 줄이 없으면 전체)
+  // 처음엔 전체 (DEFAULT_FOCUS 가 비어 있음)
   const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
   const all = visibleHoldings(holdings, today);
   const brokers = [...new Set(all.flatMap(h => h.broker.split('·')))].sort((a, b) => a.localeCompare(b, 'ko'));

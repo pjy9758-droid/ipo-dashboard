@@ -118,7 +118,7 @@ export function parseIssuanceHoldings(xml: string): IssuanceHoldings {
   const m = /([\d,]+)주의실권이발생하였으며,(.{0,120}?)가자기계산으로인수/.exec(text);
   if (m) {
     out.unsubscribed = parseNumber(m[1]);
-    // "대표주관회사인 유진투자증권㈜과 인수회사인 신영증권㈜" → 역할 이름 뒤의 회사명만
+    // "대표주관회사인 ○○증권㈜과 인수회사인 △△증권㈜" → 역할 이름 뒤의 회사명만
     out.unsubscribedBy = [...m[2].matchAll(/(?:회사|주관사)인([가-힣A-Za-z]+증권)/g)].map(x => x[1]);
   }
   return out;

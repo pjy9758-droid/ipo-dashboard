@@ -47,3 +47,12 @@ describe('Shiba click', () => {
     expect(hop.getAttribute('data-jump')).toBeNull();
   });
 });
+
+describe('Shiba jump room', () => {
+  it('the lane leaves room above the dog for the full jump (head is not cut off)', () => {
+    const css = readFileSync('src/components/shiba.module.css', 'utf-8');
+    const jump = Number(css.match(/translateY\(-(\d+)px\)/)![1]);
+    const room = Number(css.match(/\.track \{[^}]*height: calc\(var\(--size\) \+ (\d+)px\)/)![1]);
+    expect(room).toBeGreaterThanOrEqual(jump + 4);
+  });
+});

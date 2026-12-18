@@ -79,7 +79,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const folded = sorted.filter(small);
   const brokers = showSmall ? sorted : sorted.filter(b => !small(b));
   const yy = (y: number) => String(y).slice(2);
-  // 강조할 증권사: 처음엔 유진. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
+  // 강조할 증권사: 처음엔 강조 없음. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
   const [focus, setFocus] = useState(DEFAULT_FOCUS);
   const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);

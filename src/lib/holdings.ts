@@ -27,7 +27,7 @@ export const HOLDING_LABEL: Record<HoldingKind, string> = {
 
 export interface Holding {
   recordId: string; company: string; listing?: string;
-  /** 증권사 짧은 이름. 여러 회사가 함께 인수한 실권주는 '유진·신영' */
+  /** 증권사 짧은 이름. 여러 회사가 함께 인수한 실권주는 'A·B' */
   broker: string;
   kind: HoldingKind; shares: number; pricePerShare?: number; amountKrw?: number;
   /** 팔 수 있게 되는 날 (신주인수권은 행사 시작일). 상장 전이면 없음 */
