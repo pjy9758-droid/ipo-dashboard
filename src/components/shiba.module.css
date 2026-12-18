@@ -7,6 +7,5 @@
 @keyframes steps8 { to { background-position-x: calc(var(--size) * -8); } }
 @keyframes move { 0%, 100% { left: 0; } 50% { left: calc(100% - var(--size)); } }
 @keyframes face { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
-@media (prefers-reduced-motion: reduce) { .walker, .sprite { animation: none; } }
 @media print { .track { display: none; } }
 @media (max-width: 960px) { .track { --size: 44px; --trip: 30s; } }

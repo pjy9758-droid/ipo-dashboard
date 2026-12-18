@@ -25,3 +25,9 @@ describe('Shiba on every page', () => {
   });
 });
 
+describe('Shiba keeps walking with Windows animation effects off', () => {
+  it('does not stop under prefers-reduced-motion (company PCs often turn animation effects off)', () => {
+    expect(readFileSync('src/components/shiba.module.css', 'utf-8')).not.toMatch(/prefers-reduced-motion[^}]*animation: none/);
+  });
+});
+
