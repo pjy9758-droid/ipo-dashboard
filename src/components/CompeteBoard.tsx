@@ -63,7 +63,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={s.r}>{x}</th>)}</tr></thead>
             <tbody>{sector.rows.map(r => (
-              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
+              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
                 {sector.sectors.map(x => {
                   const share = r.cells[x] ? r.cells[x] / r.total : 0;
@@ -85,14 +85,12 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           {themeRows.length ? (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>테마</th><th>분야</th><th className={s.r}>상장</th><th>대표주관 순위</th><th className={s.r}>유진</th></tr></thead>
+            <thead><tr><th>테마</th><th>분야</th><th className={s.r}>상장</th><th>대표주관 순위</th></tr></thead>
             <tbody>{themeRows.map(r => {
-              const eu = r.ranks.find(x => x.broker === '유진');
               return (
                 <tr key={r.theme} data-few={r.deals < FEW} className={r.deals < FEW ? s.few : ''}>
                   <td className={s.yr}>{r.theme}</td><td className={s.muted}>{r.group}</td><td className={s.r}>{r.deals}</td>
-                  <td className={s.rankCell}>{r.ranks.slice(0, 4).map((x, i) => <span key={x.broker} className={x.broker === '유진' ? s.mine : ''}>{i + 1}. {x.broker} {x.n}</span>)}</td>
-                  <td className={s.r}>{eu ? <b className={s.mine}>{eu.n}</b> : <span className={s.zero}>·</span>}</td>
+                  <td className={s.rankCell}>{r.ranks.slice(0, 5).map((x, i) => <span key={x.broker}>{i + 1}. {x.broker} {x.n}</span>)}</td>
                 </tr>
               );
             })}</tbody>
@@ -106,14 +104,12 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <div className={s.subBar}>
             {(['n', 'amount'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${sizeBy === k ? s.on : ''}`} aria-pressed={sizeBy === k} onClick={() => setSizeBy(k)}>{k === 'n' ? '딜 건수' : '공모금액'}</button>)}
           </div>
-          <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳 · 공동주관은 각자 1건' : '공모금액 기준 상위 10곳 · 공동주관은 금액을 똑같이 나눔'} · 유진이 10위 밖이면 맨 아래에 표시</p>
+          <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳 · 공동주관은 각자 1건' : '공모금액 기준 상위 10곳 · 공동주관은 금액을 똑같이 나눔'}</p>
         <div className={s.sizeGrid}>
           {sizes.map(b => {
             const ranked = [...b.ranks].sort((x, y) => (sizeBy === 'n' ? y.n - x.n : y.amount - x.amount));
-            const top = ranked.slice(0, 10);
-            const eu = ranked.findIndex(x => x.broker === '유진');
-            const list = eu >= 10 ? [...top, ranked[eu]] : top;
-            const max = Math.max(...top.map(x => (sizeBy === 'n' ? x.share : x.amountShare)), 0.0001);
+            const list = ranked.slice(0, 10);
+            const max = Math.max(...list.map(x => (sizeBy === 'n' ? x.share : x.amountShare)), 0.0001);
             return (
               <div key={b.key} data-testid={`band-${b.key}`}>
                 <h3>{b.label} <small>{b.deals}건 · {eok(b.amount)}</small></h3>
@@ -121,7 +117,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
                 {list.length ? <ol>{list.map(x => {
                   const v = sizeBy === 'n' ? x.share : x.amountShare;
                   return (
-                    <li key={x.broker} className={`${x.broker === '유진' ? s.mineRow : ''} ${ranked.indexOf(x) >= 10 ? s.outside : ''}`}>
+                    <li key={x.broker}>
                       <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i style={{ width: `${(v / max) * 100}%` }} />
                       <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)} · {pct(v)}</b>
                     </li>
@@ -140,7 +136,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
             <tbody>{approval.map(r => (
-              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
+              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>
                 <td className={s.r}>{r.rejected ? <b className={s.down}>{r.rejected}</b> : 0}</td><td className={s.r}>{r.withdrawn}</td>
                 <td className={s.r}><b>{pct(r.approvalRate)}</b></td><td className={s.r}>{pct(r.withdrawalRate)}</td>
@@ -158,7 +154,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th className={s.r}>청구 → 심사 결과</th><th className={s.r}>결과 → 신고서</th><th className={s.r}>신고서 → 상장</th><th className={s.r}>청구 → 상장</th></tr></thead>
             <tbody>{dur.map(r => (
-              <tr key={r.broker} data-few={r.broker !== '전체' && r.n < FEW} className={`${r.broker === '전체' ? s.allRow : ''} ${r.broker !== '전체' && r.n < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
+              <tr key={r.broker} data-few={r.broker !== '전체' && r.n < FEW} className={`${r.broker === '전체' ? s.allRow : ''} ${r.broker !== '전체' && r.n < FEW ? s.few : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.n}</td><td className={s.r}>{days(r.review)}</td>
                 <td className={s.r}>{days(r.toFiling)}</td><td className={s.r}>{days(r.toListing)}</td><td className={s.r}><b>{days(r.total)}</b></td>
               </tr>

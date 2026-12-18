@@ -96,9 +96,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .sizeGrid ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .sizeGrid li { display: grid; grid-template-columns: 20px 44px 1fr auto; align-items: center; gap: 8px; font-size: 14px; padding: 2px 4px; border-radius: 6px; }
 .sizeGrid li em { font-style: normal; color: var(--g500); font-size: 12.5px; font-variant-numeric: tabular-nums; text-align: right; }
-.sizeGrid li.mineRow { background: #fcecee; }
-.sizeGrid li.mineRow span { color: #c8283e; }
-.sizeGrid li.outside { margin-top: 6px; border-top: 1px dashed var(--g200); border-radius: 0 0 6px 6px; padding-top: 8px; }
 .bandSub { font-size: 13px; color: var(--g500); margin: -4px 0 12px; }
 .sizeGrid li span { font-weight: 600; }
 .sizeGrid li i { height: 10px; border-radius: 3px; background: #c8283e; opacity: .8; min-width: 2px; }
@@ -111,10 +108,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .muted { color: var(--g500); font-size: 13px; }
 .rankCell { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
 .rankCell span { white-space: nowrap; }
-.mine { color: #c8283e; font-weight: 700; }
 
 @media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }
 .heat small { color: var(--g700) !important; }
 .heat[data-share] { color: var(--g900); }
-.mineTr td:first-child { color: #c8283e; }
-.mineTr td { box-shadow: inset 0 1px 0 #f3c3ca, inset 0 -1px 0 #f3c3ca; }

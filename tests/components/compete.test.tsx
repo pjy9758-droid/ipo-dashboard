@@ -45,6 +45,8 @@ describe('업종 전문성 테마 보기', () => {
     fireEvent.click(within(tb).getByRole('button', { name: '로봇' }));
     expect(within(tb).queryByText('HBM·첨단 패키징')).toBeNull();
     expect(within(tb).getByText('휴머노이드').closest('tr')!.textContent).toContain('유진');
+    // 유진만 따로 보는 칸은 없다
+    expect(within(tb).queryByRole('columnheader', { name: '유진' })).toBeNull();
   });
 });
 
@@ -52,13 +54,14 @@ describe('규모별 점유율', () => {
   const B = ['NH투자증권', '삼성증권', '미래에셋증권', '한국투자증권', 'KB증권', '대신증권', '신한투자증권', '하나증권', '키움증권', '신영증권', 'DB금융투자'];
   const rs = [...B.flatMap((b, i) => Array.from({ length: 12 - i }, (_, k) => rec({ id: `${i}-${k}`, name: `${i}-${k}`, dates: { listing: '2025-03-10' }, offer: { underwriters: [b], amountKrw: 100e8 } }))),
     rec({ id: 'eu', name: 'eu', dates: { listing: '2025-03-10' }, offer: { underwriters: ['유진투자증권'], amountKrw: 100e8 } })];
-  it('shows ten brokers, adds 유진 at the end when it is outside the top ten, and switches to offering amounts', () => {
+  it('shows the top ten brokers only, styles every row the same, and switches to offering amounts', () => {
     render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
     fireEvent.click(screen.getByRole('button', { name: '규모별 점유율' }));
     const band = within(screen.getByTestId('sizes')).getByTestId('band-s');
     const names = within(band).getAllByRole('listitem').map(li => li.querySelector('span')!.textContent);
-    expect(names).toHaveLength(11);
-    expect(names[10]).toBe('유진');
+    expect(names).toHaveLength(10);
+    expect(names).not.toContain('유진');
+    expect(new Set(within(band).getAllByRole('listitem').map(li => li.className)).size).toBe(1);
     expect(band.textContent).toContain('중간값 100억');
     fireEvent.click(screen.getByRole('button', { name: '공모금액' }));
     expect(within(band).getAllByRole('listitem')[0].textContent).toContain('1,200억');
@@ -76,3 +79,15 @@ describe('업종 전문성 색칠', () => {
     expect(alpha(bio)).toBeGreaterThan(alpha(semi));
   });
 });
+
+describe('유진 rows look like every other row', () => {
+  it('gives the 유진 row the same classes as its neighbours in the sector table', () => {
+    const L2 = (id: string, uw: string) => rec({ id, name: id, dates: { listing: '2025-01-10' }, offer: { underwriters: [uw] } });
+    const rs = [L2('a', '유진투자증권'), L2('b', '유진투자증권'), L2('c', 'NH투자증권'), L2('d', 'NH투자증권')];
+    render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    const rows = within(screen.getByTestId('sector')).getAllByRole('row').slice(1);
+    const eu = rows.find(r => r.textContent!.startsWith('유진'))!, nh = rows.find(r => r.textContent!.startsWith('NH'))!;
+    expect(eu.className).toBe(nh.className);
+  });
+});
+

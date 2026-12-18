@@ -13,22 +13,18 @@ const byLead = (rs: IpoRecord[]) => {
   for (const r of rs) for (const b of leadBrokers(r)) m.set(b, [...(m.get(b) ?? []), r]);
   return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 };
-/** 딜 많은 증권사 n곳, 유진이 그 밖이면 맨 끝에 붙인다 */
-const topWithMine = <T,>(xs: [string, T][], n = 20, mine = '유진') => {
-  const top = xs.slice(0, n);
-  const m = xs.findIndex(([b]) => b === mine);
-  return m >= n ? [...top, xs[m]] : top;
-};
+/** 딜 많은 증권사 n곳 (어느 증권사도 따로 붙이지 않는다) */
+const topN = <T,>(xs: [string, T][], n = 20) => xs.slice(0, n);
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 
-/** 주관사별 업종 전문성: 대표주관한 일반 상장을 섹터로 나눈 건수. 딜이 많은 증권사 20곳 (유진은 늘 포함), 딜이 많은 섹터부터 */
+/** 주관사별 업종 전문성: 대표주관한 일반 상장을 섹터로 나눈 건수. 딜이 많은 증권사 20곳, 딜이 많은 섹터부터 */
 export function sectorExpertise(records: IpoRecord[], codes: Record<string, string>, range: YearRange) {
   const rs = listedIn(records, range);
   const sec = (r: IpoRecord) => sectorOf(codes[r.id]) ?? '기타';
   const totals = new Map<string, number>();
   for (const r of rs) totals.set(sec(r), (totals.get(sec(r)) ?? 0) + 1);
   const sectors: string[] = [...SECTORS].filter(s => totals.get(s)).sort((a, b) => (totals.get(b) ?? 0) - (totals.get(a) ?? 0) || SECTORS.indexOf(a as never) - SECTORS.indexOf(b as never));
-  const rows = topWithMine(byLead(rs)).map(([broker, xs]) => {
+  const rows = topN(byLead(rs)).map(([broker, xs]) => {
     const cells: Record<string, number> = {};
     for (const r of xs) cells[sec(r)] = (cells[sec(r)] ?? 0) + 1;
     const top = Object.entries(cells).filter(([s]) => s !== '기타').sort((a, b) => b[1] - a[1] || sectors.indexOf(a[0]) - sectors.indexOf(b[0]))[0]?.[0];
@@ -82,10 +78,10 @@ export function approvalRates(records: IpoRecord[], range: YearRange) {
     const total = c.approved + c.rejected + c.withdrawn;
     return { broker, total, ...c, approvalRate: c.approved + c.rejected ? c.approved / (c.approved + c.rejected) : null, withdrawalRate: c.withdrawn / total };
   }).sort((a, b) => b.total - a.total || a.broker.localeCompare(b.broker))
-    .filter((r, i, all) => i < 20 || r.broker === '유진' && all.findIndex(x => x.broker === '유진') === i);
+    .slice(0, 20);
 }
 
-/** 단계별 걸린 날의 중간값 (상장한 해 기준): 청구→심사 결과, 결과→신고서, 신고서→상장, 청구→상장. 전체 먼저, 그다음 딜이 많은 증권사 20곳 (유진은 늘 포함) */
+/** 단계별 걸린 날의 중간값 (상장한 해 기준): 청구→심사 결과, 결과→신고서, 신고서→상장, 청구→상장. 전체 먼저, 그다음 딜이 많은 증권사 20곳 */
 export function durations(records: IpoRecord[], range: YearRange) {
   const rs = listedIn(records, range);
   const gap = (a?: string, b?: string) => (a && b && b >= a ? daysBetween(a, b) : undefined);
@@ -97,5 +93,5 @@ export function durations(records: IpoRecord[], range: YearRange) {
       toListing: pick(r => gap(r.dates.registrationFiled, r.dates.listing)),
       total: pick(r => gap(r.dates.preReviewFiled, r.dates.listing)) };
   };
-  return [row('전체', rs), ...topWithMine(byLead(rs)).map(([b, xs]) => row(b, xs))];
+  return [row('전체', rs), ...topN(byLead(rs)).map(([b, xs]) => row(b, xs))];
 }
