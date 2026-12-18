@@ -26,10 +26,10 @@ function When({ h, today }: { h: Holding; today: string }) {
 }
 
 /** 주관사가 공모에서 받은 물량과 매도(행사) 가능일 */
-/** 비고: 부분마다, 괄호 설명도 따로 한 줄씩 (칸 안에서 어색하게 끊기지 않게) */
+/** 비고: 부분마다, 긴 괄호 설명은 따로 한 줄씩 (짧은 꼬리표는 앞 줄에 붙임) */
 function memoLines(h: { until?: string; note?: string }): string[] {
   const parts = [h.until ? `${h.until}까지 행사` : '', ...(h.note ?? '').split(' · ')].filter(Boolean);
-  return parts.flatMap(p => p.split(/\s(?=\()/));
+  return parts.flatMap(p => p.split(/\s(?=\([^)]{7,}\))/));   // (추정)처럼 짧은 괄호는 같은 줄에
 }
 
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {

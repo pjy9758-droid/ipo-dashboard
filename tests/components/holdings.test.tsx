@@ -109,4 +109,11 @@ describe('비고 줄바꿈', () => {
     const lines = [...screen.getByTestId('memo').querySelectorAll('span')].map(x => x.textContent);
     expect(lines).toEqual(['유진·신영 공동 인수', '(회사별 수량은 공시에 없음)', '실권주가 의무인수분보다 많아 발행 안 함']);
   });
+  it('keeps a short tag like (추정) on the line it belongs to', () => {
+    const h = { recordId: 'r', company: '유캐스트', listing: '2026-11-30', broker: '유진·신영', kind: 'unsubscribed' as const, shares: 111_447, sellableFrom: '2026-11-30',
+      note: '인수 비율로 나누면 유진 약 105,875주, 신영 약 5,572주 (추정) · 실권주가 많아 발행 안 함', source: 'x' };
+    render(<HoldingsBoard holdings={[h]} today="2026-12-18" asOf="2026-12-18" />);
+    const lines = [...screen.getByTestId('memo').querySelectorAll('span')].map(x => x.textContent);
+    expect(lines).toEqual(['인수 비율로 나누면 유진 약 105,875주, 신영 약 5,572주 (추정)', '실권주가 많아 발행 안 함']);
+  });
 });
