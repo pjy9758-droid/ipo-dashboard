@@ -116,3 +116,5 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 @media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }
 .heat small { color: var(--g700) !important; }
 .heat[data-share] { color: var(--g900); }
+.mineTr td:first-child { color: #c8283e; }
+.mineTr td { box-shadow: inset 0 1px 0 #f3c3ca, inset 0 -1px 0 #f3c3ca; }

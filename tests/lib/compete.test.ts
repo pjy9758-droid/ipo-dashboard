@@ -76,3 +76,17 @@ describe('themeExpertise', () => {
     expect(t.rows.map(r => r.theme)).toEqual(['AI 반도체', '협동로봇']);   // 딜 많은 순, 같으면 테마 목록 순서
   });
 });
+
+describe('유진 always listed', () => {
+  it('sector expertise and durations show 20 brokers and add 유진 at the end when it ranks lower', () => {
+    const big = ['NH투자증권', '삼성증권', '미래에셋증권', '한국투자증권', 'KB증권', '대신증권', '신한투자증권', '하나증권', '키움증권', '신영증권', 'IBK투자증권',
+      '유안타증권', 'DB금융투자', '교보증권', '하이투자증권', '한화투자증권', 'SK증권', '현대차증권', '상상인증권', 'BNK투자증권', '케이프투자증권'];
+    const rs = [...big.flatMap((b, i) => Array.from({ length: 25 - i }, (_, k) => L(`${i}-${k}`, [b], '2025-01-10', { dates: { listing: '2025-01-10', preReviewFiled: '2024-06-01' } }))),
+      L('eu', ['유진투자증권'], '2025-01-10', { dates: { listing: '2025-01-10', preReviewFiled: '2024-06-01' } })];
+    const sec = sectorExpertise(rs, {}, R).rows.map(r => r.broker);
+    expect(sec).toHaveLength(21);
+    expect(sec[20]).toBe('유진');
+    const dur = durations(rs, R).map(r => r.broker);
+    expect(dur).toContain('유진');
+  });
+});

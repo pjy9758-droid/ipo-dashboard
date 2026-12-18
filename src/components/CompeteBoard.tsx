@@ -63,7 +63,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={s.r}>{x}</th>)}</tr></thead>
             <tbody>{sector.rows.map(r => (
-              <tr key={r.broker} data-few={r.total < FEW} className={r.total < FEW ? s.few : ''}>
+              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
                 {sector.sectors.map(x => {
                   const share = r.cells[x] ? r.cells[x] / r.total : 0;
@@ -140,7 +140,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
             <tbody>{approval.map(r => (
-              <tr key={r.broker} data-few={r.total < FEW} className={r.total < FEW ? s.few : ''}>
+              <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>
                 <td className={s.r}>{r.rejected ? <b className={s.down}>{r.rejected}</b> : 0}</td><td className={s.r}>{r.withdrawn}</td>
                 <td className={s.r}><b>{pct(r.approvalRate)}</b></td><td className={s.r}>{pct(r.withdrawalRate)}</td>
@@ -158,7 +158,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <table className={s.table}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th className={s.r}>청구 → 심사 결과</th><th className={s.r}>결과 → 신고서</th><th className={s.r}>신고서 → 상장</th><th className={s.r}>청구 → 상장</th></tr></thead>
             <tbody>{dur.map(r => (
-              <tr key={r.broker} data-few={r.broker !== '전체' && r.n < FEW} className={`${r.broker === '전체' ? s.allRow : ''} ${r.broker !== '전체' && r.n < FEW ? s.few : ''}`}>
+              <tr key={r.broker} data-few={r.broker !== '전체' && r.n < FEW} className={`${r.broker === '전체' ? s.allRow : ''} ${r.broker !== '전체' && r.n < FEW ? s.few : ''} ${r.broker === '유진' ? s.mineTr : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.n}</td><td className={s.r}>{days(r.review)}</td>
                 <td className={s.r}>{days(r.toFiling)}</td><td className={s.r}>{days(r.toListing)}</td><td className={s.r}><b>{days(r.total)}</b></td>
               </tr>
