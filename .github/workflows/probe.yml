@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw DART filings (business section for themes)
+      - name: Raw DART filings (빅웨이브 warrant check)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20240826000451 20250422000501 20221219000248 20250325000608 20160105000511"
+          PROBE_RAW: "20260914000379 20260504000390"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
