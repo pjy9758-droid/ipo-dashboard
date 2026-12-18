@@ -12,10 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw DART filings (issuance reports, 1% acquisition wording)
+      - name: Raw DART filings (business section for themes)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20260303002175 20260310002388 20260316001249 20260319000561 20260324000387"
+          PROBE_RAW: "20241015000370 20250620000288 20230113000114 20250508000634 20160129000145"
         run: |
           mkdir -p out
           python3 repo/.github/probe-docs.py
