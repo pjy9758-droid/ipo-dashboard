@@ -1,7 +1,9 @@
 import { Dashboard } from '@/components/Dashboard';
-import { loadMeta, loadNews, loadRecords, loadThemes } from '@/lib/data';
+import { loadMeta, loadNews, loadPolicyNews, loadRecords, loadThemes } from '@/lib/data';
 import { todayKst } from '@/lib/dates';
+import { rankNews } from '@/lib/news-rank';
 
 export default function Home() {
-  return <Dashboard records={loadRecords()} meta={loadMeta()} today={todayKst()} news={loadNews()} themes={loadThemes()} />;
+  const records = loadRecords(), today = todayKst();
+  return <Dashboard records={records} meta={loadMeta()} today={today} news={rankNews(loadNews(), loadPolicyNews(), records, today)} themes={loadThemes()} />;
 }

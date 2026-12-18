@@ -22,19 +22,8 @@ export const MAJOR_OUTLETS = new Set([
   'SBS Biz', '한국경제TV', '머니투데이방송', 'MTN', '매일경제TV', 'KBS', 'MBC', 'SBS', 'YTN', 'JTBC', '연합뉴스TV',
 ]);
 
-/** 같은 사건을 다룬 제목인지: 머리말([IPO] 등)과 기호를 떼고 글자 2개 묶음이 절반 이상 겹치면 같은 기사로 본다 */
-function bigrams(title: string): Set<string> {
-  const t = title.replace(/\[[^\]]*\]/g, '').toUpperCase().replace(/[^0-9A-Z가-힣]/g, '');
-  const out = new Set<string>();
-  for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2));
-  return out;
-}
-export function sameStory(a: string, b: string): boolean {
-  const A = bigrams(a), B = bigrams(b);
-  if (!A.size || !B.size) return false;
-  let n = 0; for (const x of A) if (B.has(x)) n++;
-  return n / Math.min(A.size, B.size) >= 0.5;
-}
+export { sameStory } from '../../src/lib/same-story';
+import { sameStory } from '../../src/lib/same-story';
 
 /** Google 뉴스 RSS 검색 결과. 제목 끝의 " - 언론사"는 떼어 source로 */
 export function parseNewsRss(xml: string, keep: (title: string) => boolean = t => RELEVANT.test(t)): NewsItem[] {
@@ -61,7 +50,7 @@ export function parseNewsRss(xml: string, keep: (title: string) => boolean = t =
 
 const QUERY = '공모주 OR 상장예비심사 OR 수요예측 OR IPO 상장 when:7d';
 
-export async function fetchNews(limit = 30): Promise<NewsItem[]> {
+export async function fetchNews(limit = 80): Promise<NewsItem[]> {
   const q = new URLSearchParams({ q: QUERY, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
   const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 3, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
   return parseNewsRss(xml).slice(0, limit);

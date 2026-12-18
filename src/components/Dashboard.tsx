@@ -5,7 +5,8 @@ import { StackBar } from './StackBar';
 import { MarketTag } from './MarketTag';
 import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
-import type { Filter, NewsItem, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
+import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
+import type { RankedNews } from '@/lib/news-rank';
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
@@ -43,7 +44,7 @@ function writeFilter(f: Filter, today: string) {
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x]);
 
 // ---------- 화면 ----------
-export function Dashboard({ records, meta, today: buildToday, news = [], themes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: NewsItem[]; themes?: Record<string, string[]> }) {
+export function Dashboard({ records, meta, today: buildToday, news = [], themes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: RankedNews[]; themes?: Record<string, string[]> }) {
   const [today, setToday] = useState(buildToday);
   const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: DEFAULT_TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
@@ -421,19 +422,22 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
 }
 
 /** IPO 관련 최신 뉴스 (Google 뉴스 검색, 하루 2회 수집) */
-function News({ items }: { items: NewsItem[] }) {
+/** IPO 뉴스: 정책 변동·대형 IPO 기사가 먼저 (순서는 rankNews). 처음 8개, 더보기마다 10개씩 */
+function News({ items }: { items: RankedNews[] }) {
+  const [shown, setShown] = useState(8);
   if (!items.length) return null;
   return (
     <div className={s.news} data-testid="news">
       <h3 className={s.asideTitle}>IPO 뉴스</h3>
       <ul>
-        {items.slice(0, 8).map(n => (
+        {items.slice(0, shown).map(n => (
           <li key={n.url}>
-            <a href={n.url} target="_blank" rel="noreferrer">{n.title}</a>
+            <a href={n.url} target="_blank" rel="noreferrer">{n.tag && <em className={s.newsTag} data-testid="news-tag">{n.tag}</em>}{n.title}</a>
             <span>{[n.source, fmtMD(toKstDate(n.published))].filter(Boolean).join(' · ')}</span>
           </li>
         ))}
       </ul>
+      {shown < items.length && <button type="button" className={s.newsMore} onClick={() => setShown(shown + 10)}>더보기 ({items.length - shown}건 더)</button>}
     </div>
   );
 }

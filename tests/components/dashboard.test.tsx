@@ -498,3 +498,22 @@ describe('테마 under 업종 on the home list', () => {
     expect(listRow('무테마사').querySelector('[data-testid="themes"]')).toBeNull();
   });
 });
+
+describe('IPO 뉴스 더보기', () => {
+  const many = Array.from({ length: 23 }, (_, i) => ({ title: `기사 ${i + 1}`, url: `u${i}`, source: '한국경제', published: '2026-12-18T01:00:00.000Z', ...(i === 0 ? { tag: '정책' as const } : {}) }));
+  it('shows 8 first, then 10 more per click, and the button goes away at the end', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={many} />);
+    const box = screen.getByTestId('news');
+    const count = () => box.querySelectorAll('li').length;
+    expect(count()).toBe(8);
+    fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
+    expect(count()).toBe(18);
+    fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
+    expect(count()).toBe(23);
+    expect(within(box).queryByRole('button', { name: /더보기/ })).toBeNull();
+  });
+  it('marks policy and big-IPO stories with a small tag', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={many} />);
+    expect(screen.getByTestId('news').querySelector('li [data-testid="news-tag"]')!.textContent).toBe('정책');
+  });
+});
