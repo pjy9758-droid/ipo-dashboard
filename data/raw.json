@@ -52694,7 +52694,7 @@
   {
    "name": "다비오",
    "listing": "2026-12-18",
-   "firstDayClose": 10000,
+   "firstDayClose": 22600,
    "stockCode": "0012G0"
   },
   {
@@ -141837,12 +141837,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20201126000049",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.18519999999999992
    }
   },
   "20200413001373": {
@@ -141851,7 +141853,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20221228000599": {
    "final": {
@@ -141859,7 +141861,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20221011000005": {
    "final": {
@@ -141867,7 +141869,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20230207000020": {
    "final": {
@@ -141875,7 +141877,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20240222002455": {
    "final": {
@@ -141883,7 +141885,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20241205000549": {
    "final": {
@@ -141900,12 +141902,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20241212000146",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.0009999999999998899
    }
   },
   "20250113000215": {
@@ -141923,12 +141927,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250120000409",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.047,
+    "lockupMax": 0.04700000000000004
    }
   },
   "20250131000259": {
@@ -141975,7 +141981,7 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250206000139",
    "iss": {
     "obligationCancelled": false,
@@ -141998,12 +142004,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20241219000098",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.25420000000000004,
+    "lockupMax": 0.26260000000000006
    }
   },
   "20250110000703": {
@@ -142021,12 +142029,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250116000090",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0
    }
   },
   "20241205000262": {
@@ -142044,7 +142054,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20241213000339",
    "iss": {
     "obligationCancelled": false,
@@ -142067,7 +142077,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250123000268",
    "iss": {
     "obligationCancelled": false,
@@ -142081,12 +142091,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250120000324",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0
    }
   },
   "20241212000606": {
@@ -142112,12 +142124,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20241218000273",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.001,
+    "lockupMax": 0.0009999999999998899
    }
   },
   "20250203000294": {
@@ -142126,7 +142140,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250207000188",
    "iss": {
     "obligationCancelled": false,
@@ -142149,12 +142163,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250206000508",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.217,
+    "lockupMax": 0.21750000000000003
    }
   },
   "20250310000115": {
@@ -142172,7 +142188,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250314000975",
    "iss": {
     "obligationCancelled": false,
@@ -142195,12 +142211,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250218000018",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.9915
    }
   },
   "20250131000480": {
@@ -142209,12 +142227,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250210000693",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.019,
+    "lockupMax": 0.019000000000000017
    }
   },
   "20250422000103": {
@@ -142232,12 +142252,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250428000707",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.2861
    }
   },
   "20250210000466": {
@@ -142255,12 +142277,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250214000304",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.11409999999999998
    }
   },
   "20250424000315": {
@@ -142278,12 +142302,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250430001326",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.3175,
+    "lockupMax": 0.34540000000000004
    }
   },
   "20250311000714": {
@@ -142301,12 +142327,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250317000685",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.0847,
+    "lockupMax": 0.0847
    }
   },
   "20250228005603": {
@@ -142315,12 +142343,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250307000559",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.17459999999999998,
+    "lockupMax": 0.18409999999999993
    }
   },
   "20250116000121": {
@@ -142338,12 +142368,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250123000207",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.031,
+    "lockupMax": 0.030999999999999917
    }
   },
   "20250304000156": {
@@ -142352,12 +142384,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250310000183",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.46370000000000006,
+    "lockupMax": 0.48649999999999993
    }
   },
   "20250114000181": {
@@ -142375,12 +142409,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250121000382",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.0322,
+    "lockupMax": 0.037900000000000045
    }
   },
   "20250512000686": {
@@ -142398,12 +142434,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250516000408",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.29200000000000004
    }
   },
   "20250221000431": {
@@ -142421,12 +142459,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250227005984",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.175,
+    "lockupMax": 0.19400000000000006
    }
   },
   "20250423000260": {
@@ -142444,12 +142484,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250429000162",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.48750000000000004,
+    "lockupMax": 0.5068999999999999
    }
   },
   "20250113000245": {
@@ -142458,12 +142500,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250117000237",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.6482
    }
   },
   "20250307001078": {
@@ -142489,12 +142533,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250313001398",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1824,
+    "lockupMax": 0.2036
    }
   },
   "20250219001498": {
@@ -142503,12 +142549,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250225003476",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.115,
+    "lockupMax": 0.11699999999999999
    }
   },
   "20250422000537": {
@@ -142534,12 +142582,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250430000650",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.31079999999999997,
+    "lockupMax": 0.3408
    }
   },
   "20250117000576": {
@@ -142548,12 +142598,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250124000891",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.21299999999999997
    }
   },
   "20250425000808": {
@@ -142562,7 +142614,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20250430001250": {
    "final": {
@@ -142579,12 +142631,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250512000574",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.39030000000000004,
+    "lockupMax": 0.4034
    }
   },
   "20250305000408": {
@@ -142593,12 +142647,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250311000902",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.49539999999999995
    }
   },
   "20250212000695": {
@@ -142616,12 +142672,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250218001236",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.2589,
+    "lockupMax": 0.2783
    }
   },
   "20250520000280": {
@@ -142630,12 +142688,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250527000474",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.2564,
+    "lockupMax": 0.2861
    }
   },
   "20250321000213": {
@@ -142653,12 +142713,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250328002248",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.2543000000000001
    }
   },
   "20250425000697": {
@@ -142667,7 +142729,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20250701000343": {
    "final": {
@@ -142684,12 +142746,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250708000371",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.19319999999999993
    }
   },
   "20250526000299": {
@@ -142707,12 +142771,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250530002147",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.04479999999999999,
+    "lockupMax": 0.06269999999999998
    }
   },
   "20250502000293": {
@@ -142730,12 +142796,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250513000768",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.2718,
+    "lockupMax": 0.30400000000000005
    }
   },
   "20250508000634": {
@@ -142744,12 +142812,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250519000048",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.3884,
+    "lockupMax": 0.4074
    }
   },
   "20250416000412": {
@@ -142767,7 +142837,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250422000278",
    "iss": {
     "obligationCancelled": false,
@@ -142790,12 +142860,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250717000250",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.13040000000000002,
+    "lockupMax": 0.13650000000000007
    }
   },
   "20250527000209": {
@@ -142813,7 +142885,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250604000287",
    "iss": {
     "obligationCancelled": false,
@@ -142836,12 +142908,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250626000474",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.3995,
+    "lockupMax": 0.4403
    }
   },
   "20250716000125": {
@@ -142859,12 +142933,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250723000351",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4175,
+    "lockupMax": 0.4569
    }
   },
   "20250725000509": {
@@ -142881,12 +142957,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250731000455",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4686,
+    "lockupMax": 0.5358
    }
   },
   "20250624000255": {
@@ -142904,12 +142982,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250630000288",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.235
    }
   },
   "20250808000191": {
@@ -142918,7 +142998,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250826000264",
    "iss": {
     "obligationCancelled": false,
@@ -142941,12 +143021,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250722000150",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.020000000000000004,
+    "lockupMax": 0.020999999999999908
    }
   },
   "20250801000255": {
@@ -142972,12 +143054,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250808000484",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7649,
+    "lockupMax": 0.7936
    }
   },
   "20250804000127": {
@@ -143001,12 +143085,14 @@
      "price": 58000
     }
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250808000117",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.5739000000000001
    }
   },
   "20250714000224": {
@@ -143024,12 +143110,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250718000445",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.2829999999999999
    }
   },
   "20250909000313": {
@@ -143047,12 +143135,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250915000298",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.7263999999999999
    }
   },
   "20250721000031": {
@@ -143061,12 +143151,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250725000629",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7838,
+    "lockupMax": 0.8008
    }
   },
   "20250808000359": {
@@ -143084,12 +143176,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250814001376",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.33310000000000006
    }
   },
   "20250805000193": {
@@ -143107,12 +143201,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250812000765",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.5392
    }
   },
   "20251201000405": {
@@ -143130,12 +143226,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251205000422",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.14120000000000002,
+    "lockupMax": 0.6456
    }
   },
   "20251117000056": {
@@ -143159,12 +143257,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251121000203",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5041,
+    "lockupMax": 0.909
    }
   },
   "20251110000233": {
@@ -143188,12 +143288,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251114002314",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.391,
+    "lockupMax": 0.744
    }
   },
   "20250808000280": {
@@ -143211,12 +143313,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250814001459",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.061000000000000006,
+    "lockupMax": 0.06599999999999995
    }
   },
   "20250917000210": {
@@ -143225,12 +143329,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20250923000309",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7929,
+    "lockupMax": 0.8974
    }
   },
   "20251103000098": {
@@ -143248,12 +143354,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251107000220",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7569999999999999,
+    "lockupMax": 0.979
    }
   },
   "20251212000518": {
@@ -143290,12 +143398,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251218000187",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.323,
+    "lockupMax": 0.41700000000000004
    }
   },
   "20251203000194": {
@@ -143319,12 +143429,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251209000239",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5669,
+    "lockupMax": 0.912
    }
   },
   "20251120000410": {
@@ -143339,12 +143451,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251126000196",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.334,
+    "lockupMax": 0.763
    }
   },
   "20251022000314": {
@@ -143368,12 +143482,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251028000334",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.618,
+    "lockupMax": 0.919
    }
   },
   "20251024000268": {
@@ -143390,12 +143506,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251030000489",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.894
    }
   },
   "20251105000307": {
@@ -143415,12 +143533,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251111000120",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.483,
+    "lockupMax": 0.719
    }
   },
   "20251128001952": {
@@ -143435,12 +143555,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251204000409",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1005,
+    "lockupMax": 0.6622
    }
   },
   "20251031000250": {
@@ -143460,12 +143582,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251107000275",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.34800000000000003,
+    "lockupMax": 0.77
    }
   },
   "20251210000477": {
@@ -143489,12 +143613,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251216000347",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.7713
    }
   },
   "20260220001649": {
@@ -143518,12 +143644,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260303002175",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.39769999999999994,
+    "lockupMax": 0.8293
    }
   },
   "20251205000544": {
@@ -143547,12 +143675,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251211000109",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.056999999999999995,
+    "lockupMax": 0.235
    }
   },
   "20260318000036": {
@@ -143589,12 +143719,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260324000387",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7251000000000001,
+    "lockupMax": 0.9416
    }
   },
   "20251105000064": {
@@ -143612,12 +143744,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251111000104",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.7659,
+    "lockupMax": 0.9524
    }
   },
   "20251201000475": {
@@ -143640,12 +143774,14 @@
      "toMonths": 18
     }
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251205000407",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4478,
+    "lockupMax": 0.7198
    }
   },
   "20251202000348": {
@@ -143660,12 +143796,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251208000371",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.619,
+    "lockupMax": 0.856
    }
   },
   "20251217000146": {
@@ -143689,12 +143827,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251222000160",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.596,
+    "lockupMax": 0.7050000000000001
    }
   },
   "20260319000436": {
@@ -143726,12 +143866,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260326001120",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4996,
+    "lockupMax": 0.8280000000000001
    }
   },
   "20260417000495": {
@@ -143761,12 +143903,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260424000220",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.147,
+    "lockupMax": 0.14900000000000002
    }
   },
   "20251107000432": {
@@ -143790,12 +143934,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251114003028",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.8826999999999999,
+    "lockupMax": 0.962
    }
   },
   "20251120000438": {
@@ -143810,12 +143956,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251126000523",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.887,
+    "lockupMax": 0.968
    }
   },
   "20251205000229": {
@@ -143852,12 +144000,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20251212000302",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.766,
+    "lockupMax": 0.8280000000000001
    }
   },
   "20260119000297": {
@@ -143899,12 +144049,14 @@
      "toMonths": 18
     }
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260123000364",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.3691,
+    "lockupMax": 0.6833
    }
   },
   "20260313000882": {
@@ -143936,12 +144088,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260319000561",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4615,
+    "lockupMax": 0.8297
    }
   },
   "20260424000527": {
@@ -143978,12 +144132,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260430001330",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.8727,
+    "lockupMax": 0.9763
    }
   },
   "20261012000308": {
@@ -144039,12 +144195,14 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261016000472",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.23410000000000003,
+    "lockupMax": 0.61
    }
   },
   "20260219002041": {
@@ -144068,12 +144226,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260226002277",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.869,
+    "lockupMax": 0.962
    }
   },
   "20260313000313": {
@@ -144097,12 +144257,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260319000286",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.8807999999999999,
+    "lockupMax": 0.9666
    }
   },
   "20260304001111": {
@@ -144126,12 +144288,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260310002388",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.8724,
+    "lockupMax": 0.9539
    }
   },
   "20260310002450": {
@@ -144155,12 +144319,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260316001249",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.905,
+    "lockupMax": 0.9652000000000001
    }
   },
   "20260617000168": {
@@ -144184,12 +144350,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260623000422",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.29369999999999996,
+    "lockupMax": 0.33030000000000004
    }
   },
   "20260616000249": {
@@ -144213,12 +144381,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260623000136",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.637,
+    "lockupMax": 0.792
    }
   },
   "20260212001569": {
@@ -144238,12 +144408,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260225005229",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.37539999999999996,
+    "lockupMax": 0.5095000000000001
    }
   },
   "20260915000085": {
@@ -144282,12 +144454,14 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260921000143",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.2889,
+    "lockupMax": 0.5726
    }
   },
   "20260623000235": {
@@ -144311,7 +144485,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260629000505",
    "iss": {
     "obligationCancelled": false,
@@ -144340,12 +144514,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260514001096",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.931,
+    "lockupMax": 0.982
    }
   },
   "20260430000407": {
@@ -144360,12 +144536,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260508000515",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5932999999999999,
+    "lockupMax": 0.8612
    }
   },
   "20260622000382": {
@@ -144389,12 +144567,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260626000469",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.507,
+    "lockupMax": 0.831
    }
   },
   "20260914000379": {
@@ -144426,12 +144606,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260918000412",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5014,
+    "lockupMax": 0.7839
    }
   },
   "20260522000571": {
@@ -144460,12 +144642,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260529001298",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.28800000000000003,
+    "lockupMax": 0.745
    }
   },
   "20260803000165": {
@@ -144502,12 +144686,14 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260807000525",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.7142
    }
   },
   "20260626000241": {
@@ -144531,12 +144717,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260706000401",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4964,
+    "lockupMax": 0.775
    }
   },
   "20260825000417": {
@@ -144560,12 +144748,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260831001467",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1033,
+    "lockupMax": 0.10930000000000006
    }
   },
   "20260728000400": {
@@ -144580,7 +144770,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260804000371",
    "iss": {
     "obligationCancelled": false,
@@ -144609,12 +144799,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260806000333",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.008499999999999999,
+    "lockupMax": 0.0623999999999999
    }
   },
   "20261216000296": {
@@ -144638,7 +144830,7 @@
     ],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20260811000060": {
    "final": {
@@ -144667,12 +144859,14 @@
      "price": 41200
     }
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260818000030",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.31100000000000005,
+    "lockupMax": 0.394
    }
   },
   "20260810000663": {
@@ -144696,7 +144890,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260818000023",
    "iss": {
     "obligationCancelled": false,
@@ -144725,12 +144919,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261026000059",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.276,
+    "lockupMax": 0.7310000000000001
    }
   },
   "20260710000294": {
@@ -144760,12 +144956,14 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260716000654",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1276,
+    "lockupMax": 0.3458
    }
   },
   "20261019000283": {
@@ -144789,12 +144987,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261023000137",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.0050000000000000044
    }
   },
   "20261029000504": {
@@ -144818,12 +145018,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261110000258",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4076,
+    "lockupMax": 0.7878000000000001
    }
   },
   "20261110000253": {
@@ -144847,7 +145049,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261117000038",
    "iss": {
     "obligationCancelled": false,
@@ -144876,12 +145078,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260921000349",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.32999999999999996
    }
   },
   "20260911000209": {
@@ -144905,12 +145109,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260917000071",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1032,
+    "lockupMax": 0.5561
    }
   },
   "20260916000234": {
@@ -144934,12 +145140,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260922000214",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0,
+    "lockupMax": 0.8539
    }
   },
   "20261007000327": {
@@ -144963,12 +145171,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261015000326",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5714,
+    "lockupMax": 0.8251999999999999
    }
   },
   "20260810000682": {
@@ -144983,7 +145193,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260814001904",
    "iss": {
     "obligationCancelled": false,
@@ -145012,7 +145222,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20260915000379",
    "iss": {
     "obligationCancelled": false,
@@ -145041,12 +145251,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261007000189",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.3262,
+    "lockupMax": 0.7394000000000001
    }
   },
   "20261030000396": {
@@ -145070,7 +145282,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261105000006",
    "iss": {
     "obligationCancelled": false,
@@ -145101,12 +145313,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261013000356",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.11,
+    "lockupMax": 0.31299999999999994
    }
   },
   "20261021000334": {
@@ -145121,7 +145335,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261027000261",
    "iss": {
     "obligationCancelled": false,
@@ -145158,12 +145372,14 @@
      }
     ]
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261111000281",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.028499999999999998,
+    "lockupMax": 0.17810000000000004
    }
   },
   "20261208000291": {
@@ -145178,7 +145394,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261214000447",
    "iss": {
     "obligationCancelled": false,
@@ -145228,7 +145444,7 @@
      "price": 19000
     }
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261123000249",
    "iss": {
     "obligationCancelled": true,
@@ -145261,7 +145477,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261214000462",
    "iss": {
     "obligationCancelled": false,
@@ -145291,7 +145507,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261113000458",
    "iss": {
     "obligationCancelled": false,
@@ -145320,12 +145536,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261023000136",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.5762,
+    "lockupMax": 0.9015
    }
   },
   "20261021000239": {
@@ -145349,12 +145567,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261027000139",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.24029999999999999,
+    "lockupMax": 0.37170000000000003
    }
   },
   "20261021000363": {
@@ -145378,7 +145598,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261027000044",
    "iss": {
     "obligationCancelled": false,
@@ -145404,7 +145624,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261217000189",
    "iss": {
     "obligationCancelled": false,
@@ -145433,7 +145653,7 @@
     ],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20261130001191": {
    "final": {
@@ -145456,7 +145676,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261204000207",
    "iss": {
     "obligationCancelled": false,
@@ -145485,12 +145705,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261106000215",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.0019,
+    "lockupMax": 0.043199999999999905
    }
   },
   "20261211000401": {
@@ -145514,7 +145736,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261217000319",
    "iss": {
     "obligationCancelled": false,
@@ -145543,7 +145765,7 @@
     ],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20261210000521": {
    "final": {
@@ -145566,7 +145788,7 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261216000247",
    "iss": {
     "obligationCancelled": false,
@@ -145595,12 +145817,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261109000183",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.1203,
+    "lockupMax": 0.5860000000000001
    }
   },
   "20261030000113": {
@@ -145624,12 +145848,14 @@
     ],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20261105000056",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.4149999999999999,
+    "lockupMax": 0.729
    }
   },
   "20160808000004": {
@@ -145638,7 +145864,7 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3
+   "v": 4
   },
   "20200221000955": {
    "final": {
@@ -145646,12 +145872,14 @@
     "conditional": [],
     "investment": []
    },
-   "v": 3,
+   "v": 4,
    "issRceptNo": "20200914000368",
    "iss": {
     "obligationCancelled": false,
     "conditionalCancelled": false,
-    "unsubscribedBy": []
+    "unsubscribedBy": [],
+    "lockupMin": 0.0447,
+    "lockupMax": 0.04469999999999996
    }
   }
  }
