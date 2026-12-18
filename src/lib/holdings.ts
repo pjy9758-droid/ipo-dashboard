@@ -16,6 +16,8 @@ export interface FinalTermsHoldings {
 export interface IssuanceHoldings {
   obligationCancelled: boolean; conditionalCancelled: boolean;
   unsubscribed?: number; unsubscribedBy: string[];
+  /** 기관 배정 중 의무보유 확약 기관 몫: 1개월 이상 확약만(최소), 15일 확약 포함(최대) */
+  lockupMin?: number; lockupMax?: number;
 }
 
 export type HoldingKind = 'obligation' | 'conditional' | 'investment' | 'warrant' | 'unsubscribed';
@@ -33,6 +35,8 @@ export interface Holding {
   /** 신주인수권 행사 마감일 */
   until?: string;
   note?: string;
+  /** 1% 의무취득분처럼 실제로 샀는지 공시로 확인되지 않은 물량 */
+  unconfirmed?: boolean;
   /** 근거 공시 */
   source: string;
 }
@@ -42,7 +46,7 @@ const after = (listing: string | undefined, l?: Lockup) =>
 
 /** brokers: 이 공모의 대표·공동주관사 짧은 이름 (첫째가 대표주관사) */
 export function buildHoldings(
-  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string; brokers: string[] },
+  r: { id: string; name: string; listing?: string; finalPrice?: number; dart: string; brokers: string[]; filed?: string },
   f: FinalTermsHoldings, iss?: IssuanceHoldings,
 ): Holding[] {
   const base = { recordId: r.id, company: r.name, ...(r.listing ? { listing: r.listing } : {}) };
@@ -52,10 +56,16 @@ export function buildHoldings(
   if (!iss?.obligationCancelled) for (const x of f.obligation)
     push(brokerShort(x.firm), { kind: 'obligation', shares: x.shares, amountKrw: x.amountKrw,
       ...(r.finalPrice ? { pricePerShare: r.finalPrice } : {}), sellableFrom: after(r.listing, x.lockup) });
-  if (!iss?.conditionalCancelled) for (const x of f.conditional)
-    // 「증권 인수업무 등에 관한 규정」 제9조제14항: 상장일부터 6개월 이상 보유
-    push(brokerShort(x.firm), { kind: 'conditional', shares: x.shares, amountKrw: x.amountKrw,
-      sellableFrom: after(r.listing, { months: 6 }), note: '의무배정 미달 시에만 취득' });
+  // 「증권 인수업무 등에 관한 규정」 제9조제14항: 확약 기관 배정이 의무배정 수량(기관 몫의 40%, 2025년까지 처음 낸 신고서는 30%)에
+  // 못 미칠 때만 공모주식의 1%를 사서 상장일부터 6개월 이상 보유
+  const bar = r.filed && r.filed < '2026-01-01' ? 0.3 : 0.4;
+  const status = !iss ? 'pending' : iss.lockupMin == null || iss.lockupMax == null ? 'nodata'
+    : iss.lockupMin >= bar ? 'skip' : iss.lockupMax < bar ? 'bought' : 'unclear';
+  if (!iss?.conditionalCancelled && status !== 'skip') for (const x of f.conditional)
+    push(brokerShort(x.firm), { kind: 'conditional', shares: x.shares, amountKrw: x.amountKrw, sellableFrom: after(r.listing, { months: 6 }),
+      ...(status === 'bought' ? { note: '확약 배정 미달로 취득 (실적보고서 기준)' } : { unconfirmed: true,
+        note: status === 'pending' ? '취득 여부 미확인 (증권발행실적보고서 전)' : status === 'nodata' ? '취득 여부 미확인 (확약 배정 현황 없음)'
+          : `취득 여부 미확인 (확약 배정 ${Math.round(iss!.lockupMin! * 100)}~${Math.round(iss!.lockupMax! * 100)}%, 기준 ${bar * 100}%)` }) });
   for (const x of f.investment) {
     const b = brokerShort(x.firm);
     if (r.brokers.includes(b)) push(b, { kind: 'investment', shares: x.shares, sellableFrom: after(r.listing, x.lockup) });

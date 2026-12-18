@@ -88,3 +88,15 @@ describe('HoldingsBoard', () => {
     expect(names()).toEqual(['B사', 'C사']);
   });
 });
+
+describe('취득 여부 미확인 물량', () => {
+  const H = (company: string, more: object = {}) => ({ recordId: company, company, listing: '2026-03-31', broker: '유진', kind: 'conditional' as const,
+    shares: 7_000, sellableFrom: '2026-09-30', source: 'x', ...more });
+  it('hides 1% rows not shown to be bought, with a button that shows them', () => {
+    render(<HoldingsBoard holdings={[H('산것', { note: '확약 배정 미달로 취득 (실적보고서 기준)' }), H('모름', { unconfirmed: true, note: '취득 여부 미확인 (증권발행실적보고서 전)' })]} today="2026-12-15" asOf="2026-12-15" />);
+    expect(screen.queryByText('모름')).toBeNull();
+    expect(screen.getByText('산것')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '취득 미확인 1건 보기' }));
+    expect(screen.getByText('모름')).toBeTruthy();
+  });
+});

@@ -31,7 +31,10 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
   const all = visibleHoldings(holdings, today);
   const brokers = [...new Set(all.flatMap(h => h.broker.split('·')))].sort((a, b) => a.localeCompare(b, 'ko'));
-  const rows = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
+  const [showUnconfirmed, setShowUnconfirmed] = useState(false);
+  const byBroker = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
+  const unconfirmed = byBroker.filter(h => h.unconfirmed).length;
+  const rows = showUnconfirmed ? byBroker : byBroker.filter(h => !h.unconfirmed);
   const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
     <main className={s.wrap}>
@@ -46,6 +49,9 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
           {brokers.map(b => <option key={b} value={b}>{b}</option>)}
         </select>
       </label>
+      {unconfirmed > 0 && <button type="button" className={s.toggle} aria-pressed={showUnconfirmed} onClick={() => setShowUnconfirmed(v => !v)}
+        title="1% 의무취득분은 확약 기관 배정이 기준(기관 몫의 40%, 2025년까지 낸 신고서는 30%)에 못 미칠 때만 삽니다. 실적보고서로 확인되지 않은 것은 숨깁니다.">
+        {showUnconfirmed ? `취득 미확인 ${unconfirmed}건 숨기기` : `취득 미확인 ${unconfirmed}건 보기`}</button>}
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>

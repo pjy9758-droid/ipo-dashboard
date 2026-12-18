@@ -47,6 +47,11 @@ describe('parseIssuanceHoldings', () => {
   it('코스모로보틱스: 실권 없음', () =>
     expect(parseIssuanceHoldings(fx('issuance-cosmo-20260430001330.xml'))).toEqual({
       obligationCancelled: false, conditionalCancelled: false, unsubscribedBy: [] }));
+  it('리센스메디컬: reads how much of the institutional allocation went to lockup-committed institutions (with and without 15-day lockups)', () => {
+    const x = parseIssuanceHoldings(fx('issuance-lisens-20260324000387.xml'));
+    expect(x.lockupMin).toBeCloseTo(0.7251, 3);    // 6개월 23.94 + 3개월 30.40 + 1개월 18.17
+    expect(x.lockupMax).toBeCloseTo(0.9416, 3);    // 미확약 5.84% 를 뺀 나머지
+  });
 });
 
 describe('1% 의무취득분 표: 두 번째 증권사 줄은 합쳐진 칸(rowspan)이 빠져 칸이 하나 적다', () => {

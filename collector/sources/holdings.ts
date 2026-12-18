@@ -71,13 +71,29 @@ export function parseFinalTermsHoldings(xml: string): FinalTermsHoldings {
   return out;
 }
 
+/** 기관투자자 의무보유확약기간별 배정현황 표의 합계 비중: 1개월 이상 확약(최소)과 미확약을 뺀 전체(최대) */
+function lockupAllocation($: cheerio.CheerioAPI): { lockupMin?: number; lockupMax?: number } {
+  for (const t of $('TABLE').toArray()) {
+    const rows = $(t).find('TR').toArray().map(r => $(r).find('TD,TH,TE,TU').toArray().map(c => squash($(c).text())));
+    if (!rows.some(r => r[0] === '확약기간') || !rows.some(r => r[0] === '미확약')) continue;
+    const share = (r: string[]) => { const v = parseFloat(r[r.length - 1].replace(/,/g, '')); return Number.isFinite(v) ? v / 100 : undefined; };
+    const none = rows.find(r => r[0] === '미확약');
+    const months = rows.filter(r => /^\d+개월확약$/.test(r[0])).map(share);
+    if (!none || share(none) == null || months.some(x => x == null)) return {};
+    return { lockupMin: months.reduce<number>((a, b) => a + (b ?? 0), 0), lockupMax: 1 - share(none)! };
+  }
+  return {};
+}
+
 export function parseIssuanceHoldings(xml: string): IssuanceHoldings {
-  const text = squash(cheerio.load(xml, { xml: true }).text());
+  const $doc = cheerio.load(xml, { xml: true });
+  const text = squash($doc.text());
   const cancelled = (lead: RegExp) => { const m = lead.exec(text); return !!m && /발행하지않습/.test(text.slice(m.index, m.index + 300)); };
   const out: IssuanceHoldings = {
     obligationCancelled: cancelled(/상장주선인의의무인수분은공모주식/),
     conditionalCancelled: cancelled(/의무취득분은공모주식수의1%/),
     unsubscribedBy: [],
+    ...lockupAllocation($doc),
   };
   const m = /([\d,]+)주의실권이발생하였으며,(.{0,120}?)가자기계산으로인수/.exec(text);
   if (m) {

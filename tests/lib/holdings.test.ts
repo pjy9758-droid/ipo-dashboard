@@ -42,9 +42,9 @@ describe('buildHoldings', () => {
     expect(rows[0]).toMatchObject({ broker: '유진·신영', shares: 111_447, sellableFrom: '2026-11-30', note: '유진·신영 공동 인수 (회사별 수량은 공시에 없음)' });
   });
 
-  it('1% shares are conditional and say so', () => {
+  it('1% shares without an issuance report yet are kept but marked unconfirmed', () => {
     const rows = buildHoldings(rec, { ...E, conditional: [lot('유진투자증권', 8_000, { amountKrw: 152_000_000 })] });
-    expect(rows[0]).toMatchObject({ broker: '유진', kind: 'conditional', shares: 8_000, sellableFrom: '2027-05-30', note: '의무배정 미달 시에만 취득' });
+    expect(rows[0]).toMatchObject({ broker: '유진', kind: 'conditional', shares: 8_000, sellableFrom: '2027-05-30', unconfirmed: true, note: '취득 여부 미확인 (증권발행실적보고서 전)' });
   });
 
   it('not listed yet: no sellable date', () => {
@@ -83,3 +83,25 @@ describe('valueHolding', () => {
   it('no cost known → price only, no return', () =>
     expect(valueHolding({ ...base, pricePerShare: undefined }, { latest: 7_000 })).toEqual({ price: 7_000 }));
 });
+
+describe('1% 의무취득분: 확약 기관 배정이 의무배정 수량에 못 미칠 때만 취득', () => {
+  const R = (filed: string) => ({ ...rec, brokers: ['한투'], filed });
+  const F = { ...E, conditional: [lot('한국투자증권㈜', 7_000, { amountKrw: 77_000_000 })] };
+  const base = { obligationCancelled: false, conditionalCancelled: false, unsubscribedBy: [] };
+  it('committed allocation clears the bar (40% for filings from 2026): not bought, row dropped', () => {
+    expect(buildHoldings(R('2026-02-10'), F, { ...base, lockupMin: 0.7251, lockupMax: 0.9416 })).toEqual([]);
+  });
+  it('committed allocation falls short: bought, row kept', () => {
+    expect(buildHoldings(R('2026-02-10'), F, { ...base, lockupMin: 0.1, lockupMax: 0.2 })[0])
+      .toMatchObject({ kind: 'conditional', shares: 7_000, note: '확약 배정 미달로 취득 (실적보고서 기준)' });
+  });
+  it('filings first made by 2025 use 30%', () => {
+    expect(buildHoldings(R('2025-11-03'), F, { ...base, lockupMin: 0.33, lockupMax: 0.5 })).toEqual([]);
+    expect(buildHoldings(R('2026-01-05'), F, { ...base, lockupMin: 0.33, lockupMax: 0.5 })[0]).toMatchObject({ unconfirmed: true });
+  });
+  it('no issuance report yet, or the table is missing: kept but marked unconfirmed', () => {
+    expect(buildHoldings(R('2026-02-10'), F)[0]).toMatchObject({ unconfirmed: true, note: '취득 여부 미확인 (증권발행실적보고서 전)' });
+    expect(buildHoldings(R('2026-02-10'), F, base)[0]).toMatchObject({ unconfirmed: true, note: '취득 여부 미확인 (확약 배정 현황 없음)' });
+  });
+});
+
