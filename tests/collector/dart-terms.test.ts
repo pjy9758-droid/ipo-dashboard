@@ -116,3 +116,28 @@ describe('valuation summary (공모가 산정 요약표)', () => {
     expect(read('demand-20261211000512.xml')).toBeUndefined();
   });
 });
+
+describe('valuation multiple wording (2025 filings)', () => {
+  const v = (f: string) => parseOfferingTerms(readFileSync(`tests/fixtures/dart/valuation-${f}.txt`, 'utf-8')).valuation;
+  it("reads '유사기업의 PER 25.98배'", () => {
+    expect(v('aromatica')).toMatchObject({ model: 'PER', multiple: 25.98, perShare: 9994, discount: [19.95, 39.96] });
+  });
+  it("reads '유사기업 EV/EBITDA 배 19.87.' with a stray period", () => {
+    expect(v('pinkfong')).toMatchObject({ model: 'EV/EBITDA', multiple: 19.87, perShare: 44864 });
+  });
+});
+
+import { fillValuation } from '../../collector/sources/dart-terms';
+
+describe('fillValuation (정정 문서에 요약표가 없을 때 처음 신고서로 채움)', () => {
+  it('fills the missing multiple and per-share value from the first filing when the method matches', () => {
+    expect(fillValuation({ model: 'PER', perShare: 18579, discount: [19.27, 35.41] }, { model: 'PER', basis: '추정치', multiple: 27.49, perShare: 19446, discount: [22.86, 38.29] }))
+      .toEqual({ model: 'PER', basis: '추정치', multiple: 27.49, perShare: 18579, discount: [19.27, 35.41] });
+  });
+  it('uses the first filing when the later one has nothing', () => {
+    expect(fillValuation(undefined, { model: 'PER', multiple: 13.6 })).toEqual({ model: 'PER', multiple: 13.6 });
+  });
+  it('does not mix methods', () => {
+    expect(fillValuation({ model: 'EV/EBITDA', perShare: 1 }, { model: 'PER', multiple: 20 })).toEqual({ model: 'EV/EBITDA', perShare: 1 });
+  });
+});

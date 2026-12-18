@@ -41,7 +41,8 @@ function parseSummaryTable(seg: string): Valuation | undefined {
   const basis = seg.match(/적용\s*재무수치\s+(.+?)\s+적용\s*산식/)?.[1].trim();
   // 배수: '유사기업 EV/EBITDA 배 17.89'(단위 칸이 앞), '비교회사 PER 37.17배', '유사기업 PER 27.39'(단위 없음), '유사기업 PBR 1.31x'.
   // 적용산식의 'PER(②) ÷'는 숫자가 없어 걸리지 않는다
-  const mm = seg.match(new RegExp(PEER + '\\s*(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\(배\\)\\s*)?(?:\\([①-⑩]\\))?\\s*(?:배\\s+([\\d.,]+)|([\\d.,]*\\d)\\s*(?:배|x|X)?)'));
+  // '유사기업의 PER 25.98배'처럼 '의'가 붙거나, '배 19.87.'처럼 숫자 뒤에 마침표가 붙기도 한다
+  const mm = seg.match(new RegExp(PEER + '\\s*(?:의\\s*)?(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\(배\\)\\s*)?(?:\\([①-⑩]\\))?\\s*(?:배\\s+([\\d,]*\\d(?:\\.\\d+)?)|([\\d.,]*\\d)\\s*(?:배|x|X)?)'));
   // 주당 평가가액: '…[(①×②-③+④)÷⑤] 원 6,950' 또는 '주당 평가 가액 23,076원'. 참고사항 칸의 '주당 평가가액 산출'은 숫자가 바로 오지 않아 건너뛴다
   const pm = seg.match(/주당\s*평가\s*가액\s*(?:\[[^\]]*\])?\s*(?:원\s+([\d,]+)|([\d,]+)\s*원)/);
   // 할인율: '할인율 % 17.99% ~ 32.37%', '주당 평가가액에 대한 할인율 31.96% ~ 23.73%', '할인율* 40.65%~24.28%'
@@ -139,4 +140,16 @@ export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } 
     return out.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim));
   }
   return undefined;
+}
+
+/** 정정 문서(발행조건확정 등)에 공모가 산정 요약표가 없어 배수·주당 평가가액이 빠지면 처음 신고서 값으로 채운다 (같은 평가모형일 때만) */
+export function fillValuation(latest?: Valuation, first?: Valuation): Valuation | undefined {
+  if (!latest) return first;
+  if (!first || first.model.replace(/\s/g, '') !== latest.model.replace(/\s/g, '')) return latest;
+  const out: Valuation = { ...latest };
+  if (out.basis == null && first.basis != null) out.basis = first.basis;
+  if (out.multiple == null && first.multiple != null) out.multiple = first.multiple;
+  if (out.perShare == null && first.perShare != null) out.perShare = first.perShare;
+  if (out.discount == null && first.discount != null) out.discount = first.discount;
+  return { model: out.model, ...(out.basis != null ? { basis: out.basis } : {}), ...(out.multiple != null ? { multiple: out.multiple } : {}), ...(out.perShare != null ? { perShare: out.perShare } : {}), ...(out.discount ? { discount: out.discount } : {}) };
 }

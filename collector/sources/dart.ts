@@ -271,7 +271,12 @@ import { unzipSync } from 'fflate';
 import { fetchText, fetchBytes } from '../http';
 import { addDays } from '../../src/lib/dates';
 import type { DartOffering, DartDemandResult } from './types';
-import { parseOfferingTerms, parseSummaryFinancials } from './dart-terms';
+import { parseOfferingTerms, parseSummaryFinancials, fillValuation } from './dart-terms';
+
+/** 밸류에이션 빈칸(배수·주당 평가가액) 보충 버전과, 한 번 수집에서 다시 읽을 최대 건수 */
+const VAL_FIX = 1;
+const VAL_FIX_BUDGET = 120;
+const valGap = (v?: import('../../src/lib/types').Valuation) => !v || v.multiple == null || v.perShare == null;
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
@@ -328,6 +333,7 @@ export async function fetchDartData(from: string, to: string, key: string,
   const groups = groupDartFilings(await fetchDartList(from, to, key), kindOfferings);
   const offerings: DartOffering[] = [];
   const results: DartDemandResult[] = [];
+  let fixBudget = VAL_FIX_BUDGET;
   const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);
   for (const g of groups) {
     if (!g.initial) continue;
@@ -336,7 +342,20 @@ export async function fetchDartData(from: string, to: string, key: string,
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
     const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing && o.v === DETAIL_V);
     if (cached) {
-      offerings.push(g.withdrawn ? { ...cached, withdrawn: true } : cached);
+      let o = cached;
+      // 예전에 빈칸으로 받은 밸류에이션: 밴드 문서를 지금 규칙으로 다시 읽고, 그래도 비면 처음 신고서로 채운다 (한 번만)
+      if (o.valFix !== VAL_FIX && valGap(o.valuation) && fixBudget > 0) {
+        fixBudget--;
+        const doc = await fetchDocument(bandRceptNo, key);
+        let val = doc ? parseOfferingTerms(correctedBody(doc)).valuation : undefined;
+        val = fillValuation(val, o.valuation);
+        if (valGap(val) && g.initial.rceptNo !== bandRceptNo) {
+          const firstDoc = await fetchDocument(g.initial.rceptNo, key);
+          if (firstDoc) val = fillValuation(val, parseOfferingTerms(firstDoc).valuation);
+        }
+        o = { ...o, ...(val ? { valuation: val } : {}), valFix: VAL_FIX };
+      }
+      offerings.push(g.withdrawn ? { ...o, withdrawn: true } : o);
       const r = fin && prevResult(fin.rceptNo);
       if (r) results.push(r);
     } else {
@@ -353,7 +372,13 @@ export async function fetchDartData(from: string, to: string, key: string,
       const demand = parseDemandDates(bandText);
       // 일정 연기는 그 뒤 정정 문서에서는 안 보일 수 있어, 앞서 읽은 값을 이어 쓴다
       const postponed = (rawDoc && parsePostponement(rawDoc)) || prev.dart.find(o => o.rceptNo === g.initial!.rceptNo)?.postponed;
-      const terms = bandDoc ? parseOfferingTerms(bandDoc) : {};
+      const terms: ReturnType<typeof parseOfferingTerms> = bandDoc ? parseOfferingTerms(bandDoc) : {};
+      // 발행조건확정 문서에 공모가 산정 요약표가 없으면 배수·주당 평가가액을 처음 신고서에서 채운다
+      if (bandDoc && valGap(terms.valuation) && g.initial.rceptNo !== bandRceptNo) {
+        const firstDoc = await fetchDocument(g.initial.rceptNo, key);
+        const v = fillValuation(terms.valuation, firstDoc ? parseOfferingTerms(firstDoc).valuation : undefined);
+        if (v) terms.valuation = v;
+      }
       // 요약재무정보는 제2부(회사에 관한 사항)에 있다. 발행조건확정 문서에는 없으므로 최근 투자설명서(없으면 최초 신고서)를 읽는다
       let statements = bandDoc ? parseSummaryFinancials(bandDoc, { interim: true }) : undefined;
       const fullNo = (g.prospectus ?? g.initial).rceptNo;
@@ -365,7 +390,7 @@ export async function fetchDartData(from: string, to: string, key: string,
       offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
         priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
         ...(demand.start ? { demandForecastStart: demand.start, demandForecastEnd: demand.end } : {}),
-        ...(postponed ? { postponed } : {}),
+        ...(postponed ? { postponed } : {}), valFix: VAL_FIX,
         ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
       if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc) });
     }

@@ -79,7 +79,7 @@ describe('fetchDartData', () => {
     });
     const out = await fetchDartData('2026-11-01', '2026-12-15', 'k');
     const o = out.offerings[0];
-    expect(asked).toEqual(['20261211000512', '20261211000519']);
+    expect(asked).toEqual(['20261211000512', '20261117000221', '20261211000519']);   // 밴드 문서에 요약표가 없어 처음 신고서도 읽음
     expect(o).toMatchObject({ faceValue: 500, paymentDate: '2026-12-17', refundDate: '2026-12-17', secondaryShares: 250000,
       syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000, amount: 21375000000, fee: 770568750 }], depositRate: { institution: 0, retail: 50 },
       allotment: { institution: { pct: [75, 75] } } });
@@ -96,5 +96,41 @@ describe('fetchDartData', () => {
     const old = { corpCode: '00000001', name: '가나다', rceptNo: '20250101000001', registrationFiled: '2025-01-01', underwriters: [], bandRceptNo: '20250101000001' };
     await fetchDartData('2025-01-01', '2025-03-01', 'k', { dart: [old], results: [] });
     expect(urls.some(u => u.includes('estkRs.json'))).toBe(true);
+  });
+});
+
+describe('밸류에이션 빈칸 보충', () => {
+  const twoDocs = JSON.stringify({ status: '000', total_page: 1, list: [
+    { corp_code: '00000001', corp_name: '가나다', rcept_no: '20250930000546', report_nm: '증권신고서(지분증권)', rcept_dt: '20250930', corp_cls: 'E' },
+    { corp_code: '00000001', corp_name: '가나다', rcept_no: '20251117000056', report_nm: '[발행조건확정]증권신고서(지분증권)', rcept_dt: '20251117', corp_cls: 'E' },
+  ] });
+  const zip = (no: string, body: string) => new Response(zipSync({ [`${no}.xml`]: strToU8(`<DOCUMENT><P>${body}</P></DOCUMENT>`) }));
+  const first = readFileSync('tests/fixtures/dart/valuation-aromatica.txt', 'utf-8');
+  const stub = (urls: string[]) => vi.stubGlobal('fetch', async (url: string) => {
+    urls.push(url);
+    if (url.includes('list.json')) return new Response(twoDocs);
+    if (url.includes('estkRs.json')) return new Response(estk);
+    if (url.includes('rcept_no=20250930000546')) return zip('20250930000546', first);
+    if (url.includes('rcept_no=20251117000056')) return zip('20251117000056', '주당 공모희망가액 6,000원 ~ 8,000원 (요약표 없음)');
+    return new Response('not a zip');
+  });
+
+  it('when the final-terms filing has no valuation table, reads it from the first filing', async () => {
+    stub([]);
+    const out = await fetchDartData('2025-09-01', '2025-12-01', 'k');
+    expect(out.offerings[0].valuation).toMatchObject({ model: 'PER', multiple: 25.98, perShare: 9994 });
+  });
+  it('an offering already collected with gaps is filled once, then left alone', async () => {
+    const urls: string[] = [];
+    stub(urls);
+    const base = await fetchDartData('2025-09-01', '2025-12-01', 'k');
+    const gap = { ...base.offerings[0], valuation: { model: 'PER', perShare: 9994 } }; delete (gap as { valFix?: number }).valFix;
+    urls.length = 0;
+    const again = await fetchDartData('2025-09-01', '2025-12-01', 'k', { dart: [gap], results: base.results });
+    expect(again.offerings[0].valuation).toMatchObject({ multiple: 25.98 });
+    expect(urls.some(u => u.includes('document.xml'))).toBe(true);
+    urls.length = 0;
+    await fetchDartData('2025-09-01', '2025-12-01', 'k', { dart: again.offerings, results: again.results });
+    expect(urls.some(u => u.includes('document.xml'))).toBe(false);
   });
 });
