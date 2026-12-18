@@ -58,4 +58,17 @@ describe('updateLongPrices', () => {
     expect(calls).toEqual(['KOSDAQ 2026-03-10']);
     expect(out.byId.a.year3).toEqual({ date: '2026-03-10', close: 800, shares: 300 });
   });
+
+  it('a bad reply (empty body) on the latest day skips to the day before; on a target date it stops and keeps what it already has', async () => {
+    const bad = async (m: 'KOSPI' | 'KOSDAQ', d: string) => {
+      if (d === '2026-12-16' || d === '2026-03-10') throw new SyntaxError('Unexpected end of JSON input');
+      if (d === '2026-12-15') return new Map(Object.entries({ '111110': { close: 1, shares: 300 } }));
+      return new Map(Object.entries(tables[`${m} ${d}`] ?? {}));
+    };
+    const out = await updateLongPrices([recs[0]], id => codes[id], { byId: {}, now: {} }, T, bad, 200);
+    expect(out.latest).toBe('2026-12-15');
+    expect(out.byId.a.year2).toEqual({ date: '2025-03-10', close: 2000, shares: 100 });
+    expect(out.byId.a.year3).toBeUndefined();                    // 다음 수집에서 다시 받음
+  });
 });
+

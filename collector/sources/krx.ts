@@ -75,11 +75,16 @@ const addMonthsIso = (d: string, n: number) => {
 export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string) => string | undefined, prev: LongPrices, today: string,
   fetchTable: (m: IndexMarket, date: string) => Promise<Map<string, StockRow>>, limit: number): Promise<LongPrices> {
   const out: LongPrices = { latest: prev.latest, now: { ...prev.now }, byId: Object.fromEntries(Object.entries(prev.byId).map(([k, v]) => [k, { ...v }])) };
-  const memo = new Map<string, Map<string, StockRow>>();
+  // 받은 표. null = 응답이 깨짐 (빈 본문 등)
+  const memo = new Map<string, Map<string, StockRow> | null>();
   let calls = 0;
   const table = async (m: IndexMarket, d: string) => {
     const k = `${m} ${d}`;
-    if (!memo.has(k)) { if (calls >= limit) return undefined; calls++; memo.set(k, await fetchTable(m, d)); }
+    if (!memo.has(k)) {
+      if (calls >= limit) return undefined;
+      calls++;
+      memo.set(k, await fetchTable(m, d).catch(() => null));
+    }
     return memo.get(k)!;
   };
   const other = (m: IndexMarket): IndexMarket => (m === 'KOSPI' ? 'KOSDAQ' : 'KOSPI');
@@ -89,10 +94,11 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
   if (out.latest !== today) {
     for (let d = today, i = 0; i < 10; i++, d = addDays(d, -1)) {
       const p = await table('KOSPI', d);
-      if (!p) break;
-      if (!p.size) continue;
+      if (p === undefined) break;
+      if (!p?.size) continue;                     // 휴장이거나 아직 안 나온 날
       const q = await table('KOSDAQ', d);
-      if (!q) break;
+      if (q === undefined) break;
+      if (!q?.size) continue;
       for (const r of gen) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) out.now[r.id] = x.shares; }
       out.latest = d;
       break;
@@ -109,9 +115,11 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
     let point: LongPoint | undefined, stopped = false;
     for (let d = target, i = 0; i < 7; i++, d = addDays(d, -1)) {
       const t = await table(m, d);
-      if (!t) { stopped = true; break; }
+      if (!t) { stopped = true; break; }          // 호출 한도, 또는 응답이 깨짐: 다음 수집에서 다시
       if (!t.size) continue;                      // 휴장
-      const hit = t.get(code) ?? (await table(other(m), d))?.get(code);
+      const o = t.has(code) ? undefined : await table(other(m), d);
+      if (!t.has(code) && !o) { stopped = true; break; }
+      const hit = t.get(code) ?? o?.get(code);
       point = hit ? { date: d, ...hit } : { missing: true };
       break;
     }
