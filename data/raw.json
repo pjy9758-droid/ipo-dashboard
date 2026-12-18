@@ -52694,7 +52694,7 @@
   {
    "name": "다비오",
    "listing": "2026-12-18",
-   "firstDayClose": 22600,
+   "firstDayClose": 28050,
    "stockCode": "0012G0"
   },
   {
@@ -141838,6 +141838,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20201126000049",
    "iss": {
     "obligationCancelled": false,
@@ -141853,7 +141854,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20221228000599": {
    "final": {
@@ -141869,7 +141871,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20230207000020": {
    "final": {
@@ -141877,7 +141880,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20240222002455": {
    "final": {
@@ -141900,9 +141904,15 @@
      }
     ],
     "conditional": [],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 70000,
+     "fromMonths": 6,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20241212000146",
    "iss": {
     "obligationCancelled": false,
@@ -141928,6 +141938,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250120000409",
    "iss": {
     "obligationCancelled": false,
@@ -141982,6 +141993,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250206000139",
    "iss": {
     "obligationCancelled": false,
@@ -142005,6 +142017,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20241219000098",
    "iss": {
     "obligationCancelled": false,
@@ -142030,6 +142043,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250116000090",
    "iss": {
     "obligationCancelled": false,
@@ -142055,6 +142069,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20241213000339",
    "iss": {
     "obligationCancelled": false,
@@ -142078,6 +142093,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250123000268",
    "iss": {
     "obligationCancelled": false,
@@ -142089,9 +142105,15 @@
    "final": {
     "obligation": [],
     "conditional": [],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 136000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250120000324",
    "iss": {
     "obligationCancelled": false,
@@ -142125,6 +142147,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20241218000273",
    "iss": {
     "obligationCancelled": false,
@@ -142141,6 +142164,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250207000188",
    "iss": {
     "obligationCancelled": false,
@@ -142164,6 +142188,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250206000508",
    "iss": {
     "obligationCancelled": false,
@@ -142189,6 +142214,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250314000975",
    "iss": {
     "obligationCancelled": false,
@@ -142212,6 +142238,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250218000018",
    "iss": {
     "obligationCancelled": false,
@@ -142228,6 +142255,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250210000693",
    "iss": {
     "obligationCancelled": false,
@@ -142253,6 +142281,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250428000707",
    "iss": {
     "obligationCancelled": false,
@@ -142278,6 +142307,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250214000304",
    "iss": {
     "obligationCancelled": false,
@@ -142303,6 +142333,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250430001326",
    "iss": {
     "obligationCancelled": false,
@@ -142328,6 +142359,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250317000685",
    "iss": {
     "obligationCancelled": false,
@@ -142344,6 +142376,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250307000559",
    "iss": {
     "obligationCancelled": false,
@@ -142369,6 +142402,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250123000207",
    "iss": {
     "obligationCancelled": false,
@@ -142385,6 +142419,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250310000183",
    "iss": {
     "obligationCancelled": false,
@@ -142410,6 +142445,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250121000382",
    "iss": {
     "obligationCancelled": false,
@@ -142432,9 +142468,15 @@
      }
     ],
     "conditional": [],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 150000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250516000408",
    "iss": {
     "obligationCancelled": false,
@@ -142460,6 +142502,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250227005984",
    "iss": {
     "obligationCancelled": false,
@@ -142485,6 +142528,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250429000162",
    "iss": {
     "obligationCancelled": false,
@@ -142501,6 +142545,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250117000237",
    "iss": {
     "obligationCancelled": false,
@@ -142534,6 +142579,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250313001398",
    "iss": {
     "obligationCancelled": false,
@@ -142550,6 +142596,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250225003476",
    "iss": {
     "obligationCancelled": false,
@@ -142583,6 +142630,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250430000650",
    "iss": {
     "obligationCancelled": false,
@@ -142599,6 +142647,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250124000891",
    "iss": {
     "obligationCancelled": false,
@@ -142614,7 +142663,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20250430001250": {
    "final": {
@@ -142632,6 +142682,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250512000574",
    "iss": {
     "obligationCancelled": false,
@@ -142648,6 +142699,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250311000902",
    "iss": {
     "obligationCancelled": false,
@@ -142673,6 +142725,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250218001236",
    "iss": {
     "obligationCancelled": false,
@@ -142689,6 +142742,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250527000474",
    "iss": {
     "obligationCancelled": false,
@@ -142714,6 +142768,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250328002248",
    "iss": {
     "obligationCancelled": false,
@@ -142729,7 +142784,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20250701000343": {
    "final": {
@@ -142747,6 +142803,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250708000371",
    "iss": {
     "obligationCancelled": false,
@@ -142772,6 +142829,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250530002147",
    "iss": {
     "obligationCancelled": false,
@@ -142797,6 +142855,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250513000768",
    "iss": {
     "obligationCancelled": false,
@@ -142813,6 +142872,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250519000048",
    "iss": {
     "obligationCancelled": false,
@@ -142838,6 +142898,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250422000278",
    "iss": {
     "obligationCancelled": false,
@@ -142861,6 +142922,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250717000250",
    "iss": {
     "obligationCancelled": false,
@@ -142886,6 +142948,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250604000287",
    "iss": {
     "obligationCancelled": false,
@@ -142909,6 +142972,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250626000474",
    "iss": {
     "obligationCancelled": false,
@@ -142934,6 +142998,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250723000351",
    "iss": {
     "obligationCancelled": false,
@@ -142958,6 +143023,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250731000455",
    "iss": {
     "obligationCancelled": false,
@@ -142983,6 +143049,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250630000288",
    "iss": {
     "obligationCancelled": false,
@@ -142999,6 +143066,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250826000264",
    "iss": {
     "obligationCancelled": false,
@@ -143022,6 +143090,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250722000150",
    "iss": {
     "obligationCancelled": false,
@@ -143055,6 +143124,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250808000484",
    "iss": {
     "obligationCancelled": false,
@@ -143111,6 +143181,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250718000445",
    "iss": {
     "obligationCancelled": false,
@@ -143136,6 +143207,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250915000298",
    "iss": {
     "obligationCancelled": false,
@@ -143152,6 +143224,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250725000629",
    "iss": {
     "obligationCancelled": false,
@@ -143177,6 +143250,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250814001376",
    "iss": {
     "obligationCancelled": false,
@@ -143202,6 +143276,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250812000765",
    "iss": {
     "obligationCancelled": false,
@@ -143227,6 +143302,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251205000422",
    "iss": {
     "obligationCancelled": false,
@@ -143258,6 +143334,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251121000203",
    "iss": {
     "obligationCancelled": false,
@@ -143289,6 +143366,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251114002314",
    "iss": {
     "obligationCancelled": false,
@@ -143314,6 +143392,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250814001459",
    "iss": {
     "obligationCancelled": false,
@@ -143330,6 +143409,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20250923000309",
    "iss": {
     "obligationCancelled": false,
@@ -143355,6 +143435,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251107000220",
    "iss": {
     "obligationCancelled": false,
@@ -143399,6 +143480,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251218000187",
    "iss": {
     "obligationCancelled": false,
@@ -143430,6 +143512,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251209000239",
    "iss": {
     "obligationCancelled": false,
@@ -143452,6 +143535,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251126000196",
    "iss": {
     "obligationCancelled": false,
@@ -143483,6 +143567,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251028000334",
    "iss": {
     "obligationCancelled": false,
@@ -143507,6 +143592,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251030000489",
    "iss": {
     "obligationCancelled": false,
@@ -143534,6 +143620,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251111000120",
    "iss": {
     "obligationCancelled": false,
@@ -143556,6 +143643,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251204000409",
    "iss": {
     "obligationCancelled": false,
@@ -143583,6 +143671,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251107000275",
    "iss": {
     "obligationCancelled": false,
@@ -143614,6 +143703,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251216000347",
    "iss": {
     "obligationCancelled": false,
@@ -143645,6 +143735,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260303002175",
    "iss": {
     "obligationCancelled": false,
@@ -143676,6 +143767,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251211000109",
    "iss": {
     "obligationCancelled": false,
@@ -143720,6 +143812,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260324000387",
    "iss": {
     "obligationCancelled": false,
@@ -143745,6 +143838,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251111000104",
    "iss": {
     "obligationCancelled": false,
@@ -143797,6 +143891,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251208000371",
    "iss": {
     "obligationCancelled": false,
@@ -143828,6 +143923,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251222000160",
    "iss": {
     "obligationCancelled": false,
@@ -143867,6 +143963,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260326001120",
    "iss": {
     "obligationCancelled": false,
@@ -143904,6 +144001,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260424000220",
    "iss": {
     "obligationCancelled": false,
@@ -143932,9 +144030,15 @@
       "amountKrw": 605000000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 50000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251114003028",
    "iss": {
     "obligationCancelled": false,
@@ -143954,9 +144058,15 @@
       "amountKrw": 707300000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 321500,
+     "fromMonths": 3,
+     "toMonths": 12
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251126000523",
    "iss": {
     "obligationCancelled": false,
@@ -144001,6 +144111,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20251212000302",
    "iss": {
     "obligationCancelled": false,
@@ -144089,6 +144200,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260319000561",
    "iss": {
     "obligationCancelled": false,
@@ -144130,9 +144242,15 @@
       "amountKrw": 125100000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 200000,
+     "fromMonths": 12,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260430001330",
    "iss": {
     "obligationCancelled": false,
@@ -144196,6 +144314,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261016000472",
    "iss": {
     "obligationCancelled": false,
@@ -144227,6 +144346,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260226002277",
    "iss": {
     "obligationCancelled": false,
@@ -144258,6 +144378,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260319000286",
    "iss": {
     "obligationCancelled": false,
@@ -144289,6 +144410,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260310002388",
    "iss": {
     "obligationCancelled": false,
@@ -144320,6 +144442,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260316001249",
    "iss": {
     "obligationCancelled": false,
@@ -144351,6 +144474,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260623000422",
    "iss": {
     "obligationCancelled": false,
@@ -144379,9 +144503,15 @@
       "amountKrw": 200000000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 48000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260623000136",
    "iss": {
     "obligationCancelled": false,
@@ -144409,6 +144539,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260225005229",
    "iss": {
     "obligationCancelled": false,
@@ -144455,6 +144586,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260921000143",
    "iss": {
     "obligationCancelled": false,
@@ -144486,6 +144618,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260629000505",
    "iss": {
     "obligationCancelled": false,
@@ -144515,6 +144648,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260514001096",
    "iss": {
     "obligationCancelled": false,
@@ -144537,6 +144671,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260508000515",
    "iss": {
     "obligationCancelled": false,
@@ -144568,6 +144703,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260626000469",
    "iss": {
     "obligationCancelled": false,
@@ -144604,9 +144740,15 @@
       "amountKrw": 288000000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 100000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260918000412",
    "iss": {
     "obligationCancelled": false,
@@ -144643,6 +144785,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260529001298",
    "iss": {
     "obligationCancelled": false,
@@ -144687,6 +144830,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260807000525",
    "iss": {
     "obligationCancelled": false,
@@ -144718,6 +144862,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260706000401",
    "iss": {
     "obligationCancelled": false,
@@ -144749,6 +144894,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260831001467",
    "iss": {
     "obligationCancelled": false,
@@ -144771,6 +144917,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260804000371",
    "iss": {
     "obligationCancelled": false,
@@ -144800,6 +144947,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260806000333",
    "iss": {
     "obligationCancelled": false,
@@ -144830,7 +144978,8 @@
     ],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20260811000060": {
    "final": {
@@ -144891,6 +145040,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260818000023",
    "iss": {
     "obligationCancelled": false,
@@ -144920,6 +145070,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261026000059",
    "iss": {
     "obligationCancelled": false,
@@ -144957,6 +145108,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260716000654",
    "iss": {
     "obligationCancelled": false,
@@ -144988,6 +145140,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261023000137",
    "iss": {
     "obligationCancelled": false,
@@ -145019,6 +145172,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261110000258",
    "iss": {
     "obligationCancelled": false,
@@ -145050,6 +145204,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261117000038",
    "iss": {
     "obligationCancelled": false,
@@ -145079,6 +145234,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260921000349",
    "iss": {
     "obligationCancelled": false,
@@ -145110,6 +145266,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260917000071",
    "iss": {
     "obligationCancelled": false,
@@ -145141,6 +145298,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260922000214",
    "iss": {
     "obligationCancelled": false,
@@ -145172,6 +145330,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261015000326",
    "iss": {
     "obligationCancelled": false,
@@ -145194,6 +145353,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260814001904",
    "iss": {
     "obligationCancelled": false,
@@ -145223,6 +145383,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20260915000379",
    "iss": {
     "obligationCancelled": false,
@@ -145252,6 +145413,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261007000189",
    "iss": {
     "obligationCancelled": false,
@@ -145283,6 +145445,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261105000006",
    "iss": {
     "obligationCancelled": false,
@@ -145314,6 +145477,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261013000356",
    "iss": {
     "obligationCancelled": false,
@@ -145336,6 +145500,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261027000261",
    "iss": {
     "obligationCancelled": false,
@@ -145373,6 +145538,7 @@
     ]
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261111000281",
    "iss": {
     "obligationCancelled": false,
@@ -145395,6 +145561,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261214000447",
    "iss": {
     "obligationCancelled": false,
@@ -145478,6 +145645,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261214000462",
    "iss": {
     "obligationCancelled": false,
@@ -145508,6 +145676,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261113000458",
    "iss": {
     "obligationCancelled": false,
@@ -145534,9 +145703,15 @@
       "amountKrw": 367200000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 168000,
+     "fromMonths": 6,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261023000136",
    "iss": {
     "obligationCancelled": false,
@@ -145568,6 +145743,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261027000139",
    "iss": {
     "obligationCancelled": false,
@@ -145599,6 +145775,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261027000044",
    "iss": {
     "obligationCancelled": false,
@@ -145625,6 +145802,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261217000189",
    "iss": {
     "obligationCancelled": false,
@@ -145677,6 +145855,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261204000207",
    "iss": {
     "obligationCancelled": false,
@@ -145706,6 +145885,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261106000215",
    "iss": {
     "obligationCancelled": false,
@@ -145737,6 +145917,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261217000319",
    "iss": {
     "obligationCancelled": false,
@@ -145765,7 +145946,8 @@
     ],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20261210000521": {
    "final": {
@@ -145789,6 +145971,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261216000247",
    "iss": {
     "obligationCancelled": false,
@@ -145818,6 +146001,7 @@
     "investment": []
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261109000183",
    "iss": {
     "obligationCancelled": false,
@@ -145846,9 +146030,15 @@
       "amountKrw": 537950000
      }
     ],
-    "investment": []
+    "investment": [],
+    "warrant": {
+     "shares": 50000,
+     "fromMonths": 3,
+     "toMonths": 18
+    }
    },
    "v": 4,
+   "firstChecked": true,
    "issRceptNo": "20261105000056",
    "iss": {
     "obligationCancelled": false,
@@ -145864,7 +146054,8 @@
     "conditional": [],
     "investment": []
    },
-   "v": 4
+   "v": 4,
+   "firstChecked": true
   },
   "20200221000955": {
    "final": {
