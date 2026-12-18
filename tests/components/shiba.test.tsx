@@ -16,12 +16,13 @@ describe('ShibaWalker', () => {
 });
 
 import { readFileSync } from 'node:fs';
-describe('Shiba on every page', () => {
-  it('is rendered by the root layout, outside the footer, so it walks on every page without scrolling down', () => {
-    const layout = readFileSync('src/app/layout.tsx', 'utf-8');
-    expect(layout).toContain('<ShibaWalker />');
-    expect(readFileSync('src/components/SiteFooter.tsx', 'utf-8')).not.toContain('ShibaWalker');
-    expect(readFileSync('src/components/shiba.module.css', 'utf-8')).toMatch(/\.track \{[^}]*position: fixed/);
+describe('Shiba at the bottom of every page', () => {
+  it('walks in the footer lane under the notes, not fixed to the screen, so it stays at the page bottom when scrolling', () => {
+    expect(readFileSync('src/components/SiteFooter.tsx', 'utf-8')).toContain('<ShibaWalker />');
+    expect(readFileSync('src/app/layout.tsx', 'utf-8')).not.toContain('ShibaWalker');
+    const css = readFileSync('src/components/shiba.module.css', 'utf-8');
+    expect(css).toMatch(/\.track \{[^}]*position: absolute/);
+    expect(css).not.toMatch(/position: fixed/);
   });
 });
 
