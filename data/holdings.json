@@ -1,5 +1,13 @@
 [
  {
+  "recordId": "01350911-20220428",
+  "company": "블루포인트파트너스",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 170000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221228000599"
+ },
+ {
   "recordId": "01423916-20240105",
   "company": "온코크로스",
   "listing": "2024-12-18",
@@ -106,6 +114,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250117000291"
  },
  {
+  "recordId": "01728167-20240517",
+  "company": "아이지넷",
+  "listing": "2025-02-04",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 70000,
+  "pricePerShare": 7000,
+  "sellableFrom": "2025-05-04",
+  "until": "2026-08-04",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250117000291"
+ },
+ {
   "recordId": "01455492-20240524",
   "company": "데이원컴퍼니",
   "listing": "2025-01-24",
@@ -152,6 +172,18 @@
   "amountKrw": 945000000,
   "pricePerShare": 10500,
   "sellableFrom": "2025-05-13",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250124000579"
+ },
+ {
+  "recordId": "01073261-20240613",
+  "company": "동방메디컬",
+  "listing": "2025-02-13",
+  "broker": "NH",
+  "kind": "warrant",
+  "shares": 80000,
+  "pricePerShare": 10500,
+  "sellableFrom": "2025-11-13",
+  "until": "2026-08-13",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250124000579"
  },
  {
@@ -287,6 +319,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250221000431"
  },
  {
+  "recordId": "01022142-20240830",
+  "company": "엠디바이스",
+  "listing": "2025-03-07",
+  "broker": "삼성",
+  "kind": "warrant",
+  "shares": 63000,
+  "pricePerShare": 8350,
+  "sellableFrom": "2025-06-07",
+  "until": "2026-09-07",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250221000431"
+ },
+ {
   "recordId": "00488244-20240830",
   "company": "원일티엔아이",
   "listing": "2025-05-09",
@@ -347,6 +391,19 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250422000537"
  },
  {
+  "recordId": "01594791-20240924",
+  "company": "나우로보틱스",
+  "listing": "2025-05-08",
+  "broker": "대신",
+  "kind": "warrant",
+  "shares": 150000,
+  "pricePerShare": 6800,
+  "sellableFrom": "2025-08-08",
+  "until": "2026-11-08",
+  "note": "공동주관 (대신·아이엠): 회사별 배분은 공시 확인",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250422000537"
+ },
+ {
   "recordId": "01203659-20241011",
   "company": "이뮨온시아",
   "listing": "2025-05-19",
@@ -383,6 +440,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000213"
  },
  {
+  "recordId": "01803927-20241023",
+  "company": "에이유브랜즈",
+  "listing": "2025-04-03",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 100000,
+  "pricePerShare": 16000,
+  "sellableFrom": "2025-10-03",
+  "until": "2026-10-03",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321000213"
+ },
+ {
   "recordId": "01649620-20241030",
   "company": "아우토크립트",
   "listing": "2025-07-15",
@@ -404,6 +473,18 @@
   "amountKrw": 621000000,
   "pricePerShare": 23000,
   "sellableFrom": "2025-09-10",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250526000299"
+ },
+ {
+  "recordId": "01764099-20241108",
+  "company": "링크솔루션",
+  "listing": "2025-06-10",
+  "broker": "신영",
+  "kind": "warrant",
+  "shares": 45000,
+  "pricePerShare": 23000,
+  "sellableFrom": "2025-09-10",
+  "until": "2026-12-10",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250526000299"
  },
  {
@@ -455,6 +536,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250527000209"
  },
  {
+  "recordId": "01432598-20241129",
+  "company": "지씨지놈",
+  "listing": "2025-06-11",
+  "broker": "삼성",
+  "kind": "warrant",
+  "shares": 400000,
+  "pricePerShare": 10500,
+  "sellableFrom": "2025-09-11",
+  "until": "2026-12-11",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250527000209"
+ },
+ {
   "recordId": "01639508-20241205",
   "company": "뉴엔AI",
   "listing": "2025-07-04",
@@ -487,6 +580,18 @@
   "shares": 60000,
   "pricePerShare": 16100,
   "sellableFrom": "2025-11-07",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000509"
+ },
+ {
+  "recordId": "00914341-20241224",
+  "company": "아이티켐",
+  "listing": "2025-08-07",
+  "broker": "KB",
+  "kind": "warrant",
+  "shares": 200000,
+  "pricePerShare": 16100,
+  "sellableFrom": "2025-11-07",
+  "until": "2027-02-07",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250725000509"
  },
  {
@@ -619,6 +724,18 @@
   "amountKrw": 675000000,
   "pricePerShare": 15000,
   "sellableFrom": "2026-03-11",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000405"
+ },
+ {
+  "recordId": "01211889-20250415",
+  "company": "이지스",
+  "listing": "2025-12-11",
+  "broker": "NH",
+  "kind": "warrant",
+  "shares": 150000,
+  "pricePerShare": 15000,
+  "sellableFrom": "2026-03-11",
+  "until": "2027-06-11",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251201000405"
  },
  {
@@ -912,6 +1029,19 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000436"
  },
  {
+  "recordId": "01869710-20250717",
+  "company": "인벤테라",
+  "listing": "2026-04-02",
+  "broker": "NH",
+  "kind": "warrant",
+  "shares": 94400,
+  "pricePerShare": 16600,
+  "sellableFrom": "2026-07-02",
+  "until": "2027-10-02",
+  "note": "공동주관 (NH·유진): 회사별 배분은 공시 확인",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260319000436"
+ },
+ {
   "recordId": "01279698-20250721",
   "company": "채비",
   "listing": "2026-04-29",
@@ -1165,6 +1295,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002041"
  },
  {
+  "recordId": "01554508-20250918",
+  "company": "액스비스",
+  "listing": "2026-03-09",
+  "broker": "미래",
+  "kind": "warrant",
+  "shares": 230000,
+  "pricePerShare": 11500,
+  "sellableFrom": "2026-06-09",
+  "until": "2027-09-09",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260219002041"
+ },
+ {
   "recordId": "01780608-20251001",
   "company": "메쥬",
   "listing": "2026-03-26",
@@ -1186,6 +1328,18 @@
   "amountKrw": 1000000000,
   "pricePerShare": 20000,
   "sellableFrom": "2026-06-16",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260304001111"
+ },
+ {
+  "recordId": "01782183-20251017",
+  "company": "카나프테라퓨틱스",
+  "listing": "2026-03-16",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 200000,
+  "pricePerShare": 20000,
+  "sellableFrom": "2026-06-16",
+  "until": "2027-09-16",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260304001111"
  },
  {
@@ -1335,6 +1489,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623000235"
  },
  {
+  "recordId": "01424261-20251112",
+  "company": "레몬헬스케어",
+  "listing": "2026-07-06",
+  "broker": "KB",
+  "kind": "warrant",
+  "shares": 100000,
+  "pricePerShare": 10000,
+  "sellableFrom": "2026-10-06",
+  "until": "2028-01-06",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623000235"
+ },
+ {
   "recordId": "01709065-20251117",
   "company": "마키나락스",
   "listing": "2026-05-20",
@@ -1344,6 +1510,18 @@
   "amountKrw": 15000,
   "pricePerShare": 15000,
   "sellableFrom": "2026-08-20",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260508000911"
+ },
+ {
+  "recordId": "01709065-20251117",
+  "company": "마키나락스",
+  "listing": "2026-05-20",
+  "broker": "미래",
+  "kind": "warrant",
+  "shares": 263500,
+  "pricePerShare": 15000,
+  "sellableFrom": "2026-08-20",
+  "until": "2027-11-20",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260508000911"
  },
  {
@@ -1457,6 +1635,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803000165"
  },
  {
+  "recordId": "00920731-20260116",
+  "company": "케이앤에스아이앤씨",
+  "listing": "2026-08-13",
+  "broker": "IBK",
+  "kind": "warrant",
+  "shares": 240000,
+  "pricePerShare": 11000,
+  "sellableFrom": "2026-11-13",
+  "until": "2028-02-13",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260803000165"
+ },
+ {
   "recordId": "01501764-20260130",
   "company": "레메디",
   "listing": "2026-07-13",
@@ -1466,6 +1656,18 @@
   "amountKrw": 745200000,
   "pricePerShare": 20700,
   "sellableFrom": "2026-10-13",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260626000241"
+ },
+ {
+  "recordId": "01501764-20260130",
+  "company": "레메디",
+  "listing": "2026-07-13",
+  "broker": "KB",
+  "kind": "warrant",
+  "shares": 80000,
+  "pricePerShare": 20700,
+  "sellableFrom": "2027-01-13",
+  "until": "2028-01-13",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260626000241"
  },
  {
@@ -1490,6 +1692,18 @@
   "amountKrw": 200000000,
   "sellableFrom": "2027-03-04",
   "note": "확약 배정 미달로 취득 (실적보고서 기준)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825000417"
+ },
+ {
+  "recordId": "01586923-20260130",
+  "company": "스카이랩스",
+  "listing": "2026-09-04",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 100000,
+  "pricePerShare": 10000,
+  "sellableFrom": "2027-03-04",
+  "until": "2028-03-04",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260825000417"
  },
  {
@@ -1547,6 +1761,14 @@
   "amountKrw": 210000000,
   "unconfirmed": true,
   "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000296"
+ },
+ {
+  "recordId": "01013612-20260227",
+  "company": "피지티",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 70000,
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000296"
  },
  {
@@ -1633,6 +1855,18 @@
   "sellableFrom": "2027-04-30",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 28~73%, 기준 40%)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000360"
+ },
+ {
+  "recordId": "01649408-20260324",
+  "company": "인텔리빅스",
+  "listing": "2026-10-30",
+  "broker": "미래",
+  "kind": "warrant",
+  "shares": 187500,
+  "pricePerShare": 9000,
+  "sellableFrom": "2027-01-30",
+  "until": "2028-04-30",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000360"
  },
  {
@@ -1729,6 +1963,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000253"
  },
  {
+  "recordId": "01705740-20260410",
+  "company": "엠비디",
+  "listing": "2026-11-24",
+  "broker": "하나",
+  "kind": "warrant",
+  "shares": 200000,
+  "pricePerShare": 7000,
+  "sellableFrom": "2027-02-24",
+  "until": "2028-05-24",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261110000253"
+ },
+ {
   "recordId": "01564514-20260413",
   "company": "글로벌테크놀로지",
   "listing": "2026-09-29",
@@ -1815,6 +2061,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327"
  },
  {
+  "recordId": "01749559-20260416",
+  "company": "엠에스바이오",
+  "listing": "2026-10-22",
+  "broker": "KB",
+  "kind": "warrant",
+  "shares": 288400,
+  "pricePerShare": 7800,
+  "sellableFrom": "2027-04-22",
+  "until": "2028-04-22",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007000327"
+ },
+ {
   "recordId": "00229085-20260421",
   "company": "기도산업",
   "listing": "2026-08-21",
@@ -1850,6 +2108,18 @@
   "sellableFrom": "2027-03-21",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000307"
+ },
+ {
+  "recordId": "01876251-20260422",
+  "company": "네오사피엔스",
+  "listing": "2026-09-21",
+  "broker": "대신",
+  "kind": "warrant",
+  "shares": 70000,
+  "pricePerShare": 10000,
+  "sellableFrom": "2026-12-21",
+  "until": "2028-03-21",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260909000307"
  },
  {
@@ -1903,6 +2173,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000396"
  },
  {
+  "recordId": "01835829-20260430",
+  "company": "바로팜",
+  "listing": "2026-11-11",
+  "broker": "미래",
+  "kind": "warrant",
+  "shares": 89000,
+  "pricePerShare": 16400,
+  "sellableFrom": "2027-02-11",
+  "until": "2028-05-11",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000396"
+ },
+ {
   "recordId": "01754737-20260519",
   "company": "엘리스",
   "listing": "2026-10-20",
@@ -1939,6 +2221,19 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447"
  },
  {
+  "recordId": "01754737-20260519",
+  "company": "엘리스",
+  "listing": "2026-10-20",
+  "broker": "미래",
+  "kind": "warrant",
+  "shares": 100000,
+  "pricePerShare": 90500,
+  "sellableFrom": "2027-01-20",
+  "until": "2028-04-20",
+  "note": "공동주관 (미래·삼성): 회사별 배분은 공시 확인",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261006000447"
+ },
+ {
   "recordId": "01956751-20260521",
   "company": "래블업",
   "listing": "2026-11-03",
@@ -1949,6 +2244,18 @@
   "sellableFrom": "2027-05-03",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334"
+ },
+ {
+  "recordId": "01956751-20260521",
+  "company": "래블업",
+  "listing": "2026-11-03",
+  "broker": "NH",
+  "kind": "warrant",
+  "shares": 109000,
+  "pricePerShare": 19000,
+  "sellableFrom": "2027-08-03",
+  "until": "2028-05-03",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334"
  },
  {
@@ -1986,6 +2293,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000314"
  },
  {
+  "recordId": "01797635-20260522",
+  "company": "에이엘로봇",
+  "listing": "2026-11-18",
+  "broker": "대신",
+  "kind": "warrant",
+  "shares": 127388,
+  "pricePerShare": 17600,
+  "sellableFrom": "2027-02-18",
+  "until": "2028-05-18",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261104000314"
+ },
+ {
   "recordId": "01706509-20260528",
   "company": "다비오",
   "listing": "2026-12-18",
@@ -1996,6 +2315,18 @@
   "sellableFrom": "2027-06-18",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000291"
+ },
+ {
+  "recordId": "01706509-20260528",
+  "company": "다비오",
+  "listing": "2026-12-18",
+  "broker": "대신",
+  "kind": "warrant",
+  "shares": 80000,
+  "pricePerShare": 10000,
+  "sellableFrom": "2027-03-18",
+  "until": "2028-06-18",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000291"
  },
  {
@@ -2054,6 +2385,18 @@
   "sellableFrom": "2027-06-21",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000137"
+ },
+ {
+  "recordId": "01860700-20260529",
+  "company": "인터엑스",
+  "listing": "2026-12-21",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 150000,
+  "pricePerShare": 8000,
+  "sellableFrom": "2027-03-21",
+  "until": "2028-06-21",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000137"
  },
  {
@@ -2155,6 +2498,18 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363"
  },
  {
+  "recordId": "01378005-20260619",
+  "company": "이에스티",
+  "listing": "2026-11-04",
+  "broker": "대신",
+  "kind": "warrant",
+  "shares": 85000,
+  "pricePerShare": 12400,
+  "sellableFrom": "2027-05-04",
+  "until": "2028-05-04",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363"
+ },
+ {
   "recordId": "00566418-20260703",
   "company": "엠디에스코리아",
   "listing": "2026-12-23",
@@ -2204,6 +2559,17 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000343"
  },
  {
+  "recordId": "01077540-20260709",
+  "company": "씨아이에스케미칼",
+  "listing": "2027-02-03",
+  "broker": "KB",
+  "kind": "warrant",
+  "shares": 300000,
+  "sellableFrom": "2027-06-03",
+  "until": "2028-08-03",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000343"
+ },
+ {
   "recordId": "01795859-20260710",
   "company": "엔키화이트햇",
   "listing": "2026-12-11",
@@ -2226,6 +2592,18 @@
   "sellableFrom": "2027-06-11",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001191"
+ },
+ {
+  "recordId": "01795859-20260710",
+  "company": "엔키화이트햇",
+  "listing": "2026-12-11",
+  "broker": "신영",
+  "kind": "warrant",
+  "shares": 85000,
+  "pricePerShare": 16500,
+  "sellableFrom": "2027-03-11",
+  "until": "2028-06-11",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001191"
  },
  {
@@ -2320,6 +2698,18 @@
   "sellableFrom": "2027-06-22",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (확약 배정 현황 없음)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000521"
+ },
+ {
+  "recordId": "01135039-20260730",
+  "company": "데스틴파워",
+  "listing": "2026-12-22",
+  "broker": "한투",
+  "kind": "warrant",
+  "shares": 100000,
+  "pricePerShare": 6000,
+  "sellableFrom": "2027-03-22",
+  "until": "2028-06-22",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000521"
  },
  {

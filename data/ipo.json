@@ -96437,6 +96437,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치 (2025년 및 2026년 추정 당기순이익)",
+    "multiple": 25.83,
     "perShare": 18535,
     "discount": [
      38,
@@ -100382,6 +100384,8 @@
    ],
    "valuation": {
     "model": "PER",
+    "basis": "실적치 (2024년 3분기 기준 최근 4개분기(LTM) 순이익)",
+    "multiple": 10.15,
     "perShare": 16174,
     "discount": [
      7.26,
@@ -101361,6 +101365,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치",
+    "multiple": 21.1,
     "perShare": 22900,
     "discount": [
      25.76,
@@ -102240,6 +102246,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치",
+    "multiple": 29.96,
     "perShare": 9087,
     "discount": [
      25.17,
@@ -103232,6 +103240,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치 (2024년 온기 기준 당기순이익)",
+    "multiple": 11.55,
     "perShare": 4470,
     "discount": [
      20,
@@ -106392,6 +106401,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "2024년 온기 당기순이익과 2025년 1분기 연환산 당기순이익의 평균",
+    "multiple": 30.91,
     "discount": [
      25.25,
      35.92
@@ -106548,6 +106559,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치",
+    "multiple": 28.1,
     "perShare": 101600,
     "discount": [
      42.91,
@@ -106687,6 +106700,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치",
+    "multiple": 22.55,
     "perShare": 18608,
     "discount": [
      24.76,
@@ -107557,6 +107572,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치 (2025년 1분기 기준 과거 12개월(LTM) 당기순이익)",
+    "multiple": 21.6,
     "perShare": 42300,
     "discount": [
      28.8,
@@ -108125,6 +108141,7 @@
    "valuation": {
     "model": "PER",
     "basis": "실적치 (2025년 반기 LTM 기준 당기순이익)",
+    "multiple": 25.98,
     "perShare": 9994,
     "discount": [
      19.95,
@@ -110039,7 +110056,7 @@
    "valuation": {
     "model": "EV/EBITDA",
     "basis": "실적치 (2025년 반기 LTM 기준 EBITDA)",
-    "multiple": null,
+    "multiple": 19.87,
     "perShare": 44864,
     "discount": [
      15.3,
@@ -112138,6 +112155,8 @@
    },
    "valuation": {
     "model": "PER",
+    "basis": "추정치",
+    "multiple": 27.49,
     "perShare": 18579,
     "discount": [
      19.27,
@@ -122800,6 +122819,16 @@
       212500
      ]
     }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치",
+    "multiple": 26.7,
+    "perShare": 19434,
+    "discount": [
+     14.58,
+     36.71
+    ]
    }
   },
   "results": {
@@ -122815,7 +122844,7 @@
    "retailCompetition": 5.217694117647059
   },
   "prices": {
-   "firstDayClose": 28050
+   "firstDayClose": 28000
   },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000233",
@@ -124461,11 +124490,12 @@
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260324000130"
   },
+  "reviewOutcome": "approved",
   "preReview": {
    "sponsors": [
     "엔에이치투자증권(주)"
    ],
-   "result": "청구서 접수",
+   "result": "심사 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -124752,6 +124782,7 @@
    },
    "valuation": {
     "model": "PER",
+    "multiple": 13.6,
     "perShare": 13648,
     "discount": [
      15.7,
@@ -124864,7 +124895,16 @@
      "amount": 16614000000,
      "fee": 697788000
     }
-   ]
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치 (2026 년도 반기 기준 과거 12개월(LTM) 당기순이익 )",
+    "multiple": 17.61,
+    "discount": [
+     5.16,
+     21.31
+    ]
+   }
   },
   "results": {
    "retailCompetition": 685.8292488262911
@@ -125907,7 +125947,7 @@
    "sponsors": [
     "한국투자증권(주)"
    ],
-   "result": "심사 승인",
+   "result": "상장 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -128699,6 +128739,55 @@
    "auditor": "삼정회계법인",
    "listingShares": 6500000,
    "offerShares": 6200000
+  }
+ },
+ {
+  "id": "nb6cba168-20261218",
+  "name": "덕산일렉테라",
+  "market": "KOSDAQ",
+  "listingType": "general",
+  "dates": {
+   "preReviewFiled": "2026-12-18"
+  },
+  "offer": {
+   "underwriters": [
+    "엔에이치투자증권(주)",
+    "한국투자증권(주)"
+   ]
+  },
+  "results": {},
+  "prices": {},
+  "links": {
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260728000132"
+  },
+  "preReview": {
+   "sponsors": [
+    "엔에이치투자증권(주)",
+    "한국투자증권(주)"
+   ],
+   "result": "청구서 접수",
+   "type": "신규상장"
+  },
+  "financials": {
+   "industry": "기타 화학제품 제조업",
+   "revenue": 5941,
+   "pretaxIncome": -98502,
+   "netIncome": -97573,
+   "equity": -63308
+  },
+  "profile": {
+   "ceo": "이수완",
+   "companyType": "벤처",
+   "address": "충청남도 공주시 이인면 남공주산단길 165",
+   "mainProducts": "2차전지 전해액",
+   "founded": "2021-04-21",
+   "employees": 123,
+   "largestHolder": "(주)덕산테코피아",
+   "largestHolderPct": 37,
+   "faceValue": 500,
+   "auditor": "서현회계법인",
+   "listingShares": 35947500,
+   "offerShares": 7200000
   }
  },
  {
