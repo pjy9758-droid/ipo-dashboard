@@ -23,3 +23,11 @@ describe('SiteFooter (유의사항)', () => {
     expect(screen.getByRole('contentinfo').textContent).toContain('수집 전');
   });
 });
+
+describe('footer Shiba', () => {
+  it('walks inside the footer, below the notes', () => {
+    render(<SiteFooter />);
+    expect(screen.getByRole('contentinfo').querySelector('img[src$="shiba.png"]')).toBeTruthy();
+  });
+});
+

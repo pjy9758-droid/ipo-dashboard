@@ -1,12 +1,12 @@
-/* 아래 56px 띠 안에서만 움직인다. 한쪽 끝까지 45초, 돌아서 다시 45초 */
-.track { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; pointer-events: none; z-index: 4; overflow: hidden; }
-.walker { position: absolute; bottom: 2px; left: 8px; animation: walk 90s linear infinite; }
+/* 유의사항 아래 60px 띠 안에서만 움직인다. 한쪽 끝까지 45초, 잠깐 쉬고 돌아서 다시 45초 */
+.track { position: absolute; left: 0; right: 0; bottom: 0; height: 60px; pointer-events: none; overflow: hidden; }
+.walker { position: absolute; bottom: 4px; left: 8px; animation: walk 90s linear infinite; }
 .flip { animation: turn 90s step-end infinite; }
-.dog { display: block; opacity: .9; animation: bob .7s steps(2) infinite; }
+.dog { display: block; animation: bob .7s steps(2) infinite; }
 @keyframes walk {
-  0%, 4% { transform: translateX(0); }
-  48%, 54% { transform: translateX(calc(100vw - 60px)); }
-  100% { transform: translateX(0); }
+  0%, 4% { left: 8px; }
+  48%, 54% { left: calc(100% - 44px); }
+  100% { left: 8px; }
 }
 /* 오른쪽으로 걸을 때는 그대로, 돌아올 때는 좌우를 뒤집는다 */
 @keyframes turn { 0% { transform: scaleX(1); } 51% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
