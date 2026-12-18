@@ -8,30 +8,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221228000599"
  },
  {
-  "recordId": "01423916-20240105",
-  "company": "온코크로스",
-  "listing": "2024-12-18",
-  "broker": "미래",
-  "kind": "obligation",
-  "shares": 42690,
-  "amountKrw": 311637000,
-  "pricePerShare": 7300,
-  "sellableFrom": "2025-03-18",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241205000549"
- },
- {
-  "recordId": "01423916-20240105",
-  "company": "온코크로스",
-  "listing": "2024-12-18",
-  "broker": "미래",
-  "kind": "warrant",
-  "shares": 70000,
-  "pricePerShare": 7300,
-  "sellableFrom": "2025-06-18",
-  "until": "2026-06-18",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241205000549"
- },
- {
   "recordId": "00351427-20240425",
   "company": "와이즈넛",
   "listing": "2025-01-24",
