@@ -79,3 +79,10 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .sectorList a:hover { color: var(--accent); }
 .sectorList a small { margin-left: 4px; color: var(--g500); font-weight: 500; }
 .pickRow { margin: 4px 0 12px; } .pickRow .sel { margin-left: 0; }
+
+/* 딜 성과 분석 */
+.perfBar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.perfSep { width: 1px; height: 18px; background: var(--g200); margin: 0 6px; }
+.perfSel { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--g900); cursor: pointer; }
+.perfTo { color: var(--g500); }
+.few td { opacity: .45; }

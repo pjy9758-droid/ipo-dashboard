@@ -25,7 +25,7 @@ describe('StatsBoard', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     expect(screen.queryByRole('heading', { level: 2, name: /상장 트랙별 성과/ })).toBeNull();   // 트랙 확인이 덜 돼 삭제 (사용자 요청)
     for (const h of ['연도별 상장', '수요예측 성과', '상장 후 성과', '예비심사'])
-      expect(screen.getByRole('heading', { level: 2, name: new RegExp(h) })).toBeTruthy();
+      expect(screen.getByRole('heading', { level: 2, name: new RegExp(`^${h}`) })).toBeTruthy();
   });
   it('yearly rows show 2026 figures', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
@@ -251,5 +251,13 @@ describe('섹터별 통계', () => {
     expect(rows[0]).toContain('바이오·헬스케어'); expect(rows[0]).toContain('2곳');
     fireEvent.change(within(sec).getByLabelText('섹터 통계 연도'), { target: { value: '2025' } });
     expect(within(sec).getAllByTestId('sector-row').map(r => r.textContent!.slice(0, 8))).toEqual([expect.stringContaining('바이오')]);
+  });
+});
+
+describe('딜 성과 분석 on 통계', () => {
+  it('comes right after 상장 후 성과', () => {
+    render(<StatsBoard records={rs} today={T} asOf={T} />);
+    const after = screen.getByTestId('after');
+    expect(after.nextElementSibling?.getAttribute('data-testid')).toBe('performance');
   });
 });

@@ -9,6 +9,7 @@ import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
+import { PerformanceSection } from './PerformanceSection';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
 
@@ -117,6 +118,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, lo
         </div>
         <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
       </section>
+
+      <PerformanceSection records={records} today={today} />
 
       <SectorSection records={records} industry={industry} today={today} years={years.map(y => y.year)} />
 
