@@ -20,7 +20,7 @@ jobs:
   collect:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 300   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다
+    timeout-minutes: 350   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다 (GitHub 한도 360분)
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ github.ref_name }}" }   # 실행 시점의 커밋이 아니라 최신 브랜치 (앞 작업이 올린 데이터 포함)
@@ -31,22 +31,27 @@ jobs:
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
       - name: KRX index closes (지수 대비 성과)
+        timeout-minutes: 20
         continue-on-error: true   # 지수 수집이 실패해도 나머지 데이터는 올린다
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run index
       - name: DART industry codes (업종별 통계)
+        timeout-minutes: 30
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run industry
       - name: Business sections for themes (테마)
+        timeout-minutes: 90
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run themes
       - name: DART filings for ten years, one file per company (공시 10년치)
+        timeout-minutes: 60
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run dhistory
       - name: KRX closes 2·3 years after listing (기간별 수익률)
+        timeout-minutes: 40
         continue-on-error: true
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run longprices
