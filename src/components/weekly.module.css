@@ -31,3 +31,4 @@
 @media (max-width: 960px) { .wrap { padding: 32px 20px 40px; } .head h1 { font-size: 26px; } .summary { font-size: 15px; } }
 @media print { .nav { display: none; } .wrap { padding: 0; } .scroll { overflow: visible; } .table { min-width: 0; } }
 .planned { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-radius: 8px; background: #fff6e5; color: #9a6200; font-size: 13.5px; font-weight: 600; }
+@media (max-width: 640px) { .table { width: 100%; } .table th:nth-child(2), .table td:nth-child(2) { min-width: 0; white-space: normal; word-break: keep-all; } .table .r { min-width: 0; padding-left: 10px; } .table th, .table td { padding: 10px 6px; } }

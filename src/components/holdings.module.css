@@ -49,3 +49,12 @@
 @media (max-width: 960px) { .when b { white-space: nowrap; display: block; margin-right: 0; } .when span { white-space: nowrap; } }
 .toggle { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 7px 12px; margin: 4px 0 14px 12px; cursor: pointer; }
 .toggle[aria-pressed="true"] { color: #fff; background: var(--g900); }
+/* 휴대폰: 네 칸이 화면 폭 안에 들어오게 고정 */
+@media (max-width: 640px) {
+  .table { width: 100%; table-layout: fixed; font-size: 12.5px; }
+  .table th, .table td { padding: 9px 3px; overflow-wrap: anywhere; }
+  .table th:nth-child(1), .table td:nth-child(1) { width: 26%; }
+  .table th:nth-child(2), .table td:nth-child(2) { width: 32%; }
+  .table th:nth-child(4), .table td:nth-child(4) { width: 22%; }
+  .table th:nth-child(8), .table td:nth-child(8) { width: 20%; }
+}

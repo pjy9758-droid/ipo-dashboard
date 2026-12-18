@@ -85,8 +85,9 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const [pick, setPick] = useState<Pick | null>(null);
   const toggle = (broker: string, side: 0 | 1, kind: Kind) =>
     setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
-  const head = () => (
-    <><th className={s.first}>청구</th><th>승인</th><th className={s.resultH}>심사 결과</th><th className={s.rateH}>승인율</th></>
+  // 휴대폰에선 연도 줄을 숨기고 칸 이름에 연도를 붙인다 (청구·승인만 남김)
+  const head = (y: number) => (
+    <><th className={s.first}><span className={s.yTag}>{yy(y)}년 </span>청구</th><th><span className={s.yTag}>{yy(y)}년 </span>승인</th><th className={s.resultH}>심사 결과</th><th className={s.rateH}>승인율</th></>
   );
   return (
     <main className={s.wrap}>
@@ -96,7 +97,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         ); })}</h1>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
-      <PcNote />
+      <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>
       <div className={s.pick}>
         {picker('비교 연도 1', yearA, setYearA)}<span>과</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
         <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
@@ -115,7 +116,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
               <th colSpan={4} className={s.first}>{yy(yearA)}년 누적</th>
               <th colSpan={4} className={`${s.first} ${s.cur}`}>{yy(year)}년 누적</th>
             </tr>
-            <tr className={s.cols}>{head()}{head()}</tr>
+            <tr className={s.cols}>{head(yearA)}{head(year)}</tr>
           </thead>
           <tbody>
             {brokers.map((b, i) => {

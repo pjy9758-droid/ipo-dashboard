@@ -43,7 +43,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
         </p>
       </header>
-      <PcNote />
+      <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 대표 딜 평균·인수수수료·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
 
       <div className={s.controls}>
         <select aria-label="상장 연도" className={s.year} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>

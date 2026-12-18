@@ -120,3 +120,28 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .fixed { table-layout: fixed; min-width: 1120px; }
 .fixed td { overflow: hidden; text-overflow: ellipsis; }
 .secTh { white-space: normal !important; word-break: keep-all; line-height: 1.3; vertical-align: bottom; }
+/* 휴대폰: 기간별 수익률은 연도·첫날·1년·현재·지수 대비만, 딜 성과는 구간·건수·첫날·1년·현재만 */
+@media (max-width: 640px) {
+  .hz th:nth-child(n+3):nth-child(-n+5), .hz td:nth-child(n+3):nth-child(-n+5),
+  .hz th:nth-child(7), .hz td:nth-child(7), .hz th:nth-child(8), .hz td:nth-child(8),
+  .hz th:nth-child(10), .hz td:nth-child(10), .hz th:nth-child(11), .hz td:nth-child(11) { display: none; }
+  .perfT th:nth-child(n+4):nth-child(-n+6), .perfT td:nth-child(n+4):nth-child(-n+6), .perfT th:nth-child(9), .perfT td:nth-child(9) { display: none; }
+  .hz, .perfT { display: table !important; width: 100%; }
+}
+/* 휴대폰 (경쟁력): 업종 전문성은 증권사·상장·주력 섹터만, 승인율은 결과·승인율·철회율만, 기간은 상장·청구→상장만 */
+@media (max-width: 640px) {
+  .fixed { table-layout: auto; min-width: 0; }
+  .fixed col[data-sector], .fixed th:nth-child(n+4), .fixed td:nth-child(n+4) { display: none; }
+  .rateT th:nth-child(n+3):nth-child(-n+5), .rateT td:nth-child(n+3):nth-child(-n+5) { display: none; }
+  .durT th:nth-child(n+3):nth-child(-n+5), .durT td:nth-child(n+3):nth-child(-n+5) { display: none; }
+  .fixed, .rateT, .durT { display: table !important; width: 100%; }
+}
+/* 휴대폰: 수요예측·예비심사·섹터 표는 핵심 칸만 */
+@media (max-width: 640px) {
+  .prT th:nth-child(4), .prT td:nth-child(4), .prT th:nth-child(5), .prT td:nth-child(5), .prT th:nth-child(6), .prT td:nth-child(6) { display: none; }
+  .rvT th:nth-child(5), .rvT td:nth-child(5) { display: none; }
+  .secT th:nth-child(4), .secT td:nth-child(4), .secT th:nth-child(5), .secT td:nth-child(5), .secT th:nth-child(6), .secT td:nth-child(6) { display: none; }
+  .prT, .rvT, .secT, .hz, .perfT { width: 100%; min-width: 0; font-size: 12.5px; }
+  .prT th, .prT td, .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
+  .prT .wideCol, .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
+}

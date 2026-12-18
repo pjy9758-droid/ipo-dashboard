@@ -80,7 +80,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
           )}
         </div>
         <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
-        <table className={s.table}>
+        <table className={`${s.table} ${s.prT}`}>
           <thead><tr><th>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>확약 비율 평균</th><th className={s.r}>첫날 평균</th></tr></thead>
           <tbody>
             {periods.map(y => { const n = y.band.above + y.band.top + y.band.within + y.band.bottom + y.band.below; return (
@@ -109,7 +109,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
       <section className={s.sec} data-testid="after">
         <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
-        <table className={s.table} data-testid="horizons">
+        <table className={`${s.table} ${s.hz}`} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
           <tbody>
             {years.map(y => { const hz = horizons.find(h => h.year === y.year); const bm = bench.find(b => b.year === y.year); return (
@@ -144,7 +144,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
       <section className={s.sec} data-testid="review">
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
-        <table className={s.table}>
+        <table className={`${s.table} ${s.rvT}`}>
           <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인률</th><th className={s.r}>평균 심사 기간</th></tr></thead>
           <tbody>
             {years.map(y => { const decided = y.approved + y.rejected + y.withdrawn; return (
@@ -205,7 +205,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
       )}
       {by === 'theme' && !theme.covered ? <p className={s.secNote}>테마 수집 중입니다. 수집이 끝나면 테마별 상장이 채워집니다.</p> : (
       <div className={s.scroll}>
-        <table className={s.table}>
+        <table className={`${s.table} ${s.secT}`}>
           <thead><tr><th>{by === 'sector' ? '섹터' : '테마'}</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
           <tbody>
             {rows.map(r => (

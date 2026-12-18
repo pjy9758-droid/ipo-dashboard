@@ -17,3 +17,5 @@
 .down1 { background: #9cc3f7; }
 .down2 { background: #3182f6; }
 .line { display: block; }
+/* 좁은 칸에서는 설명이 잘리지 않게 줄바꿈 */
+@media (max-width: 960px) { .caption { white-space: normal; word-break: keep-all; line-height: 1.4; } }

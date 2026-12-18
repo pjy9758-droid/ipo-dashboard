@@ -24,3 +24,14 @@
 .sum { display: block; font-size: 13px; color: var(--g800); word-break: keep-all; overflow-wrap: anywhere; }
 .kind { display: block; font-size: 12px; color: var(--g500); margin-top: 2px; }
 .themeOn { background: var(--accent-weak); color: var(--accent); font-weight: 700; }
+/* 필터: 이름표와 입력이 한 덩어리로 줄바꿈 */
+.grp { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+/* 휴대폰: 표는 핵심 칸만 (잘리거나 옆으로 밀지 않게) */
+@media (max-width: 640px) {
+  .grp { width: 100%; } .grp .amt { flex: 1; min-width: 0; } .qbox { width: 100%; }
+  .cmpT th:nth-child(3), .cmpT td:nth-child(3), .cmpT th:nth-child(5), .cmpT td:nth-child(5), .cmpT th:nth-child(7), .cmpT td:nth-child(7) { display: none; }
+  .dealT th:nth-child(2), .dealT td:nth-child(2), .dealT th:nth-child(3), .dealT td:nth-child(3), .dealT th:nth-child(4), .dealT td:nth-child(4),
+  .dealT th:nth-child(5), .dealT td:nth-child(5), .dealT th:nth-child(7), .dealT td:nth-child(7), .dealT th:nth-child(8), .dealT td:nth-child(8),
+  .dealT th:nth-child(11), .dealT td:nth-child(11) { display: none; }
+  .cmpT, .dealT { width: 100%; }
+}

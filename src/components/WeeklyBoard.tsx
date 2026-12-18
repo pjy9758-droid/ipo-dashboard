@@ -33,6 +33,10 @@ function Section({ id, title, rows, head, children }: { id: string; title: strin
   );
 }
 
+/** 휴대폰에서 숨기는 칸 (1부터). 날짜·회사·핵심 결과만 남겨 표가 잘리지 않게 */
+const PHONE_HIDE: Record<string, number[]> = { 'wk-demand': [3, 4, 7], 'wk-subscription': [3, 4], 'wk-listed': [3, 4], 'wk-filed': [3, 4], 'wk-results': [4] };
+const PHONE_CSS = `@media (max-width: 640px) { ${Object.entries(PHONE_HIDE).flatMap(([id, cols]) => cols.flatMap(c => [`[data-testid="${id}"] th:nth-child(${c})`, `[data-testid="${id}"] td:nth-child(${c})`])).join(', ')} { display: none; } }`;
+
 /** 주간 리포트: 한 주(월~일)의 수요예측·청약·상장·심사·신고서와 다음 주 일정 */
 export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisWeek = weekStartOf(today);
@@ -47,6 +51,7 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
   ];
   return (
     <main className={s.wrap}>
+      <style>{PHONE_CSS}</style>
       <header className={s.head}>
         <h1>주간 리포트 {md(w.start)} ~ {md(w.end)}</h1>
         <div className={s.nav}>

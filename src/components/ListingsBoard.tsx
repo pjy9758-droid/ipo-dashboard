@@ -152,7 +152,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         </div>
       )}
       </>}
-      <PcNote>휴대폰에서는 상장일·공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
+      <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
       <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만</p>
     </main>
   );

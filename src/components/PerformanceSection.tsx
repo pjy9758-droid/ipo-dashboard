@@ -31,7 +31,7 @@ export function PerformanceSection({ records, today }: { records: IpoRecord[]; t
         <select aria-label="끝 연도" className={s.perfSel} value={to} onChange={e => setTo(Math.max(Number(e.target.value), from))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
       </div>
       <div className={s.scroll}>
-        <table className={s.table} data-testid="perf-table">
+        <table className={`${s.table} ${s.perfT}`} data-testid="perf-table">
           <thead><tr><th>구간</th><th className={s.r}>건수</th>{METRICS.map(m => <th key={m.key} className={s.r}>{m.label}</th>)}{factor === 'broker' && <th className={s.r}>평균 할인율</th>}</tr></thead>
           <tbody>
             {groups.map(g => (

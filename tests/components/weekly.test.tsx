@@ -63,3 +63,15 @@ describe('다음 주로 넘기기', () => {
     expect(screen.queryByTestId('wk-planned')).toBeNull();
   });
 });
+
+describe('주간 리포트 on phones', () => {
+  it('each table names the columns it hides on phones, keeping date, company and the key result', () => {
+    const { container } = render(<WeeklyBoard records={[]} today="2026-12-18" asOf="2026-12-18" />);
+    const css = [...container.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    expect(css).toContain('@media (max-width: 640px)');
+    expect(css).toContain('[data-testid="wk-demand"] th:nth-child(3)');
+    expect(css).not.toContain('[data-testid="wk-demand"] th:nth-child(6)');   // 기관경쟁률은 남김
+    expect(css).toContain('[data-testid="wk-subscription"] th:nth-child(4)');
+    expect(css).not.toContain('[data-testid="wk-subscription"] th:nth-child(5)');  // 일반경쟁률은 남김
+  });
+});

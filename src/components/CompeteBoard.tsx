@@ -135,7 +135,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <div data-testid="approval">
           <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해 · 승인율은 철회를 뺀 승인 ÷ (승인 + 미승인)</p>
         <div className={s.scroll}>
-          <table className={s.table}>
+          <table className={`${s.table} ${s.rateT}`}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
             <tbody>{approval.map(r => (
               <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''}`}>
@@ -153,7 +153,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <div data-testid="durations">
           <p className={s.panelCap}>상장한 해 기준, 단계별 걸린 날의 중간값</p>
         <div className={s.scroll}>
-          <table className={s.table}>
+          <table className={`${s.table} ${s.durT}`}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th className={s.r}>청구 → 심사 결과</th><th className={s.r}>결과 → 신고서</th><th className={s.r}>신고서 → 상장</th><th className={s.r}>청구 → 상장</th></tr></thead>
             <tbody>{dur.map(r => (
               <tr key={r.broker} data-few={r.broker !== '전체' && r.n < FEW} className={`${r.broker === '전체' ? s.allRow : ''} ${r.broker !== '전체' && r.n < FEW ? s.few : ''}`}>
