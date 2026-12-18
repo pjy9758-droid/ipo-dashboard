@@ -29,4 +29,7 @@ with open('out/warrants.txt', 'w') as f:
             if hits: break
         f.write(f'## {name}\tparser={found}\thits={len(hits)}\n')
         for no, w in hits[:2]: f.write(f'   {no} {w}\n')
+        if name in os.environ.get('FOCUS', '').split():
+            for m in list(re.finditer('대표주관회사가취득|대표주관회사의신주인수권|신주인수권의내용', s))[:3]:
+                f.write(f'   FULL {s[max(0, m.start() - 200): m.start() + 1500]}\n')
 print(open('out/warrants.txt').read()[:3000])
