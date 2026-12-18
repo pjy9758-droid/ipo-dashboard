@@ -478,3 +478,12 @@ describe('일정 연기 표시', () => {
   });
 });
 
+
+describe('월별 예비심사 차트 제목', () => {
+  it('uses a plain title instead of a trend verdict', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    const h = within(screen.getByTestId('trend')).getByRole('heading', { level: 3 }).textContent;
+    expect(h).toBe('월별 예비심사 청구·승인');
+    expect(screen.getByTestId('trend').textContent).not.toMatch(/추세|예년 수준/);
+  });
+});

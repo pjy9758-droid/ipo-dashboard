@@ -326,12 +326,10 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const filed = months.map(m => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length);
   const approved = months.map(m => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length);
   const max = Math.max(1, ...filed, ...approved);
-  const recent = (filed[9] + filed[10] + filed[11]) / 3, before = (filed[6] + filed[7] + filed[8]) / 3;
-  const title = recent > before * 1.15 ? '예비심사 청구 증가 추세' : recent < before * 0.85 ? '예비심사 청구 감소 추세' : '예비심사 청구 예년 수준 유지';
   return (
     <div className={s.trend} data-testid="trend">
-      <h3>{title}</h3>
-      <p>최근 12개월 월별 예비심사 청구와 심사 승인 건수 · 선택한 필터 기준</p>
+      <h3>월별 예비심사 청구·승인</h3>
+      <p>최근 12개월 · 선택한 필터 기준 · 청구는 달마다 들쭉날쭉하고 연말로 갈수록 줄어드는 경향이 있음</p>
       <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span></p>
       <div className={s.pairs}>
         {months.map((m, i) => (
