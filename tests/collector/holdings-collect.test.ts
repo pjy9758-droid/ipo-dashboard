@@ -80,3 +80,16 @@ describe('신주인수권이 첫 증권신고서에만 있을 때 (빅웨이브�
     expect(again).toEqual([]);
   });
 });
+
+describe('읽는 방법이 바뀌면 첫 증권신고서를 한 번 더 본다', () => {
+  it('re-reads the first filing for offerings checked with an older warrant reader', async () => {
+    const x = { dart: [{ corpCode: '003', name: '링크솔루션', rceptNo: '20250501000001', registrationFiled: '2025-05-01', underwriters: [], bandRceptNo: '20250520000002' }], results: [] };
+    const first = '<DOCUMENT><P>대표주관회사가 취득할 수 있도록 45,000주에 관한 신주인수권계약을 체결하였습니다. 행사가능기간은 상장일부터 3개월 이후 18개월 이내입니다.</P></DOCUMENT>';
+    const cache: HoldingsCache = { '20250520000002': { final: { obligation: [], conditional: [], investment: [] }, v: 4, firstChecked: true } };
+    const asked: string[] = [];
+    const r = rec({ name: '링크솔루션', corpCode: '003', dates: { registrationFiled: '2025-05-01', listing: '2025-06-10' }, offer: { underwriters: ['한화투자증권'], finalPrice: 10_000 } });
+    const rows = await collectHoldings([r], x, '2026-12-18', async n => { asked.push(n); return n === '20250501000001' ? first : undefined; }, cache);
+    expect(asked).toEqual(['20250501000001']);
+    expect(rows.find(w => w.kind === 'warrant')).toMatchObject({ broker: '한화', shares: 45_000 });
+  });
+});

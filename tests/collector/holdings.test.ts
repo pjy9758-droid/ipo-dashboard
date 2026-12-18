@@ -67,3 +67,22 @@ describe('1% 의무취득분 표: 두 번째 증권사 줄은 합쳐진 칸(rows
       { firm: '삼성증권㈜', shares: 7500, amountKrw: 285000000 }]);
   });
 });
+
+describe('신주인수권: 위험 요인·인수 사항에 문장으로만 적힌 경우', () => {
+  const doc = (body: string) => `<DOCUMENT><P>${body}</P></DOCUMENT>`;
+  it('reads "행사가능주식수는 …인 N주이고, 행사가격은 확정공모가액이며, 행사가능기간은 상장일부터 A개월 이후 B개월 이내" (링크솔루션)', () => {
+    expect(parseFinalTermsHoldings(doc('대표주관회사가 금번 공모시 취득하는 신주인수권의 행사가능주식수는 공모주식수량의 5.0%인 45,000주이고, 행사가격은 확정공모가액이며, 행사가능기간은 상장일부터 3개월 이후 18개월 이내입니다.')).warrant)
+      .toEqual({ shares: 45_000, fromMonths: 3, toMonths: 18 });
+  });
+  it('reads "대표주관회사가 취득할 수 있도록 해당 신주인수권 N주에 관한 계약" with the period nearby (엘리스, tranches start at 3 months)', () => {
+    expect(parseFinalTermsHoldings(doc('대표주관회사가 취득할 수 있도록 해당 신주인수권 100,000주에 관한 계약을 체결하였습니다. 해당 계약에 따라 상장일로부터 3개월 이후 33,333주, 6개월 이후 33,333주, 12개월 이후 33,334주씩 각각 행사가능하며, 행사기간은 상장일로부터 18개월 이내입니다.')).warrant)
+      .toEqual({ shares: 100_000, fromMonths: 3, toMonths: 18 });
+  });
+  it('reads "대표주관회사가 취득한 신주인수권 N주는 상장일로부터 A개월 이후 행사가능" and caps at 18 months (엠디바이스)', () => {
+    expect(parseFinalTermsHoldings(doc('대표주관회사가 취득한 신주인수권 63,000주는 상장일로부터 3개월 이후 행사가능하며, 이는 추가적인 주식발행으로 이어질 수 있습니다.')).warrant)
+      .toEqual({ shares: 63_000, fromMonths: 3, toMonths: 18 });
+  });
+  it('finds nothing when the filing says none was granted', () => {
+    expect(parseFinalTermsHoldings(doc('증권인수업무규정에 따른 대표주관회사의 신주인수권 부여내역이 없습니다. 신주인수권을 행사하여 취득할 수 있는 주식의 수량은 공모주식수량의 10% 이내일 것')).warrant).toBeUndefined();
+  });
+});

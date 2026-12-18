@@ -68,7 +68,27 @@ export function parseFinalTermsHoldings(xml: string): FinalTermsHoldings {
   const w = [...text.matchAll(/행사가능주식수([\d,]+)주행사가능기간상장일로부터(\d+)개월이후(\d+)개월이내행사가격(?:확정공모가액)?([\d,]+원)?/g)].pop();
   if (w) out.warrant = { shares: parseNumber(w[1])!, fromMonths: Number(w[2]), toMonths: Number(w[3]),
     ...(w[4] ? { price: parseNumber(w[4]) } : {}) };
+  else { const v = warrantFromSentence(text); if (v) out.warrant = v; }
   return out;
+}
+
+/**
+ * 표가 아니라 위험 요인·인수 사항의 문장으로만 적힌 대표주관회사 신주인수권. 예:
+ * "행사가능주식수는 공모주식수량의 5.0%인 45,000주이고 … 행사가능기간은 상장일부터 3개월 이후 18개월 이내",
+ * "대표주관회사가 취득할 수 있도록 해당 신주인수권 100,000주에 관한 계약", "대표주관회사가 취득한 신주인수권 63,000주는 상장일로부터 3개월 이후".
+ * 끝나는 달이 없으면 규정상 최장인 18개월로 둔다 (증권인수업무 등에 관한 규정 제10조의2)
+ */
+function warrantFromSentence(text: string): FinalTermsHoldings['warrant'] {
+  const m = /신주인수권의행사가능주식수는[^,]{0,40}?인([\d,]+)주/.exec(text)
+    ?? /대표주관회사가취득(?:할수있도록(?:해당)?|한)신주인수권([\d,]+)주/.exec(text)
+    ?? /대표주관회사가취득할수있도록([\d,]+)주에관한신주인수권계약/.exec(text);
+  if (!m) return undefined;
+  const near = text.slice(m.index, m.index + 700);
+  const from = /상장일(?:로)?부터(\d+)개월(?:이후|~)/.exec(near);
+  const to = /상장일(?:로)?부터(?:\d+개월(?:이후|~))?(\d+)개월이내/.exec(near) ?? /(\d+)개월이내/.exec(near);
+  const toM = to ? Number(to[1]) : 18;
+  const fromM = from ? Number(from[1]) : 3;
+  return { shares: parseNumber(m[1])!, fromMonths: fromM, toMonths: toM > fromM ? toM : 18 };
 }
 
 /** 기관투자자 의무보유확약기간별 배정현황 표의 합계 비중: 1개월 이상 확약(최소)과 미확약을 뺀 전체(최대) */
