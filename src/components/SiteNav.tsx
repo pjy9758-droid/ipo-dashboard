@@ -11,7 +11,7 @@ const GROUPS: { label: string; tabs: { key: Page; href: string; label: string }[
   { label: '일정', tabs: [{ key: 'calendar', href: '/calendar/', label: '공모 캘린더' }, { key: 'weekly', href: '/weekly/', label: '주간 리포트' }, { key: 'overhang', href: '/overhang/', label: '오버행' }] },
   { label: '상장', tabs: [{ key: 'listings', href: '/listings/', label: '상장 리스트' }, { key: 'queue', href: '/queue/', label: '심사 대기' }, { key: 'stats', href: '/stats/', label: '통계' }] },
   { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '예비심사 동향' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '경쟁력' }, { key: 'deals', href: '/deals/', label: '유사 딜' }, { key: 'holdings', href: '/holdings/', label: '주관사 물량' }] },
-  { label: '공시·정책', tabs: [{ key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }, { key: 'policy', href: '/policy/', label: '정책·규제' }] },
+  { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }] },
 ];
 
 export function SiteNav({ current }: { current: Page }) {

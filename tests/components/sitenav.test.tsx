@@ -19,7 +19,7 @@ describe('묶음 메뉴', () => {
     expect(href('일정')).toMatch(/^\/calendar\/?$/);
     expect(href('상장')).toMatch(/^\/listings\/?$/);
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
-    expect(href('공시·정책')).toMatch(/^\/disclosures\/?$/);
+    expect(href('공시·정책')).toMatch(/^\/policy\/?$/);
   });
   it('home has no second row', () => {
     render(<SiteNav current="home" />);
@@ -36,7 +36,7 @@ describe('묶음 메뉴', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
     expect(tabsOf('stats')).toEqual(['상장 리스트', '심사 대기', '통계']);
     expect(tabsOf('league')).toEqual(['예비심사 동향', '리그테이블', '경쟁력', '유사 딜', '주관사 물량']);
-    expect(tabsOf('policy')).toEqual(['DART 공시', '정책·규제']);
+    expect(tabsOf('policy')).toEqual(['정책·규제', 'DART 공시']);
   });
   it('broker pages no longer draw their own tab row', () => {
     for (const p of ['brokers', 'league', 'compete']) expect(readFileSync(`src/app/${p}/page.tsx`, 'utf-8')).not.toContain('BrokerTabs');
