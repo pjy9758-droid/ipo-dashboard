@@ -60,8 +60,10 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시</p>
         <div className={s.scroll}>
-          <table className={s.table}>
-            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={s.r}>{x}</th>)}</tr></thead>
+          <table className={`${s.table} ${s.fixed}`}>
+            {/* 섹터 칸은 모두 같은 너비 */}
+            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: `calc((100% - 298px) / ${sector.sectors.length})` }} />)}</colgroup>
+            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>{sector.rows.map(r => (
               <tr key={r.broker} data-few={r.total < FEW} className={`${r.total < FEW ? s.few : ''}`}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>

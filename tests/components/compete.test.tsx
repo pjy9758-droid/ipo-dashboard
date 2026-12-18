@@ -91,3 +91,14 @@ describe('유진 rows look like every other row', () => {
   });
 });
 
+
+describe('섹터 표 칸 너비', () => {
+  it('gives every sector column the same width', () => {
+    const { container } = render(<CompeteBoard records={[]} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    const t = container.querySelector('[data-testid="sector"] table')!;
+    const cols = [...t.querySelectorAll('colgroup col[data-sector]')];
+    expect(cols.length).toBe(t.querySelectorAll('thead th').length - 3);
+    expect(new Set(cols.map(c => (c as HTMLElement).style.width)).size).toBeLessThanOrEqual(1);
+    expect(t.className).toMatch(/fixed/);
+  });
+});
