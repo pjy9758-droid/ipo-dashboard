@@ -29,6 +29,12 @@ describe('searchCompanies', () => {
   it('finds companies by lead broker after name matches', () => {
     expect(searchCompanies(ix, '유진').map(x => x.id)).toEqual(['yu']);
   });
+  it('puts SPACs after real companies so a broker search shows its deals first', () => {
+    const ix2 = buildSearchIndex([...rs,
+      rec({ id: 'sp', name: '유진스팩10호', listingType: 'spac', dates: { listing: '2026-12-10' }, offer: { underwriters: ['유진투자증권'] } })], T);
+    expect(searchCompanies(ix2, '유진').map(x => x.id)).toEqual(['yu', 'sp']);
+    expect(searchCompanies(ix2, '유진스팩').map(x => x.id)).toEqual(['sp']);
+  });
   it('returns nothing for an empty query and at most the limit', () => {
     expect(searchCompanies(ix, '  ')).toEqual([]);
     expect(searchCompanies(ix, '엘', 2)).toHaveLength(2);
