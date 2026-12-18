@@ -4,7 +4,7 @@ import { businessText } from '../../collector/sources/business';
 import { keywordHits, themesOf } from '@/lib/themes';
 
 const fx = (n: string) => readFileSync(`tests/fixtures/business/${n}.txt`, 'utf-8');
-const themes = (n: string) => { const b = businessText(fx(n))!; return themesOf(keywordHits(b.body, b.head)); };
+const themes = (n: string) => { const b = businessText(fx(n))!; return themesOf(keywordHits(b.body, b.head), b.summary); };
 
 describe('businessText from a prospectus', () => {
   it('skips the table of contents and starts at the real overview', () => {

@@ -1,7 +1,6 @@
 /**
  * 공모 회사의 테마. 증권신고서 '사업의 개요'와 '주요 제품' 글에서 낱말을 찾는다.
- * 사업의 개요 앞부분(1,500자)에 한 번 나오거나, 사업 내용 전체에 세 번 이상 나와야 그 테마로 본다
- * (지나가듯 한 번 쓴 '향후 AI 활용' 같은 문장은 걸리지 않게).
+ * 기준은 themesOf 위 설명 (한 줄 요약에 나오거나, 앞부분에 나오고 두 번 이상, 최대 3개).
  */
 export interface Theme { name: string; keywords: string[] }
 export interface ThemeGroup { group: string; themes: Theme[] }
@@ -94,12 +93,29 @@ export function keywordHits(body: string, head: string): Record<string, [number,
   return out;
 }
 
-export function themesOf(hits: Record<string, [number, number]>): string[] {
-  const out: string[] = [];
+/** 흔히 다른 뜻으로도 쓰이는 낱말: 한 줄 요약에 나올 때만 친다 (바이오연료 회사의 '선박', 아무 회사의 '클라우드') */
+export const WEAK_KEYWORDS = new Set(['선박', '클라우드', 'IDC', 'SaaS', '수소', '위성', '국방', '5G', '6G', '웨이퍼', '필러', '색조', '번인', 'ASIC', 'CMO', '원자력', '탄약', '후공정']);
+const MAX_THEMES = 3;
+
+/**
+ * 테마 정하기 (엄격):
+ * - 한 줄 사업 요약에 그 테마 낱말이 나오면 인정
+ * - 아니면 사업의 개요 앞부분에 나오고, 글 전체에서 두 번 이상 나와야 인정 (흔한 낱말은 세지 않음)
+ * - 회사당 최대 3개, 요약에 나온 것 → 앞부분에 많이 나온 것 순
+ */
+export function themesOf(hits: Record<string, [number, number]>, summary = ''): string[] {
+  // 요약 자리에 '용어 설명' 표가 잡힌 경우는 요약으로 보지 않는다
+  if (/용\s?어/.test(summary.slice(0, 20))) summary = '';
+  const scored: { name: string; score: number }[] = [];
   for (const g of THEME_GROUPS) for (const th of g.themes) {
+    const inSummary = th.keywords.some(k => pattern(k).test(summary));
     let head = 0, total = 0;
-    for (const k of th.keywords) { const h = hits[k]; if (h) { head += h[0]; total += h[1]; } }
-    if (head >= 1 || total >= 3) out.push(th.name);
+    for (const k of th.keywords) {
+      const h = hits[k];
+      if (!h || (WEAK_KEYWORDS.has(k) && !inSummary)) continue;
+      head += h[0]; total += h[1];
+    }
+    if (inSummary || (head >= 1 && total >= 2)) scored.push({ name: th.name, score: (inSummary ? 1000 : 0) + head * 3 + total });
   }
-  return out;
+  return scored.sort((x, y) => y.score - x.score).slice(0, MAX_THEMES).map(x => x.name);
 }

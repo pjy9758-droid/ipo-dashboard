@@ -53,7 +53,7 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
   if (!existsSync(join(process.cwd(), 'data', 'themes.json'))) return {};
   const f = read('themes.json') as { byId: Record<string, { s?: string; h?: Record<string, [number, number]> }> };
   const out: Record<string, { t: string[]; s?: string }> = {};
-  for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h), ...(e.s ? { s: e.s } : {}) };
+  for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
   return out;
 }
 
