@@ -30,8 +30,13 @@
 @media (max-width: 640px) {
   .grp { width: 100%; } .grp .amt { flex: 1; min-width: 0; } .qbox { width: 100%; }
   .cmpT th:nth-child(3), .cmpT td:nth-child(3), .cmpT th:nth-child(5), .cmpT td:nth-child(5), .cmpT th:nth-child(7), .cmpT td:nth-child(7) { display: none; }
-  .dealT th:nth-child(2), .dealT td:nth-child(2), .dealT th:nth-child(3), .dealT td:nth-child(3), .dealT th:nth-child(4), .dealT td:nth-child(4),
+  /* 딜 목록: 회사 · 업종·테마 · 밸류에이션만 (수익률은 PC에서) */
+  .dealT th:nth-child(2), .dealT td:nth-child(2), .dealT th:nth-child(4), .dealT td:nth-child(4),
   .dealT th:nth-child(5), .dealT td:nth-child(5), .dealT th:nth-child(7), .dealT td:nth-child(7), .dealT th:nth-child(8), .dealT td:nth-child(8),
+  .dealT th:nth-child(9), .dealT td:nth-child(9), .dealT th:nth-child(10), .dealT td:nth-child(10),
   .dealT th:nth-child(11), .dealT td:nth-child(11) { display: none; }
+  .dealT td.biz { min-width: 0; max-width: none; }
+  .dealT td.biz .sum { display: none; }
+  .dealT td.biz .tags em { font-size: 11px; padding: 1px 5px; }
   .cmpT, .dealT { width: 100%; }
 }

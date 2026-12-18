@@ -161,6 +161,14 @@
   .pRow small[class*=caption] { white-space: normal; }
   .pHead > :nth-child(2), .pHead > :nth-child(4), .pRow > :nth-child(2), .pRow > :nth-child(4) { display: none; }
 }
+/* 휴대폰: 두 막대가 같은 높이에 오도록 위로 맞추고, 기간 이름은 한 줄로 */
+@media (max-width: 640px) {
+  .pHead, .pRow { grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .pRow { align-items: start; }
+  .pRow .pBtn { gap: 4px; margin-top: -3px; }
+  .pRow .pBtn b { font-size: 13px; white-space: nowrap; }
+  .pRow small[class*=caption] { font-size: 11px; line-height: 1.35; }
+}
 .pBtn { display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: var(--g900); text-align: left; }
 .pBtn b { font-size: 15px; font-weight: 700; }
 .pBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 4px; border-radius: 4px; }
@@ -299,4 +307,11 @@
   .mKey span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
   .mKey[data-tone="green"] b { color: #0f9d58; } .mKey[data-tone="red"] b, .mKey[data-tone="up"] b { color: var(--up, #f04452); }
   .mKey[data-tone="gray"] b { color: var(--g500); } .mKey[data-tone="down"] b { color: var(--down, #3182f6); }
+}
+/* 휴대폰: 목록 탭 다섯 개를 한 줄에 (글자를 줄이고, 그래도 넘치면 옆으로 밀기) */
+@media (max-width: 640px) {
+  .tabs { flex-wrap: nowrap; gap: 0; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs button { font-size: 13px; white-space: nowrap; padding-bottom: 9px; letter-spacing: -.04em; }
+  .tabs button small { font-size: 10.5px; margin-left: 1px; }
 }

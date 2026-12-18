@@ -145,3 +145,12 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .prT th, .prT td, .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
   .prT .wideCol, .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
 }
+/* 휴대폰: 테마별 대표주관은 분야 칸을 빼고 1~3위만 한 줄로 */
+@media (max-width: 640px) {
+  .thT { width: 100%; min-width: 0; table-layout: auto; font-size: 13px; }
+  .thT th, .thT td { padding: 10px 4px; white-space: normal; word-break: keep-all; }
+  .thT th:nth-child(2), .thT td:nth-child(2) { display: none; }
+  .thT td.rankCell { display: table-cell; font-size: 12.5px; }
+  .thT td.rankCell span:nth-child(n+4) { display: none; }
+  .thT td.rankCell span:nth-child(-n+2)::after { content: ' · '; color: var(--g400); }
+}

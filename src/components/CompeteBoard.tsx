@@ -86,7 +86,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 테마 확인 {theme.covered}곳 / 상장 {theme.listed}곳</p>
           {themeRows.length ? (
         <div className={s.scroll}>
-          <table className={s.table}>
+          <table className={`${s.table} ${s.thT}`}>
             <thead><tr><th>테마</th><th>분야</th><th className={s.r}>상장</th><th>대표주관 순위</th></tr></thead>
             <tbody>{themeRows.map(r => {
               return (
