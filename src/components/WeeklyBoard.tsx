@@ -52,11 +52,12 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <div className={s.nav}>
           <button type="button" onClick={() => setStart(addDays(start, -7))}>지난 주</button>
           <button type="button" className={start === thisWeek ? s.on : ''} onClick={() => setStart(thisWeek)}>이번 주</button>
-          <button type="button" onClick={() => setStart(addDays(start, 7))} disabled={start >= thisWeek}>다음 주</button>
+          <button type="button" onClick={() => setStart(addDays(start, 7))} disabled={start >= addDays(thisWeek, 28)}>다음 주</button>
           <button type="button" className={s.print} onClick={() => window.print()}>인쇄</button>
         </div>
         <p className={s.summary} data-testid="wk-summary">{parts.join(' · ')}</p>
         <p className={s.asOf}>기준 {asOf} · 수요예측·청약은 그 주에 끝난 공모</p>
+        {start > thisWeek && <p className={s.planned} data-testid="wk-planned">앞으로의 주: 지금까지 잡힌 일정 기준 예정이며, 결과(경쟁률·수익률)는 아직 없음</p>}
       </header>
 
       <Section id="wk-demand" title="수요예측 결과" rows={w.demand.length} head={['종료일', '회사', '희망공모가', '확정공모가', '밴드 위치', '기관경쟁률', '확약 비율']}>

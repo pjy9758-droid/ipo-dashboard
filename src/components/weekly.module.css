@@ -28,3 +28,4 @@
 .demand { background: var(--down); } .subscription { background: var(--accent); } .listing { background: var(--ok); }
 @media (max-width: 960px) { .wrap { padding: 32px 20px 40px; } .head h1 { font-size: 26px; } .summary { font-size: 15px; } }
 @media print { .nav { display: none; } .wrap { padding: 0; } .scroll { overflow: visible; } .table { min-width: 0; } }
+.planned { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-radius: 8px; background: #fff6e5; color: #9a6200; font-size: 13.5px; font-weight: 600; }

@@ -45,3 +45,21 @@ describe('nav', () => {
     expect(screen.getByRole('link', { name: '주간 리포트' }).getAttribute('href')).toMatch(/^\/weekly\/?$/);
   });
 });
+
+describe('다음 주로 넘기기', () => {
+  it('can look ahead up to four weeks, marked as planned', () => {
+    render(<WeeklyBoard records={[]} today="2026-12-18" asOf="2026-12-18" />);
+    const next = screen.getByRole('button', { name: '다음 주' });
+    expect(next.hasAttribute('disabled')).toBe(false);
+    fireEvent.click(next);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('12.21 ~ 12.27');
+    expect(screen.getByTestId('wk-planned').textContent).toContain('예정');
+    for (let i = 0; i < 5; i++) fireEvent.click(screen.getByRole('button', { name: '다음 주' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('1.11 ~ 1.17');
+    expect(screen.getByRole('button', { name: '다음 주' }).hasAttribute('disabled')).toBe(true);
+  });
+  it('this week and past weeks are not marked as planned', () => {
+    render(<WeeklyBoard records={[]} today="2026-12-18" asOf="2026-12-18" />);
+    expect(screen.queryByTestId('wk-planned')).toBeNull();
+  });
+});
