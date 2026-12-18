@@ -1,0 +1,47 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
+import { WeeklyBoard } from '@/components/WeeklyBoard';
+import { SiteNav } from '@/components/SiteNav';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+const T = '2026-12-18';
+const rs = [
+  rec({ id: 'd', name: '수요사', dates: { demandForecastStart: '2026-12-09', demandForecastEnd: '2026-12-15' },
+    offer: { finalPrice: 12_000, priceBandLow: 9_000, priceBandHigh: 11_000, underwriters: ['유진투자증권'] }, results: { institutionalCompetition: 900, lockupRatio: 0.2 } }),
+  rec({ id: 'l', name: '상장사', dates: { listing: '2026-12-16' }, offer: { finalPrice: 10_000 }, prices: { firstDayClose: 18_000, latest: 15_000 } }),
+  rec({ id: 'x', name: '지난주상장', dates: { listing: '2026-12-10' }, offer: { finalPrice: 5_000 }, prices: { firstDayClose: 6_000 } }),
+];
+
+describe('WeeklyBoard', () => {
+  it('opens on this week with a one-line summary and sections', () => {
+    render(<WeeklyBoard records={rs} today={T} asOf={T} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('12.14 ~ 12.20');
+    expect(screen.getByTestId('wk-summary').textContent).toContain('상장 1곳');
+    expect(screen.getByTestId('wk-summary').textContent).toContain('첫날 평균 +80.0%');
+    const demand = screen.getByTestId('wk-demand');
+    expect(within(demand).getByRole('link', { name: '수요사' }).getAttribute('href')).toMatch(/\/company\/d\/?$/);
+    expect(demand.textContent).toContain('900.0:1'); expect(demand.textContent).toContain('20.0%'); expect(demand.textContent).toContain('유진');
+    expect(screen.getByTestId('wk-listed').textContent).toContain('+80.0%');
+  });
+  it('steps back to last week and forward again', () => {
+    render(<WeeklyBoard records={rs} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '지난 주' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('12.7 ~ 12.13');
+    expect(screen.getByTestId('wk-listed').textContent).toContain('지난주상장');
+    fireEvent.click(screen.getByRole('button', { name: '이번 주' }));
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('12.14');
+  });
+  it('says so for an empty section instead of an empty table', () => {
+    render(<WeeklyBoard records={rs} today={T} asOf={T} />);
+    expect(screen.getByTestId('wk-results').textContent).toContain('없음');
+  });
+});
+
+describe('nav', () => {
+  it('has a 주간 리포트 link', () => {
+    render(<SiteNav current="home" />);
+    expect(screen.getByRole('link', { name: '주간 리포트' }).getAttribute('href')).toMatch(/^\/weekly\/?$/);
+  });
+});
