@@ -5,7 +5,7 @@ import { ShibaWalker } from './ShibaWalker';
 const kst = (iso: string) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /** 모든 페이지 맨 아래 유의사항 */
-export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
+export function SiteFooter({ updatedAt, visits }: { updatedAt?: string; visits?: { today: number; total: number } }) {
   return (
     <footer className={s.foot}>
       <div className={s.inner}>
@@ -17,7 +17,7 @@ export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
           <li>공시 표현이 회사마다 달라 일부 항목이 빠지거나 늦게 반영될 수 있습니다. 중요한 내용은 원문에서 확인하십시오:{' '}
             <a href="https://dart.fss.or.kr" target="_blank" rel="noreferrer">DART 전자공시</a> ·{' '}
             <a href="https://kind.krx.co.kr" target="_blank" rel="noreferrer">KIND</a></li>
-          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'} · 하루 2번(오전 7시, 오후 7시) 갱신합니다. <Link href="/admin/" className={s.admin}>관리</Link></li>
+          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'} · 하루 2번(오전 7시, 오후 7시) 갱신합니다. <Link href="/admin/" className={s.admin}>관리</Link>{visits && <span className={s.admin} data-testid="visits">({visits.today.toLocaleString('ko-KR')}) ({visits.total.toLocaleString('ko-KR')})</span>}</li>
         </ul>
       </div>
       <ShibaWalker />

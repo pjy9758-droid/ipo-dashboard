@@ -31,3 +31,15 @@ describe('footer admin link', () => {
     expect(screen.getByRole('link', { name: '관리' }).getAttribute('href')).toMatch(/^\/admin\/?$/);
   });
 });
+
+describe('visit count next to 관리', () => {
+  afterEach(cleanup);
+  it('shows today and total visits as bare numbers in brackets after the 관리 link', () => {
+    const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" visits={{ today: 12, total: 3456 }} />);
+    expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('(12) (3,456)');
+  });
+  it('shows nothing when there is no count yet', () => {
+    const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
+    expect(container.querySelector('[data-testid="visits"]')).toBeNull();
+  });
+});

@@ -5,7 +5,7 @@ import { loadRecords, loadThemes, loadIndustry, loadDisclosureIndex } from '../s
 import { todayKst } from '../src/lib/dates';
 import { adminStats } from '../src/lib/admin-stats';
 import { encryptJson } from '../src/lib/admin-crypto';
-import { parseVisitors, visitorsQuery, mergeDaily, type Visitors } from './sources/visitors';
+import { parseVisitors, visitorsQuery, mergeDaily, visitCounts, type Visitors } from './sources/visitors';
 import { decryptJson, type AdminPack } from '../src/lib/admin-crypto';
 import { addDays } from '../src/lib/dates';
 
@@ -49,6 +49,8 @@ if (token && account) {
     v.daily = mergeDaily(old, v.daily);
     writeFileSync(HIST, JSON.stringify(await encryptJson(v.daily, PW)));
     visitors = v;
+    // 바닥글 '관리' 옆 숫자 (오늘, 전체). 배포 산출물에만 쓰고 저장소에는 올리지 않는다. Cloudflare 날짜는 UTC 기준
+    writeFileSync('data/visit-count.json', JSON.stringify(visitCounts(v.daily, new Date().toISOString().slice(0, 10))));
   } catch (e) { visitors = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: visitors failed: ${(e as Error).message}`); }
 }
 

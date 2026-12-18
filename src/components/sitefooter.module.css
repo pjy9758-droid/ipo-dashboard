@@ -5,4 +5,5 @@
 .inner li { font-size: 13px; line-height: 1.6; color: var(--g500); word-break: keep-all; }
 .inner a { color: var(--g700); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 960px) { .inner { padding: 24px 20px 32px; } }
-.inner a.admin { color: var(--g300); font-size: 11px; text-decoration: none; margin-left: 6px; } .inner a.admin:hover { color: var(--g500); }
+.inner .admin { color: var(--g300); font-size: 11px; text-decoration: none; margin-left: 6px; } .inner a.admin:hover { color: var(--g500); }
+.inner span.admin { margin-left: 4px; }

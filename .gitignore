@@ -7,3 +7,4 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 public/admin.enc.json
+data/visit-count.json

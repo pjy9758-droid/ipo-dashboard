@@ -31,3 +31,8 @@ export function mergeDaily(old: Day[], fresh: Day[]): Day[] {
   for (const d of fresh) m.set(d.date, d);
   return [...m.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
+
+/** 바닥글 숫자: 그날 방문과 쌓인 날 전체 방문 */
+export function visitCounts(daily: Visitors['daily'], today: string): { today: number; total: number } {
+  return { today: daily.find(d => d.date === today)?.visits ?? 0, total: daily.reduce((n, d) => n + d.visits, 0) };
+}
