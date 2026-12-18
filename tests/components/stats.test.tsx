@@ -36,7 +36,7 @@ describe('StatsBoard', () => {
     const perf = within(screen.getByTestId('after')).getByTestId('y-2026');
     expect(perf.textContent).toContain('+56.3%');          // (+100% + 12.5%) / 2
     const pricing = within(screen.getByTestId('pricing')).getByTestId('y-2026');
-    expect(pricing.textContent).toContain('500.0:1');      // 기관경쟁률 중앙값
+    expect(pricing.textContent).toContain('500.0:1');      // 기관경쟁률 중간값
     expect(pricing.textContent).toContain('상단 이상 50%');
   });
   it('years with no data show a dash instead of zeros', () => {

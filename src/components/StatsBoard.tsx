@@ -81,7 +81,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         </div>
         <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
         <table className={s.table}>
-          <thead><tr><th>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중앙값</th><th className={s.r}>확약 비율 평균</th><th className={s.r}>첫날 평균</th></tr></thead>
+          <thead><tr><th>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>확약 비율 평균</th><th className={s.r}>첫날 평균</th></tr></thead>
           <tbody>
             {periods.map(y => { const n = y.band.above + y.band.top + y.band.within + y.band.bottom + y.band.below; return (
               <tr key={y.key} data-testid={unit === 'year' ? `y-${y.key}` : `p-${y.key}`}>

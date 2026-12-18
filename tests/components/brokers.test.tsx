@@ -115,3 +115,21 @@ describe('연도 고르기 문구', () => {
     expect(screen.queryByText('와')).toBeNull();
   });
 });
+
+describe('빈칸 많은 줄 접기', () => {
+  it('small brokers with at most one filing and no approval in both years are folded behind a button', () => {
+    const extra = [
+      rec({ id: 'jp', name: 'jp', listingType: 'general', dates: { preReviewFiled: '2026-03-02' }, preReview: { sponsors: ['제이피모간증권'] }, offer: { underwriters: ['제이피모간증권'] } }),
+    ];
+    render(<BrokerBoard records={[...records, ...extra]} today="2026-12-15" asOf="2026-12-15" />);
+    const btn = screen.getByRole('button', { name: /청구 1건 이하 증권사 \d+곳 더 보기/ });
+    const hiddenName = btn.textContent!;
+    expect(screen.getByTestId('row-NH')).toBeTruthy();       // 주요 증권사는 0건이어도 그대로
+    expect(screen.getByTestId('row-상상인')).toBeTruthy();     // 승인이 있으면 그대로
+    expect(screen.queryByTestId('row-JP모간')).toBeNull();
+    fireEvent.click(btn);
+    expect(screen.getByTestId('row-JP모간')).toBeTruthy();
+    expect(screen.getByRole('button', { name: '접기' })).toBeTruthy();
+    expect(hiddenName).toContain('더 보기');
+  });
+});

@@ -452,12 +452,12 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
       <div className={s.fact}><span>평균 심사 기간</span><b>{avgDays == null ? DASH : Math.round(avgDays)}<small>일</small></b></div>
       <div className={s.fact}><span>심사 승인률</span><b>{decided ? fmtPct(outcomeRates(rows).approved) : DASH}<small>{decided}곳 중</small></b></div>
       <div className={s.fact}><span>미승인 · 철회율</span><b>{decided ? `${fmtPct(outcomeRates(rows).rejected)} · ${fmtPct(outcomeRates(rows).withdrawn)}` : DASH}</b></div>
-      <div className={s.fact} data-testid="fact-competition"><span>기관경쟁률 중앙값</span><b>{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
+      <div className={s.fact} data-testid="fact-competition"><span>기관경쟁률 중간값</span><b>{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
       <div className={s.fact}><span>밴드 상단 이상 확정</span><b>{fmtPct(aboveBandRatio(rows))}</b></div>
       <div className={s.fact}><span>공모금액 합계</span><b>{fmtKrwBig(totalOfferAmount(rows))}</b></div>
       <div className={s.fact}><span>상장 첫날 평균 (종가)</span><b className={ret != null && ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</b></div>
       <div className={s.fact}><span>상장</span><b>{listed.length}<small>곳</small></b></div>
-      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중앙값 계산에서 제외.</p>
+      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중간값 계산에서 제외.</p>
     </div>
   );
 }

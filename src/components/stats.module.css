@@ -19,7 +19,10 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .table th { font-size: 13px; font-weight: 600; color: var(--g500); text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--g200); white-space: nowrap; }
 .table td { padding: 10px 12px; border-bottom: 1px solid var(--g100); vertical-align: middle; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .table .r { text-align: right; }
-.wideCol { width: 38%; min-width: 220px; }
+.wideCol { min-width: 220px; }
+/* 막대 칸이 있는 표: 숫자 칸은 내용만큼, 남는 너비는 막대 칸이 가져간다 (숫자 사이 빈 공간 없앰) */
+.table:has(.wideCol) th:not(.wideCol), .table:has(.wideCol) td:not(:has(> div, > span[class])) { width: 1%; }
+.table:has(.wideCol) .r { padding-left: 28px; }
 .note { margin-top: 48px; font-size: 13px; color: var(--g500); line-height: 1.7; }
 
 @media (max-width: 960px) {

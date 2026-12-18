@@ -70,9 +70,14 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const find = (rows: BrokerRow[], b: string) => rows.find(r => r.broker === b);
   // 왼쪽 연도 승인 건수 내림차순 → 왼쪽 청구 → 오른쪽 승인 → 오른쪽 청구 → 이름
   const v = (rows: BrokerRow[], b: string, k: 'approved' | 'filed') => find(rows, b)?.[k] ?? 0;
-  const brokers = [...new Set([...MAIN_BROKERS, ...prev.map(r => r.broker), ...cur.map(r => r.broker)])]
+  const sorted = [...new Set([...MAIN_BROKERS, ...prev.map(r => r.broker), ...cur.map(r => r.broker)])]
     .sort((a, b) => v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
       || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b));
+  // 빈칸뿐인 줄 접기: 주요 증권사가 아니고, 두 해 합쳐 청구 1건 이하이며 승인이 없는 곳
+  const small = (b: string) => !MAIN_BROKERS.includes(b) && v(prev, b, 'filed') + v(cur, b, 'filed') <= 1 && v(prev, b, 'approved') + v(cur, b, 'approved') === 0;
+  const [showSmall, setShowSmall] = useState(false);
+  const folded = sorted.filter(small);
+  const brokers = showSmall ? sorted : sorted.filter(b => !small(b));
   const yy = (y: number) => String(y).slice(2);
   // 강조할 증권사: 처음엔 유진. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
   const [focus, setFocus] = useState(DEFAULT_FOCUS);
@@ -148,6 +153,11 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             })}
           </tbody>
         </table>
+        {folded.length > 0 && (
+          <button type="button" className={s.more} onClick={() => setShowSmall(x => !x)}>
+            {showSmall ? '접기' : `청구 1건 이하 증권사 ${folded.length}곳 더 보기`}
+          </button>
+        )}
       </div>
       <p className={s.note}>
         KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계 · 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 ·

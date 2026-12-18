@@ -27,7 +27,10 @@
 .zero { color: var(--g300) !important; font-weight: 500 !important; }
 .rank { display: block; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
 
-.result { width: 240px; padding-left: 20px !important; }
+.result { padding-left: 20px !important; }
+/* 숫자 칸은 내용만큼: 남는 너비는 심사 결과 막대가 가져간다 */
+.cols th:not(.resultH), td.num { width: 1%; padding-left: 28px; white-space: nowrap; }
+.broker { width: 1%; padding-right: 24px !important; }
 .resultH { text-align: left !important; padding-left: 20px !important; }
 .legendRow { margin-top: 28px; }
 .rateH { padding-right: 12px !important; }
@@ -70,3 +73,5 @@ tr.home .rate.now b { color: var(--accent); }
 .b_approved { color: var(--ok); }
 .b_rejected { color: var(--up); }
 .b_withdrawn, .b_pending { color: var(--g600); }
+.more { display: block; margin: 14px auto 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.more:hover { color: var(--g900); }

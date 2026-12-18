@@ -39,7 +39,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
         <StackLegend items={[{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }]} />
       </div>
       {qs.length === 0 && <p className={s.pEmpty}>이 기간에 상장한 회사 없음</p>}
-      <div className={s.pHead}><span>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중앙값</span><span>첫날 종가 수익률</span></div>
+      <div className={s.pHead}><span>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</span><span className={s.r}>상장</span><span>확정가 위치</span><span className={s.r}>기관경쟁률 중간값</span><span>첫날 종가 수익률</span></div>
       {qs.map(q => (
         <div key={q.quarter} data-testid={`q-${q.quarter}`}>
         <div className={`${s.pRow} ${open === q.quarter ? s.pOpen : ''}`}>
