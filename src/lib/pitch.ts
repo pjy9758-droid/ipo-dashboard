@@ -4,7 +4,9 @@ import { leadBrokers } from './brokers';
 import { aboveBandRatio, medianInstitutionalCompetition } from './stats';
 
 /** 유사 딜 조건. 금액은 억 원 */
-export interface DealFilter { from: number; markets: Market[]; minAmount?: number; maxAmount?: number; q: string }
+export interface DealFilter { from: number; markets: Market[]; minAmount?: number; maxAmount?: number; q: string; themes?: string[] }
+/** 회사 id → 테마와 한 줄 사업 요약 (증권신고서 사업의 개요) */
+export type ThemeInfo = Record<string, { t: string[]; s?: string }>;
 export const EMPTY_DEAL_FILTER: DealFilter = { from: 2024, markets: [], q: '' };
 
 const median = (xs: number[]): number | null => {
@@ -17,7 +19,7 @@ const applied = (r: IpoRecord) => appliedDiscount(r.offer.finalPrice, r.offer.va
 const def = <T,>(xs: (T | undefined)[]) => xs.filter((x): x is T => x !== undefined);
 
 /** 일반 상장 중 조건에 맞는 딜, 최근 상장 순 */
-export function similarDeals(records: IpoRecord[], f: DealFilter, today: string): IpoRecord[] {
+export function similarDeals(records: IpoRecord[], f: DealFilter, today: string, info: ThemeInfo = {}): IpoRecord[] {
   const q = f.q.trim();
   return records.filter(r => {
     const d = r.dates.listing;
@@ -26,7 +28,8 @@ export function similarDeals(records: IpoRecord[], f: DealFilter, today: string)
     const eok = r.offer.amountKrw != null ? r.offer.amountKrw / 1e8 : undefined;
     if (f.minAmount != null && !(eok != null && eok >= f.minAmount)) return false;
     if (f.maxAmount != null && !(eok != null && eok <= f.maxAmount)) return false;
-    if (q && ![r.name, r.financials?.industry, r.profile?.mainProducts].some(t => t?.includes(q))) return false;
+    if (f.themes?.length && !info[r.id]?.t.some(t => f.themes!.includes(t))) return false;
+    if (q && ![r.name, r.financials?.industry, r.profile?.mainProducts, info[r.id]?.s, ...(info[r.id]?.t ?? [])].some(t => t?.includes(q))) return false;
     return true;
   }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
 }

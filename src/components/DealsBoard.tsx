@@ -2,7 +2,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
-import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER } from '@/lib/pitch';
+import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER, type ThemeInfo } from '@/lib/pitch';
+import { THEME_GROUPS } from '@/lib/themes';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText } from '@/lib/format';
 import { MarketTag } from './MarketTag';
@@ -19,15 +20,16 @@ const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
-export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+export function DealsBoard({ records, today, asOf, themes = {} }: { records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
   const [markets, setMarkets] = useState<Market[]>([]);
   const [minA, setMinA] = useState('');
   const [maxA, setMaxA] = useState('');
   const [q, setQ] = useState('');
-  const rows = useMemo(() => similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q }, today),
-    [records, from, markets, minA, maxA, q, today]);
+  const [theme, setTheme] = useState('');
+  const rows = useMemo(() => similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
+    [records, from, markets, minA, maxA, q, theme, today, themes]);
   const sum = dealSummary(rows);
   const models = modelStats(rows);
 
@@ -63,7 +65,12 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         <div className={s.line}>
           <span className={s.lab}>시장</span>
           {MARKETS.map(m => <button key={m} type="button" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
-          {(markets.length > 0 || minA || maxA || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); }}>필터 지우기</button>}
+          <span className={s.lab}>테마</span>
+          <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>
+            <option value="">전체</option>
+            {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
+          </select>
+          {(markets.length > 0 || minA || maxA || q || theme) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); }}>필터 지우기</button>}
         </div>
       </div>
 
@@ -114,7 +121,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         <div className={s.scroll} data-testid="deals">
           <table className={s.table}>
             <thead><tr>
-              <th>회사</th><th>상장일</th><th>업종</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
+              <th>회사</th><th>상장일</th><th>사업 · 테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
               <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {
@@ -125,7 +132,11 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
                 <tr key={r.id}>
                   <td className={s.name}><Link href={`/company/${r.id}/`}><span data-testid="deal-name">{r.name}</span></Link> <MarketTag market={r.market} />{tr && <small className={d.tr}>{tr}</small>}</td>
                   <td>{r.dates.listing}</td>
-                  <td className={d.ind} title={r.financials?.industry ?? r.profile?.mainProducts}>{r.financials?.industry ?? r.profile?.mainProducts ?? DASH}</td>
+                  <td className={d.biz} data-testid="deal-biz">
+                    {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}
+                    {themes[r.id]?.s && <span className={d.sum}>{themes[r.id].s}</span>}
+                    <small className={d.kind}>{r.financials?.industry ?? r.profile?.mainProducts ?? (themes[r.id] ? '' : DASH)}</small>
+                  </td>
                   <td className={s.r}>{eok(r.offer.amountKrw)}</td>
                   <td className={s.r}>{fmtWon(r.offer.finalPrice)}</td>
                   <td title={v?.title}>{v ? <>{v.main}{v.sub && <small className={d.tr}>{v.sub}</small>}</> : DASH}</td>
@@ -138,7 +149,7 @@ export function DealsBoard({ records, today, asOf }: { records: IpoRecord[]; tod
             })}</tbody>
           </table>
         </div>)}
-      <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 업종은 예비심사 서류나 회사 개요에 있는 경우만 보입니다.</p>
+      <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 테마와 사업 요약은 첫 증권신고서의 사업의 개요에서 뽑은 것이고, 회색 글씨는 KIND 업종입니다.</p>
     </main>
   );
 }

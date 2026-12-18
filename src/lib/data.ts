@@ -42,13 +42,18 @@ export function loadLongPrices(): import('./yearly').LongPrices | undefined {
   return existsSync(join(process.cwd(), 'data', 'long-prices.json')) ? read('long-prices.json') : undefined;
 }
 
-/** 회사 id → 테마 (data/themes.json의 낱말 수로 계산). 아직 없으면 빈 값 */
-export function loadThemes(): Record<string, string[]> {
+/** 회사 id → 테마와 한 줄 사업 요약 (data/themes.json). 아직 없으면 빈 값 */
+export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
   if (!existsSync(join(process.cwd(), 'data', 'themes.json'))) return {};
-  const f = read('themes.json') as { byId: Record<string, { h?: Record<string, [number, number]> }> };
-  const out: Record<string, string[]> = {};
-  for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = themesOf(e.h);
+  const f = read('themes.json') as { byId: Record<string, { s?: string; h?: Record<string, [number, number]> }> };
+  const out: Record<string, { t: string[]; s?: string }> = {};
+  for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h), ...(e.s ? { s: e.s } : {}) };
   return out;
+}
+
+/** 회사 id → 테마 */
+export function loadThemes(): Record<string, string[]> {
+  return Object.fromEntries(Object.entries(loadThemeInfo()).map(([id, x]) => [id, x.t]));
 }
 
 /** 공시 10년치를 받아 둔 회사 (data/disclosure-index.json): id → 받은 날·건수 */

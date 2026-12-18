@@ -69,3 +69,16 @@ describe('nav', () => {
     expect(a.getAttribute('aria-current')).toBe('page');
   });
 });
+
+describe('유사 딜 테마', () => {
+  const info = { '가바이오': { t: ['ADC·항체'], s: '당사는 ADC 신약을 개발합니다.' } };
+  it('shows theme tags and a one-line summary with the KIND industry underneath, and filters by theme', () => {
+    render(<DealsBoard records={rs} today={T} asOf={T} themes={info} />);
+    const cell = screen.getAllByTestId('deal-biz')[0];
+    expect(within(cell).getByText('ADC·항체')).toBeTruthy();
+    expect(cell.textContent).toContain('당사는 ADC 신약을 개발합니다.');
+    expect(cell.textContent).toContain('의약품 제조업');
+    fireEvent.change(screen.getByLabelText('테마'), { target: { value: 'ADC·항체' } });
+    expect(names()).toEqual(['가바이오']);
+  });
+});

@@ -76,3 +76,17 @@ describe('brokerCompare', () => {
     expect(none).toMatchObject({ broker: '삼성', count: 0, amount: 0, medianComp: null });
   });
 });
+
+describe('similarDeals with themes', () => {
+  const T2 = '2026-12-15';
+  const a = rec({ id: 'a', name: '가', dates: { listing: '2026-03-02' }, offer: { underwriters: ['NH투자증권'] } });
+  const b = rec({ id: 'b', name: '나', dates: { listing: '2026-04-02' }, offer: { underwriters: ['NH투자증권'] } });
+  const info = { a: { t: ['사이버 보안'], s: '당사는 모의해킹 서비스를 제공합니다.' }, b: { t: ['AI 비전·영상 분석', '생성형 AI·LLM'], s: '영상 분석 솔루션' } };
+  it('keeps deals in any chosen theme', () => {
+    expect(similarDeals([a, b], { ...EMPTY_DEAL_FILTER, from: 2024, themes: ['사이버 보안'] }, T2, info).map(r => r.id)).toEqual(['a']);
+  });
+  it('text search also looks at the business summary and theme names', () => {
+    expect(similarDeals([a, b], { ...EMPTY_DEAL_FILTER, from: 2024, q: '모의해킹' }, T2, info).map(r => r.id)).toEqual(['a']);
+    expect(similarDeals([a, b], { ...EMPTY_DEAL_FILTER, from: 2024, q: '영상' }, T2, info).map(r => r.id)).toEqual(['b']);
+  });
+});
