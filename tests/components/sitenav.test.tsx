@@ -12,13 +12,13 @@ const sub = () => screen.queryByTestId('nav-sub');
 describe('묶음 메뉴', () => {
   it('the top row has only six groups', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', '기업', '통계', '주관사', '공시·정책']);
+    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '공시·정책']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
     const href = (n: string) => top().find(a => a.textContent === n)!.getAttribute('href');
     expect(href('일정')).toMatch(/^\/calendar\/?$/);
-    expect(href('기업')).toMatch(/^\/listings\/?$/);
+    expect(href('IPO 기업')).toMatch(/^\/listings\/?$/);
     expect(href('통계')).toMatch(/^\/stats\/?$/);
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
     expect(href('공시·정책')).toMatch(/^\/policy\/?$/);

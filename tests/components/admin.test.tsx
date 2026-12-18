@@ -52,9 +52,10 @@ describe('관리자 페이지', () => {
 });
 
 describe('숨은 입구', () => {
-  it('the Shiba links to the admin page', () => {
+  it('the way in is the small 관리 link in the footer, not the Shiba', () => {
     const { container } = render(<ShibaWalker />);
-    expect(container.querySelector('a')!.getAttribute('href')).toMatch(/^\/admin\/?$/);
+    expect(container.querySelector('a')).toBeNull();
+    expect(readFileSync('src/components/SiteFooter.tsx', 'utf-8')).toContain('href="/admin/"');
   });
   it('admin page is hidden from search engines and the menu', () => {
     expect(readFileSync('src/app/admin/page.tsx', 'utf-8')).toMatch(/robots:\s*\{\s*index:\s*false/);

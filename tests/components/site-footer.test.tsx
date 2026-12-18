@@ -23,3 +23,11 @@ describe('SiteFooter (유의사항)', () => {
     expect(screen.getByRole('contentinfo').textContent).toContain('수집 전');
   });
 });
+
+describe('footer admin link', () => {
+  afterEach(cleanup);
+  it('has a small 관리 link to the admin page', () => {
+    render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
+    expect(screen.getByRole('link', { name: '관리' }).getAttribute('href')).toMatch(/^\/admin\/?$/);
+  });
+});

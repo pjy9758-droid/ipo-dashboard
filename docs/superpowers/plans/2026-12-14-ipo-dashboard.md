@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 데이터 출처: DART Open API, KRX Open API, 두 API에 없는 정보는 KIND 공개 웹 페이지. 토스증권 사용 안 함.
+- 데이터 출처: DART Open API, KRX Open API, 두 API에 없는 정보는 KIND 공개 웹 페이지.
 - 갱신: 하루 2회, 한국시간 07:00, 19:00 (cron `0 22 * * *`, `0 10 * * *` UTC).
 - 통계 기간: 2016년 1월부터.
 - 상장 유형 필터: 스팩, 리츠, 이전상장, 스팩합병을 각각 켜고 끌 수 있음. 파이프라인·통계·기업 목록이 같은 필터를 따름.
@@ -324,7 +324,7 @@ expect(() => validateRecords([], [r1])).toThrow();
 - Consumes: `applyFilter`, `pipelineCounts`, 통계 함수들, `currentStage`, `todayKst`
 - Produces: `loadRecords(): IpoRecord[]`, `loadMeta(): Meta` (빌드 시 `data/` 읽기)
 
-화면 구성 (설계 문서 5.2, 확정 시안 배치로 표현):
+화면 구성 (설계 문서 5.2, 자체 배치로 표현):
 - 맨 위 `LastUpdated`: `마지막 갱신: YYYY-MM-DD HH:mm (KST)`, 출처 중 `ok:false`가 있으면 "일부 출처 수집 실패" 경고.
 - `FilterBar`: 시장 3개, 상장유형 5개(일반·스팩·리츠·이전상장·스팩합병) 체크박스, 기간(기본 2016-01 ~ 오늘). 필터 상태는 URL 쿼리에 저장.
 - `Pipeline`: 예비심사 중 → 승인 → 신고서 제출 → 수요예측 → 청약 → 상장예정, 이번 달 미승인·철회 건수.
@@ -340,7 +340,7 @@ expect(() => validateRecords([], [r1])).toThrow();
 // meta.sources.kind.ok=false → '일부 출처 수집 실패' 표시
 ```
 - [ ] **Step 2:** → FAIL
-- [ ] **Step 3:** 구현. 배치와 시각 스타일은 **`docs/design-reference/확정시안.png`·`확정시안.html`과 README의 "디자인 결정"**을 따른다 (사용자 승인). 기성 디자인 시스템 없이 CSS Modules + CSS 변수, 글꼴 Pretendard(npm). 한 문장 요약 → 파이프라인 가로 흐름 → 2단(목록 + 이번 주 일정·시장 숫자) → 해석 제목 차트. 강조 `#c8283e`, 상승 `#f04452`.
+- [ ] **Step 3:** 구현. 배치와 시각 스타일은 자체 디자인 (사용자 승인). 기성 디자인 시스템 없이 CSS Modules + CSS 변수, 글꼴 Pretendard(npm). 한 문장 요약 → 파이프라인 가로 흐름 → 2단(목록 + 이번 주 일정·시장 숫자) → 해석 제목 차트. 강조 `#c8283e`, 상승 `#f04452`.
 - [ ] **Step 4:** → PASS, `npx next build` 성공
 - [ ] **Step 5:** 개발 서버에서 화면 캡처해 사용자에게 공유
 - [ ] **Step 6:** 커밋 `feat: main IPO dashboard`
@@ -357,7 +357,7 @@ expect(() => validateRecords([], [r1])).toThrow();
 - Consumes: `loadRecords`, `currentStage`
 - Produces: `generateStaticParams()` → 모든 `record.id`
 
-배치·스타일: `docs/design-reference/README.md`.
+배치·스타일: 자체 디자인.
 
 내용 (설계 문서 5.2): 단계별 일정, 공모 개요(밴드·확정가·주식수·공모금액·주관사·시장), 수요예측·청약 결과(경쟁률·확약 비율), 상장 후 주가(공모가 대비 수익률), DART·KIND 원문 링크. 값 없는 칸은 `—`.
 

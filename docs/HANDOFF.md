@@ -6,7 +6,7 @@
 
 - 본부 관리용 국내 IPO 현황 공개 사이트. 공개 정보만 쓰고 누구나 본다.
 - Next.js 정적 사이트(GitHub Pages). GitHub Actions가 하루 두 번(KST 07시·19시) 데이터를 모아 `data/`에 커밋하고 배포한다.
-- 설계: `docs/superpowers/specs/2026-12-14-ipo-dashboard-design.md`, 계획: `docs/superpowers/plans/2026-12-14-ipo-dashboard.md`, 출처 정리: `docs/sources.md`, 참고 화면: `docs/design-reference/`.
+- 설계: `docs/superpowers/specs/2026-12-14-ipo-dashboard-design.md`, 계획: `docs/superpowers/plans/2026-12-14-ipo-dashboard.md`, 출처 정리: `docs/sources.md`.
 
 ## 데이터 출처
 
@@ -25,7 +25,7 @@
 - 신주인수권은 행사가 미달이면 "행사가 미달"로 표시, 손실로 쓰지 않음. 평가손익은 억 단위 소수 한 자리.
 - 수익률은 KIND "(수정) 공모가"가 있으면 그것 기준 (`offerBase`, `returnOf`).
 - 화면 문구에 "~에요/~해요" 쓰지 않음. 의미 없는 요약 제목 쓰지 않음.
-- 디자인: 토스 느낌, 붉은 강조색 `#c8283e`. 유진 동그라미 로고만 왼쪽 위.
+- 디자인: 흰 바탕 카드형 자체 디자인, 붉은 강조색 `#c8283e`. 로고는 글자 ipoipoipo.
 - 홈 탭 순서: 예비심사 중 · 심사 결과 · 공모 진행(기본) · 상장. 공모 진행·상장 줄에 기관 신청가격 분포 짧은 막대.
 - 메뉴: 홈 · 공모 캘린더 · 상장 리스트 · 통계 · 주관사 · 유진 물량 · DART 공시 · 정책·규제.
 

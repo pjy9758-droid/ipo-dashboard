@@ -32,3 +32,18 @@ describe('Shiba keeps walking with Windows animation effects off', () => {
   });
 });
 
+
+import { fireEvent } from '@testing-library/react';
+describe('Shiba click', () => {
+  afterEach(cleanup);
+  it('is not a link; a click makes it jump once', () => {
+    const { container } = render(<ShibaWalker />);
+    expect(container.querySelector('a')).toBeNull();
+    const hop = container.querySelector('[data-testid="shiba-hop"]')!;
+    expect(hop.getAttribute('data-jump')).toBeNull();
+    fireEvent.click(hop);
+    expect(hop.getAttribute('data-jump')).toBe('1');
+    for (const t of ['animationend', 'webkitAnimationEnd']) fireEvent(hop, new Event(t, { bubbles: true }));   // jsdom 에는 AnimationEvent 가 없어 이름이 갈린다
+    expect(hop.getAttribute('data-jump')).toBeNull();
+  });
+});
