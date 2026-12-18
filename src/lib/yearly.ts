@@ -115,7 +115,11 @@ export function longReturn(r: IpoRecord, p: LongPoint | undefined, nowShares: nu
   if (!adj || Math.abs(fin / adj - 1) < 0.01) return p.close / fin - 1;
   if (!nowShares || !p.shares) return undefined;
   const rr = Math.log(nowShares / p.shares), f = Math.log(fin / adj);
-  return p.close / (Math.abs(rr) <= Math.abs(rr - f) ? adj : fin) - 1;
+  // 주식수가 '이미 분할 뒤'(rr≈0)나 '분할 전'(rr≈f) 어느 쪽과도 15% 넘게 다르면 유상증자 등이 섞인 것: 추측하지 않는다
+  const near = (x: number) => Math.abs(x) < Math.log(1.25);
+  if (near(rr)) return p.close / adj - 1;
+  if (near(rr - f)) return p.close / fin - 1;
+  return undefined;
 }
 export interface HorizonRow { year: number; cells: { key: Horizon | LongKey; avg: number | null; n: number; below: number }[] }
 

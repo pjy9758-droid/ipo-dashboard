@@ -166,6 +166,11 @@ describe('2·3년 수익률 (KRX 종가, 분할·무상증자 보정)', () => {
   it('split after the 2-year date (shares grew later): compares with the final offer price', () => {
     expect(longReturn(R(2_000), { date: '2024-01-10', close: 15_000, shares: 100 }, 500)).toBeCloseTo(0.5);
   });
+  it('share counts that match neither case (e.g. a reverse split mixed with new shares) give nothing instead of a guess', () => {
+    // 병합으로 수정 공모가 38,686원 (확정 3,200원). 그날 주식수가 지금의 3배: 1/12 도 1 도 아님
+    const r = L('x', '2021-06-01', { offer: { finalPrice: 3_200 }, prices: { adjOfferPrice: 38_686 } });
+    expect(longReturn(r, { date: '2023-06-01', close: 1_599, shares: 300 }, 100)).toBeUndefined();
+  });
   it('a share event without share counts, or no price, gives nothing', () => {
     expect(longReturn(R(2_000), { date: '2024-01-10', close: 3_000, shares: 500 }, undefined)).toBeUndefined();
     expect(longReturn(R(), { missing: true }, 100)).toBeUndefined();
