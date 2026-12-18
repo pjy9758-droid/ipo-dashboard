@@ -67,10 +67,17 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .monthlyHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 .monthlyHead span { font-size: 14px; color: var(--g600); font-weight: 500; }
 .monthlyHead small { font-size: 12.5px; color: var(--g400); }
-.bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; height: 180px; align-items: end; }
-.barCol { display: grid; grid-template-rows: 18px 1fr 18px 16px; height: 100%; text-align: center; }
+.bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; height: 196px; align-items: end; }
+.barCol { display: grid; grid-template-rows: 18px 1fr 18px 16px 16px; height: 100%; text-align: center; }
 .barCol b { font-size: 13px; font-weight: 700; color: var(--g800); font-variant-numeric: tabular-nums; align-self: end; }
-.bar { align-self: end; justify-self: center; width: min(36px, 70%); min-height: 2px; background: #c8283e; border-radius: 4px 4px 0 0; opacity: .85; }
+.bar { align-self: end; justify-self: center; width: min(36px, 70%); min-height: 2px; border-radius: 4px 4px 0 0; overflow: hidden; display: flex; flex-direction: column-reverse; background: var(--g200); }
+.bar i { display: block; min-height: 2px; }
+.seg_above { background: #c8283e; } .seg_top { background: #ec8a95; } .seg_within { background: var(--g400); }
+.seg_bottom { background: #9cc3f7; } .seg_below { background: #3182f6; } .seg_none { background: var(--g200); }
+.legend { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-left: auto; font-size: 12px; color: var(--g600); }
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.topShare { color: var(--g600) !important; font-weight: 600; }
 .barCol:hover .bar { opacity: 1; }
 .barCol em { font-style: normal; font-size: 12.5px; color: var(--g600); border-top: 1px solid var(--g200); padding-top: 3px; }
 .barCol small { font-size: 11px; color: var(--g400); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -101,3 +108,4 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .table td[data-col="valuation"] { white-space: pre; line-height: 1.4; }
 .table td[data-col="broker"] { white-space: normal; min-width: 72px; max-width: 128px; word-break: keep-all; line-height: 1.4; }
 .table th, .table td { padding-left: 8px; padding-right: 8px; }
+.monthlyHead .legend span { font-size: 12px; color: var(--g600); font-weight: 500; }

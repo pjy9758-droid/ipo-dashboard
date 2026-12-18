@@ -93,9 +93,9 @@ describe('monthlyListings', () => {
     ] as unknown as IpoRecord[];
     const m = monthlyListings(rs);
     expect(m).toHaveLength(12);
-    expect(m[0]).toEqual({ month: 1, count: 2, amount: 3e10 });
-    expect(m[1]).toEqual({ month: 2, count: 0, amount: 0 });
-    expect(m[2]).toEqual({ month: 3, count: 1, amount: 0 });
+    expect(m[0]).toMatchObject({ month: 1, count: 2, amount: 3e10 });
+    expect(m[1]).toMatchObject({ month: 2, count: 0, amount: 0 });
+    expect(m[2]).toMatchObject({ month: 3, count: 1, amount: 0 });
   });
 });
 
@@ -137,3 +137,13 @@ describe('reviewRows (미승인·철회 보기)', () => {
     expect(reviewRows(rs, { ...f, year: null }, T)).toHaveLength(5);
   });
 });
+
+describe('monthlyListings band mix', () => {
+  it('counts each month\'s listings by where the final price landed in the band', () => {
+    const R = (d: string, p: number | undefined) => ({ dates: { listing: d }, offer: { finalPrice: p, priceBandLow: 8_000, priceBandHigh: 10_000 } });
+    const m = monthlyListings([R('2026-05-01', 12_000), R('2026-05-02', 10_000), R('2026-05-03', 8_000), R('2026-05-04', undefined)] as unknown as IpoRecord[]);
+    expect(m[4].band).toEqual({ above: 1, top: 1, within: 0, bottom: 1, below: 0 });
+    expect(m[4].count).toBe(4);
+  });
+});
+

@@ -129,3 +129,14 @@ describe('미승인·철회 보기', () => {
     expect(screen.getAllByTestId('review-row')).toHaveLength(2);
   });
 });
+
+describe('월별 밴드 위치', () => {
+  it('each month bar is split by band position and says the share at or above the top', () => {
+    const B = (id: string, d: string, p: number) => rec({ id, name: id, dates: { listing: d }, offer: { underwriters: ['NH투자증권'], finalPrice: p, priceBandLow: 8_000, priceBandHigh: 10_000, amountKrw: 100e8 } });
+    render(<ListingsBoard records={[B('a', '2026-05-01', 12_000), B('b', '2026-05-02', 10_000), B('c', '2026-05-03', 8_000), B('d', '2026-05-04', 7_000)]} today="2026-12-18" asOf="2026-12-18" />);
+    const may = screen.getByTestId('m-5');
+    const parts = [...may.querySelectorAll('[data-part]')].map(e => `${e.getAttribute('data-part')}:${e.getAttribute('data-n')}`);
+    expect(parts).toEqual(['below:1', 'bottom:1', 'top:1', 'above:1']);
+    expect(may.textContent).toContain('상단↑50%');
+  });
+});

@@ -178,22 +178,31 @@ function BandGauge({ r }: { r: IpoRecord }) {
   );
 }
 
-/** 월별 상장 건수 막대 (높이 = 건수), 아래 줄에 공모금액 */
+const BAND_ORDER = ['below', 'bottom', 'within', 'top', 'above'] as const;
+const LEGEND: [string, string][] = [['above', '상단 초과'], ['top', '상단'], ['within', '밴드 내'], ['bottom', '하단'], ['below', '하단 미만'], ['none', '밴드 없음']];
+const bandTotal = (b: { above: number; top: number; within: number; bottom: number; below: number }) => b.above + b.top + b.within + b.bottom + b.below;
+/** 월별 상장 건수 막대 (높이 = 건수, 색 = 밴드 위치), 아래 줄에 공모금액 */
 function MonthlyChart({ rows }: { rows: IpoRecord[] }) {
   const months = monthlyListings(rows);
   const max = Math.max(1, ...months.map(m => m.count));
   const eokTxt = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
   return (
     <section className={s.monthly} data-testid="monthly" aria-label="월별 상장">
-      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 아래 숫자는 공모금액</small></div>
+      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치 · 아래는 공모금액과 상단 이상 비율</small>
+        <span className={s.legend}>{LEGEND.map(([k, l]) => <span key={k}><i className={s[`seg_${k}`]} />{l}</span>)}</span></div>
       <div className={s.bars}>
         {months.map(m => (
           <div key={m.month} className={s.barCol} data-testid={`m-${m.month}`}
             title={`${m.month}월 ${m.count}곳${m.count ? ` · ${eokTxt(m.amount)}` : ''}`}>
             <b>{m.count || ''}</b>
-            <span className={s.bar} style={{ height: `${(m.count / max) * 100}%` }} />
+            <span className={s.bar} style={{ height: `${(m.count / max) * 100}%` }}>
+              {/* 아래부터 하단 미만 → 상단 초과, 밴드·확정가가 없는 회사는 맨 위 회색 */}
+              {BAND_ORDER.map(k => m.band[k] ? <i key={k} data-part={k} data-n={m.band[k]} className={s[`seg_${k}`]} style={{ flexGrow: m.band[k] }} /> : null)}
+              {m.count - bandTotal(m.band) > 0 && <i data-part="none" data-n={m.count - bandTotal(m.band)} className={s.seg_none} style={{ flexGrow: m.count - bandTotal(m.band) }} />}
+            </span>
             <em>{m.month}월</em>
             <small>{m.amount ? eokTxt(m.amount) : ''}</small>
+            <small className={s.topShare}>{bandTotal(m.band) ? `상단↑${Math.round(((m.band.above + m.band.top) / bandTotal(m.band)) * 100)}%` : ''}</small>
           </div>
         ))}
       </div>

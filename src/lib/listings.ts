@@ -1,3 +1,4 @@
+import { bandMix, type BandMix } from './pricing';
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
@@ -104,15 +105,18 @@ export function averages(rows: IpoRecord[], keys: string[]): Record<string, numb
   return out;
 }
 
-export interface MonthCount { month: number; count: number; amount: number }
+export interface MonthCount { month: number; count: number; amount: number; band: BandMix }
 /** 월별 상장 건수와 공모금액 (1~12월, 상장일 기준) */
 export function monthlyListings(rows: IpoRecord[]): MonthCount[] {
-  const out = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, count: 0, amount: 0 }));
+  const out: MonthCount[] = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, count: 0, amount: 0, band: bandMix([]) }));
+  const byMonth: IpoRecord[][] = Array.from({ length: 12 }, () => []);
   for (const r of rows) {
     const m = Number(r.dates.listing?.slice(5, 7));
     if (!m) continue;
     out[m - 1].count++;
     out[m - 1].amount += r.offer.amountKrw ?? 0;
+    byMonth[m - 1].push(r);
   }
+  for (const o of out) o.band = bandMix(byMonth[o.month - 1]);
   return out;
 }
