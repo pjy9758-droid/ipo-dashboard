@@ -140,3 +140,12 @@ describe('월별 밴드 위치', () => {
     expect(may.textContent).toContain('상단↑50%');
   });
 });
+
+describe('listings title on two clean lines', () => {
+  it('keeps "공모금액 …억" together as the second part of the title', () => {
+    render(<ListingsBoard records={recs} today={T} asOf={T} />);
+    const part = screen.getByTestId('title-amount');
+    expect(part.textContent).toMatch(/^공모금액 [\d,]+억$/);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^2026년 상장 2곳, ?공모금액/);
+  });
+});

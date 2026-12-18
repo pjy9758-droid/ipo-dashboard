@@ -61,7 +61,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     <main className={s.wrap}>
       <header className={s.head}>
         {view === 'listed' ? <>
-          <h1>{label} 상장 {rows.length}곳, 공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</h1>
+          <h1>{label} 상장 {rows.length}곳, <span className={s.titleAmt} data-testid="title-amount">공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</span></h1>
           <p className={s.sub}>상장일 기준 · 오늘까지 상장한 회사 · {asOf} 수집</p>
         </> : <>
           <h1>{label} 미승인·철회 {review.length}곳</h1>

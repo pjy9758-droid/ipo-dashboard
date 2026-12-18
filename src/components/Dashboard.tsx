@@ -303,7 +303,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                       <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))} · D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
                   : (tab === 'review' || tab === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
-                      <span>{r.dates.preReviewFiled ? `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일` : ' '}</span></div>
+                      <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span></div>
                   : tab === 'now'
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>

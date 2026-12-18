@@ -411,6 +411,16 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
     expect(within(list).queryByText('지난승인')).toBeNull();
     expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 승인 1곳');
   });
+  it('a company with a review result shows the review length under its filing date, not days to today', () => {
+    const T = '2026-12-16';
+    const rs = [rec({ id: 'f', name: '새승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-14' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('button', { name: /승인 1곳/ }));
+    const cell = within(screen.getByTestId('company-list')).getByTestId('filed');
+    expect(cell.textContent).toContain('9.1');
+    expect(cell.textContent).toContain('심사 104일');
+    expect(cell.textContent).not.toContain('청구 후');
+  });
   it('quiet day: says so instead of an empty count', () => {
     render(<Dashboard records={[rec({ id: 'x', name: '조용', dates: { preReviewFiled: '2026-01-01' } })]} meta={okMeta} today="2026-12-16" />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘·이번 주 공모 일정 없음 · 공모 대기 0곳');
