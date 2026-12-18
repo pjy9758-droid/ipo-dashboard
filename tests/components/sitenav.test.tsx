@@ -50,3 +50,11 @@ describe('경쟁력 tab', () => {
     expect(screen.getByRole('link', { name: '주관사' }).className).toMatch(/on/);
   });
 });
+
+describe('site search', () => {
+  it('every page has the company search box in the navigation', () => {
+    render(<SiteNav current="stats" />);
+    expect(screen.getByRole('combobox', { name: '회사·주관사 검색' })).toBeTruthy();
+  });
+});
+

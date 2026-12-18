@@ -20,3 +20,10 @@
 @media (max-width: 960px) { .tabs { padding: 20px 20px 0; } }
 
 .brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-right: 4px; }
+.searchDesk { margin-left: auto; display: flex; }
+/* 휴대폰: 로고 옆 줄에 검색, 메뉴는 아래 줄 */
+@media (max-width: 960px) {
+  .brand { width: auto; }
+  .searchDesk { order: 1; flex: 1; margin: 0 20px 8px 0; }
+  .links { order: 2; }
+}

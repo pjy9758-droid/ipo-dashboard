@@ -1,0 +1,26 @@
+import type { IpoRecord } from './types';
+import { MARKET_LABEL, STAGE_LABEL } from './format';
+import { currentStage } from './stage';
+import { leadBrokers } from './brokers';
+
+/** 검색 한 줄: 회사 id, 이름, 시장, 지금 단계, 기준일(상장일·신고서·청구일 순), 대표주관사 */
+export interface SearchItem { id: string; n: string; m: string; s: string; d: string; b: string[] }
+
+export function buildSearchIndex(records: IpoRecord[], today: string): SearchItem[] {
+  return records.map(r => ({
+    id: r.id, n: r.name, m: MARKET_LABEL[r.market] ?? '', s: STAGE_LABEL[currentStage(r, today)],
+    d: r.dates.listing ?? r.dates.registrationFiled ?? r.dates.preReviewFiled ?? '', b: leadBrokers(r),
+  }));
+}
+
+const norm = (x: string) => x.normalize('NFKC').replace(/\s|\(주\)|㈜|주식회사/g, '').toLowerCase();
+
+/** 이름이 검색어로 시작 → 이름에 들어 있음 → 대표주관사에 들어 있음 순. 같은 순위면 최근 것부터 */
+export function searchCompanies(index: SearchItem[], q: string, limit = 8): SearchItem[] {
+  const k = norm(q);
+  if (!k) return [];
+  const rank = (x: SearchItem) => { const n = norm(x.n); return n.startsWith(k) ? 0 : n.includes(k) ? 1 : x.b.some(b => norm(b).includes(k)) ? 2 : -1; };
+  return index.map(x => ({ x, r: rank(x) })).filter(o => o.r >= 0)
+    .sort((a, b) => a.r - b.r || b.x.d.localeCompare(a.x.d) || a.x.n.localeCompare(b.x.n))
+    .slice(0, limit).map(o => o.x);
+}

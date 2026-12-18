@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
+import { SearchBox } from './SearchBox';
 
 type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'brokers' | 'league' | 'compete' | 'holdings' | 'deals' | 'policy' | 'disclosures' | 'company';
 
@@ -22,6 +23,7 @@ export function SiteNav({ current }: { current: Page }) {
         <Link href="/disclosures/" className={current === 'disclosures' ? s.on : ''} aria-current={current === 'disclosures' ? 'page' : undefined}>DART 공시</Link>
         <Link href="/policy/" className={current === 'policy' ? s.on : ''} aria-current={current === 'policy' ? 'page' : undefined}>정책·규제</Link>
       </NavScroll>
+      <span className={s.searchDesk}><SearchBox /></span>
     </nav>
   );
 }
