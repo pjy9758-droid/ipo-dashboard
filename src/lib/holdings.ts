@@ -71,7 +71,7 @@ export function buildHoldings(
     if (r.brokers.includes(b)) push(b, { kind: 'investment', shares: x.shares, sellableFrom: after(r.listing, x.lockup) });
   }
   if (f.warrant && r.brokers.length)
-    push(r.brokers[0], { kind: 'warrant', shares: f.warrant.shares, ...(f.warrant.price ? { pricePerShare: f.warrant.price } : {}),
+    push(r.brokers[0], { kind: 'warrant', shares: f.warrant.shares, ...((f.warrant.price ?? r.finalPrice) ? { pricePerShare: f.warrant.price ?? r.finalPrice } : {}),   // 행사가격은 확정공모가액
       sellableFrom: after(r.listing, { months: f.warrant.fromMonths }), until: after(r.listing, { months: f.warrant.toMonths }),
       ...(r.brokers.length > 1 ? { note: `공동주관 (${r.brokers.join('·')}): 회사별 배분은 공시 확인` } : {}) });
   if (iss?.unsubscribed && iss.unsubscribedBy.length) {

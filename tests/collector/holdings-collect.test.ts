@@ -63,3 +63,20 @@ describe('읽는 방법이 바뀌면 저장해 둔 결과를 다시 읽는다', 
     expect(again).toEqual([]);
   });
 });
+
+describe('신주인수권이 첫 증권신고서에만 있을 때 (빅웨이브로보틱스)', () => {
+  it('reads the warrant from the first filing once, priced at the final offer price', async () => {
+    const bw = { dart: [{ corpCode: '002', name: '빅웨이브로보틱스', rceptNo: '20260504000390', registrationFiled: '2026-05-04', underwriters: [], bandRceptNo: '20260914000379' }], results: [] };
+    const first = '<DOCUMENT><P>신주인수권 행사가능주식수 100,000주 행사가능기간 상장일로부터 3개월 이후 18개월 이내 행사가격 확정공모가액</P></DOCUMENT>';
+    const d: Record<string, string> = { '20260914000379': '<DOCUMENT><P>발행조건 확정</P></DOCUMENT>', '20260504000390': first };
+    const asked: string[] = [];
+    const cache: HoldingsCache = {};
+    const r = rec({ name: '빅웨이브로보틱스', corpCode: '002', dates: { registrationFiled: '2026-07-01', listing: '2026-09-29' }, offer: { underwriters: ['유진투자증권(주)', '미래에셋증권'], finalPrice: 18_000 } });
+    const rows = await collectHoldings([r], bw, '2026-12-18', async n => { asked.push(n); return d[n]; }, cache);
+    expect(asked).toEqual(['20260914000379', '20260504000390']);
+    expect(rows.find(x => x.kind === 'warrant')).toMatchObject({ broker: '유진', shares: 100_000, pricePerShare: 18_000, sellableFrom: '2026-12-29', until: '2028-03-29' });
+    const again: string[] = [];
+    await collectHoldings([r], bw, '2026-12-18', async n => { again.push(n); return d[n]; }, cache);
+    expect(again).toEqual([]);
+  });
+});
