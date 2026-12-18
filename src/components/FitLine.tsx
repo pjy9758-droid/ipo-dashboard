@@ -9,15 +9,17 @@ export function FitLine({ children, className, min = 16 }: { children: ReactNode
     const el = ref.current;
     if (!el) return;
     const fit = () => {
-      el.style.fontSize = '';
+      el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
       const max = parseFloat(getComputedStyle(el).fontSize) || 0;
       const size = fitFontSize(el.scrollWidth, el.clientWidth, max, min);
       if (size < max) el.style.fontSize = `${size}px`;
+      // 최소 크기로도 안 들어가면 잘리게 두지 않고 줄을 바꾼다
+      if (el.scrollWidth > el.clientWidth + 1) el.style.whiteSpace = 'normal';
     };
     fit();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     ro?.observe(el);
     return () => ro?.disconnect();
   }, [children, min]);
-  return <h1 ref={ref} className={className} data-fit="line" style={{ whiteSpace: 'nowrap', overflow: 'hidden' }}>{children}</h1>;
+  return <h1 ref={ref} className={className} data-fit="line" style={{ whiteSpace: 'nowrap' }}>{children}</h1>;
 }

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { StackBar } from './StackBar';
+import { FitLine } from './FitLine';
 import { MarketTag } from './MarketTag';
 import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
@@ -85,7 +86,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
       <div className={s.wrap}>
         <section className={s.hero}>
           <LastUpdated meta={meta} />
-          <h1>{head.map((p, i) => (p.em ? <em key={i}>{p.text}</em> : <span key={i}>{p.text}</span>))}</h1>
+          <FitLine min={20}>{head.map((p, i) => (p.em ? <em key={i}>{p.text}</em> : <span key={i}>{p.text}</span>))}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">
               {inDemand.length > 0 && <div><span className={s.heroKind}>수요예측</span>{inDemand.map(r => (

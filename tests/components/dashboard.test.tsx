@@ -575,3 +575,11 @@ describe('휴대폰 목록 한 칸', () => {
     expect(phone).toMatch(/\.nm b \{[^}]*white-space: normal/);
   });
 });
+
+describe('home headline on one line', () => {
+  it('the headline is fitted to one line (shrinks instead of wrapping)', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const h = screen.getByRole('heading', { level: 1 });
+    expect(h.getAttribute('data-fit')).toBe('line');
+  });
+});
