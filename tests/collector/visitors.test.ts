@@ -24,3 +24,15 @@ describe('parseVisitors (Cloudflare Web Analytics)', () => {
     expect(() => parseVisitors({ data: null, errors: [{ message: 'not authorized' }] })).toThrow('not authorized');
   });
 });
+
+import { mergeDaily } from '../../collector/sources/visitors';
+
+describe('mergeDaily (하루씩 쌓기)', () => {
+  it('keeps old days, takes fresh numbers for days it has again, sorted by date', () => {
+    const old = [{ date: '2026-12-01', views: 5, visits: 2 }, { date: '2026-12-17', views: 10, visits: 4 }];
+    const fresh = [{ date: '2026-12-17', views: 30, visits: 10 }, { date: '2026-12-18', views: 3, visits: 1 }];
+    expect(mergeDaily(old, fresh)).toEqual([
+      { date: '2026-12-01', views: 5, visits: 2 }, { date: '2026-12-17', views: 30, visits: 10 }, { date: '2026-12-18', views: 3, visits: 1 },
+    ]);
+  });
+});

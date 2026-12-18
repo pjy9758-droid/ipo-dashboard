@@ -5,7 +5,8 @@ import { loadRecords, loadThemes, loadIndustry, loadDisclosureIndex } from '../s
 import { todayKst } from '../src/lib/dates';
 import { adminStats } from '../src/lib/admin-stats';
 import { encryptJson } from '../src/lib/admin-crypto';
-import { parseVisitors, visitorsQuery } from './sources/visitors';
+import { parseVisitors, visitorsQuery, mergeDaily, type Visitors } from './sources/visitors';
+import { decryptJson, type AdminPack } from '../src/lib/admin-crypto';
 import { addDays } from '../src/lib/dates';
 
 const PW = process.env.ADMIN_PASSWORD;
@@ -37,10 +38,20 @@ if (token && account) {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: visitorsQuery(account, host, addDays(today, -29), today) }),
     });
-    visitors = parseVisitors(await res.json());
+    const v = parseVisitors(await res.json());
+    // 일별 기록은 하루씩 쌓아 둔다 (data/visitors.enc.json, 같은 비밀번호로 잠금). 못 열면 새로 시작
+    const HIST = 'data/visitors.enc.json';
+    let old: Visitors['daily'] = [];
+    if (existsSync(HIST)) {
+      try { old = await decryptJson<Visitors['daily']>(JSON.parse(readFileSync(HIST, 'utf-8')) as AdminPack, PW); }
+      catch { console.error('admin: visitor history could not be opened (password changed?) — starting over'); }
+    }
+    v.daily = mergeDaily(old, v.daily);
+    writeFileSync(HIST, JSON.stringify(await encryptJson(v.daily, PW)));
+    visitors = v;
   } catch (e) { visitors = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: visitors failed: ${(e as Error).message}`); }
 }
 
 const pack = await encryptJson({ builtAt: new Date().toISOString(), stats, runs, ...(visitors ? { visitors } : {}) }, PW);
 writeFileSync('public/admin.enc.json', JSON.stringify(pack));
-console.log(`admin: locked (${stats.listed} listed, ${runs.length} runs, visitors ${visitors ? ('error' in (visitors as object) ? 'error' : 'ok') : 'off'})`);
+console.log(`admin: locked (${stats.listed} listed, ${runs.length} runs, visitors ${visitors ? ('error' in (visitors as object) ? 'error' : `ok, ${(visitors as Visitors).daily.length} days`) : 'off'})`);

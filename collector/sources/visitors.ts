@@ -23,3 +23,11 @@ export function visitorsQuery(account: string, host: string, from: string, to: s
     devices: rumPageloadEventsAdaptiveGroups(limit: 10, filter: ${f}, orderBy: [count_DESC]) { count dimensions { deviceType } }
   } } }`;
 }
+
+type Day = Visitors['daily'][number];
+/** 날마다 쌓은 기록에 새로 받은 날짜를 덮어쓴다 (Cloudflare는 최근 기간만 주므로 하루씩 모아 둔다) */
+export function mergeDaily(old: Day[], fresh: Day[]): Day[] {
+  const m = new Map(old.map(d => [d.date, d]));
+  for (const d of fresh) m.set(d.date, d);
+  return [...m.values()].sort((a, b) => a.date.localeCompare(b.date));
+}

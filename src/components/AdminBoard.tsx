@@ -15,6 +15,8 @@ const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_m
 const EVENT: Record<string, string> = { schedule: '정기', workflow_dispatch: '수동', push: '배포만' };
 const DEVICE: Record<string, string> = { desktop: 'PC', mobile: '휴대폰', tablet: '태블릿' };
 const kst = (iso: string) => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+const md = (d: string) => `${Number(d.slice(5, 7))}.${d.slice(8, 10)}`;
 const result = (r: Run) => r.status !== 'completed' ? '진행 중' : r.conclusion === 'success' ? '성공' : r.conclusion === 'cancelled' ? '취소' : '실패';
 
 export function AdminBoard() {
@@ -48,18 +50,27 @@ export function AdminBoard() {
 
   const { stats, runs = [], visitors } = data;
   const v = visitors && 'daily' in visitors ? visitors : undefined;
-  const maxDay = Math.max(1, ...(v?.daily.map(d => d.views) ?? [1]));
-  const sum = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
+  const last30 = v?.daily.slice(-30) ?? [];
+  const maxDay = Math.max(1, ...last30.map(d => d.views));
+  const sum = (k: 'views' | 'visits') => last30.reduce((a, d) => a + d[k], 0);
+  const all = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
   return (
     <main className={s.wrap}>
       <h1>관리자 <small>{kst(data.builtAt)} 기준</small></h1>
 
       <section className={s.sec} data-testid="visitors">
-        <h2>방문자 <small>최근 30일</small></h2>
+        <h2>방문자 <small>하루 단위 집계 · 매일 쌓음</small></h2>
         {!v ? <p className={s.muted}>{visitors && 'error' in visitors ? `불러오지 못함: ${visitors.error}` : '방문자 통계 설정 전 (Cloudflare 웹 애널리틱스)'}</p> : <>
-          <div className={s.kpis}><div><b>{sum('views').toLocaleString()}</b><span>페이지 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>방문</span></div></div>
+          <div className={s.kpis}>
+            <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
+            <div><b>{all('views').toLocaleString()}</b><span>{v.daily[0] ? `${md(v.daily[0].date)}부터 누적 조회` : '누적 조회'}</span></div>
+          </div>
           <div className={s.days} aria-label="일별 조회">
-            {v.daily.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views} · 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
+            {last30.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views} · 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
+          </div>
+          <div className={s.dailyBox} data-testid="daily">
+            <table className={s.table}><thead><tr><th>날짜</th><th>요일</th><th className={s.r}>조회</th><th className={s.r}>방문</th></tr></thead>
+              <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{d.views.toLocaleString()}</td><td className={s.r}>{d.visits.toLocaleString()}</td></tr>)}</tbody></table>
           </div>
           <div className={s.two}>
             <table className={s.table}><thead><tr><th>많이 본 페이지</th><th>조회</th></tr></thead>

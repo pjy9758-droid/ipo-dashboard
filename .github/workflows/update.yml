@@ -62,7 +62,7 @@ jobs:
           # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
           cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
           for i in 1 2 3 4; do
-            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && rm -rf data && cp -r /tmp/fresh-data data && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && { cp data/visitors.enc.json /tmp/vh 2>/dev/null || rm -f /tmp/vh; } && rm -rf data && cp -r /tmp/fresh-data data && { [ ! -f /tmp/vh ] || cp /tmp/vh data/visitors.enc.json; } && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
               && git add -A data public && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
           done
@@ -101,3 +101,16 @@ jobs:
         with: { path: out }
       - id: pages
         uses: actions/deploy-pages@v4
+      # 방문자 일별 기록(잠긴 파일)만 저장소에 남긴다. 다른 커밋이 먼저 올라왔으면 그 위에 얹는다
+      - name: Keep daily visitor history
+        run: |
+          [ -f data/visitors.enc.json ] || exit 0
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/visitors.enc.json /tmp/visitors.enc.json
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && cp /tmp/visitors.enc.json data/visitors.enc.json \
+              && git add data/visitors.enc.json && { git diff --cached --quiet || git commit -q -m "data: visitor history $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*10))
+          done
+          echo "could not save visitor history"

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { AdminBoard } from '@/components/AdminBoard';
 import { encryptJson } from '@/lib/admin-crypto';
@@ -69,3 +69,19 @@ describe('방문자 집계 스크립트', () => {
     expect(src).toContain('static.cloudflareinsights.com/beacon.min.js');
   });
 });
+
+describe('방문자 일별 집계', () => {
+  it('lists every day newest first and charts the last 30 days', async () => {
+    const daily = Array.from({ length: 40 }, (_, i) => ({ date: `2026-${i < 9 ? '11' : '12'}-${String(i < 9 ? 22 + i : i - 8).padStart(2, '0')}`, views: i + 1, visits: 1 }));
+    const pack = await encryptJson({ ...payload, visitors: { ...payload.visitors, daily } }, 'right');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(pack), { status: 200 })));
+    render(<AdminBoard />); login('right');
+    await waitFor(() => expect(screen.getByTestId('daily')).toBeTruthy(), { timeout: 5000 });
+    const rows = within(screen.getByTestId('daily')).getAllByRole('row').slice(1);
+    expect(rows).toHaveLength(40);
+    expect(rows[0].textContent).toContain('12.31');
+    expect(rows[0].textContent).toContain('40');
+    expect(screen.getByLabelText('일별 조회').children).toHaveLength(30);
+  }, 15000);
+});
+
