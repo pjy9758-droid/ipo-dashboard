@@ -1,6 +1,7 @@
 import type { IpoRecord } from './types';
 import { returnOf } from './format';
 import { medianInstitutionalCompetition } from './stats';
+import { groupOf, THEMES } from './themes';
 
 /** 한국표준산업분류(KSIC) 코드를 IPO 통계용 섹터로 묶는다. 앞자리가 가장 길게 맞는 규칙을 쓴다 */
 export const SECTORS = ['바이오·헬스케어', '반도체', '2차전지', '전자·전기장비', 'IT·소프트웨어', '기계·운송장비',
@@ -62,4 +63,28 @@ export function sectorStats(records: IpoRecord[], codes: Record<string, string>,
       companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)),
     };
   }).sort((a, b) => (a.sector === '미분류' ? 1 : 0) - (b.sector === '미분류' ? 1 : 0) || b.count - a.count || order(a.sector) - order(b.sector));
+}
+
+export interface ThemeRow {
+  theme: string; group: string; count: number; amount: number;
+  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[];
+}
+
+/** 테마별 상장 (첫 증권신고서 사업 내용으로 붙인 테마). 한 회사가 여러 테마에 들어갈 수 있다. 상장 많은 테마부터 */
+export function themeStats(records: IpoRecord[], themes: Record<string, string[]>, year: number | null, today: string): { rows: ThemeRow[]; covered: number; listed: number } {
+  const listed = records.filter(r => (r.listingType === 'general' || r.listingType === 'spac_merger') && r.dates.listing
+    && r.dates.listing <= today && (year === null || r.dates.listing.startsWith(String(year))));
+  const groups = new Map<string, IpoRecord[]>();
+  for (const r of listed) for (const t of themes[r.id] ?? []) groups.set(t, [...(groups.get(t) ?? []), r]);
+  const rows = [...groups].map(([theme, rs]) => {
+    const gen = rs.filter(r => r.listingType === 'general');
+    return {
+      theme, group: groupOf(theme) ?? '', count: rs.length, amount: rs.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0),
+      medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
+      avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
+      avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
+      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)),
+    };
+  }).sort((a, b) => b.count - a.count || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
+  return { rows, covered: listed.filter(r => (themes[r.id] ?? []).length).length, listed: listed.length };
 }

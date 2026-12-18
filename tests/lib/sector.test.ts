@@ -58,3 +58,26 @@ describe('sectorStats', () => {
     expect(y.find(x => x.sector === 'IT·소프트웨어')).toMatchObject({ count: 1, medianInst: null, avgFirstDay: null });
   });
 });
+
+import { themeStats } from '@/lib/sector';
+
+describe('themeStats (테마별 상장)', () => {
+  const T = '2026-12-18';
+  const rs = [
+    rec({ id: 'a', name: 'a', dates: { listing: '2025-03-02' }, offer: { amountKrw: 100e8 } }),
+    rec({ id: 'b', name: 'b', dates: { listing: '2026-04-02' }, offer: { amountKrw: 50e8 } }),
+    rec({ id: 'c', name: 'c', dates: { listing: '2026-05-02' }, offer: { amountKrw: 10e8 } }),
+  ];
+  const themes = { a: ['휴머노이드', '협동로봇'], b: ['협동로봇'] };
+  it('counts a company under each of its themes, most listings first, with the theme group', () => {
+    const t = themeStats(rs, themes, null, T);
+    expect(t.rows.map(r => [r.theme, r.count])).toEqual([['협동로봇', 2], ['휴머노이드', 1]]);
+    expect(t.rows[0].group).toBe('로봇');
+    expect(t.rows[0].amount).toBe(150e8);
+    expect(t.rows[0].companies.map(c => c.id)).toEqual(['b', 'a']);
+    expect(t).toMatchObject({ covered: 2, listed: 3 });
+  });
+  it('follows the chosen year', () => {
+    expect(themeStats(rs, themes, 2026, T).rows.map(r => r.theme)).toEqual(['협동로봇']);
+  });
+});

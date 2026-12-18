@@ -112,3 +112,4 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 @media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }
 .heat small { color: var(--g700) !important; }
 .heat[data-share] { color: var(--g900); }
+.rowSub { display: block; font-size: 12px; color: var(--g500); font-weight: 500; margin-top: 2px; }

@@ -1,6 +1,7 @@
 'use client';
 import { Fragment, useMemo, useState } from 'react';
-import { sectorStats } from '@/lib/sector';
+import { sectorStats, themeStats } from '@/lib/sector';
+import { THEME_GROUPS } from '@/lib/themes';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
@@ -16,7 +17,7 @@ import { PcNote } from './PcNote';
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
-export function StatsBoard({ records: all, today, asOf, index, industry = {}, long }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; long?: LongPrices }) {
+export function StatsBoard({ records: all, today, asOf, index, industry = {}, themes = {}, long }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices }) {
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
@@ -121,7 +122,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, lo
 
       <PerformanceSection records={records} today={today} />
 
-      <SectorSection records={records} industry={industry} today={today} years={years.map(y => y.year)} />
+      <SectorSection records={records} industry={industry} themes={themes} today={today} years={years.map(y => y.year)} />
 
       <section className={s.sec} data-testid="review">
         <h2>예비심사 <small>청구한 해 기준</small></h2>
@@ -155,29 +156,44 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, lo
   );
 }
 
-/** 섹터별 상장 (DART 기업개황의 표준산업분류 코드를 섹터로 묶음). 줄을 누르면 회사 목록 */
-function SectorSection({ records, industry, today, years }: { records: IpoRecord[]; industry: Record<string, string>; today: string; years: number[] }) {
+/** 섹터별 상장 (DART 기업개황의 표준산업분류 코드를 섹터로 묶음) 또는 테마별 상장 (증권신고서 사업 내용). 줄을 누르면 회사 목록 */
+function SectorSection({ records, industry, themes, today, years }: { records: IpoRecord[]; industry: Record<string, string>; themes: Record<string, string[]>; today: string; years: number[] }) {
   const [year, setYear] = useState<number | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const rows = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
+  const [by, setBy] = useState<'sector' | 'theme'>('sector');
+  const [group, setGroup] = useState('전체');
+  const sectors = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
+  const theme = useMemo(() => themeStats(records, themes, year, today), [records, themes, year, today]);
+  const rows: { key: string; label: string; sub?: string; count: number; amount: number; medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[] }[] =
+    by === 'sector' ? sectors.map(r => ({ ...r, key: r.sector, label: r.sector }))
+      : theme.rows.filter(r => group === '전체' || r.group === group).map(r => ({ ...r, key: r.theme, label: r.theme, sub: r.group }));
   const max = Math.max(1, ...rows.map(r => r.count));
   return (
     <section className={s.sec} data-testid="sectors">
-      <h2>섹터별 상장 <small>표준산업분류(DART 기업개황)를 섹터로 묶음 · 줄을 누르면 회사 목록</small></h2>
+      <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감'} · 줄을 누르면 회사 목록</small></h2>
+      <div className={s.subBar}>
+        {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => { setBy(k); setOpen(null); }}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
+      </div>
       <div className={s.pickRow}>
         <select aria-label="섹터 통계 연도" className={s.sel} value={year ?? 'all'} onChange={e => { setYear(e.target.value === 'all' ? null : Number(e.target.value)); setOpen(null); }}>
           <option value="all">{years.at(-1)}년 이후 전체</option>
           {years.map(y => <option key={y} value={y}>{y}년</option>)}
         </select>
       </div>
+      {by === 'theme' && (
+        <div className={s.groupBar}>
+          {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setOpen(null); }}>{g}</button>)}
+        </div>
+      )}
+      {by === 'theme' && !theme.covered ? <p className={s.secNote}>테마 수집 중입니다. 수집이 끝나면 테마별 상장이 채워집니다.</p> : (
       <div className={s.scroll}>
         <table className={s.table}>
-          <thead><tr><th>섹터</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
+          <thead><tr><th>{by === 'sector' ? '섹터' : '테마'}</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
           <tbody>
             {rows.map(r => (
-              <Fragment key={r.sector}>
-                <tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.sector ? null : r.sector)} aria-expanded={open === r.sector}>
-                  <td><b>{r.sector}</b></td>
+              <Fragment key={r.key}>
+                <tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.key ? null : r.key)} aria-expanded={open === r.key}>
+                  <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
                   <td className={s.wideCol}><span className={s.sectorBar} style={{ width: `${(r.count / max) * 100}%` }} /></td>
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
@@ -185,7 +201,7 @@ function SectorSection({ records, industry, today, years }: { records: IpoRecord
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
                 </tr>
-                {open === r.sector && <tr><td colSpan={7} className={s.sectorList}>
+                {open === r.key && <tr><td colSpan={7} className={s.sectorList}>
                   {r.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}<small>{c.dates.listing!.slice(2, 7).replace('-', '.')}</small></Link>)}
                 </td></tr>}
               </Fragment>
@@ -193,7 +209,10 @@ function SectorSection({ records, industry, today, years }: { records: IpoRecord
           </tbody>
         </table>
       </div>
-      <p className={s.secNote}>섹터 묶음은 이 사이트 기준입니다 (예: 자연과학·공학 연구개발업은 바이오·헬스케어, 반도체 제조용 기계는 반도체). 미분류는 DART 업종 코드를 아직 받지 못한 회사입니다. 수요예측·수익률은 일반 상장만.</p>
+      )}
+      <p className={s.secNote}>{by === 'sector'
+        ? '섹터 묶음은 이 사이트 기준입니다 (예: 자연과학·공학 연구개발업은 바이오·헬스케어, 반도체 제조용 기계는 반도체). 미분류는 DART 업종 코드를 아직 받지 못한 회사입니다. 수요예측·수익률은 일반 상장만.'
+        : `테마는 첫 증권신고서의 사업의 개요·주요 제품에 나온 낱말로 정합니다. 테마 확인 ${theme.covered}곳 / 상장 ${theme.listed}곳. 수요예측·수익률은 일반 상장만.`}</p>
     </section>
   );
 }
