@@ -12,11 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Warrant wording in recent prospectuses (신주인수권 누락 점검)
-        env:
-          K: "${{ secrets.DART_API_KEY }}"
-          FOCUS: "동방메디컬 엠디바이스 에이유브랜즈 링크솔루션 지씨지놈 카나프테라퓨틱스 마키나락스 케이앤에스아이앤씨 스카이랩스 인텔리빅스 바로팜 엘리스 래블업 엔키화이트햇 위너스 동국생명과학"
-        run: python3 repo/.github/probe-warrants.py
+      - name: Valuation wording where the multiple or discount was not read (밸류에이션 누락 점검)
+        env: { K: "${{ secrets.DART_API_KEY }}" }
+        run: python3 repo/.github/probe-val.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
