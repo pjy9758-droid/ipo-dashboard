@@ -37,6 +37,10 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run industry
+      - name: Business sections for themes (테마)
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run themes
       - name: KRX closes 2·3 years after listing (기간별 수익률)
         continue-on-error: true
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
