@@ -83,11 +83,11 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
                 <span key={`m${d}`} className={s.more} style={{ gridColumn: i + 1, gridRow: LANES + 2 }}>+{hidden(d)}</span>
               ))}
               {shown.map(g => (
-                <Link key={`${g.event.id}-${g.event.kind}`} href={`/company/${g.event.id}/`} data-testid="cal-bar"
-                  title={`${g.event.name} ${CAL_KINDS.find(k => k.key === g.event.kind)!.label} ${g.event.start}${g.event.end !== g.event.start ? ` ~ ${g.event.end}` : ''}`}
+                <Link key={`${g.event.id}-${g.event.kind}-${g.event.note ?? ''}`} href={`/company/${g.event.id}/`} data-testid="cal-bar"
+                  title={`${g.event.name} ${CAL_KINDS.find(k => k.key === g.event.kind)!.label}${g.event.note ? ` ${g.event.note}` : ''} ${g.event.start}${g.event.end !== g.event.start ? ` ~ ${g.event.end}` : ''}`}
                   className={`${s.bar} ${s[g.event.kind]} ${g.continued ? s.cont : ''} ${g.continues ? s.goes : ''}`}
                   style={{ gridColumn: `${g.col} / span ${g.span}`, gridRow: g.lane + 2 }}>
-                  <span>{CAL_SHORT[g.event.kind]}</span>{g.event.name}
+                  <span>{CAL_SHORT[g.event.kind]}{g.event.note ? ` ${g.event.note}` : ''}</span>{g.event.name}
                 </Link>
               ))}
             </div>
@@ -100,9 +100,9 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
           const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
           const on = e.start <= today && e.end >= today;
           return (
-            <li key={`${e.id}-${e.kind}`} data-testid="cal-item" data-today={on ? '' : undefined} className={on ? s.liOn : ''}>
+            <li key={`${e.id}-${e.kind}-${e.note ?? ''}`} data-testid="cal-item" data-today={on ? '' : undefined} className={on ? s.liOn : ''}>
               <span className={s.liDate}>{md(e.start)} {DOW[new Date(`${e.start}T00:00:00Z`).getUTCDay()]}</span>
-              <b className={`${s.liKind} ${s[e.kind]}`}>{CAL_KINDS.find(k => k.key === e.kind)!.label}</b>
+              <b className={`${s.liKind} ${s[e.kind]}`}>{CAL_KINDS.find(k => k.key === e.kind)!.label}{e.note ? ` ${e.note}` : ''}</b>
               <Link href={`/company/${e.id}/`} className={s.liName}>{e.name}</Link>
               {e.end !== e.start && <small> ~{md(e.end)}</small>}
               <em className={s.liInfo}>{[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])].filter(Boolean).join(' · ')}</em>
@@ -110,7 +110,7 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
           );
         })}
       </ol>
-      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준 · 막대를 누르면 기업 페이지 · 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
+      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준 · 확약 해제는 기관 확약이 있는 상장사의 상장일부터 15일·1·3·6개월 뒤, 승인 만료는 승인 후 신고서를 내지 않은 회사의 승인 6개월 뒤 (상장일·승인일로 계산한 날짜라 실제와 하루쯤 다를 수 있음) · 막대를 누르면 기업 페이지 · 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
     </main>
   );
 }

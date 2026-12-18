@@ -40,6 +40,8 @@
 .subscription { background: var(--accent); }
 .payment { background: var(--g400); }
 .listing { background: var(--ok); }
+.unlock { background: #8a6dd1; }
+.expiry { background: #d98a1f; }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; }
 @media (max-width: 960px) {
   .wrap { padding: 40px 12px 80px; } .head h1 { font-size: 28px; }

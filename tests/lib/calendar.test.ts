@@ -41,3 +41,24 @@ describe('weekSegments', () => {
     expect(seg[0].continues).toBe(true);   // 12-07까지 이어짐
   });
 });
+
+describe('calendarEvents: 의무보유 해제 · 승인 만료', () => {
+  it('adds lockup release days 15 days and 1, 3, 6 months after listing when institutions locked up shares', () => {
+    const x = rec({ id: 'x', name: '확약사', dates: { listing: '2026-12-18' }, results: { lockupRatio: 0.32 } });
+    const ev = calendarEvents([x]).filter(e => e.kind === 'unlock');
+    expect(ev.map(e => [e.start, e.end, e.note])).toEqual([
+      ['2027-01-02', '2027-01-02', '15일'], ['2027-01-18', '2027-01-18', '1개월'],
+      ['2027-03-18', '2027-03-18', '3개월'], ['2027-06-18', '2027-06-18', '6개월'],
+    ]);
+  });
+  it('skips lockup release days when no institution committed', () => {
+    expect(calendarEvents([rec({ id: 'y', name: 'y', dates: { listing: '2026-12-18' }, results: { lockupRatio: 0 } })])
+      .filter(e => e.kind === 'unlock')).toEqual([]);
+  });
+  it('adds the approval expiry six months after approval for companies that have not filed', () => {
+    const w = rec({ id: 'w', name: '대기사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-02', reviewResult: '2026-07-10' } });
+    expect(calendarEvents([w])).toEqual([expect.objectContaining({ kind: 'expiry', start: '2027-01-10', end: '2027-01-10' })]);
+    const filed = rec({ id: 'f', name: 'f', reviewOutcome: 'approved', dates: { reviewResult: '2026-07-10', registrationFiled: '2026-09-01' } });
+    expect(calendarEvents([filed]).filter(e => e.kind === 'expiry')).toEqual([]);
+  });
+});

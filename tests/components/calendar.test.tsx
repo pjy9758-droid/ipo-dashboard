@@ -67,3 +67,14 @@ describe('휴대폰용 날짜별 목록', () => {
   });
 });
 
+
+describe('새 일정 구분', () => {
+  it('offers 확약 해제 and 승인 만료 filters and shows the lockup period in the list', () => {
+    const x = rec({ id: 'x', name: '확약사', dates: { listing: '2026-11-18' }, results: { lockupRatio: 0.3 } });
+    render(<CalendarBoard records={[x]} today="2026-12-10" />);
+    fireEvent.click(screen.getByRole('button', { name: '확약 해제' }));
+    const items = screen.getAllByTestId('cal-item').map(li => li.textContent);
+    expect(items).toEqual([expect.stringContaining('확약 해제 15일'), expect.stringContaining('확약 해제 1개월')]);
+    expect(screen.getByRole('button', { name: '승인 만료' })).toBeTruthy();
+  });
+});
