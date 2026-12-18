@@ -12,14 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw DART filings (빅웨이브 warrant check)
+      - name: Warrant wording in recent prospectuses (신주인수권 누락 점검)
         env:
           K: "${{ secrets.DART_API_KEY }}"
-          PROBE_RAW: "20260914000379 20260504000390"
-        run: |
-          mkdir -p out
-          python3 repo/.github/probe-docs.py
-          ls -la out out/docs
+        run: python3 repo/.github/probe-warrants.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
