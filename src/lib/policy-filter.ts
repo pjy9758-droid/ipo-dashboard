@@ -11,3 +11,9 @@ export function isPolicyNews(title: string): boolean {
 export function isIpoTopic(title: string): boolean {
   return POLICY_TOPIC.test(title) && !NOT_IPO.test(title);
 }
+/** 정책·규제 메뉴: 제도·규정이 바뀌거나 바뀔 예정인 기사만. 개별 회사 승인·소송·적발 사례·행사·통계 기사는 뺀다 */
+const RULE = /제도|규정|규칙|개정|개선|강화|완화|확대|축소|도입|시행|추진|개편|손본다|손질|가이드|기준|요건|규제|방안|정책|법안|입법|의무화|로드맵|폐지한다|바꾼다/;
+const CASE = /승인|미승인|소송|건\s*공개|적발|기념식|자료\s*받|정정요구|\d+%|점검|제재|과징금|검찰|고발/;
+export function isRegulationNews(title: string): boolean {
+  return isPolicyNews(title) && RULE.test(title) && !CASE.test(title);
+}
