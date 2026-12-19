@@ -70,6 +70,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .subH { font-size: 15px; font-weight: 700; margin: 28px 0 8px; } .subH small { font-weight: 500; color: var(--g500); font-size: 12.5px; margin-left: 6px; }
 .secNote { margin-top: 10px; font-size: 12.5px; color: var(--g500); }
 .scroll { overflow-x: auto; }
+.swipe { display: none; }
 /* 금액·분기 이름은 한 줄로 */
 .bars .amt, .cardVals span, .cardVals b, .pBtn b { white-space: nowrap; }
 .scope { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-radius: 8px; background: var(--g100); color: var(--g700); font-size: 13px; font-weight: 600; }
@@ -128,13 +129,22 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .perfT th:nth-child(n+4):nth-child(-n+6), .perfT td:nth-child(n+4):nth-child(-n+6), .perfT th:nth-child(9), .perfT td:nth-child(9) { display: none; }
   .hz, .perfT { display: table !important; width: 100%; }
 }
-/* 휴대폰 (경쟁력): 업종 전문성은 증권사·상장·주력 섹터만, 승인율은 결과·승인율·철회율만, 기간은 상장·청구→상장만 */
+/* 휴대폰 (경쟁력): 업종 전문성은 PC처럼 섹터 칸을 모두 두고 옆으로 밀어 본다 (증권사 칸 고정, 주력 섹터 칸만 뺌).
+   승인율은 결과·승인율·철회율만, 기간은 상장·청구→상장만 */
 @media (max-width: 640px) {
-  .fixed { table-layout: auto; min-width: 0; }
-  .fixed col[data-sector], .fixed th:nth-child(n+4), .fixed td:nth-child(n+4) { display: none; }
+  .fixed { table-layout: auto; width: max-content; min-width: 100%; font-size: 12.5px; }
+  .fixed col { width: auto !important; }
+  .fixed th:nth-child(3), .fixed td:nth-child(3) { display: none; }
+  .fixed th, .fixed td { padding: 8px 6px; white-space: nowrap; }
+  .fixed .secTh { white-space: normal !important; min-width: 52px; max-width: 64px; font-size: 11.5px; }
+  .fixed th:first-child, .fixed td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: inset -1px 0 0 var(--g200); }
+  /* 흐린 행: 고정 칸까지 투명하면 밑으로 밀린 칸이 비쳐 보이므로 고정 칸은 글자색으로만 흐리게 */
+  .fixed tr.few td:first-child { opacity: 1; color: var(--g400); }
+  .swipe { display: inline; }
   .rateT th:nth-child(n+3):nth-child(-n+5), .rateT td:nth-child(n+3):nth-child(-n+5) { display: none; }
   .durT th:nth-child(n+3):nth-child(-n+5), .durT td:nth-child(n+3):nth-child(-n+5) { display: none; }
-  .fixed, .rateT, .durT { display: table !important; width: 100%; }
+  .rateT, .durT { display: table !important; width: 100%; }
+  .fixed { display: table !important; }
 }
 /* 휴대폰: 수요예측·예비심사·섹터 표는 핵심 칸만 */
 @media (max-width: 640px) {
@@ -167,3 +177,4 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .pickRow td b { color: var(--g900); }
 .pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .pickRow td a:hover { text-decoration: underline; }
+

@@ -139,3 +139,13 @@ describe('경쟁력 subtitle', () => {
     expect(p.textContent).toBe('일반 상장 · 공동주관 딜은 각 증권사에 1건씩 · 12.19 기준');
   });
 });
+
+import { readFileSync } from 'node:fs';
+describe('섹터 표 on phones', () => {
+  const css = readFileSync('src/components/stats.module.css', 'utf-8');
+  it('keeps every sector column (scroll sideways) with the broker column pinned, hiding only 주력 섹터', () => {
+    expect(css).not.toMatch(/\.fixed th:nth-child\(n\+4\)/);
+    expect(css).toMatch(/\.fixed th:first-child, \.fixed td:first-child \{[^}]*position: sticky/);
+    expect(css).toMatch(/\.fixed th:nth-child\(3\), \.fixed td:nth-child\(3\) \{ display: none; \}/);
+  });
+});

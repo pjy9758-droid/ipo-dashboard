@@ -28,3 +28,12 @@ describe('page titles stay on one line', () => {
     });
   }
 });
+
+describe('page subtitles stay on one line', () => {
+  const SUBS = ['QueueBoard', 'ListingsBoard', 'StatsBoard', 'BrokerBoard', 'PolicyBoard', 'DealsBoard', 'HoldingsBoard', 'WeeklyBoard', 'DisclosureSearch', 'CompeteBoard'];
+  for (const b of SUBS) {
+    it(`${b}: the line under the title is a FitLine paragraph`, () => {
+      expect(readFileSync(`src/components/${b}.tsx`, 'utf-8')).toMatch(/<FitLine as="p"/);
+    });
+  }
+});

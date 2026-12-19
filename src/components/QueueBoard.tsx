@@ -19,7 +19,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>예비심사 대기 {rows.length}곳</FitLine>
-        <p>청구가 오래된 순 · 중간값보다 오래 기다리는 곳 {late}곳 · 기준 {asOf}</p>
+        <FitLine as="p" min={11}>{`오래 기다린 순 · 중간값보다 긴 곳 ${late}곳 · ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
         <p className={s.bench} data-testid="q-bench">최근 1년 승인까지 걸린 날 중간값: {q.benchmarks.map(b => `${b.key} ${b.median}일(${b.n}건)`).join(' · ') || '기준 없음'}</p>
       </header>
       <label className={s.check}><input type="checkbox" checked={spac} onChange={e => setSpac(e.target.checked)} />스팩 포함</label>

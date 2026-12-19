@@ -61,8 +61,8 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <button type="button" onClick={() => setStart(addDays(start, 7))} disabled={start >= addDays(thisWeek, 28)}>다음 주</button>
           <button type="button" className={s.print} onClick={() => window.print()}>인쇄</button>
         </div>
-        <p className={s.summary} data-testid="wk-summary">{parts.join(' · ')}</p>
-        <p className={s.asOf}>기준 {asOf} · 수요예측·청약은 그 주에 끝난 공모</p>
+        <p className={s.summary} data-testid="wk-summary">{parts.map((x, i) => <span key={x}>{i > 0 && ' · '}{x}</span>)}</p>
+        <FitLine as="p" className={s.asOf} min={10}>{`${asOf.slice(5).replace('-', '.')} 기준 · 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
         {start > thisWeek && <p className={s.planned} data-testid="wk-planned">앞으로의 주: 지금까지 잡힌 일정 기준 예정이며, 결과(경쟁률·수익률)는 아직 없음</p>}
       </header>
 

@@ -229,7 +229,7 @@ describe('스팩합병 포함', () => {
     render(<StatsBoard records={more} today={T} asOf={T} />);
     expect(within(screen.getAllByTestId('y-2026')[0]).getByText('3곳')).toBeTruthy();
     expect(screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent).toBe('2');
-    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩합병 상장은 포함');
+    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩합병 포함');
   });
 });
 

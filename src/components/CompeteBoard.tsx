@@ -61,7 +61,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
-          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시</p>
+          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시<span className={s.swipe}> · 옆으로 밀면 섹터 전체</span></p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.fixed}`}>
             {/* 섹터 칸은 모두 같은 너비 */}

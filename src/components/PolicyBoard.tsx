@@ -30,7 +30,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>제도 변화 {issues.length}건 · 시행 중 {live}건</FitLine>
-        <p className={s.sub}>금융위원회·금융감독원·한국거래소 발표를 쟁점 위주로 요약. 원문은 각 항목의 출처에서 확인</p>
+        <FitLine as="p" className={s.sub} min={11}>금융위·금감원·거래소 발표를 쟁점별로 요약 · 원문은 각 출처에서</FitLine>
       </header>
       <div className={s.filters} role="group" aria-label="영향 대상">
         <button type="button" className={target === null ? s.on : ''} onClick={() => setTarget(null)}>전체</button>
