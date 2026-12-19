@@ -51355,6 +51355,19 @@
    "latestDate": "2026-12-17"
   },
   {
+   "name": "온코닉테라퓨틱스",
+   "listing": "2024-12-19",
+   "firstDayClose": 4325,
+   "stockCode": "476060",
+   "adjOfferPrice": 3250,
+   "month1": 3688,
+   "month3": 3923,
+   "month6": 5825,
+   "year1": 18740,
+   "latest": 12970,
+   "latestDate": "2026-12-18"
+  },
+  {
    "name": "듀켐바이오",
    "listing": "2024-12-20",
    "firstDayClose": 9080,
@@ -51388,19 +51401,6 @@
    "month6": 7350,
    "year1": 7870,
    "latest": 5580,
-   "latestDate": "2026-12-18"
-  },
-  {
-   "name": "온코닉테라퓨틱스",
-   "listing": "2024-12-19",
-   "firstDayClose": 4325,
-   "stockCode": "476060",
-   "adjOfferPrice": 3250,
-   "month1": 3688,
-   "month3": 3923,
-   "month6": 5825,
-   "year1": 18740,
-   "latest": 12970,
    "latestDate": "2026-12-18"
   },
   {
@@ -142173,31 +142173,6 @@
     "unsubscribedBy": [],
     "lockupMin": 0,
     "lockupMax": 0
-   }
-  },
-  "20241205000262": {
-   "final": {
-    "obligation": [
-     {
-      "firm": "NH투자증권",
-      "shares": 46500,
-      "amountKrw": 604500000,
-      "lockup": {
-       "months": 3
-      }
-     }
-    ],
-    "conditional": [],
-    "investment": []
-   },
-   "v": 4,
-   "firstChecked": true,
-   "firstV": 2,
-   "issRceptNo": "20241213000339",
-   "iss": {
-    "obligationCancelled": false,
-    "conditionalCancelled": false,
-    "unsubscribedBy": []
    }
   },
   "20250117000291": {
