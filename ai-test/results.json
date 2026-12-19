@@ -1,0 +1,906 @@
+{
+  "model": "claude-opus-5-5",
+  "totalUsd": 2.5117,
+  "results": [
+    {
+      "id": "01013612-20260227",
+      "name": "피지티",
+      "rcept": "20261216000283",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 61079,
+      "brief": {
+        "summary": "피지티는 이차전지 전해질 LiPF6(육불화인산리튬), 화장품 보습·보존용 첨가제 HDO, 감열지 염료(ODB-2) 등을 만드는 정밀화학 소재 회사이다. LiPF6는 연속식 모듈화 공정을 적용한 군산 5,000톤 공장에서 2026년 2분기부터 양산·공급하고 있다.",
+        "summary_evidence": "이차전지 전해액 소재 및 첨단정밀화학 소재 제조",
+        "valuation_note": "솔브레인·후성·미원상사·한솔케미칼 4개사의 2026년 3분기 LTM 평균 PER 16.34배를 2028년 추정 당기순이익(24,407백만원)을 연 15%로 2년 할인한 값에 적용해 주당 평가가액 20,688원을 산출하였다. 여기에 27.49%~12.99% 할인율을 적용해 희망공모가 15,000원~18,000원을 정하였다.",
+        "valuation_evidence": "평균 PER 16.34배",
+        "risks": [
+          {
+            "title": "증설 잔여자금 별도 조달 필요",
+            "detail": "추가 5,000톤 LiPF6 증설에 필요한 자금 중 약 640억원은 공모 후 별도로 조달해야 한다. SI 투자 협의나 국고보조금 일정이 지연되면 증설과 매출 실현 시점이 늦어질 수 있다.",
+            "evidence": "잔여 증설자금 약 640억원 은 공모 이후 별도로 조달"
+          },
+          {
+            "title": "LiPF6 핵심 특허 대부분 심사 중",
+            "detail": "LiPF6 관련 특허 9건 중 등록이 완료된 것은 2건뿐이다. 나머지는 심사 중이며, 해외 국가별 특허 등록도 완료되지 않아 기술 진입장벽이 약해질 수 있다.",
+            "evidence": "나머지 7건은 2023년부터 2026년까지 출원되어"
+          },
+          {
+            "title": "LiPF6 양산 초기 수율·손익 부담",
+            "detail": "양산 첫해인 2026년은 수율이 약 50%이고 실질 생산량이 1,188톤에 그쳐 영업손실이 예상된다. 공모가 산정은 2028년 수율 80% 개선을 전제로 한다.",
+            "evidence": "생산수율 측면에서는 2026년 약 50%에서 2027년 65%"
+          }
+        ],
+        "themes": [
+          "2차전지"
+        ],
+        "theme_reason": "성장 사업이자 밸류에이션 기준연도의 매출 과반을 차지할 것으로 추정된 제품이 이차전지 전해질 LiPF6이다. 화장품 첨가제는 K-뷰티 고객사향 원료이므로 고객사 업종 기준으로는 테마를 고르지 않았다.",
+        "amendment": {
+          "changed": true,
+          "items": [
+            {
+              "field": "희망공모가",
+              "before": "18,000원 ~ 20,000원",
+              "after": "15,000원 ~ 18,000원"
+            },
+            {
+              "field": "모집총액(하단 기준)",
+              "before": "25,200,000,000원",
+              "after": "21,000,000,000원"
+            },
+            {
+              "field": "청약기일",
+              "before": "2026년 12월 17일 ~ 2026년 12월 18일",
+              "after": "2027년 01월 26일 ~ 2027년 01월 27일"
+            },
+            {
+              "field": "납입기일",
+              "before": "2026년 12월 22일",
+              "after": "2027년 01월 29일"
+            }
+          ],
+          "note": "공모주식수 1,400,000주는 유지된 채 희망공모가 밴드가 18,000~20,000원에서 15,000~18,000원으로 낮아졌고, 청약 일정은 2027년 1월로 연기되었다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 60462,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 60462,
+            "output_tokens": 2294,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2294,
+        "output_tokens_details": {
+          "thinking_tokens": 1012
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2877,
+      "stop": "end_turn"
+    },
+    {
+      "id": "00566418-20260703",
+      "name": "엠디에스코리아",
+      "rcept": "20261203000078",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 42776,
+      "brief": {
+        "summary": "엠디에스코리아는 1995년 창업한 냉장·간편식 제조 기반 식품기업으로, 저온살균 장기보관 샐러드(샐러드미인·쉐프엠), 전자레인지 간편식, 젤리(젤리블리), 소스·대체육 등을 생산한다. 모든 제품을 파주 자체 공장에서 생산해 대형마트·편의점·온라인·식자재 유통 채널에 공급하며, 매출 대부분이 내수이다.",
+        "summary_evidence": "냉장 및 간편식 제조 기반의 식품 제조기업입니다",
+        "valuation_note": "2026년 3분기말 LTM 당기순이익 7,092백만원에 비교기업(삼양식품·농심·삼진식품) 평균 PER 13.6배를 적용해 주당 평가가액 13,648원을 산출했다. 여기에 30.4%~15.7% 할인율을 적용해 희망공모가 9,500~11,500원을 정했다.",
+        "valuation_evidence": "최종 비교기업 - 총 3개사 삼양식품, 농심, 삼진식품",
+        "risks": [
+          {
+            "title": "샐러드류 매출 의존과 젤리류 매출 감소",
+            "detail": "2026년 3분기 누적 매출의 59.47%가 샐러드류에서 발생한다. 젤리류 매출은 2023년 20,934백만원에서 2025년 12,959백만원으로 줄었다.",
+            "evidence": "젤리류 10,083 12,959 16,730 20,934"
+          },
+          {
+            "title": "단일 지역 생산 집중",
+            "detail": "모든 제품을 파주시 자체 공장에서 생산한다. 해당 생산 거점에 차질이 생기면 전 제품군 공급에 영향을 줄 수 있다.",
+            "evidence": "모든 제품을 파주시 소재 자체 공장에서 직접 생산"
+          },
+          {
+            "title": "비교기업과의 사업구조 차이",
+            "detail": "비교기업 중 삼양식품·농심은 상온 장기유통과 수출 비중이 높은 면류 기업이다. 냉장 단기유통·내수 중심인 동사와 유통기한 관리, 해외 수요 노출도에서 차이가 있다.",
+            "evidence": "동사는 냉장 단기유통 및 내수 중심 기업입니다"
+          }
+        ],
+        "themes": [
+          "K-푸드"
+        ],
+        "theme_reason": "샐러드·간편식(HMR)·젤리 등 가공식품 제조가 주력 사업이므로 K-푸드에 해당한다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정표의 변경 사항은 수요예측 참가 수량단위(1,000주→100주) 하나뿐이다. 희망공모가, 공모주식 수, 비교회사, 배수 등 공모 조건은 바뀌지 않았다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 42043,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 42043,
+            "output_tokens": 1801,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1801,
+        "output_tokens_details": {
+          "thinking_tokens": 814
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2042,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01135039-20260730",
+      "name": "데스틴파워",
+      "rcept": "20261201000242",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 62003,
+      "brief": {
+        "summary": "데스틴파워는 2012년 설립된 전력변환장치 기업으로, 발전용 연료전지 인버터, ESS용 전력변환장치(PCS), 수전해 정류기 등을 설계·제조한다. 실제 매출은 두산퓨얼셀에 독점 공급하는 PAFC 발전시스템용 연료전지 인버터에 집중되어 있다.",
+        "summary_evidence": "발전용 연료전지 인버터, 에너지저장장치(ESS)용 전력변환장치(PCS)",
+        "valuation_note": "상대가치법(PER)을 적용했다. 2028년 추정 당기순이익의 현재가치 9,987백만원에 비교회사(코세스, 지투파워) 평균 PER 19.92배를 곱하고 주식수 14,659,425주로 나누어 주당 평가가액 13,568원을 산출했으며, 여기에 41.04%~18.93%의 할인율을 적용해 희망공모가 8,000원~11,000원을 정했다.",
+        "valuation_evidence": "최종적으로 코세스, 지투파워 총 2개사를 유사기업으로 선정",
+        "risks": [
+          {
+            "title": "두산퓨얼셀 의존 및 2028년 미계약 물량",
+            "detail": "매출이 두산퓨얼셀향 연료전지 인버터에 집중되어 있다. 2028년 미국 데이터센터향 추정 공급수량 395대 가운데 334대(84.6%)는 계약이 없는 물량이다. 이 물량의 추정 매출 약 48,430백만원은 2028년 전체 추정 매출의 49.2%에 해당하며, 두산퓨얼셀이 미국에서 추가 수주를 해야 실현된다.",
+            "evidence": "나머지 334대(84.6%)는 계약이 체결되지 않은 미계약분입니다"
+          },
+          {
+            "title": "ESS용 PCS 추정의 가정 의존",
+            "detail": "2028년 국내 ESS용 PCS 매출 7,750백만원은 거래처 A의 낙찰률 25%와 회사의 PCS 전량 공급을 전제로 한다. 그러나 거래처 A와는 공동개발 단계에 머물러 있고 양산 공급 실적이 없다. 중앙계약시장 프로젝트에 PCS를 공급한 실적도 없다.",
+            "evidence": "양산 제품의 공급 거래로 이어진 실적은 없습니다"
+          },
+          {
+            "title": "누적 결손금과 배당 불가",
+            "detail": "복합금융상품 평가손실이 누적되어 2026년 3분기말 연결 결손금이 62,253백만원이다. 평가손익을 빼도 2024년 이후 순손실이 이어졌다. 결손금이 해소될 때까지 상법상 배당을 할 수 없다.",
+            "evidence": "「상법」상 배당가능이익이 없어 배당을 실시할 수 없으므로"
+          }
+        ],
+        "themes": [
+          "수소·연료전지",
+          "전력기기"
+        ],
+        "theme_reason": "주력 매출이 발전용 연료전지 인버터이고, 이 제품은 전력변환장치(전력기기)이다. ESS용 PCS는 최근 매출 비중이 2~4%에 그쳐 테마에서 제외했다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "발췌된 정정표에서는 영업외손익·복합금융상품 평가손실 위험 서술에 평가손익 발생 사유를 보완한 내용만 전후 비교가 가능하다. 유사기업 선정과 판관비 추정근거 항목도 정정 대상으로 기재되어 있으나, 공모 조건의 정정 전 수치는 발췌문에서 확인할 수 없다. 정정 후 본문의 주당 평가가액은 13,568원, 할인율은 41.04%~18.93%로 기재되어 있다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 61435,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 61435,
+            "output_tokens": 2878,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2878,
+        "output_tokens_details": {
+          "thinking_tokens": 1539
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.3033,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01860700-20260529",
+      "name": "인터엑스",
+      "rcept": "20261118000136",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 59870,
+      "brief": {
+        "summary": "인터엑스는 2020년 설립된 제조 AI 기업이다. 자체 제조 AX 플랫폼을 기반으로 생산조건 최적화(Recipe.AI), 품질 예측(Quality.AI), 품질 검사(Inspection.AI) 등 AX 솔루션과 AI Kit 하드웨어를 공급하고, AX 컨설팅 용역을 제공한다.",
+        "summary_evidence": "산업 AX 및 자율제조 솔루션 공급",
+        "valuation_note": "상대가치법(PER)을 적용했다. 2029년 추정 당기순이익의 현재가치 12,153백만원에 비교회사(엠아이큐브솔루션·슈어소프트테크·와이즈넛) 평균 PER 18.99배를 곱해 주당 평가가액 15,648원을 산출했고, 여기에 할인율 36.09%~16.92%를 적용해 희망공모가 10,000~13,000원을 정했다.",
+        "valuation_evidence": "2029년 추정 당기순이익의 현재가치 12,153 백만원",
+        "risks": [
+          {
+            "title": "대형 매출채권 회수 지연",
+            "detail": "2026년 3분기 말 대손충당금 1,283백만원 중 89.6%가 국내기업A 단일 채권에서 발생했다. 최종 검수 기준에 대한 이견으로 잔여 1,150백만원의 회수가 지연되고 있어 전액 충당금을 설정했다.",
+            "evidence": "국내기업A 관련 충당금은 1,150백만원으로 전체의 89.6%"
+          },
+          {
+            "title": "지속 손실과 자본잠식 이력",
+            "detail": "2023년부터 영업손실과 순손실이 이어지고 있다. 2023~2024년 말 자본전액잠식, 2025년 말 부분잠식 상태였으며, 손실이 지속되면 관리종목 지정 사유에 해당할 수 있다.",
+            "evidence": "영업손실 8,280백만원 및 당기순손실 20,272백만원"
+          },
+          {
+            "title": "정부 과제·예산 의존",
+            "detail": "정부 지원과제 34건에서 총 33,042백만원을 지원받았거나 받고 있다. 성장이 정부의 산업 AI 정책과 예산 편성에 상당 부분 의존해 왔으며, 예산이 축소되거나 과제 공고가 지연되면 실적이 흔들린다.",
+            "evidence": "총 33,042백만원의 정부지원금"
+          }
+        ],
+        "themes": [
+          "AI 데이터·분석"
+        ],
+        "theme_reason": "주력 제품이 제조 공정·품질 데이터를 AI로 분석해 생산조건과 품질을 최적화하는 솔루션이다. 생성형 AI와 비전 검사는 일부 제품군에 해당해 주력으로 보지 않았다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정표에는 매출채권 위험 서술 보완과 추정근거 문구 정정만 있으며, 희망공모가·주식수·비교회사 등 공모 조건 변경은 없다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 60106,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 60106,
+            "output_tokens": 2139,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2139,
+        "output_tokens_details": {
+          "thinking_tokens": 1072
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2832,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01783687-20260727",
+      "name": "이노보테라퓨틱스",
+      "rcept": "20261109000160",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 60761,
+      "brief": {
+        "summary": "이노보테라퓨틱스는 자체 AI 기반 신약연구 플랫폼 DeepZema®를 활용해 면역·염증, 섬유증, 암 분야 합성신약 후보물질(궤양성대장염 INV-008·INV-101, 흉터 INV-001, 퇴행성관절염 INV-004 등)을 개발하고 기술이전으로 수익을 내는 회사이다. 2026년 5월 대웅제약에 INV-008을 기술이전했으며, 탈모완화 기능성화장품 모티풀도 판매한다.",
+        "summary_evidence": "2019년 3월 설립된 합성신약 개발 전문기업으로",
+        "valuation_note": "2029년 추정 당기순이익 51,499백만원을 연 30% 할인율로 3.5년 할인한 현재가치에 비교회사(유한양행, 한미약품)의 평균 PER 25.53배를 적용해 주당 평가가액 36,418원을 산출했다. 여기에 45.08%~34.10% 할인율을 적용해 희망공모가 20,000~24,000원을 제시했다.",
+        "valuation_evidence": "적용 PER(2개사 산술평균) 25.53배",
+        "risks": [
+          {
+            "title": "기술이전 계약의 조건부 수익 구조",
+            "detail": "대웅제약과의 INV-008 계약 총액 6,625억원 중 반환의무 없는 선급금은 65억원이고 나머지는 마일스톤 등 조건부 수익이다. 2027년에는 계약상 마일스톤이 없어 추정 매출액이 7억원 수준으로 줄어들 것으로 예상된다.",
+            "evidence": "반환의무 없는 선급금은 65억원(약 1%)"
+          },
+          {
+            "title": "공모가 산정의 전제가 된 후속 기술이전 미체결",
+            "detail": "공모가 산정에 쓰인 2029년 추정이익은 INV-101, INV-001, INV-002, INV-004 등의 신규 기술이전을 가정한다. 2029년 추정 매출액 중 기술이전 수익 비중은 약 98%이다. 현재 체결된 계약은 1건뿐이어서 기술이전이 지연되면 추정치가 실현되지 않을 수 있다.",
+            "evidence": "체결된 기술이전 계약은 INV-008 1건에 한정되므로"
+          },
+          {
+            "title": "핵심 플랫폼 DeepZema® 권리 미확보",
+            "detail": "DeepZema®의 저작재산권은 CTO 임동철 부사장(개인사업자 제마소프트)이 보유하고 있다. 회사는 이를 양수하기로 확약했으나 증권신고서 제출일 현재 양수도 절차가 끝나지 않았다.",
+            "evidence": "증권신고서 제출일 현재 양수도 절차가 완료되지 않아"
+          }
+        ],
+        "themes": [],
+        "theme_reason": "주력 사업은 궤양성대장염·흉터·관절염 등 합성 저분자 신약의 개발과 기술이전이다. 목록에 이에 맞는 테마가 없어 고르지 않았다. ADC 페이로드(INV-010)는 선도물질 단계의 일부 과제이고 화장품은 부수 사업이며, AI 플랫폼은 내부 연구 도구여서 제외했다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정은 투자위험 기재 보강(파이프라인 일정·시장자료 추가)과 2026년 3분기 재무제표 반영 등이다. 발췌문상 희망공모가, 주식 수, 비교회사, 배수 등 공모 조건의 변경은 확인되지 않는다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 60479,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 60479,
+            "output_tokens": 1941,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1941,
+        "output_tokens_details": {
+          "thinking_tokens": 666
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2807,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01077540-20260709",
+      "name": "씨아이에스케미칼",
+      "rcept": "20261216000154",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 57124,
+      "brief": {
+        "summary": "씨아이에스케미칼은 광양공장에서 배터리 제조·재활용 원료(블랙매스·블랙파우더·리튬 함유 수용액)로부터 리튬·니켈·코발트를 회수·정제해 재생 탄산리튬과 재생 MHP를 생산한다. 광주공장에서는 고순도 알루미나와 양극재 소재 가공 등 첨단 소재를 생산한다. 2026년 3분기 누적 매출은 리사이클 소재 45.91%, 첨단 소재 46.00%로 구성된다.",
+        "summary_evidence": "리사이클 소재와 첨단 소재로 제품군을 구분",
+        "valuation_note": "상대가치법(PER)을 적용했다. 2027·2028년 추정 당기순이익 현재가치 평균 10,925백만원에 나노신소재·신흥에스이씨·성우 3개사의 평균 PER 24.06배를 곱해 주당 평가가액 8,186원을 산출했다. 여기에 할인율 38.92%~26.70%를 적용해 희망공모가 5,000~6,000원을 정했다. 사이트에 저장된 값(PER 21.24배, 주당 9,651원, 밴드 5,400~6,800원)은 이 발췌문과 일치하지 않는다.",
+        "valuation_evidence": "나노신소재, 신흥에스이씨, 성우 총 3개사",
+        "risks": [
+          {
+            "title": "매출원가가 매출액을 상회",
+            "detail": "2026년 1~10월 누적 매출원가율은 111.6%이고 매출총손실은 약 20억원이다. 회사는 광주공장 공급물량 감소에 따른 고정비 부담과 초기 양산 수율·가동률을 원인으로 든다. 7월의 원가율 개선에는 재고평가 환입 효과가 포함되어 있다.",
+            "evidence": "누적 매출원가율은 111.6 %, 매출총손실은 약 20 억원"
+          },
+          {
+            "title": "재생 탄산리튬 증설·원료 조달 전제 사업계획",
+            "detail": "계획상 재생 탄산리튬 매출 비중은 2028년 약 74.3%까지 높아진다. 2028년 추정 판매량은 현재 CAPA 1,600톤을 넘어서므로 공모자금을 활용한 광양 2단계 증설과 원료 확보가 계획대로 이루어져야 한다.",
+            "evidence": "2028년 추정 판매량은 2,651.3톤으로 현재 생산능력을 초과하는 수준"
+          },
+          {
+            "title": "판매처 확대 시 고객 품질평가 필요",
+            "detail": "재생 탄산리튬은 2026년에 판매를 시작했다. 신규 거래처에 공급하려면 고객사별 품질 평가, 규격 충족, 가격·납품 조건 합의가 필요하다. 따라서 생산한 물량을 제한 없이 판매할 수 있는 구조가 아니다.",
+            "evidence": "신규 거래처에 대한 실제 공급에는 고객사별 품질 평가와 요구 규격 충족"
+          }
+        ],
+        "themes": [
+          "2차전지"
+        ],
+        "theme_reason": "주력 사업은 폐배터리·공정 스크랩에서 재생 탄산리튬과 MHP를 생산하는 것과 양극재 소재 가공이며, 모두 이차전지 소재 밸류체인에 속한다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정 전후 희망공모가(5,000~6,000원), 공모주식수(4,000,000주), 청약일정은 동일하다. 정정 내용은 10월 가결산 실적 추가, 대표이사 차입금 상환 완료 반영, 참고용 해외기업 PER의 분석기준일 갱신(2026.10.30→2026.12.15) 등 기재사항 보완이다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 56586,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 56586,
+            "output_tokens": 2497,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2497,
+        "output_tokens_details": {
+          "thinking_tokens": 1160
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2763,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01795859-20260710",
+      "name": "엔키화이트햇",
+      "rcept": "20261118000343",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 52646,
+      "brief": {
+        "summary": "엔키화이트햇은 공격자 관점의 오펜시브 보안 기술로 공격표면관리(ASM)와 서비스형 모의해킹(PTaaS)을 통합한 플랫폼 OFFen과 화이트해커 보안 서비스를 공급하는 정보보안 기업이다. 이 밖에 사이버 보안 교육·훈련 플랫폼 CAMP를 운영하며, 2026년 3분기 누적 매출의 54.92%가 OFFen에서 발생했다.",
+        "summary_evidence": "공격형(오펜시브) 보안 기술을 기반으로 사이버 위협 대응 솔루션을 개발",
+        "valuation_note": "국내 3개사와 해외 2개사 등 유사회사 5곳의 PER 24.86배를 2029년 추정 당기순이익의 현재가치에 적용해 주당 평가가액 21,661원을 산출했다. 여기에 할인율 39.98%~23.83%를 적용해 희망공모가 13,000원~16,500원을 정했다.",
+        "valuation_evidence": "유사기업 PER 24.86배",
+        "risks": [
+          {
+            "title": "안티드론 사업의 상용 실적 부재",
+            "detail": "안티드론 솔루션 SkyGuardian은 아직 연구개발 단계이며 추정 매출에도 반영되지 않았다. 국내외 경쟁사는 이미 납품·수주 실적이 있고, 하드웨어 제작은 한국전자통신연구원에 의존한다.",
+            "evidence": "SkyGuardian은 연구개발 단계에 있으며"
+          },
+          {
+            "title": "경험 없는 아웃바운드 영업 전략",
+            "detail": "지금까지 모든 계약을 인바운드 문의로 체결했다. 공모가 추정 매출은 아웃바운드 영업 개시에 따른 리드전환율 상승을 가정하지만, 성과가 나지 않으면 영업인력 고정비로 수익성이 떨어질 수 있다.",
+            "evidence": "아웃바운드 영업은 당사가 그동안 수행하지 않았던 영업 방식으로"
+          },
+          {
+            "title": "해외 플랫폼 기업의 국내 진출",
+            "detail": "자동화 플랫폼은 언어·현장 대응 제약이 적어 해외 경쟁사의 국내 진입이 쉬워진다. XBOW는 삼성SDS와 리셀러 파트너십을 맺었고, 이 경우 신규 고객 확보와 계약단가가 압박받을 수 있다.",
+            "evidence": "삼성SDS를 국내 우선 리셀러로 하는 파트너십 발표"
+          }
+        ],
+        "themes": [
+          "사이버 보안"
+        ],
+        "theme_reason": "주력 매출이 ASM·모의해킹 플랫폼 OFFen과 오펜시브 보안 서비스에서 발생한다. 안티드론은 연구개발 단계의 부수 사업이어서 방산 테마는 제외했다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정은 특허 설명 문구, 안티드론 경쟁 현황, 분기 검토 여부, 지급수수료 세부 내역, 아웃바운드 영업 위험 등 기재 보완이며, 발췌문상 희망공모가·주식 수·배수 등 공모 조건 변경은 확인되지 않는다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 51796,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 51796,
+            "output_tokens": 1791,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1791,
+        "output_tokens_details": {
+          "thinking_tokens": 629
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.243,
+      "stop": "end_turn"
+    },
+    {
+      "id": "00960234-20260731",
+      "name": "영광와이케이엠씨",
+      "rcept": "20261030000616",
+      "sections": [
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 18315,
+      "brief": {
+        "summary": "반도체 및 디스플레이 제조장비용 핵심부품(챔버, 리드, 쉐도우 프레임 등)에 대한 정밀가공, 플라즈마 아노다이징 등 특수표면처리, 초고진공 정밀세정을 일괄 수행하는 회사이다. 2026년 반기 매출 비중은 반도체 제품 63.41%, 디스플레이 제품 24.09%, 표면처리 9.36%이다.",
+        "summary_evidence": "반도체 제품 63.41%, 디스플레이 제품 24.09%",
+        "valuation_note": "2026년 반기말 기준 LTM 조정 당기순이익 9,974백만원(외화환산 손익·유형자산손상차손환입 차감)에 한솔아이원스·원익QnC·코미코·하나머티리얼즈 4개사의 평균 PER 22.91배를 적용해 주당 평가가액 15,254원을 산출했다. 여기에 27.89%~38.38% 할인율을 적용해 희망공모가 9,400원~11,000원을 제시했다.",
+        "valuation_evidence": "유사기업 PER 22.91배",
+        "risks": [
+          {
+            "title": "다품종 소량생산에 따른 가격 변동",
+            "detail": "제품이 다품종 소량생산이어서 거래별로 가격을 따로 협상한다. 이 때문에 제품에 따라 연도별 단가 변동 폭이 크게 나타난다.",
+            "evidence": "거래별로 개별 가격 협상이 이루어지므로"
+          },
+          {
+            "title": "디스플레이 쉐도우 프레임 매출 축소",
+            "detail": "SHADOW FRAME(디스플레이) 매출 비중이 2023년 11.7%에서 2026년 반기 1.7%로 낮아졌다. 반도체 CHAMBER 등 일부 품목에 매출이 집중되어 있다.",
+            "evidence": "SHADOW FRAME(디스플레이) 667,106 1.7%"
+          },
+          {
+            "title": "비교기업과의 사업 구조 차이",
+            "detail": "비교기업은 쿼츠·세라믹·실리콘 등 소재와 소모성 부품 비중이 동사의 알루미늄 금속 구조부품·표면처리 사업과 다르다. 그런데도 같은 시장평가 배수를 적용했다는 한계가 있다.",
+            "evidence": "동일하게 적용하는 한계도 수반합니다"
+          }
+        ],
+        "themes": [
+          "반도체 소재·부품"
+        ],
+        "theme_reason": "주력 사업이 반도체 장비용 챔버·리드 등 핵심부품의 정밀가공·표면처리·세정이며, 매출의 63%가 반도체 제품에서 나온다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "최초 신고서로 정정표가 없다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 19765,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 19765,
+            "output_tokens": 1881,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1881,
+        "output_tokens_details": {
+          "thinking_tokens": 910
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.1167,
+      "stop": "end_turn"
+    },
+    {
+      "id": "01950720-20260723",
+      "name": "제논",
+      "rcept": "20261113001531",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 53778,
+      "brief": {
+        "summary": "제논은 기업·기관(B2B) 고객에게 생성형 AI 통합 플랫폼 'GenOS'를 자체 개발해 공급하는 기업이다. GenOS 라이선스 판매(제품매출), AI 에이전트 구현과 유지보수(용역매출), GPU 서버 공급(상품매출), AI 교육(기타매출)으로 매출을 올린다. 2026년 3분기 누적 기준 매출의 66.60%가 용역매출이다.",
+        "summary_evidence": "기업용 생성형 AI 플랫폼 전문 기업입니다",
+        "valuation_note": "상대가치법(PER)을 적용했다. 2026년 2분기 LTM 조정 당기순이익 4,995백만원에 와이즈넛, 비아이매트릭스, Brains Technology 3개사의 평균 PER 40.96배를 곱하고 적용주식수 14,799,500주로 나눠 주당 평가가액 13,823원을 산출했다. 여기에 할인율 29.83%~11.74%를 적용해 희망공모가 9,700~12,200원을 정했다. 사이트 파싱값(주당 평가가액 14,244원, 할인율 14.35~31.9%)은 이 발췌문의 수치와 다르다.",
+        "valuation_evidence": "② 비교기업PER 40.96배",
+        "risks": [
+          {
+            "title": "용역 중심 매출 구조",
+            "detail": "2026년 3분기 누적 매출의 66.60%가 고객사별 AI 컨설팅·구축·유지보수 용역이다. 회사는 표준화된 단일 가격 체계로 운영하기 어렵다고 밝히고 있다.",
+            "evidence": "용역매출 AI 컨설팅 등 13,177,502 66.60%"
+          },
+          {
+            "title": "대형 SI·빅테크와의 경쟁 심화",
+            "detail": "삼성SDS, LG CNS 등 대형 SI 사업자가 자체 LLM 플랫폼으로 외부 고객 확보에 나서거나, 글로벌 빅테크가 폐쇄망용 솔루션으로 국내 시장에 직접 들어오면 경쟁이 심해질 수 있다.",
+            "evidence": "국내 대형 SI 사업자의 사업 확장 가능성"
+          },
+          {
+            "title": "과거 자본잠식 이력",
+            "detail": "자기자본은 2024년말 -2,311백만원, 2025년말 -1,220백만원으로 자본잠식 상태였다. 2026년 반기말에 11,369백만원으로 전환되었다.",
+            "evidence": "자기자본 227 (-)2,311 (-)1,220 11,369"
+          }
+        ],
+        "themes": [
+          "생성형 AI·LLM"
+        ],
+        "theme_reason": "주력 사업이 LLM 기반 기업용 생성형 AI 플랫폼(GenOS)과 AI 에이전트(OneAgent)의 공급·구축이다.",
+        "amendment": {
+          "changed": true,
+          "items": [
+            {
+              "field": "수요예측 일정",
+              "before": "2026년 11월 16일 ~ 11월 20일",
+              "after": "2026년 12월 03일 ~ 12월 09일"
+            },
+            {
+              "field": "공모가액 확정공고",
+              "before": "2026년 11월 23일",
+              "after": "2026년 12월 11일"
+            },
+            {
+              "field": "청약기일",
+              "before": "2026년 11월 24일 ~ 11월 25일",
+              "after": "2026년 12월 14일 ~ 12월 15일"
+            },
+            {
+              "field": "납입기일·배정공고일",
+              "before": "2026년 11월 27일",
+              "after": "2026년 12월 17일"
+            }
+          ],
+          "note": "3분기 검토보고서 반영에 따라 수요예측·청약·납입 일정이 약 3주 연기되었고, 희망공모가와 공모주식수(2,200,000주)는 정정표상 변동이 없다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          true,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 55003,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 55003,
+            "output_tokens": 2091,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 2091,
+        "output_tokens_details": {
+          "thinking_tokens": 784
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2618,
+      "stop": "end_turn"
+    },
+    {
+      "id": "00784184-20260806",
+      "name": "동원파츠",
+      "rcept": "20261023000331",
+      "sections": [
+        "amendment",
+        "business",
+        "risk",
+        "valuation"
+      ],
+      "chars": 56273,
+      "brief": {
+        "summary": "동원파츠는 반도체 전공정(식각·증착·세정·이온주입) 장비에 들어가는 샤워헤드, 챔버부품, 히터, 스핀척, 조립품 등 정밀부품을 고객 도면에 맞춰 주문 제작하는 B2B 부품 제조사이다. 주요 고객은 LAM Research, 세메스, AXCELIS 등 국내외 반도체 장비사이다.",
+        "summary_evidence": "반도체 장비에 적용되는 고부가가치 정밀부품 및 모듈(Assembly)",
+        "valuation_note": "상대가치법 중 PER를 적용했다. 2026년 상반기 기준 LTM 당기순이익 13,346백만원에 비교회사(티씨케이, 하나머티리얼즈, 한솔아이원스) 평균 PER 22.91배를 곱해 주당 평가가액 32,783원을 산출했고, 여기에 29.84%~19.17%를 할인해 희망공모가 23,000~26,500원을 정했다.",
+        "valuation_evidence": "비교회사 PER 배 22.91",
+        "risks": [
+          {
+            "title": "소수 장비사에 대한 매출 집중",
+            "detail": "2026년 반기 매출에서 LAM Research가 45.9%, 세메스가 33.4%를 차지한다. 두 고객사의 발주 축소나 공급사 변경이 실적에 직접 영향을 줄 수 있다.",
+            "evidence": "LAM Research 29,060 45.90%"
+          },
+          {
+            "title": "원재료 매입처 집중 및 특수관계인 거래",
+            "detail": "주원재료인 알루미늄을 ㈜한국비철과 특수관계인 아셀머티리얼즈 두 곳에서 주로 매입하며, 2026년 상반기 이 두 곳의 매입 비중이 약 78%이다. 알루미늄 가격 상승은 2024년 원가율 상승의 원인이 되기도 했다.",
+            "evidence": "두개의 매입처로부터의 매입금액 비중은 약 78% 수준"
+          },
+          {
+            "title": "환율 효과와 회계성 손실에 따른 이익 변동",
+            "detail": "2026년 상반기 수익성 개선에는 달러 환율 상승 효과가 반영되어 있다. 2024년에는 K-IFRS 전환 과정에서 파생상품부채평가손실 등을 인식해 약 56억원의 순손실을 냈다.",
+            "evidence": "달러 환율 상승에 따른 달러 기반의 수출 매출 상승 효과"
+          }
+        ],
+        "themes": [
+          "반도체 소재·부품"
+        ],
+        "theme_reason": "주력 사업이 반도체 전공정 장비에 들어가는 샤워헤드·챔버부품 등 소모성 정밀부품의 제조이므로 반도체 소재·부품에 해당한다. 장비 완제품을 만드는 회사는 아니다.",
+        "amendment": {
+          "changed": false,
+          "items": [],
+          "note": "정정은 원재료 매입처 비중, 상반기 실적 분석, 특수관계자·차입금 위험 등 투자위험 기재사항을 추가·보완한 것이며, 공모가·주식 수·일정·비교회사·배수 등 공모 조건 변경은 확인되지 않는다."
+        }
+      },
+      "check": {
+        "summary": true,
+        "valuation": true,
+        "risks": [
+          false,
+          true,
+          true
+        ]
+      },
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input_tokens": 54851,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "iterations": [
+          {
+            "input_tokens": 54851,
+            "output_tokens": 1767,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message",
+            "model": null
+          }
+        ],
+        "output_tokens": 1767,
+        "output_tokens_details": {
+          "thinking_tokens": 638
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "costUsd": 0.2547,
+      "stop": "end_turn"
+    }
+  ]
+}
