@@ -131,7 +131,9 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
               const tr = trackLabel(r);
               return (
                 <tr key={r.id}>
-                  <td className={s.name}><Link href={`/company/${r.id}/`}><span data-testid="deal-name">{r.name}</span></Link> <MarketTag market={r.market} />{tr && <small className={d.tr}>{tr}</small>}</td>
+                  <td className={s.name}><Link href={`/company/${r.id}/`}><span data-testid="deal-name">{r.name}</span></Link>
+                    <span className={d.meta} data-testid="deal-meta"><MarketTag market={r.market} />{leadBrokers(r).length > 0 && <span className={d.uw} data-testid="deal-uw">{leadBrokers(r).join('·')}</span>}</span>
+                    {tr && <small className={d.tr}>{tr}</small>}</td>
                   <td>{r.dates.listing}</td>
                   <td className={d.biz} data-testid="deal-biz">
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}

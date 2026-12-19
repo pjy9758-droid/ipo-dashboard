@@ -61,6 +61,17 @@ describe('유사 딜', () => {
   });
 });
 
+describe('회사 칸: 시장은 아랫줄, 대표주관 표시', () => {
+  it('shows the market on its own line under the name, with the lead brokers', () => {
+    render(<DealsBoard records={rs} today={T} asOf={T} />);
+    const cell = screen.getAllByTestId('deal-name')[0].closest('td')!;
+    const meta = within(cell).getByTestId('deal-meta');
+    expect(meta.textContent).toMatch(/코스(닥|피)/);
+    expect(within(meta).getByTestId('deal-uw').textContent!.length).toBeGreaterThan(0);
+    expect(screen.getAllByTestId('deal-name')[0].closest('a')!.contains(meta)).toBe(false);
+  });
+});
+
 describe('nav', () => {
   it('has a 유사 딜 link', () => {
     render(<SiteNav current="deals" />);

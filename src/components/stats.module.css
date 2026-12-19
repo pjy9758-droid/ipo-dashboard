@@ -135,6 +135,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .fixed th, .fixed td { padding: 8px 6px; white-space: nowrap; }
   .fixed .secTh { white-space: normal !important; min-width: 52px; max-width: 64px; font-size: 11.5px; }
   .fixed th:first-child, .fixed td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: inset -1px 0 0 var(--g200); }
+  .fixed tr.allRow td:first-child { background: var(--g50); }
   .swipe { display: inline; }
   .rateT th:nth-child(n+3):nth-child(-n+5), .rateT td:nth-child(n+3):nth-child(-n+5) { display: none; }
   .durT th:nth-child(n+3):nth-child(-n+5), .durT td:nth-child(n+3):nth-child(-n+5) { display: none; }

@@ -50,6 +50,14 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     expect(cell.getAttribute('data-share')).toBe('1');
     expect(within(tb).queryByTestId('rank-chip')).toBeNull();
   });
+  it('a 전체 row on top sums each column over all brokers', () => {
+    const tb = open();
+    const top = within(tb).getAllByRole('row')[1];
+    const cells = [...top.querySelectorAll('td')].map(c => c.textContent);
+    expect(cells.slice(0, 3)).toEqual(['전체', '3', '로봇']);
+    expect(cells[3]).toContain('2');          // 로봇 2곳 / 3곳
+    expect(cells[3]).toContain('67%');
+  });
   it('picking a group shows its themes as columns', () => {
     const tb = open();
     fireEvent.click(within(tb).getByRole('button', { name: '반도체' }));

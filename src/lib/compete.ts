@@ -30,7 +30,8 @@ export function sectorExpertise(records: IpoRecord[], codes: Record<string, stri
     const top = Object.entries(cells).filter(([s]) => s !== '기타').sort((a, b) => b[1] - a[1] || sectors.indexOf(a[0]) - sectors.indexOf(b[0]))[0]?.[0];
     return { broker, total: xs.length, cells, top };
   });
-  return { sectors, rows };
+  const totalCells = Object.fromEntries(sectors.map(x => [x, totals.get(x)!]));
+  return { sectors, rows, totals: { total: rs.length, cells: totalCells } };
 }
 
 /** 테마별 딜 수와 대표주관 순위. 한 회사가 여러 테마에 들어갈 수 있다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
@@ -62,7 +63,7 @@ export function themeMatrix(records: IpoRecord[], themes: Record<string, string[
     const top = Object.entries(cells).sort((a, b) => b[1].length - a[1].length || cols.indexOf(a[0]) - cols.indexOf(b[0]))[0]?.[0];
     return { broker, total: ys.length, cells, top };
   });
-  return { cols, rows, covered: covered.length, listed: rs.length };
+  return { cols, rows, totals: { total: xs.length, cells: Object.fromEntries(cols.map(c => [c, totals.get(c)!])) }, covered: covered.length, listed: rs.length };
 }
 
 export const SIZE_BANDS = [
