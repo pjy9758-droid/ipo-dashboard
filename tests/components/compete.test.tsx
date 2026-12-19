@@ -37,13 +37,13 @@ describe('업종 전문성 테마 보기', () => {
   it('switches from sectors to themes and filters by theme group', () => {
     const rs = [rec({ id: 'a', name: 'a', dates: { listing: '2025-01-10' }, offer: { underwriters: ['유진투자증권'] } }),
       rec({ id: 'b', name: 'b', dates: { listing: '2025-02-10' }, offer: { underwriters: ['NH투자증권'] } })];
-    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['로봇'], b: ['HBM·첨단 패키징'] }} today="2026-12-18" asOf="2026-12-18" />);
+    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['로봇'], b: ['후공정·패키징'] }} today="2026-12-18" asOf="2026-12-18" />);
     fireEvent.click(screen.getByRole('button', { name: '테마별' }));
     const tb = screen.getByTestId('themes');
     expect(within(tb).getAllByRole('cell', { name: '로봇' })[0]).toBeTruthy();
-    expect(within(tb).getByText('HBM·첨단 패키징')).toBeTruthy();
+    expect(within(tb).getByText('후공정·패키징')).toBeTruthy();
     fireEvent.click(within(tb).getByRole('button', { name: '로봇' }));
-    expect(within(tb).queryByText('HBM·첨단 패키징')).toBeNull();
+    expect(within(tb).queryByText('후공정·패키징')).toBeNull();
     expect(within(tb).getAllByRole('cell', { name: '로봇' })[0].closest('tr')!.textContent).toContain('유진');
     // 유진만 따로 보는 칸은 없다
     expect(within(tb).queryByRole('columnheader', { name: '유진' })).toBeNull();

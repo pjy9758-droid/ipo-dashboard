@@ -29,7 +29,7 @@ describe('theme rules', () => {
 
   it('mentions only deep in the text do not count, however many', () => {
     const body = '서문 '.repeat(800) + 'HBM 장비, HBM 공정, HBM 고객, HBM 매출';
-    expect(themesOf(keywordHits(body, body.slice(0, 300)), '당사는 장비를 만듭니다.')).not.toContain('HBM·첨단 패키징');
+    expect(themesOf(keywordHits(body, body.slice(0, 300)), '당사는 장비를 만듭니다.')).not.toContain('후공정·패키징');
   });
 
   it('a passing mention deep in the text is not enough', () => {
@@ -73,5 +73,26 @@ describe('theme rules', () => {
 describe('로봇 group', () => {
   it('holds a single theme 로봇 (산업 자동화 merged in)', () => {
     expect(THEME_GROUPS.find(g => g.group === '로봇')!.themes.map(t => t.name)).toEqual(['로봇']);
+  });
+});
+
+describe('merged themes', () => {
+  const names = THEME_GROUPS.flatMap(g => g.themes.map(t => t.name));
+  it('small or overlapping themes are merged', () => {
+    for (const gone of ['2차전지 소재', '2차전지 장비·부품', '전고체·차세대 전지', 'HBM·첨단 패키징', '반도체 테스트·후공정', '반도체 유통', '우주·위성', '드론·UAM', '의료 AI', '디지털 헬스', '양자 기술'])
+      expect(names).not.toContain(gone);
+    for (const kept of ['2차전지', '후공정·패키징', '반도체 소재·부품', '우주·항공', '디지털 헬스·의료 AI']) expect(names).toContain(kept);
+  });
+  it('old keywords land in the merged theme', () => {
+    const one = (k: string) => { const b = `당사는 ${k} 사업을 합니다.`; return themesOf(keywordHits(b, b), b); };
+    expect(one('전고체')).toEqual(['2차전지']);
+    expect(one('양극재')).toEqual(['2차전지']);
+    expect(one('프로브카드')).toEqual(['후공정·패키징']);
+    expect(one('HBM')).toEqual(['후공정·패키징']);
+    expect(one('반도체 유통')).toContain('반도체 소재·부품');
+    expect(one('드론')).toEqual(['우주·항공']);
+    expect(one('발사체')).toEqual(['우주·항공']);
+    expect(one('디지털 치료제')).toEqual(['디지털 헬스·의료 AI']);
+    expect(one('의료 AI')).toEqual(['디지털 헬스·의료 AI']);
   });
 });

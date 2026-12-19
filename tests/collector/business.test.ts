@@ -20,7 +20,7 @@ describe('businessText from a prospectus', () => {
     expect(themes('nuen')).toEqual(expect.arrayContaining(['AI 데이터·분석']));
     expect(themes('dalba')).toEqual(expect.arrayContaining(['K-뷰티']));
     expect(themes('anterogen')).toEqual(expect.arrayContaining(['세포·유전자 치료']));
-    expect(themes('mirae')).not.toContain('2차전지 소재');
+    expect(themes('mirae')).not.toContain('2차전지');
   });
 });
 
