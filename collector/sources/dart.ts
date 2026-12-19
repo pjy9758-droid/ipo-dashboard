@@ -208,6 +208,8 @@ export interface DartCompanyFilings {
   prospectus?: DartListRow;
   /** 같은 공모의 마지막 정정 신고서 제출일 (KIND는 정정일을 신고서 제출일로 적기도 한다) */
   lastFiled?: string;
+  /** 같은 공모의 마지막 [기재정정] 신고서 (밴드 인하·일정 연기가 여기 실린다) */
+  amended?: DartListRow;
 }
 
 const CYCLE_DAYS = 365;   // 최초 신고서 후 이 기간 안의 정정·확정·실적보고서만 같은 공모로 본다
@@ -233,7 +235,7 @@ export function groupDartFilings(rows: DartListRow[],
       current.set(r.corpCode, g); cycles.push(g);
     } else if (!g || !inCycle) continue;
     else if (n.startsWith('[발행조건확정]')) g.final = r;
-    else if (/^\[(기재|첨부)정정\]증권신고서/.test(n)) g.lastFiled = r.filed;
+    else if (/^\[(기재|첨부)정정\]증권신고서/.test(n)) { g.lastFiled = r.filed; if (n.startsWith('[기재정정]')) g.amended = r; }
     else if (n.endsWith('증권발행실적보고서')) g.issuance = r;
     else if (n.endsWith('투자설명서')) g.prospectus = r;
     else if (n.startsWith('철회신고서')) g.withdrawn = true;
@@ -291,6 +293,11 @@ export function finalTerms(g: DartCompanyFilings): DartListRow | undefined {
   return p && g.initial && p.filed > g.initial.filed && !p.reportName.includes('예비') ? p : undefined;
 }
 
+/** 희망공모가·밸류에이션을 읽을 문서: 확정 문서 → 마지막 기재정정 신고서 → 최초 신고서 */
+export function termsDocument(g: DartCompanyFilings): DartListRow | undefined {
+  return finalTerms(g) ?? g.amended ?? g.initial;
+}
+
 export async function fetchDartList(from: string, to: string, key: string): Promise<DartListRow[]> {
   const out: DartListRow[] = [];
   for (let s = from; s <= to; s = addDays(s, 90)) {
@@ -338,7 +345,7 @@ export async function fetchDartData(from: string, to: string, key: string,
   for (const g of groups) {
     if (!g.initial) continue;
     const fin = finalTerms(g);
-    const bandRceptNo = (fin ?? g.initial).rceptNo;
+    const bandRceptNo = termsDocument(g)!.rceptNo;
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
     const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing && o.v === DETAIL_V);
     if (cached) {
@@ -363,7 +370,7 @@ export async function fetchDartData(from: string, to: string, key: string,
         `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
       // 2016~2020년 초 발행조건확정 문서는 DART에 파일이 없다(014). 그때는 같은 날 이후 낸 투자설명서를 읽는다
-      const bandFiled = (fin ?? g.initial).filed;
+      const bandFiled = termsDocument(g)!.filed;
       const rawDoc = await fetchDocument(bandRceptNo, key)
         ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
       const bandDoc = rawDoc && correctedBody(rawDoc);

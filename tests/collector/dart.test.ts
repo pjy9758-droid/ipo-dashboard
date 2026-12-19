@@ -264,3 +264,24 @@ describe('일정 연기 (정정표의 정정 전 일정이 더 이름)', () => {
     expect(parsePostponement(sameDates)).toBeUndefined();
   });
 });
+
+import { termsDocument } from '../../collector/sources/dart';
+describe('termsDocument (밴드·밸류를 읽을 문서)', () => {
+  const row = (rceptNo: string, reportName: string) =>
+    ({ corpCode: '1', name: '가나다', rceptNo, reportName, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}`, corpCls: 'E' });
+  it('reads the latest amended filing before the final terms are filed', () => {
+    const [g] = groupDartFilings([row('20261019000343', '증권신고서(지분증권)'),
+      row('20261111000341', '[기재정정]증권신고서(지분증권)'), row('20261216000154', '[기재정정]증권신고서(지분증권)'),
+      row('20261217000001', '[첨부정정]증권신고서(지분증권)')]);
+    expect(termsDocument(g)!.rceptNo).toBe('20261216000154');
+  });
+  it('reads the final terms once they are filed', () => {
+    const [g] = groupDartFilings([row('20261007000505', '증권신고서(지분증권)'),
+      row('20261120000001', '[기재정정]증권신고서(지분증권)'), row('20261211000401', '[발행조건확정]증권신고서(지분증권)')]);
+    expect(termsDocument(g)!.rceptNo).toBe('20261211000401');
+  });
+  it('reads the first filing when nothing was amended', () => {
+    const [g] = groupDartFilings([row('20261008000649', '증권신고서(지분증권)')]);
+    expect(termsDocument(g)!.rceptNo).toBe('20261008000649');
+  });
+});
