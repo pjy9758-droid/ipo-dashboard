@@ -257,14 +257,14 @@ describe('섹터별 통계', () => {
 
 describe('테마별 상장', () => {
   it('switches the sector table to themes and narrows by theme group', () => {
-    render(<StatsBoard records={rs} today={T} asOf={T} industry={{}} themes={{ a: ['휴머노이드'], b: ['ADC·항체'] }} />);
+    render(<StatsBoard records={rs} today={T} asOf={T} industry={{}} themes={{ a: ['로봇'], b: ['ADC·항체'] }} />);
     const sec = screen.getByTestId('sectors');
     fireEvent.click(within(sec).getByRole('button', { name: '테마별' }));
     expect(within(sec).getByRole('heading', { level: 2 }).textContent).toContain('테마별 상장');
     const names = () => within(sec).getAllByTestId('sector-row').map(r => r.querySelector('b')!.textContent);
-    expect(names()).toEqual(expect.arrayContaining(['휴머노이드', 'ADC·항체']));
+    expect(names()).toEqual(expect.arrayContaining(['로봇', 'ADC·항체']));
     fireEvent.click(within(sec).getByRole('button', { name: '로봇' }));
-    expect(names()).toEqual(['휴머노이드']);
+    expect(names()).toEqual(['로봇']);
     fireEvent.click(within(sec).getByRole('button', { name: '섹터별' }));
     expect(within(sec).getByRole('heading', { level: 2 }).textContent).toContain('섹터별 상장');
   });

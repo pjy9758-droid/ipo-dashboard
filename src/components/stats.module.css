@@ -151,6 +151,19 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .thT th, .thT td { padding: 10px 4px; white-space: normal; word-break: keep-all; }
   .thT th:nth-child(2), .thT td:nth-child(2) { display: none; }
   .thT td.rankCell { display: table-cell; font-size: 12.5px; }
-  .thT td.rankCell span:nth-child(n+4) { display: none; }
-  .thT td.rankCell span:nth-child(-n+2)::after { content: ' · '; color: var(--g400); }
+  .thT td.rankCell .rankChip:nth-child(n+4) { display: none; }
+  .thT td.rankCell { gap: 4px; }
+  .thT .rankChip { font-size: 12px; padding: 2px 6px; margin: 1px 3px 1px 0; }
 }
+
+/* 테마별 대표주관 순위 칩: 1위 진하게 → 3위 옅게, 4·5위는 글자만 */
+.rankChip { border: 0; font: inherit; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 2px 8px; cursor: pointer; white-space: nowrap; background: transparent; color: var(--g600); font-variant-numeric: tabular-nums; }
+.rankChip[data-rank="1"] { background: var(--accent); color: #fff; }
+.rankChip[data-rank="2"] { background: #f3c6cc; color: #8a1c2b; }
+.rankChip[data-rank="3"] { background: var(--accent-weak); color: var(--accent); }
+.rankChip[aria-expanded="true"] { outline: 2px solid var(--g900); outline-offset: 1px; }
+.rankChip:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
+.pickRow td { background: var(--g50); font-size: 13px; color: var(--g600); line-height: 1.8; }
+.pickRow td b { color: var(--g900); }
+.pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pickRow td a:hover { text-decoration: underline; }

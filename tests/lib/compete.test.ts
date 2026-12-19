@@ -65,15 +65,15 @@ describe('themeExpertise', () => {
   it('per theme: deal count and lead brokers by deals; a company can sit in two themes', () => {
     const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권', '유진투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10'),
       L('old', ['삼성증권'], '2019-01-10'), L('none', ['KB증권'], '2025-04-10')];
-    const themes = { a: ['협동로봇'], b: ['협동로봇', 'AI 반도체'], c: ['AI 반도체'], old: ['협동로봇'] };
+    const themes = { a: ['로봇'], b: ['로봇', 'AI 반도체'], c: ['AI 반도체'], old: ['로봇'] };
     const t = themeExpertise(rs, themes, R);
     expect(t.covered).toBe(3);            // 테마를 확인한 상장 (none은 수집 전)
     expect(t.listed).toBe(4);
-    const robot = t.rows.find(r => r.theme === '협동로봇')!;
+    const robot = t.rows.find(r => r.theme === '로봇')!;
     expect(robot.group).toBe('로봇');
     expect(robot.deals).toBe(2);
-    expect(robot.ranks).toEqual([{ broker: 'NH', n: 2 }, { broker: '유진', n: 1 }]);
-    expect(t.rows.map(r => r.theme)).toEqual(['AI 반도체', '협동로봇']);   // 딜 많은 순, 같으면 테마 목록 순서
+    expect(robot.ranks).toMatchObject([{ broker: 'NH', n: 2 }, { broker: '유진', n: 1 }]);
+    expect(t.rows.map(r => r.theme)).toEqual(['AI 반도체', '로봇']);   // 딜 많은 순, 같으면 테마 목록 순서
   });
 });
 

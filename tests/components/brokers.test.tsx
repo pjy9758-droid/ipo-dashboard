@@ -45,14 +45,14 @@ describe('BrokerBoard', () => {
     expect(within(row).getAllByTestId('rate')[0].textContent).toBe('50%');
     expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)
   });
-  it('headline rank follows both picked years', () => {
+  it('headline is short: only the right-hand (later) year, so it fits one line on a phone', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     const h = () => screen.getByRole('heading', { level: 1 }).textContent ?? '';
-    expect(h()).toContain('25년');
-    expect(h()).toContain('26년');
-    fireEvent.change(screen.getByLabelText('비교 연도 1'), { target: { value: '2019' } });
-    expect(h()).toContain('19년');
+    expect(h()).toContain('26년 승인');
     expect(h()).not.toContain('25년');
+    expect(h()).not.toContain(' · ');
+    fireEvent.change(screen.getByLabelText('비교 연도 2'), { target: { value: '2019' } });
+    expect(h()).toContain('19년 승인');
   });
   it('clicking a 청구 or 승인 number lists those companies with links', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);

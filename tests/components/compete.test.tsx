@@ -37,16 +37,43 @@ describe('업종 전문성 테마 보기', () => {
   it('switches from sectors to themes and filters by theme group', () => {
     const rs = [rec({ id: 'a', name: 'a', dates: { listing: '2025-01-10' }, offer: { underwriters: ['유진투자증권'] } }),
       rec({ id: 'b', name: 'b', dates: { listing: '2025-02-10' }, offer: { underwriters: ['NH투자증권'] } })];
-    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['휴머노이드'], b: ['HBM·첨단 패키징'] }} today="2026-12-18" asOf="2026-12-18" />);
+    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['로봇'], b: ['HBM·첨단 패키징'] }} today="2026-12-18" asOf="2026-12-18" />);
     fireEvent.click(screen.getByRole('button', { name: '테마별' }));
     const tb = screen.getByTestId('themes');
-    expect(within(tb).getByText('휴머노이드')).toBeTruthy();
+    expect(within(tb).getAllByRole('cell', { name: '로봇' })[0]).toBeTruthy();
     expect(within(tb).getByText('HBM·첨단 패키징')).toBeTruthy();
     fireEvent.click(within(tb).getByRole('button', { name: '로봇' }));
     expect(within(tb).queryByText('HBM·첨단 패키징')).toBeNull();
-    expect(within(tb).getByText('휴머노이드').closest('tr')!.textContent).toContain('유진');
+    expect(within(tb).getAllByRole('cell', { name: '로봇' })[0].closest('tr')!.textContent).toContain('유진');
     // 유진만 따로 보는 칸은 없다
     expect(within(tb).queryByRole('columnheader', { name: '유진' })).toBeNull();
+  });
+});
+
+describe('테마별 대표주관 순위', () => {
+  const rs = [rec({ id: 'a', name: '로봇가', dates: { listing: '2025-01-10' }, offer: { underwriters: ['유진투자증권'] } }),
+    rec({ id: 'b', name: '로봇나', dates: { listing: '2025-02-10' }, offer: { underwriters: ['유진투자증권'] } }),
+    rec({ id: 'c', name: '로봇다', dates: { listing: '2025-03-10' }, offer: { underwriters: ['NH투자증권'] } })];
+  const th = { a: ['로봇'], b: ['로봇'], c: ['로봇'] };
+  it('shows rank by colour, not by "1." text', () => {
+    render(<CompeteBoard records={rs} codes={{}} themes={th} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '테마별' }));
+    const row = within(screen.getByTestId('themes')).getAllByRole('cell', { name: '로봇' })[0].closest('tr')!;
+    const chips = within(row).getAllByTestId('rank-chip');
+    expect(chips.map(c => c.getAttribute('data-rank'))).toEqual(['1', '2']);
+    expect(chips[0].textContent).toBe('유진 2');
+    expect(row.textContent).not.toMatch(/1\. /);
+  });
+  it('clicking a broker lists its companies in that theme, with links', () => {
+    render(<CompeteBoard records={rs} codes={{}} themes={th} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '테마별' }));
+    const tb = screen.getByTestId('themes');
+    fireEvent.click(within(tb).getByRole('button', { name: /유진 2/ }));
+    const list = within(tb).getByTestId('theme-picks');
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['로봇나', '로봇가']);
+    expect(within(list).getByRole('link', { name: '로봇가' }).getAttribute('href')).toMatch(/^\/company\/a\/?$/);
+    fireEvent.click(within(tb).getByRole('button', { name: /유진 2/ }));
+    expect(within(tb).queryByTestId('theme-picks')).toBeNull();
   });
 });
 

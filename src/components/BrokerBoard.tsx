@@ -93,9 +93,10 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>{head1}{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, head1); return (
-          <span key={k}>{k ? ' · ' : ' '}<span className={s.hl} data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</span>
-        ); })}</FitLine>
+        {/* 제목은 오른쪽(나중) 연도만: 휴대폰에서도 한 줄에 큼직하게 */}
+        <FitLine>{head1} {(() => { const r = find(cur, head1); return (
+          <><span className={s.hl} data-testid="home-badge">{yy(year)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</>
+        ); })()}</FitLine>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>

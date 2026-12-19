@@ -68,16 +68,16 @@ describe('themeStats (테마별 상장)', () => {
     rec({ id: 'b', name: 'b', dates: { listing: '2026-04-02' }, offer: { amountKrw: 50e8 } }),
     rec({ id: 'c', name: 'c', dates: { listing: '2026-05-02' }, offer: { amountKrw: 10e8 } }),
   ];
-  const themes = { a: ['휴머노이드', '협동로봇'], b: ['협동로봇'] };
+  const themes = { a: ['AI 반도체', '로봇'], b: ['로봇'] };
   it('counts a company under each of its themes, most listings first, with the theme group', () => {
     const t = themeStats(rs, themes, null, T);
-    expect(t.rows.map(r => [r.theme, r.count])).toEqual([['협동로봇', 2], ['휴머노이드', 1]]);
+    expect(t.rows.map(r => [r.theme, r.count])).toEqual([['로봇', 2], ['AI 반도체', 1]]);
     expect(t.rows[0].group).toBe('로봇');
     expect(t.rows[0].amount).toBe(150e8);
     expect(t.rows[0].companies.map(c => c.id)).toEqual(['b', 'a']);
     expect(t).toMatchObject({ covered: 2, listed: 3 });
   });
   it('follows the chosen year', () => {
-    expect(themeStats(rs, themes, 2026, T).rows.map(r => r.theme)).toEqual(['협동로봇']);
+    expect(themeStats(rs, themes, 2026, T).rows.map(r => r.theme)).toEqual(['로봇']);
   });
 });

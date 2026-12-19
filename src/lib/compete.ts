@@ -39,7 +39,8 @@ export function themeExpertise(records: IpoRecord[], themes: Record<string, stri
   const covered = rs.filter(r => themes[r.id]);
   const rows = THEMES.map(theme => {
     const xs = covered.filter(r => themes[r.id].includes(theme));
-    return { theme, group: groupOf(theme)!, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length })) };
+    return { theme, group: groupOf(theme)!, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length,
+      companies: [...ys].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => ({ id: r.id, name: r.name })) })) };
   }).filter(r => r.deals).sort((a, b) => b.deals - a.deals || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
   return { rows, covered: covered.length, listed: rs.length };
 }

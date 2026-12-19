@@ -17,14 +17,14 @@ describe('theme rules', () => {
 
   it('a keyword in the one-line business summary is enough', () => {
     const head = '당사는 협동로봇을 개발합니다.';
-    expect(themesOf(keywordHits(head, head), '당사는 협동로봇을 개발합니다.')).toContain('협동로봇');
+    expect(themesOf(keywordHits(head, head), '당사는 협동로봇을 개발합니다.')).toContain('로봇');
   });
 
   it('in the overview head it must come up at least twice in the text', () => {
     const once = '당사는 정밀부품을 만들며 협동로봇 고객사가 있습니다.';
-    expect(themesOf(keywordHits(once, once), '당사는 정밀부품을 만듭니다.')).not.toContain('협동로봇');
+    expect(themesOf(keywordHits(once, once), '당사는 정밀부품을 만듭니다.')).not.toContain('로봇');
     const twice = once + ' 협동로봇용 부품 매출이 늘었습니다.';
-    expect(themesOf(keywordHits(twice, twice), '당사는 정밀부품을 만듭니다.')).toContain('협동로봇');
+    expect(themesOf(keywordHits(twice, twice), '당사는 정밀부품을 만듭니다.')).toContain('로봇');
   });
 
   it('mentions only deep in the text do not count, however many', () => {
@@ -55,6 +55,14 @@ describe('theme rules', () => {
     const t = themesOf(keywordHits(body, body), '당사는 방산 무기체계를 만드는 기업입니다.');
     expect(t.length).toBe(3);
     expect(t[0]).toBe('방산');
+  });
+
+  it('robots are one theme: 휴머노이드, 협동로봇, 물류·의료 로봇, 감속기 all count as 로봇', () => {
+    for (const k of ['휴머노이드', '협동로봇', '물류로봇', '수술로봇', '감속기']) {
+      const body = `당사는 ${k} 사업을 합니다.`;
+      expect(themesOf(keywordHits(body, body), body)).toEqual(['로봇']);
+    }
+    expect(THEME_GROUPS.find(g => g.group === '로봇')!.themes.map(t => t.name)).toContain('로봇');
   });
 
   it('KEYWORDS lists every keyword once', () => {

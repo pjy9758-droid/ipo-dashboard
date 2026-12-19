@@ -16,7 +16,7 @@ describe('businessText from a prospectus', () => {
     expect(businessText('투자설명서 요약 정보만 있습니다.')).toBeUndefined();
   });
   it('tags real companies with narrow themes', () => {
-    expect(themes('clobot')).toEqual(expect.arrayContaining(['서비스·물류 로봇']));
+    expect(themes('clobot')).toEqual(expect.arrayContaining(['로봇']));
     expect(themes('nuen')).toEqual(expect.arrayContaining(['AI 데이터·분석']));
     expect(themes('dalba')).toEqual(expect.arrayContaining(['K-뷰티']));
     expect(themes('anterogen')).toEqual(expect.arrayContaining(['세포·유전자 치료']));

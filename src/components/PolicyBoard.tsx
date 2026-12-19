@@ -29,7 +29,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>IPO에 영향을 주는 제도 변화 {issues.length}건, 그중 {live}건 시행 중</FitLine>
+        <FitLine>제도 변화 {issues.length}건 · 시행 중 {live}건</FitLine>
         <p className={s.sub}>금융위원회·금융감독원·한국거래소 발표를 쟁점 위주로 요약. 원문은 각 항목의 출처에서 확인</p>
       </header>
       <div className={s.filters} role="group" aria-label="영향 대상">
