@@ -110,3 +110,11 @@ describe('신약 개발 theme', () => {
   });
 });
 
+
+import { removeThemes } from '@/lib/themes';
+describe('removeThemes (회사별로 뺀 테마)', () => {
+  it('drops 신약 개발 from 에스티팜 and 애니젠 and leaves their other themes and other companies alone', () => {
+    const info = { '00871833-20160316': { t: ['CDMO', '신약 개발'] }, '00808086-20160822': { t: ['신약 개발', 'K-뷰티'], s: 'x' }, other: { t: ['신약 개발'] } };
+    expect(removeThemes(info)).toEqual({ '00871833-20160316': { t: ['CDMO'] }, '00808086-20160822': { t: ['K-뷰티'], s: 'x' }, other: { t: ['신약 개발'] } });
+  });
+});

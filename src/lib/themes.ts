@@ -111,3 +111,12 @@ export function themesOf(hits: Record<string, [number, number]>, summary = ''): 
   }
   return scored.sort((x, y) => y.score - x.score).slice(0, MAX_THEMES).map(x => x.name);
 }
+
+/** 회사별로 뺀 테마 (회사 id → 테마). 원료·소재 회사처럼 낱말만 걸린 경우 */
+const REMOVED: Record<string, string[]> = {
+  '00871833-20160316': ['신약 개발'],   // 에스티팜: 신약 원료의약품 CMO
+  '00808086-20160822': ['신약 개발'],   // 애니젠: 펩타이드 바이오소재
+};
+export function removeThemes<T extends { t: string[] }>(info: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(info).map(([id, x]) => [id, REMOVED[id] ? { ...x, t: x.t.filter(t => !REMOVED[id].includes(t)) } : x]));
+}
