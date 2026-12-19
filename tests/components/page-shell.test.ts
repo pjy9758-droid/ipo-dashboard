@@ -37,3 +37,11 @@ describe('page subtitles stay on one line', () => {
     });
   }
 });
+
+describe('company names never break mid-word on phones', () => {
+  it('the name link in list tables stays on one line (the market tag moves to the next line instead)', () => {
+    const css = readFileSync('src/components/listings.module.css', 'utf-8');
+    expect(css).toMatch(/\.table td\.name a \{ white-space: nowrap; \}/);
+    expect(css).not.toMatch(/td\.name \{[^}]*overflow-wrap: anywhere/);
+  });
+});

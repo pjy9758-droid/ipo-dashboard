@@ -90,8 +90,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
   .table { width: 100%; font-size: 13px; }
   .table th, .table td { padding: 10px 4px; }
   .table th { white-space: normal; word-break: keep-all; }
-  .table td.name { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.35; }
-  .table td.name a { white-space: normal; }
+  .table td.name { white-space: normal; word-break: keep-all; line-height: 1.35; }
+  .table td.name a { white-space: nowrap; }   /* 회사명은 중간에서 끊지 않는다 (시장 표시가 다음 줄로) */
   .idx { display: none; }
 }
 
