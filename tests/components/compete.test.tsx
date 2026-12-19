@@ -129,3 +129,13 @@ describe('섹터 표 칸 너비', () => {
     expect(t.className).toMatch(/fixed/);
   });
 });
+
+describe('경쟁력 subtitle', () => {
+  it('is one auto-fitting line that says co-led deals count once for each broker', () => {
+    render(<CompeteBoard records={[]} codes={{}} today="2026-12-19" asOf="2026-12-19" />);
+    const p = screen.getByTestId('compete-sub');
+    expect(p.tagName).toBe('P');
+    expect(p.getAttribute('data-fit')).toBe('line');
+    expect(p.textContent).toBe('일반 상장 · 공동주관 딜은 각 증권사에 1건씩 · 12.19 기준');
+  });
+});
