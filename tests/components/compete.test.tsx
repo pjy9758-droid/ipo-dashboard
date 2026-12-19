@@ -65,6 +65,18 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     expect(heads).toEqual(['증권사', '상장', '주력 테마', '후공정·패키징']);
     expect(within(tb).queryByRole('cell', { name: '유진' })).toBeNull();
   });
+  it('the list shows each company\'s market and lead brokers; the 전체 row opens too', () => {
+    const tb = open();
+    fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
+    const item = within(within(tb).getByTestId('theme-picks')).getAllByTestId('pick-co')[0];
+    expect(item.textContent).toContain('로봇나');
+    expect(item.textContent).toContain('코스닥');
+    expect(item.textContent).toContain('유진');
+    fireEvent.click(within(tb).getByRole('button', { name: /전체 반도체 1곳/ }));
+    const list = within(tb).getByTestId('theme-picks');
+    expect(within(list).getByRole('link', { name: '칩' }).getAttribute('href')).toMatch(/^\/company\/c\/?$/);
+    expect(list.textContent).toContain('NH');
+  });
   it('clicking a cell lists that broker\'s companies there, with links', () => {
     const tb = open();
     fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
@@ -148,3 +160,22 @@ describe('섹터 표 on phones', () => {
     expect(css).toMatch(/\.fixed th:nth-child\(3\), \.fixed td:nth-child\(3\) \{ display: none; \}/);
   });
 });
+
+describe('섹터별: 숫자를 누르면 회사', () => {
+  const rs = [rec({ id: 'a', name: '바이오가', dates: { listing: '2025-01-10' }, offer: { underwriters: ['NH투자증권'] } }),
+    rec({ id: 'b', name: '바이오나', dates: { listing: '2025-02-10' }, market: 'KOSPI', offer: { underwriters: ['NH투자증권', '삼성증권'] } })];
+  it('a cell opens the companies with market, lead brokers and links', () => {
+    render(<CompeteBoard records={rs} codes={{ a: '21210', b: '21300' }} today="2026-12-18" asOf="2026-12-18" />);
+    const sec = screen.getByTestId('sector');
+    fireEvent.click(within(sec).getByRole('button', { name: /NH 바이오·헬스케어 2곳/ }));
+    const list = within(sec).getByTestId('sector-picks');
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['바이오나', '바이오가']);
+    expect(list.textContent).toContain('코스피');
+    expect(list.textContent).toContain('NH·삼성');
+    fireEvent.click(within(sec).getByRole('button', { name: /전체 바이오·헬스케어 2곳/ }));
+    expect(within(within(sec).getByTestId('sector-picks')).getAllByRole('link')).toHaveLength(2);
+    fireEvent.click(within(sec).getByRole('button', { name: /전체 바이오·헬스케어 2곳/ }));
+    expect(within(sec).queryByTestId('sector-picks')).toBeNull();
+  });
+});
+

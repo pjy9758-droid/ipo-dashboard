@@ -117,12 +117,13 @@ describe('합계 줄 (섹터별·테마별)', () => {
   it('sectorExpertise gives listings per sector over all brokers, each company once', () => {
     const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권'], '2025-02-10'), L('c', ['NH투자증권', '삼성증권'], '2025-03-10')];
     const t = sectorExpertise(rs, { a: '21210', b: '21300', c: '26110' }, R);
-    expect(t.totals).toEqual({ total: 3, cells: { '바이오·헬스케어': 2, '반도체': 1 } });
+    expect(t.totals).toMatchObject({ total: 3, cells: { '바이오·헬스케어': 2, '반도체': 1 } });
+    expect(t.totals.companies['반도체'][0]).toEqual({ id: 'c', name: 'c', market: 'KOSDAQ', brokers: 'NH·삼성' });
   });
   it('themeMatrix gives companies per column over all brokers, each company once per column', () => {
     const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권', '유진투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10')];
     const m = themeMatrix(rs, { a: ['로봇'], b: ['로봇', 'AI 반도체'], c: ['후공정·패키징'] }, R, '전체');
-    expect(m.totals).toEqual({ total: 3, cells: { '로봇': 2, 'AI': 1, '반도체': 1 } });
+    expect(m.totals).toMatchObject({ total: 3, cells: { '로봇': 2, 'AI': 1, '반도체': 1 } });
   });
 });
 

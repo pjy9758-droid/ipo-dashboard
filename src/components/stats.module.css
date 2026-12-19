@@ -157,6 +157,14 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .cellBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 .pickRow td { background: var(--g50); font-size: 13px; color: var(--g600); line-height: 1.8; }
 .pickRow td b { color: var(--g900); }
+.pickList { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; }
+.pickList li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.pickList li a { white-space: nowrap; }
+/* 옆으로 미는 표에서도 목록은 화면 안에 */
+.pickInner { position: sticky; left: 0; max-width: calc(100vw - 48px); }
+.fixed tr.pickRow td:first-child { position: static; box-shadow: none; background: var(--g50); }
+.pickRow td .pickList a { margin-left: 0; }
+.pickUw { font-size: 12px; color: var(--g600); }
 .pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .pickRow td a:hover { text-decoration: underline; }
 

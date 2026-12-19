@@ -13,6 +13,15 @@ const byLead = (rs: IpoRecord[]) => {
   for (const r of rs) for (const b of leadBrokers(r)) m.set(b, [...(m.get(b) ?? []), r]);
   return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 };
+/** 표의 칸을 눌렀을 때 보여 줄 회사 (최근 상장 먼저) */
+export interface PickCo { id: string; name: string; market: IpoRecord['market']; brokers: string }
+const newestFirst = (rs: IpoRecord[]) => [...rs].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? ''));
+const toCo = (r: IpoRecord): PickCo => ({ id: r.id, name: r.name, market: r.market, brokers: leadBrokers(r).join('·') });
+const groupCos = (rs: IpoRecord[], keysOf: (r: IpoRecord) => string[]) => {
+  const out: Record<string, PickCo[]> = {};
+  for (const r of newestFirst(rs)) for (const k of keysOf(r)) (out[k] ??= []).push(toCo(r));
+  return out;
+};
 /** 딜 많은 증권사 n곳 (어느 증권사도 따로 붙이지 않는다) */
 const topN = <T,>(xs: [string, T][], n = 20) => xs.slice(0, n);
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -28,10 +37,10 @@ export function sectorExpertise(records: IpoRecord[], codes: Record<string, stri
     const cells: Record<string, number> = {};
     for (const r of xs) cells[sec(r)] = (cells[sec(r)] ?? 0) + 1;
     const top = Object.entries(cells).filter(([s]) => s !== '기타').sort((a, b) => b[1] - a[1] || sectors.indexOf(a[0]) - sectors.indexOf(b[0]))[0]?.[0];
-    return { broker, total: xs.length, cells, top };
+    return { broker, total: xs.length, cells, top, companies: groupCos(xs, r => [sec(r)]) };
   });
   const totalCells = Object.fromEntries(sectors.map(x => [x, totals.get(x)!]));
-  return { sectors, rows, totals: { total: rs.length, cells: totalCells } };
+  return { sectors, rows, totals: { total: rs.length, cells: totalCells, companies: groupCos(rs, r => [sec(r)]) } };
 }
 
 /** 테마별 딜 수와 대표주관 순위. 한 회사가 여러 테마에 들어갈 수 있다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
@@ -57,13 +66,11 @@ export function themeMatrix(records: IpoRecord[], themes: Record<string, string[
   for (const r of xs) for (const c of colsOf(r)) totals.set(c, (totals.get(c) ?? 0) + 1);
   const cols = [...totals.keys()].sort((a, b) => (totals.get(b)! - totals.get(a)!) || order.indexOf(a) - order.indexOf(b));
   const rows = topN(byLead(xs)).map(([broker, ys]) => {
-    const cells: Record<string, { id: string; name: string }[]> = {};
-    for (const r of [...ys].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')))
-      for (const c of colsOf(r)) (cells[c] ??= []).push({ id: r.id, name: r.name });
+    const cells = groupCos(ys, colsOf);
     const top = Object.entries(cells).sort((a, b) => b[1].length - a[1].length || cols.indexOf(a[0]) - cols.indexOf(b[0]))[0]?.[0];
     return { broker, total: ys.length, cells, top };
   });
-  return { cols, rows, totals: { total: xs.length, cells: Object.fromEntries(cols.map(c => [c, totals.get(c)!])) }, covered: covered.length, listed: rs.length };
+  return { cols, rows, totals: { total: xs.length, cells: Object.fromEntries(cols.map(c => [c, totals.get(c)!])), companies: groupCos(xs, colsOf) }, covered: covered.length, listed: rs.length };
 }
 
 export const SIZE_BANDS = [

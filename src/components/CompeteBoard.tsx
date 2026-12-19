@@ -2,7 +2,8 @@
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix } from '@/lib/compete';
+import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type PickCo } from '@/lib/compete';
+import { MarketTag } from './MarketTag';
 import { THEME_GROUPS } from '@/lib/themes';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
@@ -30,7 +31,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   const sector = useMemo(() => sectorExpertise(records, codes, range), [records, codes, range]);
   const [by, setBy] = useState<'sector' | 'theme'>('sector');
   const [group, setGroup] = useState<string>('전체');
-  const [tPick, setTPick] = useState<{ theme: string; broker: string } | null>(null);
+  const [pick, setPick] = useState<{ t: 'sector' | 'theme'; row: string; col: string } | null>(null);
   const tm = useMemo(() => themeMatrix(records, themes, range, group), [records, themes, range, group]);
   const sizes = useMemo(() => sizeShare(records, range), [records, range]);
   const [sizeBy, setSizeBy] = useState<'n' | 'amount'>('n');
@@ -65,20 +66,17 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
             <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: `calc((100% - 298px) / ${sector.sectors.length})` }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
-              <tr className={s.allRow} data-testid="sector-total">
-                <td className={s.yr}>전체</td><td className={s.r}>{sector.totals.total}</td><td>{sector.sectors[0] ?? DASH}</td>
-                {sector.sectors.map(x => { const n = sector.totals.cells[x] ?? 0, share = sector.totals.total ? n / sector.totals.total : 0;
-                  return <td key={x} className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: heat(share) }}>{n}<small className={s.excl}>{pct(share)}</small></td>; })}
-              </tr>
-              {sector.rows.map(r => (
-              <tr key={r.broker}>
+              {[{ broker: '전체', total: sector.totals.total, top: sector.sectors[0], companies: sector.totals.companies }, ...sector.rows].map(r => (
+              <Fragment key={r.broker}>
+              <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'sector-total' : undefined}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
-                {sector.sectors.map(x => {
-                  const share = r.cells[x] ? r.cells[x] / r.total : 0;
-                  return <td key={x} className={`${s.r} ${s.heat}`} {...(share ? { 'data-share': String(Math.round(share * 1000) / 1000), style: { backgroundColor: heat(share) } } : {})}>
-                    {r.cells[x] ? <>{r.cells[x]}<small className={s.excl}>{pct(share)}</small></> : <span className={s.zero}>·</span>}</td>;
-                })}
+                {sector.sectors.map(x => <CountCell key={x} list={r.companies[x]} total={r.total} label={`${r.broker} ${x}`}
+                  on={pick?.t === 'sector' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'sector', row: r.broker, col: x })} />)}
               </tr>
+              {pick?.t === 'sector' && pick.row === r.broker && r.companies[pick.col] && (
+                <PickRow span={3 + sector.sectors.length} testId="sector-picks" title={`${r.broker} · ${pick.col}`} list={r.companies[pick.col]} />
+              )}
+              </Fragment>
             ))}
             </tbody>
           </table>
@@ -88,7 +86,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
           <div className={s.groupBar}>
-            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setTPick(null); }}>{g}</button>)}
+            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setPick(null); }}>{g}</button>)}
           </div>
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳<span className={s.swipe}> · 옆으로 밀면 전체</span></p>
           {tm.rows.length ? (
@@ -97,26 +95,15 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
             <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: `calc((100% - 298px) / ${tm.cols.length})` }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>{group === '전체' ? '주력 분야' : '주력 테마'}</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
-              <tr className={s.allRow} data-testid="theme-total">
-                <td className={s.yr}>전체</td><td className={s.r}>{tm.totals.total}</td><td>{tm.cols[0] ?? DASH}</td>
-                {tm.cols.map(x => { const n = tm.totals.cells[x] ?? 0, share = tm.totals.total ? n / tm.totals.total : 0;
-                  return <td key={x} className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: heat(share) }}>{n}<small className={s.excl}>{pct(share)}</small></td>; })}
-              </tr>
-              {tm.rows.map(r => (
+              {[{ broker: '전체', total: tm.totals.total, top: tm.cols[0], cells: tm.totals.companies }, ...tm.rows].map(r => (
               <Fragment key={r.broker}>
-              <tr>
+              <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'theme-total' : undefined}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
-                {tm.cols.map(x => {
-                  const list = r.cells[x] ?? [];
-                  const share = list.length / r.total;
-                  const on = tPick?.theme === x && tPick.broker === r.broker;
-                  return <td key={x} className={`${s.r} ${s.heat}`} {...(list.length ? { 'data-share': String(Math.round(share * 1000) / 1000), style: { backgroundColor: heat(share) } } : {})}>
-                    {list.length ? <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${r.broker} ${x} ${list.length}곳`}
-                      onClick={() => setTPick(on ? null : { theme: x, broker: r.broker })}>{list.length}<small className={s.excl}>{pct(share)}</small></button> : <span className={s.zero}>·</span>}</td>;
-                })}
+                {tm.cols.map(x => <CountCell key={x} list={r.cells[x]} total={r.total} label={`${r.broker} ${x}`}
+                  on={pick?.t === 'theme' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'theme', row: r.broker, col: x })} />)}
               </tr>
-              {tPick?.broker === r.broker && r.cells[tPick.theme] && (
-                <tr className={s.pickRow}><td colSpan={3 + tm.cols.length} data-testid="theme-picks"><b>{r.broker}</b> · {tPick.theme} {r.cells[tPick.theme].length}곳 {r.cells[tPick.theme].map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}</Link>)}</td></tr>
+              {pick?.t === 'theme' && pick.row === r.broker && r.cells[pick.col] && (
+                <PickRow span={3 + tm.cols.length} testId="theme-picks" title={`${r.broker} · ${pick.col}`} list={r.cells[pick.col]} />
               )}
               </Fragment>
             ))}
@@ -195,3 +182,24 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
     </main>
   );
 }
+
+/** 건수 칸: 색은 그 줄 딜 중 비율, 누르면 회사 목록 */
+function CountCell({ list, total, label, on, onPick }: { list?: PickCo[]; total: number; label: string; on: boolean; onPick: (on: boolean) => void }) {
+  const n = list?.length ?? 0, share = total ? n / total : 0;
+  if (!n) return <td className={`${s.r} ${s.heat}`}><span className={s.zero}>·</span></td>;
+  return <td className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: heat(share) }}>
+    <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${label} ${n}곳`} onClick={() => onPick(on)}>{n}<small className={s.excl}>{pct(share)}</small></button></td>;
+}
+
+/** 누른 칸의 회사: 이름(상세 링크) · 시장 · 대표주관 */
+function PickRow({ span, testId, title, list }: { span: number; testId: string; title: string; list: PickCo[] }) {
+  return (
+    <tr className={s.pickRow}><td colSpan={span} data-testid={testId}><div className={s.pickInner}>
+      <b>{title}</b> {list.length}곳
+      <ul className={s.pickList}>{list.map(c => (
+        <li key={c.id} data-testid="pick-co"><Link href={`/company/${c.id}/`}>{c.name}</Link><MarketTag market={c.market} />{c.brokers && <span className={s.pickUw}>{c.brokers}</span>}</li>
+      ))}</ul>
+    </div></td></tr>
+  );
+}
+
