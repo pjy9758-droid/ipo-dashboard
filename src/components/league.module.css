@@ -54,11 +54,12 @@
 /* 휴대폰: 순위·증권사·인수금액·대표주관 건수만 (평균·수수료·최근 딜은 PC에서) */
 @media (max-width: 640px) {
   .list { min-width: 0; }
-  .listhead, .row { grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 8px; }
+  /* 칸 폭을 줄마다 같게 고정해 막대·숫자가 세로로 줄을 맞추고, 순위 칸을 좁혀 왼쪽으로 붙인다 */
+  .listhead, .row { grid-template-columns: 22px minmax(0, 1fr) 92px 78px; gap: 6px; }
   .row > :first-child { white-space: nowrap; font-size: 13px; }
   .listhead > :nth-child(n+5), .row > :nth-child(n+5) { display: none; }
   .scroll { max-height: none; overflow: visible; }
   .listhead { top: var(--stick); }
-  .row small { white-space: normal; }
+  .row small { white-space: nowrap; font-size: 11.5px; }
   .dealsBox { padding-left: 16px; }
 }
