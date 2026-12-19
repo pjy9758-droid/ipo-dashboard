@@ -58,7 +58,7 @@ describe('theme rules', () => {
   });
 
   it('robots are one theme: 휴머노이드, 협동로봇, 물류·의료 로봇, 감속기 all count as 로봇', () => {
-    for (const k of ['휴머노이드', '협동로봇', '물류로봇', '수술로봇', '감속기']) {
+    for (const k of ['휴머노이드', '협동로봇', '물류로봇', '수술로봇', '감속기', '스마트팩토리', '머신비전']) {
       const body = `당사는 ${k} 사업을 합니다.`;
       expect(themesOf(keywordHits(body, body), body)).toEqual(['로봇']);
     }
@@ -67,5 +67,11 @@ describe('theme rules', () => {
 
   it('KEYWORDS lists every keyword once', () => {
     expect(new Set(KEYWORDS).size).toBe(KEYWORDS.length);
+  });
+});
+
+describe('로봇 group', () => {
+  it('holds a single theme 로봇 (산업 자동화 merged in)', () => {
+    expect(THEME_GROUPS.find(g => g.group === '로봇')!.themes.map(t => t.name)).toEqual(['로봇']);
   });
 });
