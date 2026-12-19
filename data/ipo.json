@@ -124993,15 +124993,15 @@
    "subscriptionEnd": "2027-01-22",
    "listing": "2027-02-03",
    "payment": "2027-01-26",
-   "refund": "2026-12-15",
+   "refund": "2027-01-26",
    "allotmentNotice": "2027-01-26"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
    ],
-   "priceBandLow": 5400,
-   "priceBandHigh": 6800,
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000,
    "shares": 4000000,
    "faceValue": 500,
    "syndicate": [
@@ -125038,11 +125038,11 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
-    "multiple": 21.24,
-    "perShare": 9651,
+    "multiple": 24.06,
+    "perShare": 8186,
     "discount": [
-     29.54,
-     44.05
+     26.7,
+     38.92
     ]
    }
   },
@@ -125086,12 +125086,12 @@
    {
     "year": 2026,
     "interim": true,
-    "assets": 392515,
-    "liabilities": 127036,
-    "equity": 265479,
-    "revenue": 69275,
-    "operatingIncome": 8095,
-    "netIncome": 12549
+    "assets": 347165,
+    "liabilities": 93070,
+    "equity": 254095,
+    "revenue": 111672,
+    "operatingIncome": 14711,
+    "netIncome": 14485
    },
    {
     "year": 2025,

@@ -115639,16 +115639,17 @@
    "name": "씨아이에스케미칼",
    "rceptNo": "20261019000343",
    "registrationFiled": "2026-10-19",
-   "priceBandLow": 5400,
-   "priceBandHigh": 6800,
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000,
    "shares": 4000000,
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20261019000343",
+   "bandRceptNo": "20261216000154",
    "v": 14,
-   "demandForecastStart": "2026-11-30",
-   "demandForecastEnd": "2026-12-04",
+   "demandForecastStart": "2027-01-11",
+   "demandForecastEnd": "2027-01-15",
+   "valFix": 1,
    "faceValue": 500,
    "paymentDate": "2027-01-26",
    "allotmentNoticeDate": "2027-01-26",
@@ -115667,11 +115668,11 @@
    "valuation": {
     "model": "PER",
     "basis": "추정치",
-    "multiple": 21.24,
-    "perShare": 9651,
+    "multiple": 24.06,
+    "perShare": 8186,
     "discount": [
-     29.54,
-     44.05
+     26.7,
+     38.92
     ]
    },
    "allotment": {
@@ -115696,17 +115697,17 @@
      ]
     }
    },
-   "refundDate": "2026-12-15",
+   "refundDate": "2027-01-26",
    "statements": [
     {
      "year": 2026,
      "interim": true,
-     "assets": 392515,
-     "liabilities": 127036,
-     "equity": 265479,
-     "revenue": 69275,
-     "operatingIncome": 8095,
-     "netIncome": 12549
+     "assets": 347165,
+     "liabilities": 93070,
+     "equity": 254095,
+     "revenue": 111672,
+     "operatingIncome": 14711,
+     "netIncome": 14485
     },
     {
      "year": 2025,
@@ -146166,13 +146167,13 @@
     "unsubscribedBy": []
    }
   },
-  "20261019000343": {
+  "20261216000154": {
    "final": {
     "obligation": [
      {
       "firm": "KB증권㈜",
       "shares": 120000,
-      "amountKrw": 648000000,
+      "amountKrw": 600000000,
       "lockup": {
        "months": 3
       }
@@ -146182,7 +146183,7 @@
      {
       "firm": "KB증권㈜",
       "shares": 40000,
-      "amountKrw": 216000000
+      "amountKrw": 200000000
      }
     ],
     "investment": [],

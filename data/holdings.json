@@ -2517,9 +2517,9 @@
   "broker": "KB",
   "kind": "obligation",
   "shares": 120000,
-  "amountKrw": 648000000,
+  "amountKrw": 600000000,
   "sellableFrom": "2027-05-03",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000343"
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154"
  },
  {
   "recordId": "01077540-20260709",
@@ -2528,11 +2528,11 @@
   "broker": "KB",
   "kind": "conditional",
   "shares": 40000,
-  "amountKrw": 216000000,
+  "amountKrw": 200000000,
   "sellableFrom": "2027-08-03",
   "unconfirmed": true,
   "note": "취득 여부 미확인 (증권발행실적보고서 전)",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000343"
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154"
  },
  {
   "recordId": "01077540-20260709",
@@ -2543,7 +2543,7 @@
   "shares": 300000,
   "sellableFrom": "2027-06-03",
   "until": "2028-08-03",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261019000343"
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216000154"
  },
  {
   "recordId": "01795859-20260710",
