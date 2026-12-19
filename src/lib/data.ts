@@ -1,5 +1,6 @@
 import { isRegulationNews } from './policy-filter';
 import { themesOf } from './themes';
+import { applyBriefThemes, type AiBrief } from './ai-brief';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem, PressRelease, Disclosure } from './types';
@@ -54,7 +55,12 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
   const f = read('themes.json') as { byId: Record<string, { s?: string; h?: Record<string, [number, number]> }> };
   const out: Record<string, { t: string[]; s?: string }> = {};
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
-  return out;
+  return applyBriefThemes(out, loadAiBriefs());
+}
+
+/** 회사 id → AI 한눈 요약 (data/ai-briefs.json). 아직 없으면 빈 값 */
+export function loadAiBriefs(): Record<string, AiBrief> {
+  return existsSync(join(process.cwd(), 'data', 'ai-briefs.json')) ? (read('ai-briefs.json') as { byId: Record<string, AiBrief> }).byId : {};
 }
 
 /** 회사 id → 테마 */

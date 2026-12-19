@@ -181,3 +181,32 @@ describe('2년·3년 후 주가', () => {
     expect(screen.queryByTestId('price-year2')).toBeNull();
   });
 });
+
+import type { AiBrief } from '@/lib/ai-brief';
+describe('AI 한눈 요약', () => {
+  const brief: AiBrief = { rcept: '20261216000296', at: '2026-12-19', model: 'claude-opus-5-5',
+    summary: '이차전지 전해질을 만든다.', summaryOk: true, valuation: 'PER 16.34배, 할인율 27.49%~12.99%.', valuationOk: true,
+    risks: [{ title: '증설자금', detail: '640억원 별도 조달', ok: true }, { title: '근거 없음', detail: '?', ok: false }],
+    themes: ['2차전지'], amendment: { changed: true, note: '밴드 인하, 일정 연기',
+      items: [{ field: '희망공모가', before: '18,000원 ~ 20,000원', after: '15,000원 ~ 18,000원' }] } };
+  it('shows the summary, pricing note, checked risks and amendment changes, labelled as AI with the filing link', () => {
+    render(<CompanyDetail record={rec({})} today="2026-12-19" brief={brief} />);
+    const box = screen.getByTestId('ai-brief');
+    expect(box.textContent).toContain('이차전지 전해질을 만든다.');
+    expect(box.textContent).toContain('PER 16.34배');
+    expect(box.textContent).toContain('640억원 별도 조달');
+    expect(box.textContent).not.toContain('근거 없음');
+    expect(within(box).getByTestId('amend').textContent).toContain('18,000원 ~ 20,000원');
+    expect(within(box).getByTestId('amend').textContent).toContain('15,000원 ~ 18,000원');
+    expect(box.textContent).toContain('투자 권유 아님');
+    expect(within(box).getByRole('link', { name: /신고서/ }).getAttribute('href')).toContain('rcpNo=20261216000296');
+  });
+  it('hides a summary whose quote was not found in the filing', () => {
+    render(<CompanyDetail record={rec({})} today="2026-12-19" brief={{ ...brief, summaryOk: false, valuationOk: false }} />);
+    expect(screen.getByTestId('ai-brief').textContent).not.toContain('이차전지 전해질을 만든다.');
+  });
+  it('has no AI box without a brief', () => {
+    render(<CompanyDetail record={rec({})} today="2026-12-19" />);
+    expect(screen.queryByTestId('ai-brief')).toBeNull();
+  });
+});

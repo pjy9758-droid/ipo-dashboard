@@ -1,6 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
+import type { AiBrief } from '@/lib/ai-brief';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
 import { addMonths, toKstDate } from '@/lib/dates';
 import { longReturn, type LongPrices } from '@/lib/yearly';
@@ -33,7 +34,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -84,6 +85,8 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
           <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd></div>
         </dl>
+
+        {brief && <AiBriefBox b={brief} />}
 
         <div className={s.grid}>
           <section>
@@ -199,3 +202,22 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
     </>
   );
 }
+
+/** Claude가 증권신고서를 읽고 만든 요약. 근거 구절이 원문에서 확인된 항목만 보인다 */
+function AiBriefBox({ b }: { b: AiBrief }) {
+  const risks = b.risks.filter(x => x.ok);
+  const changes = b.amendment.changed ? b.amendment.items : [];
+  return (
+    <section className={s.ai} data-testid="ai-brief">
+      <h2>한눈 요약 <small className={`${s.unit} ${s.aiNote}`}>
+        <span>AI가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${b.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>를 읽고 정리 ({dot(b.at)})</span> · <span>투자 권유 아님</span> · <span>원문 확인 필요</span>
+      </small></h2>
+      {b.summaryOk && <p className={s.aiLead}>{b.summary}</p>}
+      {b.valuationOk && <p><b>공모가 산정</b> {b.valuation}</p>}
+      {risks.length > 0 && <div><b>주요 위험</b><ul>{risks.map(x => <li key={x.title}><b>{x.title}</b> {x.detail}</li>)}</ul></div>}
+      {changes.length > 0 && <div data-testid="amend"><b>정정 변경점</b> <span className={s.unit}>{b.amendment.note}</span>
+        <ul className={s.amend}>{changes.map(x => <li key={x.field}>{x.field}: <span><s>{x.before}</s></span> <span>→ <b>{x.after}</b></span></li>)}</ul></div>}
+    </section>
+  );
+}
+

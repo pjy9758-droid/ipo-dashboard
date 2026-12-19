@@ -55,8 +55,13 @@ jobs:
         continue-on-error: true
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run longprices
+      - name: AI company briefs from filings (기업 한눈 요약)
+        timeout-minutes: 30
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run ai
       - name: Check no key in data
-        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" data public; then echo "key found in data"; exit 1; fi
+        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data public; then echo "key found in data"; exit 1; fi
       - name: Commit data
         run: |
           git config user.name "ipo-data-bot"

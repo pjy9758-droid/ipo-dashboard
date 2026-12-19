@@ -76,3 +76,15 @@
 .keyfacts dd { margin-top: 6px; font-size: 24px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .keyfacts dd small { font-size: 15px; font-weight: 600; color: var(--g700); }
 @media (max-width: 960px) { .keyfacts { grid-template-columns: 1fr 1fr; } .keyfacts > div { padding-left: 0; border-left: 0 !important; } .keyfacts dd { font-size: 20px; } }
+
+/* AI 한눈 요약 */
+.ai { margin-top: 40px; padding: 22px 24px; border: 1px solid var(--g200); border-radius: 14px; background: var(--g50, #fafafa); }
+.ai h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; }
+.ai h2 small a { color: inherit; text-decoration: underline; }
+.ai p, .ai > div { font-size: 15px; line-height: 1.65; margin-top: 8px; }
+.ai .aiLead { font-size: 16px; font-weight: 500; margin-top: 0; }
+.ai ul { margin: 4px 0 0 18px; }
+.ai li { margin-top: 2px; }
+.ai s { color: var(--g500); }
+.aiNote span, .amend span { white-space: nowrap; }
+@media (max-width: 640px) { .ai { padding: 16px; } .ai h2 small { display: block; margin-top: 4px; } .amend span { display: block; } }

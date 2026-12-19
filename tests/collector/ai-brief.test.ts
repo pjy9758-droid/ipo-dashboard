@@ -55,3 +55,46 @@ describe('briefSchema', () => {
     expect(s.required).toEqual(Object.keys(s.properties));
   });
 });
+
+import { briefDoc, briefTargets, toBrief } from '../../collector/sources/ai-brief';
+import { rec } from '../helpers/record';
+
+describe('briefDoc', () => {
+  it('reads the latest amended filing, else the first filing', () => {
+    const list = [{ rceptNo: '3', title: '[기재정정]증권신고서(지분증권)' }, { rceptNo: '2', title: '[발행조건확정]증권신고서(지분증권)' },
+      { rceptNo: '1', title: '[기재정정]증권신고서(지분증권)' }];
+    expect(briefDoc(list, '0')).toBe('3');
+    expect(briefDoc([{ rceptNo: '9', title: '투자설명서' }], '0')).toBe('0');
+    expect(briefDoc(undefined, '0')).toBe('0');
+  });
+});
+
+describe('briefTargets', () => {
+  const T = '2026-12-19';
+  const a = rec({ id: 'a', name: '가', listingType: 'general', dates: { registrationFiled: '2026-12-01' } });
+  const b = rec({ id: 'b', name: '나', listingType: 'general', dates: { registrationFiled: '2026-11-01' } });
+  const old = rec({ id: 'o', name: '옛', listingType: 'general', dates: { registrationFiled: '2026-06-01' } });
+  const spac = rec({ id: 's', name: '스', listingType: 'spac', dates: { registrationFiled: '2026-12-10' } });
+  const doc = (r: { id: string }) => (r.id === 'b' ? 'B2' : `${r.id.toUpperCase()}1`);
+  it('picks recent general offerings, newest first, skipping old ones and SPACs', () => {
+    expect(briefTargets([b, old, spac, a], {}, T, doc, 10).map(x => x.r.id)).toEqual(['a', 'b']);
+  });
+  it('skips a company already summarised from the same filing, redoes it after a new amendment', () => {
+    expect(briefTargets([a, b], { a: { rcept: 'A1' }, b: { rcept: 'B1' } }, T, doc, 10).map(x => [x.r.id, x.rcept])).toEqual([['b', 'B2']]);
+  });
+  it('stops at the limit', () => {
+    expect(briefTargets([a, b], {}, T, doc, 1)).toHaveLength(1);
+  });
+});
+
+describe('toBrief', () => {
+  const out = { summary: '협동로봇을 만든다.', summary_evidence: '협동로봇', valuation_note: 'PER 32.1배', valuation_evidence: 'PER 32.1배',
+    risks: [{ title: '고객 집중', detail: '61%', evidence: '상위 2개 고객사' }, { title: '지어냄', detail: '?', evidence: '해외 매출 90%' }],
+    themes: ['로봇'], theme_reason: '주력', amendment: { changed: false, items: [], note: '' } };
+  it('keeps what the page shows and marks each risk by whether its quote is in the filing', () => {
+    const b = toBrief(out, BODY, '2026', '2026-12-19', 'claude-opus-5-5');
+    expect(b).toMatchObject({ rcept: '2026', at: '2026-12-19', summary: '협동로봇을 만든다.', themes: ['로봇'], summaryOk: true, valuationOk: true });
+    expect(b.risks.map(x => x.ok)).toEqual([true, false]);
+    expect(b).not.toHaveProperty('summary_evidence');
+  });
+});

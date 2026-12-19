@@ -1,5 +1,8 @@
 /** Claude로 기업 한눈 요약·테마·정정 변경점을 만들 때 쓰는 순수 함수들 (네트워크 없음) */
 import { businessText } from './business';
+import type { IpoRecord } from '../../src/lib/types';
+import type { AiBrief } from '../../src/lib/ai-brief';
+import { addDays } from '../../src/lib/dates';
 
 const RISK_MAX = 20000, VAL_MAX = 15000, AMEND_MAX = 12000;
 
@@ -75,4 +78,54 @@ export function briefSchema(themes: string[]) {
     theme_reason: str,
     amendment: obj({ changed: { type: 'boolean' }, items: { type: 'array', items: obj({ field: str, before: str, after: str }) }, note: str }),
   });
+}
+
+/** 요약에 읽을 신고서: 마지막 [기재정정] 신고서, 없으면 최초 신고서 (확정 문서에는 사업 내용이 없다) */
+export function briefDoc(list: { rceptNo: string; title: string }[] | undefined, initial: string): string {
+  return (list ?? []).find(x => x.title.replace(/\s/g, '').startsWith('[기재정정]증권신고서'))?.rceptNo ?? initial;
+}
+
+const RECENT_DAYS = 120;
+/** 요약할 회사: 최근 120일 안에 신고서를 낸 일반 공모. 같은 신고서로 이미 만든 곳은 건너뛰고, 새 정정이 나오면 다시 만든다 */
+export function briefTargets(records: IpoRecord[], prev: Record<string, { rcept: string }>, today: string,
+  docOf: (r: IpoRecord) => string | undefined, limit: number): { r: IpoRecord; rcept: string }[] {
+  const from = addDays(today, -RECENT_DAYS);
+  return records
+    .filter(r => r.listingType === 'general' && (r.dates.registrationFiled ?? '') >= from)
+    .sort((a, b) => (b.dates.registrationFiled ?? '').localeCompare(a.dates.registrationFiled ?? ''))
+    .flatMap(r => { const rcept = docOf(r); return rcept && prev[r.id]?.rcept !== rcept ? [{ r, rcept }] : []; })
+    .slice(0, limit);
+}
+
+export interface BriefOutput {
+  summary: string; summary_evidence: string; valuation_note: string; valuation_evidence: string;
+  risks: { title: string; detail: string; evidence: string }[]; themes: string[]; theme_reason: string;
+  amendment: AiBrief['amendment'];
+}
+/** 모델 답을 저장할 모양으로: 근거 구절은 원문 대조 결과(ok)만 남긴다 */
+export function toBrief(o: BriefOutput, source: string, rcept: string, at: string, model: string): AiBrief {
+  return { rcept, at, model, summary: o.summary, summaryOk: evidenceFound(o.summary_evidence, source),
+    valuation: o.valuation_note, valuationOk: evidenceFound(o.valuation_evidence, source),
+    risks: o.risks.map(x => ({ title: x.title, detail: x.detail, ok: evidenceFound(x.evidence, source) })),
+    themes: o.themes, amendment: o.amendment };
+}
+
+export const BRIEF_SYSTEM = `당신은 한국 IPO 공시를 읽고 IPO 업무 담당자를 위한 짧은 요약을 쓰는 분석가입니다.
+규칙:
+- 주어진 증권신고서 발췌문에 있는 내용만 씁니다. 발췌문에 없는 숫자나 사실은 쓰지 않습니다.
+- 각 *_evidence 와 risks[].evidence 에는 발췌문에서 그대로 복사한 짧은 구절(40자 이내)을 넣습니다. 고쳐 쓰지 않습니다.
+- summary: 무엇을 만들거나 파는 회사인지 2문장 이내. 홍보 문구는 빼고 사실만.
+- valuation_note: 공모가를 어떤 방법·비교회사·배수·할인율로 정했는지 1~2문장. 발췌문에 없으면 "발췌문에서 확인 불가".
+- risks: 이 회사에 고유한 위험 3개 (경기 변동 같은 일반론은 뺍니다).
+- themes: 주어진 목록에서 이 회사의 주력 사업에 맞는 것만 0~3개. 부수 사업이나 고객사 업종으로 고르지 않습니다. 맞는 것이 없으면 빈 배열.
+- amendment: 정정 전·후 표가 있으면 공모 조건(희망공모가, 주식 수, 일정, 비교회사, 배수 등) 중 바뀐 것만 items에 쓰고 note에 한 줄 요약. 단순 문구·기재 오류 정정은 빼고, 정정표가 없거나 바뀐 공모 조건이 없으면 changed=false.
+- 투자 권유나 전망은 쓰지 않습니다. 문체는 "~한다/~이다".`;
+
+/** 사용자 메시지와, 근거 대조에 쓸 원문 */
+export function briefPrompt(r: IpoRecord, ex: AiExcerpts, themes: string[]): { user: string; source: string } {
+  const source = [ex.amendment, ex.business, ex.risk, ex.valuation].filter(Boolean).join('\n');
+  const user = `회사: ${r.name} (${r.market})\n\n테마 목록: ${themes.join(', ')}\n\n`
+    + `<정정표>\n${ex.amendment ?? '(없음: 최초 신고서)'}\n</정정표>\n<사업의_내용>\n${ex.business ?? '(못 찾음)'}\n</사업의_내용>\n`
+    + `<투자위험요소>\n${ex.risk ?? '(못 찾음)'}\n</투자위험요소>\n<공모가격_산정>\n${ex.valuation ?? '(못 찾음)'}\n</공모가격_산정>`;
+  return { user, source };
 }
