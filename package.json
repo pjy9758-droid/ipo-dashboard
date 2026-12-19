@@ -16,6 +16,7 @@
     "admin": "tsx collector/admin-pack.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "cheerio": "^1.2.0",
     "fflate": "^0.8.4",
     "next": "^16.5.1",
