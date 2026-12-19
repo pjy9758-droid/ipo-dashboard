@@ -109,8 +109,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .groupBar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .small { font-size: 12.5px; padding: 4px 10px; }
 .muted { color: var(--g500); font-size: 13px; }
-.rankCell { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
-.rankCell span { white-space: nowrap; }
 
 @media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }
 .heat small { color: var(--g700) !important; }
@@ -152,24 +150,10 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .prT th, .prT td, .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
   .prT .wideCol, .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
 }
-/* 휴대폰: 테마별 대표주관은 분야 칸을 빼고 1~3위만 한 줄로 */
-@media (max-width: 640px) {
-  .thT { width: 100%; min-width: 0; table-layout: auto; font-size: 13px; }
-  .thT th, .thT td { padding: 10px 4px; white-space: normal; word-break: keep-all; }
-  .thT th:nth-child(2), .thT td:nth-child(2) { display: none; }
-  .thT td.rankCell { display: table-cell; font-size: 12.5px; }
-  .thT td.rankCell .rankChip:nth-child(n+4) { display: none; }
-  .thT td.rankCell { gap: 4px; }
-  .thT .rankChip { font-size: 12px; padding: 2px 6px; margin: 1px 3px 1px 0; }
-}
-
-/* 테마별 대표주관 순위 칩: 1위 진하게 → 3위 옅게, 4·5위는 글자만 */
-.rankChip { border: 0; font: inherit; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 2px 8px; cursor: pointer; white-space: nowrap; background: transparent; color: var(--g600); font-variant-numeric: tabular-nums; }
-.rankChip[data-rank="1"] { background: var(--accent); color: #fff; }
-.rankChip[data-rank="2"] { background: #f3c6cc; color: #8a1c2b; }
-.rankChip[data-rank="3"] { background: var(--accent-weak); color: var(--accent); }
-.rankChip[aria-expanded="true"] { outline: 2px solid var(--g900); outline-offset: 1px; }
-.rankChip:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
+/* 테마별 표: 칸을 누르면 그 증권사 회사 목록 */
+.cellBtn { border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; padding: 0; width: 100%; text-align: inherit; }
+.cellBtn[aria-expanded="true"] { outline: 2px solid var(--g900); outline-offset: 2px; border-radius: 3px; }
+.cellBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 .pickRow td { background: var(--g50); font-size: 13px; color: var(--g600); line-height: 1.8; }
 .pickRow td b { color: var(--g900); }
 .pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }

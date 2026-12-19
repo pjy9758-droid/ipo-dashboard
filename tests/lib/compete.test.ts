@@ -90,3 +90,26 @@ describe('no broker gets special treatment', () => {
     expect(dur).not.toContain('유진');
   });
 });
+
+import { themeMatrix } from '@/lib/compete';
+describe('themeMatrix (테마별을 섹터별처럼)', () => {
+  const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권', '유진투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10'),
+    L('none', ['KB증권'], '2025-04-10')];
+  const themes = { a: ['로봇'], b: ['로봇', 'AI 반도체'], c: ['후공정·패키징'] };
+  it('전체: columns are theme groups, busiest first; cells hold the companies, newest first', () => {
+    const m = themeMatrix(rs, themes, R, '전체');
+    expect(m.cols).toEqual(['로봇', 'AI', '반도체']);
+    const nh = m.rows.find(r => r.broker === 'NH')!;
+    expect(nh.total).toBe(2);
+    expect(nh.cells['로봇'].map(c => c.name)).toEqual(['b', 'a']);
+    expect(nh.top).toBe('로봇');
+    expect(m.covered).toBe(3);
+    expect(m.listed).toBe(4);
+  });
+  it('a group: columns are that group\'s themes and only brokers with deals there', () => {
+    const m = themeMatrix(rs, themes, R, '반도체');
+    expect(m.cols).toEqual(['후공정·패키징']);
+    expect(m.rows.map(r => r.broker)).toEqual(['삼성']);
+  });
+});
+

@@ -2,7 +2,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { approvalRates, durations, sectorExpertise, sizeShare, themeExpertise } from '@/lib/compete';
+import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix } from '@/lib/compete';
 import { THEME_GROUPS } from '@/lib/themes';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
@@ -31,8 +31,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   const [by, setBy] = useState<'sector' | 'theme'>('sector');
   const [group, setGroup] = useState<string>('전체');
   const [tPick, setTPick] = useState<{ theme: string; broker: string } | null>(null);
-  const theme = useMemo(() => themeExpertise(records, themes, range), [records, themes, range]);
-  const themeRows = theme.rows.filter(r => group === '전체' || r.group === group);
+  const tm = useMemo(() => themeMatrix(records, themes, range, group), [records, themes, range, group]);
   const sizes = useMemo(() => sizeShare(records, range), [records, range]);
   const [sizeBy, setSizeBy] = useState<'n' | 'amount'>('n');
   const approval = useMemo(() => approvalRates(records, range), [records, range]);
@@ -82,34 +81,35 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
           <div className={s.groupBar}>
-            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => setGroup(g)}>{g}</button>)}
+            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setTPick(null); }}>{g}</button>)}
           </div>
-          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 테마 확인 {theme.covered}곳 / 상장 {theme.listed}곳</p>
-          {themeRows.length ? (
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳<span className={s.swipe}> · 옆으로 밀면 전체</span></p>
+          {tm.rows.length ? (
         <div className={s.scroll}>
-          <table className={`${s.table} ${s.thT}`}>
-            <thead><tr><th>테마</th><th>분야</th><th className={s.r}>상장</th><th>대표주관 순위</th></tr></thead>
-            <tbody>{themeRows.map(r => {
-              return (
-                <Fragment key={r.theme}>
-                <tr>
-                  <td className={s.yr}>{r.theme}</td><td className={s.muted}>{r.group}</td><td className={s.r}>{r.deals}</td>
-                  {/* 순위는 색으로 (1위 진하게 → 3위 옅게), 누르면 그 증권사가 주관한 회사 */}
-                  <td className={s.rankCell}>{r.ranks.slice(0, 5).map((x, i) => {
-                    const on = tPick?.theme === r.theme && tPick.broker === x.broker;
-                    return <button key={x.broker} type="button" className={s.rankChip} data-rank={i + 1} data-testid="rank-chip" aria-expanded={on}
-                      title={`${i + 1}위 · 누르면 회사 목록`} onClick={() => setTPick(on ? null : { theme: r.theme, broker: x.broker })}>{x.broker} {x.n}</button>;
-                  })}</td>
-                </tr>
-                {tPick?.theme === r.theme && (() => { const x = r.ranks.find(y => y.broker === tPick.broker); return x ? (
-                  <tr className={s.pickRow}><td colSpan={4} data-testid="theme-picks"><b>{x.broker}</b> · {r.theme} {x.companies.length}곳 {x.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}</Link>)}</td></tr>
-                ) : null; })()}
-                </Fragment>
-              );
-            })}</tbody>
+          <table className={`${s.table} ${s.fixed}`}>
+            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: `calc((100% - 298px) / ${tm.cols.length})` }} />)}</colgroup>
+            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>{group === '전체' ? '주력 분야' : '주력 테마'}</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
+            <tbody>{tm.rows.map(r => (
+              <Fragment key={r.broker}>
+              <tr>
+                <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
+                {tm.cols.map(x => {
+                  const list = r.cells[x] ?? [];
+                  const share = list.length / r.total;
+                  const on = tPick?.theme === x && tPick.broker === r.broker;
+                  return <td key={x} className={`${s.r} ${s.heat}`} {...(list.length ? { 'data-share': String(Math.round(share * 1000) / 1000), style: { backgroundColor: heat(share) } } : {})}>
+                    {list.length ? <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${r.broker} ${x} ${list.length}곳`}
+                      onClick={() => setTPick(on ? null : { theme: x, broker: r.broker })}>{list.length}<small className={s.excl}>{pct(share)}</small></button> : <span className={s.zero}>·</span>}</td>;
+                })}
+              </tr>
+              {tPick?.broker === r.broker && r.cells[tPick.theme] && (
+                <tr className={s.pickRow}><td colSpan={3 + tm.cols.length} data-testid="theme-picks"><b>{r.broker}</b> · {tPick.theme} {r.cells[tPick.theme].length}곳 {r.cells[tPick.theme].map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}</Link>)}</td></tr>
+              )}
+              </Fragment>
+            ))}</tbody>
           </table>
         </div>
-          ) : <p className={s.secNote}>{theme.covered ? '이 분야 상장 없음' : '테마 수집 중 (몇 번의 수집에 걸쳐 채워짐)'}</p>}
+          ) : <p className={s.secNote}>{tm.covered ? '이 분야 상장 없음' : '테마 수집 중 (몇 번의 수집에 걸쳐 채워짐)'}</p>}
         </div>
       )}
       {view === 'sizes' && (

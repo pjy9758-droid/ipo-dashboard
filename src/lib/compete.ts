@@ -2,7 +2,7 @@ import type { IpoRecord } from './types';
 import { brokerShort, leadBrokers } from './brokers';
 import { SECTORS, sectorOf } from './sector';
 import { daysBetween } from './dates';
-import { THEMES, groupOf } from './themes';
+import { THEMES, THEME_GROUPS, groupOf } from './themes';
 
 /** 고른 기간 (연도, 양 끝 포함) */
 export interface YearRange { from: number; to: number }
@@ -43,6 +43,26 @@ export function themeExpertise(records: IpoRecord[], themes: Record<string, stri
       companies: [...ys].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => ({ id: r.id, name: r.name })) })) };
   }).filter(r => r.deals).sort((a, b) => b.deals - a.deals || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
   return { rows, covered: covered.length, listed: rs.length };
+}
+
+/** 테마별을 섹터별처럼: 증권사 × (전체면 테마 분야, 아니면 그 분야의 테마). 칸에는 그 회사들 (최근 상장 먼저) */
+export function themeMatrix(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange, group: string) {
+  const rs = listedIn(records, range);
+  const covered = rs.filter(r => themes[r.id]);
+  const colsOf = (r: IpoRecord) => [...new Set(group === '전체' ? themes[r.id].map(t => groupOf(t)!).filter(Boolean) : themes[r.id].filter(t => groupOf(t) === group))];
+  const order = group === '전체' ? THEME_GROUPS.map(g => g.group) : THEMES;
+  const xs = covered.filter(r => colsOf(r).length);
+  const totals = new Map<string, number>();
+  for (const r of xs) for (const c of colsOf(r)) totals.set(c, (totals.get(c) ?? 0) + 1);
+  const cols = [...totals.keys()].sort((a, b) => (totals.get(b)! - totals.get(a)!) || order.indexOf(a) - order.indexOf(b));
+  const rows = topN(byLead(xs)).map(([broker, ys]) => {
+    const cells: Record<string, { id: string; name: string }[]> = {};
+    for (const r of [...ys].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')))
+      for (const c of colsOf(r)) (cells[c] ??= []).push({ id: r.id, name: r.name });
+    const top = Object.entries(cells).sort((a, b) => b[1].length - a[1].length || cols.indexOf(a[0]) - cols.indexOf(b[0]))[0]?.[0];
+    return { broker, total: ys.length, cells, top };
+  });
+  return { cols, rows, covered: covered.length, listed: rs.length };
 }
 
 export const SIZE_BANDS = [
