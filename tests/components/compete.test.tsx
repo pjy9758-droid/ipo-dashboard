@@ -23,7 +23,8 @@ describe('주관사 경쟁력', () => {
     expect(screen.queryByTestId('sector')).toBeNull();
     const nh = within(screen.getByTestId('durations')).getByText('NH').closest('tr')!;
     expect(nh.textContent).toContain('60일');
-    expect(nh.getAttribute('data-few')).toBe('true');
+    expect(nh.getAttribute('data-few')).toBeNull();                // 건수 적어도 흐리게 하지 않음
+    expect(screen.queryByText(/흐리게/)).toBeNull();
   });
   it('widening the range brings older deals in', () => {
     render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);

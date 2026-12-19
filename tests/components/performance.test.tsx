@@ -18,7 +18,7 @@ describe('딜 성과 분석', () => {
     const top = within(t).getByText('1,000:1 이상').closest('tr')!;
     expect(top.textContent).toContain('+20.0%');
     expect(top.textContent).toContain('상회 1/2');
-    expect(top.getAttribute('data-few')).toBe('true');           // 5건 미만은 흐리게
+    expect(top.getAttribute('data-few')).toBeNull();             // 건수 적어도 흐리게 하지 않음
   });
   it('switches factor, shows the average discount for brokers, and can show medians', () => {
     render(<PerformanceSection records={rs} today="2026-12-15" />);

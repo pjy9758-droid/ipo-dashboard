@@ -89,7 +89,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .perfSep { width: 1px; height: 18px; background: var(--g200); margin: 0 6px; }
 .perfSel { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 7px 12px; font: inherit; font-size: 14px; font-weight: 600; color: var(--g900); cursor: pointer; }
 .perfTo { color: var(--g500); }
-.few td { opacity: .45; }
 
 /* 주관사 경쟁력 */
 .zero { color: var(--g300); }
@@ -138,8 +137,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .fixed th, .fixed td { padding: 8px 6px; white-space: nowrap; }
   .fixed .secTh { white-space: normal !important; min-width: 52px; max-width: 64px; font-size: 11.5px; }
   .fixed th:first-child, .fixed td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: inset -1px 0 0 var(--g200); }
-  /* 흐린 행: 고정 칸까지 투명하면 밑으로 밀린 칸이 비쳐 보이므로 고정 칸은 글자색으로만 흐리게 */
-  .fixed tr.few td:first-child { opacity: 1; color: var(--g400); }
   .swipe { display: inline; }
   .rateT th:nth-child(n+3):nth-child(-n+5), .rateT td:nth-child(n+3):nth-child(-n+5) { display: none; }
   .durT th:nth-child(n+3):nth-child(-n+5), .durT td:nth-child(n+3):nth-child(-n+5) { display: none; }

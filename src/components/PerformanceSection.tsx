@@ -35,7 +35,7 @@ export function PerformanceSection({ records, today }: { records: IpoRecord[]; t
           <thead><tr><th>구간</th><th className={s.r}>건수</th>{METRICS.map(m => <th key={m.key} className={s.r}>{m.label}</th>)}{factor === 'broker' && <th className={s.r}>평균 할인율</th>}</tr></thead>
           <tbody>
             {groups.map(g => (
-              <tr key={g.key} data-few={g.n < 5} className={g.n < 5 ? s.few : ''} title={g.n < 5 ? '5건 미만: 우연에 좌우되기 쉬움' : undefined}>
+              <tr key={g.key}>
                 <td className={s.yr}>{g.label}</td>
                 <td className={s.r}>{g.n}</td>
                 {METRICS.map(m => { const c = g.metrics[m.key], v = c[stat]; return (
@@ -47,7 +47,7 @@ export function PerformanceSection({ records, today }: { records: IpoRecord[]; t
           </tbody>
         </table>
       </div>
-      <p className={s.secNote}>1개월~1년은 그 기간이 지난 회사만 셉니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액. 5건 미만 구간은 흐리게 표시합니다.</p>
+      <p className={s.secNote}>1개월~1년은 그 기간이 지난 회사만 셉니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.</p>
     </section>
   );
 }
