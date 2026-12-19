@@ -116,6 +116,5 @@ th[aria-sort] .sortBtn { color: var(--g900); }
   .mixHead small { font-size: 11px; margin-left: 4px; }
   .mixHead b { font-size: 13px; white-space: nowrap; }
 }
-/* 제목: '공모금액 …억'은 쪼개지 않고, 휴대폰에서는 둘째 줄로 */
+/* 제목: "공모금액 …억"은 쪼개지 않는다 */
 .titleAmt { white-space: nowrap; }
-@media (max-width: 640px) { .titleAmt { display: block; } }

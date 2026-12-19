@@ -8,6 +8,7 @@ import { CAL_KINDS } from '@/lib/calendar';
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, STAGE_LABEL, bandPosition, fmtComp, fmtSignedPct, returnOf } from '@/lib/format';
 import s from './weekly.module.css';
+import { FitLine } from './FitLine';
 
 const md = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8))}` : DASH);
 const won = (x?: number) => (x == null ? DASH : `${x.toLocaleString('ko-KR')}원`);
@@ -53,7 +54,7 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
     <main className={s.wrap}>
       <style>{PHONE_CSS}</style>
       <header className={s.head}>
-        <h1>주간 리포트 {md(w.start)} ~ {md(w.end)}</h1>
+        <FitLine>주간 리포트 {md(w.start)} ~ {md(w.end)}</FitLine>
         <div className={s.nav}>
           <button type="button" onClick={() => setStart(addDays(start, -7))}>지난 주</button>
           <button type="button" className={start === thisWeek ? s.on : ''} onClick={() => setStart(thisWeek)}>이번 주</button>

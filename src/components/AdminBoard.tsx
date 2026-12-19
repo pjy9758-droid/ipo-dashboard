@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { decryptJson, type AdminPack } from '@/lib/admin-crypto';
 import type { AdminStats } from '@/lib/admin-stats';
 import s from './admin.module.css';
+import { FitLine } from './FitLine';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -38,7 +39,7 @@ export function AdminBoard() {
   if (!data) return (
     <main className={s.wrap}>
       <form className={s.lock} onSubmit={open}>
-        <h1>관리자</h1>
+        <FitLine>관리자</FitLine>
         <label htmlFor="admin-pw">비밀번호</label>
         <input id="admin-pw" type="password" autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} autoFocus />
         <button type="submit" disabled={busy || !pw}>{busy ? '여는 중' : '들어가기'}</button>
@@ -56,7 +57,7 @@ export function AdminBoard() {
   const all = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
   return (
     <main className={s.wrap}>
-      <h1>관리자 <small>{kst(data.builtAt)} 기준</small></h1>
+      <FitLine>관리자 <small>{kst(data.builtAt)} 기준</small></FitLine>
 
       <section className={s.sec} data-testid="visitors">
         <h2>방문자 <small>하루 단위 집계 · 매일 쌓음</small></h2>

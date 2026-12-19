@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { PolicyIssue, Target } from '@/lib/policy-issues';
 import type { NewsItem, PressRelease } from '@/lib/types';
 import s from './policy.module.css';
+import { FitLine } from './FitLine';
 
 const TARGETS: Target[] = ['발행사', '주관사', '기관투자자', '일반투자자'];
 const fmtDate = (d: string) => d.slice(0, 10).replaceAll('-', '.');
@@ -28,7 +29,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>IPO에 영향을 주는 제도 변화 {issues.length}건, 그중 {live}건 시행 중</h1>
+        <FitLine>IPO에 영향을 주는 제도 변화 {issues.length}건, 그중 {live}건 시행 중</FitLine>
         <p className={s.sub}>금융위원회·금융감독원·한국거래소 발표를 쟁점 위주로 요약. 원문은 각 항목의 출처에서 확인</p>
       </header>
       <div className={s.filters} role="group" aria-label="영향 대상">

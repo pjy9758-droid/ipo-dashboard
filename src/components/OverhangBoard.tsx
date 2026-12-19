@@ -6,6 +6,7 @@ import type { Holding } from '@/lib/holdings';
 import { overhangRows } from '@/lib/overhang';
 import { DASH, MARKET_LABEL, fmtSignedPct } from '@/lib/format';
 import s from './overhang.module.css';
+import { FitLine } from './FitLine';
 
 const WINDOWS = [30, 60, 90];
 const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
@@ -22,7 +23,7 @@ export function OverhangBoard({ records, holdings, today, asOf }: { records: Ipo
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>앞으로 {days}일 물량 해제 {rows.length}건</h1>
+        <FitLine>앞으로 {days}일 물량 해제 {rows.length}건</FitLine>
         <p>{companies}개 회사 · 기준 {asOf}</p>
       </header>
       <div className={s.bar}>

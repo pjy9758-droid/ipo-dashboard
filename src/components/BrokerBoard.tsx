@@ -7,6 +7,7 @@ import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/br
 import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
 import { PcNote } from './PcNote';
+import { FitLine } from './FitLine';
 
 const n = (x: number) => (x ? String(x) : '–');
 const rankText = (r: { rank: number; tied: boolean }) => `${r.tied ? '공동 ' : ''}${r.rank}위`;
@@ -92,9 +93,9 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{head1}{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, head1); return (
+        <FitLine>{head1}{[yearA, year].map((y, k) => { const r = find(k === 0 ? prev : cur, head1); return (
           <span key={k}>{k ? ' · ' : ' '}<span className={s.hl} data-testid={k === 1 ? 'home-badge' : undefined}>{yy(y)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</span>
-        ); })}</h1>
+        ); })}</FitLine>
         <p className={s.sub}>증권사별 예비심사 청구와 심사 결과. 왼쪽 연도 승인 건수 순</p>
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>

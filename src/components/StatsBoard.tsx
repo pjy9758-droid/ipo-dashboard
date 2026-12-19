@@ -13,6 +13,7 @@ import { YearCompare } from './YearCompare';
 import { PerformanceSection } from './PerformanceSection';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
+import { FitLine } from './FitLine';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
@@ -37,7 +38,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>통계</h1>
+        <FitLine>통계</FitLine>
         <p className={s.sub}>{first}~{last}년 상장·수요예측·상장 후 주가·예비심사 · 기준 {asOf}</p>
         <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외 · 스팩합병 상장은 포함 (수요예측·상장 후 성과는 일반 상장만)</p>
       </header>

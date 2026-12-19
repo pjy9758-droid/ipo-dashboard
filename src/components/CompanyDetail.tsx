@@ -9,6 +9,7 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPc
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 import { MarketTag } from './MarketTag';
+import { FitLine } from './FitLine';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
 const shares = (x?: number) => (x != null ? `${x.toLocaleString('ko-KR')}주` : DASH);
@@ -63,7 +64,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
       <main className={s.wrap}>
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
-          <h1>{r.name}</h1>
+          <FitLine>{r.name}</FitLine>
           <p><MarketTag market={r.market} /> {sub}</p>
         </header>
 

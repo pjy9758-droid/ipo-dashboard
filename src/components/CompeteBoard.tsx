@@ -5,6 +5,7 @@ import { approvalRates, durations, sectorExpertise, sizeShare, themeExpertise } 
 import { THEME_GROUPS } from '@/lib/themes';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
+import { FitLine } from './FitLine';
 
 const FIRST = 2016;
 const FEW = 5;
@@ -39,7 +40,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>주관사 경쟁력</h1>
+        <FitLine>주관사 경쟁력</FitLine>
         <p className={s.sub}>일반 상장 기준 · 공동주관은 증권사마다 1건 · 기준 {asOf}</p>
       </header>
       <section className={s.sec}>

@@ -10,6 +10,7 @@ import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
 import d from './deals.module.css';
+import { FitLine } from './FitLine';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -45,7 +46,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>유사 딜 비교</h1>
+        <FitLine>유사 딜 비교</FitLine>
         <p className={s.sub}>일반 상장만 · 상장일 기준 · {asOf} 수집. 밸류에이션 방법·배수·할인율은 증권신고서 공모가 산정 요약표</p>
       </header>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>

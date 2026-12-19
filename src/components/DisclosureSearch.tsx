@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { DISCLOSURE_KINDS, classifyDisclosure, decodeHistory, searchDisclosures, type DisclosureKind, type DisclosureRow, type HistoryFile } from '@/lib/disclosures';
 import s from './disclosures.module.css';
+import { FitLine } from './FitLine';
 
 /** DART 공시통합검색처럼: 회사명 검색 + 공시 종류 체크. 이 사이트가 모으는 IPO 회사의 최근 1년 공시 */
 export interface HistoryCompany { id: string; name: string; n: number }
@@ -35,7 +36,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>DART 공시</h1>
+        <FitLine>DART 공시</FitLine>
         <p className={s.sub}>IPO 회사 {companies}곳의 최근 1년 공시 · 2016년 이후 상장사 {history.length.toLocaleString('ko-KR')}곳은 회사명을 검색해 10년치를 불러옴 · 기준 {asOf} · 제목을 누르면 DART 원문</p>
       </header>
       <section className={s.box} aria-label="공시 검색">

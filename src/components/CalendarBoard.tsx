@@ -7,6 +7,7 @@ import { addDays } from '@/lib/dates';
 import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type CalKind } from '@/lib/calendar';
 import { brokerShort } from '@/lib/brokers';
 import s from './calendar.module.css';
+import { FitLine } from './FitLine';
 
 const LANES = 4;
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -32,7 +33,7 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>{ym.y}년 {ym.m}월 공모 일정 {inMonth.length}건</h1>
+        <FitLine>{ym.y}년 {ym.m}월 공모 일정 {inMonth.length}건</FitLine>
         <p className={s.sub}>
           <span data-testid="cal-now" className={s.now}>진행 중 <b>{nowN}</b></span>
           <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b>{nextN}</b></span>

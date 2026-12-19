@@ -16,3 +16,15 @@ describe('same page frame on every menu page', () => {
     expect(src.indexOf('className={s.head}')).toBeLessThan(src.indexOf('className={s.views}'));
   });
 });
+
+describe('page titles stay on one line', () => {
+  const BOARDS = ['AdminBoard', 'CalendarBoard', 'DealsBoard', 'WeeklyBoard', 'OverhangBoard', 'BrokerBoard', 'ListingsBoard', 'HoldingsBoard',
+    'QueueBoard', 'CompeteBoard', 'PolicyBoard', 'StatsBoard', 'CompanyDetail', 'DisclosureSearch', 'LeagueBoard', 'Dashboard'];
+  for (const b of BOARDS) {
+    it(`${b}: every title uses FitLine (shrinks instead of wrapping)`, () => {
+      const src = readFileSync(`src/components/${b}.tsx`, 'utf-8');
+      expect(src).not.toMatch(/<h1[\s>]/);
+      expect(src).toMatch(/<FitLine/);
+    });
+  }
+});

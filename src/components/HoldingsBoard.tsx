@@ -5,6 +5,7 @@ import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/li
 import { daysBetween } from '@/lib/dates';
 import s from './holdings.module.css';
 import { PcNote } from './PcNote';
+import { FitLine } from './FitLine';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
 /** 평가손익은 억 단위로 통일. 1억 이상은 소수 1자리, 그 아래는 2자리, 0.01억 미만은 3자리 */
@@ -45,7 +46,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <h1>주관사 물량</h1>
+        <FitLine>주관사 물량</FitLine>
         <p>주관사가 공모에서 받은 물량과 팔 수 있는 날 · 공시에서 확인할 수 있는 물량만 표시 · 기준 {asOf}{soon ? <span className={s.badge}>30일 안에 풀림 {soon}건</span> : null}</p>
       </header>
       <PcNote>휴대폰에서는 매도 가능일·회사·구분·수익률만 보여 줍니다. 수량·취득가·평가손익은 PC 화면에서 볼 수 있습니다.</PcNote>

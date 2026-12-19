@@ -10,6 +10,7 @@ import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon } from '@/lib/format';
 import s from './listings.module.css';
 import { PcNote } from './PcNote';
+import { FitLine } from './FitLine';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -61,10 +62,10 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     <main className={s.wrap}>
       <header className={s.head}>
         {view === 'listed' ? <>
-          <h1>{label} 상장 {rows.length}곳, <span className={s.titleAmt} data-testid="title-amount">공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</span></h1>
+          <FitLine>{label} 상장 {rows.length}곳, <span className={s.titleAmt} data-testid="title-amount">공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</span></FitLine>
           <p className={s.sub}>상장일 기준 · 오늘까지 상장한 회사 · {asOf} 수집</p>
         </> : <>
-          <h1>{label} 미승인·철회 {review.length}곳</h1>
+          <FitLine>{label} 미승인·철회 {review.length}곳</FitLine>
           <p className={s.sub}>미승인 {review.filter(x => x.kind === 'rejected').length} · 심사 철회 {review.filter(x => x.kind === 'withdrawn').length} · 공모 철회 {review.filter(x => x.kind === 'offerWithdrawn').length} · 미승인·심사 철회는 결과일, 공모 철회는 증권신고서 제출일 기준 · {asOf} 수집</p>
         </>}
       </header>
