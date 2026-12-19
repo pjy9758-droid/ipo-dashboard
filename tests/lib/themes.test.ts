@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { THEME_GROUPS, keywordHits, themesOf, KEYWORDS } from '@/lib/themes';
+import { THEME_GROUPS, keywordHits, themesOf, KEYWORDS, groupOf } from '@/lib/themes';
 
 describe('theme rules', () => {
   it('every theme has keywords and belongs to one group', () => {
@@ -96,3 +96,17 @@ describe('merged themes', () => {
     expect(one('의료 AI')).toEqual(['디지털 헬스·의료 AI']);
   });
 });
+
+describe('신약 개발 theme', () => {
+  const one = (b: string) => themesOf(keywordHits(b, b), b);
+  it('is in 바이오·헬스 and catches new-drug developers', () => {
+    expect(groupOf('신약 개발')).toBe('바이오·헬스');
+    expect(one('당사는 2019년 3월 설립된 합성신약 개발 전문기업으로')).toContain('신약 개발');
+    expect(one('혁신신약개발 전문 벤처기업')).toContain('신약 개발');
+    expect(one('당사는 임상 2상을 진행 중인 신약 후보물질을 보유')).toContain('신약 개발');
+  });
+  it('does not tag a cosmetics or chip company', () => {
+    expect(one('당사는 기초화장품을 만듭니다.')).not.toContain('신약 개발');
+  });
+});
+

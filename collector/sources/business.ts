@@ -29,20 +29,24 @@ import { plain } from './dart-terms';
 
 /** 낱말 목록을 바꾸면 올린다 (전부 다시 읽음) */
 export const THEMES_V = 1;
-export type ThemeEntry = { s: string; h: Record<string, [number, number]> } | { none: true };
+/** 테마 낱말을 더하면 올린다: 예전에 센 회사는 값을 유지한 채 조금씩 다시 센다 */
+export const KEYWORDS_V = 2;
+export type ThemeEntry = { s: string; h: Record<string, [number, number]>; k?: number } | { none: true; k?: number };
 export interface ThemesFile { v: number; byId: Record<string, ThemeEntry> }
 
 /** 상장 회사의 첫 증권신고서에서 사업 내용 낱말을 센다. 최근 상장부터, 한 번에 limit건 */
 export async function updateThemes(records: IpoRecord[], prev: ThemesFile, rceptOf: (corpCode: string) => string | undefined,
   docOf: (rceptNo: string) => Promise<string | undefined>, limit: number): Promise<ThemesFile> {
   const byId: Record<string, ThemeEntry> = prev.v === THEMES_V ? { ...prev.byId } : {};
-  const todo = records.filter(r => r.corpCode && !byId[r.id] && rceptOf(r.corpCode))
-    .sort((a, b) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9'));
-  for (const r of todo.slice(0, limit)) {
+  const newest = (a: IpoRecord, b: IpoRecord) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9');
+  const can = records.filter(r => r.corpCode && rceptOf(r.corpCode));
+  const fresh = can.filter(r => !byId[r.id]).sort(newest);
+  const stale = can.filter(r => byId[r.id] && (byId[r.id].k ?? 1) < KEYWORDS_V).sort(newest);
+  for (const r of [...fresh, ...stale].slice(0, limit)) {
     let doc: string | undefined;
     try { doc = await docOf(rceptOf(r.corpCode!)!); } catch (e) { console.warn(`테마 ${r.name}: ${(e as Error).message}`); continue; }
     const b = doc ? businessText(plain(doc)) : undefined;
-    byId[r.id] = b ? { s: b.summary, h: keywordHits(b.body, b.head) } : { none: true };
+    byId[r.id] = b ? { s: b.summary, h: keywordHits(b.body, b.head), k: KEYWORDS_V } : { none: true, k: KEYWORDS_V };
   }
   return { v: THEMES_V, byId };
 }

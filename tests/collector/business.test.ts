@@ -24,7 +24,7 @@ describe('businessText from a prospectus', () => {
   });
 });
 
-import { updateThemes, THEMES_V } from '../../collector/sources/business';
+import { updateThemes, THEMES_V, KEYWORDS_V } from '../../collector/sources/business';
 import { rec } from '../helpers/record';
 
 describe('updateThemes', () => {
@@ -44,11 +44,22 @@ describe('updateThemes', () => {
   });
   it('a filing with no business section is remembered so it is not fetched again', async () => {
     const out = await updateThemes([R('a', '2026-01-01', 'c')], { v: THEMES_V, byId: {} }, () => '1', async () => '요약만', 5);
-    expect(out.byId.a).toEqual({ none: true });
+    expect(out.byId.a).toEqual({ none: true, k: KEYWORDS_V });
   });
   it('a new keyword version starts over', async () => {
     const out = await updateThemes([R('a', '2026-01-01', 'c')], { v: THEMES_V - 1, byId: { z: { s: 'x', h: {} } } }, () => '1', async () => doc, 5);
     expect(out.byId.z).toBeUndefined();
     expect(out.v).toBe(THEMES_V);
   });
+  it('after keywords are added, old counts stay until each company is recounted, new companies first', async () => {
+    const seen: string[] = [];
+    const prev = { v: THEMES_V, byId: { a: { s: '이전 a', h: {} }, b: { s: '이전 b', h: {} } } };
+    const codes: Record<string, string> = { ca: '1', cb: '2', cn: '3' };
+    const out = await updateThemes([R('a', '2020-01-01', 'ca'), R('b', '2024-01-01', 'cb'), R('n', '2026-01-01', 'cn')], prev,
+      c => codes[c], async n => { seen.push(n); return doc; }, 2);
+    expect(seen).toEqual(['3', '2']);                                  // 새 회사 먼저, 그다음 최근 상장 순으로 다시 셈
+    expect((out.byId.b as { k?: number }).k).toBe(KEYWORDS_V);
+    expect(out.byId.a).toEqual({ s: '이전 a', h: {} });               // 아직 다시 세지 않은 곳은 예전 값 유지
+  });
 });
+
