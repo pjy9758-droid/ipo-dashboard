@@ -121,7 +121,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .wide { width: max-content; min-width: 100%; }
 .wide th:first-child, .wide td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; box-shadow: inset -1px 0 0 var(--g200); }
 .wide tr.allRow td:first-child { background: var(--g50); }
-.wide tr.pickRow td:first-child { position: static; box-shadow: none; background: var(--g50); }
 .secTh { white-space: normal !important; word-break: keep-all; line-height: 1.3; vertical-align: bottom; }
 /* 섹터별·테마별: 머리글은 모두 아래 줄에 맞추고, 건수 칸은 머리글과 함께 가운데 */
 .fixed th { vertical-align: bottom; }
@@ -171,7 +170,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .pickList li a { white-space: nowrap; }
 /* 옆으로 미는 표에서도 목록은 화면 안에 */
 .pickInner { max-width: 100%; }
-.fixed tr.pickRow td:first-child { position: static; box-shadow: none; background: var(--g50); }
 .pickRow td .pickList a { margin-left: 0; }
 .pickUw { font-size: 12px; color: var(--g600); }
 .pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }

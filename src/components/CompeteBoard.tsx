@@ -74,7 +74,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
                   on={pick?.t === 'sector' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'sector', row: r.broker, col: x })} />)}
               </tr>
               {pick?.t === 'sector' && pick.row === r.broker && r.companies[pick.col] && (
-                <PickRow span={3 + sector.sectors.length} testId="sector-picks" title={`${r.broker} · ${pick.col}`} list={r.companies[pick.col]} />
+                <PickRow span={2 + sector.sectors.length} testId="sector-picks" broker={r.broker} title={pick.col} list={r.companies[pick.col]} />
               )}
               </Fragment>
             ))}
@@ -100,7 +100,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
                   on={pick?.t === 'theme' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'theme', row: r.broker, col: x })} />)}
               </tr>
               {pick?.t === 'theme' && pick.row === r.broker && r.cells[pick.col] && (
-                <PickRow span={3 + tm.cols.length} testId="theme-picks" title={`${r.broker} · ${pick.col}`} list={r.cells[pick.col]} />
+                <PickRow span={2 + tm.cols.length} testId="theme-picks" broker={r.broker} title={pick.col} list={r.cells[pick.col]} />
               )}
               </Fragment>
             ))}
@@ -189,16 +189,16 @@ function CountCell({ list, total, label, on, onPick, grey = false }: { list?: Pi
 }
 
 /** 누른 칸의 회사: 이름(상세 링크) · 시장 · 대표주관 */
-function PickRow({ span, testId, title, list }: { span: number; testId: string; title: string; list: PickCo[] }) {
+function PickRow({ span, testId, broker, title, list }: { span: number; testId: string; broker: string; title: string; list: PickCo[] }) {
   // 표를 옆으로 밀어도 목록은 보이는 자리에 머물게 (표 칸 안에서는 sticky가 듣지 않음)
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current, box = el?.closest('[data-hscroll]') as HTMLElement | null;
     if (!el || !box) return;
-    // 고정된 증권사 칸 오른쪽부터 보이는 폭만큼
+    // 목록 칸은 증권사 칸 바로 오른쪽에서 시작: 민 만큼 따라가고, 보이는 폭만큼만 쓴다
     const place = () => {
       const left = (el.closest('table')?.querySelector('th') as HTMLElement | null)?.offsetWidth ?? 0;
-      el.style.transform = `translateX(${box.scrollLeft + left}px)`;
+      el.style.transform = `translateX(${box.scrollLeft}px)`;
       el.style.width = `${Math.max(160, box.clientWidth - left - 16)}px`;
     };
     place();
@@ -207,7 +207,7 @@ function PickRow({ span, testId, title, list }: { span: number; testId: string; 
     return () => { box.removeEventListener('scroll', place); window.removeEventListener('resize', place); };
   }, []);
   return (
-    <tr className={s.pickRow}><td colSpan={span} data-testid={testId}><div ref={ref} className={s.pickInner}>
+    <tr className={s.pickRow}><td className={s.yr}>{broker}</td><td colSpan={span} data-testid={testId}><div ref={ref} className={s.pickInner}>
       <b>{title}</b> {list.length}곳
       <ul className={s.pickList}>{list.map(c => (
         <li key={c.id} data-testid="pick-co"><Link href={`/company/${c.id}/`}>{c.name}</Link><MarketTag market={c.market} />{c.brokers && <span className={s.pickUw}>{c.brokers}</span>}</li>

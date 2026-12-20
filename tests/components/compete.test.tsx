@@ -198,3 +198,17 @@ describe('전체 줄은 회색', () => {
   });
 });
 
+describe('회사 목록 줄도 증권사 칸을 가리지 않음', () => {
+  it('the list row keeps the broker name in the pinned first cell and the list beside it', () => {
+    const rs = [rec({ id: 'a', name: '로봇가', dates: { listing: '2025-01-10' }, offer: { underwriters: ['유진투자증권'] } })];
+    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['로봇'] }} today="2026-12-18" asOf="2026-12-18" />);
+    const tb = screen.getByTestId('themes');
+    fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 1곳/ }));
+    const row = within(tb).getByTestId('theme-picks').closest('tr')!;
+    const cells = row.querySelectorAll('td');
+    expect(cells).toHaveLength(2);
+    expect(cells[0].textContent).toBe('유진');
+    expect(cells[1].getAttribute('data-testid')).toBe('theme-picks');
+  });
+});
+
