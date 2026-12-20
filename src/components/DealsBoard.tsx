@@ -6,7 +6,7 @@ import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER
 import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText } from '@/lib/format';
+import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa } from '@/lib/format';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
@@ -145,7 +145,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
       <h2 className={d.h2}>딜 목록 <small>최근 상장 순</small></h2>
       {anchor && (
         <div className={d.likeHead} data-testid="like-head">
-          <p><b>{byId.get(like)?.name}</b>과 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
+          <p><b>{byId.get(like)?.name}</b>{gwaWa(byId.get(like)?.name ?? '')} 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
           {anchor.peers.length > 0 && <p><span>신고서 비교회사</span> {anchor.peers.join(', ')}</p>}
           {(anchor.listed?.length ?? 0) > 0 && <p><span>비슷한 상장사 (AI)</span> {anchor.listed!.map(x => x.name).join(', ')}</p>}
         </div>

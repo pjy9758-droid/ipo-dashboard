@@ -123,7 +123,7 @@ describe('기준 회사로 AI 유사 딜 찾기', () => {
     expect(names()).toEqual(['다장비', '가바이오']);   // 기간(2년) 조건보다 AI 순서가 우선
     expect(within(screen.getByTestId('deals')).getAllByTestId('deal-why').map(e => e.textContent)).toEqual(['같은 장비 수주형', '같은 바이오']);
     const head = screen.getByTestId('like-head');
-    expect(head.textContent).toContain('대상회사');
+    expect(head.textContent).toContain('대상회사와 비슷한');
     expect(head.textContent).toContain('삼성바이오');
     expect(head.textContent).toContain('셀트리온');
     expect(screen.getByTestId('sum-count').textContent).toContain('2건');

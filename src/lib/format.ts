@@ -88,3 +88,10 @@ export function postponedText(r: IpoRecord): string | undefined {
   return parts.join(', ');
 }
 
+
+/** 이름 뒤에 붙일 '과'/'와' (받침 있으면 과). 한글로 끝나지 않으면 '과(와)' */
+export function gwaWa(name: string): string {
+  const c = name.trim().slice(-1).charCodeAt(0);
+  if (!(c >= 0xac00 && c <= 0xd7a3)) return '과(와)';
+  return (c - 0xac00) % 28 ? '과' : '와';
+}

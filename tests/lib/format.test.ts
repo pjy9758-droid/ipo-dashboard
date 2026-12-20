@@ -20,3 +20,18 @@ describe('valuation method names', () => {
     expect(valuationText({ model: 'PER(주가수익비율)', multiple: 12.34 })).toMatchObject({ main: 'PER', sub: '12.3배' });
   });
 });
+
+import { gwaWa } from '@/lib/format';
+describe('gwaWa (과/와)', () => {
+  it('picks 과 after a final consonant and 와 after a vowel', () => {
+    expect(gwaWa('디티에스')).toBe('와');
+    expect(gwaWa('삼성전자')).toBe('와');
+    expect(gwaWa('케이뱅크')).toBe('와');
+    expect(gwaWa('엘지씨엔에스')).toBe('와');
+    expect(gwaWa('한텍')).toBe('과');
+    expect(gwaWa('에이피알')).toBe('과');
+  });
+  it('falls back to 과(와) when the name ends in a non-Korean letter', () => {
+    expect(gwaWa('LG CNS')).toBe('과(와)');
+  });
+});
