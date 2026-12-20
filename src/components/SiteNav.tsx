@@ -3,7 +3,7 @@ import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
 import { SearchBox } from './SearchBox';
 
-type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'stats-pricing' | 'stats-after' | 'stats-review' | 'stats-sectors' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'weekly' | 'queue' | 'deals' | 'policy' | 'disclosures' | 'company';
+type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'stats-pricing' | 'stats-after' | 'stats-review' | 'stats-sectors' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'weekly' | 'queue' | 'deals' | 'peers' | 'policy' | 'disclosures' | 'company';
 
 /** 위 줄 묶음 7개와 묶음 안의 탭 (묶음을 누르면 첫 탭으로 간다) */
 const GROUPS: { label: string; tabs: { key: Page; href: string; label: string }[] }[] = [
@@ -12,7 +12,7 @@ const GROUPS: { label: string; tabs: { key: Page; href: string; label: string }[
   { label: 'IPO 기업', tabs: [{ key: 'listings', href: '/listings/', label: '상장 리스트' }, { key: 'queue', href: '/queue/', label: '심사 경과' }] },
   { label: '통계', tabs: [{ key: 'stats', href: '/stats/', label: '개요' }, { key: 'stats-review', href: '/stats/review/', label: '예비심사' }, { key: 'stats-pricing', href: '/stats/pricing/', label: '수요예측' }, { key: 'stats-after', href: '/stats/after/', label: '상장 후 성과' }, { key: 'stats-sectors', href: '/stats/sectors/', label: '섹터·테마' }] },
   { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '예비심사 순위' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '경쟁력' }, { key: 'holdings', href: '/holdings/', label: '주관사 물량' }] },
-  { label: '유사 딜', tabs: [{ key: 'deals', href: '/deals/', label: '유사 딜' }] },
+  { label: '유사 딜', tabs: [{ key: 'deals', href: '/deals/', label: '유사 딜' }, { key: 'peers', href: '/peers/', label: '비교회사 사전' }] },
   { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }] },
 ];
 
