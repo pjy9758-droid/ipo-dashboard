@@ -23,6 +23,7 @@ describe('묶음 메뉴', () => {
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
     expect(href('공시·정책')).toMatch(/^\/policy\/?$/);
     expect(href('유사 딜')).toMatch(/^\/deals\/?$/);
+    expect(document.querySelector('a[href^="/peers"]')).toBeNull();   // 비교회사 사전은 없앰
   });
   it('home has no second row', () => {
     render(<SiteNav current="home" />);

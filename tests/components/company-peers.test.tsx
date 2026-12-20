@@ -17,7 +17,10 @@ describe('유사기업 on the company page', () => {
     render(<CompanyDetail record={r} today="2026-12-20" peers={peers} similarRecords={[peerRec]} />);
     const box = screen.getByTestId('ai-peers');
     expect(within(box).getByRole('heading', { level: 2 }).textContent).toContain('유사기업');
-    expect(within(box).getByTestId('filing-peers').textContent).toContain('SNT에너지, 비에이치아이');
+    const fp = screen.getByTestId('filing-peers');            // 공모 정보 표 안의 '비교회사' 칸
+    expect(box.contains(fp)).toBe(false);
+    expect(fp.previousElementSibling?.textContent).toBe('비교회사');
+    expect(fp.textContent).toBe('SNT에너지, 비에이치아이');
     expect(box.textContent).toContain('PER 16.14배');
     expect(box.textContent).toContain('열교환기 매출 비중 50% 이상');
     expect(box.textContent).toContain('두산에너빌리티');
@@ -36,5 +39,6 @@ describe('유사기업 on the company page', () => {
   it('shows nothing without peer data', () => {
     render(<CompanyDetail record={r} today="2026-12-20" />);
     expect(screen.queryByTestId('ai-peers')).toBeNull();
+    expect(screen.getByTestId('filing-peers').textContent).toBe('—');
   });
 });

@@ -98,6 +98,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : DASH}</dd>
               <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
               <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : DASH}</dd>
+              <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : DASH}</dd>
               <dt>공모주식수</dt><dd>{shares(r.offer.shares)}</dd>
               <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
               <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
@@ -215,7 +216,6 @@ function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }
         <span>비교회사는 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a> 그대로</span>, <span>비슷한 IPO 딜은 AI 추천 ({dot(p.at)})</span>, <span>투자 권유 아님</span>
       </small></h2>
       {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
-      {p.peers.length > 0 && <p data-testid="filing-peers"><b>신고서 비교회사</b> {p.peers.join(', ')}</p>}
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
       {p.excluded.length > 0 && <details className={s.peersOut}><summary>기준에서 빠진 후보 {p.excluded.length}곳</summary>
         <ul>{p.excluded.map(x => <li key={x.name}><b>{x.name}</b> {x.reason}</li>)}</ul></details>}
