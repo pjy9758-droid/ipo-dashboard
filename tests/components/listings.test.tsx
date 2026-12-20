@@ -149,3 +149,12 @@ describe('listings title on two clean lines', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^2026년 상장 2곳, ?공모금액/);
   });
 });
+
+describe('긴 회사명 (휴대폰에서 표가 넘치지 않게)', () => {
+  it('marks names longer than 9 characters so phones can shrink and wrap only those', () => {
+    const rs = [L('에스케이증권제14호기업인수목적', '2026-03-02', { offer: { finalPrice: 10000, amountKrw: 1e10, underwriters: ['A'] } }), L('다비오', '2026-03-03', { offer: { finalPrice: 10000, amountKrw: 2e10, underwriters: ['A'] } })];
+    render(<ListingsBoard records={rs} today={T} asOf={T} />);
+    expect(screen.getByRole('link', { name: '에스케이증권제14호기업인수목적' }).getAttribute('data-long')).toBe('');
+    expect(screen.getByRole('link', { name: '다비오' }).hasAttribute('data-long')).toBe(false);
+  });
+});

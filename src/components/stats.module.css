@@ -161,7 +161,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .pickList li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
 .pickList li a { white-space: nowrap; }
 /* 옆으로 미는 표에서도 목록은 화면 안에 */
-.pickInner { position: sticky; left: 0; max-width: calc(100vw - 48px); }
+.pickInner { max-width: 100%; }
 .fixed tr.pickRow td:first-child { position: static; box-shadow: none; background: var(--g50); }
 .pickRow td .pickList a { margin-left: 0; }
 .pickUw { font-size: 12px; color: var(--g600); }

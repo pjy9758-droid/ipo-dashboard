@@ -92,6 +92,9 @@ th[aria-sort] .sortBtn { color: var(--g900); }
   .table th { white-space: normal; word-break: keep-all; }
   .table td.name { white-space: normal; word-break: keep-all; line-height: 1.35; }
   .table td.name a { white-space: nowrap; }   /* 회사명은 중간에서 끊지 않는다 (시장 표시가 다음 줄로) */
+  /* 아주 긴 이름(스팩 등)만 작게, 그래도 넘치면 줄을 바꿔 표가 화면 밖으로 나가지 않게 */
+  .table td.name a[data-long] { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
+  .table td[data-col] { font-size: 12.5px; padding-left: 2px; padding-right: 2px; }
   .idx { display: none; }
 }
 

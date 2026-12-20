@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type PickCo } from '@/lib/compete';
@@ -29,7 +29,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   const [view, setView] = useState<View>('sector');
   const range = useMemo(() => ({ from, to }), [from, to]);
   const sector = useMemo(() => sectorExpertise(records, codes, range), [records, codes, range]);
-  const [by, setBy] = useState<'sector' | 'theme'>('sector');
+  const [by, setBy] = useState<'sector' | 'theme'>('theme');
   const [group, setGroup] = useState<string>('전체');
   const [pick, setPick] = useState<{ t: 'sector' | 'theme'; row: string; col: string } | null>(null);
   const tm = useMemo(() => themeMatrix(records, themes, range, group), [records, themes, range, group]);
@@ -54,13 +54,13 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       </div>
       {view === 'sector' && (
         <div className={s.subBar}>
-          {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
+          {(['theme', 'sector'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
         </div>
       )}
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시<span className={s.swipe}> · 옆으로 밀면 섹터 전체</span></p>
-        <div className={s.scroll}>
+        <div className={s.scroll} data-hscroll="">
           <table className={`${s.table} ${s.fixed}`}>
             {/* 섹터 칸은 모두 같은 너비 */}
             <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: `calc((100% - 298px) / ${sector.sectors.length})` }} />)}</colgroup>
@@ -90,7 +90,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           </div>
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳<span className={s.swipe}> · 옆으로 밀면 전체</span></p>
           {tm.rows.length ? (
-        <div className={s.scroll}>
+        <div className={s.scroll} data-hscroll="">
           <table className={`${s.table} ${s.fixed}`}>
             <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: `calc((100% - 298px) / ${tm.cols.length})` }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>{group === '전체' ? '주력 분야' : '주력 테마'}</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
@@ -193,8 +193,19 @@ function CountCell({ list, total, label, on, onPick }: { list?: PickCo[]; total:
 
 /** 누른 칸의 회사: 이름(상세 링크) · 시장 · 대표주관 */
 function PickRow({ span, testId, title, list }: { span: number; testId: string; title: string; list: PickCo[] }) {
+  // 표를 옆으로 밀어도 목록은 보이는 자리에 머물게 (표 칸 안에서는 sticky가 듣지 않음)
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current, box = el?.closest('[data-hscroll]') as HTMLElement | null;
+    if (!el || !box) return;
+    const place = () => { el.style.transform = `translateX(${box.scrollLeft}px)`; el.style.width = `${box.clientWidth - 16}px`; };
+    place();
+    box.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', place);
+    return () => { box.removeEventListener('scroll', place); window.removeEventListener('resize', place); };
+  }, []);
   return (
-    <tr className={s.pickRow}><td colSpan={span} data-testid={testId}><div className={s.pickInner}>
+    <tr className={s.pickRow}><td colSpan={span} data-testid={testId}><div ref={ref} className={s.pickInner}>
       <b>{title}</b> {list.length}곳
       <ul className={s.pickList}>{list.map(c => (
         <li key={c.id} data-testid="pick-co"><Link href={`/company/${c.id}/`}>{c.name}</Link><MarketTag market={c.market} />{c.brokers && <span className={s.pickUw}>{c.brokers}</span>}</li>

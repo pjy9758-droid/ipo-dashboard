@@ -13,6 +13,7 @@ const rs = [L('a', 'NH투자증권', '2026-05-01'), L('b', 'NH투자증권', '20
 describe('주관사 경쟁력', () => {
   it('shows one analysis at a time in one area, switched by buttons, defaulting to the last 3 years', () => {
     render(<CompeteBoard records={rs} codes={{ a: '21210', b: '26110' }} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
     const tabs = within(screen.getByTestId('compete-tabs')).getAllByRole('button').map(b => b.textContent);
     expect(tabs).toEqual(['업종 전문성', '규모별 점유율', '예비심사 승인율', '청구→상장 기간']);
     expect((screen.getByLabelText('시작 연도') as HTMLSelectElement).value).toBe('2024');
@@ -111,6 +112,7 @@ describe('업종 전문성 색칠', () => {
     const L2 = (id: string, uw: string) => rec({ id, name: id, dates: { listing: '2025-01-10' }, offer: { underwriters: [uw] } });
     const rs = [L2('a', 'NH투자증권'), L2('b', 'NH투자증권'), L2('c', 'NH투자증권'), L2('d', 'NH투자증권')];
     render(<CompeteBoard records={rs} codes={{ a: '21210', b: '21210', c: '21210', d: '26110' }} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
     const cells = [...screen.getByTestId('sector').querySelectorAll('td[data-share]')] as HTMLElement[];
     const bio = cells.find(c => c.dataset.share === '0.75')!, semi = cells.find(c => c.dataset.share === '0.25')!;
     const alpha = (c: HTMLElement) => Number(c.style.backgroundColor.match(/[\d.]+\)$/)![0].slice(0, -1));
@@ -123,6 +125,7 @@ describe('유진 rows look like every other row', () => {
     const L2 = (id: string, uw: string) => rec({ id, name: id, dates: { listing: '2025-01-10' }, offer: { underwriters: [uw] } });
     const rs = [L2('a', '유진투자증권'), L2('b', '유진투자증권'), L2('c', 'NH투자증권'), L2('d', 'NH투자증권')];
     render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
     const rows = within(screen.getByTestId('sector')).getAllByRole('row').slice(1);
     const eu = rows.find(r => r.textContent!.startsWith('유진'))!, nh = rows.find(r => r.textContent!.startsWith('NH'))!;
     expect(eu.className).toBe(nh.className);
@@ -133,6 +136,7 @@ describe('유진 rows look like every other row', () => {
 describe('섹터 표 칸 너비', () => {
   it('gives every sector column the same width', () => {
     const { container } = render(<CompeteBoard records={[]} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
     const t = container.querySelector('[data-testid="sector"] table')!;
     const cols = [...t.querySelectorAll('colgroup col[data-sector]')];
     expect(cols.length).toBe(t.querySelectorAll('thead th').length - 3);
@@ -166,6 +170,7 @@ describe('섹터별: 숫자를 누르면 회사', () => {
     rec({ id: 'b', name: '바이오나', dates: { listing: '2025-02-10' }, market: 'KOSPI', offer: { underwriters: ['NH투자증권', '삼성증권'] } })];
   it('a cell opens the companies with market, lead brokers and links', () => {
     render(<CompeteBoard records={rs} codes={{ a: '21210', b: '21300' }} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
     const sec = screen.getByTestId('sector');
     fireEvent.click(within(sec).getByRole('button', { name: /NH 바이오·헬스케어 2곳/ }));
     const list = within(sec).getByTestId('sector-picks');
@@ -176,6 +181,15 @@ describe('섹터별: 숫자를 누르면 회사', () => {
     expect(within(within(sec).getByTestId('sector-picks')).getAllByRole('link')).toHaveLength(2);
     fireEvent.click(within(sec).getByRole('button', { name: /전체 바이오·헬스케어 2곳/ }));
     expect(within(sec).queryByTestId('sector-picks')).toBeNull();
+  });
+});
+
+describe('테마별이 섹터별 앞', () => {
+  it('shows 테마별 first and opens on it', () => {
+    render(<CompeteBoard records={[]} codes={{}} themes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    const labels = screen.getAllByRole('button').map(b => b.textContent).filter(t => t === '테마별' || t === '섹터별');
+    expect(labels).toEqual(['테마별', '섹터별']);
+    expect(screen.getByRole('button', { name: '테마별' }).getAttribute('aria-pressed')).toBe('true');
   });
 });
 
