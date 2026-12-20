@@ -627,3 +627,29 @@ describe('단계 숫자', () => {
     expect(within(screen.getByTestId('pipeline')).queryAllByTestId('flow-bar')).toHaveLength(0);
   });
 });
+
+describe('stage list from the summary numbers is newest first', () => {
+  it('심사 승인 list sorts by the result date, latest on top', () => {
+    const more = [...records,
+      rec({ id: 'x1', name: '일월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-11-01', reviewResult: '2026-01-29' } }),
+      rec({ id: 'x2', name: '십이월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-10' } }),
+      rec({ id: 'x3', name: '칠월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-07-29' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
+    const names = within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(li => li.querySelector('b')!.textContent);
+    expect(names.slice(0, 3)).toEqual(['십이월승인', '칠월승인', '일월승인']);
+  });
+});
+
+describe('심사 승인 list from the summary uses the 심사 결과 columns', () => {
+  it('shows 업종, 공모 예정 and 청구일 like the 심사 결과 tab', () => {
+    const more = [...records, rec({ id: 'x1', name: '올해승인사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
+    const head = screen.getByTestId('list-head').textContent!;
+    expect(head).toContain('업종');
+    expect(head).toContain('청구일');
+    expect(head).not.toContain('기관경쟁률');
+    expect(head).not.toContain('효력 만료');
+  });
+});

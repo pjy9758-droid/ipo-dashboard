@@ -273,9 +273,15 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
   ];
   const fs = focus?.stage;
   const pk = focus?.pick;
-  const rv = !fs && (tab === 'review' || tab === 'result' || tab === 'waiting');
+  // 요약 숫자로 연 심사 단계 목록은 해당 탭과 같은 칸으로 (승인·미승인·철회 → 심사 결과, 예비심사 중 → 예비심사 중)
+  const asTab = fs === 'approved' || fs === 'rejected' || fs === 'withdrawn' ? 'result' : fs === 'pre_review' ? 'review' : undefined;
+  const vt = asTab ?? tab;
+  const rv = (!fs || !!asTab) && (vt === 'review' || vt === 'result' || vt === 'waiting');
+  // 요약 숫자로 연 단계 목록은 그 단계가 일어난 날 최근순 (승인·미승인·철회는 결과일, 상장은 상장일, 그 밖엔 청구일)
+  const stageDay = (r: IpoRecord) => r.dates.reviewResult ?? r.dates.listing ?? r.dates.registrationFiled ?? r.dates.preReviewFiled ?? '';
+  const focusDay = (r: IpoRecord) => (fs === 'listed' || fs === 'listing_scheduled' ? r.dates.listing ?? '' : fs === 'approved' || fs === 'rejected' || fs === 'withdrawn' ? r.dates.reviewResult ?? '' : stageDay(r));
   const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
-    .sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
+    .sort(fs ? (a, b) => focusDay(b).localeCompare(focusDay(a)) : (a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
       {(fs || pk) && (
@@ -291,7 +297,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
           </button>
         ))}
       </div>
-      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인, 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -326,21 +332,21 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                   <BidCell r={r} />
                   <ValCell r={r} />
                 </>}
-                {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>}
-                {tab === 'waiting'
+                {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (vt === 'now' ? ' ' : band || ' ')}</span></div>}
+                {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
                       <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))}, D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
-                  : (tab === 'review' || tab === 'result')
+                  : (vt === 'review' || vt === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span></div>
-                  : tab === 'now'
+                  : vt === 'now'
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} />}
                 {(() => { const k = mobileKey(r, fs ? (STAGE_TAB[fs] ?? 'now') : tab, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span></div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
-                  {STAGE_LABEL[st]}{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{tab === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
+                  {STAGE_LABEL[st]}{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>
                     : when && <small>{when.trim()}</small>}</span>
               </Link>
