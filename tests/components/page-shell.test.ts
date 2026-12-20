@@ -87,6 +87,8 @@ describe('주소 공유 미리보기 (카카오톡·문자 등)', () => {
     const share = layout.match(/const SHARE_DESC = '([^']*)'/)?.[1] ?? '';
     expect(share.length).toBeGreaterThan(0);
     expect(share.length).toBeLessThanOrEqual(30);
+    expect(share).toContain('분석');   // 사이트의 중심은 분석
+    expect(layout).toMatch(/og\.png\?v=3/);
     expect(layout).toMatch(/openGraph: \{[^}]*description: SHARE_DESC/);
     expect(layout).toMatch(/twitter: \{[^}]*description: SHARE_DESC/);
     expect(layout).toMatch(/^  description: DESC,/m);
