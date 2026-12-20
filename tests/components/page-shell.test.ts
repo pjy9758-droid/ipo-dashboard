@@ -45,3 +45,11 @@ describe('company names never break mid-word on phones', () => {
     expect(css).not.toMatch(/td\.name \{[^}]*overflow-wrap: anywhere/);
   });
 });
+
+describe('섹터별·테마별 표 정렬', () => {
+  it('headers sit on one baseline and the number columns are centred under their headers', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf-8');
+    expect(css).toMatch(/\.fixed th \{ vertical-align: bottom; \}/);
+    expect(css).toMatch(/\.fixed th\.secTh, \.fixed td\.heat \{ text-align: center !important; \}/);
+  });
+});
