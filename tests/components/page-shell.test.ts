@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 
 // 메뉴를 옮겨 다녀도 제목 위치·크기가 같게: 모든 목록 페이지가 같은 틀을 쓴다
 const PAGES = ['brokers', 'calendar', 'disclosures', 'holdings', 'league', 'listings', 'overhang', 'policy', 'queue', 'stats', 'weekly'];
@@ -70,3 +70,16 @@ describe('홈 목록 단계 칸', () => {
   });
 });
 
+
+describe('주소 공유 미리보기 (카카오톡·문자 등)', () => {
+  it('has an Open Graph image with the logo, a description and a home-screen icon', () => {
+    const layout = readFileSync('src/app/layout.tsx', 'utf-8');
+    expect(layout).toMatch(/metadataBase: new URL\('https:\/\/ipoipoipo\.com'\)/);
+    expect(layout).toMatch(/openGraph: \{/);
+    expect(layout).toMatch(/\/og\.png/);
+    expect(layout).toMatch(/twitter: \{ card: 'summary_large_image'/);
+    expect(existsSync('public/og.png')).toBe(true);
+    expect(existsSync('src/app/icon.png')).toBe(true);
+    expect(existsSync('src/app/apple-icon.png')).toBe(true);
+  });
+});

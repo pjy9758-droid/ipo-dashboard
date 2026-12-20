@@ -4,7 +4,21 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { loadMeta, loadVisitCount } from '@/lib/data';
 
-export const metadata = { title: 'ipoipoipo', description: '국내 IPO 대시보드 — 예비심사부터 상장까지' };
+const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+
+/** 주소를 공유하면 보이는 미리보기 (카카오톡·문자·SNS): 로고 이미지와 설명 */
+export const metadata = {
+  metadataBase: new URL('https://ipoipoipo.com'),
+  title: 'ipoipoipo',
+  description: DESC,
+  openGraph: {
+    type: 'website', siteName: 'ipoipoipo', locale: 'ko_KR',   // og:url은 비워 둔다: 공유한 페이지 주소 그대로 열리게
+    title: 'ipoipoipo · 국내 IPO 대시보드', description: DESC,
+    images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: 'ipoipoipo 국내 IPO 대시보드' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'ipoipoipo · 국내 IPO 대시보드', description: DESC, images: [`${BASE}/og.png`] },
+};
 
 /** Cloudflare 웹 애널리틱스 (관리자 페이지 방문자 통계). 빌드 때 토큰이 있을 때만 붙는다 */
 const BEACON = process.env.NEXT_PUBLIC_CF_BEACON;
