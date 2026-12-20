@@ -12,9 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Valuation wording where the multiple or discount was not read (밸류에이션 누락 점검)
-        env: { K: "${{ secrets.DART_API_KEY }}" }
-        run: python3 repo/.github/probe-val.py
+      - name: KIND listed-company list (상장법인목록, 업종·주요제품)
+        run: |
+          mkdir -p out/corp
+          curl -sS -m 120 -A "Mozilla/5.0" -o out/corp/list-get.html -w "get %{http_code} %{size_download}\n" "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13" || true
+          curl -sS -m 120 -A "Mozilla/5.0" -X POST --data-urlencode "method=download" --data-urlencode "searchType=13" -o out/corp/list-post.html -w "post %{http_code} %{size_download}\n" "https://kind.krx.co.kr/corpgeneral/corpList.do" || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
