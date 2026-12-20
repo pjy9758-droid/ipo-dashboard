@@ -1,5 +1,7 @@
-.bar { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; padding: 16px 0; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.bar { position: relative; margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 36px; padding: 16px 0; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
 .grp { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* 이 덩어리부터 새 줄 */
+.newLine { flex-basis: 100%; }
 .lab { flex: none; font-size: 13px; font-weight: 600; color: var(--g500); }
 .opts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 4px; min-width: 0; }
 @media (max-width: 640px) {

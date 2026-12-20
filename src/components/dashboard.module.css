@@ -360,9 +360,9 @@
 /* 업종은 글자라 왼쪽부터 (머리도 같이) */
 .col.indCol { text-align: left; }
 
-/* 오늘 칸: 배경색으로만 표시 (세로선 없이). 글자 자리는 그대로 두고 배경만 양옆으로 조금 넓힌다 */
-.weekTop .day.today { background: var(--accent-weak); box-shadow: none; }
-.weekTop .day.today:first-of-type { margin-left: -12px; padding-left: 12px; }
+/* 오늘 칸: 배경색 없이, 칸 안쪽 위에 빨간 선 + 날짜·요일 빨간색 (칸 크기·위치는 그대로) */
+.weekTop .day.today, .weekTop .day.today:first-of-type { background: none; box-shadow: inset 0 2px 0 var(--accent); margin: 0; }
+.weekTop .today .d, .weekTop .today .d small { color: var(--accent); font-weight: 700; }
 @media (max-width: 960px) {
-  .weekTop .day.today, .weekTop .day.today:first-of-type { background: var(--accent-weak); box-shadow: none; margin: 0 -10px; padding: 12px 10px; }
+  .weekTop .day.today, .weekTop .day.today:first-of-type { padding: 12px 0; }
 }

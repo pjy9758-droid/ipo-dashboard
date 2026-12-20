@@ -56,7 +56,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <select aria-label="끝 연도" className={s.perfSel} value={to} onChange={e => setTo(Math.max(Number(e.target.value), from))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
       </FilterGroup>
       {view === 'sector' && (
-        <FilterGroup label="분류" aria="업종 분류">
+        <FilterGroup label="분류" aria="업종 분류" newLine>
           {(['theme', 'sector'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
         </FilterGroup>
       )}

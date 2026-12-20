@@ -96,7 +96,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         </FilterGroup>
         <FilterGroup label="유형">
           {TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
-          {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
+          {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 

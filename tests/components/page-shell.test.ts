@@ -164,11 +164,20 @@ describe('통계 기간 탭과 범례 간격', () => {
   });
 });
 
-describe('home week: today is a tinted background, not an inset line', () => {
-  it('uses a background color on the today row and no left inset', () => {
+describe('home week: today is marked inside its own box', () => {
+  it('uses a red top line and red date, with no background and no shift', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    const tail = css.slice(css.lastIndexOf('/* 오늘 칸: 배경색'));
-    expect(tail).toMatch(/\.weekTop \.day\.today\s*\{[^}]*background:\s*var\(--accent-weak\)[^}]*box-shadow:\s*none/);
+    const tail = css.slice(css.lastIndexOf('/* 오늘 칸:'));
+    expect(tail).toMatch(/\.weekTop \.day\.today[^{]*\{[^}]*background:\s*none[^}]*box-shadow:\s*inset 0 2px 0 var\(--accent\)[^}]*margin:\s*0/);
+    expect(tail).toMatch(/\.weekTop \.today \.d,\s*\.weekTop \.today \.d small\s*\{[^}]*color:\s*var\(--accent\)/);
+    expect(tail).not.toMatch(/accent-weak/);
   });
 });
 
+
+describe('filter toggles use the page text size', () => {
+  it('check toggles inherit the font at 14px instead of the browser button default', () => {
+    const g = readFileSync('src/app/globals.css', 'utf-8');
+    expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*14px/);
+  });
+});

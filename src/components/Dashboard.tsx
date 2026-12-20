@@ -20,7 +20,6 @@ import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
-import { FilterBar as SharedBar, FilterGroup } from './FilterGroup';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
@@ -196,21 +195,20 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
     <button key={label} type="button" data-check="" aria-pressed={on} className={`${s.chip} ${on ? '' : s.off}`} onClick={click}>{label}</button>
   );
   return (
-    <div className={s.filterWrap}><SharedBar>
-      <FilterGroup label="시장">
+    <div className={s.chips}>
+      <span className={s.chipLabel}>시장</span>
       {MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) })))}
-      </FilterGroup>
-      <FilterGroup label="유형">
+      <span className={s.sep} />
+      <span className={s.chipLabel}>유형</span>
       {TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) })))}
-      </FilterGroup>
-      <FilterGroup label="기간" aria="기간 고르기">
+      <span className={s.sep} />
+      <span className={s.chipLabel}>기간</span>
       <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
         onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
       <span className={s.tilde}>~</span>
       <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
         onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
-      </FilterGroup>
-    </SharedBar></div>
+    </div>
   );
 }
 

@@ -96,7 +96,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
             <option value="">전체</option>
             {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
           </select>
-          {(markets.length > 0 || minA || maxA || q || theme) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); }}>필터 지우기</button>}
+          {(markets.length > 0 || minA || maxA || q || theme) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 

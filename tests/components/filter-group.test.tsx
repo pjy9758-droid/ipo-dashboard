@@ -32,10 +32,10 @@ describe('pages use the shared filter groups', () => {
 });
 
 describe('home filters and 업종 alignment', () => {
-  it('home uses FilterGroup and 업종 reads from the left', () => {
+  it('home keeps its own one-line filter row (user asked to keep the earlier look) and 업종 reads from the left', () => {
     const src = readFileSync('src/components/Dashboard.tsx', 'utf-8');
-    expect(src).toContain('<FilterGroup label="시장">');
-    expect(src).not.toContain('s.chipLabel');
+    expect(src).not.toContain('<FilterGroup');
+    expect(src).toContain('s.chipLabel');
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.col\.indCol\s*\{\s*text-align:\s*left/);
   });
 });
@@ -45,5 +45,23 @@ describe('labels fit the phone label column', () => {
     const src = readFileSync('src/components/LeagueBoard.tsx', 'utf-8');
     expect(src).toContain('<FilterGroup label="기준"');
     expect(src).not.toContain('label="순위 기준"');
+  });
+});
+
+describe('필터 지우기 does not push the filter row onto a new line', () => {
+  it('sits outside the row flow (absolute under the bar on PC)', () => {
+    expect(readFileSync('src/components/filtergroup.module.css', 'utf-8')).toMatch(/\.bar\s*\{[^}]*position:\s*relative/);
+    for (const f of ['listings', 'deals']) {
+      const css = readFileSync(`src/components/${f}.module.css`, 'utf-8');
+      expect(css, f).toMatch(/\.clear\s*\{[^}]*position:\s*absolute/);
+    }
+  });
+});
+
+describe('경쟁력: 분류 on its own line', () => {
+  it('the 분류 group starts a new row of the filter bar', () => {
+    const src = readFileSync('src/components/CompeteBoard.tsx', 'utf-8');
+    expect(src).toMatch(/<FilterGroup label="분류" aria="업종 분류" newLine>/);
+    expect(readFileSync('src/components/filtergroup.module.css', 'utf-8')).toMatch(/\.newLine\s*\{[^}]*flex-basis:\s*100%/);
   });
 });
