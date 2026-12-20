@@ -319,12 +319,6 @@
 .listhead > .c { text-align: center; }
 
 /* ── 덜 템플릿스럽게 (2026.12) ── */
-/* 단계 흐름: 숫자 아래 회사 수에 비례하는 막대 (가장 많은 단계 = 끝까지) */
-.flowTrack { display: block; height: 6px; background: var(--g100); margin: 12px 28px 8px 0; text-decoration: none; }
-.flowTrack s { display: block; height: 100%; background: var(--g400); text-decoration: none; transition: width .3s; }
-.flow > div.hot .flowTrack s { background: var(--accent); }
-.flow > div:first-child .flowTrack s { background: var(--g900); }
-
 /* 이번 주 일정: 회색 둥근 상자 대신 위아래 선으로 나눈 시간표 */
 .weekTop .sched { background: none; border-radius: 0; border-top: 2px solid var(--g900); border-bottom: 1px solid var(--g200); padding: 0; }
 .weekTop .day { padding: 14px 14px 16px; }

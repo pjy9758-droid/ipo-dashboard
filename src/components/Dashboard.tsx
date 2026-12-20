@@ -165,15 +165,12 @@ function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, numbe
       default: return '';
     }
   };
-  const max = Math.max(0, ...FLOW.map(st => counts[st]));
   return (
     <section className={s.flow} data-testid="pipeline">
       {FLOW.map(st => (
         <div key={st} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
           <button type="button" data-testid={`stage-${st}`} className={s.stageBtn} onClick={() => onPick(st)} title={`${STAGE_LABEL[st]} 목록 보기`}>
-            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b>
-            <u className={s.flowTrack}><s data-testid="flow-bar" style={{ width: `${max ? Math.round(counts[st] / max * 100) : 0}%` }} /></u>
-            <i>{sub(st) || ' '}</i>
+            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
           </button>
         </div>
       ))}

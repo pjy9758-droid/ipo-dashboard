@@ -621,17 +621,9 @@ describe('기간 선택은 한국식 연·월', () => {
   });
 });
 
-describe('단계 흐름 막대', () => {
-  it('each stage has a bar whose length follows its count (largest = 100%)', () => {
-    const rs = [
-      rec({ id: 'p1', name: '심사1', dates: { preReviewFiled: '2026-06-01' } }),
-      rec({ id: 'p2', name: '심사2', dates: { preReviewFiled: '2026-06-02' } }),
-      rec({ id: 'p3', name: '승인1', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-01', reviewResult: '2026-12-01' } }),
-    ];
-    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    const bar = (st: string) => (within(screen.getByTestId(`stage-${st}`)).getByTestId('flow-bar') as HTMLElement).style.width;
-    expect(bar('pre_review')).toBe('100%');
-    expect(bar('approved')).toBe('50%');
-    expect(bar('filed')).toBe('0%');
+describe('단계 숫자', () => {
+  it('shows counts only, no proportional bars (stages are different cohorts)', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    expect(within(screen.getByTestId('pipeline')).queryAllByTestId('flow-bar')).toHaveLength(0);
   });
 });
