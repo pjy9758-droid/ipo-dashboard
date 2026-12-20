@@ -20,6 +20,7 @@ import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
 import s from './dashboard.module.css';
+import { FilterBar as SharedBar, FilterGroup } from './FilterGroup';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
@@ -195,20 +196,21 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
     <button key={label} type="button" data-check="" aria-pressed={on} className={`${s.chip} ${on ? '' : s.off}`} onClick={click}>{label}</button>
   );
   return (
-    <div className={s.chips}>
-      <span className={s.chipLabel}>시장</span>
+    <div className={s.filterWrap}><SharedBar>
+      <FilterGroup label="시장">
       {MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) })))}
-      <span className={s.sep} />
-      <span className={s.chipLabel}>유형</span>
+      </FilterGroup>
+      <FilterGroup label="유형">
       {TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) })))}
-      <span className={s.sep} />
-      <span className={s.chipLabel}>기간</span>
+      </FilterGroup>
+      <FilterGroup label="기간" aria="기간 고르기">
       <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
         onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
       <span className={s.tilde}>~</span>
       <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
         onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
-    </div>
+      </FilterGroup>
+    </SharedBar></div>
   );
 }
 
@@ -291,7 +293,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
           </button>
         ))}
       </div>
-      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인, 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인, 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {

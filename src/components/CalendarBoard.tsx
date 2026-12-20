@@ -8,6 +8,7 @@ import { addDays } from '@/lib/dates';
 import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type CalKind } from '@/lib/calendar';
 import { brokerShort } from '@/lib/brokers';
 import s from './calendar.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 
@@ -18,11 +19,12 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 export function CalendarBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
   const today = useKstToday(buildToday);
   const [ym, setYm] = useState({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) });
-  const [kind, setKind] = useState<CalKind | null>(null);
-  const [market, setMarket] = useState<Market | null>(null);
+  const [kinds, setKinds] = useState<CalKind[]>([]);
+  const [markets, setMarkets] = useState<Market[]>([]);
+  const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
   const [q, setQ] = useState('');
   const all = useMemo(() => calendarEvents(records), [records]);
-  const events = all.filter(e => (!kind || e.kind === kind) && (!market || e.market === market)
+  const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
   const weeks = monthWeeks(ym.y, ym.m);
   const mm = `${ym.y}-${String(ym.m).padStart(2, '0')}`;
@@ -42,33 +44,27 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
           <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b>{nextN}</b></span>
         </p>
       </header>
-      <div className={s.filters}>
-        <div className={s.line}>
-          <span className={s.lab}>월</span>
+      <FilterBar>
+        <FilterGroup label="월" aria="달 고르기">
           <button type="button" className={s.chip} aria-label="이전 달" onClick={() => move(-1)}>‹</button>
           <b className={s.month}>{ym.y}.{String(ym.m).padStart(2, '0')}</b>
           <button type="button" className={s.chip} aria-label="다음 달" onClick={() => move(1)}>›</button>
           <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달</button>
-        </div>
-        <div className={s.line} role="group" aria-label="시장">
-          <span className={s.lab}>시장</span>
-          <button type="button" className={chip(!market)} aria-pressed={!market} onClick={() => setMarket(null)}>전체</button>
-          {MARKETS.map(m => <button key={m} type="button" className={chip(market === m)} aria-pressed={market === m} onClick={() => setMarket(m)}>{MARKET_LABEL[m]}</button>)}
-        </div>
-        <div className={s.line} role="group" aria-label="일정 구분">
-          <span className={s.lab}>구분</span>
-          <button type="button" className={chip(!kind)} aria-pressed={!kind} onClick={() => setKind(null)}>전체</button>
+        </FilterGroup>
+        <FilterGroup label="시장">
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(flip(markets, m))}>{MARKET_LABEL[m]}</button>)}
+        </FilterGroup>
+        <FilterGroup label="구분" aria="일정 구분">
           {CAL_KINDS.map(k => (
-            <button key={k.key} type="button" className={chip(kind === k.key)} aria-pressed={kind === k.key} onClick={() => setKind(k.key)}>
+            <button key={k.key} type="button" data-check="filter" aria-pressed={kinds.includes(k.key)} onClick={() => setKinds(flip(kinds, k.key))}>
               <i className={`${s.dot} ${s[k.key]}`} />{k.label}
             </button>
           ))}
-        </div>
-        <div className={s.line}>
-          <span className={s.lab}>검색</span>
+        </FilterGroup>
+        <FilterGroup label="검색">
           <input className={s.search} aria-label="회사명·주관사 검색" placeholder="회사명·주관사" value={q} onChange={e => setQ(e.target.value)} />
-        </div>
-      </div>
+        </FilterGroup>
+      </FilterBar>
 
       <div className={s.cal}>
         <div className={s.dow}>{DOW.map(d => <span key={d}>{d}</span>)}</div>

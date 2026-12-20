@@ -10,6 +10,7 @@ import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
 import d from './deals.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 
 const FIRST_YEAR = 2016;
@@ -51,29 +52,31 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
       </header>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
 
-      <div className={s.filters}>
-        <div className={s.line}>
-          <span className={d.grp}><span className={s.lab}>기간</span>
+      <FilterBar>
+        <FilterGroup label="기간" aria="기간 고르기">
           <select aria-label="시작 연도" className={s.sel} value={from} onChange={e => setFrom(Number(e.target.value))}>
             {years.map(y => <option key={y} value={y}>{y}년부터</option>)}
-          </select></span>
-          <span className={d.grp}><span className={s.lab}>공모금액</span>
+          </select>
+        </FilterGroup>
+        <FilterGroup label="공모금액">
           <input aria-label="공모금액 최소 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최소 억" value={minA} onChange={e => setMinA(e.target.value)} />
           <span className={d.tilde}>~</span>
-          <input aria-label="공모금액 최대 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최대 억" value={maxA} onChange={e => setMaxA(e.target.value)} /></span>
+          <input aria-label="공모금액 최대 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최대 억" value={maxA} onChange={e => setMaxA(e.target.value)} />
+        </FilterGroup>
+        <FilterGroup label="검색">
           <input aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
-        </div>
-        <div className={s.line}>
-          <span className={d.grp}><span className={s.lab}>시장</span>
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}</span>
-          <span className={d.grp}><span className={s.lab}>테마</span>
+        </FilterGroup>
+        <FilterGroup label="시장">
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
+        </FilterGroup>
+        <FilterGroup label="테마" aria="테마 고르기">
           <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>
             <option value="">전체</option>
             {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
-          </select></span>
+          </select>
           {(markets.length > 0 || minA || maxA || q || theme) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); }}>필터 지우기</button>}
-        </div>
-      </div>
+        </FilterGroup>
+      </FilterBar>
 
       <div className={`${s.avgs} ${d.six}`}>
         <div data-testid="sum-count"><span>딜 수</span><b>{sum.count}건</b></div>

@@ -9,6 +9,7 @@ import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListin
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon } from '@/lib/format';
 import s from './listings.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 
@@ -74,29 +75,30 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         <button type="button" aria-pressed={view === 'review'} className={view === 'review' ? s.viewOn : ''} onClick={() => setView('review')}>미승인·철회</button>
       </div>
 
-      <div className={s.filters}>
-        <div className={s.line}>
-          <span className={s.lab}>연도</span>
+      <FilterBar>
+        <FilterGroup label="연도" aria="상장 연도 고르기">
           <select aria-label="상장 연도" className={s.sel} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>
             <option value="all">전체</option>
             {years.map(y => <option key={y} value={y}>{y}년</option>)}
           </select>
-          <span className={s.lab}>주관사</span>
+        </FilterGroup>
+        <FilterGroup label="주관사" aria="주관사 고르기">
           <select aria-label="주관사" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
             <option value="">전체</option>
             {brokers.map(b => <option key={b} value={b}>{b}</option>)}
           </select>
+        </FilterGroup>
+        <FilterGroup label="검색">
           <input aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
-        </div>
-        <div className={s.line}>
-          <span className={s.lab}>시장</span>
+        </FilterGroup>
+        <FilterGroup label="시장">
           {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
-          <span className={s.sep} />
-          <span className={s.lab}>유형</span>
+        </FilterGroup>
+        <FilterGroup label="유형">
           {TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
           {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
-        </div>
-      </div>
+        </FilterGroup>
+      </FilterBar>
 
       {view === 'review' ? <ReviewTable rows={review} /> : <>
       <MonthlyChart rows={rows} />

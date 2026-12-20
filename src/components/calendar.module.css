@@ -62,3 +62,6 @@
   .cal { display: none; }
   .list { display: block; }
 }
+/* 달 넘기기 화살표도 회색 상자 없이 (고르기 양식 통일) */
+.chip { background: none; color: var(--g700); padding: 2px 8px; font-size: 18px; line-height: 1; }
+.chip:hover { color: var(--accent); }

@@ -36,10 +36,10 @@ describe('CalendarBoard', () => {
     render(<CalendarBoard records={records} today={T} />);
     fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '상장' }));
     expect(bars()).toEqual(['상장가나']);
-    fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '전체' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '상장' }));
     fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스피' }));
     expect(bars()).toEqual(['청약다라']);
-    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '전체' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스피' }));
     fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '유진' } });
     expect(bars().every(b => b!.endsWith('가나'))).toBe(true);
     fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '' } });
@@ -91,6 +91,23 @@ describe('캘린더의 오늘은 자정(KST)에 바로 넘어감', () => {
     expect(marked()).toBe('16');
     await act(async () => { await vi.advanceTimersByTimeAsync(2 * 60 * 1000); });
     expect(marked()).toBe('17');
+  });
+});
+
+describe('달력 고르기 양식 (상장 리스트와 같은 체크 상자)', () => {
+  it('market and kind are check boxes with no 전체 button; several can be picked; none means all', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    const mk = screen.getByRole('group', { name: '시장' });
+    expect(within(mk).queryByRole('button', { name: '전체' })).toBeNull();
+    const kospi = within(mk).getByRole('button', { name: '코스피' });
+    expect(kospi.getAttribute('data-check')).toBe('filter');
+    expect(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '상장' }).getAttribute('data-check')).toBe('filter');
+    const before = screen.getAllByTestId('cal-bar').length;
+    fireEvent.click(kospi);
+    fireEvent.click(within(mk).getByRole('button', { name: '코스닥' }));
+    expect(screen.getAllByTestId('cal-bar').length).toBe(before);
+    fireEvent.click(kospi); fireEvent.click(within(mk).getByRole('button', { name: '코스닥' }));
+    expect(screen.getAllByTestId('cal-bar').length).toBe(before);
   });
 });
 
