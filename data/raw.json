@@ -51380,6 +51380,18 @@
    "latestDate": "2026-12-18"
   },
   {
+   "name": "키움제10호스팩",
+   "listing": "2024-12-20",
+   "firstDayClose": 1936,
+   "stockCode": "487720",
+   "month1": 1990,
+   "month3": 2055,
+   "month6": 2080,
+   "year1": 2095,
+   "latest": 2195,
+   "latestDate": "2026-12-18"
+  },
+  {
    "name": "쓰리에이로직스",
    "listing": "2024-12-24",
    "firstDayClose": 9130,
@@ -51413,18 +51425,6 @@
    "month6": 2045,
    "year1": 2040,
    "latest": 2040,
-   "latestDate": "2026-12-18"
-  },
-  {
-   "name": "키움제10호스팩",
-   "listing": "2024-12-20",
-   "firstDayClose": 1936,
-   "stockCode": "487720",
-   "month1": 1990,
-   "month3": 2055,
-   "month6": 2080,
-   "year1": 2095,
-   "latest": 2195,
    "latestDate": "2026-12-18"
   },
   {
