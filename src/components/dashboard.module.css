@@ -359,3 +359,10 @@
 @media (max-width: 960px) { .filterWrap { display: none !important; } }
 /* 업종은 글자라 왼쪽부터 (머리도 같이) */
 .col.indCol { text-align: left; }
+
+/* 오늘 칸: 배경색으로만 표시 (세로선 없이). 글자 자리는 그대로 두고 배경만 양옆으로 조금 넓힌다 */
+.weekTop .day.today { background: var(--accent-weak); box-shadow: none; }
+.weekTop .day.today:first-of-type { margin-left: -12px; padding-left: 12px; }
+@media (max-width: 960px) {
+  .weekTop .day.today, .weekTop .day.today:first-of-type { background: var(--accent-weak); box-shadow: none; margin: 0 -10px; padding: 12px 10px; }
+}

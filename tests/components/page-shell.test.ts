@@ -163,3 +163,12 @@ describe('통계 기간 탭과 범례 간격', () => {
     expect(css).toMatch(/\.filter \+ \* \{ margin-top: 16px/);
   });
 });
+
+describe('home week: today is a tinted background, not an inset line', () => {
+  it('uses a background color on the today row and no left inset', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    const tail = css.slice(css.lastIndexOf('/* 오늘 칸: 배경색'));
+    expect(tail).toMatch(/\.weekTop \.day\.today\s*\{[^}]*background:\s*var\(--accent-weak\)[^}]*box-shadow:\s*none/);
+  });
+});
+

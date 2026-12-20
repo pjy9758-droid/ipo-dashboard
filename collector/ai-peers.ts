@@ -61,7 +61,7 @@ for (const { r, rcept } of targets) {
     made++;
     console.log(`${r.name}: ${res.usage.input_tokens} in (+${res.usage.cache_read_input_tokens ?? 0} cached) / ${res.usage.output_tokens} out`);
   } catch (e) {
-    console.log(`${r.name}: ${e instanceof Anthropic.APIError ? `API ${e.status}` : String(e).slice(0, 160)}`);
+    console.log(`${r.name}: ${e instanceof Anthropic.APIError ? `API ${e.status} ${String(e.message).slice(0, 300)}` : String(e).slice(0, 160)}`);
   }
 }
 const sorted = Object.fromEntries(Object.entries(byId).sort(([a], [b]) => a.localeCompare(b)));

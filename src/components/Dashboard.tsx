@@ -103,7 +103,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
       <div className={s.wrap}>
         <section className={s.hero}>
           <LastUpdated meta={meta} />
-          <FitLine min={20}>{head.map((p, i) => (p.em ? <em key={i}>{p.text}</em> : <span key={i}>{p.text}</span>))}</FitLine>
+          <FitLine min={20}>{head.map((p, i) => (p.em ? <span key={i}><em>{p.text}</em>{p.after}</span> : <span key={i}>{p.text}{p.after}</span>))}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">
               {inDemand.length > 0 && <div><span className={s.heroKind}>수요예측</span>{inDemand.map(r => (
@@ -447,7 +447,7 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
       <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
-            <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayTag}>오늘</em>}</div>
+            <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
                 <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j}>{t}</span>)}</small>}</li>

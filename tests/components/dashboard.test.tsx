@@ -315,7 +315,7 @@ describe('Dashboard', () => {
     const week = screen.getByTestId('week');
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
-    expect(today.textContent).toContain('오늘');
+    expect(today.firstElementChild!.textContent).toBe('15화');   // 날짜 옆 '오늘' 글씨 표 대신 배경색으로만 (줄이 밀리지 않게)
     // 가운뎃점으로 잇지 않고 칸마다 따로 (시장, 가격, 경쟁률, 주관사)
     const info = (n: string) => [...within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
     expect(info('오늘상장')).toBe('코스닥|공모가 12,000원|일반 1,234.5:1|미래');   // 상장은 일반경쟁률, 청약은 기관경쟁률

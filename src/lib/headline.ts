@@ -33,7 +33,7 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
   return days;
 }
 
-export interface HeadPart { text: string; em?: boolean }
+export interface HeadPart { text: string; em?: boolean; after?: string }   // after: 앞 조각 끝에 붙는 쉼표 (줄 맨 앞에 쉼표가 오지 않게)
 
 /** 맨 위 제목: 오늘 진행 중인 일정(강조) · 이번 주 남은 일정 · 공모 대기 회사 수 */
 export function todayHeadline(records: IpoRecord[], today: string, waiting: number): HeadPart[] {
@@ -57,5 +57,7 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
   if (b.length) out.push({ text: `${a.length ? ', ' : ''}이번 주 ` }, ...b);
   if (!a.length && !b.length) out.push({ text: waiting ? `이번 주 공모 일정은 없고, ${waiting}곳이 공모를 기다리는 중` : '이번 주 공모 일정은 없고, 공모를 기다리는 곳도 없음' });
   else out.push({ text: waiting ? `, ${waiting}곳은 공모를 기다리는 중` : ', 공모를 기다리는 곳은 없음' });
+  // 조각은 줄바꿈 없이 그려지므로, 맨 앞 쉼표는 앞 조각 끝으로 옮긴다
+  for (let i = 1; i < out.length; i++) if (out[i].text.startsWith(',')) { out[i - 1] = { ...out[i - 1], after: `${out[i - 1].after ?? ''},` }; out[i] = { ...out[i], text: out[i].text.slice(1) }; }
   return out;
 }
