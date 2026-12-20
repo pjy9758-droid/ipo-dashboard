@@ -82,4 +82,13 @@ describe('주소 공유 미리보기 (카카오톡·문자 등)', () => {
     expect(existsSync('src/app/icon.png')).toBe(true);
     expect(existsSync('src/app/apple-icon.png')).toBe(true);
   });
+  it('the share card text under the image is short (search description stays long)', () => {
+    const layout = readFileSync('src/app/layout.tsx', 'utf-8');
+    const share = layout.match(/const SHARE_DESC = '([^']*)'/)?.[1] ?? '';
+    expect(share.length).toBeGreaterThan(0);
+    expect(share.length).toBeLessThanOrEqual(30);
+    expect(layout).toMatch(/openGraph: \{[^}]*description: SHARE_DESC/);
+    expect(layout).toMatch(/twitter: \{[^}]*description: SHARE_DESC/);
+    expect(layout).toMatch(/^  description: DESC,/m);
+  });
 });
