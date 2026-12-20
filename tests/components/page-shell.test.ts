@@ -99,7 +99,10 @@ describe('덜 템플릿스러운 공통 모양', () => {
   const globals = readFileSync('src/app/globals.css', 'utf-8');
   it('single-choice toggles are underlined text tabs, multi-select toggles carry a check box, selects are underlined', () => {
     expect(globals).toMatch(/button\[aria-pressed\]:not\(\[data-check\]\)/);
-    expect(globals).toMatch(/button\[data-check\]::before/);
+    // 여러 개 고르기는 '글자 + 밑줄' (B안): 고른 것은 빨간 밑줄, 체크 상자 없음, 굵기는 같아서 눌러도 폭이 안 바뀜
+    expect(globals).not.toMatch(/button\[data-check\]::before/);
+    expect(globals).toMatch(/button\[data-check\]\[aria-pressed="true"\]\s*\{[^}]*border-bottom-color:\s*var\(--accent\)/);
+    expect(globals).not.toMatch(/button\[data-check\]\[aria-pressed="(true|false)"\]\s*\{[^}]*font-weight/);
     expect(globals).toMatch(/select:not\(\[multiple\]\)/);
   });
   it('multi-select market/type toggles mark themselves data-check', () => {
@@ -118,7 +121,7 @@ describe('덜 템플릿스러운 공통 모양', () => {
 
 describe('고른 게 없으면 전체인 필터', () => {
   it('does not grey out unchecked filter toggles', () => {
-    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/button\[data-check="filter"\]\[aria-pressed="false"\] \{ color: var\(--g700\)/);
+    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/button\[data-check="filter"\]\[aria-pressed="false"\] \{ color: var\(--g500\)/);
   });
 });
 
@@ -202,5 +205,12 @@ describe('상장 리스트 보기 탭 크기', () => {
   it('상장 / 미승인·철회 tabs are 16px', () => {
     const css = readFileSync('src/components/listings.module.css', 'utf-8');
     expect(css.slice(css.lastIndexOf('/* 보기 탭 글자'))).toMatch(/\.views button\s*\{[^}]*font-size:\s*16px/);
+  });
+});
+
+describe('심사 목록: 업종 칸 간격', () => {
+  it('업종 starts with a gap after 매출·순이익 in header and rows', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.rvList \.indCol\s*\{[^}]*padding-left:\s*28px/);
   });
 });

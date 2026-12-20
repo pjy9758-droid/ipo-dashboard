@@ -156,7 +156,7 @@ const STAGE_TAB: Partial<Record<Stage, string>> = { pre_review: 'review', approv
 
 function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string; onPick: (st: Stage) => void }) {
   const sub = (st: Stage): string => {
-    const inStage = rows.filter(r => currentStage(r, today) === st);
+    const inStage = rows.filter(r => pipelineStage(r, today) === st);
     const first = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d && d >= today).sort()[0];
     switch (st) {
       case 'demand_forecast': { const e = inStage.map(r => r.dates.demandForecastEnd).filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; }
@@ -454,7 +454,7 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j}>{t}</span>)}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{((xs: string[]) => [xs.slice(0, 2), xs.slice(2)].filter(l => l.length).map((l, k) => <span key={k} className={s.evLine}>{l.map((t, j) => <span key={j}>{t}</span>)}</span>))(eventInfo(byId.get(e.id)!, e.kind))}</small>}</li>
               ))}
             </ul>
           </div>

@@ -326,7 +326,7 @@
 .weekTop .day.today { box-shadow: inset 0 3px 0 var(--accent); }
 .todayTag { border-radius: 0; }
 .evInfo { display: flex; flex-wrap: wrap; gap: 1px 8px; }
-.evInfo span:first-child { color: var(--g700); font-weight: 600; }
+.evLine:first-child > span:first-child { color: var(--g700); font-weight: 600; }
 @media (max-width: 960px) {
   .weekTop .sched { padding: 0; }
   .weekTop .day, .weekTop .day:first-of-type { padding: 12px 0; }
@@ -366,3 +366,11 @@
 @media (max-width: 960px) {
   .weekTop .day.today, .weekTop .day.today:first-of-type { padding: 12px 0; }
 }
+
+/* 이번 주 일정: 첫 줄 시장·가격, 둘째 줄 경쟁률·주관사 */
+.evInfo { flex-direction: column; flex-wrap: nowrap; gap: 1px; }
+.evLine { display: flex; flex-wrap: wrap; gap: 1px 8px; }
+
+
+/* 심사 목록: 업종은 매출·순이익(오른쪽 맞춤) 바로 뒤라 붙어 보이지 않게 앞을 띄운다 */
+.rvList .indCol { padding-left: 28px; }

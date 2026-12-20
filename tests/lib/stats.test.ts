@@ -79,3 +79,14 @@ describe('withoutRelisting', () => {
     expect(withoutRelisting(rs).map(r => r.id)).toEqual(['a', 's']);
   });
 });
+
+describe('pipelineCounts: a company listing today still counts as 상장 예정', () => {
+  it('keeps today\'s listing in 상장 예정 so it matches the week schedule', () => {
+    const counts = pipelineCounts([
+      rec({ dates: { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-21' } }),
+      rec({ dates: { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-22' } }),
+      rec({ dates: { listing: '2026-12-01' } })], '2026-12-21');
+    expect(counts.listing_scheduled).toBe(2);
+    expect(counts.listed).toBe(1);
+  });
+});
