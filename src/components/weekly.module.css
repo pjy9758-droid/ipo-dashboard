@@ -44,3 +44,8 @@
 .nav button.on { background: none; color: var(--g900); border-bottom-color: var(--accent); font-weight: 700; }
 .nav .print { border: 1px solid var(--g300); border-radius: 0; padding: 4px 12px; margin-bottom: 6px; color: var(--g700); }
 .summary { background: none; border-radius: 0; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }
+
+@media (max-width: 640px) { .summary { white-space: normal; overflow: visible; } }
+.next { gap: 0; border-top: 1px solid var(--g200); }
+.next li { border: 0; border-bottom: 1px solid var(--g100); border-radius: 0; padding: 10px 2px; }
+.next li b { border-radius: 0; }

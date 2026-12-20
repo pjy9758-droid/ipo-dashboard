@@ -348,3 +348,4 @@
 .heroNow a { background: none; border-radius: 0; padding: 2px 0; border-bottom: 2px solid var(--accent); }
 .heroNow a:hover { background: none; color: var(--accent); }
 
+@media (max-width: 640px) { .hero { padding: 28px 0 28px; } }

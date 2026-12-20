@@ -33,7 +33,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
         <FitLine as="p" className={s.sub} min={11}>금융위·금감원·거래소 발표를 쟁점별로 요약, 원문은 각 출처에서</FitLine>
       </header>
       <div className={s.filters} role="group" aria-label="영향 대상">
-        <button type="button" className={target === null ? s.on : ''} onClick={() => setTarget(null)}>전체</button>
+        <button type="button" className={target === null ? s.on : ''} aria-pressed={target === null} onClick={() => setTarget(null)}>전체</button>
         {TARGETS.map(t => (
           <button key={t} type="button" className={target === t ? s.on : ''} aria-pressed={target === t}
             onClick={() => setTarget(target === t ? null : t)}>{t}</button>

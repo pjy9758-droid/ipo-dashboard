@@ -91,3 +91,6 @@ tr.home .rate.now b { color: var(--accent); }
   .cols th:not(.resultH), td.num, .first { padding-left: 6px !important; padding-right: 6px; }
   .first { border-left: 0; }
 }
+
+.more { background: none; border: 1px solid var(--g300); border-radius: 0; }
+.more:hover { border-color: var(--g900); }

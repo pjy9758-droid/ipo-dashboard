@@ -121,3 +121,11 @@ describe('고른 게 없으면 전체인 필터', () => {
     expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/button\[data-check="filter"\]\[aria-pressed="false"\] \{ color: var\(--g700\)/);
   });
 });
+
+describe('쉼표로 바꾸다 어색해진 이름표가 없음', () => {
+  it('company and list labels read naturally', () => {
+    const company = readFileSync('src/components/CompanyDetail.tsx', 'utf-8');
+    for (const l of ['기관 배정', '일반 배정', '우리사주 배정', '신주·구주', '납입·환불']) expect(company).toContain(`<dt>${l}</dt>`);
+    expect(company).not.toMatch(/<dt>[^<]*, [^<]*<\/dt>/);
+  });
+});

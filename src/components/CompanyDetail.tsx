@@ -97,7 +97,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
               <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : DASH}</dd>
               <dt>공모주식수</dt><dd>{shares(r.offer.shares)}</dd>
-              <dt>신주, 구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
+              <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
               <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
             </dl>
           </section>
@@ -105,12 +105,12 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <h2>수요예측·청약</h2>
             <dl className={s.dl} data-testid="schedule">
               <dt>확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
-              <dt>배정, 기관</dt><dd>{group(r.offer.allotment?.institution)}</dd>
-              <dt>배정, 일반</dt><dd>{group(r.offer.allotment?.retail)}</dd>
-              <dt>배정, 우리사주</dt><dd>{group(r.offer.allotment?.employee)}</dd>
+              <dt>기관 배정</dt><dd>{group(r.offer.allotment?.institution)}</dd>
+              <dt>일반 배정</dt><dd>{group(r.offer.allotment?.retail)}</dd>
+              <dt>우리사주 배정</dt><dd>{group(r.offer.allotment?.employee)}</dd>
               <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : DASH}</dd>
               <dt>배정 공고</dt><dd>{dot(r.dates.allotmentNotice)}</dd>
-              <dt>납입, 환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : dot(r.dates.payment ?? r.dates.refund)}</dd>
+              <dt>납입·환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : dot(r.dates.payment ?? r.dates.refund)}</dd>
             </dl>
           </section>
 

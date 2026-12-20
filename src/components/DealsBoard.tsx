@@ -122,7 +122,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
         <div className={s.scroll} data-testid="deals">
           <table className={`${s.table} ${d.dealT}`}>
             <thead><tr>
-              <th>회사</th><th>상장일</th><th>사업, 테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
+              <th>회사</th><th>상장일</th><th>사업·테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
               <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {

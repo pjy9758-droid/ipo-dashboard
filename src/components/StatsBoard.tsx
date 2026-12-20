@@ -40,7 +40,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
       <header className={s.head}>
         <FitLine>통계</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
-        <FitLine as="p" className={s.scope} min={10} testId="stats-scope">스팩·리츠·이전상장 제외, 스팩합병 포함 (수요예측·주가 성과는 일반 상장만)</FitLine>
+        <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외, 스팩합병 포함 (수요예측·주가 성과는 일반 상장만)</p>
       </header>
       <PcNote />
 

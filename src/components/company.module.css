@@ -94,3 +94,12 @@
 /* 원문 링크: 회색 알약 대신 밑줄 글자 */
 .links a, .links span { background: none; border-radius: 0; padding: 2px 0; margin-right: 16px; border-bottom: 1.5px solid var(--g300); }
 .links a:hover { border-bottom-color: var(--accent); color: var(--accent); }
+
+/* 휴대폰: 일정은 세로 목록 (점, 단계, 날짜를 한 줄에) */
+@media (max-width: 640px) {
+  .timeline { grid-template-columns: 1fr; margin-top: 28px; }
+  .timeline > div { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; column-gap: 8px; padding: 11px 0; border-top: 1px solid var(--g100); }
+  .timeline > div:first-child { border-top: 0; }
+  .timeline > div::before { margin: 0; }
+  .timeline b { margin-top: 0; text-align: right; }
+}

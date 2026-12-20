@@ -75,3 +75,13 @@ describe('주간 리포트 on phones', () => {
     expect(css).not.toContain('[data-testid="wk-subscription"] th:nth-child(5)');  // 일반경쟁률은 남김
   });
 });
+
+describe('주간 요약 줄바꿈', () => {
+  it('keeps each comma with the part before it, so a wrapped line never starts with a comma', () => {
+    render(<WeeklyBoard records={[]} today="2026-12-16" asOf="2026-12-16" />);
+    const parts = [...screen.getByTestId('wk-summary').querySelectorAll('span')].map(x => x.textContent ?? '');
+    expect(parts.length).toBeGreaterThan(1);
+    for (const p of parts) expect(p.startsWith(',')).toBe(false);
+    for (const p of parts.slice(0, -1)) expect(p.endsWith(',')).toBe(true);
+  });
+});

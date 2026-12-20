@@ -175,3 +175,8 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .pickRow td a { margin-left: 10px; color: var(--g900); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .pickRow td a:hover { text-decoration: underline; }
 
+
+/* 덜 템플릿스럽게 */
+.scope { background: none; border-radius: 0; padding: 0; color: var(--g600); font-weight: 500; display: block; word-break: keep-all; }
+.seg { background: none; padding: 0; border-radius: 0; gap: 0; }
+.seg button.on { background: none; box-shadow: none; }

@@ -82,3 +82,13 @@ describe('policy title is short', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^제도 변화 \d+건, 시행 중 \d+건$/);
   });
 });
+
+describe('영향 대상 필터 상태', () => {
+  it('전체 is pressed by default and released when a target is picked', () => {
+    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} />);
+    const all = screen.getByRole('button', { name: '전체' });
+    expect(all.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: '발행사' }));
+    expect(all.getAttribute('aria-pressed')).toBe('false');
+  });
+});
