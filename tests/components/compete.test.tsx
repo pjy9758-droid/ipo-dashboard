@@ -187,3 +187,14 @@ describe('테마별이 섹터별 앞', () => {
   });
 });
 
+describe('전체 줄은 회색', () => {
+  it('colours the 전체 row in grey and broker rows in red', () => {
+    const rs = [rec({ id: 'a', name: 'a', dates: { listing: '2025-01-10' }, offer: { underwriters: ['NH투자증권'] } })];
+    render(<CompeteBoard records={rs} codes={{}} themes={{ a: ['로봇'] }} today="2026-12-18" asOf="2026-12-18" />);
+    const tb = screen.getByTestId('themes');
+    const bg = (row: HTMLElement) => (row.querySelectorAll('td')[3] as HTMLElement).style.backgroundColor;
+    expect(bg(within(tb).getByTestId('theme-total'))).toMatch(/^rgba\(100, 110, 125,/);
+    expect(bg(within(tb).getByRole('cell', { name: 'NH' }).closest('tr')!)).toMatch(/^rgba\(200, 40, 62,/);
+  });
+});
+

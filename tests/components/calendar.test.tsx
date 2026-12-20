@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { render, screen, cleanup, fireEvent, within, act } from '@testing-library/react';
 import { CalendarBoard } from '@/components/CalendarBoard';
 import { SiteNav } from '@/components/SiteNav';
 import { rec } from '../helpers/record';
 
 afterEach(cleanup);
 const T = '2026-12-15';
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); });
+afterEach(() => { vi.useRealTimers(); });
 const records = [
   rec({ id: 'a', name: '가나', market: 'KOSDAQ', offer: { underwriters: ['유진투자증권(주)'] },
     dates: { demandForecastStart: '2026-12-01', demandForecastEnd: '2026-12-07', subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-18' } }),
@@ -78,3 +80,17 @@ describe('새 일정 구분', () => {
     expect(screen.getByRole('button', { name: '승인 만료' })).toBeTruthy();
   });
 });
+
+describe('캘린더의 오늘은 자정(KST)에 바로 넘어감', () => {
+  afterEach(() => { vi.useRealTimers(); cleanup(); });
+  it('marks the browser\'s today and rolls over at midnight', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date('2026-12-16T14:59:00Z'));          // KST 12.16 23:59 (빌드는 12.15)
+    render(<CalendarBoard records={[]} today="2026-12-15" />);
+    const marked = () => document.querySelector('[data-cal-today]')?.textContent;
+    expect(marked()).toBe('16');
+    await act(async () => { await vi.advanceTimersByTimeAsync(2 * 60 * 1000); });
+    expect(marked()).toBe('17');
+  });
+});
+

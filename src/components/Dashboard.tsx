@@ -56,6 +56,21 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
     setToday(t);
     setFilter(readFilter(t));
   }, [buildToday]);
+  // 페이지를 열어 둔 채 자정(한국 시각)이 지나면 '오늘'을 바로 넘긴다. 휴대폰에서 탭을 다시 열 때도 확인
+  useEffect(() => {
+    const roll = () => {
+      const now = toKstDate(new Date().toISOString());
+      if (now <= today) return;
+      setFilter(f => (f.to === today ? { ...f, to: now } : f));
+      setToday(now);
+    };
+    const KST = 9 * 3600e3, DAY = 86400e3;
+    const wait = DAY - ((Date.now() + KST) % DAY) + 1000;
+    const id = setTimeout(roll, wait);
+    const onShow = () => { if (document.visibilityState === 'visible') roll(); };
+    document.addEventListener('visibilitychange', onShow);
+    return () => { clearTimeout(id); document.removeEventListener('visibilitychange', onShow); };
+  }, [today]);
   const update = (f: Filter) => { setFilter(f); writeFilter(f, today); };
   // 숫자를 누르면 아래 목록을 그 단계(또는 탭)로 바꾸고 목록으로 내려간다
   const [focus, setFocus] = useState<Focus | null>(null);

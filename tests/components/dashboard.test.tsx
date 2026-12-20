@@ -583,3 +583,16 @@ describe('home headline on one line', () => {
     expect(h.getAttribute('data-fit')).toBe('line');
   });
 });
+
+describe('오늘은 자정(KST)에 바로 넘어감', () => {
+  afterEach(() => { vi.useRealTimers(); cleanup(); });
+  it('a page left open rolls the week highlight to the next day at KST midnight', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    vi.setSystemTime(new Date('2026-12-15T14:59:00Z'));          // KST 12.15 23:59
+    render(<Dashboard records={records} meta={okMeta} today="2026-12-15" />);
+    const day = () => screen.getByTestId('week').querySelector('[data-today]')?.textContent ?? '';
+    expect(day()).toContain('15');
+    await vi.advanceTimersByTimeAsync(2 * 60 * 1000);             // KST 12.16 00:01
+    expect(day()).toContain('16');
+  });
+});

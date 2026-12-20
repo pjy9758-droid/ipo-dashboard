@@ -8,12 +8,14 @@ import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type Ca
 import { brokerShort } from '@/lib/brokers';
 import s from './calendar.module.css';
 import { FitLine } from './FitLine';
+import { useKstToday } from './useKstToday';
 
 const LANES = 4;
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 
-export function CalendarBoard({ records, today }: { records: IpoRecord[]; today: string }) {
+export function CalendarBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
+  const today = useKstToday(buildToday);
   const [ym, setYm] = useState({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) });
   const [kind, setKind] = useState<CalKind | null>(null);
   const [market, setMarket] = useState<Market | null>(null);
@@ -77,7 +79,7 @@ export function CalendarBoard({ records, today }: { records: IpoRecord[]; today:
             <div key={week[0]} className={s.week}>
               {week.map((d, i) => (
                 <div key={d} className={`${s.day} ${d.slice(0, 7) !== mm ? s.out : ''}`} style={{ gridColumn: i + 1 }}>
-                  <span className={`${s.num} ${d === today ? s.today : ''}`}>{Number(d.slice(8))}</span>
+                  <span className={`${s.num} ${d === today ? s.today : ''}`} data-cal-today={d === today ? '' : undefined}>{Number(d.slice(8))}</span>
                 </div>
               ))}
               {week.map((d, i) => hidden(d) > 0 && (

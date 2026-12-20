@@ -17,6 +17,8 @@ const VIEWS: { key: View; label: string }[] = [
 const pct = (x: number | null) => (x == null ? DASH : `${(x * 100).toFixed(0)}%`);
 /** 비율이 클수록 진한 빨강 (글씨가 읽히게 최대 0.55) */
 const heat = (share: number) => `rgba(200, 40, 62, ${Math.min(0.55, 0.06 + share * 0.9).toFixed(3)})`;
+/** 전체 줄은 회색 (증권사 줄과 구분) */
+const heatGrey = (share: number) => `rgba(100, 110, 125, ${Math.min(0.45, 0.12 + share * 0.8).toFixed(3)})`;
 const eok = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
 const days = (x: number | null) => (x == null ? DASH : `${Math.round(x)}일`);
 
@@ -68,7 +70,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
               <Fragment key={r.broker}>
               <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'sector-total' : undefined}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
-                {sector.sectors.map(x => <CountCell key={x} list={r.companies[x]} total={r.total} label={`${r.broker} ${x}`}
+                {sector.sectors.map(x => <CountCell key={x} list={r.companies[x]} total={r.total} label={`${r.broker} ${x}`} grey={r.broker === '전체'}
                   on={pick?.t === 'sector' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'sector', row: r.broker, col: x })} />)}
               </tr>
               {pick?.t === 'sector' && pick.row === r.broker && r.companies[pick.col] && (
@@ -94,7 +96,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
               <Fragment key={r.broker}>
               <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'theme-total' : undefined}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td>{r.top ?? DASH}</td>
-                {tm.cols.map(x => <CountCell key={x} list={r.cells[x]} total={r.total} label={`${r.broker} ${x}`}
+                {tm.cols.map(x => <CountCell key={x} list={r.cells[x]} total={r.total} label={`${r.broker} ${x}`} grey={r.broker === '전체'}
                   on={pick?.t === 'theme' && pick.row === r.broker && pick.col === x} onPick={on => setPick(on ? null : { t: 'theme', row: r.broker, col: x })} />)}
               </tr>
               {pick?.t === 'theme' && pick.row === r.broker && r.cells[pick.col] && (
@@ -179,10 +181,10 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
 }
 
 /** 건수 칸: 색은 그 줄 딜 중 비율, 누르면 회사 목록 */
-function CountCell({ list, total, label, on, onPick }: { list?: PickCo[]; total: number; label: string; on: boolean; onPick: (on: boolean) => void }) {
+function CountCell({ list, total, label, on, onPick, grey = false }: { list?: PickCo[]; total: number; label: string; on: boolean; onPick: (on: boolean) => void; grey?: boolean }) {
   const n = list?.length ?? 0, share = total ? n / total : 0;
   if (!n) return <td className={`${s.r} ${s.heat}`}><span className={s.zero}>·</span></td>;
-  return <td className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: heat(share) }}>
+  return <td className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: (grey ? heatGrey : heat)(share) }}>
     <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${label} ${n}곳`} onClick={() => onPick(on)}>{n}<small className={s.excl}>{pct(share)}</small></button></td>;
 }
 
