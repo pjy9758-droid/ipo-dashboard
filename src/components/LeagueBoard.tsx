@@ -8,6 +8,7 @@ import type { IpoRecord } from '@/lib/types';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 
 const ROLE_LABEL = { lead: '대표', co: '공동', under: '인수' } as const;
@@ -47,20 +48,25 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
       </header>
       <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 대표 딜 평균·인수수수료·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
 
-      <div className={s.controls}>
+      <FilterBar>
+        <FilterGroup label="연도" aria="상장 연도 고르기">
         <select aria-label="상장 연도" className={s.year} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>
           <option value="all">전체</option>
           {years.map(y => <option key={y} value={y}>{y}년</option>)}
         </select>
+        </FilterGroup>
+        <FilterGroup label="강조" aria="강조할 증권사 고르기">
         <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
           <option value="">강조 안 함</option>
           {t.rows.map(r => r.broker).sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
         </select>
-        <span className={s.sep} />
+        </FilterGroup>
+        <FilterGroup label="기준" aria="순위 기준">
         {KEYS.map(k => (
           <button key={k.key} type="button" className={`${s.chip} ${key === k.key ? s.on : ''}`} aria-pressed={key === k.key} onClick={() => setKey(k.key)}>{k.label}</button>
         ))}
-      </div>
+        </FilterGroup>
+      </FilterBar>
 
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '대표주관 몫', tone: 'strong' }, { label: '공동주관 몫', tone: 'mid' }, { label: '인수단 몫', tone: 'light' }]} />

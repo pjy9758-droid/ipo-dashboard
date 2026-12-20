@@ -94,8 +94,12 @@ describe('취득 여부 미확인 물량', () => {
     render(<HoldingsBoard holdings={[H('산것', { note: '확약 배정 미달로 취득 (실적보고서 기준)' }), H('모름', { unconfirmed: true, note: '취득 여부 미확인 (증권발행실적보고서 전)' })]} today="2026-12-15" asOf="2026-12-15" />);
     expect(screen.queryByText('모름')).toBeNull();
     expect(screen.getByText('산것')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: '취득 미확인 1건 보기' }));
+    const box = screen.getByRole('button', { name: '취득 미확인 1건 포함' });
+    expect(box.getAttribute('data-check')).toBe('');
+    expect(box.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(box);
     expect(screen.getByText('모름')).toBeTruthy();
+    expect(box.getAttribute('aria-pressed')).toBe('true');
   });
 });
 

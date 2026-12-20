@@ -4,6 +4,7 @@ import { DEFAULT_FOCUS } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
 import s from './holdings.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 
@@ -51,15 +52,17 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
       </header>
       <PcNote>휴대폰에서는 매도 가능일·회사·구분·수익률만 보여 줍니다. 수량·취득가·평가손익은 PC 화면에서 볼 수 있습니다.</PcNote>
-      <label className={s.pick}>주관사
+      <FilterBar>
+      <FilterGroup label="주관사" aria="주관사 고르기">
         <select aria-label="주관사" value={broker} onChange={e => setBroker(e.target.value)}>
           <option value="">전체</option>
           {brokers.map(b => <option key={b} value={b}>{b}</option>)}
         </select>
-      </label>
-      {unconfirmed > 0 && <button type="button" className={s.toggle} aria-pressed={showUnconfirmed} onClick={() => setShowUnconfirmed(v => !v)}
+      </FilterGroup>
+      {unconfirmed > 0 && <FilterGroup label="보기" aria="취득 미확인 물량"><button type="button" data-check="" aria-pressed={showUnconfirmed} onClick={() => setShowUnconfirmed(v => !v)}
         title="1% 의무취득분은 확약 기관 배정이 기준(기관 몫의 40%, 2025년까지 낸 신고서는 30%)에 못 미칠 때만 삽니다. 실적보고서로 확인되지 않은 것은 숨깁니다.">
-        {showUnconfirmed ? `취득 미확인 ${unconfirmed}건 숨기기` : `취득 미확인 ${unconfirmed}건 보기`}</button>}
+        {`취득 미확인 ${unconfirmed}건 포함`}</button></FilterGroup>}
+      </FilterBar>
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>

@@ -22,7 +22,7 @@ describe('FilterGroup (모든 페이지 공통 고르기 양식)', () => {
 });
 
 describe('pages use the shared filter groups', () => {
-  for (const f of ['ListingsBoard', 'CalendarBoard', 'DealsBoard']) {
+  for (const f of ['ListingsBoard', 'CalendarBoard', 'DealsBoard', 'BrokerBoard', 'LeagueBoard', 'CompeteBoard', 'HoldingsBoard']) {
     it(`${f} builds its filters from FilterGroup`, () => {
       const src = readFileSync(`src/components/${f}.tsx`, 'utf-8');
       expect(src).toContain('<FilterGroup');
@@ -37,5 +37,13 @@ describe('home filters and 업종 alignment', () => {
     expect(src).toContain('<FilterGroup label="시장">');
     expect(src).not.toContain('s.chipLabel');
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.col\.indCol\s*\{\s*text-align:\s*left/);
+  });
+});
+
+describe('labels fit the phone label column', () => {
+  it('league uses the short label 기준', () => {
+    const src = readFileSync('src/components/LeagueBoard.tsx', 'utf-8');
+    expect(src).toContain('<FilterGroup label="기준"');
+    expect(src).not.toContain('label="순위 기준"');
   });
 });

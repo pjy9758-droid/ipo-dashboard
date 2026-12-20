@@ -7,6 +7,7 @@ import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import s from './brokers.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 
@@ -101,13 +102,17 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, 왼쪽 연도 승인 순</FitLine>
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>
-      <div className={s.pick}>
-        {picker('비교 연도 1', yearA, setYearA)}<span>과</span>{picker('비교 연도 2', year, setYear)}<span>비교</span>
-        <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
-          <option value="">강조 안 함</option>
-          {[...brokers].sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
-        </select>
-      </div>
+      <FilterBar>
+        <FilterGroup label="연도" aria="비교 연도">
+          {picker('비교 연도 1', yearA, setYearA)}<span className={s.pickWord}>과</span>{picker('비교 연도 2', year, setYear)}<span className={s.pickWord}>비교</span>
+        </FilterGroup>
+        <FilterGroup label="강조" aria="강조할 증권사 고르기">
+          <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
+            <option value="">강조 안 함</option>
+            {[...brokers].sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
+          </select>
+        </FilterGroup>
+      </FilterBar>
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
       </div>

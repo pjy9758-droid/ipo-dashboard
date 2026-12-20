@@ -6,6 +6,7 @@ import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type
 import { MarketTag } from './MarketTag';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
+import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 
 const FIRST = 2016;
@@ -45,18 +46,21 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장, 공동주관 딜은 각 증권사에 1건씩, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
       </header>
       <section className={s.sec}>
-      <div className={s.perfBar} data-testid="compete-tabs">
+      <FilterBar>
+      <FilterGroup label="보기" aria="경쟁력 보기" testId="compete-tabs">
         {VIEWS.map(v => <button key={v.key} type="button" className={`${s.chip} ${v.key === view ? s.on : ''}`} aria-pressed={v.key === view} onClick={() => setView(v.key)}>{v.label}</button>)}
-        <span className={s.perfSep} />
+      </FilterGroup>
+      <FilterGroup label="기간" aria="기간 고르기">
         <select aria-label="시작 연도" className={s.perfSel} value={from} onChange={e => setFrom(Math.min(Number(e.target.value), to))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
         <span className={s.perfTo}>~</span>
         <select aria-label="끝 연도" className={s.perfSel} value={to} onChange={e => setTo(Math.max(Number(e.target.value), from))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
-      </div>
+      </FilterGroup>
       {view === 'sector' && (
-        <div className={s.subBar}>
+        <FilterGroup label="분류" aria="업종 분류">
           {(['theme', 'sector'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
-        </div>
+        </FilterGroup>
       )}
+      </FilterBar>
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수, 칸 색은 그 증권사 딜 중 비율 (진할수록 높음), 가장 많은 섹터 표시<span className={s.swipe}>, 옆으로 밀면 섹터 전체</span></p>
