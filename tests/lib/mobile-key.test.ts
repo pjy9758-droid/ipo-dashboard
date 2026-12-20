@@ -25,7 +25,7 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
   it('공모 진행: once retail subscription is done, the retail competition (not institutional) and the listing day', () => {
     const r = rec({ id: 'a', dates: { subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16', listing: '2026-12-21' },
       results: { institutionalCompetition: 83.8, retailCompetition: 1234.5 } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '1,234.5:1', sub: '일반 · 상장 12.21' });
+    expect(mobileKey(r, 'now', T)).toEqual({ main: '1,234.5:1', sub: '일반, 상장 12.21' });
   });
   it('상장: return against the offer price, with the listing date', () => {
     const r = rec({ id: 'a', dates: { listing: '2026-12-18' }, offer: { underwriters: [], finalPrice: 10_000 }, prices: { latest: 13_520 } });

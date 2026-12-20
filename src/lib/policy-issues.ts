@@ -56,7 +56,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
   },
   {
     id: 'duplicate-listing',
-    date: '2026-08-03', agency: '금융위원회 · 한국거래소', status: '시행',
+    date: '2026-08-03', agency: '금융위원회, 한국거래소', status: '시행',
     title: '중복상장(자회사 상장) 제도 개선',
     points: [
       '모회사 일반주주를 고려하지 않는 비대칭적 중복상장 금지',
@@ -107,7 +107,7 @@ export const POLICY_ISSUES: PolicyIssue[] = [
   },
   {
     id: 'lockup-40',
-    date: '2026-01-01', agency: '금융위원회 · 금융투자협회', status: '시행',
+    date: '2026-01-01', agency: '금융위원회, 금융투자협회', status: '시행',
     title: '의무보유확약 우선배정 40%, 미달 시 주관사 1% 취득',
     points: [
       '기관 배정 물량 중 의무보유확약 기관 우선배정 비중이 2025년 30%에서 2026년 40%로',

@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { MetaLine } from './MetaLine';
 import Link from 'next/link';
 import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
 import type { AiBrief } from '@/lib/ai-brief';
@@ -50,7 +51,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
-  const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')].filter(Boolean).join(' · ');
+  const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')];
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
   const val = valuationText(r.offer.valuation, r.offer.finalPrice);
@@ -66,10 +67,10 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
           <FitLine>{r.name}</FitLine>
-          <p><MarketTag market={r.market} /> {sub}</p>
+          <p><MetaLine parts={[<MarketTag key="m" market={r.market} />, ...sub]} /></p>
         </header>
 
-        {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸 · {postponedText(r)}</p>}
+        {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}
         <section className={s.timeline}>
           {steps.map(x => (
             <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && ORDER.indexOf(x.stage) === ORDER.indexOf(st === 'listing_scheduled' ? 'listed' : st) ? s.cur : ''}`}>
@@ -94,9 +95,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <dl className={s.dl} data-testid="offer">
               <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : DASH}</dd>
               <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
-              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ' · ')].filter(Boolean).join(' ') : DASH}</dd>
+              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : DASH}</dd>
               <dt>공모주식수</dt><dd>{shares(r.offer.shares)}</dd>
-              <dt>신주 · 구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
+              <dt>신주, 구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
               <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
             </dl>
           </section>
@@ -104,12 +105,12 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <h2>수요예측·청약</h2>
             <dl className={s.dl} data-testid="schedule">
               <dt>확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
-              <dt>배정 · 기관</dt><dd>{group(r.offer.allotment?.institution)}</dd>
-              <dt>배정 · 일반</dt><dd>{group(r.offer.allotment?.retail)}</dd>
-              <dt>배정 · 우리사주</dt><dd>{group(r.offer.allotment?.employee)}</dd>
-              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}% · 일반 ${r.offer.depositRate.retail ?? DASH}%` : DASH}</dd>
+              <dt>배정, 기관</dt><dd>{group(r.offer.allotment?.institution)}</dd>
+              <dt>배정, 일반</dt><dd>{group(r.offer.allotment?.retail)}</dd>
+              <dt>배정, 우리사주</dt><dd>{group(r.offer.allotment?.employee)}</dd>
+              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : DASH}</dd>
               <dt>배정 공고</dt><dd>{dot(r.dates.allotmentNotice)}</dd>
-              <dt>납입 · 환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)} · ${dot(r.dates.refund)}` : dot(r.dates.payment ?? r.dates.refund)}</dd>
+              <dt>납입, 환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : dot(r.dates.payment ?? r.dates.refund)}</dd>
             </dl>
           </section>
 
@@ -152,7 +153,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <dt>소속부</dt><dd>{p?.companyType ?? DASH}</dd>
               <dt>종목코드</dt><dd>{r.stockCode ?? DASH}</dd>
               <dt>소재지</dt><dd>{p?.address ?? DASH}</dd>
-              <dt>홈페이지 · 전화</dt><dd>{[p?.homepage, p?.phone].filter(Boolean).join(' · ') || DASH}</dd>
+              <dt>홈페이지·전화</dt><dd>{[p?.homepage, p?.phone].some(Boolean) ? <MetaLine parts={[p?.homepage, p?.phone]} /> : DASH}</dd>
             </dl>
           </section>
           <section>
@@ -192,7 +193,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               {news.map(n => (
                 <li key={n.url}>
                   <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
-                  <span>{[n.source, toKstDate(n.published).slice(5).replace('-', '.')].filter(Boolean).join(' · ')}</span>
+                  <MetaLine parts={[n.source, toKstDate(n.published).slice(5).replace('-', '.')]} />
                 </li>
               ))}
             </ul>
@@ -210,7 +211,7 @@ function AiBriefBox({ b }: { b: AiBrief }) {
   return (
     <section className={s.ai} data-testid="ai-brief">
       <h2>한눈 요약 <small className={`${s.unit} ${s.aiNote}`}>
-        <span>AI가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${b.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>를 읽고 정리 ({dot(b.at)})</span> · <span>투자 권유 아님</span> · <span>원문 확인 필요</span>
+        <span>AI가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${b.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>를 읽고 정리 ({dot(b.at)})</span>, <span>투자 권유 아님</span>, <span>원문 확인 필요</span>
       </small></h2>
       {b.summaryOk && <p className={s.aiLead}>{b.summary}</p>}
       {b.valuationOk && <p><b>공모가 산정</b> {b.valuation}</p>}

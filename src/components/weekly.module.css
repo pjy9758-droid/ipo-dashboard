@@ -36,3 +36,11 @@
 /* 요약 줄: 항목 중간에서 끊지 않고, 휴대폰에서는 한 줄로 두고 옆으로 민다 */
 .summary span { white-space: nowrap; }
 @media (max-width: 640px) { .summary { white-space: nowrap; overflow-x: auto; font-size: 14.5px; padding: 12px 14px; } }
+
+/* 덜 템플릿스럽게: 주 이동은 밑줄 글자 탭, 요약은 왼쪽 빨간 선 */
+.nav { gap: 0 14px; border-bottom: 1px solid var(--g200); }
+.nav button { background: none; border-radius: 0; color: var(--g500); padding: 6px 2px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.nav button:hover:not(:disabled) { color: var(--g900); }
+.nav button.on { background: none; color: var(--g900); border-bottom-color: var(--accent); font-weight: 700; }
+.nav .print { border: 1px solid var(--g300); border-radius: 0; padding: 4px 12px; margin-bottom: 6px; color: var(--g700); }
+.summary { background: none; border-radius: 0; border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; }

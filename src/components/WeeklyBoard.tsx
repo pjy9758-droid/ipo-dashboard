@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -18,7 +19,7 @@ const sign = (x?: number | null) => (x == null ? '' : x > 0 ? s.up : x < 0 ? s.d
 const OUTCOME: Record<string, string> = { approved: '승인', rejected: '미승인', withdrawn: '철회' };
 
 function Name({ r }: { r: IpoRecord }) {
-  return <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link><small>{[MARKET_LABEL[r.market], leadBrokers(r).join('·')].filter(Boolean).join(' · ')}</small></td>;
+  return <td className={s.name}><Link href={`/company/${r.id}/`}>{r.name}</Link><small><MetaLine parts={[MARKET_LABEL[r.market], leadBrokers(r).join(', ')]} /></small></td>;
 }
 function Section({ id, title, rows, head, children }: { id: string; title: string; rows: number; head: string[]; children: ReactNode }) {
   return (
@@ -48,7 +49,7 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
     `상장 ${sm.listed}곳${sm.avgFirstDay != null ? ` (첫날 평균 ${fmtSignedPct(sm.avgFirstDay)})` : ''}`,
     `수요예측 ${sm.demand}곳${sm.medianInst != null ? ` (기관경쟁률 중간값 ${fmtComp(sm.medianInst)})` : ''}`,
     `신고서 제출 ${sm.filed}곳`, `예비심사 청구 ${sm.preReview}곳`,
-    `심사 결과 승인 ${sm.approved} · 미승인 ${sm.rejected} · 철회 ${sm.withdrawn}`,
+    `심사 결과 승인 ${sm.approved}, 미승인 ${sm.rejected}, 철회 ${sm.withdrawn}`,
   ];
   return (
     <main className={s.wrap}>
@@ -61,8 +62,8 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <button type="button" onClick={() => setStart(addDays(start, 7))} disabled={start >= addDays(thisWeek, 28)}>다음 주</button>
           <button type="button" className={s.print} onClick={() => window.print()}>인쇄</button>
         </div>
-        <p className={s.summary} data-testid="wk-summary">{parts.map((x, i) => <span key={x}>{i > 0 && ' · '}{x}</span>)}</p>
-        <FitLine as="p" className={s.asOf} min={10}>{`${asOf.slice(5).replace('-', '.')} 기준 · 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
+        <p className={s.summary} data-testid="wk-summary">{parts.map((x, i) => <span key={x}>{i > 0 && ', '}{x}</span>)}</p>
+        <FitLine as="p" className={s.asOf} min={10}>{`${asOf.slice(5).replace('-', '.')} 기준, 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
         {start > thisWeek && <p className={s.planned} data-testid="wk-planned">앞으로의 주: 지금까지 잡힌 일정 기준 예정이며, 결과(경쟁률·수익률)는 아직 없음</p>}
       </header>
 

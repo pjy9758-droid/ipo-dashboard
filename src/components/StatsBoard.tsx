@@ -39,8 +39,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>통계</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사 · ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
-        <FitLine as="p" className={s.scope} min={10} testId="stats-scope">스팩·리츠·이전상장 제외 · 스팩합병 포함 (수요예측·주가 성과는 일반 상장만)</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" className={s.scope} min={10} testId="stats-scope">스팩·리츠·이전상장 제외, 스팩합병 포함 (수요예측·주가 성과는 일반 상장만)</FitLine>
       </header>
       <PcNote />
 
@@ -58,7 +58,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />
               <b>{y.listed}곳</b>
-              <span className={s.muted}>코스피 {y.kospi} · 코스닥 {y.kosdaq}</span>
+              <span className={s.muted}>코스피 {y.kospi}, 코스닥 {y.kosdaq}</span>
               <b className={s.amt}>{y.amount ? eok(y.amount) : DASH}</b>
             </li>
           ))}
@@ -108,7 +108,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       {show('after') && <>
       <section className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률 · 1개월~3년은 그 기간이 지난 회사만</small></h2>
+        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률, 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={`${s.table} ${s.hz}`} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
@@ -189,7 +189,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
   const max = Math.max(1, ...rows.map(r => r.count));
   return (
     <section className={s.sec} data-testid="sectors">
-      <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마 · 회사마다 대표 테마 하나'} · 줄을 누르면 회사 목록</small></h2>
+      <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마, 회사마다 대표 테마 하나'}, 줄을 누르면 회사 목록</small></h2>
       <div className={s.subBar}>
         {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => { setBy(k); setOpen(null); }}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
       </div>

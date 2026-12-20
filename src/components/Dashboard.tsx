@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { StackBar } from './StackBar';
@@ -141,7 +142,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
   return (
     <div className={s.eyebrow}>
       마지막 갱신 {kst} (KST)
-      {failed.length > 0 && <span className={s.warn}> · 일부 출처 수집 실패({failed.join(', ')}) — 이전 데이터 표시 중</span>}
+      {failed.length > 0 && <span className={s.warn}>, 일부 출처 수집 실패({failed.join(', ')}) — 이전 데이터 표시 중</span>}
     </div>
   );
 }
@@ -194,7 +195,7 @@ function monthOptions(today: string) {
 
 function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: Filter) => void; today: string }) {
   const chip = (on: boolean, label: string, click: () => void) => (
-    <button key={label} type="button" aria-pressed={on} className={`${s.chip} ${on ? '' : s.off}`} onClick={click}>{label}</button>
+    <button key={label} type="button" data-check="" aria-pressed={on} className={`${s.chip} ${on ? '' : s.off}`} onClick={click}>{label}</button>
   );
   return (
     <div className={s.chips}>
@@ -233,7 +234,7 @@ function BidCell({ r }: { r: IpoRecord }) {
   // 스팩처럼 밴드 없이 가격이 정해진 공모는 분포가 뜻이 없다
   if (!b || !n || r.offer.priceBandHigh == null || r.listingType === 'spac') return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
   return (
-    <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수) · 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
+    <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수), 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
       <StackBar percent breakAt="하단" parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />
     </div>
   );
@@ -293,7 +294,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
           </button>
         ))}
       </div>
-      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출 · 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인 · 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출, 순이익</span><span className={`${s.r} ${rv ? s.indCol : s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{tab === 'waiting' ? '승인, 효력 만료' : tab === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -315,7 +316,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {rv ? <>
-                  <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b>{themes[r.id]?.length ? <span className={s.themes} data-testid="themes">{themes[r.id].join(' · ')}</span> : <span> </span>}</div>
+                  <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b>{themes[r.id]?.length ? <span className={s.themes} data-testid="themes">{themes[r.id].join(', ')}</span> : <span> </span>}</div>
                   <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
                     <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
                 </> : <>
@@ -331,7 +332,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                 {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (tab === 'now' ? ' ' : band || ' ')}</span></div>}
                 {tab === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
-                      <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))} · D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
+                      <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))}, D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
                   : (tab === 'review' || tab === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span></div>
@@ -368,7 +369,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   return (
     <div className={s.trend} data-testid="trend">
       <h3>월별 예비심사 청구·승인</h3>
-      <p>최근 12개월 · 선택한 필터 기준 · 청구는 달마다 들쭉날쭉하고 연말로 갈수록 줄어드는 경향이 있음</p>
+      <p>최근 12개월, 선택한 필터 기준, 청구는 달마다 들쭉날쭉하고 연말로 갈수록 줄어드는 경향이 있음</p>
       <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span></p>
       <div className={s.pairs}>
         {months.map((m, i) => (
@@ -403,7 +404,7 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
   return (
     <div className={s.watch}>
       <section data-testid="watch-listed" className={s.wCard}>
-        <h3>최근 상장 성적 <small>일반 상장 최근 10곳 · 수익률은 확정공모가 대비</small></h3>
+        <h3>최근 상장 성적 <small>일반 상장 최근 10곳, 수익률은 확정공모가 대비</small></h3>
         <div data-testid="watch-head" className={s.wHead}><span>회사</span><span>상장일</span><span>밴드</span><span>기관경쟁률</span><span>첫날</span><span>현재</span></div>
         <ul className={s.wGrid}>{listed.map(r => { const f = returnOf(r, r.prices.firstDayClose), c = returnOf(r, r.prices.latest); return (
           <li key={r.id}>{name(r)}<span className={s.wDim}>{fmtMD(r.dates.listing!)}</span><span>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</span>
@@ -411,9 +412,9 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
         ); })}</ul>
       </section>
       <section data-testid="watch-expiry" className={s.wCard}>
-        <h3>승인 효력 만료 임박 <small>승인 후 신고서 전 · 60일 안에 만료 {expiring.length}곳</small></h3>
+        <h3>승인 효력 만료 임박 <small>승인 후 신고서 전, 60일 안에 만료 {expiring.length}곳</small></h3>
         {expiring.length ? <ul>{expiring.map(({ r, exp }) => (
-          <li key={r.id}>{name(r)}<span className={s.wDim}>승인 {fmtMD(r.dates.reviewResult!)}</span><b className={s.wWarn}>만료 {fmtMD(exp)} · D-{daysBetween(today, exp)}</b></li>
+          <li key={r.id}>{name(r)}<span className={s.wDim}>승인 {fmtMD(r.dates.reviewResult!)}</span><b className={s.wWarn}>만료 {fmtMD(exp)}, D-{daysBetween(today, exp)}</b></li>
         ))}</ul> : <p className={s.wNone}>60일 안에 만료되는 회사 없음</p>}
       </section>
       <section data-testid="watch-slow" className={s.wCard}>
@@ -472,7 +473,7 @@ function News({ items }: { items: RankedNews[] }) {
         {items.slice(0, shown).map(n => (
           <li key={n.url}>
             <a href={n.url} target="_blank" rel="noreferrer">{n.tag && <em className={s.newsTag} data-testid="news-tag">{n.tag}</em>}{n.title}</a>
-            <span>{[n.source, fmtMD(toKstDate(n.published))].filter(Boolean).join(' · ')}</span>
+            <MetaLine parts={[n.source, fmtMD(toKstDate(n.published))]} />
           </li>
         ))}
       </ul>
@@ -492,7 +493,7 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
       <h3 className={s.asideTitle}>시장 숫자 <small>{period}</small></h3>
       <div className={s.fact}><span>평균 심사 기간</span><b>{avgDays == null ? DASH : Math.round(avgDays)}<small>일</small></b></div>
       <div className={s.fact}><span>심사 승인률</span><b>{decided ? fmtPct(outcomeRates(rows).approved) : DASH}<small>{decided}곳 중</small></b></div>
-      <div className={s.fact}><span>미승인 · 철회율</span><b>{decided ? `${fmtPct(outcomeRates(rows).rejected)} · ${fmtPct(outcomeRates(rows).withdrawn)}` : DASH}</b></div>
+      <div className={s.fact}><span>미승인·철회율</span><b>{decided ? `${fmtPct(outcomeRates(rows).rejected)}, ${fmtPct(outcomeRates(rows).withdrawn)}` : DASH}</b></div>
       <div className={s.fact} data-testid="fact-competition"><span>기관경쟁률 중간값</span><b>{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
       <div className={s.fact}><span>밴드 상단 이상 확정</span><b>{fmtPct(aboveBandRatio(rows))}</b></div>
       <div className={s.fact}><span>공모금액 합계</span><b>{fmtKrwBig(totalOfferAmount(rows))}</b></div>

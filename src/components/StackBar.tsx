@@ -17,7 +17,7 @@ export function StackBar({ parts, scale = 1, caption = true, percent = false, br
         </span>
       </span>
       {caption && (() => {
-        const txt = (ps: Part[]) => ps.map(p => `${p.label} ${percent ? share(p.value / total) : p.value}`).join(' · ');
+        const txt = (ps: Part[]) => ps.map(p => `${p.label} ${percent ? share(p.value / total) : p.value}`).join(', ');
         // breakAt 항목부터는 둘째 줄
         const cut = breakAt ? parts.findIndex(q => q.label === breakAt) : -1;
         const i = cut < 0 ? -1 : shown.findIndex(p => parts.indexOf(p) >= cut);

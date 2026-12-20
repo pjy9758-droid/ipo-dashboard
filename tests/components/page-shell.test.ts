@@ -94,3 +94,30 @@ describe('주소 공유 미리보기 (카카오톡·문자 등)', () => {
     expect(layout).toMatch(/^  description: DESC,/m);
   });
 });
+
+describe('덜 템플릿스러운 공통 모양', () => {
+  const globals = readFileSync('src/app/globals.css', 'utf-8');
+  it('single-choice toggles are underlined text tabs, multi-select toggles carry a check box, selects are underlined', () => {
+    expect(globals).toMatch(/button\[aria-pressed\]:not\(\[data-check\]\)/);
+    expect(globals).toMatch(/button\[data-check\]::before/);
+    expect(globals).toMatch(/select:not\(\[multiple\]\)/);
+  });
+  it('multi-select market/type toggles mark themselves data-check', () => {
+    for (const f of ['Dashboard', 'DealsBoard', 'ListingsBoard']) {
+      const src = readFileSync(`src/components/${f}.tsx`, 'utf-8');
+      expect(src, f).toMatch(/data-check/);
+    }
+  });
+  it('the AI summary is a left-ruled block, not a grey rounded box', () => {
+    const css = readFileSync('src/components/company.module.css', 'utf-8');
+    const ai = css.match(/\.ai \{[^}]*\}/g)!.at(-1)!;
+    expect(ai).toMatch(/border-left: 3px solid var\(--accent\)/);
+    expect(ai).toMatch(/border-radius: 0/);
+  });
+});
+
+describe('고른 게 없으면 전체인 필터', () => {
+  it('does not grey out unchecked filter toggles', () => {
+    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/button\[data-check="filter"\]\[aria-pressed="false"\] \{ color: var\(--g700\)/);
+  });
+});

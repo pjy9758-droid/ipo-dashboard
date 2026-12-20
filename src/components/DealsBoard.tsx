@@ -47,7 +47,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>유사 딜 비교</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`일반 상장 · 상장일 기준 · 밸류에이션은 증권신고서 요약표 · ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
       </header>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
 
@@ -65,7 +65,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
         </div>
         <div className={s.line}>
           <span className={d.grp}><span className={s.lab}>시장</span>
-          {MARKETS.map(m => <button key={m} type="button" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}</span>
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}</span>
           <span className={d.grp}><span className={s.lab}>테마</span>
           <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>
             <option value="">전체</option>
@@ -122,7 +122,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
         <div className={s.scroll} data-testid="deals">
           <table className={`${s.table} ${d.dealT}`}>
             <thead><tr>
-              <th>회사</th><th>상장일</th><th>사업 · 테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
+              <th>회사</th><th>상장일</th><th>사업, 테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
               <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {

@@ -86,7 +86,7 @@ describe('BrokerBoard', () => {
   it('each year shows a result bar with a caption like 승인 1 · 철회 1', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     const caps = within(screen.getByTestId('row-유진')).getAllByTestId('stack-caption').map(c => c.textContent);
-    expect(caps).toEqual(['승인 1 · 철회 1', '대기 1']);
+    expect(caps).toEqual(['승인 1, 철회 1', '대기 1']);
   });
   it('any two years can be picked and compared', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);

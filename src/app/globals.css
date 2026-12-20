@@ -17,3 +17,33 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 /* 휴대폰: 모든 페이지 제목은 같은 크기(28px)에서 시작해, 넘치면 FitLine이 한 줄에 맞게 줄인다 */
 @media (max-width: 640px) { main h1[data-fit] { font-size: 28px; } }
 thead th { vertical-align: bottom; }   /* 머리글 길이가 달라도 아랫줄에 맞춤 */
+
+/* ── 덜 템플릿스러운 공통 모양 (2026.12) ── */
+/* 하나만 고르는 버튼: 회색 알약 대신 밑줄 글자 탭 */
+button[aria-pressed]:not([data-check]) {
+  background: none !important; border-radius: 0 !important; box-shadow: none !important;
+  color: var(--g500) !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+  padding: 4px 2px !important; margin-right: 10px; cursor: pointer;
+}
+button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; }
+button[aria-pressed="true"]:not([data-check]) { color: var(--g900) !important; border-bottom-color: var(--accent) !important; font-weight: 700; }
+/* 여러 개 고르는 버튼(시장·유형): 체크 상자가 있는 글자 */
+button[data-check] {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 4px 0 !important; margin-right: 12px; color: var(--g900) !important; text-decoration: none !important;
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+}
+button[data-check]::before { content: ''; flex: none; width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid var(--g900); background: var(--g900); box-shadow: inset 0 0 0 2px #fff; }
+button[data-check][aria-pressed="false"] { color: var(--g400) !important; }
+button[data-check][aria-pressed="false"]::before { border-color: var(--g300); background: #fff; }
+button[data-check]:hover { color: var(--accent) !important; }
+/* 고르기 상자: 회색 바탕 대신 밑줄 + 작은 화살표 */
+select:not([multiple]) {
+  appearance: none; -webkit-appearance: none;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23333d4b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 2px center !important;
+  border: 0 !important; border-bottom: 1.5px solid var(--g300) !important; border-radius: 0 !important;
+  padding: 4px 18px 4px 2px !important; cursor: pointer; font-weight: 600;
+}
+select:not([multiple]):hover { border-bottom-color: var(--g900) !important; }
+/* 고른 게 없으면 '전체'인 필터(상장 리스트·유사 딜): 빈 상자여도 글자는 흐리게 하지 않는다 */
+button[data-check="filter"][aria-pressed="false"] { color: var(--g700) !important; }

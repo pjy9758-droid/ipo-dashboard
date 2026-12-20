@@ -47,7 +47,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>주관사 물량</FitLine>
-        <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일 · 공시에서 확인할 수 있는 물량만 · ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
       </header>
       <PcNote>휴대폰에서는 매도 가능일·회사·구분·수익률만 보여 줍니다. 수량·취득가·평가손익은 PC 화면에서 볼 수 있습니다.</PcNote>

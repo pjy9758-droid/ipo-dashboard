@@ -23,7 +23,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
   return (
     <section className={s.pricing} data-testid="quarters">
       <h3>확정공모가와 첫날 수익률</h3>
-      <p>상장일 기준 · 스팩 제외 · 줄을 누르면 회사 목록</p>
+      <p>상장일 기준, 스팩 제외, 줄을 누르면 회사 목록</p>
       <div className={s.pUnits}>
         {UNITS.map(([u, label]) => (
           <button key={u} type="button" aria-pressed={unit === u} className={unit === u ? s.on : ''} onClick={() => { setUnit(u); setOpen(null); }}>{label}</button>
@@ -72,7 +72,7 @@ function QuarterList({ records }: { records: IpoRecord[] }) {
         return (
           <li key={r.id}>
             <Link href={`/company/${r.id}/`} className={s.qItem}>
-              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(' · ')}</span></span>
+              <span className={s.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(', ')}</span></span>
               <span className={s.r}>{p != null ? fmtWon(p) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
               <span className={s.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
               <span className={`${s.r} ${fd == null ? '' : fd > 0 ? s.up : fd < 0 ? s.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>

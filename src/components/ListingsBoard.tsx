@@ -63,10 +63,10 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
       <header className={s.head}>
         {view === 'listed' ? <>
           <FitLine>{label} 상장 {rows.length}곳, <span className={s.titleAmt} data-testid="title-amount">공모금액 {Math.round(total / 1e8).toLocaleString('ko-KR')}억</span></FitLine>
-          <FitLine as="p" className={s.sub} min={11}>{`상장일 기준 · 오늘까지 상장한 회사 · ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
+          <FitLine as="p" className={s.sub} min={11}>{`상장일 기준, 오늘까지 상장한 회사, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
         </> : <>
           <FitLine>{label} 미승인·철회 {review.length}곳</FitLine>
-          <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length} · 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length} · 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length} · 결과일(공모 철회는 신고서 제출일) 기준`}</FitLine>
+          <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length}, 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length}, 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length}, 결과일(공모 철회는 신고서 제출일) 기준`}</FitLine>
         </>}
       </header>
       <div className={s.views} role="group" aria-label="보기">
@@ -90,10 +90,10 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         </div>
         <div className={s.line}>
           <span className={s.lab}>시장</span>
-          {MARKETS.map(m => <button key={m} type="button" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
           <span className={s.sep} />
           <span className={s.lab}>유형</span>
-          {TYPES.map(t => <button key={t} type="button" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
+          {TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
           {(markets.length > 0 || types.length > 0 || broker || q) && <button type="button" className={s.reset} onClick={() => { setMarkets([]); setTypes([]); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </div>
       </div>
@@ -112,7 +112,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         <div className={s.mix} data-testid="band-mix">
           <div className={s.mixHead}>
             <span>밴드 위치 <small>확정공모가 기준 {mixN}곳</small></span>
-            <b><em className={s.up}>상단 이상 {share(mix.above + mix.top)}</em> · <em className={s.down}>하단 이하 {share(mix.bottom + mix.below)}</em></b>
+            <b><em className={s.up}>상단 이상 {share(mix.above + mix.top)}</em>, <em className={s.down}>하단 이하 {share(mix.bottom + mix.below)}</em></b>
           </div>
           <StackBar parts={[
             { label: '상단 초과', value: mix.above, tone: 'up2' }, { label: '상단', value: mix.top, tone: 'up1' },
@@ -154,7 +154,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
       )}
       </>}
       <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
-      <p className={s.note}>수익률은 확정공모가 대비 종가 기준 · 평균은 값이 있는 회사만</p>
+      <p className={s.note}>수익률은 확정공모가 대비 종가 기준, 평균은 값이 있는 회사만</p>
     </main>
   );
 }
@@ -189,12 +189,12 @@ function MonthlyChart({ rows }: { rows: IpoRecord[] }) {
   const eokTxt = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
   return (
     <section className={s.monthly} data-testid="monthly" aria-label="월별 상장">
-      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치 · 아래는 공모금액과 상단 이상 비율</small>
+      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치, 아래는 공모금액과 상단 이상 비율</small>
         <span className={s.legend}>{LEGEND.map(([k, l]) => <span key={k}><i className={s[`seg_${k}`]} />{l}</span>)}</span></div>
       <div className={s.bars}>
         {months.map(m => (
           <div key={m.month} className={s.barCol} data-testid={`m-${m.month}`}
-            title={`${m.month}월 ${m.count}곳${m.count ? ` · ${eokTxt(m.amount)}` : ''}`}>
+            title={`${m.month}월 ${m.count}곳${m.count ? `, ${eokTxt(m.amount)}` : ''}`}>
             <b>{m.count || ''}</b>
             <span className={s.bar} style={{ height: `${(m.count / max) * 100}%` }}>
               {/* 아래부터 하단 미만 → 상단 초과, 밴드·확정가가 없는 회사는 맨 위 회색 */}

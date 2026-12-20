@@ -79,6 +79,6 @@ describe('보도자료 attached to each issue', () => {
 describe('policy title is short', () => {
   it('reads 제도 변화 N건 · 시행 중 M건', () => {
     render(<PolicyBoard issues={POLICY_ISSUES} news={[]} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^제도 변화 \d+건 · 시행 중 \d+건$/);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^제도 변화 \d+건, 시행 중 \d+건$/);
   });
 });

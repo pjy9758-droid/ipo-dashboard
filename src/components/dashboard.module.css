@@ -353,3 +353,4 @@
 /* 지금 수요예측·청약 중인 회사: 회색 알약 대신 밑줄 글자 */
 .heroNow a { background: none; border-radius: 0; padding: 2px 0; border-bottom: 2px solid var(--accent); }
 .heroNow a:hover { background: none; color: var(--accent); }
+

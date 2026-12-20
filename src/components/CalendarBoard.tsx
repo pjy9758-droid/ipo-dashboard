@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
@@ -108,12 +109,12 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
               <b className={`${s.liKind} ${s[e.kind]}`}>{CAL_KINDS.find(k => k.key === e.kind)!.label}{e.note ? ` ${e.note}` : ''}</b>
               <Link href={`/company/${e.id}/`} className={s.liName}>{e.name}</Link>
               {e.end !== e.start && <small> ~{md(e.end)}</small>}
-              <em className={s.liInfo}>{[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])].filter(Boolean).join(' · ')}</em>
+              <em className={s.liInfo}><MetaLine parts={[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])]} /></em>
             </li>
           );
         })}
       </ol>
-      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준 · 확약 해제는 기관 확약이 있는 상장사의 상장일부터 15일·1·3·6개월 뒤, 승인 만료는 승인 후 신고서를 내지 않은 회사의 승인 6개월 뒤 (상장일·승인일로 계산한 날짜라 실제와 하루쯤 다를 수 있음) · 막대를 누르면 기업 페이지 · 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
+      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준, 확약 해제는 기관 확약이 있는 상장사의 상장일부터 15일·1·3·6개월 뒤, 승인 만료는 승인 후 신고서를 내지 않은 회사의 승인 6개월 뒤 (상장일·승인일로 계산한 날짜라 실제와 하루쯤 다를 수 있음), 막대를 누르면 기업 페이지, 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
     </main>
   );
 }

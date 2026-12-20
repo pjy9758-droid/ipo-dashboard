@@ -24,7 +24,7 @@ export function OverhangBoard({ records, holdings, today, asOf }: { records: Ipo
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>앞으로 {days}일 물량 해제 {rows.length}건</FitLine>
-        <p>{companies}개 회사 · 기준 {asOf}</p>
+        <p>{companies}개 회사, 기준 {asOf}</p>
       </header>
       <div className={s.bar}>
         <div className={s.seg} role="group" aria-label="기간">

@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS } from '@/lib/brokers';
 import { FitLine } from './FitLine';
@@ -40,8 +41,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
       <header className={s.head}>
         <FitLine>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</FitLine>
         <p className={s.sub}>
-          {label} 상장 {t.deals}건 · 증권사 {t.rows.length}곳 · 인수 총액 {eok(t.total)}
-          {home && <> · <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위 · {eok(home.amount)}</b></>}
+          {label} 상장 {t.deals}건, 증권사 {t.rows.length}곳, 인수 총액 {eok(t.total)}
+          {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}
         </p>
       </header>
       <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 대표 딜 평균·인수수수료·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -87,21 +88,21 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 </span>
                 <span className={s.r}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
                 <span className={s.r}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
-                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(' · ') || '–'}</small></span>
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
-                  {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)} · {eok(r.recentLead.amount)}</small></> : <small>–</small>}
+                  {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {eok(r.recentLead.amount)}</small></> : <small>–</small>}
                 </span>
               </div>
               {open === r.broker && (
                 <div className={s.dealsBox} data-testid={`deals-${r.broker}`}>
-                  <p className={s.dealsHead}>{r.broker} · {label} 상장 참여 {r.dealList.length}건</p>
+                  <p className={s.dealsHead}>{r.broker}, {label} 상장 참여 {r.dealList.length}건</p>
                   <ul className={s.deals}>
                     {r.dealList.map(d => (
                       <li key={d.id}>
                         <Link href={`/company/${d.id}/`}>{d.name}</Link>
-                        <span>{dot(d.date)} · {ROLE_LABEL[d.role]}{d.track ? ` · ${d.track}` : ''} · 인수 {eok(d.amount)}</span>
+                        <MetaLine parts={[dot(d.date), ROLE_LABEL[d.role], d.track, `인수 ${eok(d.amount)}`]} />
                       </li>
                     ))}
                   </ul>
@@ -113,8 +114,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         </div>
       )}
       <p className={s.note}>
-        DART 증권신고서 인수인정보 기준({asOf}), 상장일이 속한 해로 집계 · 스팩 제외 · 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
-        대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? ` · 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}
+        DART 증권신고서 인수인정보 기준({asOf}), 상장일이 속한 해로 집계, 스팩 제외, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
+        대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? `, 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}
       </p>
     </main>
   );

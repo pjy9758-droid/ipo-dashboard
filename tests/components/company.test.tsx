@@ -81,7 +81,7 @@ describe('CompanyDetail', () => {
     expect(sc.textContent).toContain('2026.12.17');
     expect(sc.textContent).toContain('1,687,500주 (75%)');
     expect(sc.textContent).toContain('562,500~675,000주 (25~30%)');
-    expect(sc.textContent).toContain('기관 0% · 일반 50%');
+    expect(sc.textContent).toContain('기관 0%, 일반 50%');
   });
   it('최근 기사 lists the company articles with outlet and date, opening in a new tab', () => {
     const news = [{ title: '엠디에스코리아 수요예측 흥행', source: '연합뉴스', url: 'https://news.google.com/rss/articles/1', published: '2026-12-12T01:00:00.000Z' }];

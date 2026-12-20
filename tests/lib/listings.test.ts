@@ -51,8 +51,8 @@ describe('co-lead managers (공동대표·공동주관)', () => {
   it('column lists every lead and co-lead, not the 인수단', () => {
     const c = COLUMNS.find(x => x.key === 'broker')!;
     expect(c.label).toBe('주관사');
-    expect(c.format(co)).toBe('미래 · 삼성');
-    expect(c.format(syn)).toBe('한투 · 유진');
+    expect(c.format(co)).toBe('미래, 삼성');
+    expect(c.format(syn)).toBe('한투, 유진');
   });
   it('broker filter matches a co-lead too', () => {
     const f = { year: 2026, markets: [], types: [], q: '' };

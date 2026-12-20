@@ -22,7 +22,7 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     return { main: exp ? `만료 D-${daysBetween(today, exp)}` : '—', sub: `승인 ${md(d.reviewResult)}` };
   }
   if (tab === 'now') {
-    if (r.results.retailCompetition != null) return { main: fmtComp(r.results.retailCompetition), sub: `일반 · 상장 ${md(d.listing)}` };
+    if (r.results.retailCompetition != null) return { main: fmtComp(r.results.retailCompetition), sub: `일반, 상장 ${md(d.listing)}` };
     const steps: [string, string | undefined, string | undefined][] = [
       ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]];
     const next = steps.find(([, a, b]) => a && (b ?? a) >= today);

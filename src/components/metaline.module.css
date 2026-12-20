@@ -1,0 +1,2 @@
+.meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; column-gap: .75em; row-gap: 0; }
+.meta > span { white-space: nowrap; }

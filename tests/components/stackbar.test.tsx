@@ -12,7 +12,7 @@ describe('StackBar', () => {
     const segs = [...container.querySelectorAll('[data-seg]')] as HTMLElement[];
     expect(segs.map(x => x.dataset.seg)).toEqual(['승인', '철회', '대기']);
     expect(segs[0].style.width).toBe('60%');
-    expect(screen.getByTestId('stack-caption').textContent).toBe('승인 6 · 철회 2 · 대기 2');
+    expect(screen.getByTestId('stack-caption').textContent).toBe('승인 6, 철회 2, 대기 2');
   });
   it('scale shortens the whole bar; empty shows nothing', () => {
     const { container, rerender } = render(<StackBar scale={0.5} parts={[{ label: '대표', value: 1, tone: 'strong' }]} caption={false} />);

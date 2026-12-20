@@ -63,7 +63,7 @@ export const COLUMNS: Column[] = [
   txt('market', '시장', r => MARKET_LABEL[r.market]),
   txt('track', '트랙', r => trackLabel(r) ?? DASH),
   txt('type', '유형', r => TYPE_LABEL[r.listingType]),
-  txt('broker', '주관사', r => leadBrokers(r).join(' · ') || undefined),
+  txt('broker', '주관사', r => leadBrokers(r).join(', ') || undefined),
   num('price', '확정공모가', r => r.offer.finalPrice, x => (x == null ? DASH : fmtWon(x))),
   txt('band', '밴드 위치', r => bandPosition(r)?.replace('밴드 ', '')),
   txt('valuation', '밸류에이션', r => { const v = valuationText(r.offer.valuation, r.offer.finalPrice); if (!v) return DASH; const [mult, disc] = v.sub.split('\n'); return [[v.main, mult].filter(Boolean).join(' '), disc].filter(Boolean).join('\n'); }),

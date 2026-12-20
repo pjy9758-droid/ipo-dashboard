@@ -168,9 +168,9 @@ describe('Dashboard', () => {
     expect(within(list).getByTestId('industry')).toBeTruthy();
     const cell = within(list).getByTestId('approved-at');
     expect(cell.textContent).toContain('승인 11.12');
-    expect(cell.textContent).toContain('만료 5.12 · D-148');
+    expect(cell.textContent).toContain('만료 5.12, D-148');
     expect(within(list).getByTestId('review-days').textContent).toContain('103일');   // 8.1 청구 → 11.12 승인
-    expect(screen.getByText('승인 · 효력 만료')).toBeTruthy();
+    expect(screen.getByText('승인, 효력 만료')).toBeTruthy();
   });
   it('home list has a 트랙 column in every tab', () => {
     const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
@@ -207,8 +207,8 @@ describe('Dashboard', () => {
     expect([...bar.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
     // 건수 대신 비율, 하단·하단 미만은 둘째 줄
     expect([...within(bar).getByTestId('stack-caption').querySelectorAll('[data-line]')].map(e => e.textContent))
-      .toEqual(['상단 초과 1% · 상단 95% · 밴드 내 <1%', '하단 3% · 하단 미만 1%']);
-    expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수) · 상단 이상 97%');
+      .toEqual(['상단 초과 1%, 상단 95%, 밴드 내 <1%', '하단 3%, 하단 미만 1%']);
+    expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수), 상단 이상 97%');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();
     expect(within(row('상장없음')).queryByTestId('bid-bar')).toBeNull();
@@ -450,7 +450,7 @@ describe('밸류에이션 칸', () => {
     const cell = within(screen.getAllByTestId('company-row').find(r => r.textContent?.includes('밸류회사'))!).getByTestId('valuation');
     // 1줄 방법, 2줄 배수 · 실제 할인율 (1 - 확정공모가 5,700 ÷ 주당 평가가액 6,950 = 18.0%)
     expect(cell.textContent).toBe('EV/EBITDA17.9배\n할인 18.0%');   // 배수와 할인율은 줄을 나눠서
-    expect(cell.getAttribute('title')).toBe('EV/EBITDA · 실적치 2026년 반기 LTM EBITDA · 배수 17.89배 · 주당 평가가액 6,950원 · 적용 할인율 18.0% (확정공모가 ÷ 주당 평가가액)');
+    expect(cell.getAttribute('title')).toBe('EV/EBITDA, 실적치 2026년 반기 LTM EBITDA, 배수 17.89배, 주당 평가가액 6,950원, 적용 할인율 18.0% (확정공모가 ÷ 주당 평가가액)');
   });
   it('before the final price only the multiple shows', () => {
     const v = rec({ id: 'v2', name: '확정전', listingType: 'general', market: 'KOSDAQ',
@@ -483,7 +483,7 @@ describe('홈 관리 카드 3개', () => {
   it('승인 효력 만료 임박: approved without a filing, expiring within 60 days', () => {
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
     const rows = within(screen.getByTestId('watch-expiry')).getAllByRole('listitem').map(li => li.textContent);
-    expect(rows).toEqual(['곧만료승인 7.10만료 1.10 · D-25']);
+    expect(rows).toEqual(['곧만료승인 7.10만료 1.10, D-25']);
   });
   it('예비심사 장기 대기: pending 90 days or more, longest first', () => {
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
@@ -536,7 +536,7 @@ describe('테마 under 업종 on the home list', () => {
     const b = rec({ id: 'tb', name: '무테마사', dates: { preReviewFiled: '2026-12-02' }, financials: { industry: '기타 금융업' } });
     render(<Dashboard records={[a, b]} meta={okMeta} today={TODAY} themes={{ ta: ['AI', '로봇'] }} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
-    expect(listRow('테마사').querySelector('[data-testid="themes"]')!.textContent).toBe('AI · 로봇');
+    expect(listRow('테마사').querySelector('[data-testid="themes"]')!.textContent).toBe('AI, 로봇');
     expect(listRow('무테마사').querySelector('[data-testid="themes"]')).toBeNull();
   });
 });

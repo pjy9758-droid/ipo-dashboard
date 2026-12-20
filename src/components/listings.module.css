@@ -121,3 +121,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 }
 /* 제목: "공모금액 …억"은 쪼개지 않는다 */
 .titleAmt { white-space: nowrap; }
+
+.views { background: none; padding: 0; border-radius: 0; gap: 0; }
+
+.monthlyHead > span { white-space: nowrap; }

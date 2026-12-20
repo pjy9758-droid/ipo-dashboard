@@ -39,3 +39,5 @@
 .years { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .yearBtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-variant-numeric: tabular-nums; }
 .yearOn { color: #fff; background: var(--g900); }
+
+.box { border: 0; border-top: 2px solid var(--g900); border-radius: 0; padding: 20px 0 0; }

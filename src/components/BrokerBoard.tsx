@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS } from '@/lib/brokers';
 import Link from 'next/link';
@@ -97,7 +98,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <FitLine>{head1} {(() => { const r = find(cur, head1); return (
           <><span className={s.hl} data-testid="home-badge">{yy(year)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</>
         ); })()}</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과 · 왼쪽 연도 승인 순</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, 왼쪽 연도 승인 순</FitLine>
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>
       <div className={s.pick}>
@@ -139,12 +140,12 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                     <tr className={s.picksRow}>
                       <td />
                       <td colSpan={9} data-testid={`picks-${b}`}>
-                        <p className={s.picksHead}>{b} · {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>
+                        <p className={s.picksHead}>{b}, {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>
                         <ul className={s.picks}>
                           {picked.map(c => (
                             <li key={c.id}>
                               <Link href={`/company/${c.id}/`}>{c.name}</Link>
-                              <span>{c.market ? `${c.market} · ` : ''}{c.filed.slice(5).replace('-', '.')} 청구{c.track ? ` · ${c.track}` : ''} · <em className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em></span>
+                              <MetaLine parts={[c.market, `${c.filed.slice(5).replace('-', '.')} 청구`, c.track, <em key="b" className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em>]} />
                             </li>
                           ))}
                         </ul>
@@ -163,8 +164,8 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         )}
       </div>
       <p className={s.note}>
-        KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계 · 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 ·
-        공동주관은 각 증권사에 하나씩 · 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈 · “–”는 0건 · 승인율은 대기 제외
+        KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계, 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 ·
+        공동주관은 각 증권사에 하나씩, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
       </p>
     </main>
   );

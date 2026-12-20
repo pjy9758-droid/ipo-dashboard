@@ -31,7 +31,7 @@ describe('LeagueBoard', () => {
     expect(screen.queryByTestId('home-rank')).toBeNull();
     fireEvent.change(screen.getByRole('combobox', { name: '강조할 증권사' }), { target: { value: '유진' } });
     expect(screen.getByTestId('league-유진').className).toMatch(/home/);
-    expect(screen.getByTestId('home-rank').textContent).toBe('유진 2위 · 150억');
+    expect(screen.getByTestId('home-rank').textContent).toBe('유진 2위, 150억');
     fireEvent.change(screen.getByRole('combobox', { name: '강조할 증권사' }), { target: { value: '' } });
     expect(screen.getByTestId('league-유진').className).not.toMatch(/home/);
   });

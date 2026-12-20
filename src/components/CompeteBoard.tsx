@@ -42,7 +42,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>주관사 경쟁력</FitLine>
-        <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장 · 공동주관 딜은 각 증권사에 1건씩 · ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장, 공동주관 딜은 각 증권사에 1건씩, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
       </header>
       <section className={s.sec}>
       <div className={s.perfBar} data-testid="compete-tabs">
@@ -59,7 +59,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
-          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수 · 칸 색은 그 증권사 딜 중 비율 (진할수록 높음) · 가장 많은 섹터 표시<span className={s.swipe}> · 옆으로 밀면 섹터 전체</span></p>
+          <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수, 칸 색은 그 증권사 딜 중 비율 (진할수록 높음), 가장 많은 섹터 표시<span className={s.swipe}>, 옆으로 밀면 섹터 전체</span></p>
         <div className={s.scroll} data-hscroll="">
           <table className={`${s.table} ${s.fixed}`}>
             {/* 섹터 칸은 모두 같은 너비 */}
@@ -85,7 +85,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
-          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 회사마다 대표 테마 하나 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳 · 옆으로 밀면 테마 전체</p>
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. (확인 {tm.covered}곳 / 상장 {tm.listed}곳)</p>
           {tm.rows.length ? (
         <div className={s.scroll} data-hscroll="">
           <table className={`${s.table} ${s.fixed} ${s.wide}`}>
@@ -115,7 +115,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <div className={s.subBar}>
             {(['n', 'amount'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${sizeBy === k ? s.on : ''}`} aria-pressed={sizeBy === k} onClick={() => setSizeBy(k)}>{k === 'n' ? '딜 건수' : '공모금액'}</button>)}
           </div>
-          <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳 · 공동주관은 각자 1건' : '공모금액 기준 상위 10곳 · 공동주관은 금액을 똑같이 나눔'}</p>
+          <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳, 공동주관은 각자 1건' : '공모금액 기준 상위 10곳, 공동주관은 금액을 똑같이 나눔'}</p>
         <div className={s.sizeGrid}>
           {sizes.map(b => {
             const ranked = [...b.ranks].sort((x, y) => (sizeBy === 'n' ? y.n - x.n : y.amount - x.amount));
@@ -123,14 +123,14 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
             const max = Math.max(...list.map(x => (sizeBy === 'n' ? x.share : x.amountShare)), 0.0001);
             return (
               <div key={b.key} data-testid={`band-${b.key}`}>
-                <h3>{b.label} <small>{b.deals}건 · {eok(b.amount)}</small></h3>
+                <h3>{b.label} <small>{b.deals}건, {eok(b.amount)}</small></h3>
                 <p className={s.bandSub}>공모금액 중간값 {b.median == null ? DASH : eok(b.median)}</p>
                 {list.length ? <ol>{list.map(x => {
                   const v = sizeBy === 'n' ? x.share : x.amountShare;
                   return (
                     <li key={x.broker}>
                       <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i style={{ width: `${(v / max) * 100}%` }} />
-                      <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)} · {pct(v)}</b>
+                      <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)}, {pct(v)}</b>
                     </li>
                   );
                 })}</ol> : <p className={s.secNote}>딜 없음</p>}
@@ -142,7 +142,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'approval' && (
         <div data-testid="approval">
-          <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해 · 승인율은 철회를 뺀 승인 ÷ (승인 + 미승인)</p>
+          <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 철회를 뺀 승인 ÷ (승인 + 미승인)</p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.rateT}`}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>

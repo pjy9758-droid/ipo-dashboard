@@ -72,7 +72,7 @@ export function valuationText(v?: import('./types').Valuation, finalPrice?: numb
     main: canonModel(v.model),
     sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null && `할인 ${disc.toFixed(1)}%`].filter(Boolean).join('\n'),
     title: [canonModel(v.model), v.basis, v.multiple != null && `배수 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`,
-      disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(' · '),
+      disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(', '),
   };
 }
 
@@ -85,6 +85,6 @@ export function postponedText(r: IpoRecord): string | undefined {
   if (p.subscriptionStart && r.dates.subscriptionStart) parts.push(`청약 ${md(p.subscriptionStart)} → ${md(r.dates.subscriptionStart)}`);
   if (p.priceBandLow && p.priceBandHigh && r.offer.priceBandLow && r.offer.priceBandHigh)
     parts.push(`희망공모가 ${n0.format(p.priceBandLow)}~${n0.format(p.priceBandHigh)}원 → ${n0.format(r.offer.priceBandLow)}~${n0.format(r.offer.priceBandHigh)}원`);
-  return parts.join(' · ');
+  return parts.join(', ');
 }
 

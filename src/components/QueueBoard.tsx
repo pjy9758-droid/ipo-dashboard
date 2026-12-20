@@ -1,4 +1,5 @@
 'use client';
+import { MetaLine } from './MetaLine';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -19,8 +20,8 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>예비심사 대기 {rows.length}곳</FitLine>
-        <FitLine as="p" min={11}>{`오래 기다린 순 · 중간값보다 긴 곳 ${late}곳 · ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
-        <p className={s.bench} data-testid="q-bench">최근 1년 승인까지 걸린 날 중간값: {q.benchmarks.map(b => `${b.key} ${b.median}일(${b.n}건)`).join(' · ') || '기준 없음'}</p>
+        <FitLine as="p" min={11}>{`오래 기다린 순, 중간값보다 긴 곳 ${late}곳, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <p className={s.bench} data-testid="q-bench">최근 1년 승인까지 걸린 날 중간값: {q.benchmarks.map(b => `${b.key} ${b.median}일(${b.n}건)`).join(', ') || '기준 없음'}</p>
       </header>
       <label className={s.check}><input type="checkbox" checked={spac} onChange={e => setSpac(e.target.checked)} />스팩 포함</label>
       {rows.length ? (
@@ -31,7 +32,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
               <em>{i + 1}</em>
               <div className={s.who}>
                 <Link href={`/company/${r.id}/`}>{r.name}</Link>
-                <small>{[r.spac ? '스팩' : MARKET_LABEL[r.market], r.sponsors.join('·')].filter(Boolean).join(' · ')}</small>
+                <small><MetaLine parts={[r.spac ? '스팩' : MARKET_LABEL[r.market], r.sponsors.join(', ')]} /></small>
               </div>
               <div className={s.when}><b>{r.days}일째</b><small>청구 {ymd(r.filed)}</small></div>
               <div className={s.bar}>

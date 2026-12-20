@@ -60,14 +60,14 @@ export function AdminBoard() {
       <FitLine>관리자 <small>{kst(data.builtAt)} 기준</small></FitLine>
 
       <section className={s.sec} data-testid="visitors">
-        <h2>방문자 <small>하루 단위 집계 · 매일 쌓음</small></h2>
+        <h2>방문자 <small>하루 단위 집계, 매일 쌓음</small></h2>
         {!v ? <p className={s.muted}>{visitors && 'error' in visitors ? `불러오지 못함: ${visitors.error}` : '방문자 통계 설정 전 (Cloudflare 웹 애널리틱스)'}</p> : <>
           <div className={s.kpis}>
             <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
             <div><b>{all('views').toLocaleString()}</b><span>{v.daily[0] ? `${md(v.daily[0].date)}부터 누적 조회` : '누적 조회'}</span></div>
           </div>
           <div className={s.days} aria-label="일별 조회">
-            {last30.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views} · 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
+            {last30.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views}, 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
           </div>
           <div className={s.dailyBox} data-testid="daily">
             <table className={s.table}><thead><tr><th>날짜</th><th>요일</th><th className={s.r}>조회</th><th className={s.r}>방문</th></tr></thead>
@@ -90,7 +90,7 @@ export function AdminBoard() {
             return <li key={c.label} data-testid={`cov-${c.label}`}><span>{c.label}</span><div className={s.bar}><i style={{ width: `${p * 100}%` }} data-low={p < 0.5 || undefined} /></div><b>{c.filled.toLocaleString()} / {c.total.toLocaleString()}</b><em>{(p * 100).toFixed(0)}%</em></li>;
           })}
         </ul>
-        <p className={s.muted}>전체 {stats.total.toLocaleString()}건 · {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${TYPE[k] ?? k} ${n}`).join(' · ')}</p>
+        <p className={s.muted}>전체 {stats.total.toLocaleString()}건, {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${TYPE[k] ?? k} ${n}`).join(', ')}</p>
       </section>
 
       <section className={s.sec} data-testid="runs">
@@ -101,7 +101,7 @@ export function AdminBoard() {
       </section>
 
       <section className={s.sec}>
-        <h2>빈칸이 많은 회사 <small>최근 2년 일반 상장 중 핵심 칸 2개 이상 빔 · {stats.gaps.length}곳</small></h2>
+        <h2>빈칸이 많은 회사 <small>최근 2년 일반 상장 중 핵심 칸 2개 이상 빔, {stats.gaps.length}곳</small></h2>
         {stats.gaps.length === 0 ? <p className={s.muted}>없음</p> :
           <table className={s.table}><thead><tr><th>회사</th><th>상장일</th><th>빈 칸</th></tr></thead>
             <tbody>{stats.gaps.slice(0, 40).map(g => <tr key={g.id}><td><Link href={`/company/${g.id}/`}>{g.name}</Link></td><td>{g.listing}</td><td>{g.missing.join(', ')}</td></tr>)}</tbody></table>}
