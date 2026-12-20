@@ -195,7 +195,12 @@ function PickRow({ span, testId, title, list }: { span: number; testId: string; 
   useEffect(() => {
     const el = ref.current, box = el?.closest('[data-hscroll]') as HTMLElement | null;
     if (!el || !box) return;
-    const place = () => { el.style.transform = `translateX(${box.scrollLeft}px)`; el.style.width = `${box.clientWidth - 16}px`; };
+    // 고정된 증권사 칸 오른쪽부터 보이는 폭만큼
+    const place = () => {
+      const left = (el.closest('table')?.querySelector('th') as HTMLElement | null)?.offsetWidth ?? 0;
+      el.style.transform = `translateX(${box.scrollLeft + left}px)`;
+      el.style.width = `${Math.max(160, box.clientWidth - left - 16)}px`;
+    };
     place();
     box.addEventListener('scroll', place, { passive: true });
     window.addEventListener('resize', place);
