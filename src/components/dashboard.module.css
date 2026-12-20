@@ -70,7 +70,7 @@
 .col { text-align: right; }
 .col b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .col > span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
-.pill { justify-self: end; text-align: center; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; line-height: 1.25; }
+.pill { justify-self: center; text-align: center; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; line-height: 1.25; }
 .pill small { display: block; font-size: 11px; font-weight: 500; opacity: .85; }
 .pAccent { background: var(--accent-weak); color: var(--accent); }
 .pGray { background: var(--g100); color: var(--g600); }
@@ -315,3 +315,5 @@
   .tabs button { font-size: 13px; white-space: nowrap; padding-bottom: 9px; letter-spacing: -.04em; }
   .tabs button small { font-size: 10.5px; margin-left: 1px; }
 }
+/* 단계 머리글과 단계 표시는 같은 칸 가운데 */
+.listhead > .c { text-align: center; }

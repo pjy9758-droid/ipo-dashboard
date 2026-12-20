@@ -596,3 +596,11 @@ describe('오늘은 자정(KST)에 바로 넘어감', () => {
     expect(day()).toContain('16');
   });
 });
+
+describe('목록 머리글 정렬', () => {
+  it('the 단계 header is centred like the stage badges under it', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const head = screen.getByTestId('list-head');
+    expect(within(head).getByText('단계').getAttribute('data-align')).toBe('center');
+  });
+});

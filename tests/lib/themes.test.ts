@@ -118,3 +118,11 @@ describe('removeThemes (회사별로 뺀 테마)', () => {
     expect(removeThemes(info)).toEqual({ '00871833-20160316': { t: ['CDMO'] }, '00808086-20160822': { t: ['K-뷰티'], s: 'x' }, other: { t: ['신약 개발'] } });
   });
 });
+
+import { mainThemeOnly } from '@/lib/themes';
+describe('mainThemeOnly (한 회사는 한 테마)', () => {
+  it('keeps only the strongest theme per company', () => {
+    expect(mainThemeOnly({ a: { t: ['로봇', '방산'], s: 'x' }, b: { t: [] }, c: { t: ['신약 개발'] } }))
+      .toEqual({ a: { t: ['로봇'], s: 'x' }, b: { t: [] }, c: { t: ['신약 개발'] } });
+  });
+});

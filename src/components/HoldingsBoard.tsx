@@ -63,7 +63,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>매도 가능일</th><th>회사</th><th>주관사</th><th>구분</th><th>수량(주)</th><th>취득가</th><th>현재가</th><th>수익률</th><th>취득금액</th><th>평가손익</th><th>상장일</th><th>비고</th><th>공시</th></tr></thead>
+            <thead><tr><th data-align="left">매도 가능일</th><th data-align="left">회사</th><th>주관사</th><th>구분</th><th data-align="right">수량(주)</th><th data-align="right">취득가</th><th data-align="right">현재가</th><th data-align="right">수익률</th><th data-align="right">취득금액</th><th data-align="right">평가손익</th><th>상장일</th><th data-align="left">비고</th><th>공시</th></tr></thead>
             <tbody>
               {rows.map((h, i) => { const v = valueHolding(h, prices[h.recordId]); return (
                 <tr key={`${h.recordId}-${h.kind}-${i}`} data-testid="holding">

@@ -115,3 +115,12 @@ describe('비고 줄바꿈', () => {
     expect(lines).toEqual(['인수 비율로 나누면 유진 약 105,875주, 신영 약 5,572주 (추정)', '실권주가 많아 발행 안 함']);
   });
 });
+
+describe('머리글 정렬은 그 칸 내용과 같게', () => {
+  it('date, company and note headers are left; amounts are right', () => {
+    render(<HoldingsBoard holdings={[h({ sellableFrom: "2026-12-20" })]} today="2026-12-15" asOf="2026-12-15" />);
+    const th = (n: string) => screen.getByRole('columnheader', { name: n }).getAttribute('data-align');
+    expect(['매도 가능일', '회사', '비고'].map(th)).toEqual(['left', 'left', 'left']);
+    expect(['수량(주)', '취득가', '현재가', '수익률', '취득금액', '평가손익'].map(th)).toEqual(Array(6).fill('right'));
+  });
+});

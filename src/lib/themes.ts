@@ -120,3 +120,8 @@ const REMOVED: Record<string, string[]> = {
 export function removeThemes<T extends { t: string[] }>(info: Record<string, T>): Record<string, T> {
   return Object.fromEntries(Object.entries(info).map(([id, x]) => [id, REMOVED[id] ? { ...x, t: x.t.filter(t => !REMOVED[id].includes(t)) } : x]));
 }
+
+/** 한 회사는 한 테마: 가장 강한 테마(맨 앞) 하나만 남긴다 */
+export function mainThemeOnly<T extends { t: string[] }>(info: Record<string, T>): Record<string, T> {
+  return Object.fromEntries(Object.entries(info).map(([id, x]) => [id, { ...x, t: x.t.slice(0, 1) }]));
+}

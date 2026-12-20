@@ -43,7 +43,7 @@ export function sectorExpertise(records: IpoRecord[], codes: Record<string, stri
   return { sectors, rows, totals: { total: rs.length, cells: totalCells, companies: groupCos(rs, r => [sec(r)]) } };
 }
 
-/** 테마별 딜 수와 대표주관 순위. 한 회사가 여러 테마에 들어갈 수 있다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
+/** 테마별 딜 수와 대표주관 순위. 불러올 때 회사마다 대표 테마 하나로 정해진다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
 export function themeExpertise(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange) {
   const rs = listedIn(records, range);
   const covered = rs.filter(r => themes[r.id]);

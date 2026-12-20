@@ -85,7 +85,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
-          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳 · 옆으로 밀면 테마 전체</p>
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 회사마다 대표 테마 하나 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳 · 옆으로 밀면 테마 전체</p>
           {tm.rows.length ? (
         <div className={s.scroll} data-hscroll="">
           <table className={`${s.table} ${s.fixed} ${s.wide}`}>

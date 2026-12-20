@@ -15,6 +15,7 @@
 .table th:nth-child(2), .table td:nth-child(2) { min-width: 220px; }
 .table .r { min-width: 96px; padding-left: 28px; }
 .table th, .table td { padding: 11px 10px; text-align: left; border-bottom: 1px solid var(--g100); white-space: nowrap; vertical-align: middle; }
+.table thead th { vertical-align: bottom; }
 .table thead th { font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g50); border-bottom: 1px solid var(--g200); }
 .r { text-align: right !important; font-variant-numeric: tabular-nums; }
 .name a { font-weight: 700; color: var(--g900); }

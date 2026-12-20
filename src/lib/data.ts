@@ -1,5 +1,5 @@
 import { isRegulationNews } from './policy-filter';
-import { themesOf, removeThemes } from './themes';
+import { themesOf, removeThemes, mainThemeOnly } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -55,7 +55,7 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
   const f = read('themes.json') as { byId: Record<string, { s?: string; h?: Record<string, [number, number]> }> };
   const out: Record<string, { t: string[]; s?: string }> = {};
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
-  return removeThemes(applyBriefThemes(out, loadAiBriefs()));
+  return mainThemeOnly(removeThemes(applyBriefThemes(out, loadAiBriefs())));
 }
 
 /** 회사 id → AI 한눈 요약 (data/ai-briefs.json). 아직 없으면 빈 값 */

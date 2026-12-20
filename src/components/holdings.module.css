@@ -7,6 +7,9 @@
 .table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 980px; }
 .table th, .table td { padding: 12px 10px; text-align: center; border-bottom: 1px solid var(--g100); vertical-align: middle; white-space: nowrap; }
 .table thead th { font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g50); border-bottom: 1px solid var(--g200); }
+.table thead th { vertical-align: bottom; }
+.table thead th[data-align="left"] { text-align: left; }
+.table thead th[data-align="right"] { text-align: right; }
 .when { white-space: nowrap; text-align: left !important; }
 .when b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 8px; }
 .when span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 8px; }

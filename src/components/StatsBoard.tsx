@@ -189,7 +189,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
   const max = Math.max(1, ...rows.map(r => r.count));
   return (
     <section className={s.sec} data-testid="sectors">
-      <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감'} · 줄을 누르면 회사 목록</small></h2>
+      <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마 · 회사마다 대표 테마 하나'} · 줄을 누르면 회사 목록</small></h2>
       <div className={s.subBar}>
         {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => { setBy(k); setOpen(null); }}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
       </div>

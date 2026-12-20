@@ -70,7 +70,7 @@ export interface ThemeRow {
   medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[];
 }
 
-/** 테마별 상장 (첫 증권신고서 사업 내용으로 붙인 테마). 한 회사가 여러 테마에 들어갈 수 있다. 상장 많은 테마부터 */
+/** 테마별 상장 (첫 증권신고서 사업 내용으로 붙인 테마). 회사마다 대표 테마 하나 (불러올 때 정함). 상장 많은 테마부터 */
 export function themeStats(records: IpoRecord[], themes: Record<string, string[]>, year: number | null, today: string): { rows: ThemeRow[]; covered: number; listed: number } {
   const listed = records.filter(r => (r.listingType === 'general' || r.listingType === 'spac_merger') && r.dates.listing
     && r.dates.listing <= today && (year === null || r.dates.listing.startsWith(String(year))));

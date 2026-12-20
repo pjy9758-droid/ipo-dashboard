@@ -53,3 +53,20 @@ describe('섹터별·테마별 표 정렬', () => {
     expect(css).toMatch(/\.fixed th\.secTh, \.fixed td\.heat \{ text-align: center !important; \}/);
   });
 });
+
+describe('표 머리글은 사이트 전체에서 아랫줄 정렬', () => {
+  it('globals set table headers to the bottom and modules that set middle on th override it back', () => {
+    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/thead th \{ vertical-align: bottom; \}/);
+    for (const m of ['brokers', 'overhang', 'weekly', 'holdings'])
+      expect(readFileSync(`src/components/${m}.module.css`, 'utf-8'), m).toMatch(/\.table thead th \{ vertical-align: bottom; \}/);
+  });
+});
+
+describe('홈 목록 단계 칸', () => {
+  it('the stage badge sits in the middle of its column, under the centred 단계 header', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.pill \{ justify-self: center;/);
+    expect(css).toMatch(/\.listhead > \.c \{ text-align: center; \}/);
+  });
+});
+
