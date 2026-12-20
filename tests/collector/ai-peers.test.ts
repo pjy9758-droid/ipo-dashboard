@@ -47,3 +47,19 @@ describe('peersSchema', () => {
     expect(s.required).toEqual(['disclosed', 'profile', 'similar']);
   });
 });
+
+import { toPeers } from '../../collector/sources/ai-peers';
+describe('toPeers (사이트에 저장할 모양)', () => {
+  it('keeps only quotes found in the filing, drops empty criteria, and keeps the checked similar deals', () => {
+    const checked = {
+      disclosed: { method: 'PER', multiple: '16.14배', criteria: '열교환기 매출', criteria_evidence: 'x', criteriaOk: false,
+        peers: [{ name: 'SNT에너지', ok: true }, { name: '가짜', ok: false }], excluded: [{ name: '한텍2', reason: '적자' }] },
+      profile: { products: '', customers: '', revenue_model: '', export_share: '' },
+      similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기' }], dropped: [],
+    };
+    expect(toPeers(checked, 'R1', '2026-12-20', 'claude-opus-5-5')).toEqual({
+      rcept: 'R1', at: '2026-12-20', model: 'claude-opus-5-5', method: 'PER', multiple: '16.14배',
+      peers: ['SNT에너지'], excluded: [{ name: '한텍2', reason: '적자' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기' }],
+    });
+  });
+});

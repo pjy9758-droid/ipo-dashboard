@@ -3,6 +3,7 @@ import { MetaLine } from './MetaLine';
 import Link from 'next/link';
 import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
 import type { AiBrief } from '@/lib/ai-brief';
+import type { AiPeers } from '@/lib/ai-peers';
 import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/lib/types';
 import { addMonths, toKstDate } from '@/lib/dates';
 import { longReturn, type LongPrices } from '@/lib/yearly';
@@ -35,7 +36,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [] }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -88,6 +89,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </dl>
 
         {brief && <AiBriefBox b={brief} />}
+        {peers && <PeersBox p={peers} recs={similarRecords} />}
 
         <div className={s.grid}>
           <section>
@@ -201,6 +203,32 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         )}
       </main>
     </>
+  );
+}
+
+/** 유사기업: 신고서의 비교회사(원문에서 확인된 것만)와 AI가 고른 비슷한 IPO 딜 */
+function PeersBox({ p, recs }: { p: AiPeers; recs: IpoRecord[] }) {
+  const byId = new Map(recs.map(r => [r.id, r]));
+  return (
+    <section className={s.ai} data-testid="ai-peers">
+      <h2>유사기업 <small className={`${s.unit} ${s.aiNote}`}>
+        <span>비교회사는 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a> 그대로</span>, <span>비슷한 IPO 딜은 AI 추천 ({dot(p.at)})</span>, <span>투자 권유 아님</span>
+      </small></h2>
+      {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
+      {p.peers.length > 0 && <p data-testid="filing-peers"><b>신고서 비교회사</b> {p.peers.join(', ')}</p>}
+      {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
+      {p.excluded.length > 0 && <details className={s.peersOut}><summary>기준에서 빠진 후보 {p.excluded.length}곳</summary>
+        <ul>{p.excluded.map(x => <li key={x.name}><b>{x.name}</b> {x.reason}</li>)}</ul></details>}
+      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천)</b>
+        <ul className={s.similar}>{p.similar.map(x => { const r = byId.get(x.id); return (
+          <li key={x.id} data-testid="similar-deal">
+            <Link href={`/company/${x.id}/`}>{x.name}</Link>
+            {r && <MetaLine className={s.unit} parts={[MARKET_LABEL[r.market], r.dates.listing?.slice(0, 4) && `${r.dates.listing.slice(0, 4)}년 상장`,
+              r.results.institutionalCompetition != null && `기관 ${fmtComp(r.results.institutionalCompetition)}`,
+              returnOf(r, r.prices.firstDayClose) != null && `첫날 ${fmtSignedPct(returnOf(r, r.prices.firstDayClose))}`]} />}
+            <span className={s.simWhy}>{x.reason}</span>
+          </li>); })}</ul></div>}
+    </section>
   );
 }
 

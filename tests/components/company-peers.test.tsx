@@ -1,0 +1,34 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, within } from '@testing-library/react';
+import { CompanyDetail } from '@/components/CompanyDetail';
+import { rec } from '../helpers/record';
+import type { AiPeers } from '@/lib/ai-peers';
+
+afterEach(cleanup);
+const r = rec({ id: 't', name: '대상', dates: { registrationFiled: '2026-12-01' } });
+const peerRec = rec({ id: 'a', name: '가열교', market: 'KOSDAQ', dates: { listing: '2024-05-02' }, offer: { finalPrice: 10000 }, prices: { firstDayClose: 15000 }, results: { institutionalCompetition: 812.3 } });
+const peers: AiPeers = { rcept: 'R1', at: '2026-12-20', model: 'm', method: 'PER', multiple: '16.14배', criteria: '열교환기 매출 비중 50% 이상',
+  peers: ['SNT에너지', '비에이치아이'], excluded: [{ name: '두산에너빌리티', reason: '사업 규모 차이' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기 수주형' }] };
+
+describe('유사기업 on the company page', () => {
+  it('shows the filing peers as written and the AI-picked similar IPO deals with their results', () => {
+    render(<CompanyDetail record={r} today="2026-12-20" peers={peers} similarRecords={[peerRec]} />);
+    const box = screen.getByTestId('ai-peers');
+    expect(within(box).getByRole('heading', { level: 2 }).textContent).toContain('유사기업');
+    expect(within(box).getByTestId('filing-peers').textContent).toContain('SNT에너지, 비에이치아이');
+    expect(box.textContent).toContain('PER 16.14배');
+    expect(box.textContent).toContain('열교환기 매출 비중 50% 이상');
+    expect(box.textContent).toContain('두산에너빌리티');
+    const deal = within(box).getByTestId('similar-deal');
+    expect(within(deal).getByRole('link', { name: '가열교' }).getAttribute('href')).toMatch(/\/company\/a\/?$/);
+    expect(deal.textContent).toContain('같은 열교환기 수주형');
+    expect(deal.textContent).toContain('+50.0%');
+    expect(deal.textContent).toContain('812.3:1');
+    expect(box.textContent).toContain('AI 추천');
+  });
+  it('shows nothing without peer data', () => {
+    render(<CompanyDetail record={r} today="2026-12-20" />);
+    expect(screen.queryByTestId('ai-peers')).toBeNull();
+  });
+});

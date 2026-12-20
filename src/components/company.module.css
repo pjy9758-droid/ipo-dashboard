@@ -103,3 +103,11 @@
   .timeline > div::before { margin: 0; }
   .timeline b { margin-top: 0; text-align: right; }
 }
+
+/* 유사기업 */
+.peersOut { margin-top: 8px; font-size: 14px; color: var(--g700); }
+.peersOut summary { cursor: pointer; color: var(--g600); }
+.similar { list-style: none; margin: 6px 0 0 !important; padding: 0; }
+.similar li { padding: 8px 0; border-top: 1px solid var(--g100); display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; row-gap: 2px; }
+.similar li a { font-weight: 700; color: var(--g900); }
+.simWhy { flex-basis: 100%; font-size: 14px; color: var(--g600); }

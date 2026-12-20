@@ -24,13 +24,13 @@ function riskSection(t: string): string | undefined {
 }
 
 const VAL_WORDS = /PER|EV\/EBITDA|PSR|PBR|비교회사|유사회사|할인율/g;
-function valuationSection(t: string): string | undefined {
+function valuationSection(t: string, max = VAL_MAX): string | undefined {
   let best: { at: number; score: number } | undefined;
   for (const m of t.matchAll(/공모가격\s*(결정|산정)|희망공모가액|공모가액\s*산정/g)) {
     const score = (t.slice(m.index!, m.index! + 8000).match(VAL_WORDS) ?? []).length;
     if (score > 0 && (!best || score > best.score)) best = { at: m.index!, score };
   }
-  return best ? t.slice(best.at, best.at + VAL_MAX) : undefined;
+  return best ? t.slice(best.at, best.at + max) : undefined;
 }
 
 /** 정정 신고서 앞의 정정 전·후 표 ('대표이사 등의 확인' 앞) */
@@ -44,10 +44,10 @@ function amendmentTable(t: string): string | undefined {
 }
 
 /** t: 태그를 지운 증권신고서 글 */
-export function aiExcerpts(t: string): AiExcerpts {
+export function aiExcerpts(t: string, opts: { valMax?: number } = {}): AiExcerpts {
   const amendment = amendmentTable(t);
   const body = amendment ? t.slice(t.indexOf('대표이사 등의 확인')) : t;
-  const out: AiExcerpts = { amendment, business: businessText(body)?.body, risk: riskSection(body), valuation: valuationSection(body) };
+  const out: AiExcerpts = { amendment, business: businessText(body)?.body, risk: riskSection(body), valuation: valuationSection(body, opts.valMax) };
   return Object.fromEntries(Object.entries(out).filter(([, v]) => v)) as AiExcerpts;
 }
 

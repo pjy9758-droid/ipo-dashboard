@@ -98,3 +98,11 @@ describe('toBrief', () => {
     expect(b).not.toHaveProperty('summary_evidence');
   });
 });
+
+describe('aiExcerpts valuation length', () => {
+  it('reads a longer pricing section when asked (peer table sits far down)', () => {
+    const doc = '공모가격 산정 비교회사 PER 할인율 ' + '가'.repeat(20000) + ' 최종 비교회사 와이즈넛 비아이매트릭스';
+    expect(aiExcerpts(doc).valuation).not.toContain('와이즈넛');
+    expect(aiExcerpts(doc, { valMax: 40000 }).valuation).toContain('와이즈넛');
+  });
+});

@@ -2,6 +2,7 @@
 import type { IpoRecord } from '../../src/lib/types';
 import type { AiExcerpts } from './ai-brief';
 import { evidenceFound } from './ai-brief';
+import type { AiPeers } from '../../src/lib/ai-peers';
 
 export interface PoolItem { id: string; name: string; year: number; industry?: string; biz?: string }
 
@@ -63,4 +64,12 @@ export function peersPrompt(r: IpoRecord, ex: AiExcerpts): { user: string; sourc
   const source = [ex.business, ex.valuation].filter(Boolean).join('\n');
   const user = `회사: ${r.name} (${r.market}, id ${r.id})\n\n<사업의_내용>\n${ex.business ?? '(못 찾음)'}\n</사업의_내용>\n<공모가격_산정>\n${ex.valuation ?? '(못 찾음)'}\n</공모가격_산정>`;
   return { user, source };
+}
+
+/** 사이트에 저장할 모양: 원문에서 확인된 비교회사·기준만 남긴다 */
+export function toPeers(c: ReturnType<typeof checkPeers>, rcept: string, at: string, model: string): AiPeers {
+  const d = c.disclosed;
+  return { rcept, at, model, method: d.method, multiple: d.multiple,
+    ...(d.criteriaOk && d.criteria ? { criteria: d.criteria } : {}),
+    peers: d.peers.filter(p => p.ok).map(p => p.name), excluded: d.excluded, similar: c.similar };
 }
