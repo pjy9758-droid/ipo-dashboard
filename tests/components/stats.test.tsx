@@ -298,3 +298,21 @@ describe('통계 탭별 페이지', () => {
     for (const r of ['pricing', 'after', 'review', 'sectors']) expect(existsSync(`src/app/stats/${r}/page.tsx`)).toBe(true);
   });
 });
+
+describe('연도별 상장: 유형 고르기', () => {
+  const more = [...rs,
+    L('sp', '2026-06-01', { listingType: 'spac' }), L('rt', '2026-06-02', { listingType: 'reit' }),
+    L('tr', '2026-06-03', { listingType: 'transfer' }), L('rl', '2026-06-04', { listingType: 'relisting' })];
+  const count = () => within(screen.getByTestId('y-2026')).getByText(/곳$/).textContent;
+  it('starts with 일반·스팩합병 only, and each other type can be added or taken out again', () => {
+    render(<StatsBoard records={more.filter(r => r.listingType !== 'relisting')} allRecords={more} today={T} asOf={T} view="overview" />);
+    const g = screen.getByRole('group', { name: '상장 유형' });
+    expect(within(g).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(g).getByRole('button', { name: '스팩' }).getAttribute('aria-pressed')).toBe('false');
+    expect(count()).toBe('2곳');
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));
+    expect(count()).toBe('6곳');
+    fireEvent.click(within(g).getByRole('button', { name: '리츠' }));
+    expect(count()).toBe('5곳');
+  });
+});

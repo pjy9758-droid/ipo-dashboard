@@ -47,3 +47,5 @@ select:not([multiple]) {
 select:not([multiple]):hover { border-bottom-color: var(--g900) !important; }
 /* 고른 게 없으면 '전체'인 필터(상장 리스트·유사 딜): 빈 상자여도 글자는 흐리게 하지 않는다 */
 button[data-check="filter"][aria-pressed="false"] { color: var(--g700) !important; }
+/* 고르기 상자 글자: 브라우저 기본(13.3px) 대신 본문 크기. :where라 페이지별 크기 지정이 이긴다 */
+:where(select:not([multiple])) { font: inherit; font-size: 14px; color: var(--g900); }

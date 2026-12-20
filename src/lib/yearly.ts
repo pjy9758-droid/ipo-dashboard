@@ -27,12 +27,12 @@ export const plausibleFirstDay = (x: number) => x >= -0.4 && x <= 3;
 /** 통계에 세는 상장 유형: 일반 상장과 스팩합병 상장 */
 export const COUNTED: IpoRecord['listingType'][] = ['general', 'spac_merger'];
 
-export function yearlyStats(records: IpoRecord[], today: string): YearStats[] {
+export function yearlyStats(records: IpoRecord[], today: string, types: IpoRecord['listingType'][] = COUNTED): YearStats[] {
   const out: YearStats[] = [];
   for (let year = Number(today.slice(0, 4)); year >= FIRST_YEAR; year--) {
     const y = String(year);
     // 상장 건수는 일반 상장과 스팩합병 상장 (스팩·리츠·이전상장 제외). 수요예측·수익률은 일반 상장만
-    const listed = records.filter(r => COUNTED.includes(r.listingType) && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
+    const listed = records.filter(r => types.includes(r.listingType) && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
     const gen = listed.filter(r => r.listingType === 'general');
     const cur = nums(gen.map(r => ret(r, r.prices.latest)));
     const fdAll = nums(gen.map(r => ret(r, r.prices.firstDayClose)));

@@ -6,7 +6,9 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
 import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
-import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
+import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL } from '@/lib/format';
+
+const ALL_TYPES: IpoRecord['listingType'][] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
@@ -21,17 +23,20 @@ const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.u
 export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
 
 /** view를 주면 그 탭의 섹션만 (통계 탭마다 따로 페이지), 없으면 전부 */
-export function StatsBoard({ records: all, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
+export function StatsBoard({ records: all, allRecords, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; allRecords?: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
   const show = (v: StatsView) => !view || view === v;
   // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
   const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
+  const [types, setTypes] = useState<IpoRecord['listingType'][]>(COUNTED);
+  const typeSrc = allRecords ?? all;
   const years = useMemo(() => yearlyStats(records, today), [records, today]);
+  const listedYears = useMemo(() => yearlyStats(typeSrc, today, types), [typeSrc, today, types]);
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
   const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
-  const maxListed = Math.max(1, ...years.map(y => y.listed));
+  const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
   const first = years.at(-1)!.year, last = years[0].year;
 
@@ -49,11 +54,15 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       <section className={s.sec} data-testid="listed">
         <h2>연도별 상장 <small>오늘까지 상장한 회사</small></h2>
+        <div className={s.typePick} role="group" aria-label="상장 유형">
+          {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}
+        </div>
         <StackLegend items={[{ label: '코스피', tone: 'strong' }, { label: '코스닥', tone: 'mid' }, { label: '코넥스 등', tone: 'light' }]} />
         <ul className={s.bars}>
-          {years.map(y => (
+          {listedYears.map(y => (
             <li key={y.year} data-testid={`y-${y.year}`}>
-              <Link className={s.yr} href={`/listings/?year=${y.year}&type=general&type=spac_merger`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
+              <Link className={s.yr} href={`/listings/?year=${y.year}${types.map(t => `&type=${t}`).join('')}`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
               <StackBar scale={y.listed / maxListed} caption={false} parts={[
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />

@@ -189,3 +189,12 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 }
 /* 기간 탭 바로 아래 범례·표가 붙지 않게 */
 .filter + * { margin-top: 16px; }
+
+/* 경쟁력 표 촘촘하게: 한눈에 보이도록 줄 높이를 줄인다 (숫자·비율 두 줄은 유지) */
+.fixed td { padding: 5px 8px; }
+.fixed td.heat { line-height: 1.15; }
+.fixed td.heat .excl { font-size: 10.5px; margin-top: 1px; }
+@media (max-width: 960px) { .fixed td { padding: 5px 6px; } }
+
+/* 연도별 상장: 넣을 상장 유형 고르기 */
+.typePick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin: 4px 0 12px; }

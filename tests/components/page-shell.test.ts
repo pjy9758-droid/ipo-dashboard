@@ -181,3 +181,26 @@ describe('filter toggles use the page text size', () => {
     expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*14px/);
   });
 });
+
+describe('경쟁력 표는 촘촘하게', () => {
+  it('sector/theme table rows use small vertical padding and tight lines', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf-8');
+    const tail = css.slice(css.lastIndexOf('/* 경쟁력 표 촘촘하게'));
+    expect(tail).toMatch(/\.fixed td\s*\{[^}]*padding:\s*5px 8px/);
+    expect(tail).toMatch(/\.fixed td\.heat\s*\{[^}]*line-height:\s*1\.15/);
+  });
+});
+
+describe('select boxes use the page text size', () => {
+  it('selects inherit the font at 14px (low specificity so page classes still win)', () => {
+    const g = readFileSync('src/app/globals.css', 'utf-8');
+    expect(g).toMatch(/:where\(select:not\(\[multiple\]\)\)\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*14px/);
+  });
+});
+
+describe('상장 리스트 보기 탭 크기', () => {
+  it('상장 / 미승인·철회 tabs are 16px', () => {
+    const css = readFileSync('src/components/listings.module.css', 'utf-8');
+    expect(css.slice(css.lastIndexOf('/* 보기 탭 글자'))).toMatch(/\.views button\s*\{[^}]*font-size:\s*16px/);
+  });
+});

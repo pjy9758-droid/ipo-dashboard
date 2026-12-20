@@ -135,3 +135,6 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .clear { position: absolute; right: 0; top: calc(100% + 6px); font: inherit; font-size: 13px; color: var(--g500); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .clear:hover { color: var(--g900); }
 @media (max-width: 640px) { .clear { position: static; margin: 8px 0 0 auto; display: block; } }
+
+/* 보기 탭 글자: 본문보다 조금 크게 (상장 / 미승인·철회) */
+.views button { font-size: 16px; margin-right: 18px; }

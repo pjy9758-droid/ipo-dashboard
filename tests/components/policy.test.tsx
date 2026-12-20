@@ -32,10 +32,10 @@ describe('PolicyBoard', () => {
     expect(within(first).getByText(POLICY_ISSUES[0].points[0])).toBeTruthy();
     expect(within(first).getAllByRole('link').length).toBeGreaterThanOrEqual(POLICY_ISSUES[0].sources.length);
   });
-  it('filters issues by who it hits', () => {
+  it('shows every issue at once, with no audience tabs', () => {
     render(<PolicyBoard issues={POLICY_ISSUES} news={news} />);
-    fireEvent.click(screen.getByRole('button', { name: '주관사' }));
-    for (const el of screen.getAllByTestId(/^issue-/)) expect(el.getAttribute('data-targets')).toContain('주관사');
+    expect(screen.queryByRole('group', { name: '영향 대상' })).toBeNull();
+    expect(screen.getAllByTestId(/^issue-/)).toHaveLength(POLICY_ISSUES.length);
   });
   it('lists recent regulator news, or says there is none', () => {
     render(<PolicyBoard issues={POLICY_ISSUES} news={news} />);
@@ -83,12 +83,3 @@ describe('policy title is short', () => {
   });
 });
 
-describe('영향 대상 필터 상태', () => {
-  it('전체 is pressed by default and released when a target is picked', () => {
-    render(<PolicyBoard issues={POLICY_ISSUES} news={[]} />);
-    const all = screen.getByRole('button', { name: '전체' });
-    expect(all.getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(screen.getByRole('button', { name: '발행사' }));
-    expect(all.getAttribute('aria-pressed')).toBe('false');
-  });
-});

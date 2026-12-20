@@ -1,11 +1,9 @@
 'use client';
-import { useState } from 'react';
-import type { PolicyIssue, Target } from '@/lib/policy-issues';
+import type { PolicyIssue } from '@/lib/policy-issues';
 import type { NewsItem, PressRelease } from '@/lib/types';
 import s from './policy.module.css';
 import { FitLine } from './FitLine';
 
-const TARGETS: Target[] = ['발행사', '주관사', '기관투자자', '일반투자자'];
 const fmtDate = (d: string) => d.slice(0, 10).replaceAll('-', '.');
 const FSC_PAGE = (no: string) => `https://www.fsc.go.kr/no010101/${no}`;
 /** 쟁점에 붙일 보도자료 첨부 하나: 연결된 글 중 수집된 첫 글의 PDF (없으면 첫 파일, 수집 전이면 글 페이지) */
@@ -23,8 +21,7 @@ const fileKind = (name: string) => /\.pdf$/i.test(name) ? 'PDF' : /\.hwpx?$/i.te
 
 /** 금융위·금감원·거래소 제도 변화와 쟁점 요약, 최근 관련 보도 */
 export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[]; news: NewsItem[]; press?: PressRelease[] }) {
-  const [target, setTarget] = useState<Target | null>(null);
-  const shown = target ? issues.filter(i => i.targets.includes(target)) : issues;
+  const shown = issues;
   const live = issues.filter(i => i.status !== '발표').length;
   return (
     <main className={s.wrap}>
@@ -32,13 +29,6 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
         <FitLine>제도 변화 {issues.length}건, 시행 중 {live}건</FitLine>
         <FitLine as="p" className={s.sub} min={11}>금융위·금감원·거래소 발표를 쟁점별로 요약, 원문은 각 출처에서</FitLine>
       </header>
-      <div className={s.filters} role="group" aria-label="영향 대상">
-        <button type="button" className={target === null ? s.on : ''} aria-pressed={target === null} onClick={() => setTarget(null)}>전체</button>
-        {TARGETS.map(t => (
-          <button key={t} type="button" className={target === t ? s.on : ''} aria-pressed={target === t}
-            onClick={() => setTarget(target === t ? null : t)}>{t}</button>
-        ))}
-      </div>
       <div className={s.main}>
         <ol className={s.issues}>
           {shown.map(i => { const pf = pressFile(i.press, press); return (
