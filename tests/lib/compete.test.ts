@@ -127,3 +127,11 @@ describe('합계 줄 (섹터별·테마별)', () => {
   });
 });
 
+describe('themeMatrix: every theme as a column', () => {
+  it('with no group, columns are the themes themselves, busiest first', () => {
+    const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10')];
+    const m = themeMatrix(rs, { a: ['로봇'], b: ['로봇', 'AI 반도체'], c: ['후공정·패키징'] }, R);
+    expect(m.cols).toEqual(['로봇', 'AI 반도체', '후공정·패키징']);
+  });
+});
+

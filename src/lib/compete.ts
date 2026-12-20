@@ -55,11 +55,11 @@ export function themeExpertise(records: IpoRecord[], themes: Record<string, stri
   return { rows, covered: covered.length, listed: rs.length };
 }
 
-/** 테마별을 섹터별처럼: 증권사 × (전체면 테마 분야, 아니면 그 분야의 테마). 칸에는 그 회사들 (최근 상장 먼저) */
-export function themeMatrix(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange, group: string) {
+/** 테마별을 섹터별처럼: 증권사 × 테마 (group을 주면 '전체'는 테마 분야, 그 밖은 그 분야의 테마). 칸에는 그 회사들 (최근 상장 먼저) */
+export function themeMatrix(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange, group?: string) {
   const rs = listedIn(records, range);
   const covered = rs.filter(r => themes[r.id]);
-  const colsOf = (r: IpoRecord) => [...new Set(group === '전체' ? themes[r.id].map(t => groupOf(t)!).filter(Boolean) : themes[r.id].filter(t => groupOf(t) === group))];
+  const colsOf = (r: IpoRecord) => [...new Set(group === undefined ? themes[r.id].filter(t => groupOf(t)) : group === '전체' ? themes[r.id].map(t => groupOf(t)!).filter(Boolean) : themes[r.id].filter(t => groupOf(t) === group))];
   const order = group === '전체' ? THEME_GROUPS.map(g => g.group) : THEMES;
   const xs = covered.filter(r => colsOf(r).length);
   const totals = new Map<string, number>();

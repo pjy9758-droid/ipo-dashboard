@@ -4,7 +4,6 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type PickCo } from '@/lib/compete';
 import { MarketTag } from './MarketTag';
-import { THEME_GROUPS } from '@/lib/themes';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
 import { FitLine } from './FitLine';
@@ -30,9 +29,8 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   const range = useMemo(() => ({ from, to }), [from, to]);
   const sector = useMemo(() => sectorExpertise(records, codes, range), [records, codes, range]);
   const [by, setBy] = useState<'sector' | 'theme'>('theme');
-  const [group, setGroup] = useState<string>('전체');
   const [pick, setPick] = useState<{ t: 'sector' | 'theme'; row: string; col: string } | null>(null);
-  const tm = useMemo(() => themeMatrix(records, themes, range, group), [records, themes, range, group]);
+  const tm = useMemo(() => themeMatrix(records, themes, range), [records, themes, range]);
   const sizes = useMemo(() => sizeShare(records, range), [records, range]);
   const [sizeBy, setSizeBy] = useState<'n' | 'amount'>('n');
   const approval = useMemo(() => approvalRates(records, range), [records, range]);
@@ -85,15 +83,12 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       )}
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
-          <div className={s.groupBar}>
-            {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setPick(null); }}>{g}</button>)}
-          </div>
-          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳<span className={s.swipe}> · 옆으로 밀면 전체</span></p>
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마 · 한 회사가 여러 테마에 들어감 · 칸을 누르면 회사 · 확인 {tm.covered}곳 / 상장 {tm.listed}곳 · 옆으로 밀면 테마 전체</p>
           {tm.rows.length ? (
         <div className={s.scroll} data-hscroll="">
-          <table className={`${s.table} ${s.fixed}`}>
-            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: `calc((100% - 298px) / ${tm.cols.length})` }} />)}</colgroup>
-            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>{group === '전체' ? '주력 분야' : '주력 테마'}</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
+          <table className={`${s.table} ${s.fixed} ${s.wide}`}>
+            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: 84 }} />)}</colgroup>
+            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
               {[{ broker: '전체', total: tm.totals.total, top: tm.cols[0], cells: tm.totals.companies }, ...tm.rows].map(r => (
               <Fragment key={r.broker}>

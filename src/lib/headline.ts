@@ -19,10 +19,10 @@ export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] 
   return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
 }
 
-/** 오늘부터 그 주 금요일까지 (주말이면 다음 주 월~금) 날짜별 일정 */
+/** 그 주 월~금 날짜별 일정 (지난 날도 보임, 주말이면 다음 주 월~금) */
 export function weekSchedule(records: IpoRecord[], today: string): { date: string; events: { id: string; name: string; kind: EventKind }[] }[] {
   const dow = new Date(`${today}T00:00:00Z`).getUTCDay();   // 0 일 … 6 토
-  const start = dow === 6 ? addDays(today, 2) : dow === 0 ? addDays(today, 1) : today;
+  const start = dow === 6 ? addDays(today, 2) : dow === 0 ? addDays(today, 1) : addDays(today, 1 - dow);
   const startDow = new Date(`${start}T00:00:00Z`).getUTCDay();
   const all = events(records);
   const days = [];

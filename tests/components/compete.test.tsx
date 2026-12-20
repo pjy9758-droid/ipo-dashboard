@@ -41,15 +41,16 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     rec({ id: 'c', name: '칩', dates: { listing: '2025-03-10' }, offer: { underwriters: ['NH투자증권'] } })];
   const th = { a: ['로봇'], b: ['로봇'], c: ['후공정·패키징'] };
   const open = () => { render(<CompeteBoard records={rs} codes={{}} themes={th} today="2026-12-18" asOf="2026-12-18" />); fireEvent.click(screen.getByRole('button', { name: '테마별' })); return screen.getByTestId('themes'); };
-  it('is a broker × theme table with heat colours; 전체 shows theme groups as columns', () => {
+  it('is a broker × theme table with heat colours, every theme its own column, no group buttons', () => {
     const tb = open();
     const heads = within(tb).getAllByRole('columnheader').map(h => h.textContent);
-    expect(heads).toEqual(['증권사', '상장', '주력 분야', '로봇', '반도체']);
+    expect(heads).toEqual(['증권사', '상장', '주력 테마', '로봇', '후공정·패키징']);
+    expect(within(tb).queryByRole('button', { name: 'AI' })).toBeNull();
+    expect(within(tb).queryByRole('button', { name: '전체' })).toBeNull();
     const row = within(tb).getByRole('cell', { name: '유진' }).closest('tr')!;
     const cell = row.querySelectorAll('td')[3];
     expect(cell.textContent).toContain('2');
     expect(cell.getAttribute('data-share')).toBe('1');
-    expect(within(tb).queryByTestId('rank-chip')).toBeNull();
   });
   it('a 전체 row on top sums each column over all brokers', () => {
     const tb = open();
@@ -59,13 +60,6 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     expect(cells[3]).toContain('2');          // 로봇 2곳 / 3곳
     expect(cells[3]).toContain('67%');
   });
-  it('picking a group shows its themes as columns', () => {
-    const tb = open();
-    fireEvent.click(within(tb).getByRole('button', { name: '반도체' }));
-    const heads = within(tb).getAllByRole('columnheader').map(h => h.textContent);
-    expect(heads).toEqual(['증권사', '상장', '주력 테마', '후공정·패키징']);
-    expect(within(tb).queryByRole('cell', { name: '유진' })).toBeNull();
-  });
   it('the list shows each company\'s market and lead brokers; the 전체 row opens too', () => {
     const tb = open();
     fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
@@ -73,7 +67,7 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     expect(item.textContent).toContain('로봇나');
     expect(item.textContent).toContain('코스닥');
     expect(item.textContent).toContain('유진');
-    fireEvent.click(within(tb).getByRole('button', { name: /전체 반도체 1곳/ }));
+    fireEvent.click(within(tb).getByRole('button', { name: /전체 후공정·패키징 1곳/ }));
     const list = within(tb).getByTestId('theme-picks');
     expect(within(list).getByRole('link', { name: '칩' }).getAttribute('href')).toMatch(/^\/company\/c\/?$/);
     expect(list.textContent).toContain('NH');
