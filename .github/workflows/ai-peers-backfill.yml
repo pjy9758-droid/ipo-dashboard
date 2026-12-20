@@ -1,0 +1,44 @@
+name: ai-peers-backfill
+# 유사기업 일괄 생성 (손으로만 실행). data/ai-peers.json 만 바꿔 올린다. 키는 출력·저장하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: '최대 회사 수', default: '200' }
+      from: { description: '이 날 이후 신고·상장한 회사', default: '2025-01-01' }
+permissions:
+  contents: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  peers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Listed-company list
+        continue-on-error: true
+        run: npm run corp
+      - name: AI similar companies
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_PEERS_LIMIT: ${{ inputs.limit }}
+          AI_PEERS_FROM: ${{ inputs.from }}
+        run: npm run ai:peers
+      - name: Check no key in data
+        run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data; then echo "key found in data"; exit 1; fi
+      - name: Commit ai-peers.json and corp-list.json only
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp data/ai-peers.json /tmp/ai-peers.json && cp data/corp-list.json /tmp/corp-list.json
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" \
+              && cp /tmp/ai-peers.json data/ai-peers.json && cp /tmp/corp-list.json data/corp-list.json \
+              && git add data/ai-peers.json data/corp-list.json && { git diff --cached --quiet || git commit -q -m "data: AI 유사기업 $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } \
+              && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i*10))
+          done
+          exit 1

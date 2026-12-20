@@ -102,3 +102,10 @@ describe('no house broker', () => {
   });
 });
 
+
+describe('유사 딜 업데이트 중 안내', () => {
+  it('says the page is still being upgraded', () => {
+    render(<DealsBoard records={[]} today="2026-12-20" asOf="2026-12-20" />);
+    expect(screen.getByTestId('deals-wip').textContent).toContain('업데이트 중');
+  });
+});

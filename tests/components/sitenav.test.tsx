@@ -10,9 +10,9 @@ const top = () => within(screen.getByTestId('nav-top')).getAllByRole('link');
 const sub = () => screen.queryByTestId('nav-sub');
 
 describe('묶음 메뉴', () => {
-  it('the top row has only six groups', () => {
+  it('the top row has seven groups, 유사 딜 on its own', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '공시·정책']);
+    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '유사 딜', '공시·정책']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
@@ -22,6 +22,7 @@ describe('묶음 메뉴', () => {
     expect(href('통계')).toMatch(/^\/stats\/?$/);
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
     expect(href('공시·정책')).toMatch(/^\/policy\/?$/);
+    expect(href('유사 딜')).toMatch(/^\/deals\/?$/);
   });
   it('home has no second row', () => {
     render(<SiteNav current="home" />);
@@ -38,7 +39,7 @@ describe('묶음 메뉴', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
     expect(tabsOf('listings')).toEqual(['상장 리스트', '심사 경과']);
     expect(tabsOf('stats-after')).toEqual(['개요', '예비심사', '수요예측', '상장 후 성과', '섹터·테마']);
-    expect(tabsOf('league')).toEqual(['예비심사 순위', '리그테이블', '경쟁력', '유사 딜', '주관사 물량']);
+    expect(tabsOf('league')).toEqual(['예비심사 순위', '리그테이블', '경쟁력', '주관사 물량']);
     expect(tabsOf('policy')).toEqual(['정책·규제', 'DART 공시']);
   });
   it('broker pages no longer draw their own tab row', () => {

@@ -14,7 +14,9 @@
     "themes": "tsx collector/themes.ts",
     "dhistory": "tsx collector/disclosure-history.ts",
     "admin": "tsx collector/admin-pack.ts",
-    "ai": "tsx collector/ai-briefs.ts"
+    "ai": "tsx collector/ai-briefs.ts",
+    "corp": "tsx collector/corp-list.ts",
+    "ai:peers": "tsx collector/ai-peers.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

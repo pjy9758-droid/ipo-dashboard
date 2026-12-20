@@ -1,6 +1,7 @@
 import { isRegulationNews } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
+import type { AiPeers } from './ai-peers';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem, PressRelease, Disclosure } from './types';
@@ -56,6 +57,11 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
   const out: Record<string, { t: string[]; s?: string }> = {};
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
   return mainThemeOnly(removeThemes(applyBriefThemes(out, loadAiBriefs())));
+}
+
+/** 회사 id → AI 유사기업 (data/ai-peers.json). 아직 없으면 빈 값 */
+export function loadAiPeers(): Record<string, AiPeers> {
+  return existsSync(join(process.cwd(), 'data', 'ai-peers.json')) ? (read('ai-peers.json') as { byId: Record<string, AiPeers> }).byId : {};
 }
 
 /** 회사 id → AI 한눈 요약 (data/ai-briefs.json). 아직 없으면 빈 값 */

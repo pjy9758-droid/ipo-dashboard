@@ -9,7 +9,8 @@ afterEach(cleanup);
 const r = rec({ id: 't', name: '대상', dates: { registrationFiled: '2026-12-01' } });
 const peerRec = rec({ id: 'a', name: '가열교', market: 'KOSDAQ', dates: { listing: '2024-05-02' }, offer: { finalPrice: 10000 }, prices: { firstDayClose: 15000 }, results: { institutionalCompetition: 812.3 } });
 const peers: AiPeers = { rcept: 'R1', at: '2026-12-20', model: 'm', method: 'PER', multiple: '16.14배', criteria: '열교환기 매출 비중 50% 이상',
-  peers: ['SNT에너지', '비에이치아이'], excluded: [{ name: '두산에너빌리티', reason: '사업 규모 차이' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기 수주형' }] };
+  peers: ['SNT에너지', '비에이치아이'], excluded: [{ name: '두산에너빌리티', reason: '사업 규모 차이' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기 수주형' }],
+  listed: [{ name: '한텍', market: 'KOSDAQ', industry: '일반 목적용 기계 제조업', reason: '열교환기·압력용기 수주 제조' }] };
 
 describe('유사기업 on the company page', () => {
   it('shows the filing peers as written and the AI-picked similar IPO deals with their results', () => {
@@ -26,6 +27,10 @@ describe('유사기업 on the company page', () => {
     expect(deal.textContent).toContain('+50.0%');
     expect(deal.textContent).toContain('812.3:1');
     expect(box.textContent).toContain('AI 추천');
+    const lc = within(box).getByTestId('similar-listed');
+    expect(lc.textContent).toContain('한텍');
+    expect(lc.textContent).toContain('코스닥');
+    expect(lc.textContent).toContain('열교환기·압력용기 수주 제조');
   });
   it('shows nothing without peer data', () => {
     render(<CompanyDetail record={r} today="2026-12-20" />);

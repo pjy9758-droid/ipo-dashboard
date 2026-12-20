@@ -3,6 +3,7 @@ import type { IpoRecord } from '../../src/lib/types';
 import type { AiExcerpts } from './ai-brief';
 import { evidenceFound } from './ai-brief';
 import type { AiPeers } from '../../src/lib/ai-peers';
+import type { ListedCorp } from './corp-list';
 
 export interface PoolItem { id: string; name: string; year: number; industry?: string; biz?: string }
 
@@ -15,7 +16,15 @@ export function peerPool(records: IpoRecord[], info: Record<string, { s?: string
       ...(r.financials?.industry ? { industry: r.financials.industry } : {}), ...(info[r.id]?.s ? { biz: info[r.id].s } : {}) }));
 }
 
-export const poolText = (pool: PoolItem[]) => pool.map(p => `${p.id} | ${p.name} | ${p.year} | ${p.industry ?? '-'} | ${p.biz ?? '-'}`).join('\n');
+const MK = { KOSPI: '코스피', KOSDAQ: '코스닥' } as const;
+/** 후보 목록: 전체 상장사 한 줄씩 (최근 IPO는 'IPO 연도 id=…'와 사업 요약을 붙임), 목록에 없는 최근 IPO는 뒤에 */
+export function poolText(pool: PoolItem[], corps: ListedCorp[] = []): string {
+  const ipo = new Map(pool.map(p => [p.name, p]));
+  const tag = (p: PoolItem) => ` | IPO ${p.year} id=${p.id}${p.biz ? ` | ${p.biz}` : ''}`;
+  const lines = corps.map(c => { const p = ipo.get(c.name); ipo.delete(c.name); return `${c.name} | ${MK[c.market]} | ${c.industry || '-'} | ${c.products || '-'}${p ? tag(p) : ''}`; });
+  for (const p of ipo.values()) lines.push(`${p.name} | - | ${p.industry ?? '-'} | -${tag(p)}`);
+  return lines.join('\n');
+}
 
 const str = { type: 'string' } as const;
 const obj = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
@@ -25,6 +34,7 @@ export function peersSchema() {
       peers: { type: 'array', items: obj({ name: str, evidence: str }) },
       excluded: { type: 'array', items: obj({ name: str, reason: str }) } }),
     profile: obj({ products: str, customers: str, revenue_model: str, export_share: str }),
+    listed: { type: 'array', items: obj({ name: str, reason: str }) },
     similar: { type: 'array', items: obj({ id: str, reason: str }) },
   });
 }
@@ -32,11 +42,12 @@ export function peersSchema() {
 export interface PeersOutput {
   disclosed: { method: string; multiple: string; criteria: string; criteria_evidence: string; peers: { name: string; evidence: string }[]; excluded: { name: string; reason: string }[] };
   profile: { products: string; customers: string; revenue_model: string; export_share: string };
+  listed: { name: string; reason: string }[];
   similar: { id: string; reason: string }[];
 }
 
 /** 근거 구절을 원문과 대조하고, 유사 딜은 후보 목록에 있는 다른 회사만 (중복 없이 5곳까지) */
-export function checkPeers(o: PeersOutput, pool: PoolItem[], source: string, selfId: string) {
+export function checkPeers(o: PeersOutput, pool: PoolItem[], source: string, selfId: string, corps: ListedCorp[] = [], selfName = '') {
   const byId = new Map(pool.map(p => [p.id, p]));
   const seen = new Set<string>(), dropped: string[] = [], similar: { id: string; name: string; reason: string }[] = [];
   for (const x of o.similar) {
@@ -44,7 +55,15 @@ export function checkPeers(o: PeersOutput, pool: PoolItem[], source: string, sel
     if (!p || x.id === selfId || seen.has(x.id) || similar.length >= 5) { dropped.push(x.id); continue; }
     seen.add(x.id); similar.push({ id: x.id, name: p.name, reason: x.reason });
   }
+  const corpBy = new Map(corps.map(c => [c.name, c]));
+  const seenL = new Set<string>(), listed: { name: string; market: ListedCorp['market']; industry: string; reason: string }[] = [];
+  for (const x of o.listed ?? []) {
+    const c = corpBy.get(x.name);
+    if (!c || x.name === selfName || seenL.has(x.name) || listed.length >= 8) continue;
+    seenL.add(x.name); listed.push({ name: c.name, market: c.market, industry: c.industry, reason: x.reason });
+  }
   return {
+    listed,
     disclosed: { ...o.disclosed, criteriaOk: evidenceFound(o.disclosed.criteria_evidence, source),
       peers: o.disclosed.peers.map(p => ({ name: p.name, ok: evidenceFound(p.evidence, source) })) },
     profile: o.profile, similar, dropped,
@@ -56,7 +75,10 @@ export const PEERS_SYSTEM = `당신은 한국 IPO 공시를 읽고 IPO 업무 �
 - disclosed: 증권신고서 '공모가격 산정' 발췌문에 적힌 내용만 씁니다. 평가 방법(method), 적용 배수(multiple), 비교회사 선정 기준(criteria), 최종 비교회사(peers), 기준에서 빠진 후보와 이유(excluded). 발췌문에 없으면 빈 문자열이나 빈 배열.
 - criteria_evidence 와 peers[].evidence 에는 발췌문에서 그대로 복사한 짧은 구절(40자 이내)을 넣습니다. 고쳐 쓰지 않습니다.
 - profile: '사업의 내용' 발췌문으로 주요 제품·서비스, 주요 고객, 매출 구조(수주·구독·제품 판매 등), 수출 비중을 각각 한 줄로. 없으면 "확인 불가".
-- similar: 아래 <상장_후보> 목록에서만 고릅니다. 이 회사와 제품·고객·매출 구조가 가장 비슷한 회사 5곳을 비슷한 순서로, id는 목록의 맨 앞 값 그대로. reason은 무엇이 같은지 한 줄 (예: "같은 플랜트 기자재 수주형, 수출 비중 90% 이상"). 업종 이름만 같고 사업이 다르면 고르지 않습니다. 비슷한 곳이 5곳보다 적으면 그만큼만.
+- <상장_후보>는 국내 유가·코스닥 상장사 전체입니다 (회사 | 시장 | 업종 | 주요제품, 최근 IPO 회사는 뒤에 'IPO 연도 id=…'와 사업 요약).
+- listed: 상장_후보 전체에서 이 회사와 제품·고객·매출 구조가 가장 비슷한 상장사 최대 8곳을 비슷한 순서로. name은 목록의 회사명 그대로. 신고서 비교회사와 겹쳐도 됩니다. reason은 무엇이 같은지 한 줄 (예: "같은 플랜트 기자재 수주형, 수출 비중 90% 이상").
+- similar: 'IPO 연도 id=…'가 붙은 회사 중에서만 가장 비슷한 5곳, id는 'id=' 뒤 값 그대로. reason은 한 줄.
+- 업종 이름만 같고 사업이 다르면 고르지 않습니다. 비슷한 곳이 적으면 그만큼만.
 - 투자 권유나 전망은 쓰지 않습니다. 문체는 "~한다/~이다".`;
 
 /** 사용자 메시지와 근거 대조용 원문 */
@@ -71,5 +93,16 @@ export function toPeers(c: ReturnType<typeof checkPeers>, rcept: string, at: str
   const d = c.disclosed;
   return { rcept, at, model, method: d.method, multiple: d.multiple,
     ...(d.criteriaOk && d.criteria ? { criteria: d.criteria } : {}),
-    peers: d.peers.filter(p => p.ok).map(p => p.name), excluded: d.excluded, similar: c.similar };
+    peers: d.peers.filter(p => p.ok).map(p => p.name), excluded: d.excluded, similar: c.similar, listed: c.listed };
+}
+
+/** 만들 회사: from 이후 신고서를 냈거나 상장한 일반 공모, 최근 순. 같은 신고서로 이미 만든 곳은 건너뛴다 */
+export function peersTargets(records: IpoRecord[], prev: Record<string, { rcept: string }>, docOf: (r: IpoRecord) => string | undefined,
+  limit: number, from: string): { r: IpoRecord; rcept: string }[] {
+  const key = (r: IpoRecord) => r.dates.registrationFiled ?? r.dates.listing ?? '';
+  return records
+    .filter(r => r.listingType === 'general' && ((r.dates.registrationFiled ?? '') >= from || (r.dates.listing ?? '') >= from))
+    .sort((a, b) => key(b).localeCompare(key(a)))
+    .flatMap(r => { const rcept = docOf(r); return rcept && prev[r.id]?.rcept !== rcept ? [{ r, rcept }] : []; })
+    .slice(0, limit);
 }

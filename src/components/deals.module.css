@@ -43,3 +43,5 @@
   .dealT td.biz .tags em { font-size: 11px; padding: 1px 5px; }
   .cmpT, .dealT { width: 100%; }
 }
+
+.wip { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--g700); }

@@ -219,6 +219,10 @@ function PeersBox({ p, recs }: { p: AiPeers; recs: IpoRecord[] }) {
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
       {p.excluded.length > 0 && <details className={s.peersOut}><summary>기준에서 빠진 후보 {p.excluded.length}곳</summary>
         <ul>{p.excluded.map(x => <li key={x.name}><b>{x.name}</b> {x.reason}</li>)}</ul></details>}
+      {(p.listed?.length ?? 0) > 0 && <div><b>비슷한 상장사 (AI 추천, 국내 상장사 전체)</b>
+        <ul className={s.similar}>{p.listed!.map(x => (
+          <li key={x.name} data-testid="similar-listed"><b>{x.name}</b><MetaLine className={s.unit} parts={[MARKET_LABEL[x.market], x.industry]} /><span className={s.simWhy}>{x.reason}</span></li>
+        ))}</ul></div>}
       {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천)</b>
         <ul className={s.similar}>{p.similar.map(x => { const r = byId.get(x.id); return (
           <li key={x.id} data-testid="similar-deal">

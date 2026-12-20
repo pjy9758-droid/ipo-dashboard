@@ -60,6 +60,15 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
         run: npm run ai
+      - name: Listed-company list (상장법인목록, 유사기업 후보)
+        timeout-minutes: 5
+        continue-on-error: true
+        run: npm run corp
+      - name: AI similar companies from filings (유사기업)
+        timeout-minutes: 40
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run ai:peers
       - name: Check no key in data
         run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data public; then echo "key found in data"; exit 1; fi
       - name: Commit data

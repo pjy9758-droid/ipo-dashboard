@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { peerPool, poolText, checkPeers, peersSchema, type PeersOutput } from '../../collector/sources/ai-peers';
+import type { ListedCorp } from '../../collector/sources/corp-list';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-20';
@@ -19,8 +20,15 @@ describe('peerPool (유사 딜 후보)', () => {
     expect(p.map(x => x.id)).toEqual(['e', 'a']);
     expect(p[1]).toEqual({ id: 'a', name: '가열교', year: 2024, industry: '일반 목적용 기계 제조업', biz: '공랭식 열교환기 제조' });
   });
-  it('writes one line per company for the prompt', () => {
-    expect(poolText(peerPool(recs, info, T))).toBe('e | 마합병 | 2025 | - | -\na | 가열교 | 2024 | 일반 목적용 기계 제조업 | 공랭식 열교환기 제조');
+  it('writes one line per listed company, marking recent IPOs with their id, and adds IPOs missing from the list', () => {
+    const corps: ListedCorp[] = [
+      { name: '가열교', market: 'KOSDAQ', code: '1', industry: '기계', products: '열교환기', listed: '2024-05-02' },
+      { name: '한텍', market: 'KOSDAQ', code: '2', industry: '기계', products: '열교환기, 압력용기', listed: '2016-01-01' },
+    ];
+    expect(poolText(peerPool(recs, info, T), corps)).toBe(
+      '가열교 | 코스닥 | 기계 | 열교환기 | IPO 2024 id=a | 공랭식 열교환기 제조\n'
+      + '한텍 | 코스닥 | 기계 | 열교환기, 압력용기\n'
+      + '마합병 | - | - | - | IPO 2025 id=e');
   });
 });
 
@@ -31,20 +39,23 @@ describe('checkPeers', () => {
     disclosed: { method: 'PER', multiple: '16.14배', criteria: '열교환기 매출 비중', criteria_evidence: '유사회사로 SNT에너지', peers: [{ name: 'SNT에너지', evidence: 'SNT에너지, 비에이치아이' }, { name: '없는회사', evidence: '없는 구절' }], excluded: [] },
     profile: { products: '열교환기', customers: '플랜트 EPC', revenue_model: '수주', export_share: '97%' },
     similar: [{ id: 'a', reason: '같은 열교환기' }, { id: 'zz', reason: '없는 id' }, { id: 't', reason: '자기 자신' }, { id: 'a', reason: '중복' }],
+    listed: [{ name: '한텍', reason: '같은 열교환기' }, { name: '없는상장사', reason: 'x' }, { name: '대상', reason: '자기 자신' }, { name: '한텍', reason: '중복' }],
   };
+  const corps: ListedCorp[] = [{ name: '한텍', market: 'KOSDAQ', code: '2', industry: '기계', products: '열교환기', listed: '2016-01-01' }, { name: '대상', market: 'KOSDAQ', code: '3', industry: '기계', products: 'x', listed: '2026-12-30' }];
   it('marks each disclosed quote as found or not, and keeps only real, other, unique pool ids (max 5)', () => {
-    const c = checkPeers(out, pool, src, 't');
+    const c = checkPeers(out, pool, src, 't', corps, '대상');
     expect(c.disclosed.criteriaOk).toBe(true);
     expect(c.disclosed.peers.map(p => p.ok)).toEqual([true, false]);
     expect(c.similar).toEqual([{ id: 'a', name: '가열교', reason: '같은 열교환기' }]);
     expect(c.dropped).toEqual(['zz', 't', 'a']);
+    expect(c.listed).toEqual([{ name: '한텍', market: 'KOSDAQ', industry: '기계', reason: '같은 열교환기' }]);
   });
 });
 
 describe('peersSchema', () => {
   it('asks for disclosed peers, a business profile and similar deals', () => {
     const s = peersSchema() as { properties: Record<string, unknown>; required: string[] };
-    expect(s.required).toEqual(['disclosed', 'profile', 'similar']);
+    expect(s.required).toEqual(['disclosed', 'profile', 'listed', 'similar']);
   });
 });
 
@@ -56,10 +67,31 @@ describe('toPeers (사이트에 저장할 모양)', () => {
         peers: [{ name: 'SNT에너지', ok: true }, { name: '가짜', ok: false }], excluded: [{ name: '한텍2', reason: '적자' }] },
       profile: { products: '', customers: '', revenue_model: '', export_share: '' },
       similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기' }], dropped: [],
+      listed: [{ name: '한텍', market: 'KOSDAQ' as const, industry: '기계', reason: '같은 열교환기' }],
     };
     expect(toPeers(checked, 'R1', '2026-12-20', 'claude-opus-5-5')).toEqual({
       rcept: 'R1', at: '2026-12-20', model: 'claude-opus-5-5', method: 'PER', multiple: '16.14배',
       peers: ['SNT에너지'], excluded: [{ name: '한텍2', reason: '적자' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기' }],
+      listed: [{ name: '한텍', market: 'KOSDAQ', industry: '기계', reason: '같은 열교환기' }],
     });
+  });
+});
+
+import { peersTargets } from '../../collector/sources/ai-peers';
+describe('peersTargets', () => {
+  const rs = [
+    rec({ id: 'n1', name: '새공모', listingType: 'general', dates: { registrationFiled: '2026-12-01' } }),
+    rec({ id: 'o1', name: '작년상장', listingType: 'general', dates: { registrationFiled: '2025-03-01', listing: '2025-04-01' } }),
+    rec({ id: 'old', name: '옛날', listingType: 'general', dates: { registrationFiled: '2023-03-01', listing: '2023-04-01' } }),
+    rec({ id: 'sp', name: '스팩', listingType: 'spac', dates: { registrationFiled: '2026-11-01' } }),
+    rec({ id: 'done', name: '이미함', listingType: 'general', dates: { registrationFiled: '2026-10-01' } }),
+    rec({ id: 'nodoc', name: '문서없음', listingType: 'general', dates: { registrationFiled: '2026-09-01' } }),
+  ];
+  const doc = (r: { id: string }) => (r.id === 'nodoc' ? undefined : `R-${r.id}`);
+  it('picks general offerings filed or listed since the start date, newest first, skipping ones done on the same filing', () => {
+    expect(peersTargets(rs, { done: { rcept: 'R-done' } }, doc, 10, '2025-01-01').map(x => x.r.id)).toEqual(['n1', 'o1']);
+  });
+  it('redoes a company when a newer filing exists, and respects the limit', () => {
+    expect(peersTargets(rs, { done: { rcept: 'R-old' } }, doc, 2, '2025-01-01').map(x => x.r.id)).toEqual(['n1', 'done']);
   });
 });

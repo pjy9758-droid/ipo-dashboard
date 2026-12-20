@@ -9,5 +9,6 @@ export interface AiPeers {
   peers: string[];          // 신고서의 최종 비교회사 (근거 구절이 원문에 있는 것만)
   excluded: { name: string; reason: string }[];
   similar: { id: string; name: string; reason: string }[];   // AI가 고른 비슷한 IPO 딜
+  listed?: { name: string; market: 'KOSPI' | 'KOSDAQ'; industry: string; reason: string }[];   // AI가 전체 상장사에서 고른 비슷한 회사
 }
 export interface AiPeersFile { v: number; byId: Record<string, AiPeers> }
