@@ -15,9 +15,9 @@ export const metadata = {
   openGraph: {
     type: 'website', siteName: 'ipoipoipo', locale: 'ko_KR',   // og:url은 비워 둔다: 공유한 페이지 주소 그대로 열리게
     title: 'ipoipoipo · 국내 IPO 대시보드', description: DESC,
-    images: [{ url: `${BASE}/og.png`, width: 1200, height: 630, alt: 'ipoipoipo 국내 IPO 대시보드' }],
+    images: [{ url: `${BASE}/og.png?v=2`, width: 1200, height: 630, alt: 'ipoipoipo 국내 IPO 대시보드' }],
   },
-  twitter: { card: 'summary_large_image', title: 'ipoipoipo · 국내 IPO 대시보드', description: DESC, images: [`${BASE}/og.png`] },
+  twitter: { card: 'summary_large_image', title: 'ipoipoipo · 국내 IPO 대시보드', description: DESC, images: [`${BASE}/og.png?v=2`] },
 };
 
 /** Cloudflare 웹 애널리틱스 (관리자 페이지 방문자 통계). 빌드 때 토큰이 있을 때만 붙는다 */
