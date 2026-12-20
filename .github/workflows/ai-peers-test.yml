@@ -1,0 +1,25 @@
+name: ai-peers-test
+# Claude 유사기업 시험 (최근 공모 10곳). 손으로만 실행한다. 결과는 ai-peers-data 브랜치에 저장하고 사이트에는 쓰지 않는다. 키는 출력·저장하지 않는다.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Disclosed peers and similar IPO deals for 10 companies
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npx tsx collector/ai-peers-test.ts
+      - name: Save results to ai-peers-data branch
+        run: |
+          grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
+          cd out && git init -q -b ai-peers-data && git add -A
+          git -c user.name=ai-peers -c user.email=ai-peers@users.noreply.github.com commit -qm "ai-peers $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ai-peers-data
