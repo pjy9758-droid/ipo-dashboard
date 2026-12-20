@@ -111,8 +111,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
             </div>
           )}
           <p data-testid="hero-week">
-            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: '이번 주 신규 청구', ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>이번 주 신규 청구 {wkFiled}곳</button> ·{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 승인', ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button> ·{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: '이번 주 신규 청구', ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>이번 주 신규 청구 {wkFiled}곳</button>,{' '}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 승인', ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button>,{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 미승인·철회', ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
           </p>
         </section>
@@ -164,17 +164,32 @@ function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, numbe
       default: return '';
     }
   };
+  const max = Math.max(0, ...FLOW.map(st => counts[st]));
   return (
     <section className={s.flow} data-testid="pipeline">
       {FLOW.map(st => (
         <div key={st} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
           <button type="button" data-testid={`stage-${st}`} className={s.stageBtn} onClick={() => onPick(st)} title={`${STAGE_LABEL[st]} 목록 보기`}>
-            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
+            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b>
+            <u className={s.flowTrack}><s data-testid="flow-bar" style={{ width: `${max ? Math.round(counts[st] / max * 100) : 0}%` }} /></u>
+            <i>{sub(st) || ' '}</i>
           </button>
         </div>
       ))}
     </section>
   );
+}
+
+/** 2016.01부터 이번 달까지, 최근 달이 위로 */
+function monthOptions(today: string) {
+  const out: React.ReactNode[] = [];
+  let y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7));
+  while (y > 2016 || (y === 2016 && m >= 1)) {
+    const mm = String(m).padStart(2, '0');
+    out.push(<option key={`${y}-${mm}`} value={`${y}-${mm}`}>{`${y}.${mm}`}</option>);
+    if (--m === 0) { m = 12; y--; }
+  }
+  return out;
 }
 
 function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: Filter) => void; today: string }) {
@@ -190,11 +205,11 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
       {TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) })))}
       <span className={s.sep} />
       <span className={s.chipLabel}>기간</span>
-      <input aria-label="시작 월" type="month" className={s.month} min="2016-01" max={today.slice(0, 7)} value={filter.from.slice(0, 7)}
-        onChange={e => e.target.value && onChange({ ...filter, from: `${e.target.value}-01` })} />
+      <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
+        onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
       <span className={s.tilde}>~</span>
-      <input aria-label="끝 월" type="month" className={s.month} min="2016-01" max={today.slice(0, 7)} value={filter.to.slice(0, 7)}
-        onChange={e => e.target.value && onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })} />
+      <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
+        onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
     </div>
   );
 }
@@ -413,12 +428,13 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
 
 const won = (x: number) => `${x.toLocaleString('ko-KR')}원`;
 /** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망공모가) · 경쟁률(청약은 기관, 상장은 일반청약) · 대표주관 */
-function eventInfo(r: IpoRecord, kind: string): string {
+/** 이번 주 일정 한 줄 정보: 시장, 가격, 경쟁률, 주관사를 칸마다 따로 */
+function eventInfo(r: IpoRecord, kind: string): string[] {
   const o = r.offer, price = o.finalPrice != null ? `공모가 ${won(o.finalPrice)}`
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
   const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
   const comp = x != null ? `${kind === '상장' ? '일반' : '기관'} ${fmtComp(x)}` : '';
-  return [MARKET_LABEL[r.market], price, comp, leadBrokers(r)[0]].filter(Boolean).join(' · ');
+  return [MARKET_LABEL[r.market], price, comp, leadBrokers(r)[0]].filter(Boolean);
 }
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -434,7 +450,7 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayTag}>오늘</em>}</div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind)}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j}>{t}</span>)}</small>}</li>
               ))}
             </ul>
           </div>

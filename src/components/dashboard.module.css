@@ -317,3 +317,39 @@
 }
 /* 단계 머리글과 단계 표시는 같은 칸 가운데 */
 .listhead > .c { text-align: center; }
+
+/* ── 덜 템플릿스럽게 (2026.12) ── */
+/* 단계 흐름: 숫자 아래 회사 수에 비례하는 막대 (가장 많은 단계 = 끝까지) */
+.flowTrack { display: block; height: 6px; background: var(--g100); margin: 12px 28px 8px 0; text-decoration: none; }
+.flowTrack s { display: block; height: 100%; background: var(--g400); text-decoration: none; transition: width .3s; }
+.flow > div.hot .flowTrack s { background: var(--accent); }
+.flow > div:first-child .flowTrack s { background: var(--g900); }
+
+/* 이번 주 일정: 회색 둥근 상자 대신 위아래 선으로 나눈 시간표 */
+.weekTop .sched { background: none; border-radius: 0; border-top: 2px solid var(--g900); border-bottom: 1px solid var(--g200); padding: 0; }
+.weekTop .day { padding: 14px 14px 16px; }
+.weekTop .day:first-of-type { padding-left: 0; padding-top: 14px; }
+.weekTop .day.today { box-shadow: inset 0 3px 0 var(--accent); }
+.todayTag { border-radius: 0; }
+.evInfo { display: flex; flex-wrap: wrap; gap: 1px 8px; }
+.evInfo span:first-child { color: var(--g700); font-weight: 600; }
+@media (max-width: 960px) {
+  .weekTop .sched { padding: 0; }
+  .weekTop .day, .weekTop .day:first-of-type { padding: 12px 0; }
+  .weekTop .day.today { box-shadow: inset 3px 0 0 var(--accent); padding-left: 10px; }
+}
+
+/* 필터: 회색 알약 대신 체크 표시가 있는 글자 토글 */
+.chips { gap: 4px 14px; }
+.chip { background: none; border-radius: 0; padding: 4px 0; color: var(--g900); display: inline-flex; align-items: center; gap: 6px; }
+.chip::before { content: ''; width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid var(--g900); background: var(--g900); box-shadow: inset 0 0 0 2px #fff; }
+.chip.off { background: none; text-decoration: none; color: var(--g400); }
+.chip.off::before { border-color: var(--g300); background: #fff; }
+.chip:hover { color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.month { background: none; border-radius: 0; border-bottom: 1.5px solid var(--g300); padding: 4px 2px; cursor: pointer; font-weight: 600; }
+.month:hover { border-bottom-color: var(--g900); }
+
+/* 지금 수요예측·청약 중인 회사: 회색 알약 대신 밑줄 글자 */
+.heroNow a { background: none; border-radius: 0; padding: 2px 0; border-bottom: 2px solid var(--accent); }
+.heroNow a:hover { background: none; color: var(--accent); }

@@ -46,13 +46,16 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
   const rest = weekSchedule(records, today).filter(d => d.date > today).flatMap(d => d.events);
   const later: [EventKind, number][] = (['수요예측', '청약', '상장'] as EventKind[])
     .map(k => [k, new Set(rest.filter(e => e.kind === k).map(e => e.id)).size]);
-  const list = (xs: [EventKind, number][], em: boolean): HeadPart[] => xs.filter(([, n]) => n > 0)
-    .flatMap(([k, n], i) => [...(i ? [{ text: ', ' }] : []), { text: `${k} ${n}곳`, em }]);
+  // 'N곳 청약' 꼴로, 둘 이상이면 마지막은 '과'로 잇는다 (수요예측·청약·상장 모두 받침으로 끝남)
+  const list = (xs: [EventKind, number][], em: boolean): HeadPart[] => {
+    const ys = xs.filter(([, n]) => n > 0);
+    return ys.flatMap(([k, n], i) => [...(i === 0 ? [] : [{ text: i === ys.length - 1 ? '과 ' : ', ' }]), { text: `${n}곳 ${k}`, em }]);
+  };
   const out: HeadPart[] = [];
   const a = list(now, true), b = list(later, false);
   if (a.length) out.push({ text: '오늘 ' }, ...a);
-  if (b.length) out.push({ text: `${a.length ? ' · ' : ''}이번 주 ` }, ...b);
-  if (!a.length && !b.length) out.push({ text: '오늘·이번 주 공모 일정 없음' });
-  out.push({ text: ` · 공모 대기 ${waiting}곳` });
+  if (b.length) out.push({ text: `${a.length ? ', ' : ''}이번 주 ` }, ...b);
+  if (!a.length && !b.length) out.push({ text: waiting ? `이번 주 공모 일정은 없고, ${waiting}곳이 공모를 기다리는 중` : '이번 주 공모 일정은 없고, 공모를 기다리는 곳도 없음' });
+  else out.push({ text: waiting ? `, ${waiting}곳은 공모를 기다리는 중` : ', 공모를 기다리는 곳은 없음' });
   return out;
 }

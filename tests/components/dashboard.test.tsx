@@ -316,9 +316,11 @@ describe('Dashboard', () => {
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
     expect(today.textContent).toContain('오늘');
-    const info = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.textContent;
-    expect(info('오늘상장')).toBe('코스닥 · 공모가 12,000원 · 일반 1,234.5:1 · 미래');   // 상장은 일반경쟁률, 청약은 기관경쟁률
-    expect(info('내일청약')).toBe('코스피 · 희망 9,500~11,500원 · 한투');
+    // 가운뎃점으로 잇지 않고 칸마다 따로 (시장, 가격, 경쟁률, 주관사)
+    const info = (n: string) => [...within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
+    expect(info('오늘상장')).toBe('코스닥|공모가 12,000원|일반 1,234.5:1|미래');   // 상장은 일반경쟁률, 청약은 기관경쟁률
+    expect(info('내일청약')).toBe('코스피|희망 9,500~11,500원|한투');
+    expect(week.textContent).not.toContain(' · ');
   });
   it('shows the latest IPO news linking out', () => {
     const news = [{ title: '내주 4개사 공모주 청약', source: '연합뉴스', url: 'https://news.example/1', published: '2026-12-14T01:00:00.000Z' }];
@@ -361,8 +363,8 @@ describe('맨 위 진행 중 문구', () => {
       dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-11-10', demandForecastStart: '2026-12-08', demandForecastEnd: '2026-12-14', subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18' } });
     render(<Dashboard records={[done]} meta={okMeta} today="2026-12-16" />);
     const h1 = screen.getByRole('heading', { level: 1 }).textContent ?? '';
-    expect(h1).not.toContain('수요예측 1곳');
-    expect(h1).toContain('이번 주 청약 1곳');
+    expect(h1).not.toContain('1곳 수요예측');
+    expect(h1).toContain('이번 주 1곳 청약');
     expect(screen.queryByText('12.8~12.14')).toBeNull();
   });
 });
@@ -380,8 +382,8 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
       rec({ id: 'g', name: '지난주청구', dates: { preReviewFiled: '2026-12-11' } }),
     ];
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 상장 1곳 · 이번 주 청약 1곳, 상장 1곳 · 공모 대기 2곳');
-    expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳 · 승인 1곳 · 미승인·철회 0곳');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 1곳 상장, 이번 주 1곳 청약과 1곳 상장, 2곳은 공모를 기다리는 중');
+    expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳, 승인 1곳, 미승인·철회 0곳');
   });
   it('clicking 이번 주 신규 청구 lists only this week\'s filings, each with its filing date', () => {
     const T = '2026-12-16';
@@ -423,7 +425,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
   });
   it('quiet day: says so instead of an empty count', () => {
     render(<Dashboard records={[rec({ id: 'x', name: '조용', dates: { preReviewFiled: '2026-01-01' } })]} meta={okMeta} today="2026-12-16" />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘·이번 주 공모 일정 없음 · 공모 대기 0곳');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('이번 주 공모 일정은 없고, 공모를 기다리는 곳도 없음');
   });
 });
 
@@ -602,5 +604,34 @@ describe('목록 머리글 정렬', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const head = screen.getByTestId('list-head');
     expect(within(head).getByText('단계').getAttribute('data-align')).toBe('center');
+  });
+});
+
+describe('기간 선택은 한국식 연·월', () => {
+  it('uses selects whose options read 2026.01, never an English month', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    const from = screen.getByLabelText('시작 월') as HTMLSelectElement;
+    expect(from.tagName).toBe('SELECT');
+    const texts = [...from.options].map(o => o.textContent);
+    expect(texts).toContain('2026.01');
+    expect(texts).toContain('2016.01');
+    expect(texts.join(' ')).not.toMatch(/[A-Za-z]/);
+    fireEvent.change(from, { target: { value: '2025-03' } });
+    expect(from.value).toBe('2025-03');
+  });
+});
+
+describe('단계 흐름 막대', () => {
+  it('each stage has a bar whose length follows its count (largest = 100%)', () => {
+    const rs = [
+      rec({ id: 'p1', name: '심사1', dates: { preReviewFiled: '2026-06-01' } }),
+      rec({ id: 'p2', name: '심사2', dates: { preReviewFiled: '2026-06-02' } }),
+      rec({ id: 'p3', name: '승인1', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-01', reviewResult: '2026-12-01' } }),
+    ];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const bar = (st: string) => (within(screen.getByTestId(`stage-${st}`)).getByTestId('flow-bar') as HTMLElement).style.width;
+    expect(bar('pre_review')).toBe('100%');
+    expect(bar('approved')).toBe('50%');
+    expect(bar('filed')).toBe('0%');
   });
 });
