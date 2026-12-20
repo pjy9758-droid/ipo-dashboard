@@ -104,4 +104,4 @@ tr.home .rate.now b { color: var(--accent); }
   .cols th { font-size: 12px; color: var(--g600); }
 }
 
-.pickWord { font-size: 14px; color: var(--g600); margin: 0 6px; }
+.pickWord { font-size: 15px; color: var(--g600); margin: 0 6px; }

@@ -212,3 +212,30 @@ describe('회사 목록 줄도 증권사 칸을 가리지 않음', () => {
   });
 });
 
+
+describe('경쟁력 표는 좁게', () => {
+  it('sector and theme columns are a narrow fixed width, and the tables stop growing to fill the page', () => {
+    const { container } = render(<CompeteBoard records={[]} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '섹터별' }));
+    const t = container.querySelector('[data-testid="sector"] table')!;
+    const widths = [...t.querySelectorAll('colgroup col')].map(c => (c as HTMLElement).style.width);
+    expect(widths.slice(0, 3)).toEqual(['72px', '48px', '116px']);
+    expect(widths.slice(3).every(w => w === '70px')).toBe(true);
+    expect(t.className).toMatch(/narrow/);
+  });
+});
+
+describe('예비심사 승인율 표 모양', () => {
+  it('is a narrow table with a short 승인·미승인·철회 bar on each row', () => {
+    const rs = [rec({ id: 'p1', name: '가', dates: { preReviewFiled: '2026-01-05', reviewResult: '2026-03-01' }, reviewOutcome: 'approved', preReview: { sponsors: ['삼성증권'] } }),
+      rec({ id: 'p2', name: '나', dates: { preReviewFiled: '2026-01-05', reviewResult: '2026-03-01' }, reviewOutcome: 'withdrawn', preReview: { sponsors: ['삼성증권'] } })];
+    render(<CompeteBoard records={rs} codes={{}} today="2026-12-18" asOf="2026-12-18" />);
+    fireEvent.click(screen.getByRole('button', { name: '예비심사 승인율' }));
+    const box = screen.getByTestId('approval');
+    expect(box.querySelector('table')!.className).toMatch(/rateNarrow/);
+    const row = within(box).getByText('삼성').closest('tr')!;
+    const bar = within(row).getByTestId('mix');
+    expect(bar.querySelectorAll('i')).toHaveLength(3);
+    expect(bar.getAttribute('aria-label')).toBe('승인 1, 미승인 0, 철회 1');
+  });
+});

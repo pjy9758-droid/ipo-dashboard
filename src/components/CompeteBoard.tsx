@@ -65,9 +65,9 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수, 칸 색은 그 증권사 딜 중 비율 (진할수록 높음), 가장 많은 섹터 표시<span className={s.swipe}>, 옆으로 밀면 섹터 전체</span></p>
         <div className={s.scroll} data-hscroll="">
-          <table className={`${s.table} ${s.fixed}`}>
+          <table className={`${s.table} ${s.fixed} ${s.narrow}`}>
             {/* 섹터 칸은 모두 같은 너비 */}
-            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: `calc((100% - 298px) / ${sector.sectors.length})` }} />)}</colgroup>
+            <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: 70 }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
               {[{ broker: '전체', total: sector.totals.total, top: sector.sectors[0], companies: sector.totals.companies }, ...sector.rows].map(r => (
@@ -92,8 +92,8 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. (확인 {tm.covered}곳 / 상장 {tm.listed}곳)</p>
           {tm.rows.length ? (
         <div className={s.scroll} data-hscroll="">
-          <table className={`${s.table} ${s.fixed} ${s.wide}`}>
-            <colgroup><col style={{ width: 96 }} /><col style={{ width: 56 }} /><col style={{ width: 146 }} />{tm.cols.map(x => <col key={x} style={{ width: 84 }} />)}</colgroup>
+          <table className={`${s.table} ${s.fixed} ${s.wide} ${s.narrow}`}>
+            <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{tm.cols.map(x => <col key={x} style={{ width: 70 }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
               {[{ broker: '전체', total: tm.totals.total, top: tm.cols[0], cells: tm.totals.companies }, ...tm.rows].map(r => (
@@ -148,12 +148,14 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
         <div data-testid="approval">
           <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 철회를 뺀 승인 ÷ (승인 + 미승인)</p>
         <div className={s.scroll}>
-          <table className={`${s.table} ${s.rateT}`}>
-            <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
+          <table className={`${s.table} ${s.rateT} ${s.rateNarrow}`}>
+            <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.mixTh}>구성 <small className={s.mixKey}><i className={s.mixOk} />승인 <i className={s.mixNo} />미승인 <i className={s.mixOut} />철회</small></th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
             <tbody>{approval.map(r => (
               <tr key={r.broker}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>
                 <td className={s.r}>{r.rejected ? <b className={s.down}>{r.rejected}</b> : 0}</td><td className={s.r}>{r.withdrawn}</td>
+                <td><span className={s.mix} data-testid="mix" aria-label={`승인 ${r.approved}, 미승인 ${r.rejected}, 철회 ${r.withdrawn}`} title={`승인 ${r.approved}, 미승인 ${r.rejected}, 철회 ${r.withdrawn}`}>
+                  <i className={s.mixOk} style={{ flexGrow: r.approved }} /><i className={s.mixNo} style={{ flexGrow: r.rejected }} /><i className={s.mixOut} style={{ flexGrow: r.withdrawn }} /></span></td>
                 <td className={s.r}><b>{pct(r.approvalRate)}</b></td><td className={s.r}>{pct(r.withdrawalRate)}</td>
               </tr>
             ))}</tbody>

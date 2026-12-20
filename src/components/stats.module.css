@@ -198,3 +198,20 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 
 /* 연도별 상장: 넣을 상장 유형 고르기 */
 .typePick { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; margin: 4px 0 12px; }
+
+/* 경쟁력 표 좁게: 칸 폭 고정, 표가 화면 끝까지 늘어나지 않게 */
+.table.fixed.narrow { width: max-content; min-width: 0; }
+.fixed.narrow th, .fixed.narrow td { padding-left: 6px; padding-right: 6px; }
+
+/* 예비심사 승인율 표: 좁게, 줄마다 승인·미승인·철회 짧은 막대 */
+.table.rateNarrow { width: max-content; min-width: 0; }
+.rateNarrow th, .rateNarrow td { padding-left: 14px; padding-right: 14px; }
+.rateNarrow th:first-child, .rateNarrow td:first-child { padding-left: 0; min-width: 64px; }
+.mixTh { text-align: left; }
+.mix { display: flex; width: 140px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--g100); }
+.mix i { flex-basis: 0; min-width: 0; }
+.mixOk { background: #2f9e6b; }
+.mixNo { background: var(--accent); }
+.mixOut { background: var(--g300); }
+@media (max-width: 960px) { .mix { width: 72px; } }
+.mixKey { font-weight: 500; margin-left: 6px; } .mixKey i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: 0; }

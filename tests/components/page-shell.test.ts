@@ -176,9 +176,9 @@ describe('home week: today is marked inside its own box', () => {
 
 
 describe('filter toggles use the page text size', () => {
-  it('check toggles inherit the font at 14px instead of the browser button default', () => {
+  it('check toggles inherit the font at 15px instead of the browser button default', () => {
     const g = readFileSync('src/app/globals.css', 'utf-8');
-    expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*14px/);
+    expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*15px/);
   });
 });
 
@@ -192,9 +192,9 @@ describe('경쟁력 표는 촘촘하게', () => {
 });
 
 describe('select boxes use the page text size', () => {
-  it('selects inherit the font at 14px (low specificity so page classes still win)', () => {
+  it('selects inherit the font at 15px (low specificity so page classes still win)', () => {
     const g = readFileSync('src/app/globals.css', 'utf-8');
-    expect(g).toMatch(/:where\(select:not\(\[multiple\]\)\)\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*14px/);
+    expect(g).toMatch(/:where\(select:not\(\[multiple\]\)\)\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*15px/);
   });
 });
 
