@@ -129,3 +129,37 @@ describe('쉼표로 바꾸다 어색해진 이름표가 없음', () => {
     expect(company).not.toMatch(/<dt>[^<]*, [^<]*<\/dt>/);
   });
 });
+
+describe('상장 리스트 표 머리 정렬', () => {
+  it('sort buttons follow the column alignment and keep the arrow on the label line', () => {
+    const css = readFileSync('src/components/listings.module.css', 'utf-8');
+    expect(css).toMatch(/\.r \.sortBtn \{[^}]*text-align: right/);
+    const src = readFileSync('src/components/ListingsBoard.tsx', 'utf-8');
+    expect(src).toContain("'\\u00a0↓'");
+  });
+});
+
+describe('통계 수요예측 표 (휴대폰)', () => {
+  it('narrow count column and a full-width band bar on phones', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf-8');
+    expect(css).toMatch(/\.table\.prT:has\(\.wideCol\) \.r \{ padding-left: 6px/);
+    expect(css).toMatch(/\.prT \.wideCol \{ width: 100%/);
+  });
+});
+
+describe('예비심사 순위 표 (휴대폰)', () => {
+  it('tints the newer year columns, separates the two years and drops the per-number underline', () => {
+    const css = readFileSync('src/components/brokers.module.css', 'utf-8');
+    const phone = css.slice(css.lastIndexOf('/* 휴대폰 가독성'));
+    expect(phone).toMatch(/:nth-child\(7\)[^{]*\{[^}]*background: var\(--g50\)/);
+    expect(phone).toMatch(/border-left: 1px solid var\(--g200\)/);
+    expect(phone).toMatch(/\.countBtn \{ text-decoration: none/);
+  });
+});
+
+describe('통계 기간 탭과 범례 간격', () => {
+  it('leaves room between the unit tabs and the colour legend', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf-8');
+    expect(css).toMatch(/\.filter \+ \* \{ margin-top: 16px/);
+  });
+});

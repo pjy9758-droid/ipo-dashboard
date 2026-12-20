@@ -125,3 +125,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .views { background: none; padding: 0; border-radius: 0; gap: 0; }
 
 .monthlyHead > span { white-space: nowrap; }
+
+/* 표 머리: 정렬 버튼 글씨도 칸 정렬을 따른다 (숫자 칸은 오른쪽) */
+.sortBtn { text-align: left; line-height: 1.35; }
+.r .sortBtn { text-align: right; }
+@media (max-width: 960px) { .table td[data-col], .table th[data-col] { padding-left: 4px; padding-right: 2px; } }

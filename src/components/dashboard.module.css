@@ -349,3 +349,7 @@
 .heroNow a:hover { background: none; color: var(--accent); }
 
 @media (max-width: 640px) { .hero { padding: 28px 0 28px; } }
+
+/* 연도·분기·월 탭과 범례 사이 간격 */
+.pUnits { margin-bottom: 18px; }
+.pLegend { margin-top: 0; row-gap: 8px; }

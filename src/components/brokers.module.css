@@ -94,3 +94,12 @@ tr.home .rate.now b { color: var(--accent); }
 
 .more { background: none; border: 1px solid var(--g300); border-radius: 0; }
 .more:hover { border-color: var(--g900); }
+/* 휴대폰 가독성: 두 해를 칸 색과 세로선으로 나누고, 숫자 밑줄은 없앤다 (누르면 목록은 그대로) */
+@media (max-width: 640px) {
+  .cols th:nth-child(5), .cols th:nth-child(6),
+  .table tbody tr:not(.picksRow) > :nth-child(7), .table tbody tr:not(.picksRow) > :nth-child(8) { background: var(--g50); }
+  .cols th:nth-child(5), .table tbody tr:not(.picksRow) > :nth-child(7) { border-left: 1px solid var(--g200); }
+  .countBtn { text-decoration: none; padding: 4px 6px; }
+  .table td.num { font-size: 15px; }
+  .cols th { font-size: 12px; color: var(--g600); }
+}

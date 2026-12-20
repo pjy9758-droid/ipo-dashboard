@@ -180,3 +180,12 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .scope { background: none; border-radius: 0; padding: 0; color: var(--g600); font-weight: 500; display: block; word-break: keep-all; }
 .seg { background: none; padding: 0; border-radius: 0; gap: 0; }
 .seg button.on { background: none; box-shadow: none; }
+/* 휴대폰 수요예측 표: '일반 상장' 칸은 좁게, 밴드 막대 칸은 넓게 */
+@media (max-width: 640px) {
+  .table.prT:has(.wideCol) .r { padding-left: 6px; }
+  .prT th:first-child, .prT td:first-child { width: 1%; padding-right: 8px; }
+  .prT .wideCol { width: 100%; padding-left: 10px; }
+  .prT th.r:nth-child(2) { max-width: 2.6em; }
+}
+/* 기간 탭 바로 아래 범례·표가 붙지 않게 */
+.filter + * { margin-top: 16px; }

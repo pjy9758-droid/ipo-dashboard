@@ -19,7 +19,10 @@ export function FitLine({ children, className, min = 16, as: Tag = 'h1', testId 
     fit();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     ro?.observe(el);
-    return () => ro?.disconnect();
+    // 웹 글꼴이 늦게 오면 글 폭이 바뀌어도 상자 크기는 그대로라 다시 재지 않으므로, 글꼴이 오면 한 번 더 잰다
+    let alive = true;
+    (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready.then(() => { if (alive) fit(); });
+    return () => { alive = false; ro?.disconnect(); };
   }, [children, min]);
   return <Tag ref={ref} className={className} data-fit="line" data-testid={testId} style={{ whiteSpace: 'nowrap' }}>{children}</Tag>;
 }

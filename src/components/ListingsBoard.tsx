@@ -131,7 +131,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
                 {shown.map(c => (
                   <th key={c.key} data-col={c.key} className={c.numeric ? s.r : ''} aria-sort={sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}>
                     <button type="button" className={s.sortBtn} onClick={() => onSort(c.key)}>
-                      {c.label}{sort.key === c.key ? <i aria-hidden>{sort.dir === 'desc' ? ' ↓' : ' ↑'}</i> : null}
+                      {c.label}{sort.key === c.key ? <i aria-hidden>{sort.dir === 'desc' ? '\u00a0↓' : '\u00a0↑'}</i> : null}
                     </button>
                   </th>
                 ))}
