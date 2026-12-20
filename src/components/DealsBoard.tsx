@@ -1,9 +1,10 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
 import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER, type ThemeInfo } from '@/lib/pitch';
 import { THEME_GROUPS } from '@/lib/themes';
+import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText } from '@/lib/format';
 import { MarketTag } from './MarketTag';
@@ -22,7 +23,7 @@ const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
-export function DealsBoard({ records, today, asOf, themes = {} }: { records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo }) {
+export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
   const [markets, setMarkets] = useState<Market[]>([]);
@@ -30,8 +31,22 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
   const [maxA, setMaxA] = useState('');
   const [q, setQ] = useState('');
   const [theme, setTheme] = useState('');
-  const rows = useMemo(() => similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
-    [records, from, markets, minA, maxA, q, theme, today, themes]);
+  const [like, setLike] = useState('');
+  // 회사 상세의 '유사 딜에서 비교'에서 넘어오면 주소의 like로 연다 (?like=회사id)
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('like');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- 주소는 브라우저에서만 읽을 수 있다
+    if (id && peers[id]) setLike(id);
+  }, [peers]);
+  const byId = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
+  const anchor = like ? peers[like] : undefined;
+  // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)
+  const why = useMemo(() => new Map((anchor?.similar ?? []).map(x => [x.id, x.reason])), [anchor]);
+  const rows = useMemo(() => anchor
+    ? anchor.similar.flatMap(x => { const r = byId.get(x.id); return r ? [r] : []; })
+    : similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
+    [anchor, byId, records, from, markets, minA, maxA, q, theme, today, themes]);
+  const anchorList = useMemo(() => Object.keys(peers).flatMap(id => { const r = byId.get(id); return r ? [r] : []; }).sort((a, b) => a.name.localeCompare(b.name, 'ko')), [peers, byId]);
   const sum = dealSummary(rows);
   const models = modelStats(rows);
 
@@ -54,6 +69,12 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
 
       <FilterBar>
+        {anchorList.length > 0 && <FilterGroup label="기준 회사" aria="기준 회사 고르기">
+          <select aria-label="기준 회사" className={`${s.sel} ${like ? d.themeOn : ''}`} value={like} onChange={e => setLike(e.target.value)}>
+            <option value="">고르지 않음 (조건으로 찾기)</option>
+            {anchorList.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+          </select>
+        </FilterGroup>}
         <FilterGroup label="기간" aria="기간 고르기">
           <select aria-label="시작 연도" className={s.sel} value={from} onChange={e => setFrom(Number(e.target.value))}>
             {years.map(y => <option key={y} value={y}>{y}년부터</option>)}
@@ -122,6 +143,13 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
       </div>
 
       <h2 className={d.h2}>딜 목록 <small>최근 상장 순</small></h2>
+      {anchor && (
+        <div className={d.likeHead} data-testid="like-head">
+          <p><b>{byId.get(like)?.name}</b>과 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
+          {anchor.peers.length > 0 && <p><span>신고서 비교회사</span> {anchor.peers.join(', ')}</p>}
+          {(anchor.listed?.length ?? 0) > 0 && <p><span>비슷한 상장사 (AI)</span> {anchor.listed!.map(x => x.name).join(', ')}</p>}
+        </div>
+      )}
       {rows.length === 0 ? <p className={s.empty}>조건에 맞는 딜 없음</p> : (
         <div className={s.scroll} data-testid="deals">
           <table className={`${s.table} ${d.dealT}`}>
@@ -143,6 +171,7 @@ export function DealsBoard({ records, today, asOf, themes = {} }: { records: Ipo
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}
                     {themes[r.id]?.s && <span className={d.sum}>{themes[r.id].s}</span>}
                     <small className={d.kind}>{r.financials?.industry ?? r.profile?.mainProducts ?? (themes[r.id] ? '' : DASH)}</small>
+                    {why.get(r.id) && <span className={d.why} data-testid="deal-why">{why.get(r.id)}</span>}
                   </td>
                   <td className={s.r}>{eok(r.offer.amountKrw)}</td>
                   <td className={s.r}>{fmtWon(r.offer.finalPrice)}</td>

@@ -1,6 +1,6 @@
 import { SiteNav } from '@/components/SiteNav';
 import { DealsBoard } from '@/components/DealsBoard';
-import { loadMeta, loadRecords, loadThemeInfo } from '@/lib/data';
+import { loadMeta, loadRecords, loadThemeInfo, loadAiPeers } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
 export const metadata = { title: '유사 딜 · ipoipoipo' };
@@ -10,7 +10,7 @@ export default function DealsPage() {
   return (
     <>
       <SiteNav current="deals" />
-      <DealsBoard records={loadRecords()} themes={loadThemeInfo()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
+      <DealsBoard records={loadRecords()} themes={loadThemeInfo()} peers={loadAiPeers()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );
 }

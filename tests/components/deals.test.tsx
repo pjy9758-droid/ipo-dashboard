@@ -109,3 +109,34 @@ describe('유사 딜 업데이트 중 안내', () => {
     expect(screen.getByTestId('deals-wip').textContent).toContain('업데이트 중');
   });
 });
+
+import type { AiPeers } from '@/lib/ai-peers';
+describe('기준 회사로 AI 유사 딜 찾기', () => {
+  const tgt = D('대상', '2026-12-18', { name: '대상회사' });
+  const peers: Record<string, AiPeers> = { 대상: { rcept: 'R', at: T, model: 'm', method: 'PER', multiple: '20배', peers: ['삼성바이오'], excluded: [],
+    listed: [{ name: '셀트리온', market: 'KOSPI', industry: '의약품', reason: '같은 바이오 위탁생산' }],
+    similar: [{ id: '다장비', name: '다장비', reason: '같은 장비 수주형' }, { id: '가바이오', name: '가바이오', reason: '같은 바이오' }] } };
+  const all = [...rs, tgt];
+  it('picking a company lists its AI-picked IPO deals in ranked order, with reasons and the filing peers', () => {
+    render(<DealsBoard records={all} today={T} asOf={T} peers={peers} />);
+    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: '대상' } });
+    expect(names()).toEqual(['다장비', '가바이오']);   // 기간(2년) 조건보다 AI 순서가 우선
+    expect(within(screen.getByTestId('deals')).getAllByTestId('deal-why').map(e => e.textContent)).toEqual(['같은 장비 수주형', '같은 바이오']);
+    const head = screen.getByTestId('like-head');
+    expect(head.textContent).toContain('대상회사');
+    expect(head.textContent).toContain('삼성바이오');
+    expect(head.textContent).toContain('셀트리온');
+    expect(screen.getByTestId('sum-count').textContent).toContain('2건');
+  });
+  it('opens with the company from the address (?like=)', () => {
+    window.history.replaceState(null, '', '/deals/?like=%EB%8C%80%EC%83%81');
+    render(<DealsBoard records={all} today={T} asOf={T} peers={peers} />);
+    expect(names()).toEqual(['다장비', '가바이오']);
+    window.history.replaceState(null, '', '/');
+  });
+  it('without a company it keeps the normal search', () => {
+    render(<DealsBoard records={all} today={T} asOf={T} peers={peers} />);
+    expect(screen.queryByTestId('like-head')).toBeNull();
+    expect(names()).toEqual(['가바이오', '나테크']);
+  });
+});

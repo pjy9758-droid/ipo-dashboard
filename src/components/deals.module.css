@@ -45,3 +45,9 @@
 }
 
 .wip { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--g700); }
+
+/* 기준 회사로 찾을 때: 머리 설명과 AI가 고른 이유 */
+.likeHead { margin-top: 20px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--g700); line-height: 1.6; }
+.likeHead p + p { margin-top: 2px; }
+.likeHead span { color: var(--g500); margin-right: 6px; }
+.why { display: block; margin-top: 4px; font-size: 12.5px; color: var(--accent); font-weight: 600; white-space: normal; word-break: keep-all; }

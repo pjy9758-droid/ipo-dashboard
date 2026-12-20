@@ -89,7 +89,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </dl>
 
         {brief && <AiBriefBox b={brief} />}
-        {peers && <PeersBox p={peers} recs={similarRecords} />}
+        {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} />}
 
         <div className={s.grid}>
           <section>
@@ -207,7 +207,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
 }
 
 /** 유사기업: 신고서의 비교회사(원문에서 확인된 것만)와 AI가 고른 비슷한 IPO 딜 */
-function PeersBox({ p, recs }: { p: AiPeers; recs: IpoRecord[] }) {
+function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }) {
   const byId = new Map(recs.map(r => [r.id, r]));
   return (
     <section className={s.ai} data-testid="ai-peers">
@@ -223,7 +223,7 @@ function PeersBox({ p, recs }: { p: AiPeers; recs: IpoRecord[] }) {
         <ul className={s.similar}>{p.listed!.map(x => (
           <li key={x.name} data-testid="similar-listed"><b>{x.name}</b><MetaLine className={s.unit} parts={[MARKET_LABEL[x.market], x.industry]} /><span className={s.simWhy}>{x.reason}</span></li>
         ))}</ul></div>}
-      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천)</b>
+      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천)</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
         <ul className={s.similar}>{p.similar.map(x => { const r = byId.get(x.id); return (
           <li key={x.id} data-testid="similar-deal">
             <Link href={`/company/${x.id}/`}>{x.name}</Link>

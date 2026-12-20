@@ -27,6 +27,7 @@ describe('유사기업 on the company page', () => {
     expect(deal.textContent).toContain('+50.0%');
     expect(deal.textContent).toContain('812.3:1');
     expect(box.textContent).toContain('AI 추천');
+    expect(within(box).getByRole('link', { name: '유사 딜에서 비교' }).getAttribute('href')).toMatch(/^\/deals\/?\?like=t$/);
     const lc = within(box).getByTestId('similar-listed');
     expect(lc.textContent).toContain('한텍');
     expect(lc.textContent).toContain('코스닥');
