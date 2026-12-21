@@ -664,3 +664,16 @@ describe('상장 예정 card includes today\'s listing', () => {
     expect(card.textContent).toContain(`${Number(TODAY.slice(5, 7))}.${Number(TODAY.slice(8))} 첫 상장`);
   });
 });
+
+describe('일정 변경 표시', () => {
+  it('marks a company whose schedule moved in the last 7 days, in the list and the week', () => {
+    const r = rec({ id: 'mv', name: '변경사', dates: { registrationFiled: '2026-11-20', subscriptionStart: '2026-12-16', subscriptionEnd: '2026-12-17', listing: '2026-12-24' } });
+    const changes = { mv: [{ id: 'mv', name: '변경사', field: 'subscriptionStart' as const, from: '2026-12-14', to: '2026-12-16', at: '2026-12-14T10:00:00Z' }] };
+    render(<Dashboard records={[...records, r]} meta={okMeta} today={TODAY} changes={changes} />);
+    const row = within(screen.getByTestId('company-list')).getByText('변경사').closest('li')!;
+    const tag = within(row).getByTestId('sched-changed');
+    expect(tag.textContent).toBe('일정 변경');
+    expect(tag.getAttribute('title')).toContain('청약 시작 12.14 → 12.16');
+    expect(within(screen.getByTestId('week')).getAllByTestId('sched-changed').length).toBeGreaterThan(0);
+  });
+});

@@ -1,9 +1,10 @@
+import { recentChanges } from '@/lib/schedule-changes';
 import { Dashboard } from '@/components/Dashboard';
-import { loadMeta, loadNews, loadPolicyNews, loadRecords, loadThemes } from '@/lib/data';
+import { loadMeta, loadNews, loadPolicyNews, loadRecords, loadThemes, loadScheduleChanges } from '@/lib/data';
 import { todayKst } from '@/lib/dates';
 import { rankNews } from '@/lib/news-rank';
 
 export default function Home() {
   const records = loadRecords(), today = todayKst();
-  return <Dashboard records={records} meta={loadMeta()} today={today} news={rankNews(loadNews(), loadPolicyNews(), records, today)} themes={loadThemes()} />;
+  return <Dashboard records={records} meta={loadMeta()} today={today} news={rankNews(loadNews(), loadPolicyNews(), records, today)} themes={loadThemes()} changes={recentChanges(loadScheduleChanges(), today)} />;
 }

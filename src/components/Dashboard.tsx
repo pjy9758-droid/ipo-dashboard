@@ -19,6 +19,7 @@ import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
 const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
+import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import s from './dashboard.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -47,7 +48,7 @@ function writeFilter(f: Filter, today: string) {
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x]);
 
 // ---------- 화면 ----------
-export function Dashboard({ records, meta, today: buildToday, news = [], themes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: RankedNews[]; themes?: Record<string, string[]> }) {
+export function Dashboard({ records, meta, today: buildToday, news = [], themes = {}, changes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: RankedNews[]; themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]> }) {
   const [today, setToday] = useState(buildToday);
   const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: DEFAULT_TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
@@ -118,10 +119,10 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
           </p>
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
-        <WeekSchedule rows={live} today={today} />
+        <WeekSchedule rows={live} today={today} changes={changes} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <HomeWatch rows={live} today={today} />
           <Trend rows={rows} today={today} />
           <div className={s.bottom}>
@@ -257,8 +258,8 @@ function ReturnCell({ r }: { r: IpoRecord }) {
   );
 }
 
-function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, themes }:
-  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]> }) {
+function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
+  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
@@ -346,7 +347,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                 {(() => { const k = mobileKey(r, fs ? (STAGE_TAB[fs] ?? 'now') : tab, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span></div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
-                  {STAGE_LABEL[st]}{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
+                  {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>
                     : when && <small>{when.trim()}</small>}</span>
               </Link>
@@ -442,7 +443,13 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 }
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
-function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
+/** 최근 7일 안에 수집에서 일정이 옮겨진 회사 표시 (마우스를 올리면 무엇이 바뀌었는지) */
+function ChangedTag({ list }: { list?: ScheduleChange[] }) {
+  if (!list?.length) return null;
+  return <em className={s.changed} data-testid="sched-changed" title={`최근 일정 변경: ${list.map(changeText).join(', ')}`}>일정 변경</em>;
+}
+
+function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
   const days = weekSchedule(rows, today);
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
@@ -454,7 +461,7 @@ function WeekSchedule({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link>{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{((xs: string[]) => [xs.slice(0, 2), xs.slice(2)].filter(l => l.length).map((l, k) => <span key={k} className={s.evLine}>{l.map((t, j) => <span key={j}>{t}</span>)}</span>))(eventInfo(byId.get(e.id)!, e.kind))}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{((xs: string[]) => [xs.slice(0, 2), xs.slice(2)].filter(l => l.length).map((l, k) => <span key={k} className={s.evLine}>{l.map((t, j) => <span key={j}>{t}</span>)}</span>))(eventInfo(byId.get(e.id)!, e.kind))}</small>}</li>
               ))}
             </ul>
           </div>

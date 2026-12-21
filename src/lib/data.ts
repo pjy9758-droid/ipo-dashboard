@@ -78,3 +78,9 @@ export function loadThemes(): Record<string, string[]> {
 export function loadDisclosureIndex(): Record<string, { through: string; n: number }> {
   return existsSync(join(process.cwd(), 'data', 'disclosure-index.json')) ? read('disclosure-index.json') : {};
 }
+
+/** 수집 사이에 바뀐 공모·상장 일정 (최근 30일) */
+export function loadScheduleChanges(): import('./schedule-changes').ScheduleChange[] {
+  const f = join(process.cwd(), 'data', 'schedule-changes.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf-8')) : [];
+}

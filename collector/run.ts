@@ -204,6 +204,7 @@ import { fetchDartData, fetchDocument, fetchDartCorpCodes, fetchDartDisclosures 
 import { collectHoldings } from './holdings';
 import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
 import { fetchFscPress } from './sources/fsc';
+import { detectScheduleChanges, mergeScheduleChanges, type ScheduleChange } from '../src/lib/schedule-changes';
 
 export function fileDeps(from: string): CollectDeps {
   const key = process.env.DART_API_KEY;
@@ -234,6 +235,15 @@ export function fileDeps(from: string): CollectDeps {
       if (disclosures) writeFileSync('data/disclosures.json', json(disclosures));
       writeFileSync('data/raw.json', json(raw));
       writeFileSync('data/unmatched.json', json(unmatched));
+      // 일정 변경 기록: 지난 수집과 비교해 가까운 일정이 옮겨진 것을 쌓는다 (홈에 '일정 변경' 표시)
+      try {
+        const old = existsSync('data/ipo.json') ? JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as typeof ipo : [];
+        const log = existsSync('data/schedule-changes.json') ? JSON.parse(readFileSync('data/schedule-changes.json', 'utf-8')) as ScheduleChange[] : [];
+        const now = new Date(), today = todayKst(now);
+        const found = detectScheduleChanges(old, ipo, now.toISOString(), today);
+        writeFileSync('data/schedule-changes.json', json(mergeScheduleChanges(log, found, today)));
+        if (found.length) console.log(`일정 변경 ${found.length}건: ${found.map(c => `${c.name} ${c.field} ${c.from}→${c.to}`).join(', ')}`);
+      } catch (e) { console.warn('schedule changes skipped:', (e as Error).message); }
       writeFileSync('data/ipo.json', json(ipo));
       writeFileSync('data/meta.json', json(meta));   // 마지막에 써서, 중간에 멈추면 갱신 시각이 바뀌지 않는다
     },
