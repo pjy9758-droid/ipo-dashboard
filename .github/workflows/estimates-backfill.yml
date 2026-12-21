@@ -13,7 +13,7 @@ concurrency: { group: estimates-backfill, cancel-in-progress: false }
 jobs:
   wait:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350   # 신고서를 다시 읽는 정기 수집은 4시간 넘게 걸릴 수 있다
     steps:
       - name: Wait for the running collection to finish
         env: { GH_TOKEN: '${{ github.token }}' }
