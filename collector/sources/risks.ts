@@ -1,0 +1,80 @@
+/** 증권신고서 'III. 투자위험요소'에서 위험 제목을 뽑는다 (사업·회사·기타) */
+import type { IpoRecord } from '../../src/lib/types';
+
+export interface RiskHeadings { b: string[]; c: string[]; e: string[] }
+
+/** 신고서 원문(XML)에서 투자위험요소 부분만 줄 단위 글로 (문단·표 칸마다 한 줄) */
+export function riskSectionLines(xml: string): string[] {
+  const start = xml.search(/>\s*III\.\s*투자위험요소\s*</);
+  if (start < 0) return [];
+  const rest = xml.slice(start + 1);
+  const endAt = rest.search(/>\s*IV\.\s*인수인의\s*의견/);
+  const seg = endAt >= 0 ? rest.slice(0, endAt + 1) : rest.slice(0, 1_500_000);
+  return ('>' + seg)
+    .replace(/<\/(P|TR|TD|TH|TABLE|TITLE)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&cr;/g, ' ')
+    .split('\n')
+    .map(l => l.replace(/^>/, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
+const MARKS = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';
+const HEAD = new RegExp(`^[${MARKS}]\\.\\s*(.+)$`);
+const SECTION = /^[123]\.\s*(사업|회사|기타)\s*위험\s*$/;
+const END_WORD = /(위험|사항|가능성|미부여|포함|변경)(?=[\s(]|$)/;
+const MAX_TITLE = 80;
+
+/** 줄 목록에서 위험 제목만: 가·나·다… 로 시작하고 '위험·사항·가능성'으로 끝나는 짧은 제목 (법 조항 나열은 뺌) */
+export function riskHeadings(lines: string[]): RiskHeadings {
+  const out: RiskHeadings = { b: [], c: [], e: [] };
+  const key = { 사업: 'b', 회사: 'c', 기타: 'e' } as const;
+  let sec: keyof RiskHeadings | undefined;
+  for (const line of lines) {
+    const s = line.match(SECTION);
+    if (s) { sec = key[s[1] as keyof typeof key]; continue; }
+    if (!sec) continue;
+    const m = line.match(HEAD);
+    if (!m) continue;
+    const body = m[1];
+    const end = body.match(END_WORD);
+    if (!end || end.index! > MAX_TITLE) continue;
+    let title = body.slice(0, end.index! + end[0].length).trim();
+    const tail = body.slice(end.index! + end[0].length).trim();
+    if (tail.startsWith('(') && tail.indexOf(')') > 0 && tail.indexOf(')') < 40) title += ' ' + tail.slice(0, tail.indexOf(')') + 1);
+    if (/^(제\s?\d|영\s?제|[가-하]목)/.test(title)) continue;
+    if (!out[sec].includes(title)) out[sec].push(title);
+  }
+  return out;
+}
+
+
+/** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */
+export const RISKS_V = 1;
+export type RiskEntry = RiskHeadings | { none: true };
+export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
+
+/**
+ * 상장 회사의 최초 증권신고서에서 위험 제목을 모은다. 최근 상장부터.
+ * seen: 같은 실행에서 이미 받은 문서에서 뽑아 둔 것 (다시 받지 않음, limit에 안 셈)
+ */
+export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined,
+  headingsOf: (rceptNo: string) => Promise<RiskHeadings | null | undefined>, limit: number,
+  seen: Map<string, RiskHeadings | null> = new Map()): Promise<RisksFile> {
+  const byId: Record<string, RiskEntry> = prev.v === RISKS_V ? { ...prev.byId } : {};
+  const newest = (a: IpoRecord, b: IpoRecord) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9');
+  let fetched = 0;
+  for (const r of records.filter(x => x.corpCode && rceptOf(x.corpCode) && !byId[x.id]).sort(newest)) {
+    const no = rceptOf(r.corpCode!)!;
+    let h: RiskHeadings | null | undefined;
+    if (seen.has(no)) h = seen.get(no);
+    else {
+      if (fetched >= limit) continue;
+      fetched++;
+      try { h = await headingsOf(no); } catch (e) { console.warn(`위험요소 ${r.name}: ${(e as Error).message}`); continue; }
+    }
+    if (h === undefined) continue;
+    byId[r.id] = h && h.b.length + h.c.length + h.e.length ? h : { none: true };
+  }
+  return { v: RISKS_V, byId };
+}

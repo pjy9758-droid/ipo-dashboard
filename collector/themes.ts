@@ -4,6 +4,7 @@ import type { IpoRecord } from '../src/lib/types';
 import type { RawData } from './run';
 import { fetchDocument } from './sources/dart';
 import { updateThemes, THEMES_V, type ThemesFile } from './sources/business';
+import { riskHeadings, riskSectionLines, updateRisks, RISKS_V, type RiskHeadings, type RisksFile } from './sources/risks';
 
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 테마 수집 건너뜀'); process.exit(0); }
@@ -13,8 +14,18 @@ const records = (JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData;
 const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));
 const prev: ThemesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: THEMES_V, byId: {} };
-const out = await updateThemes(records, prev, c => first.get(c), n => fetchDocument(n, KEY), Number(process.env.THEMES_LIMIT ?? 220));
+// 같은 문서에서 투자위험요소 제목도 함께 뽑아 둔다 (문서를 두 번 받지 않음)
+const seen = new Map<string, RiskHeadings | null>();
+const docAndRisks = async (n: string) => { const d = await fetchDocument(n, KEY); seen.set(n, d ? riskHeadings(riskSectionLines(d)) : null); return d; };
+const out = await updateThemes(records, prev, c => first.get(c), docAndRisks, Number(process.env.THEMES_LIMIT ?? 220));
 const byId = Object.fromEntries(Object.entries(out.byId).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(file, JSON.stringify({ v: out.v, byId }) + '\n');
 const n = Object.keys(byId).length, before = prev.v === out.v ? Object.keys(prev.byId).length : 0;
 console.log(`테마: ${n}곳 (새로 ${n - before}곳, 사업 내용 없음 ${Object.values(byId).filter(x => 'none' in x).length}곳)`);
+
+const riskFile = 'data/risks.json';
+const prevRisks: RisksFile = existsSync(riskFile) ? JSON.parse(readFileSync(riskFile, 'utf-8')) : { v: RISKS_V, byId: {} };
+const risks = await updateRisks(records, prevRisks, c => first.get(c),
+  async n => { const d = await fetchDocument(n, KEY); return d ? riskHeadings(riskSectionLines(d)) : null; }, Number(process.env.RISKS_LIMIT ?? 30), seen);
+writeFileSync(riskFile, JSON.stringify({ v: risks.v, byId: Object.fromEntries(Object.entries(risks.byId).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
+console.log(`위험요소: ${Object.keys(risks.byId).length}곳 (없음 ${Object.values(risks.byId).filter(x => 'none' in x).length}곳)`);
