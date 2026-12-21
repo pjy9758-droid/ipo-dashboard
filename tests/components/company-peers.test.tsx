@@ -22,7 +22,8 @@ describe('유사기업 on the company page', () => {
     expect(fp.textContent).toBe('SNT에너지, 비에이치아이');
     expect(box.textContent).toContain('PER 16.14배');
     expect(box.textContent).toContain('열교환기 매출 비중 50% 이상');
-    expect(box.textContent).toContain('두산에너빌리티');
+    expect(box.textContent).not.toContain('두산에너빌리티');          // 기준에서 빠진 후보는 보이지 않음
+    expect(box.textContent).not.toContain('빠진 후보');
     const deal = within(box).getByTestId('similar-deal');
     expect(within(deal).getByRole('link', { name: '가열교' }).getAttribute('href')).toMatch(/\/company\/a\/?$/);
     expect(deal.textContent).toContain('같은 열교환기 수주형');
