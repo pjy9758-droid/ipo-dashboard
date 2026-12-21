@@ -125,7 +125,14 @@ describe('기준 회사로 AI 유사 딜 찾기', () => {
     const head = screen.getByTestId('like-head');
     expect(head.textContent).toContain('대상회사와 비슷한');
     expect(head.textContent).toContain('삼성바이오');
-    expect(head.textContent).toContain('셀트리온');
+    // 비슷한 상장사 (AI)는 따로 목록으로: 이름, 시장, 업종, 이유
+    const lst = screen.getByTestId('like-listed');
+    expect(within(lst).getByRole('heading').textContent).toContain('비슷한 상장사');
+    const item = within(lst).getAllByTestId('like-listed-item')[0];
+    expect(item.textContent).toContain('셀트리온');
+    expect(item.textContent).toContain('코스피');
+    expect(item.textContent).toContain('의약품');
+    expect(item.textContent).toContain('같은 바이오 위탁생산');
     expect(screen.getByTestId('sum-count').textContent).toContain('2건');
   });
   it('opens with the company from the address (?like=)', () => {

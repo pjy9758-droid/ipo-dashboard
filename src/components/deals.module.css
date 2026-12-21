@@ -56,3 +56,13 @@
 .clear { position: absolute; right: 0; top: calc(100% + 6px); font: inherit; font-size: 13px; color: var(--g500); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .clear:hover { color: var(--g900); }
 @media (max-width: 640px) { .clear { position: static; margin: 8px 0 0 auto; display: block; } }
+
+/* 기준 회사: AI가 고른 비슷한 상장사 */
+.likeListed { margin-top: 40px; }
+.likeListed h2 { font-size: 20px; font-weight: 700; }
+.likeListed h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.likeListed ul { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--g200); }
+.likeListed li { display: grid; grid-template-columns: 180px 260px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--g100); font-size: 15px; }
+.llMeta { color: var(--g500); font-size: 13px; }
+.llWhy { color: var(--g700); font-size: 14px; }
+@media (max-width: 960px) { .likeListed li { grid-template-columns: 1fr; gap: 2px; } }

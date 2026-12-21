@@ -147,7 +147,6 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
         <div className={d.likeHead} data-testid="like-head">
           <p><b>{byId.get(like)?.name}</b>{gwaWa(byId.get(like)?.name ?? '')} 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
           {anchor.peers.length > 0 && <p><span>신고서 비교회사</span> {anchor.peers.join(', ')}</p>}
-          {(anchor.listed?.length ?? 0) > 0 && <p><span>비슷한 상장사 (AI)</span> {anchor.listed!.map(x => x.name).join(', ')}</p>}
         </div>
       )}
       {rows.length === 0 ? <p className={s.empty}>조건에 맞는 딜 없음</p> : (
@@ -185,6 +184,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
             })}</tbody>
           </table>
         </div>)}
+      {like && anchor && (anchor.listed?.length ?? 0) > 0 && (
+        <section className={d.likeListed} data-testid="like-listed">
+          <h2>비슷한 상장사 <small>AI 추천, 국내 상장사 전체에서 사업이 비슷한 곳 (신고서 비교회사와는 별개)</small></h2>
+          <ul>{anchor.listed!.map(x => (
+            <li key={x.name} data-testid="like-listed-item"><b>{x.name}</b><span className={d.llMeta}>{MARKET_LABEL[x.market]}{x.industry ? `, ${x.industry}` : ''}</span><span className={d.llWhy}>{x.reason}</span></li>
+          ))}</ul>
+        </section>)}
       <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 테마와 사업 요약은 첫 증권신고서의 사업의 개요에서 뽑은 것이고, 회색 글씨는 KIND 업종입니다.</p>
     </main>
   );
