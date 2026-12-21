@@ -339,7 +339,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
             <li key={r.id} data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b title={r.name}>{r.name}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}</span></div>
+                <div className={s.nm}><b title={r.name}>{r.name}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={s.trackInline} data-testid="track-inline">{trackLabel(r)}</span>}</span></div>
                 <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : '증권신고서에서 특례 트랙을 확인하지 못함'}><em>{trackLabel(r) ?? DASH}</em></div>
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
@@ -463,7 +463,7 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
   const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
   const comp = x != null ? `${kind === '상장' ? '일반' : '기관'} ${fmtComp(x)}` : '';
-  return [MARKET_LABEL[r.market], price, comp, leadBrokers(r)[0]].filter(Boolean);
+  return [MARKET_LABEL[r.market], trackLabel(r), price, comp, leadBrokers(r)[0]].filter((t): t is string => !!t);
 }
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];

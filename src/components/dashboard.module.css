@@ -403,3 +403,7 @@
 /* 오늘 날짜는 빨간 글씨만 (줄 없이) */
 .weekTop .day.today, .weekTop .day.today:first-of-type { box-shadow: none; }
 @media (max-width: 960px) { .weekTop .day.today, .weekTop .day.today:first-of-type { padding-left: 0; } }
+
+/* 트랙: 넓은 화면은 트랙 칸에, 휴대폰은 시장·주관사 옆에 */
+.trackInline { display: none; margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--g300, #d1d6db); font-weight: 600; color: var(--g700, #333d4b); white-space: nowrap; }
+@media (max-width: 960px) { .trackInline { display: inline; } }

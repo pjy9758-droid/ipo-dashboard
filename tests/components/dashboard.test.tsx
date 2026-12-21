@@ -827,3 +827,29 @@ describe('휴대폰 머리 문장: 쉼표마다 줄 바꿈', () => {
     expect(h.querySelectorAll('br[data-phone-break]').length).toBe(commas);
   });
 });
+
+describe('휴대폰 홈 목록: 시장·주관사 옆 트랙', () => {
+  it('shows the track next to the market and broker, only on phones', () => {
+    const rs = [rec({ id: 'm1', name: '특례폰', track: 'tech', offer: { underwriters: ['가증권'] } as never, dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
+      rec({ id: 'm2', name: '모름폰', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const t = listRow('특례폰').querySelector('[data-testid="track-inline"]');
+    expect(t!.textContent).toBe('기술특례');
+    expect(listRow('모름폰').querySelector('[data-testid="track-inline"]')).toBeNull();
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css).toMatch(/\.trackInline\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 960px\)[^@]*\.trackInline\s*\{[^}]*display:\s*inline/);
+  });
+});
+
+describe('이번 주 일정: 시장 옆 트랙', () => {
+  it('puts the track right after the market in the week schedule', () => {
+    const rs = [rec({ id: 'w1', name: '주간특례', market: 'KOSDAQ', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: TODAY, demandForecastEnd: TODAY } }),
+      rec({ id: 'w2', name: '주간일반', market: 'KOSDAQ', dates: { registrationFiled: '2026-11-20', demandForecastStart: TODAY, demandForecastEnd: TODAY } })];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const info = (n: string) => [...screen.getByTestId('week').querySelectorAll('li')].find(li => li.textContent!.includes(n))!.querySelector('[data-testid="ev-info"]')!;
+    const parts = [...info('주간특례').querySelectorAll('span')].map(x => x.textContent);
+    expect(parts.slice(0, 2)).toEqual(['코스닥', '기술특례']);
+    expect([...info('주간일반').querySelectorAll('span')].map(x => x.textContent)).not.toContain('기술특례');
+  });
+});
