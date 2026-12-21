@@ -148,7 +148,9 @@ function LastUpdated({ meta }: { meta: Meta }) {
   );
 }
 
-const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled'];
+const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
+/** 단계 줄의 '상장' 칸은 올해 상장한 곳만 (오늘 상장은 하루 동안 '상장 예정') */
+const inFlow = (r: IpoRecord, today: string, st: Stage) => pipelineStage(r, today) === st && (st !== 'listed' || (r.dates.listing ?? '').slice(0, 4) === today.slice(0, 4));
 
 /** 목록 좁히기: 단계 하나(stage), 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { stage?: Stage; tab?: string; pick?: { label: string; ids: string[] } };
@@ -157,12 +159,13 @@ const STAGE_TAB: Partial<Record<Stage, string>> = { pre_review: 'review', approv
 
 function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string; onPick: (st: Stage) => void }) {
   const sub = (st: Stage): string => {
-    const inStage = rows.filter(r => pipelineStage(r, today) === st);
+    const inStage = rows.filter(r => inFlow(r, today, st));
     const first = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d && d >= today).sort()[0];
     switch (st) {
       case 'demand_forecast': { const e = inStage.map(r => r.dates.demandForecastEnd).filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; }
       case 'subscription': { const e = inStage.map(r => r.dates.subscriptionEnd).filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; }
       case 'listing_scheduled': { const d = first(inStage.map(r => r.dates.listing)); return d ? `${fmtMD(d)} 첫 상장` : ''; }
+      case 'listed': { const m = inStage.filter(r => r.dates.listing!.slice(0, 7) === today.slice(0, 7)).length; return `${Number(today.slice(5, 7))}월 ${m}곳`; }
       default: return '';
     }
   };
@@ -171,7 +174,7 @@ function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, numbe
       {FLOW.map(st => (
         <div key={st} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
           <button type="button" data-testid={`stage-${st}`} className={s.stageBtn} onClick={() => onPick(st)} title={`${STAGE_LABEL[st]} 목록 보기`}>
-            <span>{STAGE_LABEL[st]}</span><b>{counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
+            <span>{st === 'listed' ? '올해 상장' : STAGE_LABEL[st]}</span><b>{st === 'listed' ? rows.filter(r => inFlow(r, today, 'listed')).length : counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
           </button>
         </div>
       ))}
@@ -281,7 +284,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
   // 요약 숫자로 연 단계 목록은 그 단계가 일어난 날 최근순 (승인·미승인·철회는 결과일, 상장은 상장일, 그 밖엔 청구일)
   const stageDay = (r: IpoRecord) => r.dates.reviewResult ?? r.dates.listing ?? r.dates.registrationFiled ?? r.dates.preReviewFiled ?? '';
   const focusDay = (r: IpoRecord) => (fs === 'listed' || fs === 'listing_scheduled' ? r.dates.listing ?? '' : fs === 'approved' || fs === 'rejected' || fs === 'withdrawn' ? r.dates.reviewResult ?? '' : stageDay(r));
-  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : fs ? live.filter(r => pipelineStage(r, today) === fs) : rowsOf(t))
+  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : fs ? live.filter(r => inFlow(r, today, fs)) : rowsOf(t))
     .sort(fs ? (a, b) => focusDay(b).localeCompare(focusDay(a)) : (a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
@@ -373,7 +376,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   return (
     <div className={s.trend} data-testid="trend">
       <h3>월별 예비심사 청구·승인</h3>
-      <p>최근 12개월, 선택한 필터 기준, 청구는 달마다 들쭉날쭉하고 연말로 갈수록 줄어드는 경향이 있음</p>
+      <p>최근 12개월</p>
       <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span></p>
       <div className={s.pairs}>
         {months.map((m, i) => (

@@ -689,3 +689,35 @@ describe('상장 당일 장중 수익률 표시', () => {
     expect(ret.textContent).not.toContain('첫날');
   });
 });
+
+describe('단계 줄의 상장 칸', () => {
+  const more = () => [...records,
+    rec({ id: 'L1', name: '올해상장A', dates: { preReviewFiled: '2026-03-01', listing: '2026-12-02' } }),
+    rec({ id: 'L2', name: '올해상장B', dates: { preReviewFiled: '2026-01-01', listing: '2026-06-10' } }),
+    rec({ id: 'L3', name: '작년상장', dates: { preReviewFiled: '2025-01-01', listing: '2025-08-10' } }),
+    rec({ id: 'L4', name: '오늘상장', dates: { preReviewFiled: '2026-05-01', listing: TODAY } })];
+  it('counts this year’s listings (today’s listing stays in 상장 예정), with this month underneath', () => {
+    render(<Dashboard records={more()} meta={okMeta} today={TODAY} />);
+    const card = within(screen.getByTestId('pipeline')).getByTestId('stage-listed');
+    expect(card.textContent).toContain('올해 상장');
+    expect(card.textContent).toContain('2곳');
+    expect(card.textContent).toContain('12월 1곳');
+  });
+  it('clicking it lists only this year’s listings', () => {
+    render(<Dashboard records={more()} meta={okMeta} today={TODAY} />);
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-listed'));
+    const list = screen.getByTestId('company-list');
+    expect(within(list).getByText('올해상장A')).toBeTruthy();
+    expect(within(list).getByText('올해상장B')).toBeTruthy();
+    expect(within(list).queryByText('작년상장')).toBeNull();
+    expect(within(list).queryByText('오늘상장')).toBeNull();
+  });
+});
+
+describe('월별 청구·승인 그래프 설명', () => {
+  it('says only the period, no commentary', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    expect(screen.getByText('최근 12개월')).toBeTruthy();
+    expect(screen.queryByText(/들쭉날쭉|선택한 필터 기준/)).toBeNull();
+  });
+});

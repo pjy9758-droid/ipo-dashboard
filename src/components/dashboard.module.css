@@ -12,9 +12,9 @@
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p { margin-top: 16px; font-size: 17px; color: var(--g600); letter-spacing: -.01em; }
 
-.flow { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.flow { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
 .flow > div { padding: 28px 0 26px; position: relative; }
-.flow > div + div { padding-left: 28px; }
+.flow > div + div { padding-left: 24px; }
 .flow > div + div::before { content: ''; position: absolute; left: 0; top: 30px; width: 12px; height: 12px;
   border-top: 1.5px solid var(--g300); border-right: 1.5px solid var(--g300); transform: rotate(45deg) translate(-4px, 4px); }
 .flow span { font-size: 14px; color: var(--g600); font-weight: 500; }
