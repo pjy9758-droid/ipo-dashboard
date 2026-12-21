@@ -56,3 +56,12 @@ describe('cleanBizSummary', () => {
     expect(cleanBizSummary(undefined)).toBe('');
   });
 });
+
+describe('cleanBizSummary heading prefix', () => {
+  it('drops a leading section heading such as "가. 사업의 내용" or "(1) 사업의 개황"', () => {
+    expect(cleanBizSummary('가. 사업의 내용 당사는 정밀의료 기업입니다.')).toBe('당사는 정밀의료 기업입니다.');
+    expect(cleanBizSummary('(1) 사업의 개황 당사는 항공기 제조 기업입니다.')).toBe('당사는 항공기 제조 기업입니다.');
+    expect(cleanBizSummary('가. 개요 당사는 센서 기업입니다.')).toBe('당사는 센서 기업입니다.');
+    expect(cleanBizSummary('1) 산업의 특성 반도체 산업은 성장합니다.')).toBe('반도체 산업은 성장합니다.');
+  });
+});

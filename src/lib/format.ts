@@ -103,9 +103,11 @@ export function reasonWithoutName(reason: string, name: string): string {
 }
 
 const GLOSSARY = /용어|해설|약어|이해도를\s*제고/;
+/** 문장 앞에 붙은 절 제목: '가. 사업의 내용', '(1) 사업의 개황', '1) 산업의 특성' */
+export const SECTION_HEAD = /^(\(?[0-9가-하]{1,2}[.)]\s*)?(사업의\s*(내용|개요|개황)|사업\s*(개요|개황)|산업의\s*특성|개요|개황)\s*/;
 /** 저장된 한 줄 사업 요약 중 용어 해설·잘린 문장은 보이지 않게 */
 export function cleanBizSummary(s: string | undefined): string {
   const t = (s ?? '').trim();
   if (!t || GLOSSARY.test(t) || !/[다요]\.$/.test(t)) return '';
-  return t;
+  return t.replace(SECTION_HEAD, '');
 }
