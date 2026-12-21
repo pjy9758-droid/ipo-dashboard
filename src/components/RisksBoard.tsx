@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { riskBenchmark, riskCategory, type RiskEntry } from '@/lib/risks';
+import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
 import { THEME_GROUPS } from '@/lib/themes';
 import { FitLine } from './FitLine';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -18,6 +18,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   const useTheme = theme || (anchor ? themes[anchor.id]?.t[0] ?? '' : '');
   const pool = useMemo(() => useTheme ? withRisks.filter(r => themes[r.id]?.t.includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
   const bench = useMemo(() => riskBenchmark(pool, risks), [pool, risks]);
+  const titles = useMemo(() => useTheme ? themeTitles(pool, risks) : [], [useTheme, pool, risks]);
   const anchorCats = useMemo(() => {
     const h = anchor && risks[anchor.id];
     return h && !('none' in h) ? new Set([...h.b, ...h.c].map(riskCategory)) : null;
@@ -60,17 +61,37 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
       {bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>
           <table className={`${s.table} ${k.t}`}>
-            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목</th></tr></thead>
+            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>2025년 이후 상장</small></th></tr></thead>
             <tbody>{bench.rows.map(x => (
               <tr key={x.category} data-testid={`rk-${x.category}`}>
                 <td><b>{x.category}</b></td>
                 <td className={s.r}>{x.count}곳</td>
                 <td><span className={k.bar}><i style={{ width: pct(x.share) }} /></span> {pct(x.share)}</td>
-                <td className={k.ex}>{x.examples.map(e => <span key={e.id + e.title}><Link href={`/company/${e.id}/`}>{e.name}</Link> {e.title}</span>)}</td>
+                <td className={k.ex}>{x.examples.length ? x.examples.map(e => <span key={e.id + e.title}><Link href={`/company/${e.id}/`}>{e.name}</Link> {e.title}</span>) : <i className={k.noEx}>2025년 이후 상장사 예시 없음</i>}</td>
               </tr>))}
             </tbody>
           </table>
         </div>
+      )}
+
+      {useTheme && (
+        <section data-testid="theme-titles">
+          <h2 className={k.h2}>{useTheme} 회사들이 많이 쓴 제목 <small>같은 뜻의 제목을 묶어 2곳 이상이 쓴 것만</small></h2>
+          {titles.length === 0 ? <p className={k.none}>2곳 이상이 같이 쓴 제목이 없습니다.</p> : (
+            <div className={s.scroll}>
+              <table className={`${s.table} ${k.t}`}>
+                <thead><tr><th>제목</th><th className={s.r}>쓴 회사</th><th>회사</th></tr></thead>
+                <tbody>{titles.map(x => (
+                  <tr key={x.title} data-testid="tt-row">
+                    <td className={k.ttl}><b>{x.title}</b><span>{x.category}</span></td>
+                    <td className={s.r}>{x.count}곳</td>
+                    <td className={k.cos}>{x.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}</Link>)}</td>
+                  </tr>))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
       )}
     </main>
   );

@@ -38,22 +38,74 @@ export function riskCategory(title: string): string {
 
 export interface RiskRow { category: string; count: number; share: number; examples: { id: string; name: string; title: string }[] }
 
-/** 회사들이 신고서에 쓴 위험(사업·회사위험)을 유형별로: 쓴 회사 비율 순, 유형마다 예시 제목 */
-export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEntry>, maxExamples = 4): { companies: number; rows: RiskRow[] } {
-  const by = new Map<string, { ids: Set<string>; examples: RiskRow['examples'] }>();
-  let companies = 0;
+/** 같은 제목인지 보는 열쇠: 띄어쓰기·기호와 끝의 "관련/에 따른/로 인한 위험"을 뺌 */
+export function riskKey(title: string): string {
+  return title.replace(/[\s·,.'"()\[\]\-]/g, '')
+    .replace(/(에대한|에따른|에의한|으로인한|로인한|관련|등)?(위험|리스크|불확실성)$/, '')
+    .replace(/(에대한|에따른|에의한|으로인한|로인한|관련)$/, '');
+}
+
+type Entry = { r: IpoRecord; titles: string[] };
+function entries(records: IpoRecord[], risks: Record<string, RiskEntry>): Entry[] {
+  const out: Entry[] = [];
   for (const r of records) {
     const h = risks[r.id];
-    if (!h || 'none' in h) continue;
-    companies++;
-    for (const title of [...h.b, ...h.c]) {
-      const cat = riskCategory(title);
-      const g = by.get(cat) ?? { ids: new Set<string>(), examples: [] };
-      if (!g.ids.has(r.id) && g.examples.length < maxExamples) g.examples.push({ id: r.id, name: r.name, title });
-      g.ids.add(r.id);
-      by.set(cat, g);
+    if (h && !('none' in h)) out.push({ r, titles: [...h.b, ...h.c] });
+  }
+  return out;
+}
+
+/** 회사 수별로 같은 제목을 센다 (한 회사가 두 번 써도 한 번) */
+function keyCounts(es: Entry[]): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const e of es) for (const k of new Set(e.titles.map(riskKey))) m.set(k, (m.get(k) ?? 0) + 1);
+  return m;
+}
+
+/** 회사들이 신고서에 쓴 위험(사업·회사위험)을 유형별로: 쓴 회사 비율 순.
+ *  예시는 since 이후 상장사에서 최근 순으로, 3곳 이상이 똑같이 쓴 공통 문구는 뺀다 */
+export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEntry>, maxExamples = 4, since = '2025-01-01'): { companies: number; rows: RiskRow[] } {
+  const es = entries(records, risks);
+  const common = keyCounts(es);
+  const by = new Map<string, Set<string>>();
+  for (const e of es) for (const t of e.titles) {
+    const cat = riskCategory(t);
+    by.set(cat, (by.get(cat) ?? new Set()).add(e.r.id));
+  }
+  const ex = new Map<string, RiskRow['examples']>();
+  const recent = es.filter(e => (e.r.dates.listing ?? '') >= since)
+    .sort((a, b) => (b.r.dates.listing ?? '').localeCompare(a.r.dates.listing ?? ''));
+  for (const e of recent) {
+    const used = new Set<string>();
+    for (const t of e.titles) {
+      const cat = riskCategory(t);
+      const list = ex.get(cat) ?? [];
+      if (used.has(cat) || list.length >= maxExamples || (common.get(riskKey(t)) ?? 0) >= 3) continue;
+      used.add(cat); list.push({ id: e.r.id, name: e.r.name, title: t }); ex.set(cat, list);
     }
   }
-  const rows = [...by].map(([category, g]) => ({ category, count: g.ids.size, share: companies ? g.ids.size / companies : 0, examples: g.examples }));
+  const companies = es.length;
+  const rows = [...by].map(([category, ids]) => ({ category, count: ids.size, share: companies ? ids.size / companies : 0, examples: ex.get(category) ?? [] }));
   return { companies, rows: rows.sort((a, b) => b.count - a.count || a.category.localeCompare(b.category)) };
+}
+
+export interface TitleRow { title: string; category: string; count: number; companies: { id: string; name: string }[] }
+
+/** 고른 회사들이 쓴 위험 제목을 같은 제목끼리 묶어 쓴 회사 수 순으로 (2곳 이상만) */
+export function themeTitles(records: IpoRecord[], risks: Record<string, RiskEntry>, limit = 20): TitleRow[] {
+  const by = new Map<string, { titles: Map<string, number>; companies: { id: string; name: string }[] }>();
+  for (const e of entries(records, risks)) {
+    const seen = new Set<string>();
+    for (const t of e.titles) {
+      const k = riskKey(t);
+      const g = by.get(k) ?? { titles: new Map<string, number>(), companies: [] as { id: string; name: string }[] };
+      g.titles.set(t, (g.titles.get(t) ?? 0) + 1);
+      if (!seen.has(k)) { seen.add(k); g.companies.push({ id: e.r.id, name: e.r.name }); }
+      by.set(k, g);
+    }
+  }
+  return [...by.values()].filter(g => g.companies.length >= 2).map(g => {
+    const title = [...g.titles].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
+    return { title, category: riskCategory(title), count: g.companies.length, companies: g.companies };
+  }).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title)).slice(0, limit);
 }

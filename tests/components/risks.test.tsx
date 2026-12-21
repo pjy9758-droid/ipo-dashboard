@@ -45,3 +45,29 @@ describe('위험요소 벤치마크', () => {
     expect(screen.getAllByRole('link', { name: '투자위험 비교' })[0].getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
   });
 });
+
+describe('테마 회사들이 많이 쓴 제목', () => {
+  it('after picking a theme, lists titles its companies used, most used first, with company links', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    expect(screen.queryByTestId('theme-titles')).toBeNull();
+    fireEvent.change(screen.getByLabelText('테마'), { target: { value: '로봇' } });
+    const box = screen.getByTestId('theme-titles');
+    expect(box.textContent).toContain('로봇 회사들이 많이 쓴 제목');
+    const row = within(box).getAllByTestId('tt-row')[0];
+    expect(row.textContent).toContain('2곳');
+    expect(row.textContent).toMatch(/환율 변동/);
+    expect(within(row).getByRole('link', { name: '나로봇' }).getAttribute('href')).toMatch(/\/company\/b\/?$/);
+  });
+  it('the example column says it shows recent filings only', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    expect(screen.getByRole('columnheader', { name: /예시 제목/ }).textContent).toContain('2025년 이후 상장');
+  });
+});
+
+describe('예시가 없는 유형', () => {
+  it('says there is no recent example instead of leaving the cell blank', () => {
+    const old = [rec({ id: 'x', name: '옛회사', dates: { listing: '2022-01-01' } })];
+    render(<RisksBoard records={old} risks={{ x: { b: ['환율 변동 위험'], c: [], e: [] } }} themes={{}} asOf="2026-12-21" />);
+    expect(screen.getByTestId('rk-환율').textContent).toContain('2025년 이후 상장사 예시 없음');
+  });
+});

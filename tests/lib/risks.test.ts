@@ -23,7 +23,7 @@ describe('riskCategory', () => {
 });
 
 describe('riskBenchmark', () => {
-  const rs = [rec({ id: 'a', name: '가로봇' }), rec({ id: 'b', name: '나로봇' }), rec({ id: 'c', name: '다바이오' })];
+  const rs = [rec({ id: 'a', name: '가로봇', dates: { listing: '2026-02-01' } }), rec({ id: 'b', name: '나로봇', dates: { listing: '2025-02-01' } }), rec({ id: 'c', name: '다바이오' })];
   const risks = {
     a: { b: ['시장 내 경쟁심화에 따른 위험', '환율 변동에 따른 위험'], c: ['핵심연구인력 유출 관련 위험'], e: ['상장 이후 유통물량 출회 관련 위험'] },
     b: { b: ['산업 내 경쟁 심화에 따른 위험'], c: [], e: [] },
@@ -38,5 +38,57 @@ describe('riskBenchmark', () => {
   });
   it('leaves out the boilerplate 기타위험 section', () => {
     expect(riskBenchmark(rs, risks).rows.some(r => r.examples.some(e => e.title.includes('유통물량')))).toBe(false);
+  });
+});
+
+import { riskKey, themeTitles } from '@/lib/risks';
+
+describe('riskBenchmark 예시는 최근 2년 상장사, 공통 문구 제외', () => {
+  const rs = [
+    rec({ id: 'o', name: '옛회사', dates: { listing: '2023-05-01' } }),
+    rec({ id: 'n1', name: '새회사일', dates: { listing: '2025-03-01' } }),
+    rec({ id: 'n2', name: '새회사이', dates: { listing: '2026-06-01' } }),
+    rec({ id: 'n3', name: '새회사삼', dates: { listing: '2026-09-01' } }),
+  ];
+  const risks = {
+    o: { b: ['고유한 경쟁 심화 위험 옛날'], c: [], e: [] },
+    n1: { b: ['시장 내 경쟁 심화에 따른 위험', '경쟁사 저가 공세로 인한 점유율 하락 위험'], c: [], e: [] },
+    n2: { b: ['시장 내 경쟁심화 관련 위험'], c: [], e: [] },
+    n3: { b: ['시장 내 경쟁 심화 위험'], c: [], e: [] },
+  };
+  it('takes examples only from 2025 and later listings, newest first', () => {
+    const row = riskBenchmark(rs, risks).rows.find(r => r.category === '경쟁 심화')!;
+    expect(row.count).toBe(4);
+    expect(row.examples.some(e => e.name === '옛회사')).toBe(false);
+  });
+  it('drops a title that three or more companies wrote the same way', () => {
+    const row = riskBenchmark(rs, risks).rows.find(r => r.category === '경쟁 심화')!;
+    expect(row.examples.map(e => e.title)).toEqual(['경쟁사 저가 공세로 인한 점유율 하락 위험']);
+  });
+});
+
+describe('riskKey', () => {
+  it('ignores spacing and the 관련/에 따른 위험 ending', () => {
+    expect(riskKey('시장 내 경쟁 심화에 따른 위험')).toBe(riskKey('시장내 경쟁심화 관련 위험'));
+    expect(riskKey('시장 내 경쟁 심화 위험')).toBe(riskKey('시장 내 경쟁심화로 인한 위험'));
+  });
+});
+
+describe('themeTitles (테마 회사들이 쓴 제목, 많이 쓴 순)', () => {
+  const rs = [rec({ id: 'a', name: '가' }), rec({ id: 'b', name: '나' }), rec({ id: 'c', name: '다' })];
+  const risks = {
+    a: { b: ['배터리 수요 둔화 위험', '원재료 가격 변동 위험'], c: [], e: ['유통물량 위험'] },
+    b: { b: ['배터리 수요 둔화에 따른 위험'], c: ['원재료 가격 변동 관련 위험'], e: [] },
+    c: { b: ['배터리 수요 둔화 관련 위험'], c: [], e: [] },
+  };
+  it('groups the same title, counts companies, most used first, without 기타위험', () => {
+    const t = themeTitles(rs, risks);
+    expect(t[0]).toMatchObject({ count: 3, category: '경기·전방산업' });
+    expect(t[0].companies.map(c => c.name)).toEqual(['가', '나', '다']);
+    expect(t[1].count).toBe(2);
+    expect(t.some(x => x.title.includes('유통물량'))).toBe(false);
+  });
+  it('leaves out titles only one company wrote', () => {
+    expect(themeTitles([rs[0]], risks)).toEqual([]);
   });
 });

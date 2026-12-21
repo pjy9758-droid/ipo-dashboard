@@ -158,3 +158,13 @@ describe('긴 회사명 (휴대폰에서 표가 넘치지 않게)', () => {
     expect(screen.getByRole('link', { name: '다비오' }).hasAttribute('data-long')).toBe(false);
   });
 });
+
+describe('미승인·철회 표에는 희망공모가 칸이 없다', () => {
+  it('has no 희망공모가 column', () => {
+    const rs = [rec({ id: 'w1', name: '철회사', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' }, reviewOutcome: 'withdrawn', offer: { priceBandLow: 20000, priceBandHigh: 24000 } })];
+    render(<ListingsBoard records={rs} today="2026-12-21" asOf="2026-12-21" />);
+    fireEvent.click(screen.getByRole('button', { name: '미승인·철회' }));
+    expect(screen.queryByRole('columnheader', { name: '희망공모가' })).toBeNull();
+    expect(document.body.textContent).not.toContain('20,000원~24,000원');
+  });
+});

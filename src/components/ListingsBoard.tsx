@@ -224,7 +224,7 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
         <thead>
           <tr>
             <th className={s.idx} /><th className={s.nameH}>회사</th><th>시장</th><th>업종</th><th>결과</th>
-            <th>청구일</th><th>결과일</th><th className={s.r}>심사 기간</th><th>대표주관</th><th className={s.r}>희망공모가</th>
+            <th>청구일</th><th>결과일</th><th className={s.r}>심사 기간</th><th>대표주관</th>
           </tr>
         </thead>
         <tbody>
@@ -239,7 +239,6 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
               <td>{kind === 'offerWithdrawn' ? DASH : r.dates.reviewResult ?? DASH}</td>
               <td className={s.r}>{days != null && kind !== 'offerWithdrawn' ? `${days}일` : DASH}</td>
               <td>{leadBrokers(r).join(', ') || DASH}</td>
-              <td className={s.r}>{r.offer.priceBandLow && r.offer.priceBandHigh ? `${fmtWon(r.offer.priceBandLow)}~${fmtWon(r.offer.priceBandHigh)}` : DASH}</td>
             </tr>
           ))}
         </tbody>
