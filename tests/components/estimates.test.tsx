@@ -83,3 +83,18 @@ describe('트랙 확인 안내', () => {
     expect(screen.getByTestId('track-note').textContent).toContain('트랙을 확인한 회사만');
   });
 });
+
+describe('추정 실적 표의 트랙 칸', () => {
+  it('shows each company track in its own column, 미확인 when not confirmed', () => {
+    const rs3 = [
+      rec({ id: 'a', name: '아이에스티이', track: 'tech', dates: { listing: '2025-02-12' }, offer: { underwriters: ['KB증권'] } }),
+      rec({ id: 'b', name: '나회사', dates: { listing: '2024-06-01' }, offer: { underwriters: ['KB증권'] } }),
+    ];
+    render(<EstimatesBoard records={rs3} data={data} asOf="2026-12-21" />);
+    const table = screen.getByText('아이에스티이').closest('table')!;
+    expect([...table.querySelectorAll('thead th')].map(t => t.textContent)).toContain('트랙');
+    const cell = (n: string) => screen.getByText(n).closest('tr')!.querySelector('[data-testid="est-track"]')!.textContent;
+    expect(cell('아이에스티이')).toBe('기술특례');
+    expect(cell('나회사')).toBe('미확인');
+  });
+});
