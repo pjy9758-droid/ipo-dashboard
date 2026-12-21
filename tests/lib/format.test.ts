@@ -35,3 +35,13 @@ describe('gwaWa (과/와)', () => {
     expect(gwaWa('LG CNS')).toBe('과(와)');
   });
 });
+
+import { reasonWithoutName } from '@/lib/format';
+describe('reasonWithoutName', () => {
+  it('drops a leading "회사명:" the AI repeated', () => {
+    expect(reasonWithoutName('엔켐: 이차전지 전해액 제조사', '엔켐')).toBe('이차전지 전해액 제조사');
+    expect(reasonWithoutName('엔켐 : 전해액', '엔켐')).toBe('전해액');
+    expect(reasonWithoutName('엔켐은 전해액 회사', '엔켐')).toBe('엔켐은 전해액 회사');
+    expect(reasonWithoutName('전해액 회사', '엔켐')).toBe('전해액 회사');
+  });
+});

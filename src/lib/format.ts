@@ -95,3 +95,9 @@ export function gwaWa(name: string): string {
   if (!(c >= 0xac00 && c <= 0xd7a3)) return '과(와)';
   return (c - 0xac00) % 28 ? '과' : '와';
 }
+
+/** AI 추천 이유 앞에 붙은 "회사명:"을 뗀다 (이름은 바로 앞에 이미 보임) */
+export function reasonWithoutName(reason: string, name: string): string {
+  const t = reason.trimStart();
+  return t.startsWith(name) && /^\s*[:：]/.test(t.slice(name.length)) ? t.slice(name.length).replace(/^\s*[:：]\s*/, '') : reason;
+}

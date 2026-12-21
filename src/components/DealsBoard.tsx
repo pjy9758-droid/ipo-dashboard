@@ -6,7 +6,7 @@ import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER
 import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa } from '@/lib/format';
+import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName } from '@/lib/format';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
@@ -41,7 +41,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
   const byId = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const anchor = like ? peers[like] : undefined;
   // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)
-  const why = useMemo(() => new Map((anchor?.similar ?? []).map(x => [x.id, x.reason])), [anchor]);
+  const why = useMemo(() => new Map((anchor?.similar ?? []).map(x => [x.id, reasonWithoutName(x.reason, x.name)])), [anchor]);
   const rows = useMemo(() => anchor
     ? anchor.similar.flatMap(x => { const r = byId.get(x.id); return r ? [r] : []; })
     : similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
@@ -188,7 +188,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
         <section className={d.likeListed} data-testid="like-listed">
           <h2>비슷한 상장사 <small>AI 추천, 국내 상장사 전체에서 사업이 비슷한 곳 (신고서 비교회사와는 별개)</small></h2>
           <ul>{anchor.listed!.map(x => (
-            <li key={x.name} data-testid="like-listed-item"><b>{x.name}</b><span className={d.llMeta}>{MARKET_LABEL[x.market]}{x.industry ? `, ${x.industry}` : ''}</span><span className={d.llWhy}>{x.reason}</span></li>
+            <li key={x.name} data-testid="like-listed-item"><b>{x.name}</b><span className={d.llMeta}>{MARKET_LABEL[x.market]}{x.industry ? `, ${x.industry}` : ''}</span><span className={d.llWhy}>{reasonWithoutName(x.reason, x.name)}</span></li>
           ))}</ul>
         </section>)}
       <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 테마와 사업 요약은 첫 증권신고서의 사업의 개요에서 뽑은 것이고, 회색 글씨는 KIND 업종입니다.</p>

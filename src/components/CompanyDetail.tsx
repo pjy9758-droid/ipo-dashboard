@@ -8,7 +8,7 @@ import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/l
 import { addMonths, toKstDate } from '@/lib/dates';
 import { longReturn, type LongPrices } from '@/lib/yearly';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 import { MarketTag } from './MarketTag';
@@ -225,7 +225,7 @@ function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }
             {r && <MetaLine className={s.unit} parts={[MARKET_LABEL[r.market], r.dates.listing?.slice(0, 4) && `${r.dates.listing.slice(0, 4)}년 상장`,
               r.results.institutionalCompetition != null && `기관 ${fmtComp(r.results.institutionalCompetition)}`,
               returnOf(r, r.prices.firstDayClose) != null && `첫날 ${fmtSignedPct(returnOf(r, r.prices.firstDayClose))}`]} />}
-            <span className={s.simWhy}>{x.reason}</span>
+            <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span>
           </li>); })}</ul></div>}
     </section>
   );
