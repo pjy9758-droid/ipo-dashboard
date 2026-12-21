@@ -132,3 +132,32 @@ describe('빈칸 많은 줄 접기', () => {
     expect(hiddenName).toContain('더 보기');
   });
 });
+
+describe('정렬 표시와 칸 눌러 정렬', () => {
+  const order = (c: HTMLElement) => [...c.querySelectorAll('tbody tr[data-testid^="row-"]')].map(r => r.getAttribute('data-testid'));
+  it('marks the default sort (25년 승인, descending) on its header', () => {
+    render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    const th = screen.getByRole('columnheader', { name: '25년 승인' });
+    expect(th.getAttribute('aria-sort')).toBe('descending');
+    expect(th.textContent).toContain('▼');
+    expect(screen.getAllByRole('columnheader').filter(h => h.getAttribute('aria-sort') === 'descending')).toHaveLength(1);
+  });
+  it('clicking another header sorts by it, clicking again flips the order', () => {
+    const { container } = render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    fireEvent.click(within(screen.getByRole('columnheader', { name: '26년 청구' })).getByRole('button'));
+    expect(order(container)[0]).toBe('row-유진');   // 26년 청구: 유진 1, 나머지 0
+    expect(screen.getByRole('columnheader', { name: '26년 청구' }).getAttribute('aria-sort')).toBe('descending');
+    expect(screen.getByRole('columnheader', { name: '25년 승인' }).getAttribute('aria-sort')).toBe('none');
+    fireEvent.click(within(screen.getByRole('columnheader', { name: '26년 청구' })).getByRole('button'));
+    expect(screen.getByRole('columnheader', { name: '26년 청구' }).getAttribute('aria-sort')).toBe('ascending');
+    expect(order(container).at(-1)).toBe('row-유진');
+  });
+  it('승인율 and 증권사 headers sort too, and the subtitle names the current sort', () => {
+    render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    expect(screen.getByText(/25년 승인 많은 순/)).toBeTruthy();
+    fireEvent.click(within(screen.getAllByRole('columnheader', { name: /승인율/ })[0]).getByRole('button'));
+    expect(screen.getByText(/25년 승인율 높은 순/)).toBeTruthy();
+    fireEvent.click(within(screen.getByRole('columnheader', { name: /증권사/ })).getByRole('button'));
+    expect(screen.getByText(/증권사 가나다 순/)).toBeTruthy();
+  });
+});
