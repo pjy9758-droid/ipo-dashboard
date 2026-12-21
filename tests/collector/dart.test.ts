@@ -285,3 +285,11 @@ describe('termsDocument (밴드·밸류를 읽을 문서)', () => {
     expect(termsDocument(g)!.rceptNo).toBe('20261008000649');
   });
 });
+
+describe('확약 표가 국내·외국으로 나뉘고 외국 표에 줄 이름이 없을 때', () => {
+  it('reads the 외국 기관 + 합계 table by the 국내 table’s row order (바로팜 2026)', () => {
+    const xml = readFileSync('tests/fixtures/dart/lockup-split-20261030000396.xml', 'utf8');
+    // 15일 확약: 국내 5,000 + 외국 66,000 = 합계 71,000 / 전체 203,394,000
+    expect(parseDartDemandResult(xml).lockupRatio).toBeCloseTo(71_000 / 203_394_000, 9);
+  });
+});

@@ -122,9 +122,22 @@ export function parseDartDemandResult(xml: string): DemandResult {
   };
   const label = (r: string[]) => (r[0] ?? '').replace(/\s/g, '');
   const lockTables: string[][][] = [];
-  for (const t of tables) {
+  let lastLock = -1;   // 바로 앞 표가 확약 표였는지
+  const isLockLabel = (l: string) => l.endsWith('확약') || l === '합계';
+  for (const [ti, t] of tables.entries()) {
     const before = precedingText(t);
-    const rows = $(t).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td)));
+    let rows = $(t).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td)));
+    // 확약 표 바로 뒤에 붙는 '외국 기관 + 합계' 표는 줄 이름 칸이 없다: 앞 표의 줄 이름을 차례대로 붙인다
+    if (lastLock >= 0 && lastLock === ti - 1 && !rows.some(r => isLockLabel(label(r)))) {
+      const names = lockTables.at(-1)!.map(label).filter(isLockLabel);
+      const data = rows.filter(r => r.length > 1 && r.every(c => /^[-\d,.\s]*$/.test(c)) && r.some(c => /\d/.test(c) || c.trim() === '-'));
+      const head = rows.slice(0, rows.indexOf(data[0]));
+      if (data.length && data.length === names.length && head.some(r => r.some(c => c.replace(/\s/g, '') === '합계'))) {
+        rows = [...head.map(r => ['', ...r]), ...data.map((r, i) => [names[i], ...r])];
+        lockTables.push(rows); lastLock = ti;
+        continue;
+      }
+    }
     if (before.includes('수요예측참여내역')) {
       const comp = rows.find(r => /^경쟁률(\*?\d|주\d\)|\(\d\))?$/.test(r[0]?.replace(/\s/g, '') ?? ''));  // 각주 표시가 붙기도 한다: 경쟁률*2, 경쟁률주2)
       const nums = comp?.slice(1).map(parseNumber).filter((n): n is number => n !== undefined);
@@ -145,7 +158,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
       const pct = col >= 0 ? parseNumber(rows.find(r => label(r) === '총건수대비율')?.[col]) : undefined;
       if (pct !== undefined) out.lockupRatio = pct / 100;
     }
-    if (before.includes('의무보유확약기간별') && rows.some(r => label(r) === '합계')) lockTables.push(rows);
+    if (before.includes('의무보유확약기간별') && rows.some(r => label(r) === '합계')) { lockTables.push(rows); lastLock = ti; }
     // 신청가격 분포: 각 줄의 마지막 두 칸이 합계 건수·수량. 정정 문서면 마지막 표가 남는다
     if (before.includes('신청가격분포')) {
       const bids: BidMix = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
@@ -282,7 +295,7 @@ const valGap = (v?: import('../../src/lib/types').Valuation) => !v || v.multiple
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
-const DETAIL_V = 14;   // 14: 일정 연기(정정 전 일정·밴드), 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
+const DETAIL_V = 15;   // 15: 확약 표 뒤 줄 이름 없는 외국 기관 표, 14: 일정 연기(정정 전 일정·밴드), 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
 const compact = (d: string) => d.replace(/-/g, '');
 
 /** 발행공시(C) 목록. 회사 지정 없이는 3개월 단위로만 조회되므로 90일씩 나눈다 */
