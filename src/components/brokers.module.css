@@ -112,3 +112,6 @@ tr.home .rate.now b { color: var(--accent); }
 }
 
 .pickWord { font-size: 15px; color: var(--g600); margin: 0 6px; }
+/* 정렬 화살표가 자리를 차지하면 머리 글자가 숫자보다 왼쪽으로 밀린다: 화살표는 글자 밖 오른쪽에 띄운다 */
+.sortBtn { position: relative; }
+.arrow { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 2px; min-width: 0; }

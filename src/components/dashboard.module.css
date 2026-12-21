@@ -397,3 +397,9 @@
 .evKind[data-kind='수요예측'] { color: #2f5bd3; background: #e8eefb; }
 .weekTop .evInfo { flex-direction: row; flex-wrap: wrap; gap: 2px 6px; padding-left: 0; margin-top: 4px; font-size: 12px; color: var(--g600); }
 .weekTop .evInfo span:first-child { font-weight: 600; color: var(--g700); }
+/* 휴대폰 머리 문장은 쉼표마다 줄을 나눈다 (PC에선 한 줄) */
+.brPhone { display: none; }
+@media (max-width: 640px) { .brPhone { display: inline; } }
+/* 오늘 날짜는 빨간 글씨만 (줄 없이) */
+.weekTop .day.today, .weekTop .day.today:first-of-type { box-shadow: none; }
+@media (max-width: 960px) { .weekTop .day.today, .weekTop .day.today:first-of-type { padding-left: 0; } }

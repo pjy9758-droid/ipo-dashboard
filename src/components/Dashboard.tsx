@@ -78,7 +78,14 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   // 숫자를 누르면 아래 목록을 그 단계(또는 탭)로 바꾸고 목록으로 내려간다
   const [focus, setFocus] = useState<Focus | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const open = (f: Focus) => { setFocus(f); listRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }); };
+  // 목록으로 내려갈 때 위에 붙은 메뉴(휴대폰은 두 줄) 아래로 제목이 오게, 메뉴 높이를 재서 그만큼 띄운다
+  const open = (f: Focus) => {
+    setFocus(f);
+    const el = listRef.current; if (!el) return;
+    const navBottom = Math.max(0, ...[...document.querySelectorAll('nav')].map(n => n.getBoundingClientRect().bottom).filter(b => b < window.innerHeight / 2));
+    const top = el.getBoundingClientRect().top + window.scrollY - navBottom - 16;
+    if (typeof window.scrollTo === 'function') window.scrollTo({ top, behavior: 'smooth' });
+  };
 
   const rows = useMemo(() => applyFilter(records, filter), [records, filter]);
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
@@ -106,8 +113,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <LastUpdated meta={meta} />
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
-            const click = p.ids ? () => open({ pick: { label: `${p.text.replace(/^\d+곳 /, '')} ${p.ids!.length}곳`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
-            return <span key={i}>{click ? <button type="button" className={s.headLink} onClick={click}>{inner}</button> : inner}{p.after}</span>;
+            const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
+            return <span key={i}>{click ? <button type="button" className={s.headLink} onClick={click}>{inner}</button> : inner}{p.after}{p.after?.endsWith(',') && <br className={s.brPhone} data-phone-break="" />}</span>;
           })}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">

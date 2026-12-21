@@ -22,3 +22,4 @@
 .h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
 .h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 @media (max-width: 600px) { .sum > div { padding: 10px 8px; } .sum b { font-size: 18px; } }
+.t th { white-space: nowrap; }   /* 머리 칸 이름은 한 줄로 (쓴 회사) */

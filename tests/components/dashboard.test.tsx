@@ -810,5 +810,20 @@ describe('머리 문장의 숫자를 누르면 그 회사들', () => {
     const names = screen.getAllByTestId('company-row').map(r => r.textContent!);
     expect(names.length).toBe(1);
     expect(names[0]).toContain('오늘상장사');
+    // 목록 제목은 '오늘 상장 1곳' (숫자가 두 번 붙지 않게)
+    expect(screen.getByText('오늘 상장 1곳')).toBeTruthy();
+    expect(document.body.textContent).not.toMatch(/1곳 1곳/);
+  });
+});
+
+describe('휴대폰 머리 문장: 쉼표마다 줄 바꿈', () => {
+  it('puts a phone-only line break after each comma of the headline', () => {
+    const rs = [rec({ id: 'L0', name: '오늘상장사', market: 'KOSDAQ', listingType: 'general', dates: { listing: TODAY }, offer: { underwriters: [], finalPrice: 10000 } }),
+      rec({ id: 'L1', name: '목요상장사', market: 'KOSDAQ', listingType: 'general', dates: { listing: '2026-12-17' }, offer: { underwriters: [], finalPrice: 10000 } }), ...records];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const h = document.querySelector('[data-fit="line"]')!;
+    const commas = (h.textContent!.match(/,/g) ?? []).length;
+    expect(commas).toBeGreaterThan(0);
+    expect(h.querySelectorAll('br[data-phone-break]').length).toBe(commas);
   });
 });

@@ -168,10 +168,11 @@ describe('통계 기간 탭과 범례 간격', () => {
 });
 
 describe('home week: today is marked inside its own box', () => {
-  it('uses a red top line and red date, with no background and no shift', () => {
+  it('marks today with a red date only: no line, no background, no shift', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    const last = css.slice(css.lastIndexOf('/* 오늘 날짜는 빨간 글씨만'));
+    expect(last).toMatch(/\.weekTop \.day\.today[^{]*\{[^}]*box-shadow:\s*none/);
     const tail = css.slice(css.lastIndexOf('/* 오늘 칸:'));
-    expect(tail).toMatch(/\.weekTop \.day\.today[^{]*\{[^}]*background:\s*none[^}]*box-shadow:\s*inset 0 2px 0 var\(--accent\)[^}]*margin:\s*0/);
     expect(tail).toMatch(/\.weekTop \.today \.d,\s*\.weekTop \.today \.d small\s*\{[^}]*color:\s*var\(--accent\)/);
     expect(tail).not.toMatch(/accent-weak/);
   });
@@ -277,5 +278,28 @@ describe('통계 머리글은 짧게', () => {
     expect(tail).toMatch(/\.head\s*\{[^}]*display:\s*flex/);
     expect(tail).toMatch(/\.head h1\s*\{[^}]*font-size:\s*2[0-8]px/);
     expect(tail).toMatch(/\.wrap\s*\{[^}]*padding-top:\s*(2\d|3[0-2])px/);
+  });
+});
+
+describe('투자위험 표 머리 칸', () => {
+  it('header cells stay on one line', () => {
+    expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/\.t th\s*\{[^}]*white-space:\s*nowrap/);
+  });
+});
+
+describe('휴대폰 딜 목록 칸 폭', () => {
+  it('fixes the company column width on phones so it does not take the spare room', () => {
+    const css = readFileSync('src/components/deals.module.css', 'utf8');
+    const tail = css.slice(css.lastIndexOf('/* 휴대폰 딜 목록'));
+    expect(tail).toMatch(/table-layout:\s*fixed/);
+    expect(tail).toMatch(/td:nth-child\(1\)\s*\{[^}]*width:\s*3\d%/);
+  });
+});
+
+describe('주관사 표 머리 글자와 숫자 정렬', () => {
+  it('the sort arrow floats outside the label so header text lines up with the numbers', () => {
+    const css = readFileSync('src/components/brokers.module.css', 'utf8');
+    const tail = css.slice(css.lastIndexOf('/* 정렬 화살표'));
+    expect(tail).toMatch(/\.arrow\s*\{[^}]*position:\s*absolute/);
   });
 });
