@@ -91,3 +91,15 @@ describe('브라우저 기록과 봇 확인', () => {
     await waitFor(() => expect(screen.getByTestId('bot-check').getAttribute('data-sitekey')).toBe('site-key-1'));
   });
 });
+
+describe('봇 확인은 필요할 때만 보인다', () => {
+  it('renders Turnstile with interaction-only appearance', async () => {
+    const render1 = vi.fn(() => 'w1');
+    vi.stubGlobal('turnstile', { render: render1, reset: vi.fn() });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).endsWith('/chat-endpoint.json')
+      ? new Response(JSON.stringify({ url: 'https://chat.example', turnstile: 'site-key-1' })) : new Response('{}')));
+    render(<AskBoard filings={837} />);
+    await waitFor(() => expect(render1).toHaveBeenCalled());
+    expect((render1.mock.calls[0] as unknown as [HTMLElement, Record<string, unknown>])[1]).toMatchObject({ sitekey: 'site-key-1', appearance: 'interaction-only' });
+  });
+});

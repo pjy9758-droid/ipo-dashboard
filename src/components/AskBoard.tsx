@@ -41,7 +41,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
   useEffect(() => {
     if (!siteKey || !box.current) return;
     const el = box.current;
-    const draw = () => { if (window.turnstile && widget.current === undefined) widget.current = window.turnstile.render(el, { sitekey: siteKey, callback: setToken, 'expired-callback': () => setToken('') }); };
+    const draw = () => { if (window.turnstile && widget.current === undefined) widget.current = window.turnstile.render(el, { sitekey: siteKey, appearance: 'interaction-only', callback: setToken, 'expired-callback': () => setToken('') }); };
     if (window.turnstile) { draw(); return; }
     const sc = document.createElement('script');
     sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.onload = draw;
@@ -72,10 +72,10 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
       {endpoint === null ? <p className={k.wait}>준비 중입니다. 곧 열립니다.</p> : (
         <form className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>
           <textarea aria-label="질문" className={k.box} rows={3} maxLength={500} placeholder="질문을 입력하세요" value={q} onChange={e => setQ(e.target.value)} />
-          {siteKey && <div ref={box} data-testid="bot-check" data-sitekey={siteKey} className={k.bot} />}
           <button type="submit" className={k.go} disabled={busy || (!!siteKey && !token)}>{busy ? '찾는 중' : '묻기'}</button>
         </form>
       )}
+      {siteKey && <div ref={box} data-testid="bot-check" data-sitekey={siteKey} className={k.bot} />}
       {endpoint !== null && !res.answer && !busy && (
         <div className={k.examples} role="group" aria-labelledby="ask-ex-label">
           <span id="ask-ex-label" className={k.exLabel}>예시 질문</span>
