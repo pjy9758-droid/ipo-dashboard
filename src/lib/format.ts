@@ -123,3 +123,22 @@ export function stripLeadHeading(text: string): string {
     t = t.replace(/^\(?([0-9]{1,2}|[가나다라마바사아자차카타파하])[.)]\s*[가-힣 ]{0,16}?(현황|개황|특성|개요|소개|영역|분야|내용)\s*/, '');
   return t.replace(MARK, '');
 }
+
+/**
+ * 딜 목록 한 줄 사업 요약: 깨끗한 요약 → 회사명·당사로 시작하는데 중간에 잘린 문장은 …를 붙여 살림
+ * → 용어 해설·산업 설명이면 KIND 주요 제품 → 그것도 없으면 빈 값
+ */
+export function bizLine(name: string, summary: string | undefined, mainProducts?: string): string {
+  const clean = cleanBizSummary(summary);
+  if (clean) return clean;
+  const raw = (summary ?? '').replace(/\s+/g, ' ').trim();
+  if (raw && !/용어|해설|약어|이해도를\s*제고/.test(raw)) {
+    const bare = name.replace(/^\(주\)|^㈜|\(주\)$/g, '');
+    const at = raw.search(new RegExp(`(㈜|\\(주\\))?${bare.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}|당사|동사`));
+    if (at >= 0 && at <= 20) {
+      const s = raw.slice(at).replace(/[\s,·]+$/, '');
+      return s.length > 90 ? `${s.slice(0, 90).replace(/\s+\S*$/, '')}…` : `${s}…`;
+    }
+  }
+  return mainProducts ? `주요 제품: ${mainProducts}` : '';
+}

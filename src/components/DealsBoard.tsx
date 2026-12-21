@@ -6,7 +6,7 @@ import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER
 import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName, cleanBizSummary } from '@/lib/format';
+import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName, bizLine } from '@/lib/format';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
@@ -169,8 +169,8 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                   <td className={d.biz} data-testid="deal-biz">
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}
                     {themes[r.id]?.b && <small className={d.basis} data-testid="theme-basis">테마 근거: {themes[r.id].b}</small>}
-                    {cleanBizSummary(themes[r.id]?.s) && <span className={d.sum}>{cleanBizSummary(themes[r.id]?.s)}</span>}
-                    <small className={d.kind}>{r.financials?.industry ?? r.profile?.mainProducts ?? (themes[r.id] ? '' : DASH)}</small>
+                    {(() => { const b = bizLine(r.name, themes[r.id]?.s, r.profile?.mainProducts); return b ? <span className={d.sum} data-testid="deal-sum">{b}</span> : null; })()}
+                    <small className={d.kind}>{r.financials?.industry ?? (bizLine(r.name, themes[r.id]?.s, r.profile?.mainProducts) || themes[r.id] ? '' : DASH)}</small>
                     {why.get(r.id) && <span className={d.why} data-testid="deal-why">{why.get(r.id)}</span>}
                   </td>
                   <td className={s.r}>{eok(r.offer.amountKrw)}</td>

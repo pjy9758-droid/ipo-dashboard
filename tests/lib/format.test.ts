@@ -76,3 +76,20 @@ describe('cleanBizSummary: any leading heading', () => {
     expect(cleanBizSummary('(주)뉴엔에이아이는 AI 분석 전문기업입니다.')).toBe('(주)뉴엔에이아이는 AI 분석 전문기업입니다.');
   });
 });
+
+import { bizLine } from '@/lib/format';
+describe('bizLine (딜 목록 한 줄 사업 요약은 항상 보이게)', () => {
+  it('keeps a clean summary as is', () => {
+    expect(bizLine('유니', '당사는 협동로봇을 만듭니다.', '로봇')).toBe('당사는 협동로봇을 만듭니다.');
+  });
+  it('rescues a sentence cut off mid-way when it starts with the company or 당사', () => {
+    expect(bizLine('유바이오로직스', '㈜유바이오로직스는 2010년 3월에 설립되었으며, 서울시 서초구에 본점을 두고 있고, 생물학적 제제를 개발')).toBe('㈜유바이오로직스는 2010년 3월에 설립되었으며, 서울시 서초구에 본점을 두고 있고, 생물학적 제제를 개발…');
+  });
+  it('falls back to the main products when the summary is a glossary or an industry essay', () => {
+    expect(bizLine('에스퓨얼셀', '[표1] 주요 용어 설명 용 어 설 명 가습기 Humidifier', '수소 연료전지')).toBe('주요 제품: 수소 연료전지');
+    expect(bizLine('클리오', '가. 업계의 현황 (1) 산업의 특성 (가) 화장품의 정의 화장품이란', undefined)).toBe('');
+  });
+  it('uses the main products when there is no summary at all', () => {
+    expect(bizLine('유캐스트', undefined, 'LTE 및 5G 통신장비')).toBe('주요 제품: LTE 및 5G 통신장비');
+  });
+});
