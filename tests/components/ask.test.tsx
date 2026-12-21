@@ -1,0 +1,46 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { AskBoard } from '@/components/AskBoard';
+import { SiteNav } from '@/components/SiteNav';
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+function stubFetch(answer: unknown, status = 200) {
+  const f = vi.fn(async (url: string) => {
+    if (String(url).endsWith('/chat-endpoint.json')) return new Response(JSON.stringify({ url: 'https://chat.example' }));
+    return new Response(JSON.stringify(answer), { status });
+  });
+  vi.stubGlobal('fetch', f);
+  return f;
+}
+
+describe('신고서 Q&A', () => {
+  it('sends the question to the chat server and shows the answer with source links and visits left', async () => {
+    const f = stubFetch({ answer: '로봇 딜은 2곳입니다.\n근거: 가로봇', sources: [{ id: 'a', name: '가로봇' }], left: 4 });
+    render(<AskBoard />);
+    fireEvent.change(screen.getByLabelText('질문'), { target: { value: '로봇 IPO 몇 곳?' } });
+    fireEvent.click(screen.getByRole('button', { name: '묻기' }));
+    await waitFor(() => expect(screen.getByTestId('ask-answer').textContent).toContain('로봇 딜은 2곳입니다.'));
+    expect(f).toHaveBeenCalledWith('https://chat.example', expect.objectContaining({ method: 'POST' }));
+    expect(screen.getByRole('link', { name: '가로봇' }).getAttribute('href')).toMatch(/\/company\/a\/?$/);
+    expect(screen.getByTestId('ask-left').textContent).toContain('4');
+  });
+  it('shows the limit message from the server', async () => {
+    stubFetch({ error: '질문은 하루 5번까지입니다.' }, 429);
+    render(<AskBoard />);
+    fireEvent.change(screen.getByLabelText('질문'), { target: { value: '아무 질문' } });
+    fireEvent.click(screen.getByRole('button', { name: '묻기' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('하루 5번'));
+  });
+  it('says it is AI, uses public data only and is not investment advice', () => {
+    stubFetch({});
+    render(<AskBoard />);
+    expect(screen.getByTestId('ask-note').textContent).toMatch(/AI/);
+    expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
+  });
+  it('the 유사 딜 menu has a 신고서 Q&A tab', () => {
+    render(<SiteNav current="ask" />);
+    expect(screen.getByRole('link', { name: '신고서 Q&A' }).getAttribute('href')).toMatch(/^\/deals\/ask\/?$/);
+  });
+});

@@ -1,0 +1,13 @@
+# 신고서 Q&A Worker. KV 이름공간 id는 배포 워크플로가 만들거나 찾아서 채운다 (KV_ID 자리)
+name = "ipoipoipo-chat"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+DATA_URL = "https://ipoipoipo.com/chat-data.json"
+ALLOW_ORIGIN = "https://ipoipoipo.com,https://www.ipoipoipo.com,https://pjy9758-droid.github.io"
+
+[[kv_namespaces]]
+binding = "CHAT_KV"
+id = "KV_ID"

@@ -1,0 +1,62 @@
+/** 신고서 Q&A Worker의 순수 로직: 데이터 찾기, 사용 횟수·비용 제한 (테스트 가능하게 SDK·Cloudflare와 분리) */
+import type { ChatCompany } from '../../src/lib/chat-data';
+
+export interface Kv { get(key: string): Promise<string | null>; put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void> }
+
+export interface Limits { perIp: number; perDay: number; monthCapUsd: number }
+export const DEFAULT_LIMITS: Limits = { perIp: 5, perDay: 80, monthCapUsd: 20 };
+
+/** 한국 시간 기준 날짜·달 */
+export function kstStamp(now: Date): { day: string; month: string } {
+  const k = new Date(now.getTime() + 9 * 3600_000).toISOString();
+  return { day: k.slice(0, 10), month: k.slice(0, 7) };
+}
+
+/** 질문 하나를 받아도 되는지 보고, 되면 횟수를 센다 */
+export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEFAULT_LIMITS): Promise<{ ok: true; left: number } | { ok: false; reason: string }> {
+  const { day, month } = kstStamp(now);
+  const spent = Number(await kv.get(`cost:${month}`) ?? 0) / 1e6;
+  if (spent >= lim.monthCapUsd) return { ok: false, reason: '이번 달 사용 한도에 닿아 다음 달 1일에 다시 열립니다.' };
+  const total = Number(await kv.get(`day:${day}`) ?? 0);
+  if (total >= lim.perDay) return { ok: false, reason: '오늘 전체 질문 수가 다 찼습니다. 내일 다시 이용해 주세요.' };
+  const mine = Number(await kv.get(`ip:${day}:${ip}`) ?? 0);
+  if (mine >= lim.perIp) return { ok: false, reason: `질문은 하루 ${lim.perIp}번까지입니다. 내일 다시 이용해 주세요.` };
+  await kv.put(`day:${day}`, String(total + 1), { expirationTtl: 3 * 86400 });
+  await kv.put(`ip:${day}:${ip}`, String(mine + 1), { expirationTtl: 2 * 86400 });
+  return { ok: true, left: lim.perIp - mine - 1 };
+}
+
+/** 쓴 비용을 이달 합계에 더한다 (백만분의 1달러 단위) */
+export async function addCost(kv: Kv, now: Date, usd: number): Promise<void> {
+  const { month } = kstStamp(now);
+  const prev = Number(await kv.get(`cost:${month}`) ?? 0);
+  await kv.put(`cost:${month}`, String(Math.round(prev + usd * 1e6)), { expirationTtl: 62 * 86400 });
+}
+
+/** Claude Opus 5.5 요금 (백만 토큰당 입력 $4, 출력 $20, 캐시 쓰기 $5, 캐시 읽기 $0.20) */
+export function costUsd(u: { input_tokens: number; output_tokens: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }): number {
+  return (u.input_tokens * 4 + u.output_tokens * 20 + (u.cache_read_input_tokens ?? 0) * 0.2 + (u.cache_creation_input_tokens ?? 0) * 5) / 1e6;
+}
+
+export interface SearchArgs { query?: string; theme?: string; from_year?: number; to_year?: number; market?: string; broker?: string; limit?: number }
+
+const yearOf = (c: ChatCompany) => Number((c.dt.listing ?? c.dt.filed ?? c.dt.pre ?? '0').slice(0, 4));
+
+/** 조건에 맞는 딜 목록 (위험요소·추정치처럼 긴 칸은 빼고 요약만) */
+export function searchDeals(data: ChatCompany[], a: SearchArgs) {
+  const q = a.query?.trim().toLowerCase();
+  const hits = data.filter(c =>
+    (!q || [c.n, c.biz, c.ind, ...c.th].some(x => x?.toLowerCase().includes(q))) &&
+    (!a.theme || c.th.some(t => t.includes(a.theme!))) &&
+    (!a.from_year || yearOf(c) >= a.from_year) && (!a.to_year || yearOf(c) <= a.to_year) &&
+    (!a.market || c.m.toLowerCase().includes(a.market.toLowerCase().replace('코스닥', 'kosdaq').replace('코스피', 'kospi'))) &&
+    (!a.broker || c.lead.some(b => b.includes(a.broker!))));
+  const sorted = hits.sort((x, y) => (y.dt.listing ?? y.dt.filed ?? '').localeCompare(x.dt.listing ?? x.dt.filed ?? ''));
+  return { total: hits.length, deals: sorted.slice(0, Math.min(a.limit ?? 30, 40)).map(({ risk: _r, est: _e, ...rest }) => rest) };
+}
+
+/** 회사 한 곳의 전부 (이름이나 id로) */
+export function companyDetail(data: ChatCompany[], nameOrId: string): ChatCompany | { error: string } {
+  const k = nameOrId.trim();
+  return data.find(c => c.id === k) ?? data.find(c => c.n === k) ?? data.find(c => c.n.includes(k)) ?? { error: `'${k}' 회사를 찾지 못했습니다.` };
+}

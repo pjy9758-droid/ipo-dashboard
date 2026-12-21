@@ -1,0 +1,51 @@
+name: chat-worker
+# 신고서 Q&A Worker 배포 (클라우드플레어). 키는 GitHub 비밀값에서 Worker 비밀값으로만 옮기고 출력하지 않는다.
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/chat-worker.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: chat-worker, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CF_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        run: |
+          [ -n "$CF_TOKEN" ] || { echo "CF_WORKERS_TOKEN 비밀값이 없어 배포를 건너뜁니다"; echo "SKIP=1" >> $GITHUB_ENV; }
+          [ -n "$CF_ACCOUNT" ] || { echo "CF_ACCOUNT_ID 비밀값이 없습니다"; echo "SKIP=1" >> $GITHUB_ENV; }
+      - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
+        with: { node-version: 22, cache: npm }
+      - if: env.SKIP != '1'
+        run: npm ci
+      - name: KV namespace (find or create)
+        if: env.SKIP != '1'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/storage/kv/namespaces"
+          ID=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$API?per_page=100" | jq -r '.result[]? | select(.title=="ipoipoipo-chat") | .id' | head -1)
+          if [ -z "$ID" ]; then ID=$(curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "content-type: application/json" -d '{"title":"ipoipoipo-chat"}' "$API" | jq -r '.result.id'); fi
+          [ -n "$ID" ] && [ "$ID" != "null" ] || { echo "KV 이름공간을 만들지 못했습니다 (토큰 권한 확인: Workers KV 저장소 편집)"; exit 1; }
+          sed -i "s/KV_ID/$ID/" worker/wrangler.toml
+      - name: Deploy
+        if: env.SKIP != '1'
+        working-directory: worker
+        env: { CLOUDFLARE_API_TOKEN: '${{ secrets.CF_WORKERS_TOKEN }}', CLOUDFLARE_ACCOUNT_ID: '${{ secrets.CF_ACCOUNT_ID }}' }
+        run: |
+          npx --yes wrangler@4 deploy
+          printf '%s' "${{ secrets.ANTHROPIC_API_KEY }}" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY
+      - name: Publish the endpoint for the site
+        if: env.SKIP != '1'
+        run: |
+          SUB=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | jq -r '.result.subdomain')
+          [ -n "$SUB" ] && [ "$SUB" != "null" ] || { echo "workers.dev 하위 도메인이 없습니다. 클라우드플레어 Workers 화면에서 한 번 켜 주세요"; exit 1; }
+          echo "{\"url\":\"https://ipoipoipo-chat.$SUB.workers.dev\"}" > public/chat-endpoint.json
+          git config user.name "chat-bot"; git config user.email "chat-bot@users.noreply.github.com"
+          git add public/chat-endpoint.json
+          git diff --cached --quiet || { git commit -qm "chat: publish Q&A endpoint"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
