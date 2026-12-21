@@ -115,7 +115,7 @@ export function riskDetails(lines: string[]): RiskDetail {
 }
 
 /** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */
-export const RISKS_V = 3;   // 2: 옛 신고서의 Ⅲ. 투자위험요소 3: 제목 없는 옛 신고서는 첫 문장과 본문 특례 문구
+export const RISKS_V = 4;   // 2: 옛 신고서의 Ⅲ. 투자위험요소 3: 제목 없는 옛 신고서는 첫 문장과 본문 특례 문구 4: 본문 특례 문구는 회사 자신을 가리킬 때만
 export type RiskEntry = RiskHeadings | { none: true };
 export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
 
@@ -126,9 +126,9 @@ export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
 export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined,
   headingsOf: (rceptNo: string) => Promise<RiskHeadings | null | undefined>, limit: number,
   seen: Map<string, RiskHeadings | null> = new Map()): Promise<RisksFile> {
-  // 판이 바뀌면 제목을 못 찾았던 회사만 다시 읽는다 (읽어 둔 제목은 그대로)
+  // 판이 바뀌면 제목을 못 찾았던 회사와 본문으로 트랙을 정한 회사(k)만 다시 읽는다 (나머지 제목은 그대로)
   const byId: Record<string, RiskEntry> = prev.v === RISKS_V ? { ...prev.byId }
-    : Object.fromEntries(Object.entries(prev.byId).filter(([, h]) => !('none' in h)));
+    : Object.fromEntries(Object.entries(prev.byId).filter(([, h]) => !('none' in h) && !h.k));
   const newest = (a: IpoRecord, b: IpoRecord) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9');
   let fetched = 0;
   for (const r of records.filter(x => x.corpCode && rceptOf(x.corpCode) && !byId[x.id]).sort(newest)) {
@@ -148,7 +148,7 @@ export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf
 
 /** 지금 규칙으로 아직 읽어야 할 회사 수 (일괄 다시 읽기가 언제 멈출지 정할 때) */
 export function risksRemaining(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined): number {
-  const done = (id: string) => { const h = prev.byId[id]; return !!h && (prev.v === RISKS_V || !('none' in h)); };
+  const done = (id: string) => { const h = prev.byId[id]; return !!h && (prev.v === RISKS_V || (!('none' in h) && !h.k)); };
   return records.filter(r => r.corpCode && rceptOf(r.corpCode) && !done(r.id)).length;
 }
 

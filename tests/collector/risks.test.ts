@@ -55,6 +55,12 @@ describe('updateRisks', () => {
     const out = await updateRisks([rs[1]], { v: RISKS_V, byId: {} }, c => `r-${c}`, async () => null, 5);
     expect(out.byId.new).toEqual({ none: true });
   });
+  it('a new rule version reads again the companies whose track came from body text, and keeps the rest', async () => {
+    const asked: string[] = [];
+    const prev = { v: RISKS_V - 1, byId: { old: { ...head, k: 'tech' as const }, done: head } };
+    await updateRisks([rs[0], rs[2]], prev, c => `r-${c}`, async n => { asked.push(n); return head; }, 5);
+    expect(asked).toEqual(['r-c1']);
+  });
 });
 
 describe('옛 신고서 (로마 숫자 한 글자 Ⅲ)', () => {

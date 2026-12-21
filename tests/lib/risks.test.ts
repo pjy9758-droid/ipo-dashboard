@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { riskCategory, riskBenchmark } from '@/lib/risks';
+import { riskCategory, riskBenchmark, trackFromText } from '@/lib/risks';
 import { rec } from '../helpers/record';
 
 describe('riskCategory', () => {
@@ -135,3 +135,14 @@ describe('trackFromRisks: 본문에서 찾은 특례 문구', () => {
   });
 });
 
+
+describe('trackFromText는 회사 자신을 가리킬 때만', () => {
+  it('ignores the listing-rule wording that any filing quotes', () => {
+    expect(trackFromText('「코스닥시장 상장규정」제26조제7항제1호에 따른 기술성장기업의 상장을 위하여 주식을 인수하는 경우 수요예측을 거쳐야 합니다.')).toBeUndefined();
+    expect(trackFromText('기술성장기업은 관리종목 지정 기준이 완화됩니다. 당사는 일반 기업으로 상장합니다.')).toBeUndefined();
+  });
+  it('reads the company calling itself a 기술성장기업', () => {
+    expect(trackFromText('당사는 코스닥시장 상장규정 제2조 제31항에 의한 기술성장기업으로, 최근 사업연도 당기순손실을 시현하였습니다.')).toBe('tech');
+    expect(trackFromText('당사는 기술성장기업으로서 일반 코스닥 상장기업에 비하여 완화된 기준을 적용 받습니다.')).toBe('tech');
+  });
+});

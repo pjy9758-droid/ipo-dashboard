@@ -124,12 +124,13 @@ export function trackFromRisks(h: RiskHeadings): ListingTrack | undefined {
   return RISK_TRACKS.find(([, re]) => titles.some(t => re.test(t)))?.[0] ?? h.k;
 }
 
-/** 본문에서는 뜻이 분명한 말만 본다 ('기술성 평가'처럼 일반 회사도 쓸 수 있는 말은 뺌) */
+/** 본문에서는 회사 자신을 가리키는 문장만 본다. 상장규정을 옮긴 '기술성장기업의 상장을 위하여' 같은 문구는 어느 신고서에나 있다 */
+const SELF = '(당사|동사)[는은가]?\\s?[^.]{0,60}?';
 const TEXT_TRACKS: [ListingTrack, RegExp][] = [
-  ['bizmodel', /사업\s?모델\s?특례/],
-  ['growth', /성장성\s?추천/],
-  ['tech', /기술\s?성장\s?기업|기술\s?특례/],
-  ['unprofitable', /이익\s?미실현\s?기업/],
+  ['bizmodel', new RegExp(`${SELF}사업\\s?모델\\s?특례`)],
+  ['growth', new RegExp(`${SELF}성장성\\s?추천`)],
+  ['tech', new RegExp(`${SELF}(기술\\s?성장\\s?기업|기술\\s?특례\\s?(상장\\s?)?기업)\\s?(으로|에\\s?해당|이며|입니다)`)],
+  ['unprofitable', new RegExp(`${SELF}이익\\s?미실현\\s?기업`)],
 ];
 export function trackFromText(text: string): ListingTrack | undefined {
   return TEXT_TRACKS.find(([, re]) => re.test(text))?.[0];
