@@ -14,6 +14,16 @@ export function SearchBox() {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  // 휴대폰에서는 검색창이 좁아 안내 문구를 줄인다
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 960px)');
+    setNarrow(mq.matches);
+    const on = (e: MediaQueryListEvent) => setNarrow(e.matches);
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, []);
   const loading = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -45,7 +55,7 @@ export function SearchBox() {
 
   return (
     <div className={s.wrap}>
-      <input ref={input} className={s.input} type="search" role="combobox" aria-label="회사·주관사 검색" placeholder="회사·주관사 검색"
+      <input ref={input} className={s.input} type="search" role="combobox" aria-label="회사·주관사 검색" placeholder={narrow ? '검색' : '회사·주관사 검색'}
         aria-expanded={show} aria-controls="site-search-list" aria-autocomplete="list" autoComplete="off"
         aria-activedescendant={show && active >= 0 ? `site-search-${active}` : undefined}
         value={q} onFocus={() => { load(); setOpen(true); }} onBlur={() => setTimeout(() => setOpen(false), 150)}

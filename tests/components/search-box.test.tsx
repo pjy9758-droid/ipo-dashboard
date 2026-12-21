@@ -45,3 +45,12 @@ describe('SearchBox', () => {
     expect(await screen.findByText('찾는 회사가 없습니다')).toBeTruthy();
   });
 });
+
+describe('phone placeholder fits', () => {
+  it('uses a short placeholder on narrow screens so it is not cut off', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('960'), media: q, addEventListener() {}, removeEventListener() {} }));
+    render(<SearchBox />);
+    await waitFor(() => expect(screen.getByRole('combobox', { name: '회사·주관사 검색' }).getAttribute('placeholder')).toBe('검색'));
+    vi.unstubAllGlobals();
+  });
+});
