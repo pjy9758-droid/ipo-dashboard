@@ -4,6 +4,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import type { IpoRecord } from '../src/lib/types';
 import { todayKst } from '../src/lib/dates';
+import { applyRiskTracks } from '../src/lib/risks';   // 사이트와 같은 트랙
 import { fetchDocument } from './sources/dart';
 import { fetchText } from './http';
 import { plain } from './sources/dart-terms';
@@ -29,7 +30,7 @@ const today = todayKst();
 if (process.env.EST_COUNT) { console.log(estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, 1e9).length); process.exit(0); }
 
 // EST_RETRY_TECH=1: '추정 없음'으로 적힌 기술특례 회사를 다시 읽는다 (발췌 규칙을 고친 뒤 한 번)
-const retry = new Set(process.env.EST_RETRY_TECH ? records.filter(r => r.track === 'tech' && byId[r.id] && 'none' in byId[r.id]).map(r => r.id) : []);
+const retry = new Set(process.env.EST_RETRY_TECH ? applyRiskTracks(records, existsSync('data/risks.json') ? JSON.parse(readFileSync('data/risks.json', 'utf-8')).byId ?? {} : {}).filter(r => r.track === 'tech' && byId[r.id] && 'none' in byId[r.id]).map(r => r.id) : []);
 if (retry.size) console.log(`다시 읽을 기술특례 회사: ${retry.size}곳`);
 
 // 1) 추정치: 새 회사의 신고서를 Claude가 읽음 (키가 없으면 건너뛰고 실제 실적만 채움)
