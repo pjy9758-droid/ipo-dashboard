@@ -3,7 +3,7 @@ import { DealsBoard } from '@/components/DealsBoard';
 import { loadMeta, loadRecords, loadThemeInfo, loadAiPeers } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '딜 비교 · ipoipoipo' };
+export const metadata = { title: '유사 딜 찾기 · ipoipoipo' };
 
 export default function DealsPage() {
   const meta = loadMeta();

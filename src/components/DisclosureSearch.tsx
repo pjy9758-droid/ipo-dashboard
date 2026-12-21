@@ -36,7 +36,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>DART 공시</FitLine>
+        <FitLine>공시 검색</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`IPO 회사 ${companies}곳 최근 1년 공시, 상장사 ${history.length.toLocaleString('ko-KR')}곳은 검색하면 10년치`}</FitLine>
       </header>
       <section className={s.box} aria-label="공시 검색">

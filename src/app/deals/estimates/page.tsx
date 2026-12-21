@@ -3,7 +3,7 @@ import { EstimatesBoard } from '@/components/EstimatesBoard';
 import { loadMeta, loadRecords, loadEstimates } from '@/lib/data';
 import { toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '추정 실적 vs 실제 실적 · ipoipoipo' };
+export const metadata = { title: '추정 실적 검증 · ipoipoipo' };
 
 export default function EstimatesPage() {
   const meta = loadMeta();

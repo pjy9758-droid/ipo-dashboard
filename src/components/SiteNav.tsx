@@ -9,11 +9,11 @@ type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'stats-pricing' | 'stat
 const GROUPS: { label: string; hl?: boolean; tabs: { key: Page; href: string; label: string }[] }[] = [
   { label: '홈', tabs: [{ key: 'home', href: '/', label: '홈' }] },
   { label: '일정', tabs: [{ key: 'calendar', href: '/calendar/', label: '공모 캘린더' }, { key: 'weekly', href: '/weekly/', label: '주간 리포트' }, { key: 'overhang', href: '/overhang/', label: '오버행' }] },
-  { label: 'IPO 기업', tabs: [{ key: 'listings', href: '/listings/', label: '상장 리스트' }, { key: 'queue', href: '/queue/', label: '심사 경과' }] },
+  { label: 'IPO 기업', tabs: [{ key: 'listings', href: '/listings/', label: '기업 리스트' }, { key: 'queue', href: '/queue/', label: '심사 대기 현황' }] },
   { label: '통계', tabs: [{ key: 'stats', href: '/stats/', label: '개요' }, { key: 'stats-review', href: '/stats/review/', label: '예비심사' }, { key: 'stats-pricing', href: '/stats/pricing/', label: '수요예측' }, { key: 'stats-after', href: '/stats/after/', label: '상장 후 성과' }, { key: 'stats-sectors', href: '/stats/sectors/', label: '섹터·테마' }] },
-  { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '예비심사 순위' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '경쟁력' }, { key: 'holdings', href: '/holdings/', label: '주관사 물량' }] },
-  { label: '딜 분석', tabs: [{ key: 'deals', href: '/deals/', label: '딜 비교' }, { key: 'risks', href: '/deals/risks/', label: '위험요소' }, { key: 'estimates', href: '/deals/estimates/', label: '추정 vs 실제' }] },
-  { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }] },
+  { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '심사 청구 순위' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '업종별 강점' }, { key: 'holdings', href: '/holdings/', label: '보유 물량' }] },
+  { label: '딜 분석', tabs: [{ key: 'deals', href: '/deals/', label: '유사 딜 찾기' }, { key: 'risks', href: '/deals/risks/', label: '투자위험 비교' }, { key: 'estimates', href: '/deals/estimates/', label: '추정 실적 검증' }] },
+  { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: '공시 검색' }] },
   { label: 'AI에게 묻기', hl: true, tabs: [{ key: 'ask', href: '/ask/', label: 'AI에게 묻기' }] },
 ];
 

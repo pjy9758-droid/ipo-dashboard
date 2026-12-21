@@ -42,7 +42,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>주관사 경쟁력</FitLine>
+        <FitLine>주관사 업종별 강점</FitLine>
         <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장, 공동주관 딜은 각 증권사에 1건씩, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
       </header>
       <section className={s.sec}>

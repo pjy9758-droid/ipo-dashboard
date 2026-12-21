@@ -39,9 +39,9 @@ describe('DisclosureSearch', () => {
     expect(screen.getByText(/이 사이트가 모으는 IPO 회사에 없음/)).toBeTruthy();
     expect(screen.getByRole('link', { name: /DART에서 검색/ }).getAttribute('href')).toBe('https://dart.fss.or.kr/');
   });
-  it('nav has a DART 공시 link', () => {
+  it('nav has a 공시 검색 link', () => {
     render(<SiteNav current="disclosures" />);
-    expect(screen.getByRole('link', { name: 'DART 공시' }).getAttribute('href')).toMatch(/^\/disclosures\/?$/);
+    expect(screen.getByRole('link', { name: '공시 검색' }).getAttribute('href')).toMatch(/^\/disclosures\/?$/);
   });
 });
 

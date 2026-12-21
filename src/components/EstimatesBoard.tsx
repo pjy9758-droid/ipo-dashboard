@@ -28,7 +28,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>추정 실적 vs 실제 실적</FitLine>
+        <FitLine>추정 실적 검증</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`증권신고서 추정 손익계산서(AI가 읽음)와 상장 뒤 사업보고서 실적(DART), 단위 억원, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
       </header>
 

@@ -66,9 +66,9 @@ describe('HoldingsBoard', () => {
       prices={{ r: { latest: 5_990 } }} />);
     expect(screen.getByTestId('gain').textContent).toBe('-0.0억');   // -208,500원, 한 자리로 반올림
   });
-  it('title is 주관사 물량, with no company-specific wording', () => {
+  it('title is 주관사 보유 물량, with no company-specific wording', () => {
     render(<HoldingsBoard holdings={[h({ sellableFrom: '2027-01-01' })]} today="2026-12-15" asOf="2026-12-15" />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('주관사 물량');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('주관사 보유 물량');
     expect(screen.getByRole('banner').textContent).not.toContain('유진');
   });
   it('shows the broker of each row and filters by broker (co-acquired rows count for each)', () => {

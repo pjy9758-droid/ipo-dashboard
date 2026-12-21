@@ -39,10 +39,10 @@ describe('묶음 메뉴', () => {
   });
   it('groups hold the right pages', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
-    expect(tabsOf('listings')).toEqual(['상장 리스트', '심사 경과']);
+    expect(tabsOf('listings')).toEqual(['기업 리스트', '심사 대기 현황']);
     expect(tabsOf('stats-after')).toEqual(['개요', '예비심사', '수요예측', '상장 후 성과', '섹터·테마']);
-    expect(tabsOf('league')).toEqual(['예비심사 순위', '리그테이블', '경쟁력', '주관사 물량']);
-    expect(tabsOf('policy')).toEqual(['정책·규제', 'DART 공시']);
+    expect(tabsOf('league')).toEqual(['심사 청구 순위', '리그테이블', '업종별 강점', '보유 물량']);
+    expect(tabsOf('policy')).toEqual(['정책·규제', '공시 검색']);
   });
   it('broker pages no longer draw their own tab row', () => {
     for (const p of ['brokers', 'league', 'compete']) expect(readFileSync(`src/app/${p}/page.tsx`, 'utf-8')).not.toContain('BrokerTabs');
@@ -60,9 +60,9 @@ describe('brand and search', () => {
     render(<SiteNav current="stats" />);
     expect(screen.getByRole('combobox', { name: '회사·주관사 검색' })).toBeTruthy();
   });
-  it('holdings tab is 주관사 물량 at /holdings/', () => {
+  it('holdings tab is 보유 물량 at /holdings/', () => {
     render(<SiteNav current="holdings" />);
-    const m = screen.getByRole('link', { name: '주관사 물량' });
+    const m = screen.getByRole('link', { name: '보유 물량' });
     expect(m.getAttribute('href')).toMatch(/^\/holdings\/?$/);
     expect(m.className).toMatch(/on/i);
   });
@@ -83,11 +83,21 @@ describe('신고서 Q&A stands out in the top menu', () => {
     expect(hl.map(a => a.textContent)).toEqual(['AI에게 묻기']);
     expect(within(screen.getByTestId('nav-sub')).queryByRole('link', { name: 'AI에게 묻기' })).toBeNull();
   });
-  it('the highlight is dark bold text with a red AI mark', () => {
+  it('the highlight is a red outlined pill with a red AI mark', () => {
     const css = readFileSync('src/components/sitenav.module.css', 'utf8');
-    expect(css).toMatch(/a\[data-hl\]\s*\{[^}]*color:\s*#191f28[^}]*font-weight:\s*700/i);
-    expect(css).toMatch(/\[data-hl\]::after\s*\{[^}]*content:\s*'AI'[^}]*background:\s*(#c8283e|var\(--accent\))[^}]*color:\s*#fff/i);
-    expect(css).not.toContain('#2f5bd3');
+    expect(css).toMatch(/a\[data-hl\]\s*\{[^}]*color:\s*var\(--accent\)[^}]*border:\s*1\.5px solid var\(--accent\)[^}]*border-radius:\s*999px/i);
+    expect(css).toMatch(/\[data-hl\]::after\s*\{[^}]*content:\s*'AI'[^}]*background:\s*var\(--accent\)[^}]*color:\s*#fff/i);
   });
 });
 
+
+describe('page headings follow the renamed menus', () => {
+  it('each renamed page has a heading that matches its tab', () => {
+    const h = (f: string) => readFileSync(`src/components/${f}`, 'utf8').match(/<FitLine>([^<{]+)<\/FitLine>/)?.[1].trim();
+    expect(h('CompeteBoard.tsx')).toBe('주관사 업종별 강점');
+    expect(h('DealsBoard.tsx')).toBe('유사 딜 찾기');
+    expect(h('RisksBoard.tsx')).toBe('투자위험 비교');
+    expect(h('EstimatesBoard.tsx')).toBe('추정 실적 검증');
+    expect(h('DisclosureSearch.tsx')).toBe('공시 검색');
+  });
+});

@@ -28,7 +28,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>투자위험요소 벤치마크</FitLine>
+        <FitLine>투자위험 비교</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`최초 증권신고서의 사업위험·회사위험 제목을 유형으로 묶음, 기타위험(공통 문구)은 뺌, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
       </header>
 

@@ -47,7 +47,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>주관사 물량</FitLine>
+        <FitLine>주관사 보유 물량</FitLine>
         <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
       </header>

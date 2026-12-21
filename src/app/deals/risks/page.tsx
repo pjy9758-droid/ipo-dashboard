@@ -3,7 +3,7 @@ import { RisksBoard } from '@/components/RisksBoard';
 import { loadMeta, loadRecords, loadThemeInfo, loadRisks } from '@/lib/data';
 import { toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '투자위험요소 벤치마크 · ipoipoipo' };
+export const metadata = { title: '투자위험 비교 · ipoipoipo' };
 
 export default function RisksPage() {
   const meta = loadMeta();

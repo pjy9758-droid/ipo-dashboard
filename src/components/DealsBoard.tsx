@@ -62,7 +62,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>유사 딜 비교</FitLine>
+        <FitLine>유사 딜 찾기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
       </header>
       <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>

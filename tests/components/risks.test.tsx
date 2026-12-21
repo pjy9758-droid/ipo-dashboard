@@ -42,6 +42,6 @@ describe('위험요소 벤치마크', () => {
   });
   it('the 딜 분석 menu has a 위험요소 tab', () => {
     render(<SiteNav current="risks" />);
-    expect(screen.getByRole('link', { name: '위험요소' }).getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
+    expect(screen.getByRole('link', { name: '투자위험 비교' }).getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
   });
 });

@@ -2,7 +2,7 @@ import { SiteNav } from '@/components/SiteNav';
 import { DisclosureSearch } from '@/components/DisclosureSearch';
 import { loadDisclosures, loadDisclosureIndex, loadRecords, loadMeta } from '@/lib/data';
 
-export const metadata = { title: 'DART 공시 · ipoipoipo' };
+export const metadata = { title: '공시 검색 · ipoipoipo' };
 
 export default function DisclosuresPage() {
   const byId = loadDisclosures();

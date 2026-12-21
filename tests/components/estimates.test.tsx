@@ -54,6 +54,6 @@ describe('추정 vs 실제 page', () => {
   });
   it('the 딜 분석 menu has a 추정 vs 실제 tab', () => {
     render(<SiteNav current="estimates" />);
-    expect(screen.getByRole('link', { name: '추정 vs 실제' }).getAttribute('href')).toMatch(/^\/deals\/estimates\/?$/);
+    expect(screen.getByRole('link', { name: '추정 실적 검증' }).getAttribute('href')).toMatch(/^\/deals\/estimates\/?$/);
   });
 });
