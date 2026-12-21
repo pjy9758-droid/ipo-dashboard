@@ -1,0 +1,40 @@
+name: deploy
+# 수집 없이 사이트만 다시 배포한다 (장중 시세 갱신 등에서 호출). 코드 push 배포와 같은 줄에 서서 겹치지 않는다.
+on:
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: deploy-only, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: pagecfg
+        uses: actions/configure-pages@v5
+      - name: Lock admin data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          RUNS_FILE: /tmp/runs.json
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow update.yml --limit 40 --json createdAt,updatedAt,event,status,conclusion > /tmp/runs.json || echo '[]' > /tmp/runs.json
+          npm run -s admin
+      - run: npx next build
+        env:
+          BASE_PATH: "${{ steps.pagecfg.outputs.base_path }}"
+          NEXT_PUBLIC_CF_BEACON: "${{ secrets.CF_BEACON_TOKEN }}"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: out }
+      - id: pages
+        uses: actions/deploy-pages@v4

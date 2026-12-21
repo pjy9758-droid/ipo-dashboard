@@ -1,0 +1,48 @@
+name: live-prices
+# 상장 당일에만: 장중 10분마다 KIND에서 그날 상장한 회사의 지금 가격을 받아 data/live-prices.json 에 올리고 사이트를 다시 배포한다.
+# 한 실행은 6시간까지라서 아침(08:55)과 오후(14:30) 두 번에 나눈다. 상장하는 회사가 없는 날은 바로 끝난다.
+on:
+  schedule:
+    - cron: '55 23 * * 0-4'   # KST 평일 08:55
+    - cron: '30 5 * * 1-5'    # KST 평일 14:30
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+concurrency: { group: live-prices, cancel-in-progress: false }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Every 10 minutes until 15:45 KST
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ "$(npm run -s live -- --check)" = yes ] || { echo "오늘 상장하는 회사 없음"; exit 0; }
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          start=$(date +%s)
+          while :; do
+            hm=$((10#$(TZ=Asia/Seoul date +%H%M)))
+            [ "$hm" -gt 1545 ] && break
+            [ $(( $(date +%s) - start )) -gt 19500 ] && break   # 325분이면 다음 실행에 넘긴다
+            if [ "$hm" -ge 900 ]; then
+              git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME"
+              npm run -s live || echo "이번 회차 시세 못 받음"
+              if [ -n "$(git status --porcelain -- data/live-prices.json)" ]; then
+                cp data/live-prices.json /tmp/live.json
+                for i in 1 2 3 4; do
+                  git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && cp /tmp/live.json data/live-prices.json \
+                    && git add data/live-prices.json && { git diff --cached --quiet || git commit -q -m "data: 장중 시세 $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } \
+                    && git push -q origin "HEAD:$GITHUB_REF_NAME" && { gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || true; break; }
+                  sleep $((i*5))
+                done
+              fi
+            fi
+            sleep 600
+          done

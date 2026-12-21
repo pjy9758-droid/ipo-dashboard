@@ -8,10 +8,13 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem, PressRelease, Disclosure } from './types';
 import type { Holding } from './holdings';
+import { applyLive, type LivePrices } from './live-prices';
 
 // 빌드 시에만 쓰인다 (정적 내보내기). 저장소의 data/ 폴더를 읽는다
 const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), 'data', f), 'utf-8')) as T;
-export const loadRecords = (): IpoRecord[] => read<IpoRecord[]>('ipo.json');
+/** 상장 당일이면 장중 가격(data/live-prices.json)을 첫날 종가 자리에 얹는다 */
+export const loadRecords = (): IpoRecord[] =>
+  applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null);
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

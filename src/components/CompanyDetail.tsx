@@ -85,7 +85,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : DASH}</dd></div>
           <div><dt>기관경쟁률</dt><dd data-testid="competition">{fmtComp(r.results.institutionalCompetition)}</dd></div>
           <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
-          <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd></div>
+          <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>
         </dl>
 
         {brief && <AiBriefBox b={brief} />}
@@ -132,7 +132,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <h2>상장 후 성과 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
             <dl className={s.dl}>
               {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
-              <dt>첫날 종가</dt><dd>{fmtWon(r.prices.firstDayClose)}</dd>
+              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{fmtWon(r.prices.firstDayClose)}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
               {LATER.map(([k, label]) => (
                 <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} />
               ))}

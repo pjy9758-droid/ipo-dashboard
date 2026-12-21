@@ -17,7 +17,8 @@
     "admin": "tsx collector/admin-pack.ts",
     "ai": "tsx collector/ai-briefs.ts",
     "corp": "tsx collector/corp-list.ts",
-    "ai:peers": "tsx collector/ai-peers.ts"
+    "ai:peers": "tsx collector/ai-peers.ts",
+    "live": "tsx collector/live.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",

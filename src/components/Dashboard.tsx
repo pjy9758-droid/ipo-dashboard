@@ -253,7 +253,7 @@ function ReturnCell({ r }: { r: IpoRecord }) {
   return (
     <div className={`${s.col} ${s.wide}`} data-testid="return">
       <b className={tone(now)}>{fmtSignedPct(now)}</b>
-      <span>{first != null ? `첫날 ${fmtSignedPct(first)}` : ' '}</span>
+      <span>{first != null ? `${r.prices.liveAt ? `장중 ${r.prices.liveAt}` : '첫날'} ${fmtSignedPct(first)}` : ' '}</span>
     </div>
   );
 }

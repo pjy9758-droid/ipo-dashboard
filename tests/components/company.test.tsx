@@ -210,3 +210,18 @@ describe('AI 한눈 요약', () => {
     expect(screen.queryByTestId('ai-brief')).toBeNull();
   });
 });
+
+describe('상장 당일 장중 가격', () => {
+  it('marks the first-day return and price as intraday with the time', () => {
+    const r = { ...full, prices: { firstDayClose: 21750, liveAt: '14:20' } };
+    render(<CompanyDetail record={r} today="2026-12-21" />);
+    expect(screen.getByTestId('first-day-return').textContent).toBe('+89.1%');
+    expect(screen.getByTestId('live-at').textContent).toBe('장중 14:20 기준');
+    expect(screen.getByText('현재가')).toBeTruthy();
+  });
+  it('no intraday mark once it is the close', () => {
+    render(<CompanyDetail record={full} today="2026-12-24" />);
+    expect(screen.queryByTestId('live-at')).toBeNull();
+    expect(screen.getByText('첫날 종가')).toBeTruthy();
+  });
+});

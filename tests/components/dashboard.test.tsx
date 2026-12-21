@@ -677,3 +677,15 @@ describe('일정 변경 표시', () => {
     expect(within(screen.getByTestId('week')).getAllByTestId('sched-changed').length).toBeGreaterThan(0);
   });
 });
+
+describe('상장 당일 장중 수익률 표시', () => {
+  it('the return cell says 장중 with the time instead of 첫날', () => {
+    const more = [...records, rec({ id: 'g', name: '오늘상장', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
+      offer: { finalPrice: 10000 }, prices: { firstDayClose: 23000, liveAt: '14:20' } })];
+    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    const ret = within(screen.getByTestId('company-list')).getByText('오늘상장').closest('a')!.querySelector('[data-testid="return"]')!;
+    expect(ret.textContent).toContain('장중 14:20 +130.0%');
+    expect(ret.textContent).not.toContain('첫날');
+  });
+});
