@@ -14,7 +14,7 @@ jobs:
         with: { path: repo, sparse-checkout: .github }
       - name: First prospectuses and annual reports after listing (위험요소, 추정 vs 실제)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-filings.py "pgt 01013612 20261120000538" "est 01378005 20260921000211" "istie 01208751 20250102000182" "orum 01658831 20241223000375" || true
+        run: python3 repo/.github/probe-filings.py "istie 01208751 20250102000182" || true
       - name: KIND listed-company list (상장법인목록, 업종·주요제품)
         run: |
           mkdir -p out/corp

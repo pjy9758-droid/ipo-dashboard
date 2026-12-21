@@ -24,3 +24,8 @@ for line in sys.argv[1:]:
         no = sorted(annual, key=lambda x: x['rcept_no'])[0]['rcept_no']
         t = doc(no)
         if t: open(f'out/filings/{name}-annual-{no}.xml', 'w').write(t); print(name, 'annual', no, len(t))
+
+# 주요 재무 계정 (단일회사): 실제 실적 대조용
+for corp, year in [('01208751', '2025'), ('01208751', '2024')]:
+    b = get(f'{API}/fnlttSinglAcnt.json?crtfc_key={K}&corp_code={corp}&bsns_year={year}&reprt_code=11011')
+    open(f'out/filings/fnltt-{corp}-{year}.json', 'wb').write(b); print('fnltt', corp, year, len(b))
