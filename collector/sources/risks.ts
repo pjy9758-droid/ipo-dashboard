@@ -5,10 +5,10 @@ export interface RiskHeadings { b: string[]; c: string[]; e: string[] }
 
 /** 신고서 원문(XML)에서 투자위험요소 부분만 줄 단위 글로 (문단·표 칸마다 한 줄) */
 export function riskSectionLines(xml: string): string[] {
-  const start = xml.search(/>\s*III\.\s*투자위험요소\s*</);
+  const start = xml.search(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</);   // 옛 신고서는 로마 숫자 한 글자(Ⅲ)
   if (start < 0) return [];
   const rest = xml.slice(start + 1);
-  const endAt = rest.search(/>\s*IV\.\s*인수인의\s*의견/);
+  const endAt = rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견/);
   const seg = endAt >= 0 ? rest.slice(0, endAt + 1) : rest.slice(0, 1_500_000);
   return ('>' + seg)
     .replace(/<\/(P|TR|TD|TH|TABLE|TITLE)>/gi, '\n')
@@ -50,7 +50,7 @@ export function riskHeadings(lines: string[]): RiskHeadings {
 
 
 /** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */
-export const RISKS_V = 1;
+export const RISKS_V = 2;   // 2: 옛 신고서의 Ⅲ. 투자위험요소
 export type RiskEntry = RiskHeadings | { none: true };
 export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
 
@@ -61,7 +61,9 @@ export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
 export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined,
   headingsOf: (rceptNo: string) => Promise<RiskHeadings | null | undefined>, limit: number,
   seen: Map<string, RiskHeadings | null> = new Map()): Promise<RisksFile> {
-  const byId: Record<string, RiskEntry> = prev.v === RISKS_V ? { ...prev.byId } : {};
+  // 판이 바뀌면 제목을 못 찾았던 회사만 다시 읽는다 (읽어 둔 제목은 그대로)
+  const byId: Record<string, RiskEntry> = prev.v === RISKS_V ? { ...prev.byId }
+    : Object.fromEntries(Object.entries(prev.byId).filter(([, h]) => !('none' in h)));
   const newest = (a: IpoRecord, b: IpoRecord) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9');
   let fetched = 0;
   for (const r of records.filter(x => x.corpCode && rceptOf(x.corpCode) && !byId[x.id]).sort(newest)) {
@@ -77,4 +79,10 @@ export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf
     byId[r.id] = h && h.b.length + h.c.length + h.e.length ? h : { none: true };
   }
   return { v: RISKS_V, byId };
+}
+
+/** 지금 규칙으로 아직 읽어야 할 회사 수 (일괄 다시 읽기가 언제 멈출지 정할 때) */
+export function risksRemaining(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined): number {
+  const done = (id: string) => { const h = prev.byId[id]; return !!h && (prev.v === RISKS_V || !('none' in h)); };
+  return records.filter(r => r.corpCode && rceptOf(r.corpCode) && !done(r.id)).length;
 }

@@ -56,3 +56,40 @@ describe('updateRisks', () => {
     expect(out.byId.new).toEqual({ none: true });
   });
 });
+
+describe('옛 신고서 (로마 숫자 한 글자 Ⅲ)', () => {
+  it('finds the risk section written as Ⅲ. 투자위험요소 and stops at Ⅳ', () => {
+    const xml = `<TITLE>요약</TITLE><P>사업위험</P><P>가. 요약에 나온 위험</P>
+<TITLE ATOC="Y">Ⅲ. 투자위험요소</TITLE><TITLE ATOC="Y">1. 사업위험</TITLE><P>가. 산업환경 변화에 따른 위험&cr;</P>
+<TITLE ATOC="Y">2. 회사위험</TITLE><P>가. 지적재산권 분쟁 관련 위험&cr;</P>
+<TITLE ATOC="Y">3. 기타위험</TITLE><P>가. 기술성장기업 상장특례 적용에 따른 위험</P>
+<TITLE ATOC="Y">Ⅳ. 인수인의 의견(분석기관의 평가의견)</TITLE><P>가. 인수인 의견 위험</P>`;
+    const h = riskHeadings(riskSectionLines(xml));
+    expect(h.b).toEqual(['산업환경 변화에 따른 위험']);
+    expect(h.c).toEqual(['지적재산권 분쟁 관련 위험']);
+    expect(h.e).toEqual(['기술성장기업 상장특례 적용에 따른 위험']);
+  });
+});
+
+describe('updateRisks after a rule change', () => {
+  it('keeps titles already read and re-reads only the ones that came out empty', async () => {
+    const rs = [rec({ id: 'a', corpCode: 'A' }), rec({ id: 'b', corpCode: 'B' })];
+    const prev = { v: RISKS_V - 1, byId: { a: { b: ['기존 위험'], c: [], e: [] }, b: { none: true as const } } };
+    const asked: string[] = [];
+    const out = await updateRisks(rs, prev, c => `r${c}`, async n => { asked.push(n); return { b: ['새로 읽은 위험'], c: [], e: [] }; }, 10);
+    expect(asked).toEqual(['rB']);
+    expect(out.byId.a).toEqual({ b: ['기존 위험'], c: [], e: [] });
+    expect(out.byId.b).toEqual({ b: ['새로 읽은 위험'], c: [], e: [] });
+    expect(out.v).toBe(RISKS_V);
+  });
+});
+
+import { risksRemaining } from '../../collector/sources/risks';
+describe('risksRemaining', () => {
+  it('counts companies whose risk titles still need reading under the current rule', () => {
+    const rs = [rec({ id: 'a', corpCode: 'A' }), rec({ id: 'b', corpCode: 'B' }), rec({ id: 'c', corpCode: 'C' }), rec({ id: 'd' })];
+    const old = { v: RISKS_V - 1, byId: { a: { b: ['x'], c: [], e: [] }, b: { none: true as const } } };
+    expect(risksRemaining(rs, old, c => `r${c}`)).toBe(2);   // b(빈 것 다시), c(처음) — d는 신고서 번호 없음
+    expect(risksRemaining(rs, { v: RISKS_V, byId: old.byId }, c => `r${c}`)).toBe(1);
+  });
+});
