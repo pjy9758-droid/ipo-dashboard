@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       chunks: { description: '한 실행에서 돌릴 100곳 묶음 수 상한', default: '8' }
+      retry_tech: { description: "'추정 없음' 기술특례 회사를 첫 묶음에서 다시 읽기 (1)", default: '' }
 permissions:
   actions: write
   contents: write
@@ -36,14 +37,15 @@ jobs:
       - run: npm ci
       - name: Read estimates in chunks of 100
         id: read
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', EST_LIMIT: '100' }
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', EST_LIMIT: '100', RETRY: '${{ inputs.retry_tech }}' }
         run: |
           git config user.name "ipo-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           left=$(EST_COUNT=1 npm run -s estimates)
           for c in $(seq 1 "${{ inputs.chunks }}"); do
             echo "남은 회사 $left곳"
-            [ "$left" = 0 ] && break
+            if [ "$left" = 0 ] && { [ -z "$RETRY" ] || [ "$c" != 1 ]; }; then break; fi
+            if [ "$c" = 1 ] && [ -n "$RETRY" ]; then export EST_RETRY_TECH=1; else unset EST_RETRY_TECH; fi
             echo "== 묶음 $c"
             timeout 60m npm run -s estimates || { echo "묶음 $c 중단"; break; }
             if grep -rqF -e "$DART_API_KEY" -e "$ANTHROPIC_API_KEY" data; then echo "key found in data"; exit 1; fi

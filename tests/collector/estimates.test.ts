@@ -13,6 +13,15 @@ describe('estimateExcerpt', () => {
     expect(ex).toContain('13,534');            // 2026년 추정 당기순이익
     expect(ex).toContain('공모가 산정 요약표');  // 어느 해 추정치를 썼는지
   });
+  it('finds a table whose years are marked (F) instead of (E)', () => {
+    expect(estimateExcerpt(fx('lumir-f.txt'))).toContain('26,651');      // 2026년(F) 당기순이익
+  });
+  it('finds a table that sits before its 추정 손익계산서 title', () => {
+    expect(estimateExcerpt(fx('ich-before.txt'))).toContain('47,789');   // 추정 마지막 해 당기순이익
+  });
+  it('finds an old table with plain years and no (E) mark', () => {
+    expect(estimateExcerpt(fx('wanted-noe.txt'))).toContain('58,349');   // 2025연도 당기순이익
+  });
   it('gives nothing when pricing used past results only', () => {
     expect(estimateExcerpt(fx('orum.txt'))).toBeUndefined();
   });
@@ -67,5 +76,9 @@ describe('estimateTargets', () => {
     const t = estimateTargets(rs, { v: ESTIMATES_V, byId: {} }, c => `r-${c}`, '2026-12-21', 10);
     expect(t.map(x => x.r.id)).toEqual(['a', 'c']);   // b는 실적치, d는 아직 실적 연도가 안 지남
     expect(estimateTargets(rs, { v: ESTIMATES_V, byId: { a: { none: true } } }, c => `r-${c}`, '2026-12-21', 10).map(x => x.r.id)).toEqual(['c']);
+  });
+  it('reads a company again when it is in the retry list and was marked 추정 없음', () => {
+    const prev = { v: ESTIMATES_V, byId: { a: { none: true as const }, c: { none: true as const } } };
+    expect(estimateTargets(rs, prev, c => `r-${c}`, '2026-12-21', 10, new Set(['a'])).map(x => x.r.id)).toEqual(['a']);
   });
 });

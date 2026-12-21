@@ -28,11 +28,15 @@ const today = todayKst();
 // EST_COUNT=1: 아직 안 읽은 대상 회사 수만 출력 (일괄 읽기가 언제 멈출지 정할 때)
 if (process.env.EST_COUNT) { console.log(estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, 1e9).length); process.exit(0); }
 
+// EST_RETRY_TECH=1: '추정 없음'으로 적힌 기술특례 회사를 다시 읽는다 (발췌 규칙을 고친 뒤 한 번)
+const retry = new Set(process.env.EST_RETRY_TECH ? records.filter(r => r.track === 'tech' && byId[r.id] && 'none' in byId[r.id]).map(r => r.id) : []);
+if (retry.size) console.log(`다시 읽을 기술특례 회사: ${retry.size}곳`);
+
 // 1) 추정치: 새 회사의 신고서를 Claude가 읽음 (키가 없으면 건너뛰고 실제 실적만 채움)
 let cost = 0, made = 0, none = 0;
 if (process.env.ANTHROPIC_API_KEY) {
   const client = new Anthropic();
-  for (const { r, rcept } of estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, LIMIT)) {
+  for (const { r, rcept } of estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, LIMIT, retry)) {
     try {
       const doc = await fetchDocument(rcept, KEY);
       if (!doc) continue;

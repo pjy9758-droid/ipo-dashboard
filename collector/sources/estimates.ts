@@ -10,15 +10,23 @@ const EXCERPT = 6500;
 export function estimateExcerpt(text: string): string | undefined {
   const t = text.replace(/\s+/g, ' ');
   let best: number | undefined;
-  for (const m of t.matchAll(/추정\s*손익\s*계산서/g)) {
-    const near = t.slice(m.index!, m.index! + 3000);
-    if (/매출액/.test(near) && /당기순이익/.test(near) && /\(E\)|추정\s*\d기|E\s*\)/.test(near) && /\d{1,3}(,\d{3})+/.test(near)) { best = m.index!; break; }
+  // 표 제목이 여러 모양이고(추정 손익계산서, 추정실적 세부 내역, 추정 당기순이익 산정), 표가 제목 앞에 오기도 한다
+  for (const m of t.matchAll(/추정\s*(포괄)?\s*손익\s*계산서|추정\s*실적|추정\s*당기순이익\s*(의\s*)?산정/g)) {
+    const near = t.slice(Math.max(0, m.index! - 3000), m.index! + 3000);
+    if (/매출/.test(near) && /당기\s*순\s*(이익|손실|손익)/.test(near) && YEAR_E.test(near) && /\d{1,3}(,\d{3})+/.test(near)) { best = m.index!; break; }
+  }
+  // 연도에 (E) 표시가 없는 옛 표: 추정 손익 제목 가까이에 매출(영업수익)과 당기순이익 숫자 줄이 있으면 쓴다
+  if (best === undefined) for (const m of t.matchAll(/추정\s*(포괄)?\s*손익|추정\s*(한|하는)?\s*(향후\s*)?(당사의\s*)?손익계산서|추정\s*당기순이익/g)) {
+    const near = t.slice(Math.max(0, m.index! - 1500), m.index! + 3000);
+    if (/매출|영업수익/.test(near) && /당기\s*순\s*(이익|손실|손익)\S*\s*\(?-?\d{1,3}(,\d{3})+/.test(near) && /20\d\d\s*(년|연도)/.test(near)) { best = m.index!; break; }
   }
   if (best === undefined) return undefined;
   const v = t.indexOf('공모가 산정 요약표');
   const summary = v >= 0 ? t.slice(v, v + 1800) + '\n\n' : '';
-  return summary + t.slice(Math.max(0, best - 300), best + EXCERPT);
+  return summary + t.slice(Math.max(0, best - 3000), best + EXCERPT);
 }
+/** 추정 연도 표시: 2026년(E), 2025 년 (F), 추정 3기, 2024E */
+const YEAR_E = /\(\s*[EF]\s*\)|20\d\d\s*[EF]\b|추정\s*\d+\s*기|20\d\d\s*년?\s*\(\s*(추정|예상)\s*\)/;
 
 export interface EstimateOutput {
   statement: string; unit: string; usedYears: number[];
@@ -85,10 +93,11 @@ export function parseKeyAccounts(j: KeyAccounts, want: Statement): (Figures & { 
  * 추정치를 아직 안 읽은 회사: 일반 상장, 첫 추정 연도 실적이 나왔을 만큼 지난 회사 (상장 다음 해 3월 말 이후).
  * 공모가를 실적치로만 정한 회사는 뺀다. 최근 상장부터 limit곳
  */
-export function estimateTargets(records: IpoRecord[], prev: EstimatesFile, rceptOf: (corpCode: string) => string | undefined, today: string, limit: number) {
+export function estimateTargets(records: IpoRecord[], prev: EstimatesFile, rceptOf: (corpCode: string) => string | undefined, today: string, limit: number, retry: Set<string> = new Set()) {
   const byId = prev.v === ESTIMATES_V ? prev.byId : {};
+  const open = (id: string) => !byId[id] || (retry.has(id) && 'none' in byId[id]!);
   return records
-    .filter(r => r.listingType === 'general' && r.corpCode && rceptOf(r.corpCode) && r.dates.listing && !byId[r.id])
+    .filter(r => r.listingType === 'general' && r.corpCode && rceptOf(r.corpCode) && r.dates.listing && open(r.id))
     .filter(r => `${Number(r.dates.listing!.slice(0, 4)) + 1}-03-31` < today)
     .filter(r => !/^실적/.test(r.offer.valuation?.basis ?? ''))
     .sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!))
