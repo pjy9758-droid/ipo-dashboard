@@ -20,7 +20,7 @@ const file = 'data/ai-briefs.json';
 const records: IpoRecord[] = JSON.parse(readFileSync('data/ipo.json', 'utf-8'));
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as { dart: { corpCode: string; rceptNo: string }[] };
 const disclosures: Record<string, { rceptNo: string; title: string }[]> = existsSync('data/disclosures.json') ? JSON.parse(readFileSync('data/disclosures.json', 'utf-8')) : {};
-const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));
+const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));   // AI 비용이 드는 작업은 보충 목록을 쓰지 않는다
 const prev: AiBriefsFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: V, byId: {} };
 const byId = prev.v === V ? { ...prev.byId } : {};
 

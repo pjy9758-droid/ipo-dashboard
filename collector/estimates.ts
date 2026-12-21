@@ -20,7 +20,7 @@ if (!KEY) { console.log('DART_API_KEY 없음: 추정 vs 실제 건너뜀'); proc
 const file = 'data/estimates.json';
 const records: IpoRecord[] = JSON.parse(readFileSync('data/ipo.json', 'utf-8'));
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as { dart: { corpCode: string; rceptNo: string }[] };
-const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));
+const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));   // AI 비용이 드는 작업은 보충 목록을 쓰지 않는다
 const prev: EstimatesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: ESTIMATES_V, byId: {} };
 const byId = prev.v === ESTIMATES_V ? { ...prev.byId } : {};
 const today = todayKst();

@@ -1,3 +1,4 @@
+import { loadCorpFill } from './sources/corp-fill';
 import type { IpoRecord, Meta } from '../src/lib/types';
 import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
@@ -141,8 +142,9 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       results: replaceWindow(prev.results.filter(x => x.filed < deps.from || outsideWindow.has(x.corpCode)), dart.results, '9999', x => x.filed),
       financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
-    const { records, unmatched } = mergeSources(raw);
-    validateRecords(records, mergeSources(prev).records);
+    const corpFill = loadCorpFill();
+    const { records, unmatched } = mergeSources(raw, corpFill);
+    validateRecords(records, mergeSources(prev, corpFill).records);
     const meta: Meta = {
       updatedAt: now.toISOString(),
       sources: {

@@ -1,3 +1,4 @@
+import type { CorpFill } from './sources/corp-fill';
 import type { IpoRecord } from '../src/lib/types';
 import { daysBetween } from '../src/lib/dates';
 import { anchorDate } from '../src/lib/stats';
@@ -33,7 +34,7 @@ function findRecord(byName: Map<string, IpoRecord[]>, name: string, date: string
   return best;
 }
 
-export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatched: Unmatched[] } {
+export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { records: IpoRecord[]; unmatched: Unmatched[] } {
   const records: IpoRecord[] = [];
   const byName = new Map<string, IpoRecord[]>();
   const add = (r: IpoRecord) => {
@@ -128,6 +129,8 @@ export function mergeSources(input: MergeInput): { records: IpoRecord[]; unmatch
   }
 
   for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);
+  // id를 정한 뒤에 붙인다 (보충한 고유번호로 id가 바뀌지 않게)
+  for (const r of records) if (!r.corpCode && corpFill[r.id]) r.corpCode = corpFill[r.id].corpCode;
   return { records, unmatched };
 }
 

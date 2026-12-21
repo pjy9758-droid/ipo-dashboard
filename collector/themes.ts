@@ -1,3 +1,4 @@
+import { firstFilings, loadCorpFill } from './sources/corp-fill';
 /** 상장 회사의 첫 증권신고서 '사업의 내용'에서 테마 낱말을 세어 data/themes.json 에 쌓는다 (업종 전문성 테마용) */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import type { IpoRecord } from '../src/lib/types';
@@ -12,7 +13,7 @@ const file = 'data/themes.json';
 const records = (JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[])
   .filter(r => r.listingType === 'general' && (r.dates.listing ?? r.dates.registrationFiled ?? '') >= '2016');
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData;
-const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));
+const first = firstFilings(raw.dart, loadCorpFill());   // 옛 상장사는 보충 목록에서
 const prev: ThemesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: THEMES_V, byId: {} };
 // 같은 문서에서 투자위험요소 제목도 함께 뽑아 둔다 (문서를 두 번 받지 않음)
 const seen = new Map<string, RiskHeadings | null>();

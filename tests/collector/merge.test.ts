@@ -172,3 +172,23 @@ describe('일정 연기 표시', () => {
     expect(r.postponed).toEqual(postponed);
   });
 });
+
+import { firstFilings } from '../../collector/sources/corp-fill';
+describe('고유번호 보충 (DART 공모 목록에서 못 짝지은 옛 상장사)', () => {
+  it('adds the corp code after the id is made, so the id stays the same', () => {
+    const base = mergeSources({ ...empty, preReviews: [pr('옛회사', '2016-03-01', 'approved')] }).records[0];
+    const { records } = mergeSources({ ...empty, preReviews: [pr('옛회사', '2016-03-01', 'approved')] }, { [base.id]: { corpCode: '00123456', rceptNo: '20160601000111' } });
+    expect(records[0].id).toBe(base.id);
+    expect(records[0].corpCode).toBe('00123456');
+  });
+  it('never replaces a corp code the record already has', () => {
+    const { records } = mergeSources({ ...empty, preReviews: [pr('옛회사', '2016-03-01', 'approved')] });
+    const r = { ...records[0], corpCode: '00999999' };
+    expect(firstFilings([{ corpCode: '00999999', rceptNo: 'A' } as never], { [r.id]: { corpCode: '00123456', rceptNo: 'B' } }).get('00999999')).toBe('A');
+  });
+  it('firstFilings: DART offering list first, then the filled filings', () => {
+    const m = firstFilings([{ corpCode: '1', rceptNo: 'a' } as never], { x: { corpCode: '2', rceptNo: 'b' }, y: { corpCode: '1', rceptNo: 'c' } });
+    expect(m.get('1')).toBe('a');
+    expect(m.get('2')).toBe('b');
+  });
+});
