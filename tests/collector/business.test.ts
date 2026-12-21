@@ -63,3 +63,15 @@ describe('updateThemes', () => {
   });
 });
 
+
+describe('summary skips the glossary in front of the overview', () => {
+  const doc = (lead: string) => `1. 사업의 개요 ${lead} 2. 주요 제품 및 서비스 제품 설명 3. 원재료 및 생산설비`;
+  it('picks the first real sentence about the company, not the term table', () => {
+    const b = businessText(doc('당사가 영위하고 있는 사업의 이해도를 제고하기 위해 주요 용어 해설표를 아래와 같이 기재합니다. [주요 용어 설명] 용어 설명 AX (AI Transformation) AI를 통한 디지털 전환을 의미함. 가. 사업 개요 당사는 영상 분석 AI 솔루션을 개발하여 공공기관에 공급하고 있습니다. 나머지 내용입니다.'))!;
+    expect(b.summary).toBe('당사는 영상 분석 AI 솔루션을 개발하여 공공기관에 공급하고 있습니다.');
+  });
+  it('leaves the summary empty when only glossary text is found', () => {
+    const b = businessText(doc('[주요 용어 설명] 용어 해설 엑스선 산란선 저감 그리드 엑스선 촬영시 인체를 통과하면서 생기는 산란선을 줄이는 장치'))!;
+    expect(b.summary).toBe('');
+  });
+});

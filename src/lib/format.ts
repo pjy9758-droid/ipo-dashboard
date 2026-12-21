@@ -101,3 +101,11 @@ export function reasonWithoutName(reason: string, name: string): string {
   const t = reason.trimStart();
   return t.startsWith(name) && /^\s*[:：]/.test(t.slice(name.length)) ? t.slice(name.length).replace(/^\s*[:：]\s*/, '') : reason;
 }
+
+const GLOSSARY = /용어|해설|약어|이해도를\s*제고/;
+/** 저장된 한 줄 사업 요약 중 용어 해설·잘린 문장은 보이지 않게 */
+export function cleanBizSummary(s: string | undefined): string {
+  const t = (s ?? '').trim();
+  if (!t || GLOSSARY.test(t) || !/[다요]\.$/.test(t)) return '';
+  return t;
+}

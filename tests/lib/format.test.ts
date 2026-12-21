@@ -45,3 +45,14 @@ describe('reasonWithoutName', () => {
     expect(reasonWithoutName('전해액 회사', '엔켐')).toBe('전해액 회사');
   });
 });
+
+import { cleanBizSummary } from '@/lib/format';
+describe('cleanBizSummary', () => {
+  it('hides glossary text and cut-off sentences already stored', () => {
+    expect(cleanBizSummary('[주요 용어 설명] 용어 내용 OEM 주문자')).toBe('');
+    expect(cleanBizSummary('당사가 영위하고 있는 사업의 이해도를 제고하기 위해 주요 용어 해설표를 아래와 같이 기재합니다.')).toBe('');
+    expect(cleanBizSummary('AI 중심으로 재편하는 것. 당사는 제')).toBe('');
+    expect(cleanBizSummary('당사는 반도체 장비를 만듭니다.')).toBe('당사는 반도체 장비를 만듭니다.');
+    expect(cleanBizSummary(undefined)).toBe('');
+  });
+});

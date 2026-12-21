@@ -3,6 +3,14 @@ const HEAD = 1500, BODY = 15000;
 
 export interface BusinessText { head: string; body: string; summary: string }
 
+const GLOSSARY = /용어|해설|약어|이해도를\s*제고|기재합니다/;
+/** 사업 개요 첫머리에서 회사를 설명하는 첫 문장 (앞에 붙은 용어 해설표는 건너뜀). 없으면 빈 값 */
+function leadSentence(lead: string): string {
+  const sentences = lead.match(/[^.]{6,240}?니다\./g) ?? [];
+  const ok = sentences.map(x => x.replace(/^\s*([가-힣]\.\s*)?(사업\s*(개요|개황)|사업의\s*개요)\s*/, '').trim()).filter(x => x.length >= 10 && !GLOSSARY.test(x));
+  return ok.find(x => /당사|동사|회사|\(주\)|㈜/.test(x)) ?? ok[0] ?? '';
+}
+
 /** t: 태그를 지운 증권신고서 글 (dart-terms의 plain) */
 export function businessText(raw: string): BusinessText | undefined {
   const t = raw.replace(/&cr;/g, ' ').replace(/\s+/g, ' ');
@@ -17,8 +25,7 @@ export function businessText(raw: string): BusinessText | undefined {
     const end = Math.min(BODY, after >= 0 ? prod + 10 + after : BODY);
     const body = rest.slice(0, end);
     const lead = body.replace(/^1\.\s*사업의\s*개요\s*/, '').replace(/^(가\.\s*)?(사업\s*개황|사업의\s*개요|산업의\s*특성)\s*/, '');
-    const m = lead.match(/^.{6,240}?니다\./);
-    return { head: body.slice(0, HEAD), body, summary: (m ? m[0] : lead.slice(0, 160)).trim() };
+    return { head: body.slice(0, HEAD), body, summary: leadSentence(lead) };
   }
   return undefined;
 }
@@ -30,7 +37,7 @@ import { plain } from './dart-terms';
 /** 낱말 목록을 바꾸면 올린다 (전부 다시 읽음) */
 export const THEMES_V = 1;
 /** 테마 낱말을 더하면 올린다: 예전에 센 회사는 값을 유지한 채 조금씩 다시 센다 */
-export const KEYWORDS_V = 2;
+export const KEYWORDS_V = 3;   // 3: 한 줄 요약이 용어 해설표를 건너뜀
 export type ThemeEntry = { s: string; h: Record<string, [number, number]>; k?: number } | { none: true; k?: number };
 export interface ThemesFile { v: number; byId: Record<string, ThemeEntry> }
 
