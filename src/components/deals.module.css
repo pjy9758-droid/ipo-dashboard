@@ -66,3 +66,4 @@
 .llMeta { color: var(--g500); font-size: 13px; }
 .llWhy { color: var(--g700); font-size: 14px; }
 @media (max-width: 960px) { .likeListed li { grid-template-columns: 1fr; gap: 2px; } }
+.two .flush { margin-top: 0; }   /* 왼쪽 표와 높이를 맞춤 */

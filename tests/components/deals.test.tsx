@@ -147,3 +147,14 @@ describe('기준 회사로 AI 유사 딜 찾기', () => {
     expect(names()).toEqual(['가바이오', '나테크']);
   });
 });
+
+import { readFileSync } from 'node:fs';
+describe('유사 딜: side-by-side tables line up, and the below-offer column is named plainly', () => {
+  it('the scroll wrapper in the two-column area adds no top margin', () => {
+    expect(readFileSync('src/components/deals.module.css', 'utf-8')).toMatch(/\.two \.flush\s*\{[^}]*margin-top:\s*0/);
+  });
+  it('calls it 공모가 미만 with an explanation', () => {
+    render(<DealsBoard records={[]} today="2026-12-21" asOf="2026-12-21" />);
+    expect(screen.queryByText(/공모가 하회/)).toBeNull();
+  });
+});

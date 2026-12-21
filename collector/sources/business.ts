@@ -7,7 +7,7 @@ const GLOSSARY = /용어|해설|약어|이해도를\s*제고|기재합니다/;
 /** 사업 개요 첫머리에서 회사를 설명하는 첫 문장 (앞에 붙은 용어 해설표는 건너뜀). 없으면 빈 값 */
 function leadSentence(lead: string): string {
   const sentences = lead.match(/[^.]{6,240}?니다\./g) ?? [];
-  const ok = sentences.map(x => x.trim().replace(SECTION_HEAD, '').trim()).filter(x => x.length >= 10 && !GLOSSARY.test(x));
+  const ok = sentences.map(x => stripLeadHeading(x).trim()).filter(x => x.length >= 10 && !GLOSSARY.test(x));
   return ok.find(x => /당사|동사|회사|\(주\)|㈜/.test(x)) ?? ok[0] ?? '';
 }
 
@@ -32,7 +32,7 @@ export function businessText(raw: string): BusinessText | undefined {
 
 import type { IpoRecord } from '../../src/lib/types';
 import { keywordHits } from '../../src/lib/themes';
-import { SECTION_HEAD } from '../../src/lib/format';
+import { stripLeadHeading } from '../../src/lib/format';
 import { plain } from './dart-terms';
 
 /** 낱말 목록을 바꾸면 올린다 (전부 다시 읽음) */

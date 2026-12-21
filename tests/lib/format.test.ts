@@ -65,3 +65,14 @@ describe('cleanBizSummary heading prefix', () => {
     expect(cleanBizSummary('1) 산업의 특성 반도체 산업은 성장합니다.')).toBe('반도체 산업은 성장합니다.');
   });
 });
+
+describe('cleanBizSummary: any leading heading', () => {
+  it('starts at the company sentence after numbered headings', () => {
+    expect(cleanBizSummary('가. 사업분야 당사가 영위하는 의료기기 산업은 성장합니다.')).toBe('당사가 영위하는 의료기기 산업은 성장합니다.');
+    expect(cleanBizSummary('(중략) 나. 종속회사의 사업의 개요 한빛에너지(주)는 냉난방을 공급합니다.')).toBe('한빛에너지(주)는 냉난방을 공급합니다.');
+    expect(cleanBizSummary('가. 회사의 현황 (1) 회사의 주요 사업 당사는 보험 플랫폼을 운영합니다.')).toBe('당사는 보험 플랫폼을 운영합니다.');
+    expect(cleanBizSummary('가. 기업 소개 (주)와이즈넛은 검색SW를 만듭니다.')).toBe('(주)와이즈넛은 검색SW를 만듭니다.');
+    expect(cleanBizSummary('가. 업계의 현황 (1) 산업의 특성 조선 기자재산업은 조선산업과 같습니다.')).toBe('조선 기자재산업은 조선산업과 같습니다.');
+    expect(cleanBizSummary('(주)뉴엔에이아이는 AI 분석 전문기업입니다.')).toBe('(주)뉴엔에이아이는 AI 분석 전문기업입니다.');
+  });
+});

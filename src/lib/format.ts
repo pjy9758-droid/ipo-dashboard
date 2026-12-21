@@ -109,5 +109,17 @@ export const SECTION_HEAD = /^(\(?[0-9가-하]{1,2}[.)]\s*)?(사업의\s*(내용
 export function cleanBizSummary(s: string | undefined): string {
   const t = (s ?? '').trim();
   if (!t || GLOSSARY.test(t) || !/[다요]\.$/.test(t)) return '';
-  return t.replace(SECTION_HEAD, '');
+  return stripLeadHeading(t);
+}
+
+const MARK = /^\(?([0-9]{1,2}|[가나다라마바사아자차카타파하])[.)]\s*/;
+/** 문장 앞의 '(중략)', '가. ○○ 현황 (1) ○○' 같은 제목을 떼고 회사 설명이 시작하는 곳부터 */
+export function stripLeadHeading(text: string): string {
+  let t = text.trim().replace(/^\(중략\)\s*/, '');
+  if (!MARK.test(t)) return t.replace(SECTION_HEAD, '');
+  const at = t.slice(0, 80).search(/당사|동사|\(주\)|㈜/);
+  if (at > 0) { let i = at; while (i > 0 && !/\s/.test(t[i - 1])) i--; return t.slice(i); }
+  for (let k = 0; k < 4 && MARK.test(t); k++)
+    t = t.replace(/^\(?([0-9]{1,2}|[가나다라마바사아자차카타파하])[.)]\s*[가-힣 ]{0,16}?(현황|개황|특성|개요|소개|영역|분야|내용)\s*/, '');
+  return t.replace(MARK, '');
 }

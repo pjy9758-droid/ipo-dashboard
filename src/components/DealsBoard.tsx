@@ -106,7 +106,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
         <div><span>기관경쟁률 중간값</span><b>{fmtComp(sum.medianComp)}</b></div>
         <div><span>첫날 수익률 평균</span><b className={tone(sum.avgFirstDay)}>{fmtSignedPct(sum.avgFirstDay)}</b></div>
         <div><span>밴드 상단 이상</span><b>{fmtPct(sum.aboveBand, 0)}</b></div>
-        <div><span>현재 공모가 하회</span><b>{fmtPct(sum.belowOffer, 0)}</b></div>
+        <div title="지금 주가가 공모가보다 낮은 딜의 비율"><span>현재가 공모가 미만</span><b>{fmtPct(sum.belowOffer, 0)}</b></div>
       </div>
 
       <div className={d.two}>
@@ -127,9 +127,9 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
 
         <section data-testid="broker-compare">
           <h2 className={d.h2}>증권사 비교 <small>위 조건의 딜에서 대표주관 건수 상위 {TOP}곳, 공동 대표주관은 각각 셈</small></h2>
-          <div className={s.scroll}>
+          <div className={`${s.scroll} ${d.flush}`}>
             <table className={`${s.table} ${d.cmpT}`}>
-              <thead><tr><th>증권사</th><th className={s.r}>딜</th><th className={s.r}>공모금액</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>공모가 하회</th></tr></thead>
+              <thead><tr><th>증권사</th><th className={s.r}>딜</th><th className={s.r}>공모금액</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r} title="지금 주가가 공모가보다 낮은 딜의 비율">공모가 미만</th></tr></thead>
               <tbody>{cmp.map(b => (
                 <tr key={b.broker} data-testid={`b-${b.broker}`} className={b.broker === DEFAULT_FOCUS ? d.focus : ''}>
                   <td><b>{b.broker}</b></td><td className={s.r}>{b.count}건</td><td className={s.r}>{eok(b.amount)}</td>
