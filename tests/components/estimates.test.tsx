@@ -38,6 +38,12 @@ describe('achievement and rows', () => {
 });
 
 describe('추정 vs 실제 page', () => {
+  it('says up top that the companies are mostly 기술특례 and why general listings are missing', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    const n = screen.getByTestId('scope-note').textContent ?? '';
+    expect(n).toContain('기술특례');
+    expect(n).toContain('일반 상장은 지난 실적으로 공모가를 정해');
+  });
   it('lists each company with estimate, actual and rates, the filing link and the basis', () => {
     render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
     const row = screen.getByTestId('es-a');
