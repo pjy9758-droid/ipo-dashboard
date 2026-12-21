@@ -12,14 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: First prospectuses and annual reports after listing (위험요소, 추정 vs 실제)
+      - name: Lockup tables of recent listings (확약 비율 대조)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-filings.py "istie 01208751 20250102000182" || true
-      - name: KIND listed-company list (상장법인목록, 업종·주요제품)
-        run: |
-          mkdir -p out/corp
-          curl -sS -m 120 -A "Mozilla/5.0" -o out/corp/list-get.html -w "get %{http_code} %{size_download}\n" "https://kind.krx.co.kr/corpgeneral/corpList.do?method=download&searchType=13" || true
-          curl -sS -m 120 -A "Mozilla/5.0" -X POST --data-urlencode "method=download" --data-urlencode "searchType=13" -o out/corp/list-post.html -w "post %{http_code} %{size_download}\n" "https://kind.krx.co.kr/corpgeneral/corpList.do" || true
+        run: python3 repo/.github/probe-docs.py "dabio 01706509 20261208000291 20260915" "barofarm 01835829 20261030000396 20260908" "nexi 01863318 20261030000467 20260928" || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
