@@ -746,3 +746,11 @@ describe('정책 뉴스와 IPO 뉴스 나누기', () => {
     expect(within(pol).getByRole('link', { name: /정책·규제/ }).getAttribute('href')).toMatch(/\/policy\/?$/);
   });
 });
+
+describe('홈 순서: 회사 목록 다음에 온도계·계산기', () => {
+  it('the company list comes before the 온도계·계산기 row', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const list = screen.getByTestId('company-list'), calc = screen.getByTestId('allot');
+    expect(list.compareDocumentPosition(calc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
