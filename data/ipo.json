@@ -117609,7 +117609,7 @@
    }
   },
   "results": {
-   "lockupRatio": 0.00004394918981426545,
+   "lockupRatio": 0.00004272240128604681,
    "bids": {
     "above": 0,
     "top": 0,
@@ -117728,7 +117728,7 @@
   },
   "results": {
    "institutionalCompetition": 1388.6,
-   "lockupRatio": 0.0026538492854401114,
+   "lockupRatio": 0.0024974746795819684,
    "bids": {
     "above": 0,
     "top": 0,
@@ -119873,7 +119873,7 @@
    ]
   },
   "results": {
-   "lockupRatio": 0,
+   "lockupRatio": 0.0007330885794929266,
    "bids": {
     "above": 0,
     "top": 0,
@@ -122024,7 +122024,7 @@
   },
   "results": {
    "institutionalCompetition": 152.36,
-   "lockupRatio": 0.000026958973833619998,
+   "lockupRatio": 0.00034907617727169925,
    "bids": {
     "above": 7,
     "top": 74,
@@ -123020,7 +123020,7 @@
    }
   },
   "results": {
-   "lockupRatio": 0.0000483971352767687,
+   "lockupRatio": 0.00004730060194746038,
    "bids": {
     "above": 0,
     "top": 0,
@@ -123320,7 +123320,7 @@
    "retailCompetition": 1.6071
   },
   "prices": {
-   "firstDayClose": 16830
+   "firstDayClose": 12680
   },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260127000301",
@@ -123833,7 +123833,7 @@
    ]
   },
   "results": {
-   "lockupRatio": 7.780186696472043e-7,
+   "lockupRatio": 7.496058572402631e-7,
    "bids": {
     "above": 0,
     "top": 0,
@@ -124819,7 +124819,7 @@
    "sponsors": [
     "미래에셋증권 주식회사"
    ],
-   "result": "심사 승인",
+   "result": "상장 승인",
    "type": "신규상장"
   },
   "financials": {
