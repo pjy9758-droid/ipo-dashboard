@@ -10,7 +10,9 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 interface Run { createdAt: string; event: string; status: string; conclusion: string; minutes?: number }
 interface Visitors { daily: { date: string; views: number; visits: number }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[] }
-interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string } }
+interface ChatUsage { month: string; questions: number; costUsd: number; avgUsd: number; refused: number; refusals: { day: string; kind: string; q: string }[] }
+interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string }; chat?: ChatUsage | { error: string } }
+const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투자 권유', offtopic: 'IPO 무관' };
 
 const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_merger: '스팩합병', reit: '리츠', transfer: '이전상장', relisting: '재상장' };
 const EVENT: Record<string, string> = { schedule: '정기', workflow_dispatch: '수동', push: '배포만' };
@@ -49,7 +51,8 @@ export function AdminBoard() {
     </main>
   );
 
-  const { stats, runs = [], visitors } = data;
+  const { stats, runs = [], visitors, chat } = data;
+  const c = chat && 'month' in chat ? chat : undefined;
   const v = visitors && 'daily' in visitors ? visitors : undefined;
   const last30 = v?.daily.slice(-30) ?? [];
   const maxDay = Math.max(1, ...last30.map(d => Math.max(d.views, d.visits)));
@@ -58,6 +61,20 @@ export function AdminBoard() {
   return (
     <main className={s.wrap}>
       <FitLine>관리자 <small>{kst(data.builtAt)} 기준</small></FitLine>
+
+      <section className={s.sec} data-testid="chat-usage">
+        <h2>AI에게 묻기 {c && <small>{c.month}</small>}</h2>
+        {!c ? <p className={s.muted}>{chat && 'error' in chat ? `불러오지 못함: ${chat.error}` : '아직 기록 없음'}</p> : <>
+          <dl className={s.kpis}>
+            <div><dt>질문</dt><dd>{c.questions.toLocaleString()}건</dd></div>
+            <div><dt>쓴 비용</dt><dd>${c.costUsd.toFixed(2)}</dd></div>
+            <div><dt>질문당 평균</dt><dd>${c.avgUsd.toFixed(3)}</dd></div>
+            <div><dt>거절</dt><dd>거절 {c.refused.toLocaleString()}건</dd></div>
+          </dl>
+          {c.refusals.length > 0 && <table className={s.table}><thead><tr><th>날짜</th><th>종류</th><th>질문 앞부분</th></tr></thead>
+            <tbody>{c.refusals.slice(0, 30).map((x, i) => <tr key={i}><td>{md(x.day)}</td><td>{KIND_LABEL[x.kind] ?? x.kind}</td><td>{x.q}</td></tr>)}</tbody></table>}
+        </>}
+      </section>
 
       <section className={s.sec} data-testid="visitors">
         <h2>방문자 <small>하루 단위 집계, 매일 쌓음</small></h2>

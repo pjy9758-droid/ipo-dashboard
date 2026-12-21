@@ -53,6 +53,8 @@ jobs:
         run: |
           npx --yes wrangler@4 deploy
           printf '%s' "${{ secrets.ANTHROPIC_API_KEY }}" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY
+          # 관리자 페이지가 이달 사용 현황을 읽을 때 쓰는 키 (관리자 비밀번호 자체가 아니라 거기서 만든 값)
+          if [ -n "${{ secrets.ADMIN_PASSWORD }}" ]; then printf '%s' "${{ secrets.ADMIN_PASSWORD }}:chat-stats" | sha256sum | cut -d' ' -f1 | tr -d '\n' | npx --yes wrangler@4 secret put STATS_KEY; fi
       - name: Publish the endpoint for the site
         if: env.SKIP != '1'
         run: |

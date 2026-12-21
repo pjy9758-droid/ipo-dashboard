@@ -1,5 +1,6 @@
 /** 배포 직전: 관리자 페이지 데이터(수집 현황·수집 이력·방문자)를 ADMIN_PASSWORD로 잠가 public/admin.enc.json 에 쓴다.
  *  저장소에는 올리지 않는다 (배포 산출물에만 들어감). 비밀번호가 없으면 아무것도 쓰지 않는다. */
+import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { loadRecords, loadThemes, loadIndustry, loadDisclosureIndex } from '../src/lib/data';
 import { todayKst } from '../src/lib/dates';
@@ -54,6 +55,17 @@ if (token && account) {
   } catch (e) { visitors = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: visitors failed: ${(e as Error).message}`); }
 }
 
-const pack = await encryptJson({ builtAt: new Date().toISOString(), stats, runs, ...(visitors ? { visitors } : {}) }, PW);
+// AI에게 묻기 이달 사용 현황: 채팅 서버의 /stats (관리자 비밀번호에서 만든 키로만 열림)
+let chat: unknown;
+try {
+  const ep = JSON.parse(readFileSync('public/chat-endpoint.json', 'utf-8')) as { url?: string };
+  if (ep.url) {
+    const key = createHash('sha256').update(`${PW}:chat-stats`).digest('hex');
+    const res = await fetch(`${ep.url}/stats`, { headers: { 'x-stats-key': key } });
+    chat = res.ok ? await res.json() : { error: `HTTP ${res.status}` };
+  }
+} catch (e) { chat = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: chat stats failed: ${(e as Error).message}`); }
+
+const pack = await encryptJson({ builtAt: new Date().toISOString(), stats, runs, ...(visitors ? { visitors } : {}), ...(chat ? { chat } : {}) }, PW);
 writeFileSync('public/admin.enc.json', JSON.stringify(pack));
 console.log(`admin: locked (${stats.listed} listed, ${runs.length} runs, visitors ${visitors ? ('error' in (visitors as object) ? 'error' : `ok, ${(visitors as Visitors).daily.length} days`) : 'off'})`);

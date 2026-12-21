@@ -91,3 +91,52 @@ describe('isDevRequest (AI에게 묻기는 개발 지시를 받지 않는다)', 
     ]) expect(isDevRequest(q), q).toBe(false);
   });
 });
+
+import { isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, REFUSAL_TEXT } from '../../worker/src/logic';
+describe('isAdviceRequest (매수·매도·종목 추천은 받지 않는다)', () => {
+  it('flags buy/sell and pick requests', () => {
+    for (const q of ['인터엑스 지금 사도 돼?', '내일 팔까요?', '공모주 종목 추천해줘', '목표주가 얼마야', '이거 더 오를까?', '청약 넣을까 말까'])
+      expect(isAdviceRequest(q), q).toBe(true);
+  });
+  it('lets data questions through', () => {
+    for (const q of ['인터엑스 첫날 수익률은?', '매수 확약 비율이 높은 딜은?', '2025년 상장한 로봇 회사 목록'])
+      expect(isAdviceRequest(q), q).toBe(false);
+  });
+});
+
+describe('sanitizeAnswer (외부 링크·연락처를 내보내지 않는다)', () => {
+  it('drops urls, emails and phone numbers', () => {
+    const out = sanitizeAnswer('자세한 내용은 https://evil.example/x 또는 www.foo.com, abc@mail.com, 010-1234-5678, 02-123-4567로 문의');
+    expect(out).not.toMatch(/https?:|www\.|@mail|010-1234|02-123/);
+  });
+  it('keeps numbers that are data', () => {
+    expect(sanitizeAnswer('공모가 18,000원, 기관경쟁률 1,234.5:1, 2026-12-21 상장')).toBe('공모가 18,000원, 기관경쟁률 1,234.5:1, 2026-12-21 상장');
+  });
+});
+
+describe('refusals and stats', () => {
+  it('knows the refusal answer', () => {
+    expect(isRefusalAnswer(REFUSAL_TEXT)).toBe(true);
+    expect(isRefusalAnswer(`${REFUSAL_TEXT} `)).toBe(true);
+    expect(isRefusalAnswer('인터엑스의 기관경쟁률은 83.8:1입니다.')).toBe(false);
+  });
+  it('blocks a visitor for the day after 3 refusals, without touching others', async () => {
+    const kv = memKv();
+    for (let i = 0; i < 3; i++) await recordRefusal(kv, '9.9.9.9', now, 'dev', `코드 짜줘 ${i}`);
+    const r = await takeQuota(kv, '9.9.9.9', now);
+    expect(r.ok).toBe(false);
+    expect(r.ok ? '' : r.reason).toContain('거절');
+    expect((await takeQuota(kv, '8.8.8.8', now)).ok).toBe(true);
+  });
+  it('keeps the month count, cost and refusals (question cut to 30 chars, no IP)', async () => {
+    const kv = memKv();
+    await recordQuestion(kv, now, 0.2); await recordQuestion(kv, now, 0.1);
+    await recordRefusal(kv, '1.2.3.4', now, 'offtopic', '가'.repeat(50));
+    const s = await monthStats(kv, now);
+    expect(s).toMatchObject({ month: '2026-12', questions: 2, refused: 1 });
+    expect(s.costUsd).toBeCloseTo(0.3);
+    expect(s.avgUsd).toBeCloseTo(0.15);
+    expect(s.refusals[0]).toEqual({ day: '2026-12-21', kind: 'offtopic', q: '가'.repeat(30) });
+    expect(JSON.stringify(s)).not.toContain('1.2.3.4');
+  });
+});

@@ -19,6 +19,7 @@ export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEF
   if (spent >= lim.monthCapUsd) return { ok: false, reason: '이번 달 사용 한도에 닿아 다음 달 1일에 다시 열립니다.' };
   const total = Number(await kv.get(`day:${day}`) ?? 0);
   if (total >= lim.perDay) return { ok: false, reason: '오늘 전체 질문 수가 다 찼습니다. 내일 다시 이용해 주세요.' };
+  if (Number(await kv.get(`strike:${day}:${ip}`) ?? 0) >= STRIKES) return { ok: false, reason: '거절된 질문이 많아 오늘은 더 이용할 수 없습니다. 내일 다시 이용해 주세요.' };
   const mine = Number(await kv.get(`ip:${day}:${ip}`) ?? 0);
   if (mine >= lim.perIp) return { ok: false, reason: `질문은 하루 ${lim.perIp}번까지입니다. 내일 다시 이용해 주세요.` };
   await kv.put(`day:${day}`, String(total + 1), { expirationTtl: 3 * 86400 });
@@ -73,4 +74,56 @@ const DEV_PATTERNS: RegExp[] = [
 ];
 export function isDevRequest(q: string): boolean {
   return DEV_PATTERNS.some(p => p.test(q));
+}
+
+/** 매수·매도 판단, 종목 추천, 주가 전망 요청 (투자 권유로 오해받지 않게 받지 않는다) */
+const ADVICE = /(사도|사야|팔아도|팔아야|들어가도|넣어도)\s*(돼|되|할|하|될)|(살까|팔까|넣을까|들어갈까|매수할까|매도할까)|종목\s*추천|추천\s*(종목|주)|목표\s*주?가|(오를|떨어질|오르|떨어지)(까|나요|을까|ㄹ까)|(전망|향후\s*주가).{0,6}(어때|알려|예측)/;
+export function isAdviceRequest(q: string): boolean { return ADVICE.test(q); }
+
+/** 답에서 외부 링크·이메일·전화번호를 지운다 (근거 링크는 사이트 안 회사 페이지로만 따로 붙인다) */
+export function sanitizeAnswer(text: string): string {
+  return text
+    .replace(/\bhttps?:\/\/\S+/gi, '')
+    .replace(/\bwww\.\S+/gi, '')
+    .replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')
+    .replace(/\b0\d{1,2}[-.\s]\d{3,4}[-.\s]\d{4}\b/g, '')
+    .replace(/[ \t]{2,}/g, ' ');
+}
+
+/** AI가 IPO와 관계없는 질문이라 거절한 답인지 (안내문에서 이 문장만 쓰라고 정해 둔다) */
+export const REFUSAL_TEXT = 'IPO 자료 질문에만 답합니다.';
+export const isRefusalAnswer = (a: string) => a.trim().startsWith(REFUSAL_TEXT) && a.trim().length <= REFUSAL_TEXT.length + 40;
+
+/** 하루에 거절이 이만큼 쌓이면 그 사람은 그날 더 묻지 못한다 */
+export const STRIKES = 3;
+export type RefusalKind = 'dev' | 'advice' | 'offtopic';
+
+/** 거절 기록: 그 사람의 오늘 거절 수 +1, 이달 목록에 날짜·종류·질문 앞 30자 (IP는 남기지 않음) */
+export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: RefusalKind, q: string): Promise<void> {
+  const { day, month } = kstStamp(now);
+  const sk = `strike:${day}:${ip}`;
+  await kv.put(sk, String(Number(await kv.get(sk) ?? 0) + 1), { expirationTtl: 2 * 86400 });
+  const lk = `refusals:${month}`;
+  const list = JSON.parse(await kv.get(lk) ?? '[]') as { day: string; kind: RefusalKind; q: string }[];
+  list.unshift({ day, kind, q: [...q.replace(/\s+/g, ' ').trim()].slice(0, 30).join('') });
+  await kv.put(lk, JSON.stringify(list.slice(0, 200)), { expirationTtl: 62 * 86400 });
+  const ck = `refused:${month}`;
+  await kv.put(ck, String(Number(await kv.get(ck) ?? 0) + 1), { expirationTtl: 62 * 86400 });
+}
+
+/** API를 부른 질문 하나: 이달 질문 수 +1, 비용 더하기 */
+export async function recordQuestion(kv: Kv, now: Date, usd: number): Promise<void> {
+  const { month } = kstStamp(now);
+  await kv.put(`q:${month}`, String(Number(await kv.get(`q:${month}`) ?? 0) + 1), { expirationTtl: 62 * 86400 });
+  await addCost(kv, now, usd);
+}
+
+/** 관리자 페이지용 이달 통계 */
+export async function monthStats(kv: Kv, now: Date) {
+  const { month } = kstStamp(now);
+  const questions = Number(await kv.get(`q:${month}`) ?? 0);
+  const costUsd = Number(await kv.get(`cost:${month}`) ?? 0) / 1e6;
+  return { month, questions, costUsd, avgUsd: questions ? costUsd / questions : 0,
+    refused: Number(await kv.get(`refused:${month}`) ?? 0),
+    refusals: JSON.parse(await kv.get(`refusals:${month}`) ?? '[]') as { day: string; kind: RefusalKind; q: string }[] };
 }

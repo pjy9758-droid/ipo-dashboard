@@ -51,3 +51,6 @@
 .dailyBox { max-height: 320px; overflow-y: auto; margin-bottom: 24px; border-bottom: 1px solid var(--g100); }
 .dailyBox thead th { position: sticky; top: 0; background: #fff; }
 .r { text-align: right !important; font-variant-numeric: tabular-nums; }
+dl.kpis { margin: 0 0 16px; flex-wrap: wrap; row-gap: 12px; }
+.kpis dt { font-size: 13px; color: var(--g500); }
+.kpis dd { margin: 0; font-size: 26px; font-weight: 800; }
