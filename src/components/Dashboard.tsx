@@ -480,7 +480,9 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
 function News({ items }: { items: RankedNews[] }) {
   const policy = items.filter(n => n.tag === '정책'), ipo = items.filter(n => n.tag !== '정책');
   return <>
-    {policy.length > 0 && <NewsBox title="정책 뉴스" testId="policy-news" items={policy} first={4} showTag={false} />}
+    {policy.length > 0 ? <NewsBox title="정책 뉴스" testId="policy-news" items={policy} first={4} showTag={false} />
+      : <div className={s.news} data-testid="policy-news"><h3 className={s.asideTitle}>정책 뉴스</h3>
+          <p className={s.newsEmpty}>최근 정책·규제 기사가 없습니다. 지난 기사는 <Link href="/policy/">정책·규제</Link>에서 볼 수 있습니다.</p></div>}
     {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
   </>;
 }

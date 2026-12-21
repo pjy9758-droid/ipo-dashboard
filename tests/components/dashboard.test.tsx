@@ -739,8 +739,10 @@ describe('정책 뉴스와 IPO 뉴스 나누기', () => {
     expect(within(ipo).getByText('대형 IPO 상장')).toBeTruthy();
     expect(within(ipo).getByText('보통 IPO 기사')).toBeTruthy();
   });
-  it('no policy box when there is no policy story', () => {
+  it('with no policy story the box stays and says so, with a link to 정책·규제', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={items.slice(1)} />);
-    expect(screen.queryByTestId('policy-news')).toBeNull();
+    const pol = screen.getByTestId('policy-news');
+    expect(pol.textContent).toContain('최근 정책·규제 기사가 없습니다');
+    expect(within(pol).getByRole('link', { name: /정책·규제/ }).getAttribute('href')).toMatch(/\/policy\/?$/);
   });
 });
