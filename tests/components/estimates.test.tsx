@@ -54,6 +54,17 @@ describe('추정 vs 실제 page', () => {
     expect(row.textContent).toContain('-45억');
     expect(within(row).getByRole('link', { name: /신고서/ }).getAttribute('href')).toContain('rcpNo=r1');
   });
+  it('other estimate years open under the company row, with far years waiting for their report', () => {
+    const rows = estimateRows(rs, data, r => r.offer.underwriters);
+    expect(rows[0].others.map(o => [o.year, o.act ? 'act' : 'wait'])).toEqual([['2026', 'wait']]);
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    expect(screen.queryByTestId('es-a-2026')).toBeNull();
+    fireEvent.click(within(screen.getByTestId('es-a')).getByRole('button', { name: '다른 연도 1개' }));
+    const sub = screen.getByTestId('es-a-2026');
+    expect(sub.textContent).toContain('876억');                    // 2026년 추정 매출
+    expect(sub.textContent).toContain('2027년 3월 사업보고서 뒤');   // 아직 실적 없음
+    expect(within(screen.getByTestId('es-b')).queryByRole('button')).toBeNull();   // 다른 연도가 없으면 버튼 없음
+  });
   it('shows a summary of how often estimates were met', () => {
     render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
     expect(screen.getByTestId('es-hit').textContent).toContain('50%');

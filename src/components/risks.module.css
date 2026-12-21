@@ -62,3 +62,9 @@
 .grp li details p { margin: 6px 0 10px; }
 .openAll { margin-left: auto; font: inherit; font-size: 14px; color: var(--accent, #c8283e); background: none; border: 1px solid var(--accent, #c8283e);
   border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+/* 추정 실적: 다른 추정 연도 */
+.yrBtn { display: block; margin-top: 4px; font: inherit; font-size: 13px; color: var(--g600, #4e5968); background: none; border: 1px solid var(--g300, #d1d6db);
+  border-radius: 6px; padding: 1px 8px; cursor: pointer; white-space: nowrap; }
+.yrBtn[aria-expanded="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); }
+.sub td { background: var(--g50, #f9fafb); }
+.wait { color: var(--g500, #8b95a1); font-size: 13px; text-align: right; white-space: nowrap; }

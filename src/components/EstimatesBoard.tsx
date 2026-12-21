@@ -1,6 +1,6 @@
 'use client';
 import { trackLabel } from '@/lib/format';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile } from '@/lib/estimates';
@@ -15,10 +15,18 @@ const pct = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)}%`
 const tone = (x: number | null) => (x == null ? '' : x >= 1 ? s.up : s.down);
 
 /** 추정 실적 vs 실제 실적: 신고서 추정 손익과 상장 뒤 사업보고서 실적, 주관사별 달성률 */
+/** 실적이 아직 없는 추정 연도: 다음 해 3월 사업보고서가 나와야 대조할 수 있다 */
+function waitText(year: string, asOf: string): string {
+  const due = `${Number(year) + 1}-03-31`;
+  return due >= asOf ? `${Number(year) + 1}년 3월 사업보고서 뒤 확인` : '실적 미수집';
+}
+
 export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; data: EstimatesFile['byId']; asOf: string }) {
   const all = useMemo(() => estimateRows(records, data, r => leadBrokers(r).length ? leadBrokers(r) : r.offer.underwriters), [records, data]);
   const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort();
   const [from, setFrom] = useState('');
+  const [open, setOpen] = useState<Set<string>>(new Set());   // 다른 추정 연도를 펼친 회사
+  const toggle = (id: string) => setOpen(p => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [broker, setBroker] = useState('');
   const [track, setTrack] = useState('');
   const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
@@ -71,9 +79,9 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
         <div className={s.scroll}>
           <table className={s.table}>
             <thead><tr><th>회사</th><th>상장일</th><th>대표주관</th><th>트랙</th><th className={s.r}>추정 매출</th><th className={s.r}>실제 매출</th><th className={s.r}>달성률</th><th className={s.r}>추정 순이익</th><th className={s.r}>실제 순이익</th><th className={s.r}>달성률</th><th>원문</th></tr></thead>
-            <tbody>{rows.map(x => (
-              <tr key={x.id} data-testid={`es-${x.id}`}>
-                <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link></td>
+            <tbody>{rows.map(x => (<Fragment key={x.id}>
+              <tr data-testid={`es-${x.id}`}>
+                <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link>{x.others.length > 0 && <button type="button" className={k.yrBtn} aria-expanded={open.has(x.id)} onClick={() => toggle(x.id)}>다른 연도 {x.others.length}개</button>}</td>
                 <td>{x.listing}</td>
                 <td>{x.brokers.join(', ')}</td>
                 <td data-testid="est-track" className={recOf.get(x.id) && trackLabel(recOf.get(x.id)!) ? undefined : s.unk}>{(recOf.get(x.id) && trackLabel(recOf.get(x.id)!)) ?? '미확인'}</td>
@@ -81,7 +89,21 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
                 <td className={s.r} data-testid="act-rev">{eok(x.act.rev)}<small className={s.yr}>{x.year}년 실적</small></td><td className={`${s.r} ${tone(x.revRate)}`}>{pct(x.revRate)}</td>
                 <td className={s.r}>{eok(x.est.net)}</td><td className={s.r}>{eok(x.act.net)}</td><td className={`${s.r} ${tone(x.netRate)}`}>{pct(x.netRate)}</td>
                 <td><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${rcept(x.id)}`} target="_blank" rel="noopener noreferrer">신고서</a>{x.ok ? '' : ' (확인 필요)'}</td>
-              </tr>))}
+              </tr>
+              {open.has(x.id) && x.others.map(o => (
+                <tr key={o.year} className={k.sub} data-testid={`es-${x.id}-${o.year}`}>
+                  <td colSpan={4} />
+                  <td className={s.r}>{eok(o.est.rev)}<small className={s.yr}>{o.year}년 추정{o.used ? '' : ' (참고)'}</small></td>
+                  {o.act ? <>
+                    <td className={s.r}>{eok(o.act.rev)}<small className={s.yr}>{o.year}년 실적</small></td><td className={`${s.r} ${tone(o.revRate)}`}>{pct(o.revRate)}</td>
+                    <td className={s.r}>{eok(o.est.net)}</td><td className={s.r}>{eok(o.act.net)}</td><td className={`${s.r} ${tone(o.netRate)}`}>{pct(o.netRate)}</td>
+                  </> : <>
+                    <td colSpan={2} className={k.wait}>{waitText(o.year, asOf)}</td>
+                    <td className={s.r}>{eok(o.est.net)}</td><td colSpan={2} />
+                  </>}
+                  <td />
+                </tr>))}
+            </Fragment>))}
             </tbody>
           </table>
         </div>

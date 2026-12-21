@@ -23,6 +23,8 @@ export function achievement(est: number | null, act: number | null): number | nu
 export interface EstimateRow {
   id: string; name: string; listing: string; brokers: string[]; year: string; used: boolean;
   est: Figures; act: Figures; revRate: number | null; netRate: number | null; ok: boolean;
+  /** 대표 연도 말고 신고서에 있는 다른 추정 연도 (실적이 아직 없으면 act가 null) */
+  others: { year: string; used: boolean; est: Figures; act: Figures | null; revRate: number | null; netRate: number | null }[];
 }
 
 /** 표 한 줄 = 회사 하나의 대표 연도: 공모가 산정에 쓴 연도 중 실적이 나온 가장 늦은 해, 없으면 실적이 나온 가장 늦은 추정 연도 */
@@ -37,7 +39,11 @@ export function estimateRows(records: IpoRecord[], data: EstimatesFile['byId'], 
     const year = (usedDone.length ? usedDone : years).at(-1)!;
     const est = e.est[year], act = e.actual[year];
     rows.push({ id: r.id, name: r.name, listing: r.dates.listing ?? '', brokers: brokersOf(r), year, used: e.used.includes(Number(year)),
-      est, act, revRate: achievement(est.rev, act.rev), netRate: achievement(est.net, act.net), ok: e.ok });
+      est, act, revRate: achievement(est.rev, act.rev), netRate: achievement(est.net, act.net), ok: e.ok,
+      others: Object.keys(e.est).filter(y => y !== year).sort().map(y => {
+        const o = e.actual[y] ?? null, f = e.est[y];
+        return { year: y, used: e.used.includes(Number(y)), est: f, act: o, revRate: o ? achievement(f.rev, o.rev) : null, netRate: o ? achievement(f.net, o.net) : null };
+      }) });
   }
   return rows.sort((a, b) => b.listing.localeCompare(a.listing));
 }
