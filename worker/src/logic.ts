@@ -4,7 +4,7 @@ import type { ChatCompany } from '../../src/lib/chat-data';
 export interface Kv { get(key: string): Promise<string | null>; put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void> }
 
 export interface Limits { perIp: number; perDay: number; monthCapUsd: number }
-export const DEFAULT_LIMITS: Limits = { perIp: 5, perDay: 80, monthCapUsd: 20 };
+export const DEFAULT_LIMITS: Limits = { perIp: 3, perDay: 80, monthCapUsd: 20 };
 
 /** 한국 시간 기준 날짜·달 */
 export function kstStamp(now: Date): { day: string; month: string } {

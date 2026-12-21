@@ -39,7 +39,7 @@ export function AskBoard({ filings }: { filings: number }) {
         <FitLine>신고서 Q&amp;A</FitLine>
         <FitLine as="p" className={s.sub} min={11}>사이트에 모은 증권신고서·DART·KIND 자료에서 AI가 찾아 답합니다</FitLine>
       </header>
-      <p className={k.note} data-testid="ask-note">미리 수집한 {filings.toLocaleString('ko-KR')}건의 증권신고서 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 5번까지입니다.</p>
+      <p className={k.note} data-testid="ask-note">미리 수집한 {filings.toLocaleString('ko-KR')}건의 증권신고서 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
 
       {endpoint === null ? <p className={k.wait}>준비 중입니다. 곧 열립니다.</p> : (
         <form className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { takeQuota, addCost, searchDeals, companyDetail, kstStamp, type Kv } from '../../worker/src/logic';
+import { takeQuota, addCost, searchDeals, companyDetail, kstStamp, DEFAULT_LIMITS, type Kv } from '../../worker/src/logic';
 import type { ChatCompany } from '@/lib/chat-data';
 
 function memKv(): Kv & { m: Map<string, string> } {
@@ -57,5 +57,11 @@ describe('search and detail', () => {
     expect((companyDetail(data, '가로봇') as ChatCompany).risk?.b).toEqual(['경쟁 위험']);
     expect((companyDetail(data, '바이오') as ChatCompany).id).toBe('b');
     expect(companyDetail(data, '없는회사')).toHaveProperty('error');
+  });
+});
+
+describe('default daily limit', () => {
+  it('lets one person ask 3 questions a day', () => {
+    expect(DEFAULT_LIMITS.perIp).toBe(3);
   });
 });

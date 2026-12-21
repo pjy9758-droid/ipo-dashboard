@@ -39,10 +39,11 @@ describe('신고서 Q&A', () => {
     expect(screen.getByTestId('ask-note').textContent).toContain('미리 수집한 837건의 증권신고서 데이터를 확인해서 답변을 작성합니다');
     expect(screen.getByTestId('ask-note').textContent).toMatch(/AI/);
     expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
+    expect(screen.getByTestId('ask-note').textContent).toContain('하루 3번까지');
   });
-  it('the 딜 분석 menu has a 신고서 Q&A tab', () => {
+  it('the top menu has a 신고서 Q&A link', () => {
     render(<SiteNav current="ask" />);
-    expect(screen.getByRole('link', { name: '신고서 Q&A' }).getAttribute('href')).toMatch(/^\/deals\/ask\/?$/);
+    expect(screen.getByRole('link', { name: '신고서 Q&A' }).getAttribute('href')).toMatch(/^\/ask\/?$/);
   });
 });
 
