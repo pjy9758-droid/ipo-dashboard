@@ -41,7 +41,7 @@
   .links a[data-hl] { display: none; }
   .nav a.aiMobile { display: inline-flex; align-items: center; order: 1; margin: 0 8px 8px auto; color: var(--accent); font-weight: 700; font-size: 13.5px; border: 1.5px solid var(--accent); border-radius: 999px; padding: 4px 10px; line-height: 1.2; }
   .nav a.aiMobile.on { background: #fdf1f3; }
-  .searchDesk { order: 2; min-width: 0; flex: 1 1 72px; max-width: 150px; }
+  .searchDesk { order: 2; min-width: 0; flex: 1 1 0; max-width: 150px; }   /* 기준 폭 0: 아무리 좁아도 줄바꿈 없이 로고 줄에 남는다 */
   .links { order: 3; }
 }
 /* 'AI에게 묻기'의 AI 두 글자: 빨간 음영 */
