@@ -1,4 +1,4 @@
-import { firstFilings, loadCorpFill } from './sources/corp-fill';
+import { firstFilings, loadCorpFill, withCorpFill } from './sources/corp-fill';
 /** 상장 회사의 첫 증권신고서 '사업의 내용'에서 테마 낱말을 세어 data/themes.json 에 쌓는다 (업종 전문성 테마용) */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import type { IpoRecord } from '../src/lib/types';
@@ -10,7 +10,7 @@ import { riskHeadings, riskSectionLines, updateRisks, risksRemaining, RISKS_V, t
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 테마 수집 건너뜀'); process.exit(0); }
 const file = 'data/themes.json';
-const records = (JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[])
+const records = withCorpFill(JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[], loadCorpFill())
   .filter(r => r.listingType === 'general' && (r.dates.listing ?? r.dates.registrationFiled ?? '') >= '2016');
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData;
 const first = firstFilings(raw.dart, loadCorpFill());   // 옛 상장사는 보충 목록에서

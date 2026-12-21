@@ -15,3 +15,8 @@ export function firstFilings(dart: Pick<DartOffering, 'corpCode' | 'rceptNo'>[],
   for (const d of dart) m.set(d.corpCode, d.rceptNo);
   return m;
 }
+
+/** 고유번호가 없는 기록에 보충 고유번호를 붙인다 (id와 이미 있는 고유번호는 그대로) */
+export function withCorpFill<T extends { id: string; corpCode?: string }>(records: T[], fill: CorpFill): T[] {
+  return records.map(r => !r.corpCode && fill[r.id] ? { ...r, corpCode: fill[r.id].corpCode } : r);
+}

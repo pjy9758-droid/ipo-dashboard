@@ -192,3 +192,12 @@ describe('고유번호 보충 (DART 공모 목록에서 못 짝지은 옛 상장
     expect(m.get('2')).toBe('b');
   });
 });
+
+import { withCorpFill } from '../../collector/sources/corp-fill';
+describe('withCorpFill', () => {
+  it('gives saved records the filled corp code (keeping ids and existing codes)', () => {
+    const rs = [{ id: 'a', corpCode: undefined }, { id: 'b', corpCode: '9' }] as never[];
+    const out = withCorpFill(rs, { a: { corpCode: '1', rceptNo: 'x' }, b: { corpCode: '2', rceptNo: 'y' } }) as { id: string; corpCode?: string }[];
+    expect(out.map(r => [r.id, r.corpCode])).toEqual([['a', '1'], ['b', '9']]);
+  });
+});
