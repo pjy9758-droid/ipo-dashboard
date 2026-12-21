@@ -214,3 +214,9 @@ describe('심사 목록: 업종 칸 간격', () => {
     expect(css).toMatch(/\.rvList \.indCol\s*\{[^}]*padding-left:\s*28px/);
   });
 });
+
+describe('홈 필터도 B안만', () => {
+  it('home chips draw no check box of their own', () => {
+    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).not.toMatch(/\.chip(\.off)?::before/);
+  });
+});
