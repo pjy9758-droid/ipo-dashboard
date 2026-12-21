@@ -68,3 +68,9 @@
 .yrBtn[aria-expanded="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); }
 .sub td { background: var(--g50, #f9fafb); }
 .wait { color: var(--g500, #8b95a1); font-size: 13px; text-align: right; white-space: nowrap; }
+/* 기준 회사 테마·업종 바꾸기 */
+.terms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; font-size: 14px; color: var(--g600, #4e5968); }
+.terms button { font: inherit; font-size: 14px; color: var(--g700, #333d4b); background: var(--g100, #f2f4f6); border: 1px solid transparent; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+.terms button[aria-pressed="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); background: #fff; }
+.warn { margin: 8px 0 0; font-size: 14px; color: var(--accent, #c8283e); }
+.cat { font-size: 13px; color: var(--g500, #8b95a1); margin-left: 6px; }

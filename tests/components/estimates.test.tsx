@@ -65,6 +65,16 @@ describe('추정 vs 실제 page', () => {
     expect(sub.textContent).toContain('2027년 3월 사업보고서 뒤');   // 아직 실적 없음
     expect(within(screen.getByTestId('es-b')).queryByRole('button')).toBeNull();   // 다른 연도가 없으면 버튼 없음
   });
+  it('opened years run oldest first, starting on the company row', () => {
+    const d2 = { ...data, b: { ...data.b, est: { '2024': { rev: 9000, op: 900, net: 700 }, '2025': { rev: 10000, op: 1000, net: 800 } },
+      actual: { '2024': { rev: 8000, op: 500, net: 400, fs: '연결' as const }, '2025': { rev: 12000, op: 1500, net: 1000, fs: '연결' as const } } } };
+    render(<EstimatesBoard records={rs} data={d2} asOf="2026-12-21" />);
+    expect(screen.getByTestId('es-b').textContent).toContain('2025년 추정');   // 접혀 있을 땐 공모가 산정 연도
+    fireEvent.click(within(screen.getByTestId('es-b')).getByRole('button', { name: '다른 연도 1개' }));
+    expect(screen.getByTestId('es-b').textContent).toContain('2024년 추정');
+    expect(screen.getByTestId('es-b-2025').textContent).toContain('2025년 추정');
+    expect(screen.queryByTestId('es-b-2024')).toBeNull();
+  });
   it('shows a summary of how often estimates were met', () => {
     render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
     expect(screen.getByTestId('es-hit').textContent).toContain('50%');

@@ -14,22 +14,38 @@ import k from './risks.module.css';
 /** 투자위험요소 벤치마크: 같은 테마 회사들이 신고서에 쓴 위험을 유형별로, 고른 회사에 빠진 흔한 위험 */
 export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecord[]; risks: Record<string, RiskEntry>; themes: Record<string, { t: string[] }>; asOf: string }) {
   const [q, setQ] = useState('');
-  const [like, setLike] = useState('');
+  const [likeName, setLikeName] = useState('');   // 기준 회사 칸에 쓴 이름
   const [shown, setShown] = useState(10);
   const withRisks = useMemo(() => records.filter(r => risks[r.id] && !('none' in risks[r.id])), [records, risks]);
-  const anchor = withRisks.find(r => r.id === like);
-  const useTheme = q.trim() || (anchor ? themes[anchor.id]?.t[0] ?? '' : '');
+  const anchor = withRisks.find(r => r.name === likeName.trim());
+  const anchorTerms = anchor ? [...(themes[anchor.id]?.t ?? []), ...(anchor.financials?.industry ? [anchor.financials.industry] : [])] : [];
+  const pickAnchor = (name: string) => {
+    setLikeName(name);
+    const r = withRisks.find(x => x.name === name.trim());
+    if (r) { setQ(themes[r.id]?.t[0] ?? r.financials?.industry ?? ''); setShown(10); }   // 기준 회사의 테마로 비교 대상을 맞춘다
+  };
+  const useTheme = q.trim();
   // 테마 이름이나 업종(KIND 업종명)의 한 부분으로 찾는다
   const pool = useMemo(() => useTheme ? withRisks.filter(r => (themes[r.id]?.t ?? []).some(t => t.includes(useTheme)) || (r.financials?.industry ?? '').includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
   const newest = useMemo(() => [...pool].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')), [pool]);
   const industries = useMemo(() => [...new Set(withRisks.map(r => r.financials?.industry).filter((x): x is string => !!x))].sort(), [withRisks]);
   const bench = useMemo(() => riskBenchmark(pool, risks), [pool, risks]);
+  const peers = useMemo(() => (anchor ? pool.filter(r => r.id !== anchor.id) : pool), [pool, anchor]);   // 기준 회사는 비교 대상에서 뺀다
+  const peerBench = useMemo(() => riskBenchmark(peers, risks), [peers, risks]);
+  const mismatch = anchor && useTheme && !anchorTerms.some(t => t.includes(useTheme));
   const titles = useMemo(() => useTheme ? themeTitles(pool, risks) : [], [useTheme, pool, risks]);
   const anchorCats = useMemo(() => {
     const h = anchor && risks[anchor.id];
     return h && !('none' in h) ? new Set([...h.b, ...h.c].map(riskCategory)) : null;
   }, [anchor, risks]);
-  const gap = anchorCats ? bench.rows.filter(x => x.share >= 0.3 && x.category !== '그 밖의 위험' && !anchorCats.has(x.category)) : [];
+  const gap = anchorCats ? peerBench.rows.filter(x => x.share >= 0.3 && x.category !== '그 밖의 위험' && !anchorCats.has(x.category)) : [];
+  // 기준 회사만 쓴 위험: 비교 회사 10% 미만이 쓴 유형의 제목 (분류 안 된 제목 포함)
+  const own = useMemo(() => {
+    const h = anchor && risks[anchor.id];
+    if (!h || 'none' in h) return [];
+    const share = new Map(peerBench.rows.map(x => [x.category, x.share]));
+    return [...h.b, ...h.c].filter(t => { const c = riskCategory(t); return c === '그 밖의 위험' || (share.get(c) ?? 0) < 0.1; });
+  }, [anchor, risks, peerBench]);
   const pct = (x: number) => `${Math.round(x * 100)}%`;
 
   return (
@@ -41,26 +57,37 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
 
       <FilterBar>
         <FilterGroup label="기준 회사" aria="기준 회사 고르기">
-          <select aria-label="기준 회사" className={s.sel} value={like} onChange={e => setLike(e.target.value)}>
-            <option value="">고르지 않음</option>
-            {[...withRisks].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-          </select>
+          <input aria-label="기준 회사" className={`${s.sel} ${k.q}`} list="risk-co" value={likeName} placeholder="회사 이름" onChange={e => pickAnchor(e.target.value)} />
+          <datalist id="risk-co">
+            {[...withRisks].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => <option key={r.id} value={r.name} />)}
+          </datalist>
         </FilterGroup>
         <FilterGroup label="테마·업종" aria="테마나 업종으로 찾기">
-          <input aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder={anchor && useTheme ? `기준 회사 테마 (${useTheme})` : '예: 로봇, 2차전지, 의약품'} onChange={e => { setQ(e.target.value); setShown(10); }} />
+          <input aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder="예: 로봇, 2차전지, 의약품" onChange={e => { setQ(e.target.value); setShown(10); }} />
           <datalist id="risk-q">
             {THEME_GROUPS.flatMap(g => g.themes.map(t => <option key={'t' + t.name} value={t.name} />))}
             {industries.map(x => <option key={'i' + x} value={x} />)}
           </datalist>
         </FilterGroup>
       </FilterBar>
+      {anchor && anchorTerms.length > 0 && (
+        <p className={k.terms}>{anchor.name}의 테마·업종으로 비교: {anchorTerms.map(t => <button key={t} type="button" aria-pressed={t === useTheme} onClick={() => { setQ(t); setShown(10); }}>{t}</button>)}</p>
+      )}
+      {mismatch && <p className={k.warn} data-testid="risk-mismatch">{anchor!.name}은 {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
 
       {anchor && (
         <section className={k.gap} data-testid="risk-gap">
-          <h2>{anchor.name} 신고서에 없는 흔한 위험 <small>{useTheme ? `${useTheme} 회사` : '전체 회사'} 30% 이상이 쓴 유형</small></h2>
+          <h2>{anchor.name} 신고서에 없는 흔한 위험 <small>{anchor.name}을 뺀 {useTheme ? `${useTheme} ` : ''}회사 {peerBench.companies}곳 중 30% 이상이 쓴 유형</small></h2>
           {gap.length === 0 ? <p className={k.none}>빠진 흔한 유형이 없습니다.</p> : (
-            <ul>{gap.map(x => <li key={x.category}><b>{x.category}</b> <span>{pct(x.share)}가 씀</span>{x.examples[0] && <em>예: {x.examples[0].title} ({x.examples[0].name})</em>}</li>)}</ul>
+            <ul>{gap.map(x => <li key={x.category}><b>{x.category}</b> <span>{pct(x.share)}가 씀 ({peerBench.companies}곳 중 {x.count}곳)</span>
+              {x.examples.slice(0, 2).map(e => <em key={e.id}>예: {e.title} (<Link href={`/company/${e.id}/`}>{e.name}</Link>)</em>)}</li>)}</ul>
           )}
+        </section>
+      )}
+      {anchor && own.length > 0 && (
+        <section className={k.gap} data-testid="risk-own">
+          <h2>{anchor.name}만 쓴 위험 <small>비교 회사 10% 미만이 쓴 유형, 회사 고유 위험인지 확인용</small></h2>
+          <ul>{own.map(t => <li key={t}><b>{t}</b> <small className={k.cat}>{riskCategory(t)}</small></li>)}</ul>
         </section>
       )}
 

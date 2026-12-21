@@ -35,7 +35,7 @@ describe('위험요소 벤치마크', () => {
   });
   it('for a chosen company, lists common risks in its theme that its filing does not have', () => {
     render(<RisksBoard records={rs} risks={{ ...risks, b: { b: ['산업 내 경쟁 심화에 따른 위험'], c: [], e: [] } }} themes={themes} asOf="2026-12-21" />);
-    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: 'b' } });
+    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: '나로봇' } });
     const gap = screen.getByTestId('risk-gap');
     expect(gap.textContent).toContain('환율');
     expect(gap.textContent).not.toContain('경쟁 심화');
@@ -43,6 +43,34 @@ describe('위험요소 벤치마크', () => {
   it('the 딜 분석 menu has a 위험요소 tab', () => {
     render(<SiteNav current="risks" />);
     expect(screen.getAllByRole('link', { name: '투자위험 비교' })[0].getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
+  });
+});
+
+describe('기준 회사 고르기', () => {
+  const r2 = { ...risks, b: { b: ['산업 내 경쟁 심화에 따른 위험'], c: ['원재료 가격 변동 위험'], e: [] } };
+  it('typing a company name fills its theme, offers its other themes, and compares with the others only', () => {
+    const th = { ...themes, b: { t: ['로봇', '산업 자동화'] } };
+    render(<RisksBoard records={rs} risks={r2} themes={th} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: '나로봇' } });
+    expect((screen.getByLabelText('테마·업종 검색') as HTMLInputElement).value).toBe('로봇');
+    expect(screen.getByRole('button', { name: '산업 자동화' })).toBeTruthy();
+    const gap = screen.getByTestId('risk-gap');
+    expect(gap.textContent).toContain('나로봇을 뺀 로봇 회사 1곳');
+    expect(gap.textContent).toContain('환율');
+    expect(gap.textContent).toContain('1곳 중 1곳');
+  });
+  it('lists the risks only the chosen company wrote, so the team can check they belong', () => {
+    render(<RisksBoard records={rs} risks={r2} themes={themes} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: '나로봇' } });
+    const own = screen.getByTestId('risk-own');
+    expect(own.textContent).toContain('원재료 가격 변동 위험');
+    expect(own.textContent).not.toContain('경쟁 심화');
+  });
+  it('says so when the typed theme is not one of the chosen company themes', () => {
+    render(<RisksBoard records={rs} risks={r2} themes={themes} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('기준 회사'), { target: { value: '나로봇' } });
+    fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: 'ADC' } });
+    expect(screen.getByTestId('risk-mismatch').textContent).toContain('나로봇은 ADC 회사가 아닙니다');
   });
 });
 
