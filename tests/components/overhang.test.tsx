@@ -46,6 +46,6 @@ describe('OverhangBoard', () => {
 describe('nav', () => {
   it('has an 오버행 link', () => {
     render(<SiteNav current="overhang" />);
-    expect(screen.getByRole('link', { name: '오버행' }).getAttribute('href')).toMatch(/^\/overhang\/?$/);
+    expect(screen.getAllByRole('link', { name: '오버행' })[0].getAttribute('href')).toMatch(/^\/overhang\/?$/);
   });
 });

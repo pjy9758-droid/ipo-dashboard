@@ -46,3 +46,15 @@
 }
 /* 'AI에게 묻기'의 AI 두 글자: 빨간 음영 */
 .nav [data-ai] { background: var(--accent); color: #fff; border-radius: 4px; padding: 0 4px; margin-right: 2px; font-weight: 800; }
+/* 위 메뉴에 마우스를 올리거나 Tab으로 오면 하위 메뉴 미리보기 (누르면 바로 이동) */
+.item { position: relative; display: flex; align-items: center; height: 60px; }
+.drop { display: none; position: absolute; top: calc(100% - 6px); left: -12px; z-index: 20; min-width: 148px; padding: 6px;
+  background: #fff; border: 1px solid var(--g200); border-radius: 10px; box-shadow: 0 10px 28px rgba(20, 24, 31, .10); }
+.item:hover .drop, .item:focus-within .drop { display: block; }
+.nav .drop a { display: block; padding: 8px 12px; border-radius: 6px; font-size: 14.5px; font-weight: 500; color: var(--g700); }
+.nav .drop a:hover, .nav .drop a:focus-visible { background: var(--g100); color: var(--g900); outline: none; }
+.nav .drop a.dropOn { color: var(--g900); font-weight: 700; }
+@media (max-width: 960px) {
+  .drop { display: none !important; }
+  .item { height: auto; }
+}

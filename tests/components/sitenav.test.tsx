@@ -6,7 +6,7 @@ import { execSync } from 'node:child_process';
 import { SiteNav } from '@/components/SiteNav';
 
 afterEach(cleanup);
-const top = () => within(screen.getByTestId('nav-top')).getAllByRole('link');
+const top = () => within(screen.getByTestId('nav-top')).getAllByRole('link').filter(a => !a.closest('[data-testid="nav-drop"]'));
 const sub = () => screen.queryByTestId('nav-sub');
 
 describe('묶음 메뉴', () => {
@@ -62,7 +62,7 @@ describe('brand and search', () => {
   });
   it('holdings tab is 보유 물량 at /holdings/', () => {
     render(<SiteNav current="holdings" />);
-    const m = screen.getByRole('link', { name: '보유 물량' });
+    const m = within(sub()!).getByRole('link', { name: '보유 물량' });
     expect(m.getAttribute('href')).toMatch(/^\/holdings\/?$/);
     expect(m.className).toMatch(/on/i);
   });
@@ -136,3 +136,22 @@ describe('phone search stays on the first row', () => {
     expect(css).toMatch(/\.searchDesk \{ order: 2; min-width: 0; flex: 1 1 0;/);
   });
 });
+
+describe('위 메뉴에 마우스를 올리면 하위 메뉴 미리보기', () => {
+  it('each group with several pages carries a drop-down of its pages, clickable', () => {
+    render(<SiteNav current="home" />);
+    const drops = screen.getAllByTestId('nav-drop');
+    expect(drops).toHaveLength(6);                      // AI에게 묻기는 한 페이지라 없음
+    const stats = drops.find(d => d.getAttribute('aria-label') === '통계 하위 메뉴')!;
+    const links = within(stats).getAllByRole('link');
+    expect(links.map(a => a.textContent)).toEqual(['개요', '예비심사', '수요예측', '섹터·테마', '상장 후 성과']);
+    expect(links[4].getAttribute('href')).toMatch(/^\/stats\/after\/?$/);
+  });
+  it('the drop-down shows on hover and keyboard focus, and never on phones', () => {
+    const css = readFileSync('src/components/sitenav.module.css', 'utf-8');
+    expect(css).toMatch(/\.item:hover\s+\.drop/);
+    expect(css).toMatch(/\.item:focus-within\s+\.drop/);
+    expect(css).toMatch(/@media \(max-width: 960px\)\s*\{[^}]*\.drop\s*\{\s*display:\s*none\s*!important/);
+  });
+});
+

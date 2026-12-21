@@ -34,7 +34,17 @@ export function SiteNav({ current }: { current: Page }) {
           {GROUPS.map(g => {
             const on = g === group;
             const single = g.tabs.length === 1;   // 홈처럼 페이지가 하나뿐인 묶음
-            return <Link key={g.label} href={g.tabs[0].href} className={on ? s.on : ''} data-hl={g.hl ? '' : undefined} aria-current={on && single ? 'page' : undefined}>{g.hl ? <AiName /> : g.label}</Link>;
+            return (
+              <div key={g.label} className={s.item}>
+                <Link href={g.tabs[0].href} className={on ? s.on : ''} data-hl={g.hl ? '' : undefined} aria-current={on && single ? 'page' : undefined}>{g.hl ? <AiName /> : g.label}</Link>
+                {/* 마우스를 올리면 하위 메뉴 미리보기 (PC만) */}
+                {!single && (
+                  <div className={s.drop} data-testid="nav-drop" aria-label={`${g.label} 하위 메뉴`}>
+                    {g.tabs.map(t => <Link key={t.key} href={t.href} className={t.key === current ? s.dropOn : ''}>{t.label}</Link>)}
+                  </div>
+                )}
+              </div>
+            );
           })}
         </div>
         <span className={s.searchDesk}><SearchBox /></span>

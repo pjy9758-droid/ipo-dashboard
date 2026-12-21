@@ -36,6 +36,6 @@ describe('QueueBoard', () => {
 describe('nav', () => {
   it('has a 심사 경과 link', () => {
     render(<SiteNav current="queue" />);
-    expect(screen.getByRole('link', { name: '심사 대기 현황' }).getAttribute('href')).toMatch(/^\/queue\/?$/);
+    expect(screen.getAllByRole('link', { name: '심사 대기 현황' })[0].getAttribute('href')).toMatch(/^\/queue\/?$/);
   });
 });

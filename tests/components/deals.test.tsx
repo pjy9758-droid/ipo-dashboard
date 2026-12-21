@@ -76,7 +76,7 @@ describe('nav', () => {
   it('has a 딜 분석 link', () => {
     render(<SiteNav current="deals" />);
     expect(screen.getByRole('link', { name: '딜 분석' }).getAttribute('href')).toMatch(/^\/deals\/?$/);
-    const a = screen.getByRole('link', { name: '유사 딜 찾기' });
+    const a = screen.getAllByRole('link', { name: '유사 딜 찾기' }).find(x => x.getAttribute('aria-current'))!;   // 미리보기 메뉴가 아닌 아래 줄 탭
     expect(a.getAttribute('href')).toMatch(/^\/deals\/?$/);
     expect(a.getAttribute('aria-current')).toBe('page');
   });

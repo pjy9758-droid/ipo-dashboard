@@ -49,7 +49,7 @@ describe('CalendarBoard', () => {
   });
   it('nav has 공모 캘린더', () => {
     render(<SiteNav current="calendar" />);
-    expect(screen.getByRole('link', { name: '공모 캘린더' }).getAttribute('href')).toMatch(/^\/calendar\/?$/);
+    expect(screen.getAllByRole('link', { name: '공모 캘린더' })[0].getAttribute('href')).toMatch(/^\/calendar\/?$/);
   });
 });
 

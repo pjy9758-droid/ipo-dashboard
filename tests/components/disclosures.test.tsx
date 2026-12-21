@@ -41,7 +41,7 @@ describe('DisclosureSearch', () => {
   });
   it('nav has a 공시 검색 link', () => {
     render(<SiteNav current="disclosures" />);
-    expect(screen.getByRole('link', { name: '공시 검색' }).getAttribute('href')).toMatch(/^\/disclosures\/?$/);
+    expect(screen.getAllByRole('link', { name: '공시 검색' })[0].getAttribute('href')).toMatch(/^\/disclosures\/?$/);
   });
 });
 
