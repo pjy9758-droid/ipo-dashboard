@@ -47,8 +47,13 @@ jobs:
         timeout-minutes: 90
         continue-on-error: true
         # 한 번에 300건: 220건에 약 50분 걸려서, 90분 제한 안에 끝나는 만큼 (다 끝나야 저장됨)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '300' }
-        run: npm run themes
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '300', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          # 테마 일괄 다시 읽기(themes-backfill)가 도는 중이면 그쪽에 맡긴다
+          if gh run list --repo "$GITHUB_REPOSITORY" --workflow themes-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q .; then
+            echo "테마 일괄 다시 읽기 중: 건너뜀"; touch /tmp/themes-backfill-active; exit 0
+          fi
+          npm run themes
       - name: DART filings for ten years, one file per company (공시 10년치)
         timeout-minutes: 60
         continue-on-error: true
@@ -81,6 +86,7 @@ jobs:
       - name: Check no key in data
         run: if grep -rqF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data public; then echo "key found in data"; exit 1; fi
       - name: Commit data
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           git config user.name "ipo-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -88,9 +94,12 @@ jobs:
           git diff --cached --quiet && { echo "no change"; exit 0; }
           MSG="data: update $(TZ=Asia/Seoul date '+%F %H:%M') KST"
           # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
+          # 테마 일괄 다시 읽기가 도는 중이면 테마·위험요소 파일은 그쪽 결과를 그대로 둔다
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow themes-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q . && touch /tmp/themes-backfill-active || true
           cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
           for i in 1 2 3 4; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && { cp data/visitors.enc.json /tmp/vh 2>/dev/null || rm -f /tmp/vh; } && rm -rf data && cp -r /tmp/fresh-data data && { [ ! -f /tmp/vh ] || cp /tmp/vh data/visitors.enc.json; } && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
+              && { [ ! -f /tmp/themes-backfill-active ] || git checkout -q HEAD -- data/themes.json data/risks.json; } \
               && git add -A data public && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
           done
