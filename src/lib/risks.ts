@@ -1,7 +1,8 @@
 import type { IpoRecord, ListingTrack } from './types';
 
 /** 증권신고서 투자위험요소 제목 (data/risks.json): b 사업위험, c 회사위험, e 기타위험 */
-export type RiskHeadings = { b: string[]; c: string[]; e: string[] };
+/** k: 제목이 아닌 위험요소 장 본문에서 찾은 특례 문구 (제목이 없던 옛 신고서용) */
+export type RiskHeadings = { b: string[]; c: string[]; e: string[]; k?: ListingTrack };
 export type RiskEntry = RiskHeadings | { none: true };
 
 /** 위험 유형: 위에서부터 먼저 맞는 것 (자금 조달이 원재료 '조달'보다 먼저) */
@@ -120,7 +121,18 @@ const RISK_TRACKS: [ListingTrack, RegExp][] = [
 ];
 export function trackFromRisks(h: RiskHeadings): ListingTrack | undefined {
   const titles = [...h.b, ...h.c, ...h.e];
-  return RISK_TRACKS.find(([, re]) => titles.some(t => re.test(t)))?.[0];
+  return RISK_TRACKS.find(([, re]) => titles.some(t => re.test(t)))?.[0] ?? h.k;
+}
+
+/** 본문에서는 뜻이 분명한 말만 본다 ('기술성 평가'처럼 일반 회사도 쓸 수 있는 말은 뺌) */
+const TEXT_TRACKS: [ListingTrack, RegExp][] = [
+  ['bizmodel', /사업\s?모델\s?특례/],
+  ['growth', /성장성\s?추천/],
+  ['tech', /기술\s?성장\s?기업|기술\s?특례/],
+  ['unprofitable', /이익\s?미실현\s?기업/],
+];
+export function trackFromText(text: string): ListingTrack | undefined {
+  return TEXT_TRACKS.find(([, re]) => re.test(text))?.[0];
 }
 
 /** 신고서 문구로 찾은 트랙을 위험요소 제목으로 바로잡는다.

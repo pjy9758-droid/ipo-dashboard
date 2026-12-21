@@ -93,3 +93,26 @@ describe('risksRemaining', () => {
     expect(risksRemaining(rs, { v: RISKS_V, byId: old.byId }, c => `r${c}`)).toBe(1);
   });
 });
+
+describe('2016~2017년 신고서 (제목 없이 가. 뒤에 긴 문단)', () => {
+  const old = `<TITLE ATOC="Y">Ⅲ. 투자위험요소</TITLE><TITLE ATOC="Y">1. 사업위험</TITLE>
+<TABLE><TR><TD><SPAN>가. </SPAN><SPAN>당사는 일반의약품인 첩부제(파스), 외용액제 등을 전문으로 생산하고 있습니다. 따라서 제약산업의 시장 환경에 따라 실적이 변동할 수 있습니다. 2015년 국내 의약품 시장규모는 19.24조원입니다.</SPAN></TD></TR></TABLE>
+<TITLE ATOC="Y">2. 회사위험</TITLE><TABLE><TR><TD><SPAN>가. </SPAN><SPAN>당사는 코스닥시장 상장규정상 기술성장기업으로서 상장특례를 적용받아 상장을 추진하고 있으며 향후 수익성이 낮을 수 있습니다.</SPAN></TD></TR></TABLE>
+<TITLE ATOC="Y">Ⅳ. 인수인의 의견(분석기관의 평가의견)</TITLE>`;
+  it('uses the first sentence of each 가. paragraph when the section has no short titles', () => {
+    const h = riskHeadings(riskSectionLines(old));
+    expect(h.b).toEqual(['당사는 일반의약품인 첩부제(파스), 외용액제 등을 전문으로 생산하고 있습니다.']);
+    expect(h.c.length).toBe(1);
+  });
+  it('keeps the special-track word found anywhere in the section', () => {
+    expect(riskHeadings(riskSectionLines(old)).k).toBe('tech');
+  });
+  it('does not mix sentences into filings that have real short titles', () => {
+    const xml = `<TITLE>Ⅲ. 투자위험요소</TITLE><TITLE>1. 사업위험</TITLE><P>가. 산업환경 변화에 따른 위험&cr;</P>
+<P>나. 당사는 오랫동안 이 사업을 해 왔으며 앞으로도 시장의 변화에 맞추어 꾸준히 제품을 개발해 나갈 계획입니다. 그러나 결과는 알 수 없습니다.</P>
+<TITLE>Ⅳ. 인수인의 의견</TITLE>`;
+    const h = riskHeadings(riskSectionLines(xml));
+    expect(h.b).toEqual(['산업환경 변화에 따른 위험']);
+    expect(h.k).toBeUndefined();
+  });
+});

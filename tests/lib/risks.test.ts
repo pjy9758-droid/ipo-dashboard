@@ -125,3 +125,13 @@ describe('applyRiskTracks', () => {
     expect(applyRiskTracks([rec({ id: 'x', track: 'tech' })], R)[0].track).toBe('tech');
   });
 });
+
+describe('trackFromRisks: 본문에서 찾은 특례 문구', () => {
+  it('falls back to the track word found in the section text', () => {
+    expect(trackFromRisks({ b: ['당사는 의약품을 생산하고 있습니다.'], c: [], e: [], k: 'tech' })).toBe('tech');
+  });
+  it('titles win over the text word', () => {
+    expect(trackFromRisks({ b: ['이익미실현기업 상장 관련 위험'], c: [], e: [], k: 'tech' })).toBe('unprofitable');
+  });
+});
+

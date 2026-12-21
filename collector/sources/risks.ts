@@ -1,7 +1,8 @@
 /** 증권신고서 'III. 투자위험요소'에서 위험 제목을 뽑는다 (사업·회사·기타) */
-import type { IpoRecord } from '../../src/lib/types';
+import type { IpoRecord, ListingTrack } from '../../src/lib/types';
+import { trackFromText } from '../../src/lib/risks';
 
-export interface RiskHeadings { b: string[]; c: string[]; e: string[] }
+export interface RiskHeadings { b: string[]; c: string[]; e: string[]; k?: ListingTrack }
 
 /** 신고서 원문(XML)에서 투자위험요소 부분만 줄 단위 글로 (문단·표 칸마다 한 줄) */
 export function riskSectionLines(xml: string): string[] {
@@ -29,7 +30,8 @@ const MAX_TITLE = 80;
 export function riskHeadings(lines: string[]): RiskHeadings {
   const out: RiskHeadings = { b: [], c: [], e: [] };
   const key = { 사업: 'b', 회사: 'c', 기타: 'e' } as const;
-  let sec: keyof RiskHeadings | undefined;
+  const fb: RiskHeadings = { b: [], c: [], e: [] };   // 짧은 제목이 없던 옛 신고서: 문단 첫 문장
+  let sec: 'b' | 'c' | 'e' | undefined;
   for (const line of lines) {
     const s = line.match(SECTION);
     if (s) { sec = key[s[1] as keyof typeof key]; continue; }
@@ -38,19 +40,28 @@ export function riskHeadings(lines: string[]): RiskHeadings {
     if (!m) continue;
     const body = m[1];
     const end = body.match(END_WORD);
-    if (!end || end.index! > MAX_TITLE) continue;
+    if (!end || end.index! > MAX_TITLE) {
+      const first = body.match(/^.{10,120}?니다\./)?.[0];
+      if (first && !fb[sec].includes(first)) fb[sec].push(first);
+      continue;
+    }
     let title = body.slice(0, end.index! + end[0].length).trim();
     const tail = body.slice(end.index! + end[0].length).trim();
     if (tail.startsWith('(') && tail.indexOf(')') > 0 && tail.indexOf(')') < 40) title += ' ' + tail.slice(0, tail.indexOf(')') + 1);
     if (/^(제\s?\d|영\s?제|[가-하]목)/.test(title)) continue;
     if (!out[sec].includes(title)) out[sec].push(title);
   }
+  if (!out.b.length && !out.c.length && !out.e.length) {
+    Object.assign(out, fb);
+    const k = trackFromText(lines.join(' '));
+    if (k) out.k = k;
+  }
   return out;
 }
 
 
 /** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */
-export const RISKS_V = 2;   // 2: 옛 신고서의 Ⅲ. 투자위험요소
+export const RISKS_V = 3;   // 2: 옛 신고서의 Ⅲ. 투자위험요소 3: 제목 없는 옛 신고서는 첫 문장과 본문 특례 문구
 export type RiskEntry = RiskHeadings | { none: true };
 export interface RisksFile { v: number; byId: Record<string, RiskEntry> }
 
