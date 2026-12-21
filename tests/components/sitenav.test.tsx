@@ -83,10 +83,10 @@ describe('신고서 Q&A stands out in the top menu', () => {
     expect(hl.map(a => a.textContent)).toEqual(['AI에게 묻기']);
     expect(within(screen.getByTestId('nav-sub')).queryByRole('link', { name: 'AI에게 묻기' })).toBeNull();
   });
-  it('the highlight is a red outlined pill with a red AI mark', () => {
+  it('the highlight is a red outlined pill with no extra AI mark (the name already says AI)', () => {
     const css = readFileSync('src/components/sitenav.module.css', 'utf8');
     expect(css).toMatch(/a\[data-hl\]\s*\{[^}]*color:\s*var\(--accent\)[^}]*border:\s*1\.5px solid var\(--accent\)[^}]*border-radius:\s*999px/i);
-    expect(css).toMatch(/\[data-hl\]::after\s*\{[^}]*content:\s*'AI'[^}]*background:\s*var\(--accent\)[^}]*color:\s*#fff/i);
+    expect(css).not.toContain("content: 'AI'");
   });
 });
 
