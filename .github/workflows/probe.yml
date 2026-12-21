@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Lines after risk titles in recent filings (요즘 신고서 위험 제목 뒤 글)
+      - name: How estimate tables are written in the 54 filings (추정 손익 표 표현 찾기)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-heads.py "deoksan 20260724000342" "creates 20260904000286" "pgt 20261120000538" || true
+        run: python3 repo/.github/probe-est.py repo/.github/est54.json || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
