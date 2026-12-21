@@ -40,7 +40,7 @@ describe('묶음 메뉴', () => {
   it('groups hold the right pages', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
     expect(tabsOf('listings')).toEqual(['상장기업 리스트', '심사 대기 현황']);
-    expect(tabsOf('stats-after')).toEqual(['개요', '예비심사', '수요예측', '상장 후 성과', '섹터·테마']);
+    expect(tabsOf('stats-after')).toEqual(['개요', '예비심사', '수요예측', '섹터·테마', '상장 후 성과']);
     expect(tabsOf('league')).toEqual(['심사 청구 순위', '리그테이블', '업종별 강점', '보유 물량']);
     expect(tabsOf('policy')).toEqual(['정책·규제', '공시 검색']);
   });

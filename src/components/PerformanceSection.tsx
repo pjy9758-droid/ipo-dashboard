@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import { FACTORS, METRICS, performanceBy, type Factor } from '@/lib/performance';
+import type { LongPrices } from '@/lib/yearly';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
 
@@ -9,13 +10,13 @@ const FIRST = 2016;
 const signed = (x: number | null) => (x == null ? DASH : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
 
 /** 요인(기관경쟁률·밴드 위치·확약 비율·공모 규모·할인율·대표주관)별 상장 후 수익률 비교 */
-export function PerformanceSection({ records, today }: { records: IpoRecord[]; today: string }) {
+export function PerformanceSection({ records, today, long }: { records: IpoRecord[]; today: string; long?: LongPrices }) {
   const thisYear = Number(today.slice(0, 4));
   const [factor, setFactor] = useState<Factor>('inst');
   const [stat, setStat] = useState<'avg' | 'median'>('avg');
   const [from, setFrom] = useState(FIRST);
   const [to, setTo] = useState(thisYear);
-  const groups = useMemo(() => performanceBy(records, factor, { from, to, today }), [records, factor, from, to, today]);
+  const groups = useMemo(() => performanceBy(records, factor, { from, to, today, long }), [records, factor, from, to, today, long]);
   const f = FACTORS.find(x => x.key === factor)!;
   const years = Array.from({ length: thisYear - FIRST + 1 }, (_, i) => thisYear - i);
   return (
@@ -47,7 +48,7 @@ export function PerformanceSection({ records, today }: { records: IpoRecord[]; t
           </tbody>
         </table>
       </div>
-      <p className={s.secNote}>1개월~1년은 그 기간이 지난 회사만 셉니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.</p>
+      <p className={s.secNote}>1개월~3년은 그 기간이 지난 회사만 셉니다. 2·3년은 KRX 종가 기준입니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.</p>
     </section>
   );
 }

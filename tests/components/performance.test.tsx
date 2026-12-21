@@ -14,7 +14,7 @@ describe('딜 성과 분석', () => {
   it('starts on 기관경쟁률 with one row per bucket and returns per horizon', () => {
     render(<PerformanceSection records={rs} today="2026-12-15" />);
     const t = screen.getByTestId('perf-table');
-    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['구간', '건수', '첫날', '1개월', '3개월', '6개월', '1년', '현재']);
+    expect(within(t).getAllByRole('columnheader').map(c => c.textContent)).toEqual(['구간', '건수', '첫날', '1개월', '3개월', '6개월', '1년', '2년', '3년', '현재']);
     const top = within(t).getByText('1,000:1 이상').closest('tr')!;
     expect(top.textContent).toContain('+20.0%');
     expect(top.textContent).toContain('상회 1/2');

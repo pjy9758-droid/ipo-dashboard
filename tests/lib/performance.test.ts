@@ -53,3 +53,21 @@ describe('performanceBy', () => {
     expect(g.find(x => x.label === '삼성')!.n).toBe(1);
   });
 });
+
+describe('performanceBy 2·3년', () => {
+  it('adds 2-year and 3-year returns from KRX closes, counting only deals old enough', () => {
+    const rs = [
+      L('old', { dates: { listing: '2022-03-10' }, results: { institutionalCompetition: 1200 } }),
+      L('new', { dates: { listing: '2025-03-10' }, results: { institutionalCompetition: 1300 } }),
+    ];
+    const long = { now: {}, byId: { old: { year2: { date: '2024-03-11', close: 15_000, shares: 1 }, year3: { date: '2025-03-10', close: 8_000, shares: 1 } } } };
+    const top = performanceBy(rs, 'inst', { from: 2016, to: 2026, today: T, long })[3].metrics;
+    expect(top.year2.avg).toBeCloseTo(0.5);
+    expect(top.year3.avg).toBeCloseTo(-0.2);
+    expect([top.year2.n, top.year2.up]).toEqual([1, 1]);
+  });
+  it('lists the horizons in order with 2년 and 3년 after 1년', async () => {
+    const { METRICS } = await import('@/lib/performance');
+    expect(METRICS.map(m => m.label)).toEqual(['첫날', '1개월', '3개월', '6개월', '1년', '2년', '3년', '현재']);
+  });
+});
