@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Headings of old filings without risks (위험요소 못 읽은 신고서의 제목)
-        env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-heads.py "hands 20161021000221" "duol 20160621000202" "shinshin 20170112000338" "woori 20160617000424" || true
+      - name: Raw start of an old risk section (옛 위험요소 장 원문 앞부분)
+        env: { K: '${{ secrets.DART_API_KEY }}', SPAN: '9000' }
+        run: python3 repo/.github/probe-raw.py "shinshin 20170112000338 Ⅲ.&#160;투자위험요소" "shinshin2 20170112000338 투자위험요소</" || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true

@@ -3,7 +3,7 @@ import io, os, sys, urllib.request, zipfile
 K = os.environ['K']; API = 'https://opendart.fss.or.kr/api'
 os.makedirs('out/raw', exist_ok=True)
 for arg in sys.argv[1:]:
-    name, no, kw = arg.split()
+    name, no, kw = arg.split(None, 2)
     b = urllib.request.urlopen(f'{API}/document.xml?crtfc_key={K}&rcept_no={no}', timeout=60).read()
     z = zipfile.ZipFile(io.BytesIO(b)); n = [f for f in z.namelist() if f.startswith(no)] or z.namelist()
     raw = z.read(n[0])
