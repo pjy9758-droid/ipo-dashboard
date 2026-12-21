@@ -452,7 +452,7 @@ const won = (x: number) => `${x.toLocaleString('ko-KR')}원`;
 /** 이번 주 일정 한 줄 정보: 시장 · 가격(확정가 또는 희망공모가) · 경쟁률(청약은 기관, 상장은 일반청약) · 대표주관 */
 /** 이번 주 일정 한 줄 정보: 시장, 가격, 경쟁률, 주관사를 칸마다 따로 */
 function eventInfo(r: IpoRecord, kind: string): string[] {
-  const o = r.offer, price = o.finalPrice != null ? `공모가 ${won(o.finalPrice)}`
+  const o = r.offer, price = o.finalPrice != null ? won(o.finalPrice)
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
   const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
   const comp = x != null ? `${kind === '상장' ? '일반' : '기관'} ${fmtComp(x)}` : '';
@@ -478,7 +478,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><span className={s.dot} style={{ background: e.kind === '청약' ? 'var(--accent)' : e.kind === '상장' ? 'var(--ok)' : 'var(--g500)' }} />{e.name} {e.kind}</Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{((xs: string[]) => [xs.slice(0, 2), xs.slice(2)].filter(l => l.length).map((l, k) => <span key={k} className={s.evLine}>{l.map((t, j) => <span key={j}>{t}</span>)}</span>))(eventInfo(byId.get(e.id)!, e.kind))}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><em className={s.evKind} data-kind={e.kind} data-testid="ev-kind">{e.kind}</em><b>{e.name}</b></Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j}>{t}</span>)}</small>}</li>
               ))}
             </ul>
           </div>

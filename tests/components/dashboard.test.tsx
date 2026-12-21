@@ -316,12 +316,17 @@ describe('Dashboard', () => {
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
     expect(today.firstElementChild!.textContent).toBe('15화');   // 날짜 옆 '오늘' 글씨 표 대신 배경색으로만 (줄이 밀리지 않게)
-    // 가운뎃점으로 잇지 않고 칸마다 따로 (시장, 가격, 경쟁률, 주관사)
-    // 줄마다: 첫 줄 시장·가격, 둘째 줄 경쟁률·주관사
-    const info = (n: string) => [...within(week).getByRole('link', { name: new RegExp(n) }).parentElement!.querySelector('[data-testid="ev-info"]')!.children]
-      .map(line => [...line.children].map(c => c.textContent).join('|')).join(' / ');
-    expect(info('오늘상장')).toBe('코스닥|공모가 12,000원 / 일반 1,234.5:1|미래');   // 상장은 일반경쟁률, 청약은 기관경쟁률
-    expect(info('내일청약')).toBe('코스피|희망 9,500~11,500원 / 한투');
+    // 가운뎃점으로 잇지 않고 칸마다 따로, 한 줄에 (시장, 가격, 경쟁률, 주관사)
+    const item = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!;
+    const info = (n: string) => [...item(n).querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
+    expect(info('오늘상장')).toBe('코스닥|12,000원|일반 1,234.5:1|미래');   // 확정 공모가는 '공모가' 글자 없이 (한 줄에 들어가게)   // 상장은 일반경쟁률, 청약은 기관경쟁률
+    expect(info('내일청약')).toBe('코스피|희망 9,500~11,500원|한투');
+    // 종류는 이름 앞 색 꼬리표, 이름은 굵게
+    const link = within(week).getByRole('link', { name: /오늘상장/ });
+    expect(link.querySelector('[data-testid="ev-kind"]')!.textContent).toBe('상장');
+    expect(link.querySelector('[data-testid="ev-kind"]')!.getAttribute('data-kind')).toBe('상장');
+    expect(link.querySelector('b')!.textContent).toBe('오늘상장');
+    expect(link.textContent).toBe('상장오늘상장');
     expect(week.textContent).not.toContain(' · ');
   });
   it('shows the latest IPO news linking out', () => {

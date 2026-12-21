@@ -269,3 +269,13 @@ describe('리그테이블 최근 대표주관 칸', () => {
     expect(css).toMatch(/\.recent\s*\{[^}]*padding-left:\s*(2[4-9]|3\d)px/);
   });
 });
+
+describe('통계 머리글은 짧게', () => {
+  it('title and subtitle share one row, the title is smaller and the page starts higher', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf8');
+    const tail = css.slice(css.lastIndexOf('/* 통계 머리글 줄이기'));
+    expect(tail).toMatch(/\.head\s*\{[^}]*display:\s*flex/);
+    expect(tail).toMatch(/\.head h1\s*\{[^}]*font-size:\s*2[0-8]px/);
+    expect(tail).toMatch(/\.wrap\s*\{[^}]*padding-top:\s*(2\d|3[0-2])px/);
+  });
+});
