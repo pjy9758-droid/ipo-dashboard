@@ -128,6 +128,8 @@ function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
   }, [r.id]);
   const h = 'none' in titles ? { b: [], c: [], e: [] } : titles;
   const groups = GROUPS.map(([key, label]) => ({ label, items: detail ? detail[key] : h[key].map(t => ({ t, s: '' })) })).filter(g => g.items.length);
+  const [all, setAll] = useState(false);   // 요약 모두 펼치기
+  const hasSum = groups.some(g => g.items.some(x => x.s));
   return (
     <article className={k.card} data-testid="risk-card">
       <header>
@@ -136,12 +138,13 @@ function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
         <MarketTag market={r.market} />
         {trackLabel(r) && <span>{trackLabel(r)}</span>}
         {r.financials?.industry && <span>{r.financials.industry}</span>}
+        {hasSum && <button type="button" className={k.openAll} onClick={() => setAll(!all)}>{all ? '요약 모두 접기' : '요약 모두 펼치기'}</button>}
       </header>
       {detail === null && <p className={k.noSum}>요약 없음: 신고서에서 제목 아래 요약 글을 찾지 못해 제목만 보입니다.</p>}
       {groups.map(g => (
         <div key={g.label} className={k.grp}>
           <h3>{g.label} <small>{g.items.length}개</small></h3>
-          <ol>{g.items.map(x => <li key={x.t}><b>{x.t}</b>{x.s && <p>{x.s}</p>}</li>)}</ol>
+          <ol key={String(all)}>{g.items.map(x => <li key={x.t}>{x.s ? <details open={all}><summary>{x.t}</summary><p>{x.s}</p></details> : <b>{x.t}</b>}</li>)}</ol>
         </div>
       ))}
     </article>

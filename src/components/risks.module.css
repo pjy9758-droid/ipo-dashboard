@@ -45,9 +45,20 @@
 .grp { margin: 8px 0 12px; }
 .grp h3 { font-size: 14px; font-weight: 700; color: var(--accent, #c8283e); margin: 0 0 6px; }
 .grp h3 small { font-weight: 400; color: var(--g500, #8b95a1); margin-left: 4px; }
-.grp ol { margin: 0; padding-left: 22px; }
+.grp ol { margin: 0; padding-left: 30px; }   /* 10. 같은 두 자리 번호가 잘리지 않게 */
 .grp li { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
 .grp li b { font-weight: 600; color: var(--g900, #191f28); }
 .grp li p { margin: 3px 0 0; color: var(--g700, #333d4b); font-size: 14px; line-height: 1.65; }
 .noSum { font-size: 13px; color: var(--g500, #8b95a1); margin: 0 0 6px; }
 .more { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--g300, #d1d6db); background: #fff; border-radius: 8px; font-size: 15px; cursor: pointer; }
+/* 위험 제목을 누르면 요약 글이 펼쳐진다 */
+.grp li { margin-bottom: 6px; }
+.grp li details summary { cursor: pointer; list-style: none; font-weight: 600; color: var(--g900, #191f28); }
+.grp li details summary::-webkit-details-marker { display: none; }
+.grp li details summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px;
+  border-right: 1.5px solid var(--g500, #8b95a1); border-bottom: 1.5px solid var(--g500, #8b95a1); transform: rotate(45deg); transition: transform .15s; }
+.grp li details[open] summary::after { transform: rotate(225deg); margin-bottom: -1px; }
+.grp li details summary:hover { color: var(--accent, #c8283e); }
+.grp li details p { margin: 6px 0 10px; }
+.openAll { margin-left: auto; font: inherit; font-size: 14px; color: var(--accent, #c8283e); background: none; border: 1px solid var(--accent, #c8283e);
+  border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
