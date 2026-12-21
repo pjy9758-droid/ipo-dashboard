@@ -204,7 +204,7 @@ import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument, fetchDartCorpCodes, fetchDartDisclosures } from './sources/dart';
 import { collectHoldings } from './holdings';
-import { fetchNews, fetchPolicyNews, fetchCompanyNews } from './sources/news';
+import { fetchNews, fetchPolicyNews, fetchCompanyNews, mergeNewsHistory } from './sources/news';
 import { fetchFscPress } from './sources/fsc';
 import { detectScheduleChanges, mergeScheduleChanges, type ScheduleChange } from '../src/lib/schedule-changes';
 
@@ -231,7 +231,7 @@ export function fileDeps(from: string): CollectDeps {
     write: ({ ipo, meta, unmatched, raw, holdings, news, policyNews, press, companyNews, disclosures }) => {
       if (holdings) writeFileSync('data/holdings.json', json(holdings));
       if (news) writeFileSync('data/news.json', json(news));
-      if (policyNews) writeFileSync('data/policy-news.json', json(policyNews));
+      if (policyNews) writeFileSync('data/policy-news.json', json(mergeNewsHistory(existsSync('data/policy-news.json') ? JSON.parse(readFileSync('data/policy-news.json', 'utf-8')) : [], policyNews)));
       if (press) writeFileSync('data/press.json', json(press));
       if (companyNews) writeFileSync('data/company-news.json', json(companyNews));
       if (disclosures) writeFileSync('data/disclosures.json', json(disclosures));

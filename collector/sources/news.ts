@@ -60,12 +60,19 @@ export async function fetchNews(limit = 80): Promise<NewsItem[]> {
 export { isPolicyNews } from '../../src/lib/policy-filter';
 import { isPolicyNews } from '../../src/lib/policy-filter';
 
-const POLICY_QUERY = '(금융위원회 OR 금융감독원 OR 금감원 OR 거래소) (IPO OR 공모주 OR 상장 OR 증권신고서) when:30d';
+const POLICY_QUERY = '(금융위원회 OR 금융감독원 OR 금감원 OR 거래소) (IPO OR 공모주 OR 상장 OR 증권신고서) when:365d';
 
-export async function fetchPolicyNews(limit = 20): Promise<NewsItem[]> {
+export async function fetchPolicyNews(limit = 100): Promise<NewsItem[]> {
   const q = new URLSearchParams({ q: POLICY_QUERY, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
   const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 3, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
   return parseNewsRss(xml, isPolicyNews).slice(0, limit);
+}
+
+/** 지난 기사에 새 기사를 더한다 (같은 주소는 한 번, 최신순, 최대 max건) */
+export function mergeNewsHistory(prev: NewsItem[], fresh: NewsItem[], max = 300): NewsItem[] {
+  const by = new Map<string, NewsItem>();
+  for (const x of [...prev, ...fresh]) by.set(x.url, x);
+  return [...by.values()].sort((a, b) => b.published.localeCompare(a.published)).slice(0, max);
 }
 
 /** 회사 이름이 제목에 들어간 기사만. (주)·주식회사·띄어쓰기는 무시 */

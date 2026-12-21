@@ -77,3 +77,13 @@ describe('company news filter', () => {
     expect(aboutCompany('(주)엠디에스코리아')('엠디에스코리아 수요예측 흥행')).toBe(true);
   });
 });
+
+import { mergeNewsHistory } from '../../collector/sources/news';
+describe('정책 뉴스는 지난 기사를 쌓아 둔다', () => {
+  const n = (url: string, d: string) => ({ title: `기사 ${url}`, url, source: '연합뉴스', published: `${d}T00:00:00.000Z` });
+  it('keeps old items, adds new ones once, newest first, up to the cap', () => {
+    const got = mergeNewsHistory([n('a', '2026-10-01'), n('b', '2026-11-01')], [n('b', '2026-11-01'), n('c', '2026-12-01')], 2);
+    expect(got.map(x => x.url)).toEqual(['c', 'b']);
+    expect(mergeNewsHistory([n('a', '2026-10-01')], [n('c', '2026-12-01')]).map(x => x.url)).toEqual(['c', 'a']);
+  });
+});
