@@ -553,12 +553,13 @@ describe('IPO 뉴스 더보기', () => {
     fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
     expect(count()).toBe(18);
     fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
-    expect(count()).toBe(23);
+    expect(count()).toBe(22);   // 정책 기사 1건은 정책 뉴스 칸으로
     expect(within(box).queryByRole('button', { name: /더보기/ })).toBeNull();
   });
-  it('marks policy and big-IPO stories with a small tag', () => {
-    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={many} />);
-    expect(screen.getByTestId('news').querySelector('li [data-testid="news-tag"]')!.textContent).toBe('정책');
+  it('marks big-IPO stories with a small tag', () => {
+    const big = many.map((x, i) => (i === 1 ? { ...x, tag: '대형' as const } : x));
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={big} />);
+    expect(screen.getByTestId('news').querySelector('li [data-testid="news-tag"]')!.textContent).toBe('대형');
   });
 });
 
@@ -719,5 +720,27 @@ describe('월별 청구·승인 그래프 설명', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     expect(screen.getByText('최근 12개월')).toBeTruthy();
     expect(screen.queryByText(/들쭉날쭉|선택한 필터 기준/)).toBeNull();
+  });
+});
+
+describe('정책 뉴스와 IPO 뉴스 나누기', () => {
+  const items = [
+    { title: '금융위 공모주 제도 개편', url: 'p1', source: '연합뉴스', published: '2026-12-18T01:00:00.000Z', tag: '정책' as const },
+    { title: '대형 IPO 상장', url: 'b1', source: '한국경제', published: '2026-12-17T01:00:00.000Z', tag: '대형' as const },
+    { title: '보통 IPO 기사', url: 'n1', source: '머니투데이', published: '2026-12-16T01:00:00.000Z' },
+  ];
+  it('policy stories go to their own 정책 뉴스 box, the rest stay in IPO 뉴스', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={items} />);
+    const pol = screen.getByTestId('policy-news'), ipo = screen.getByTestId('news');
+    expect(within(pol).getByRole('heading').textContent).toBe('정책 뉴스');
+    expect(within(pol).getByText('금융위 공모주 제도 개편')).toBeTruthy();
+    expect(within(pol).queryByTestId('news-tag')).toBeNull();      // 이미 정책 칸이라 꼬리표 없음
+    expect(within(ipo).queryByText('금융위 공모주 제도 개편')).toBeNull();
+    expect(within(ipo).getByText('대형 IPO 상장')).toBeTruthy();
+    expect(within(ipo).getByText('보통 IPO 기사')).toBeTruthy();
+  });
+  it('no policy box when there is no policy story', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={items.slice(1)} />);
+    expect(screen.queryByTestId('policy-news')).toBeNull();
   });
 });

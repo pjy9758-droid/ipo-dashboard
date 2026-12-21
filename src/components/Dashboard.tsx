@@ -476,16 +476,24 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
 
 /** IPO 관련 최신 뉴스 (Google 뉴스 검색, 하루 2회 수집) */
 /** IPO 뉴스: 정책 변동·대형 IPO 기사가 먼저 (순서는 rankNews). 처음 8개, 더보기마다 10개씩 */
+/** 홈 오른쪽 뉴스: 정책 기사는 '정책 뉴스' 칸에 따로, 나머지는 'IPO 뉴스' */
 function News({ items }: { items: RankedNews[] }) {
-  const [shown, setShown] = useState(8);
-  if (!items.length) return null;
+  const policy = items.filter(n => n.tag === '정책'), ipo = items.filter(n => n.tag !== '정책');
+  return <>
+    {policy.length > 0 && <NewsBox title="정책 뉴스" testId="policy-news" items={policy} first={4} showTag={false} />}
+    {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
+  </>;
+}
+
+function NewsBox({ title, testId, items, first, showTag }: { title: string; testId: string; items: RankedNews[]; first: number; showTag: boolean }) {
+  const [shown, setShown] = useState(first);
   return (
-    <div className={s.news} data-testid="news">
-      <h3 className={s.asideTitle}>IPO 뉴스</h3>
+    <div className={s.news} data-testid={testId}>
+      <h3 className={s.asideTitle}>{title}</h3>
       <ul>
         {items.slice(0, shown).map(n => (
           <li key={n.url}>
-            <a href={n.url} target="_blank" rel="noreferrer">{n.tag && <em className={s.newsTag} data-testid="news-tag">{n.tag}</em>}{n.title}</a>
+            <a href={n.url} target="_blank" rel="noreferrer">{showTag && n.tag && <em className={s.newsTag} data-testid="news-tag">{n.tag}</em>}{n.title}</a>
             <MetaLine parts={[n.source, fmtMD(toKstDate(n.published))]} />
           </li>
         ))}
