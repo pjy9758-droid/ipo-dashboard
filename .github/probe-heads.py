@@ -16,7 +16,10 @@ for arg in sys.argv[1:]:
             try: t = raw.decode(enc); break
             except UnicodeDecodeError: pass
         out.append(f'== {f} ({len(t)}자)')
-        for m in re.finditer(r'>([^<>]{0,6}(투자위험|위험요소|위험\s*요소|인수인의\s*의견|핵심투자)[^<>]{0,40})<', t):
-            out.append(f'  @{m.start()} {m.group(1)!r}')
-            if len(out) > 80: break
+        a = re.search(r'>\s*(III|Ⅲ)\.\s*투자위험요소\s*<', t)
+        if not a: continue
+        seg = t[a.start(): a.start() + 400000]
+        lines = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', l)).strip() for l in re.split(r'</(?:P|TR|TD|TH|TABLE|TITLE)>', seg, flags=re.I)]
+        heads = [l for l in lines if re.match(r'^([0-9]|[가-하]|\(|\[|【)', l) and len(l) < 120]
+        out += ['  ' + l for l in heads[:70]]
     open(f'out/heads/{name}.txt', 'w').write('\n'.join(out))

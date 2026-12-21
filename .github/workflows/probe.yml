@@ -14,7 +14,7 @@ jobs:
         with: { path: repo, sparse-checkout: .github }
       - name: Headings of old filings without risks (위험요소 못 읽은 신고서의 제목)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-heads.py "hands 20161021000221" "duol 20160621000202" "shinshin 20170112000338" "daewoo 20160601000425" "kat 20160531001884" "woori 20160617000424" || true
+        run: python3 repo/.github/probe-heads.py "hands 20161021000221" "duol 20160621000202" "shinshin 20170112000338" "woori 20160617000424" || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
