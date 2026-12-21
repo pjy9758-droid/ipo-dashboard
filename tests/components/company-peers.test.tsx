@@ -16,7 +16,6 @@ describe('유사기업 on the company page', () => {
   it('shows the filing peers as written and the AI-picked similar IPO deals with their results', () => {
     render(<CompanyDetail record={r} today="2026-12-20" peers={peers} similarRecords={[peerRec]} />);
     const box = screen.getByTestId('ai-peers');
-    expect(within(box).getByRole('heading', { level: 2 }).textContent).toContain('유사기업');
     const fp = screen.getByTestId('filing-peers');            // 공모 정보 표 안의 '비교회사' 칸
     expect(box.contains(fp)).toBe(false);
     expect(fp.previousElementSibling?.textContent).toBe('비교회사');
@@ -31,10 +30,11 @@ describe('유사기업 on the company page', () => {
     expect(deal.textContent).toContain('812.3:1');
     expect(box.textContent).toContain('AI 추천');
     expect(within(box).getByRole('link', { name: '유사 딜에서 비교' }).getAttribute('href')).toMatch(/^\/deals\/?\?like=t$/);
-    const lc = within(box).getByTestId('similar-listed');
-    expect(lc.textContent).toContain('한텍');
-    expect(lc.textContent).toContain('코스닥');
-    expect(lc.textContent).toContain('열교환기·압력용기 수주 제조');
+    // AI가 고른 '비슷한 상장사'는 보이지 않는다. 비교회사는 주관사가 신고서에 쓴 회사만
+    expect(within(box).queryByTestId('similar-listed')).toBeNull();
+    expect(box.textContent).not.toContain('비슷한 상장사');
+    expect(within(box).getAllByTestId('filing-peer').map(e => e.textContent)).toEqual(['SNT에너지', '비에이치아이']);
+    expect(within(box).getByRole('heading', { level: 2 }).textContent).toContain('비교회사');
   });
   it('shows nothing without peer data', () => {
     render(<CompanyDetail record={r} today="2026-12-20" />);

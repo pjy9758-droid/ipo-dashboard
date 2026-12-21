@@ -212,18 +212,15 @@ function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }
   const byId = new Map(recs.map(r => [r.id, r]));
   return (
     <section className={s.ai} data-testid="ai-peers">
-      <h2>유사기업 <small className={`${s.unit} ${s.aiNote}`}>
-        <span>비교회사는 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a> 그대로</span>, <span>비슷한 IPO 딜은 AI 추천 ({dot(p.at)})</span>, <span>투자 권유 아님</span>
+      <h2>비교회사 <small className={`${s.unit} ${s.aiNote}`}>
+        <span>주관사가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>에 쓴 그대로</span>, <span>투자 권유 아님</span>
       </small></h2>
+      {p.peers.length > 0 && <ul className={s.peerList}>{p.peers.map(n => <li key={n} data-testid="filing-peer">{n}</li>)}</ul>}
       {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
       {p.excluded.length > 0 && <details className={s.peersOut}><summary>기준에서 빠진 후보 {p.excluded.length}곳</summary>
         <ul>{p.excluded.map(x => <li key={x.name}><b>{x.name}</b> {x.reason}</li>)}</ul></details>}
-      {(p.listed?.length ?? 0) > 0 && <div><b>비슷한 상장사 (AI 추천, 국내 상장사 전체)</b>
-        <ul className={s.similar}>{p.listed!.map(x => (
-          <li key={x.name} data-testid="similar-listed"><b>{x.name}</b><MetaLine className={s.unit} parts={[MARKET_LABEL[x.market], x.industry]} /><span className={s.simWhy}>{x.reason}</span></li>
-        ))}</ul></div>}
-      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천)</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
+      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천, {dot(p.at)})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
         <ul className={s.similar}>{p.similar.map(x => { const r = byId.get(x.id); return (
           <li key={x.id} data-testid="similar-deal">
             <Link href={`/company/${x.id}/`}>{x.name}</Link>
