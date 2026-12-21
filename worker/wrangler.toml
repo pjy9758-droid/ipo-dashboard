@@ -3,6 +3,7 @@ name = "ipoipoipo-chat"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
+preview_urls = false
 
 [vars]
 DATA_URL = "https://ipoipoipo.com/chat-data.json"

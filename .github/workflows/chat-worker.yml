@@ -61,4 +61,5 @@ jobs:
           echo "{\"url\":\"https://ipoipoipo-chat.$SUB.workers.dev\"}" > public/chat-endpoint.json
           git config user.name "chat-bot"; git config user.email "chat-bot@users.noreply.github.com"
           git add public/chat-endpoint.json
+          git checkout -- worker/wrangler.toml
           git diff --cached --quiet || { git commit -qm "chat: publish Q&A endpoint"; git pull -q --rebase origin main; git push -q origin HEAD:main; }
