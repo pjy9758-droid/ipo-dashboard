@@ -1,0 +1,76 @@
+name: themes-backfill
+# 테마·사업 요약·투자위험 제목을 300건씩 연달아 다시 읽는다 (손으로만 실행, Claude API 안 씀).
+# 한 묶음이 끝날 때마다 data/themes.json, data/risks.json 만 올리고, 마지막에 사이트를 다시 배포한다.
+on:
+  workflow_dispatch:
+    inputs:
+      chunks: { description: '300건 묶음 수', default: '3' }
+permissions:
+  actions: read
+  contents: write
+  pages: write
+  id-token: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Reread business sections in chunks of 300
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '300', RISKS_LIMIT: '300' }
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for c in $(seq 1 "${{ inputs.chunks }}"); do
+            echo "== 묶음 $c"
+            timeout 100m npm run -s themes || { echo "묶음 $c 중단"; break; }
+            if grep -rqF -e "$DART_API_KEY" data; then echo "key found in data"; exit 1; fi
+            cp data/themes.json /tmp/themes.json && cp data/risks.json /tmp/risks.json
+            ok=0
+            for i in 1 2 3 4; do
+              git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" \
+                && cp /tmp/themes.json data/themes.json && cp /tmp/risks.json data/risks.json \
+                && git add data/themes.json data/risks.json \
+                && { git diff --cached --quiet || git commit -q -m "data: 테마·위험요소 다시 읽기 $c/${{ inputs.chunks }} $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } \
+                && git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }
+              sleep $((i*10))
+            done
+            [ "$ok" = 1 ] || exit 1
+          done
+  deploy:
+    needs: themes
+    if: always()
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx vitest run
+      - id: pagecfg
+        uses: actions/configure-pages@v5
+      - name: Lock admin data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          RUNS_FILE: /tmp/runs.json
+        run: |
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow update.yml --limit 40 --json createdAt,updatedAt,event,status,conclusion > /tmp/runs.json || echo '[]' > /tmp/runs.json
+          npm run -s admin
+      - run: npx next build
+        env:
+          BASE_PATH: "${{ steps.pagecfg.outputs.base_path }}"
+          NEXT_PUBLIC_CF_BEACON: "${{ secrets.CF_BEACON_TOKEN }}"
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: out }
+      - id: pages
+        uses: actions/deploy-pages@v4
