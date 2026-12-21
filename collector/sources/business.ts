@@ -58,3 +58,9 @@ export async function updateThemes(records: IpoRecord[], prev: ThemesFile, rcept
   }
   return { v: THEMES_V, byId };
 }
+
+/** 아직 처음 읽지 않았거나 옛 낱말 규칙으로 읽은 회사 수 (일괄 다시 읽기를 언제 멈출지) */
+export function themesRemaining(records: IpoRecord[], prev: ThemesFile, rceptOf: (corpCode: string) => string | undefined): number {
+  const byId = prev.v === THEMES_V ? prev.byId : {};
+  return records.filter(r => r.corpCode && rceptOf(r.corpCode) && (!byId[r.id] || (byId[r.id].k ?? 1) < KEYWORDS_V)).length;
+}

@@ -75,3 +75,12 @@ describe('summary skips the glossary in front of the overview', () => {
     expect(b.summary).toBe('');
   });
 });
+
+import { themesRemaining } from '../../collector/sources/business';
+describe('themesRemaining (다시 읽을 회사가 몇 곳 남았나)', () => {
+  it('counts companies never read or read with an older keyword version, only when a filing exists', () => {
+    const recs = [rec({ id: 'a', corpCode: 'c1' }), rec({ id: 'b', corpCode: 'c2' }), rec({ id: 'c', corpCode: 'c3' }), rec({ id: 'd' })];
+    const prev = { v: THEMES_V, byId: { a: { s: 'x', h: {}, k: KEYWORDS_V }, b: { s: 'y', h: {}, k: KEYWORDS_V - 1 } } };
+    expect(themesRemaining(recs, prev as never, c => (c === 'c4' ? undefined : 'r'))).toBe(2);   // b(옛 버전) + c(처음)
+  });
+});

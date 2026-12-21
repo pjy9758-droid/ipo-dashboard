@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import type { IpoRecord } from '../src/lib/types';
 import type { RawData } from './run';
 import { fetchDocument } from './sources/dart';
-import { updateThemes, THEMES_V, type ThemesFile } from './sources/business';
+import { updateThemes, themesRemaining, THEMES_V, type ThemesFile } from './sources/business';
 import { riskHeadings, riskSectionLines, updateRisks, RISKS_V, type RiskHeadings, type RisksFile } from './sources/risks';
 
 const KEY = process.env.DART_API_KEY;
@@ -17,6 +17,8 @@ const prev: ThemesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8
 // 같은 문서에서 투자위험요소 제목도 함께 뽑아 둔다 (문서를 두 번 받지 않음)
 const seen = new Map<string, RiskHeadings | null>();
 const docAndRisks = async (n: string) => { const d = await fetchDocument(n, KEY); seen.set(n, d ? riskHeadings(riskSectionLines(d)) : null); return d; };
+// THEMES_COUNT=1: 남은 회사 수만 출력하고 끝 (일괄 다시 읽기가 언제 멈출지 정할 때)
+if (process.env.THEMES_COUNT) { console.log(themesRemaining(records, prev, c => first.get(c))); process.exit(0); }
 const out = await updateThemes(records, prev, c => first.get(c), docAndRisks, Number(process.env.THEMES_LIMIT ?? 220));
 const byId = Object.fromEntries(Object.entries(out.byId).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(file, JSON.stringify({ v: out.v, byId }) + '\n');
