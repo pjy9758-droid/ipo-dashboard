@@ -12,7 +12,7 @@ const sub = () => screen.queryByTestId('nav-sub');
 describe('묶음 메뉴', () => {
   it('the top row has seven groups (no 홈: the logo goes home), AI에게 묻기 last', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', 'AI에게 묻기']);
+    expect(top().map(a => a.textContent)).toEqual(['일정', 'IPO 기업', '딜 분석', '주관사', '통계', '공시·정책', 'AI에게 묻기']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
