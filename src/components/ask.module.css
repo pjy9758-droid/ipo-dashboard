@@ -19,3 +19,4 @@
 .src a { font-weight: 600; }
 .left { margin-top: 6px; font-size: 13px; color: var(--g500); }
 @media (max-width: 600px) { .form { flex-direction: column; } .go { padding: 12px; } .exLabel { width: 100%; } }
+.bot { min-height: 0; }

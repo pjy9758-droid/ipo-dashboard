@@ -71,3 +71,23 @@ describe('질문 칸 안내', () => {
     expect(screen.getByLabelText('질문').getAttribute('placeholder')).toBe('질문을 입력하세요');
   });
 });
+
+describe('브라우저 기록과 봇 확인', () => {
+  it('sends the same browser id every time (kept in localStorage)', async () => {
+    localStorage.clear();
+    const f = stubFetch({ answer: 'ok' });
+    render(<AskBoard filings={837} />);
+    fireEvent.change(screen.getByLabelText('질문'), { target: { value: '로봇 IPO 몇 곳?' } });
+    fireEvent.click(screen.getByRole('button', { name: '묻기' }));
+    await waitFor(() => expect(screen.getByTestId('ask-answer')).toBeTruthy());
+    const body = JSON.parse(String((f.mock.calls.find(c => c[0] === 'https://chat.example') as unknown as [string, RequestInit])[1].body));
+    expect(body.cid).toMatch(/^[a-z0-9-]{8,64}$/i);
+    expect(localStorage.getItem('ask-id')).toBe(body.cid);
+  });
+  it('shows the bot check box when the server has a site key', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).endsWith('/chat-endpoint.json')
+      ? new Response(JSON.stringify({ url: 'https://chat.example', turnstile: 'site-key-1' })) : new Response('{}')));
+    render(<AskBoard filings={837} />);
+    await waitFor(() => expect(screen.getByTestId('bot-check').getAttribute('data-sitekey')).toBe('site-key-1'));
+  });
+});

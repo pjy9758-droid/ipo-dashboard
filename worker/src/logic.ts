@@ -4,7 +4,7 @@ import type { ChatCompany } from '../../src/lib/chat-data';
 export interface Kv { get(key: string): Promise<string | null>; put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void> }
 
 export interface Limits { perIp: number; perDay: number; monthCapUsd: number }
-export const DEFAULT_LIMITS: Limits = { perIp: 3, perDay: 80, monthCapUsd: 20 };
+export const DEFAULT_LIMITS: Limits = { perIp: 3, perDay: 30, monthCapUsd: 20 };
 
 /** 한국 시간 기준 날짜·달 */
 export function kstStamp(now: Date): { day: string; month: string } {
@@ -13,17 +13,20 @@ export function kstStamp(now: Date): { day: string; month: string } {
 }
 
 /** 질문 하나를 받아도 되는지 보고, 되면 횟수를 센다 */
-export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEFAULT_LIMITS): Promise<{ ok: true; left: number } | { ok: false; reason: string }> {
+export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEFAULT_LIMITS, cid?: string): Promise<{ ok: true; left: number } | { ok: false; reason: string }> {
   const { day, month } = kstStamp(now);
   const spent = Number(await kv.get(`cost:${month}`) ?? 0) / 1e6;
   if (spent >= lim.monthCapUsd) return { ok: false, reason: '이번 달 사용 한도에 닿아 다음 달 1일에 다시 열립니다.' };
   const total = Number(await kv.get(`day:${day}`) ?? 0);
   if (total >= lim.perDay) return { ok: false, reason: '오늘 전체 질문 수가 다 찼습니다. 내일 다시 이용해 주세요.' };
-  if (Number(await kv.get(`strike:${day}:${ip}`) ?? 0) >= STRIKES) return { ok: false, reason: '거절된 질문이 많아 오늘은 더 이용할 수 없습니다. 내일 다시 이용해 주세요.' };
-  const mine = Number(await kv.get(`ip:${day}:${ip}`) ?? 0);
+  // IP와 브라우저 기록을 둘 다 센다: IP만 바꾸거나 브라우저만 바꿔서는 다시 묻지 못한다
+  const who = [`${day}:${ip}`, ...(cid ? [`${day}:c:${cid}`] : [])];
+  for (const w of who) if (Number(await kv.get(`strike:${w}`) ?? 0) >= STRIKES) return { ok: false, reason: '거절된 질문이 많아 오늘은 더 이용할 수 없습니다. 내일 다시 이용해 주세요.' };
+  const counts = await Promise.all(who.map(async w => Number(await kv.get(`ip:${w}`) ?? 0)));
+  const mine = Math.max(...counts);
   if (mine >= lim.perIp) return { ok: false, reason: `질문은 하루 ${lim.perIp}번까지입니다. 내일 다시 이용해 주세요.` };
   await kv.put(`day:${day}`, String(total + 1), { expirationTtl: 3 * 86400 });
-  await kv.put(`ip:${day}:${ip}`, String(mine + 1), { expirationTtl: 2 * 86400 });
+  for (let i = 0; i < who.length; i++) await kv.put(`ip:${who[i]}`, String(counts[i] + 1), { expirationTtl: 2 * 86400 });
   return { ok: true, left: lim.perIp - mine - 1 };
 }
 
@@ -99,10 +102,10 @@ export const STRIKES = 3;
 export type RefusalKind = 'dev' | 'advice' | 'offtopic';
 
 /** 거절 기록: 그 사람의 오늘 거절 수 +1, 이달 목록에 날짜·종류·질문 앞 30자 (IP는 남기지 않음) */
-export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: RefusalKind, q: string): Promise<void> {
+export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: RefusalKind, q: string, cid?: string): Promise<void> {
   const { day, month } = kstStamp(now);
-  const sk = `strike:${day}:${ip}`;
-  await kv.put(sk, String(Number(await kv.get(sk) ?? 0) + 1), { expirationTtl: 2 * 86400 });
+  for (const sk of [`strike:${day}:${ip}`, ...(cid ? [`strike:${day}:c:${cid}`] : [])])
+    await kv.put(sk, String(Number(await kv.get(sk) ?? 0) + 1), { expirationTtl: 2 * 86400 });
   const lk = `refusals:${month}`;
   const list = JSON.parse(await kv.get(lk) ?? '[]') as { day: string; kind: RefusalKind; q: string }[];
   list.unshift({ day, kind, q: [...q.replace(/\s+/g, ' ').trim()].slice(0, 30).join('') });
@@ -126,4 +129,15 @@ export async function monthStats(kv: Kv, now: Date) {
   return { month, questions, costUsd, avgUsd: questions ? costUsd / questions : 0,
     refused: Number(await kv.get(`refused:${month}`) ?? 0),
     refusals: JSON.parse(await kv.get(`refusals:${month}`) ?? '[]') as { day: string; kind: RefusalKind; q: string }[] };
+}
+
+/** Cloudflare Turnstile(봇 확인) 토큰 검사 */
+export async function verifyTurnstile(f: typeof fetch, secret: string, token: string, ip: string): Promise<boolean> {
+  if (!token) return false;
+  try {
+    const res = await f('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token, remoteip: ip }).toString() });
+    return ((await res.json()) as { success?: boolean }).success === true;
+  } catch { return false; }
 }

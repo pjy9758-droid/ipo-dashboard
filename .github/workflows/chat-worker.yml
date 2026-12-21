@@ -54,13 +54,16 @@ jobs:
           npx --yes wrangler@4 deploy
           printf '%s' "${{ secrets.ANTHROPIC_API_KEY }}" | npx --yes wrangler@4 secret put ANTHROPIC_API_KEY
           # 관리자 페이지가 이달 사용 현황을 읽을 때 쓰는 키 (관리자 비밀번호 자체가 아니라 거기서 만든 값)
+          # 봇 확인(Turnstile): 사이트 키와 비밀 키가 둘 다 있을 때만 켠다 (하나만 있으면 모두 막히므로)
+          if [ -n "${{ secrets.TURNSTILE_SECRET }}" ] && [ -n "${{ secrets.TURNSTILE_SITE_KEY }}" ]; then printf '%s' "${{ secrets.TURNSTILE_SECRET }}" | npx --yes wrangler@4 secret put TURNSTILE_SECRET; fi
           if [ -n "${{ secrets.ADMIN_PASSWORD }}" ]; then printf '%s' "${{ secrets.ADMIN_PASSWORD }}:chat-stats" | sha256sum | cut -d' ' -f1 | tr -d '\n' | npx --yes wrangler@4 secret put STATS_KEY; fi
       - name: Publish the endpoint for the site
         if: env.SKIP != '1'
         run: |
           SUB=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain" | jq -r '.result.subdomain')
           [ -n "$SUB" ] && [ "$SUB" != "null" ] || { echo "workers.dev 하위 도메인이 없습니다. 클라우드플레어 Workers 화면에서 한 번 켜 주세요"; exit 1; }
-          echo "{\"url\":\"https://ipoipoipo-chat.$SUB.workers.dev\"}" > public/chat-endpoint.json
+          TS=""; if [ -n "${{ secrets.TURNSTILE_SECRET }}" ] && [ -n "${{ secrets.TURNSTILE_SITE_KEY }}" ]; then TS=",\"turnstile\":\"${{ secrets.TURNSTILE_SITE_KEY }}\""; fi
+          echo "{\"url\":\"https://ipoipoipo-chat.$SUB.workers.dev\"$TS}" > public/chat-endpoint.json
           git config user.name "chat-bot"; git config user.email "chat-bot@users.noreply.github.com"
           git add public/chat-endpoint.json
           git checkout -- worker/wrangler.toml

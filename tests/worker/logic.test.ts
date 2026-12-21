@@ -140,3 +140,35 @@ describe('refusals and stats', () => {
     expect(JSON.stringify(s)).not.toContain('1.2.3.4');
   });
 });
+
+import { verifyTurnstile } from '../../worker/src/logic';
+describe('browser id quota', () => {
+  it('counts the same browser even when the IP changes', async () => {
+    const kv = memKv();
+    const lim = { perIp: 2, perDay: 30, monthCapUsd: 20 };
+    expect((await takeQuota(kv, 'ip-a', now, lim, 'browser1')).ok).toBe(true);
+    expect((await takeQuota(kv, 'ip-b', now, lim, 'browser1')).ok).toBe(true);
+    expect((await takeQuota(kv, 'ip-c', now, lim, 'browser1')).ok).toBe(false);   // IP를 바꿔도 같은 브라우저
+    expect((await takeQuota(kv, 'ip-d', now, lim, 'browser2')).ok).toBe(true);
+  });
+  it('strikes follow the browser too', async () => {
+    const kv = memKv();
+    for (let i = 0; i < 3; i++) await recordRefusal(kv, `ip${i}`, now, 'dev', 'x', 'b9');
+    expect((await takeQuota(kv, 'ip-new', now, undefined, 'b9')).ok).toBe(false);
+  });
+  it('the site-wide limit is 30 a day', () => {
+    expect(DEFAULT_LIMITS.perDay).toBe(30);
+  });
+});
+
+describe('verifyTurnstile', () => {
+  it('asks Cloudflare and passes only on success', async () => {
+    const calls: string[] = [];
+    const ok = async (_u: string, init?: RequestInit) => { calls.push(String(init?.body)); return new Response(JSON.stringify({ success: true })); };
+    expect(await verifyTurnstile(ok as typeof fetch, 'sec', 'tok', '1.1.1.1')).toBe(true);
+    expect(calls[0]).toContain('response=tok');
+    const bad = async () => new Response(JSON.stringify({ success: false }));
+    expect(await verifyTurnstile(bad as typeof fetch, 'sec', 'tok', '1.1.1.1')).toBe(false);
+    expect(await verifyTurnstile(ok as typeof fetch, 'sec', '', '1.1.1.1')).toBe(false);   // 토큰 없음
+  });
+});

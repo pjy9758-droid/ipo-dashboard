@@ -1,9 +1,9 @@
 /** 신고서 Q&A: 사이트의 공개 데이터(chat-data.json)에서 Claude가 찾아 답한다. 키는 Worker 비밀값에만 있다 */
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
-import { takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
+import { takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
 
-interface Env { ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string }
+interface Env { ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ROUNDS = 5;
@@ -54,16 +54,19 @@ export default {
       return json(await monthStats(env.CHAT_KV, new Date()), 200, {});
     }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);
-    const body = await req.json().catch(() => ({})) as { question?: string };
+    const body = await req.json().catch(() => ({})) as { question?: string; cid?: string; token?: string };
+    const cid = /^[a-z0-9-]{8,64}$/i.test(body.cid ?? '') ? body.cid : undefined;   // 브라우저 기록 (localStorage의 무작위 값)
     const question = (body.question ?? '').trim().slice(0, 500);
     if (question.length < 2) return json({ error: '질문을 입력해 주세요.' }, 400, h);
     const now = new Date();
     const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
+    // 봇 확인 (Turnstile 비밀값이 있을 때만)
+    if (env.TURNSTILE_SECRET && !(await verifyTurnstile(fetch, env.TURNSTILE_SECRET, body.token ?? '', ip))) return json({ error: '봇 확인을 다시 해 주세요.' }, 403, h);
     // 개발·사이트 변경·지시 우회, 투자 권유 요청은 횟수도 쓰지 않고 바로 거절한다 (거절이 쌓이면 그날은 차단)
-    if (isDevRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'dev', question); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
-    if (isAdviceRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'advice', question); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
+    if (isDevRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'dev', question, cid); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
+    if (isAdviceRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'advice', question, cid); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
 
-    const quota = await takeQuota(env.CHAT_KV, ip, now, DEFAULT_LIMITS);
+    const quota = await takeQuota(env.CHAT_KV, ip, now, DEFAULT_LIMITS, cid);
     if (!quota.ok) return json({ error: quota.reason }, 429, h);
 
     const data = await loadData(env);
@@ -82,7 +85,7 @@ export default {
         if (res.stop_reason === 'refusal') return json({ error: '이 질문에는 답할 수 없습니다.' }, 200, h);
         if (res.stop_reason !== 'tool_use') {
           const answer = sanitizeAnswer(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('\n').trim());
-          if (isRefusalAnswer(answer)) { await recordRefusal(env.CHAT_KV, ip, now, 'offtopic', question); return json({ error: answer, left: quota.left }, 200, h); }
+          if (isRefusalAnswer(answer)) { await recordRefusal(env.CHAT_KV, ip, now, 'offtopic', question, cid); return json({ error: answer, left: quota.left }, 200, h); }
           return json({ answer, sources: [...used].map(id => ({ id, name: data.find(c => c.id === id)?.n ?? id })), left: quota.left }, 200, h);
         }
         messages.push({ role: 'assistant', content: res.content });
