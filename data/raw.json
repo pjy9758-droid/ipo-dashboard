@@ -22811,6 +22811,7 @@
    "name": "바이다",
    "market": "KOSDAQ",
    "preReviewFiled": "2026-06-23",
+   "reviewResult": "2026-12-17",
    "outcome": "approved",
    "resultRaw": "심사 승인",
    "typeHint": "신규상장",
@@ -53258,7 +53259,7 @@
   {
    "name": "인터엑스",
    "listing": "2026-12-21",
-   "firstDayClose": 21750,
+   "firstDayClose": 16830,
    "stockCode": "480200"
   },
   {

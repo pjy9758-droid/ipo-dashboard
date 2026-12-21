@@ -123320,7 +123320,7 @@
    "retailCompetition": 1.6071
   },
   "prices": {
-   "firstDayClose": 21750
+   "firstDayClose": 16830
   },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260127000301",
@@ -124484,7 +124484,8 @@
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
-   "preReviewFiled": "2026-06-23"
+   "preReviewFiled": "2026-06-23",
+   "reviewResult": "2026-12-17"
   },
   "offer": {
    "underwriters": [
