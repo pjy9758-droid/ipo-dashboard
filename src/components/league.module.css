@@ -16,7 +16,8 @@
 
 .scroll { overflow-x: auto; margin-top: 16px; }
 .list { min-width: 980px; }
-.listhead, .row { display: grid; grid-template-columns: 36px minmax(180px, 1.3fr) 120px 110px 160px 120px minmax(150px, 1fr); gap: 16px; align-items: center; }
+.listhead, .row { display: grid; grid-template-columns: 36px minmax(200px, 1.5fr) 120px 100px 170px 120px minmax(200px, 1fr); gap: 16px; align-items: center; }
+.recent, .listhead > span:last-child { padding-left: 28px; }   /* 인수수수료 숫자와 붙지 않게 */
 .listhead { font-size: 13px; font-weight: 600; color: var(--g500); padding: 0 0 10px; border-bottom: 1px solid var(--g200); }
 .row { padding: 16px 0; border-bottom: 1px solid var(--g100); }
 .row:hover { background: var(--g50); }
@@ -26,6 +27,7 @@
 .idx { padding-left: 10px; font-size: 14px; font-weight: 600; color: var(--g400); font-variant-numeric: tabular-nums; }
 .name { display: flex; flex-direction: column; gap: 8px; }
 .name b { font-size: 16px; }
+.recent { padding-left: 28px; }
 .recent a { font-size: 15px; font-weight: 600; color: var(--g900); text-decoration: none; }
 .recent a:hover { text-decoration: underline; }
 .row.home { background: #fdf5f6; box-shadow: inset 3px 0 0 var(--accent); }

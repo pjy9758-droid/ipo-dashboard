@@ -262,3 +262,10 @@ describe('시장 숫자 칸 수는 화면 폭을 따른다', () => {
     expect(phone).toBeGreaterThan(base);
   });
 });
+
+describe('리그테이블 최근 대표주관 칸', () => {
+  it('keeps a gap after 인수수수료 instead of sitting right next to it', () => {
+    const css = readFileSync('src/components/league.module.css', 'utf8');
+    expect(css).toMatch(/\.recent\s*\{[^}]*padding-left:\s*(2[4-9]|3\d)px/);
+  });
+});
