@@ -10,9 +10,9 @@ const top = () => within(screen.getByTestId('nav-top')).getAllByRole('link');
 const sub = () => screen.queryByTestId('nav-sub');
 
 describe('묶음 메뉴', () => {
-  it('the top row has seven groups, 유사 딜 on its own', () => {
+  it('the top row has seven groups, 딜 분석 on its own', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '유사 딜', '공시·정책']);
+    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
@@ -22,7 +22,7 @@ describe('묶음 메뉴', () => {
     expect(href('통계')).toMatch(/^\/stats\/?$/);
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
     expect(href('공시·정책')).toMatch(/^\/policy\/?$/);
-    expect(href('유사 딜')).toMatch(/^\/deals\/?$/);
+    expect(href('딜 분석')).toMatch(/^\/deals\/?$/);
     expect(document.querySelector('a[href^="/peers"]')).toBeNull();   // 비교회사 사전은 없앰
   });
   it('home has no second row', () => {

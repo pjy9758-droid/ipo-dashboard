@@ -65,7 +65,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
         <FitLine>유사 딜 비교</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
       </header>
-      <p className={d.wip} data-testid="deals-wip">업데이트 중: 유사 딜은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
+      <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
 
       <FilterBar>

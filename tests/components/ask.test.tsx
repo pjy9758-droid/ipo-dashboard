@@ -40,8 +40,17 @@ describe('신고서 Q&A', () => {
     expect(screen.getByTestId('ask-note').textContent).toMatch(/AI/);
     expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
   });
-  it('the 유사 딜 menu has a 신고서 Q&A tab', () => {
+  it('the 딜 분석 menu has a 신고서 Q&A tab', () => {
     render(<SiteNav current="ask" />);
     expect(screen.getByRole('link', { name: '신고서 Q&A' }).getAttribute('href')).toMatch(/^\/deals\/ask\/?$/);
+  });
+});
+
+describe('예시 질문 look like examples', () => {
+  it('groups sample questions under a 예시 질문 label as buttons', () => {
+    stubFetch({});
+    render(<AskBoard filings={837} />);
+    const box = screen.getByRole('group', { name: '예시 질문' });
+    expect(box.querySelectorAll('button').length).toBe(3);
   });
 });

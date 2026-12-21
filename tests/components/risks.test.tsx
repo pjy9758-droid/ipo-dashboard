@@ -40,7 +40,7 @@ describe('위험요소 벤치마크', () => {
     expect(gap.textContent).toContain('환율');
     expect(gap.textContent).not.toContain('경쟁 심화');
   });
-  it('the 유사 딜 menu has a 위험요소 tab', () => {
+  it('the 딜 분석 menu has a 위험요소 tab', () => {
     render(<SiteNav current="risks" />);
     expect(screen.getByRole('link', { name: '위험요소' }).getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
   });

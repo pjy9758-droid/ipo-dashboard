@@ -6,7 +6,7 @@ import s from './listings.module.css';
 import k from './ask.module.css';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const EXAMPLES = ['2025년 이후 로봇 테마 IPO의 기관경쟁률과 첫날 수익률을 비교해 줘', '피지티 신고서의 주요 위험은?', '한투가 대표주관한 기술특례 딜 중 추정 순이익을 달성한 곳은?'];
+const EXAMPLES = ['2025년 이후 로봇 테마 IPO의 기관경쟁률과 첫날 수익률을 비교해 줘', '2차전지 테마 IPO 신고서에 자주 나오는 투자위험은?', '기술특례 딜 중 추정 순이익을 달성한 곳은?'];
 
 /** 신고서 Q&A: 질문을 Worker로 보내고, Claude가 사이트의 공개 데이터에서 찾은 답을 보여 준다 */
 export function AskBoard({ filings }: { filings: number }) {
@@ -47,8 +47,11 @@ export function AskBoard({ filings }: { filings: number }) {
           <button type="submit" className={k.go} disabled={busy}>{busy ? '찾는 중' : '묻기'}</button>
         </form>
       )}
-      {endpoint && !res.answer && !busy && (
-        <ul className={k.examples}>{EXAMPLES.map(x => <li key={x}><button type="button" onClick={() => { setQ(x); ask(x); }}>{x}</button></li>)}</ul>
+      {endpoint !== null && !res.answer && !busy && (
+        <div className={k.examples} role="group" aria-labelledby="ask-ex-label">
+          <span id="ask-ex-label" className={k.exLabel}>예시 질문</span>
+          {EXAMPLES.map(x => <button key={x} type="button" className={k.ex} onClick={() => { setQ(x); ask(x); }}><span aria-hidden="true" className={k.exQ}>Q</span>{x}</button>)}
+        </div>
       )}
       {busy && <p className={k.wait}>자료를 찾고 있습니다. 10~30초 걸릴 수 있습니다.</p>}
       {res.error && <p role="alert" className={k.err}>{res.error}</p>}
