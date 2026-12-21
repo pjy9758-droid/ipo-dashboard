@@ -158,3 +158,17 @@ describe('유사 딜: side-by-side tables line up, and the below-offer column is
     expect(screen.queryByText(/공모가 하회/)).toBeNull();
   });
 });
+
+describe('유사 딜 deal list fills the width', () => {
+  it('the deal table spans the full width and the business column has no max width cap', () => {
+    const css = readFileSync('src/components/deals.module.css', 'utf-8');
+    expect(css).toMatch(/\.dealT\s*\{[^}]*width:\s*100%/);
+    expect(css).toMatch(/\.dealT td\.biz\s*\{[^}]*width:\s*100%[^}]*max-width:\s*none/);
+  });
+});
+
+describe('유사 딜 lead brokers wrap instead of widening the table', () => {
+  it('the broker cell wraps within a narrow width', () => {
+    expect(readFileSync('src/components/deals.module.css', 'utf-8')).toMatch(/\.dealT td\.brk\s*\{[^}]*white-space:\s*normal[^}]*max-width:\s*\d+px/);
+  });
+});

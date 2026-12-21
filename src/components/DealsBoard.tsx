@@ -179,7 +179,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                   <td className={s.r}>{fmtComp(r.results.institutionalCompetition)}</td>
                   <td className={`${s.r} ${tone(first)}`}>{fmtSignedPct(first)}</td>
                   <td className={`${s.r} ${tone(cur)}`}>{fmtSignedPct(cur)}</td>
-                  <td>{leadBrokers(r).join('·') || DASH}</td>
+                  <td className={d.brk}>{leadBrokers(r).join(', ') || DASH}</td>
                 </tr>);
             })}</tbody>
           </table>
