@@ -11,4 +11,4 @@ for arg in sys.argv[1:]:
         try: t = raw.decode(enc); break
         except UnicodeDecodeError: pass
     i = t.find(kw)
-    open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - 2000): i + 30000] if i >= 0 else 'not found')
+    open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - 2000): i + int(os.environ.get("SPAN", "30000"))] if i >= 0 else 'not found')
