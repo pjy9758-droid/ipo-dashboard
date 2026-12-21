@@ -2,6 +2,7 @@
 import { MetaLine } from './MetaLine';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { HomeExtras } from './HomeExtras';
 import { StackBar } from './StackBar';
 import { FitLine } from './FitLine';
 import { MarketTag } from './MarketTag';
@@ -120,6 +121,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
+        <HomeExtras records={records} today={today} />
         <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
           <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
