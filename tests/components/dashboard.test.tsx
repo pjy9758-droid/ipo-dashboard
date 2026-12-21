@@ -181,7 +181,7 @@ describe('Dashboard', () => {
     expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
     expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
-    expect(listRow('모름사').querySelector('[data-testid="track"]')!.textContent).toBe('—');
+    expect(listRow('모름사').querySelector('[data-testid="track"]')!.textContent).toBe('신고서 제출 후');   // 아직 신고서가 없음
   });
   it('other tabs keep 공모가', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);

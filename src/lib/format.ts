@@ -7,8 +7,8 @@ export const TRACK_LABEL: Record<ListingTrack, string> = { general: '일반', te
 /** 상장 트랙. 일반 상장은 DART 신고서에서 확인한 특례 트랙만, 스팩·리츠·이전상장 등은 그 유형 */
 export function trackLabel(r: IpoRecord): string | undefined {
   if (r.listingType !== 'general') return TYPE_LABEL[r.listingType];
-  // 증권신고서에서 특례 문구를 직접 찾은 트랙만 보인다. '일반'은 문구가 없다는 짐작이라 보이지 않는다
-  return r.track && r.track !== 'general' ? TRACK_LABEL[r.track] : undefined;
+  // '일반'은 신고서 위험요소를 읽고 특례 제목이 없던 회사만 (못 읽은 회사는 트랙 없음)
+  return r.track ? TRACK_LABEL[r.track] : undefined;
 }
 export const STAGE_LABEL: Record<Stage, string> = {
   pre_review: '예비심사 중', approved: '심사 승인', filed: '신고서 제출', demand_forecast: '수요예측',

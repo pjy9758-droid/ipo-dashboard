@@ -407,3 +407,4 @@
 /* 트랙: 넓은 화면은 트랙 칸에, 휴대폰은 시장·주관사 옆에 */
 .trackInline { display: none; margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--g300, #d1d6db); font-weight: 600; color: var(--g700, #333d4b); white-space: nowrap; }
 @media (max-width: 960px) { .trackInline { display: inline; } }
+.trackWait { font-size: 12px; font-weight: 500; color: var(--g500, #8b95a1); }
