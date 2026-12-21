@@ -53256,6 +53256,12 @@
    "latestDate": "2026-12-18"
   },
   {
+   "name": "인터엑스",
+   "listing": "2026-12-21",
+   "firstDayClose": 21750,
+   "stockCode": "480200"
+  },
+  {
    "name": "딜리셔스",
    "listing": "2026-08-12",
    "firstDayClose": 5140,
@@ -115645,7 +115651,7 @@
    "underwriters": [
     "케이비증권"
    ],
-   "bandRceptNo": "20261216000154",
+   "bandRceptNo": "20261221000016",
    "v": 14,
    "demandForecastStart": "2027-01-11",
    "demandForecastEnd": "2027-01-15",
@@ -137315,6 +137321,12 @@
    "retailCompetition": 523.6271529411765
   },
   {
+   "corpCode": "01077540",
+   "name": "씨아이에스케미칼",
+   "rceptNo": "20261221000016",
+   "filed": "2026-12-21"
+  },
+  {
    "corpCode": "01783687",
    "name": "이노보테라퓨틱스",
    "rceptNo": "20261201000052",
@@ -146142,7 +146154,7 @@
     "unsubscribedBy": []
    }
   },
-  "20261216000154": {
+  "20261221000016": {
    "final": {
     "obligation": [
      {
