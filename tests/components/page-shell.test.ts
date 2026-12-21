@@ -237,3 +237,12 @@ describe('섹터별 표는 화면 너비를 꽉 채운다', () => {
     expect(css).toMatch(/\.table\.fixed\.narrow\.fill\s*\{\s*width:\s*100%/);
   });
 });
+
+describe('예비심사 승인율 표도 화면 너비를 꽉 채운다', () => {
+  it('the approval table spans the width and the 구성 bar column takes the extra space', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf8');
+    expect(css).toMatch(/\.table\.rateNarrow\s*\{\s*width:\s*100%/);
+    expect(css).toMatch(/\.rateNarrow td:has\(> \.mix\)[^{]*\{[^}]*width:\s*auto/);
+    expect(css).toMatch(/\.rateNarrow \.mix\s*\{[^}]*width:\s*100%/);
+  });
+});

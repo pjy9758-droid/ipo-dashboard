@@ -205,7 +205,10 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .fixed.narrow th, .fixed.narrow td { padding-left: 6px; padding-right: 6px; }
 
 /* 예비심사 승인율 표: 좁게, 줄마다 승인·미승인·철회 짧은 막대 */
-.table.rateNarrow { width: max-content; min-width: 0; }
+.table.rateNarrow { width: 100%; min-width: 0; }   /* 승인율: 화면을 꽉 채우고, 남는 폭은 구성 막대가 가진다 */
+.rateNarrow th, .rateNarrow td { width: 1%; white-space: nowrap; }
+.rateNarrow th.mixTh, .rateNarrow td:has(> .mix) { width: auto; }
+.rateNarrow .mix { width: 100%; min-width: 140px; }
 .rateNarrow th, .rateNarrow td { padding-left: 14px; padding-right: 14px; }
 .rateNarrow th:first-child, .rateNarrow td:first-child { padding-left: 0; min-width: 64px; }
 .mixTh { text-align: left; }
@@ -214,5 +217,5 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .mixOk { background: #2f9e6b; }
 .mixNo { background: var(--accent); }
 .mixOut { background: var(--g300); }
-@media (max-width: 960px) { .mix { width: 72px; } }
+@media (max-width: 960px) { .mix { width: 72px; } .rateNarrow .mix { width: 72px; min-width: 72px; } .rateNarrow th.mixTh, .rateNarrow td:has(> .mix) { width: 1%; } }
 .mixKey { font-weight: 500; margin-left: 6px; } .mixKey i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin: 0 3px 0 6px; vertical-align: 0; }

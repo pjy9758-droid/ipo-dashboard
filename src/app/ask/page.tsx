@@ -6,11 +6,13 @@ import { buildChatData } from '@/lib/chat-data';
 export const metadata = { title: 'AI에게 묻기 · ipoipoipo' };
 
 export default function AskPage() {
-  const filings = buildChatData(loadRecords(), loadRisks(), loadEstimates(), loadThemeInfo()).filter(c => c.dt.filed).length;
+  const filed = buildChatData(loadRecords(), loadRisks(), loadEstimates(), loadThemeInfo()).map(c => c.dt.filed).filter((d): d is string => !!d).sort();
+  const filings = filed.length;
+  const years: [number, number] | undefined = filed.length ? [Number(filed[0].slice(0, 4)), Number(filed[filed.length - 1].slice(0, 4))] : undefined;
   return (
     <>
       <SiteNav current="ask" />
-      <AskBoard filings={filings} />
+      <AskBoard filings={filings} years={years} />
     </>
   );
 }

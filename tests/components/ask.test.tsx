@@ -35,8 +35,8 @@ describe('AI에게 묻기', () => {
   });
   it('says it is AI, uses public data only and is not investment advice', () => {
     stubFetch({});
-    render(<AskBoard filings={837} />);
-    expect(screen.getByTestId('ask-note').textContent).toContain('미리 수집한 837건의 증권신고서 데이터를 확인해서 답변을 작성합니다');
+    render(<AskBoard filings={837} years={[2016, 2026]} />);
+    expect(screen.getByTestId('ask-note').textContent).toContain('미리 수집한 2016~2026년 증권신고서 837건의 데이터를 확인해서 답변을 작성합니다');
     expect(screen.getByTestId('ask-note').textContent).toMatch(/AI/);
     expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
     expect(screen.getByTestId('ask-note').textContent).toContain('하루 3번까지');
@@ -61,5 +61,13 @@ describe('AI에게 묻기 title', () => {
     stubFetch({});
     render(<AskBoard filings={837} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('AI에게 묻기');
+  });
+});
+
+describe('질문 칸 안내', () => {
+  it('the box placeholder does not repeat an example question', () => {
+    stubFetch({});
+    render(<AskBoard filings={837} />);
+    expect(screen.getByLabelText('질문').getAttribute('placeholder')).toBe('질문을 입력하세요');
   });
 });

@@ -9,7 +9,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const EXAMPLES = ['2025년 이후 로봇 테마 IPO의 기관경쟁률과 첫날 수익률을 비교해 줘', '2차전지 테마 IPO 신고서에 자주 나오는 투자위험은?', '기술특례 딜 중 추정 순이익을 달성한 곳은?'];
 
 /** AI에게 묻기: 질문을 Worker로 보내고, Claude가 사이트의 공개 데이터에서 찾은 답을 보여 준다 */
-export function AskBoard({ filings }: { filings: number }) {
+export function AskBoard({ filings, years }: { filings: number; years?: [number, number] }) {
   const [endpoint, setEndpoint] = useState<string | null | undefined>(undefined);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState(false);
@@ -39,11 +39,11 @@ export function AskBoard({ filings }: { filings: number }) {
         <FitLine>AI에게 묻기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>사이트에 모은 증권신고서·DART·KIND 자료에서 AI가 찾아 답합니다</FitLine>
       </header>
-      <p className={k.note} data-testid="ask-note">미리 수집한 {filings.toLocaleString('ko-KR')}건의 증권신고서 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
+      <p className={k.note} data-testid="ask-note">미리 수집한 {years ? `${years[0]}~${years[1]}년 ` : ''}증권신고서 {filings.toLocaleString('ko-KR')}건의 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
 
       {endpoint === null ? <p className={k.wait}>준비 중입니다. 곧 열립니다.</p> : (
         <form className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>
-          <textarea aria-label="질문" className={k.box} rows={3} maxLength={500} placeholder="예: 2026년 상장한 2차전지 회사들의 밸류에이션 배수와 할인율은?" value={q} onChange={e => setQ(e.target.value)} />
+          <textarea aria-label="질문" className={k.box} rows={3} maxLength={500} placeholder="질문을 입력하세요" value={q} onChange={e => setQ(e.target.value)} />
           <button type="submit" className={k.go} disabled={busy}>{busy ? '찾는 중' : '묻기'}</button>
         </form>
       )}
