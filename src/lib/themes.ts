@@ -125,3 +125,30 @@ export function removeThemes<T extends { t: string[] }>(info: Record<string, T>)
 export function mainThemeOnly<T extends { t: string[] }>(info: Record<string, T>): Record<string, T> {
   return Object.fromEntries(Object.entries(info).map(([id, x]) => [id, { ...x, t: x.t.slice(0, 1) }]));
 }
+
+/** 테마를 정한 근거: 한 줄 요약에 나온 낱말, 사업 개요에서 센 낱말과 횟수 (많은 순 3개) */
+export function themeBasis(hits: Record<string, [number, number]>, summary: string, theme: string): string {
+  const th = THEME_GROUPS.flatMap(g => g.themes).find(x => x.name === theme);
+  if (!th) return '';
+  const inSum = th.keywords.filter(k => pattern(k).test(summary));
+  const counted = th.keywords.filter(k => hits[k] && (!WEAK_KEYWORDS.has(k) || inSum.length)).sort((a, b) => hits[b][1] - hits[a][1]).slice(0, 3);
+  const parts: string[] = [];
+  if (inSum.length) parts.push(`한 줄 요약에 ${inSum.slice(0, 2).map(k => `'${k}'`).join(', ')}`);
+  if (counted.length) {
+    const head = counted.reduce((n, k) => n + hits[k][0], 0);
+    parts.push(`신고서 사업 개요에 ${counted.map(k => `'${k}' ${hits[k][1]}회`).join(', ')}${head ? ` (앞부분 ${head}회)` : ''}`);
+  }
+  return parts.join(', ');
+}
+
+/** 대표 테마(맨 앞)에 근거 문구를 붙인다. AI 요약이 정한 테마면 그렇다고 적음 */
+export function withBasis<T extends { t: string[]; s?: string }>(info: Record<string, T>,
+  raw: Record<string, { h?: Record<string, [number, number]>; s?: string }>, aiThemes: Record<string, string[]>): Record<string, T & { b?: string }> {
+  return Object.fromEntries(Object.entries(info).map(([id, x]) => {
+    const main = x.t[0];
+    if (!main) return [id, x];
+    const counted = themeBasis(raw[id]?.h ?? {}, raw[id]?.s ?? '', main);
+    const b = aiThemes[id]?.includes(main) ? ['AI가 증권신고서 사업 내용을 읽고 정함', counted].filter(Boolean).join(', ') : counted;
+    return [id, b ? { ...x, b } : x];
+  }));
+}

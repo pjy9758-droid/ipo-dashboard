@@ -168,6 +168,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                   <td>{r.dates.listing}</td>
                   <td className={d.biz} data-testid="deal-biz">
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}
+                    {themes[r.id]?.b && <small className={d.basis} data-testid="theme-basis">테마 근거: {themes[r.id].b}</small>}
                     {cleanBizSummary(themes[r.id]?.s) && <span className={d.sum}>{cleanBizSummary(themes[r.id]?.s)}</span>}
                     <small className={d.kind}>{r.financials?.industry ?? r.profile?.mainProducts ?? (themes[r.id] ? '' : DASH)}</small>
                     {why.get(r.id) && <span className={d.why} data-testid="deal-why">{why.get(r.id)}</span>}

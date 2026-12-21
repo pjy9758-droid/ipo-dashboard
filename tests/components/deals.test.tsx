@@ -172,3 +172,12 @@ describe('유사 딜 lead brokers wrap instead of widening the table', () => {
     expect(readFileSync('src/components/deals.module.css', 'utf-8')).toMatch(/\.dealT td\.brk\s*\{[^}]*white-space:\s*normal[^}]*max-width:\s*\d+px/);
   });
 });
+
+describe('유사 딜 테마 근거', () => {
+  it('shows why the theme was chosen under the tags', () => {
+    const info = { '가바이오': { t: ['ADC·항체'], s: '당사는 ADC 신약을 개발합니다.', b: "한 줄 요약에 'ADC', 신고서 사업 개요에 'ADC' 14회" } };
+    render(<DealsBoard records={rs} today={T} asOf={T} themes={info} />);
+    const basis = within(screen.getAllByTestId('deal-biz')[0]).getByTestId('theme-basis');
+    expect(basis.textContent).toBe("테마 근거: 한 줄 요약에 'ADC', 신고서 사업 개요에 'ADC' 14회");
+  });
+});

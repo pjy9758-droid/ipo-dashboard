@@ -1,5 +1,5 @@
 import { isRegulationNews } from './policy-filter';
-import { themesOf, removeThemes, mainThemeOnly } from './themes';
+import { themesOf, removeThemes, mainThemeOnly, withBasis } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import type { AiPeers } from './ai-peers';
 import { readFileSync, existsSync } from 'node:fs';
@@ -51,12 +51,14 @@ export function loadLongPrices(): import('./yearly').LongPrices | undefined {
 }
 
 /** 회사 id → 테마와 한 줄 사업 요약 (data/themes.json). 아직 없으면 빈 값 */
-export function loadThemeInfo(): Record<string, { t: string[]; s?: string }> {
+export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: string }> {
   if (!existsSync(join(process.cwd(), 'data', 'themes.json'))) return {};
   const f = read('themes.json') as { byId: Record<string, { s?: string; h?: Record<string, [number, number]> }> };
   const out: Record<string, { t: string[]; s?: string }> = {};
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
-  return mainThemeOnly(removeThemes(applyBriefThemes(out, loadAiBriefs())));
+  const briefs = loadAiBriefs();
+  const ai = Object.fromEntries(Object.entries(briefs).map(([id, b]) => [id, b.themes]));
+  return withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai);
 }
 
 /** 회사 id → AI 유사기업 (data/ai-peers.json). 아직 없으면 빈 값 */

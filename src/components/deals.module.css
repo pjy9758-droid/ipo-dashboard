@@ -72,3 +72,5 @@
 .dealT td.biz { width: 100%; min-width: 260px; max-width: none; }   /* 남는 폭을 모두 가져감, 표는 넘치지 않음 */
 @media (max-width: 600px) { .dealT td.biz { min-width: 0; } }
 .dealT td.brk { white-space: normal; max-width: 110px; min-width: 64px; word-break: keep-all; line-height: 1.4; }
+.basis { display: block; margin: 3px 0 2px; font-size: 12px; color: var(--g500); white-space: normal; word-break: keep-all; line-height: 1.4; }
+@media (max-width: 600px) { .dealT td.biz .basis { display: none; } }

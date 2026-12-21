@@ -6,7 +6,7 @@ import { aboveBandRatio, medianInstitutionalCompetition } from './stats';
 /** 유사 딜 조건. 금액은 억 원 */
 export interface DealFilter { from: number; markets: Market[]; minAmount?: number; maxAmount?: number; q: string; themes?: string[] }
 /** 회사 id → 테마와 한 줄 사업 요약 (증권신고서 사업의 개요) */
-export type ThemeInfo = Record<string, { t: string[]; s?: string }>;
+export type ThemeInfo = Record<string, { t: string[]; s?: string; b?: string }>;
 export const EMPTY_DEAL_FILTER: DealFilter = { from: 2024, markets: [], q: '' };
 
 const median = (xs: number[]): number | null => {

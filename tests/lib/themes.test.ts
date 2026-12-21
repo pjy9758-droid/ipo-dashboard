@@ -126,3 +126,31 @@ describe('mainThemeOnly (한 회사는 한 테마)', () => {
       .toEqual({ a: { t: ['로봇'], s: 'x' }, b: { t: [] }, c: { t: ['신약 개발'] } });
   });
 });
+
+import { themeBasis } from '@/lib/themes';
+describe('themeBasis (테마를 정한 근거)', () => {
+  it('names the summary keyword and the counted keywords in the business section', () => {
+    const b = themeBasis({ '휴머노이드': [3, 12], '협동로봇': [1, 4] }, '당사는 협동로봇을 만듭니다.', '로봇');
+    expect(b).toContain("한 줄 요약에 '협동로봇'");
+    expect(b).toContain("'휴머노이드' 12회");
+    expect(b).toContain("'협동로봇' 4회");
+    expect(b).toContain('앞부분 4회');
+  });
+  it('without a summary match shows only the counts', () => {
+    expect(themeBasis({ '휴머노이드': [2, 5] }, '', '로봇')).toBe("신고서 사업 개요에 '휴머노이드' 5회 (앞부분 2회)");
+  });
+  it('gives nothing for an unknown theme', () => {
+    expect(themeBasis({}, '', '없는테마')).toBe('');
+  });
+});
+
+import { withBasis } from '@/lib/themes';
+describe('withBasis', () => {
+  it('adds the basis for the main theme, or says AI chose it', () => {
+    const out = withBasis({ a: { t: ['로봇'], s: '' }, b: { t: ['로봇'] }, c: { t: [] } },
+      { a: { h: { '휴머노이드': [1, 3] }, s: '' }, b: { h: { '휴머노이드': [1, 3] }, s: '' } }, { b: ['로봇'] });
+    expect(out.a.b).toBe("신고서 사업 개요에 '휴머노이드' 3회 (앞부분 1회)");
+    expect(out.b.b).toBe("AI가 증권신고서 사업 내용을 읽고 정함, 신고서 사업 개요에 '휴머노이드' 3회 (앞부분 1회)");
+    expect(out.c.b).toBeUndefined();
+  });
+});
