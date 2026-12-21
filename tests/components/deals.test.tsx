@@ -75,7 +75,8 @@ describe('회사 칸: 시장은 아랫줄, 대표주관 표시', () => {
 describe('nav', () => {
   it('has a 유사 딜 link', () => {
     render(<SiteNav current="deals" />);
-    const a = screen.getByRole('link', { name: '유사 딜' });
+    expect(screen.getByRole('link', { name: '유사 딜' }).getAttribute('href')).toMatch(/^\/deals\/?$/);
+    const a = screen.getByRole('link', { name: '딜 비교' });
     expect(a.getAttribute('href')).toMatch(/^\/deals\/?$/);
     expect(a.getAttribute('aria-current')).toBe('page');
   });

@@ -1,0 +1,16 @@
+.count { font-size: 14px; color: var(--g500); margin: 28px 0 4px; }
+.none { font-size: 14px; color: var(--g500); padding: 12px 0; }
+.t td { vertical-align: top; }
+.bar { display: inline-block; width: 90px; height: 8px; background: var(--g100); border-radius: 4px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.ex { white-space: normal !important; min-width: 320px; line-height: 1.5; font-size: 13.5px; color: var(--g700); }
+.ex span { display: block; }
+.ex a { font-weight: 600; color: var(--g900); margin-right: 4px; }
+.gap { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--g200); border-radius: 10px; }
+.gap h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.gap h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.gap ul { list-style: none; display: grid; gap: 8px; }
+.gap li { font-size: 14px; line-height: 1.5; }
+.gap li span { color: var(--accent); font-weight: 600; margin: 0 6px; }
+.gap li em { font-style: normal; color: var(--g500); font-size: 13px; display: block; }
+@media (max-width: 600px) { .ex { min-width: 220px; } .bar { width: 50px; } }

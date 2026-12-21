@@ -1,3 +1,4 @@
+import type { RiskEntry } from './risks';
 import { isRegulationNews } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly, withBasis } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
@@ -59,6 +60,11 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: s
   const briefs = loadAiBriefs();
   const ai = Object.fromEntries(Object.entries(briefs).map(([id, b]) => [id, b.themes]));
   return withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai);
+}
+
+/** 회사 id → 증권신고서 투자위험요소 제목 (data/risks.json). 아직 없으면 빈 값 */
+export function loadRisks(): Record<string, RiskEntry> {
+  return existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read('risks.json') as { byId: Record<string, RiskEntry> }).byId : {};
 }
 
 /** 회사 id → AI 유사기업 (data/ai-peers.json). 아직 없으면 빈 값 */
