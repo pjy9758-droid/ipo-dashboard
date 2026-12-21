@@ -189,11 +189,11 @@ describe('AI 한눈 요약', () => {
     risks: [{ title: '증설자금', detail: '640억원 별도 조달', ok: true }, { title: '근거 없음', detail: '?', ok: false }],
     themes: ['2차전지'], amendment: { changed: true, note: '밴드 인하, 일정 연기',
       items: [{ field: '희망공모가', before: '18,000원 ~ 20,000원', after: '15,000원 ~ 18,000원' }] } };
-  it('shows the summary, pricing note, checked risks and amendment changes, labelled as AI with the filing link', () => {
+  it('shows the summary, checked risks and amendment changes, labelled as AI with the filing link', () => {
     render(<CompanyDetail record={rec({})} today="2026-12-19" brief={brief} />);
     const box = screen.getByTestId('ai-brief');
     expect(box.textContent).toContain('이차전지 전해질을 만든다.');
-    expect(box.textContent).toContain('PER 16.34배');
+    expect(box.textContent).not.toContain('PER 16.34배');   // 공모가 산정은 아래 비교회사·공모가 산정 칸과 겹쳐서 뺌
     expect(box.textContent).toContain('640억원 별도 조달');
     expect(box.textContent).not.toContain('근거 없음');
     expect(within(box).getByTestId('amend').textContent).toContain('18,000원 ~ 20,000원');

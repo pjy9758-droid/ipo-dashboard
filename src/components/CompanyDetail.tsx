@@ -241,7 +241,6 @@ function AiBriefBox({ b }: { b: AiBrief }) {
         <span>AI가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${b.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>를 읽고 정리 ({dot(b.at)})</span>, <span>투자 권유 아님</span>, <span>원문 확인 필요</span>
       </small></h2>
       {b.summaryOk && <p className={s.aiLead}>{b.summary}</p>}
-      {b.valuationOk && <p><b>공모가 산정</b> {b.valuation}</p>}
       {risks.length > 0 && <div><b>주요 위험</b><ul>{risks.map(x => <li key={x.title}><b>{x.title}</b> {x.detail}</li>)}</ul></div>}
       {changes.length > 0 && <div data-testid="amend"><b>정정 변경점</b> <span className={s.unit}>{b.amendment.note}</span>
         <ul className={s.amend}>{changes.map(x => <li key={x.field}>{x.field}: <span><s>{x.before}</s></span> <span>→ <b>{x.after}</b></span></li>)}</ul></div>}
