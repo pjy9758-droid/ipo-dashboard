@@ -14,3 +14,11 @@
 .gap li span { color: var(--accent); font-weight: 600; margin: 0 6px; }
 .gap li em { font-style: normal; color: var(--g500); font-size: 13px; display: block; }
 @media (max-width: 600px) { .ex { min-width: 220px; } .bar { width: 50px; } }
+.sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 24px; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.sum > div { padding: 14px 18px; }
+.sum > div + div { border-left: 1px solid var(--g100); }
+.sum span { display: block; font-size: 13px; color: var(--g500); }
+.sum b { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
+.h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+@media (max-width: 600px) { .sum > div { padding: 10px 8px; } .sum b { font-size: 18px; } }

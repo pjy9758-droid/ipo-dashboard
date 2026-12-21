@@ -1,0 +1,57 @@
+import type { IpoRecord } from './types';
+
+/** 백만원 단위 매출액·영업이익·당기순이익 */
+export interface Figures { rev: number | null; op: number | null; net: number | null }
+export type Statement = '별도' | '연결';
+
+/** 회사 하나: 신고서 추정치(연도별)와 상장 뒤 실제 실적(연도별) */
+export interface EstimateEntry {
+  rcept: string; at: string; statement: Statement;
+  used: number[];                                   // 공모가 산정에 쓴 추정 연도
+  est: Record<string, Figures>;
+  ok: boolean;                                      // 숫자 인용이 원문에서 확인됨
+  actual: Record<string, Figures & { fs: Statement }>;
+}
+export interface EstimatesFile { v: number; byId: Record<string, EstimateEntry | { none: true }> }
+
+/** 달성률: 실제 ÷ 추정. 추정이 0 이하이면 계산하지 않음 (적자 추정은 비율이 뜻이 없음) */
+export function achievement(est: number | null, act: number | null): number | null {
+  if (est == null || act == null || est <= 0) return null;
+  return act / est;
+}
+
+export interface EstimateRow {
+  id: string; name: string; listing: string; brokers: string[]; year: string; used: boolean;
+  est: Figures; act: Figures; revRate: number | null; netRate: number | null; ok: boolean;
+}
+
+/** 표 한 줄 = 회사 하나의 대표 연도: 공모가 산정에 쓴 연도 중 실적이 나온 가장 늦은 해, 없으면 실적이 나온 가장 늦은 추정 연도 */
+export function estimateRows(records: IpoRecord[], data: EstimatesFile['byId'], brokersOf: (r: IpoRecord) => string[]): EstimateRow[] {
+  const rows: EstimateRow[] = [];
+  for (const r of records) {
+    const e = data[r.id];
+    if (!e || 'none' in e) continue;
+    const years = Object.keys(e.est).filter(y => e.actual[y]).sort();
+    if (!years.length) continue;
+    const usedDone = years.filter(y => e.used.includes(Number(y)));
+    const year = (usedDone.length ? usedDone : years).at(-1)!;
+    const est = e.est[year], act = e.actual[year];
+    rows.push({ id: r.id, name: r.name, listing: r.dates.listing ?? '', brokers: brokersOf(r), year, used: e.used.includes(Number(year)),
+      est, act, revRate: achievement(est.rev, act.rev), netRate: achievement(est.net, act.net), ok: e.ok });
+  }
+  return rows.sort((a, b) => b.listing.localeCompare(a.listing));
+}
+
+const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+
+/** 주관사별: 딜 수, 매출·순이익 달성률 중간값, 추정 순이익을 달성한 비율 (공동 대표주관은 각각 셈) */
+export function brokerAccuracy(rows: EstimateRow[], minDeals = 3) {
+  const by = new Map<string, EstimateRow[]>();
+  for (const x of rows) for (const b of x.brokers) by.set(b, [...(by.get(b) ?? []), x]);
+  return [...by].filter(([, xs]) => xs.length >= minDeals).map(([broker, xs]) => {
+    const net = xs.flatMap(x => (x.netRate == null ? [] : [x.netRate]));
+    return { broker, count: xs.length, revMedian: median(xs.flatMap(x => (x.revRate == null ? [] : [x.revRate]))), netMedian: median(net), hit: net.length ? net.filter(v => v >= 1).length / net.length : null };
+  }).sort((a, b) => b.count - a.count || a.broker.localeCompare(b.broker));
+}
+
+export { median as medianOf };

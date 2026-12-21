@@ -1,0 +1,105 @@
+/** 추정 실적 vs 실제 실적: 증권신고서의 추정 손익계산서(Claude가 읽음)와 상장 뒤 DART 주요 계정 */
+import type { IpoRecord } from '../../src/lib/types';
+import type { EstimateEntry, EstimatesFile, Figures, Statement } from '../../src/lib/estimates';
+import { evidenceFound } from './ai-brief';
+
+export const ESTIMATES_V = 1;
+const EXCERPT = 6500;
+
+/** 공모가 산정 요약표 + 본문의 '추정 손익계산서' 표 부분. 추정치를 쓰지 않은 신고서는 없음 */
+export function estimateExcerpt(text: string): string | undefined {
+  const t = text.replace(/\s+/g, ' ');
+  let best: number | undefined;
+  for (const m of t.matchAll(/추정\s*손익\s*계산서/g)) {
+    const near = t.slice(m.index!, m.index! + 3000);
+    if (/매출액/.test(near) && /당기순이익/.test(near) && /\(E\)|추정\s*\d기|E\s*\)/.test(near) && /\d{1,3}(,\d{3})+/.test(near)) { best = m.index!; break; }
+  }
+  if (best === undefined) return undefined;
+  const v = t.indexOf('공모가 산정 요약표');
+  const summary = v >= 0 ? t.slice(v, v + 1800) + '\n\n' : '';
+  return summary + t.slice(Math.max(0, best - 300), best + EXCERPT);
+}
+
+export interface EstimateOutput {
+  statement: string; unit: string; usedYears: number[];
+  years: { year: number; revenue: number | null; operatingIncome: number | null; netIncome: number | null }[];
+  quote: string;
+}
+
+const num = { type: ['number', 'null'] } as const;
+/** 구조화 출력 스키마 */
+export const estimateSchema = {
+  type: 'object', additionalProperties: false,
+  required: ['statement', 'unit', 'usedYears', 'years', 'quote'],
+  properties: {
+    statement: { type: 'string', enum: ['별도', '연결', '알 수 없음'] },
+    unit: { type: 'string', enum: ['원', '천원', '백만원', '억원'] },
+    usedYears: { type: 'array', items: { type: 'integer' } },
+    years: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['year', 'revenue', 'operatingIncome', 'netIncome'],
+      properties: { year: { type: 'integer' }, revenue: num, operatingIncome: num, netIncome: num } } },
+    quote: { type: 'string' },
+  },
+};
+
+export const ESTIMATE_SYSTEM = `증권신고서 일부를 받아 회사가 제시한 추정 손익계산서의 추정 연도 숫자만 그대로 옮긴다.
+- 표에 (E), 추정, 추정 1기처럼 추정으로 표시된 연도만 years에 넣는다. 실적·가결산 연도는 넣지 않는다.
+- 숫자는 표에 적힌 단위 그대로 옮기고 unit에 그 단위를 적는다. 없으면 null.
+- 시나리오가 여럿이면 공모가 산정에 쓴 시나리오(보통 중립)를 쓴다.
+- usedYears: 공모가 산정에 실제로 쓴 추정 연도 (요약표의 '20XX년 추정 당기순이익').
+- quote: 당기순이익 줄을 원문 그대로 짧게 (숫자 확인용).`;
+
+export function estimatePrompt(r: IpoRecord, excerpt: string): string {
+  return `회사: ${r.name}\n\n<신고서>\n${excerpt}\n</신고서>`;
+}
+
+const SCALE: Record<string, number> = { 원: 1e-6, 천원: 1e-3, 백만원: 1, 억원: 100 };
+const toMil = (v: number | null, unit: string) => (v == null ? null : Math.round(v * (SCALE[unit] ?? 1)));
+
+/** Claude 답을 저장 모양으로 (백만원). 인용이 원문에 없으면 ok=false */
+export function toEstimate(out: EstimateOutput, source: string, rcept: string, at: string): EstimateEntry | undefined {
+  const est: Record<string, Figures> = {};
+  for (const y of out.years) {
+    const f = { rev: toMil(y.revenue, out.unit), op: toMil(y.operatingIncome, out.unit), net: toMil(y.netIncome, out.unit) };
+    if (f.rev != null || f.net != null) est[String(y.year)] = f;
+  }
+  if (!Object.keys(est).length) return undefined;
+  const statement: Statement = out.statement === '연결' ? '연결' : '별도';
+  return { rcept, at, statement, used: out.usedYears, est, ok: evidenceFound(out.quote, source), actual: {} };
+}
+
+type KeyAccounts = { status?: string; message?: string; list?: { account_nm: string; fs_div: string; sj_div: string; thstrm_amount: string }[] };
+/** DART 단일회사 주요계정(fnlttSinglAcnt) 응답에서 매출액·영업이익·당기순이익 (백만원). 원하는 재무제표가 없으면 다른 쪽 */
+export function parseKeyAccounts(j: KeyAccounts, want: Statement): (Figures & { fs: Statement }) | undefined {
+  const rows = (j.list ?? []).filter(x => x.sj_div === 'IS');
+  const pick = (fs: 'OFS' | 'CFS') => {
+    const of = rows.filter(x => x.fs_div === fs);
+    if (!of.length) return undefined;
+    const get = (re: RegExp) => { const x = of.find(a => re.test(a.account_nm.replace(/\s/g, ''))); return x && x.thstrm_amount && x.thstrm_amount !== '-' ? Math.round(Number(x.thstrm_amount.replace(/,/g, '')) / 1e6) : null; };
+    return { rev: get(/^(매출액|수익\(매출액\)|영업수익)/), op: get(/^영업이익/), net: get(/^당기순이익/), fs: (fs === 'OFS' ? '별도' : '연결') as Statement };
+  };
+  const first = want === '별도' ? 'OFS' : 'CFS', second = want === '별도' ? 'CFS' : 'OFS';
+  return pick(first) ?? pick(second);
+}
+
+/**
+ * 추정치를 아직 안 읽은 회사: 일반 상장, 첫 추정 연도 실적이 나왔을 만큼 지난 회사 (상장 다음 해 3월 말 이후).
+ * 공모가를 실적치로만 정한 회사는 뺀다. 최근 상장부터 limit곳
+ */
+export function estimateTargets(records: IpoRecord[], prev: EstimatesFile, rceptOf: (corpCode: string) => string | undefined, today: string, limit: number) {
+  const byId = prev.v === ESTIMATES_V ? prev.byId : {};
+  return records
+    .filter(r => r.listingType === 'general' && r.corpCode && rceptOf(r.corpCode) && r.dates.listing && !byId[r.id])
+    .filter(r => `${Number(r.dates.listing!.slice(0, 4)) + 1}-03-31` < today)
+    .filter(r => !/^실적/.test(r.offer.valuation?.basis ?? ''))
+    .sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!))
+    .slice(0, limit)
+    .map(r => ({ r, rcept: rceptOf(r.corpCode!)! }));
+}
+
+/** 실제 실적을 아직 안 채운 연도: 추정 연도 중 사업보고서가 나왔을 연도 (다음 해 3월 말 이후) */
+export function actualYearsDue(e: EstimateEntry, today: string): string[] {
+  return Object.keys(e.est).filter(y => `${Number(y) + 1}-03-31` < today && !e.actual[y]);
+}
+
+export type { EstimateEntry, EstimatesFile };
+export const isEstimate = (x: EstimatesFile['byId'][string]): x is EstimateEntry => !('none' in x);

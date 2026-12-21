@@ -1,0 +1,75 @@
+/** 상장 회사 증권신고서의 추정 손익(Claude가 읽음)과 상장 뒤 실제 실적(DART 주요 계정)을 data/estimates.json 에 쌓는다 */
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import Anthropic from '@anthropic-ai/sdk';
+import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
+import type { IpoRecord } from '../src/lib/types';
+import { todayKst } from '../src/lib/dates';
+import { fetchDocument } from './sources/dart';
+import { fetchText } from './http';
+import { plain } from './sources/dart-terms';
+import { costUsd } from './sources/ai-brief';
+import { estimateExcerpt, estimatePrompt, estimateSchema, ESTIMATE_SYSTEM, toEstimate, estimateTargets, actualYearsDue, parseKeyAccounts, isEstimate, ESTIMATES_V,
+  type EstimateOutput, type EstimatesFile } from './sources/estimates';
+
+const MODEL = 'claude-opus-5-5';
+const LIMIT = Number(process.env.EST_LIMIT ?? 25);         // 한 번에 새로 읽을 신고서 (건당 약 $0.03)
+const ACTUAL_LIMIT = Number(process.env.EST_ACTUAL_LIMIT ?? 200);
+const KEY = process.env.DART_API_KEY;
+if (!KEY) { console.log('DART_API_KEY 없음: 추정 vs 실제 건너뜀'); process.exit(0); }
+
+const file = 'data/estimates.json';
+const records: IpoRecord[] = JSON.parse(readFileSync('data/ipo.json', 'utf-8'));
+const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as { dart: { corpCode: string; rceptNo: string }[] };
+const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));
+const prev: EstimatesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: ESTIMATES_V, byId: {} };
+const byId = prev.v === ESTIMATES_V ? { ...prev.byId } : {};
+const today = todayKst();
+
+// 1) 추정치: 새 회사의 신고서를 Claude가 읽음 (키가 없으면 건너뛰고 실제 실적만 채움)
+let cost = 0, made = 0, none = 0;
+if (process.env.ANTHROPIC_API_KEY) {
+  const client = new Anthropic();
+  for (const { r, rcept } of estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, LIMIT)) {
+    try {
+      const doc = await fetchDocument(rcept, KEY);
+      if (!doc) continue;
+      const ex = estimateExcerpt(plain(doc).replace(/&cr;/g, ' '));
+      if (!ex) { byId[r.id] = { none: true }; none++; continue; }   // 추정 손익계산서가 없음 (실적치로 공모가 산정)
+      const res = await client.beta.messages.create({
+        model: MODEL, max_tokens: 4000,
+        betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+        output_config: { effort: 'low', format: jsonSchemaOutputFormat(estimateSchema as never) },
+        system: ESTIMATE_SYSTEM, messages: [{ role: 'user', content: estimatePrompt(r, ex) }],
+      } as never) as Anthropic.Beta.BetaMessage;
+      cost += costUsd(res.usage);
+      if (res.stop_reason !== 'end_turn') { console.log(`${r.name}: 멈춤 (${res.stop_reason})`); continue; }
+      const out = JSON.parse(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('')) as EstimateOutput;
+      const e = toEstimate(out, ex, rcept, today);
+      byId[r.id] = e ?? { none: true };
+      if (e) made++; else none++;
+    } catch (err) {
+      console.log(`${r.name}: ${err instanceof Anthropic.APIError ? `API ${err.status} ${String(err.message).slice(0, 120)}` : String(err).slice(0, 160)}`);
+      if (err instanceof Anthropic.APIError && /usage limit/i.test(err.message)) break;
+    }
+  }
+} else console.log('ANTHROPIC_API_KEY 없음: 추정치 읽기 건너뜀');
+
+// 2) 실제 실적: 사업보고서가 나온 추정 연도의 주요 계정 (AI 없음)
+let filled = 0;
+const corpOf = new Map(records.map(r => [r.id, r.corpCode]));
+for (const [id, e] of Object.entries(byId)) {
+  if (!isEstimate(e) || filled >= ACTUAL_LIMIT) continue;
+  const corp = corpOf.get(id);
+  if (!corp) continue;
+  for (const y of actualYearsDue(e, today)) {
+    try {
+      const j = JSON.parse(await fetchText(`https://opendart.fss.or.kr/api/fnlttSinglAcnt.json?crtfc_key=${KEY}&corp_code=${corp}&bsns_year=${y}&reprt_code=11011`, { minIntervalMs: 300 }));
+      const a = parseKeyAccounts(j, e.statement);
+      if (a) { e.actual[y] = a; filled++; }
+    } catch (err) { console.log(`실적 ${id} ${y}: ${String(err).slice(0, 120)}`); }
+  }
+}
+
+const sorted = Object.fromEntries(Object.entries(byId).sort(([a], [b]) => a.localeCompare(b)));
+writeFileSync(file, JSON.stringify({ v: ESTIMATES_V, byId: sorted }) + '\n');
+console.log(`추정 vs 실제: 추정치 새로 ${made}곳, 추정 없음 ${none}곳, 실적 채움 ${filled}건, 전체 ${Object.values(sorted).filter(isEstimate).length}곳, 이번 비용 약 $${cost.toFixed(2)}`);

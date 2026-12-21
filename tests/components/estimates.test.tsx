@@ -1,0 +1,59 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, within } from '@testing-library/react';
+import { EstimatesBoard } from '@/components/EstimatesBoard';
+import { SiteNav } from '@/components/SiteNav';
+import { estimateRows, brokerAccuracy, achievement } from '@/lib/estimates';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+
+const rs = [
+  rec({ id: 'a', name: '아이에스티이', dates: { listing: '2025-02-12' }, offer: { underwriters: ['KB증권'] } }),
+  rec({ id: 'b', name: '나회사', dates: { listing: '2024-06-01' }, offer: { underwriters: ['KB증권'] } }),
+];
+const data = {
+  a: { rcept: 'r1', at: '2026-12-21', statement: '별도' as const, used: [2025, 2026], ok: true,
+    est: { '2025': { rev: 70644, op: 10517, net: 7756 }, '2026': { rev: 87628, op: 17517, net: 13534 } },
+    actual: { '2025': { rev: 32135, op: -5843, net: -4530, fs: '별도' as const } } },
+  b: { rcept: 'r2', at: '2026-12-21', statement: '연결' as const, used: [2025], ok: true,
+    est: { '2025': { rev: 10000, op: 1000, net: 800 } },
+    actual: { '2025': { rev: 12000, op: 1500, net: 1000, fs: '연결' as const } } },
+};
+
+describe('achievement and rows', () => {
+  it('rate is actual over estimate, nothing for a loss estimate', () => {
+    expect(achievement(7756, -4530)).toBeCloseTo(-0.584, 3);
+    expect(achievement(-100, 50)).toBeNull();
+  });
+  it('one row per company on the latest year used for pricing that has actuals', () => {
+    const rows = estimateRows(rs, data, r => r.offer.underwriters);
+    expect(rows.map(x => [x.name, x.year])).toEqual([['아이에스티이', '2025'], ['나회사', '2025']]);
+    expect(rows[0].revRate).toBeCloseTo(0.455, 3);
+  });
+  it('broker summary gives medians and the share that hit the estimate', () => {
+    const b = brokerAccuracy(estimateRows(rs, data, r => r.offer.underwriters), 1);
+    expect(b[0]).toMatchObject({ broker: 'KB증권', count: 2, hit: 0.5 });
+  });
+});
+
+describe('추정 vs 실제 page', () => {
+  it('lists each company with estimate, actual and rates, the filing link and the basis', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    const row = screen.getByTestId('es-a');
+    expect(row.textContent).toContain('706억');
+    expect(row.textContent).toContain('321억');
+    expect(row.textContent).toContain('45%');   // 32,135 ÷ 70,644
+    expect(row.textContent).toContain('78억');
+    expect(row.textContent).toContain('-45억');
+    expect(within(row).getByRole('link', { name: /신고서/ }).getAttribute('href')).toContain('rcpNo=r1');
+  });
+  it('shows a summary of how often estimates were met', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    expect(screen.getByTestId('es-hit').textContent).toContain('50%');
+  });
+  it('the 유사 딜 menu has a 추정 vs 실제 tab', () => {
+    render(<SiteNav current="estimates" />);
+    expect(screen.getByRole('link', { name: '추정 vs 실제' }).getAttribute('href')).toMatch(/^\/deals\/estimates\/?$/);
+  });
+});

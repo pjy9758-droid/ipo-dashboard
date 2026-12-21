@@ -64,6 +64,11 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
         run: npm run ai
+      - name: Estimated vs actual results (추정 vs 실제 실적)
+        timeout-minutes: 30
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run estimates
       - name: Listed-company list (상장법인목록, 유사기업 후보)
         timeout-minutes: 5
         continue-on-error: true
