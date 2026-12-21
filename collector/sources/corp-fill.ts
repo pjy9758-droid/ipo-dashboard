@@ -1,10 +1,10 @@
-/** DART 공모 목록에서 짝을 못 지은 옛 상장사의 고유번호와 첫 증권신고서 (data/corp-fill.json, 기록 id별) */
+/** DART 공모 목록에서 짝을 못 지은 옛 상장사의 고유번호와 첫 증권신고서 (collector/corp-fill.json, 기록 id별) */
 import { existsSync, readFileSync } from 'node:fs';
 import type { DartOffering } from './types';
 
 export type CorpFill = Record<string, { corpCode: string; rceptNo: string }>;
 
-export function loadCorpFill(path = 'data/corp-fill.json'): CorpFill {
+export function loadCorpFill(path = 'collector/corp-fill.json'): CorpFill {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
 }
 

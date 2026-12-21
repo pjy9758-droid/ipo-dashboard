@@ -201,3 +201,11 @@ describe('withCorpFill', () => {
     expect(out.map(r => [r.id, r.corpCode])).toEqual([['a', '1'], ['b', '9']]);
   });
 });
+
+import { loadCorpFill } from '../../collector/sources/corp-fill';
+describe('보충 목록은 수집 데이터 폴더 밖에 둔다', () => {
+  it('reads the hand-matched list from collector/, where the data copy step cannot erase it', () => {
+    const fill = loadCorpFill();
+    expect(Object.keys(fill).length).toBe(127);
+  });
+});
