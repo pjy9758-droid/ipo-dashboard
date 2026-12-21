@@ -126,11 +126,29 @@ export function stripLeadHeading(text: string): string {
   return t.replace(MARK, '');
 }
 
+/** 앞 문단 끝이 붙었거나 절 제목이 앞에 오면, 괄호 밖에서 회사를 주어로 시작하는 곳부터 */
+export function companyStart(text: string, name: string): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const bare = name.replace(/^\(주\)|^㈜|\(주\)$|㈜$/g, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const lead = new RegExp(`^((㈜|\\(주\\)|주식회사)\\s*)?(${bare}|당사|동사)`);
+  if (!t || !bare || lead.test(t)) return t;
+  const re = new RegExp(`(주식회사\\s*${bare}\\s*\\(이하)|((㈜|\\(주\\))?${bare}(㈜|\\(주\\))?\\s*(은|는|이|가)\\s)|((^|\\s)(당\\s?사|동사)\\s*(는|가|의|에서)\\s)`, 'g');
+  for (const m of t.matchAll(re)) {
+    const at = m.index! + (m[0].startsWith(' ') ? 1 : 0);
+    const before = t.slice(0, at);
+    if ((before.match(/\(/g)?.length ?? 0) > (before.match(/\)/g)?.length ?? 0)) continue;   // 괄호 안
+    return t.slice(at);
+  }
+  return t;
+}
+
 /**
  * 딜 목록 한 줄 사업 요약: 깨끗한 요약 → 회사명·당사로 시작하는데 중간에 잘린 문장은 …를 붙여 살림
  * → 용어 해설·산업 설명이면 KIND 주요 제품 → 그것도 없으면 빈 값
  */
 export function bizLine(name: string, summary: string | undefined, mainProducts?: string): string {
+  summary = companyStart(summary ?? '', name);
+  if (/참고하시기\s*바랍니다/.test(summary)) summary = '';   // 다른 절을 가리키는 문장
   const clean = cleanBizSummary(summary);
   if (clean) return clean;
   const raw = (summary ?? '').replace(/\s+/g, ' ').trim();

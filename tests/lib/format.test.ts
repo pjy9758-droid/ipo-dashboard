@@ -101,3 +101,28 @@ describe('확정 전 밸류에이션: 신고서의 할인율 범위', () => {
     expect(valuationText({ model: 'PER', multiple: 16.34, perShare: 20000, discount: [12.99, 27.49] }, 16000)!.sub).toBe('16.3배\n할인 20.0%');
   });
 });
+
+describe('bizLine 앞이 잘린 문장', () => {
+  it('starts at the company sentence when a cut-off fragment comes first', () => {
+    const s = '서 구조적으로 회전하거나 마찰되는 부품이 없어 마모가 발생하지 않으며, 다양한 항법 및 제어 시스템에 적용 당사는 “광학식 자이로스코프”의 핵심 광학 구성품을 제조해서 공급하는 일을 주업으로 하고 있습니다.';
+    expect(bizLine('옵토닉스', s)).toBe('당사는 “광학식 자이로스코프”의 핵심 광학 구성품을 제조해서 공급하는 일을 주업으로 하고 있습니다.');
+  });
+  it('drops section headings before the company sentence', () => {
+    expect(bizLine('파워넷', '사업부문별 현황 당사는 전력변환장치인 SMPS의 개발 및 생산을 하고 있습니다.')).toBe('당사는 전력변환장치인 SMPS의 개발 및 생산을 하고 있습니다.');
+    expect(bizLine('한주라이트메탈', '회사의 현황 (1) 사업 개요한주라이트메탈㈜는 알루미늄 주물 주조업을 영위하고 있습니다.')).toBe('한주라이트메탈㈜는 알루미늄 주물 주조업을 영위하고 있습니다.');
+  });
+  it('does not jump to 당사 inside brackets', () => {
+    const s = '차체 부품업체(통상적으로 1차 협력업체, 당사는 2차 협력업체)는 부품을 조립하여 완성된 차체를 납품합니다.';
+    expect(bizLine('명신산업', s)).toBe(s);
+  });
+});
+
+describe('bizLine 회사 소개 문장 찾기 더', () => {
+  it('finds "주식회사 X(이하 당사)" and a spaced "당 사는"', () => {
+    expect(bizLine('엘이티', '현황 주식회사 엘이티(이하 “당사”)는 2001년 9월 6일자 설립한 기업입니다.')).toBe('주식회사 엘이티(이하 “당사”)는 2001년 9월 6일자 설립한 기업입니다.');
+    expect(bizLine('엠아이텍', 'jpg 삽입된 스텐트 출처: 엠아이텍 주식회사 엠아이텍(이하 “당사”)의 주 사업분야는 스텐트입니다.')).toBe('주식회사 엠아이텍(이하 “당사”)의 주 사업분야는 스텐트입니다.');
+  });
+  it('shows main products instead of a cross-reference line', () => {
+    expect(bizLine('카페24', '- (가) 회사의 현황 - (4) 신규사업 』을 참고하시기 바랍니다.', '쇼핑몰 플랫폼')).toBe('주요 제품: 쇼핑몰 플랫폼');
+  });
+});
