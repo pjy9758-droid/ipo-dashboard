@@ -175,7 +175,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                   </td>
                   <td className={s.r}>{eok(r.offer.amountKrw)}</td>
                   <td className={s.r}>{fmtWon(r.offer.finalPrice)}</td>
-                  <td title={v?.title}>{v ? <>{v.main}{v.sub && <small className={d.tr}>{v.sub}</small>}</> : DASH}</td>
+                  <td title={v?.title}>{v ? <>{v.main}{v.sub && <small className={d.tr}>{v.sub.split('\n').map(t => <span key={t} className={d.vl} data-testid="val-line">{t}</span>)}</small>}</> : DASH}</td>
                   <td>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</td>
                   <td className={s.r}>{fmtComp(r.results.institutionalCompetition)}</td>
                   <td className={`${s.r} ${tone(first)}`}>{fmtSignedPct(first)}</td>

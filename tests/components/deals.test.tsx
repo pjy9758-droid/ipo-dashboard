@@ -182,3 +182,19 @@ describe('유사 딜 테마 근거', () => {
     expect(basis.textContent).toBe("테마 근거: 한 줄 요약에 'ADC', 신고서 사업 개요에 'ADC' 14회");
   });
 });
+
+describe('밸류에이션 칸 줄바꿈', () => {
+  it('each line of the valuation cell stays on one line, and the phone column is wide enough for a discount range', () => {
+    const css = readFileSync('src/components/deals.module.css', 'utf8');
+    expect(css).toMatch(/\.vl\s*\{[^}]*white-space:\s*nowrap/);
+    const m = css.match(/\.dealT th:nth-child\(6\), \.dealT td:nth-child\(6\) \{ width: (\d+)px/);
+    expect(Number(m?.[1])).toBeGreaterThanOrEqual(104);
+  });
+  it('renders 배수 and 할인 as separate lines', () => {
+    const r = rec({ id: 'v1', name: '밸류사', dates: { listing: '2026-11-01' }, offer: { finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000, valuation: { model: 'PER', multiple: 24.9, discount: [20, 30] } } });
+    render(<DealsBoard records={[r]} today="2026-12-21" asOf="2026-12-21" />);
+    const lines = [...document.querySelectorAll('[data-testid="val-line"]')].map(x => x.textContent);
+    expect(lines.length).toBeGreaterThanOrEqual(2);
+    expect(lines.some(t => /^할인 /.test(t ?? ''))).toBe(true);
+  });
+});

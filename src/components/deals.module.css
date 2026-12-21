@@ -74,10 +74,11 @@
 .dealT td.brk { white-space: normal; max-width: 110px; min-width: 64px; word-break: keep-all; line-height: 1.4; }
 .basis { display: block; margin: 3px 0 2px; font-size: 12px; color: var(--g500); white-space: normal; word-break: keep-all; line-height: 1.4; }
 @media (max-width: 600px) { .dealT td.biz .basis { display: none; } }
-/* 휴대폰 딜 목록: 회사 칸이 남는 폭을 다 먹지 않게 칸 폭을 정해 둔다 (회사 34%, 밸류에이션 76px, 나머지는 사업·테마) */
+/* 휴대폰 딜 목록: 회사 칸이 남는 폭을 다 먹지 않게 칸 폭을 정해 둔다 (회사 34%, 밸류에이션 108px, 나머지는 사업·테마) */
 @media (max-width: 640px) {
   .dealT { table-layout: fixed; width: 100%; }
   .dealT th:nth-child(1), .dealT td:nth-child(1) { width: 34%; white-space: normal; word-break: keep-all; }
-  .dealT th:nth-child(6), .dealT td:nth-child(6) { width: 76px; }
+  .dealT th:nth-child(6), .dealT td:nth-child(6) { width: 108px; }
   .dealT th:nth-child(3), .dealT td.biz { width: auto; }
 }
+.vl { display: block; white-space: nowrap; }   /* 배수, 할인 줄은 각각 한 줄로 */
