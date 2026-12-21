@@ -20,6 +20,6 @@ for arg in sys.argv[1:]:
         if not a: continue
         seg = t[a.start(): a.start() + 400000]
         lines = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', l)).strip() for l in re.split(r'</(?:P|TR|TD|TH|TABLE|TITLE)>', seg, flags=re.I)]
-        heads = [l for l in lines if re.match(r'^([0-9]|[가-하]|\(|\[|【)', l) and len(l) < 120]
-        out += ['  ' + l for l in heads[:70]]
+        i0 = next((i for i, l in enumerate(lines) if re.match(r'^1\.\s*사업\s*위험', l)), 0)
+        out += ['  ' + l[:400] for l in lines[i0:i0 + 40] if l]
     open(f'out/heads/{name}.txt', 'w').write('\n'.join(out))
