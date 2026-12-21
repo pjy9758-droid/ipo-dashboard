@@ -27,16 +27,16 @@ describe('applyFilter', () => {
 
 describe('pipelineCounts', () => {
   it('counts each stage', () => {
-    const counts = pipelineCounts([rec({}), rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' } }), rec({ reviewOutcome: 'withdrawn' })], '2026-12-14');
+    const counts = pipelineCounts([rec({}), rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-09-01' } }), rec({ reviewOutcome: 'withdrawn' })], '2026-12-14');
     expect(counts.pre_review).toBe(1);
     expect(counts.approved).toBe(1);
     expect(counts.withdrawn).toBe(1);
     expect(counts.listed).toBe(0);
   });
-  it('심사 승인 counts only approvals decided this year', () => {
+  it('심사 승인 counts approvals still in force (within 6 months), like the 공모 대기 tab', () => {
     const counts = pipelineCounts([
-      rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-06-01' } }),
-      rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-05', reviewResult: '2026-02-01' } }),
+      rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2025-10-01', reviewResult: '2026-02-01' } }),   // 올해 승인이지만 효력 끝
+      rec({ reviewOutcome: 'approved', dates: { preReviewFiled: '2026-04-01', reviewResult: '2026-06-14' } }),   // 딱 6개월째: 아직 유효
     ], '2026-12-14');
     expect(counts.approved).toBe(1);
   });

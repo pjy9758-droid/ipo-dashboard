@@ -283,7 +283,7 @@ describe('Dashboard', () => {
   });
   it('clicking a pipeline number lists the companies in that stage', () => {
     const more = [...records,
-      rec({ id: 'f', name: '올해승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' } }),
+      rec({ id: 'f', name: '올해승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-09-01' } }),
       rec({ id: 'g', name: '작년승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-06-01' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
     fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
@@ -633,9 +633,9 @@ describe('단계 숫자', () => {
 describe('stage list from the summary numbers is newest first', () => {
   it('심사 승인 list sorts by the result date, latest on top', () => {
     const more = [...records,
-      rec({ id: 'x1', name: '일월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-11-01', reviewResult: '2026-01-29' } }),
+      rec({ id: 'x1', name: '일월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-07-01' } }),
       rec({ id: 'x2', name: '십이월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-10' } }),
-      rec({ id: 'x3', name: '칠월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-07-29' } })];
+      rec({ id: 'x3', name: '칠월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-09-29' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
     fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
     const names = within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(li => li.querySelector('b')!.textContent);
