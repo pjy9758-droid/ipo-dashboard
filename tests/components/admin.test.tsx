@@ -86,3 +86,25 @@ describe('방문자 일별 집계', () => {
   }, 15000);
 });
 
+
+describe('방문자 그래프', () => {
+  it('draws 조회 and 방문 bars for each day with their numbers, a legend, and a weekday under the date', async () => {
+    const daily = [{ date: '2026-12-20', views: 150, visits: 0 }, { date: '2026-12-21', views: 80, visits: 10 }];
+    const pack = await encryptJson({ ...payload, visitors: { ...payload.visitors, daily } }, 'right');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(pack), { status: 200 })));
+    render(<AdminBoard />); login('right');
+    await waitFor(() => expect(screen.getByTestId('daily')).toBeTruthy(), { timeout: 5000 });
+    const chart = screen.getByLabelText('일별 조회');
+    const day = chart.children[1] as HTMLElement;
+    expect(day.querySelector('[data-k="views"]')!.getAttribute('style')).toMatch(/height:\s*53/);   // 80/150
+    expect(day.querySelector('[data-k="visits"]')).toBeTruthy();
+    expect(day.textContent).toContain('80');
+    expect(day.textContent).toContain('21');
+    expect(day.textContent).toContain('월');
+    expect(screen.getByTestId('chart-legend').textContent).toMatch(/조회.*방문/);
+  }, 15000);
+  it('the bar colors are real colors, not an undefined variable', () => {
+    const css = readFileSync('src/components/admin.module.css', 'utf8');
+    expect(css).not.toContain('var(--blue)');
+  });
+});

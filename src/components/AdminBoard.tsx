@@ -52,7 +52,7 @@ export function AdminBoard() {
   const { stats, runs = [], visitors } = data;
   const v = visitors && 'daily' in visitors ? visitors : undefined;
   const last30 = v?.daily.slice(-30) ?? [];
-  const maxDay = Math.max(1, ...last30.map(d => d.views));
+  const maxDay = Math.max(1, ...last30.map(d => Math.max(d.views, d.visits)));
   const sum = (k: 'views' | 'visits') => last30.reduce((a, d) => a + d[k], 0);
   const all = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
   return (
@@ -66,8 +66,17 @@ export function AdminBoard() {
             <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
             <div><b>{all('views').toLocaleString()}</b><span>{v.daily[0] ? `${md(v.daily[0].date)}부터 누적 조회` : '누적 조회'}</span></div>
           </div>
+          <p className={s.legend} data-testid="chart-legend"><i data-k="views" />조회 <i data-k="visits" />방문</p>
           <div className={s.days} aria-label="일별 조회">
-            {last30.map(d => <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views}, 방문 ${d.visits}`}><i style={{ height: `${(d.views / maxDay) * 100}%` }} /><span>{Number(d.date.slice(8))}</span></div>)}
+            {last30.map(d => (
+              <div key={d.date} className={s.day} title={`${d.date} 조회 ${d.views}, 방문 ${d.visits}`}>
+                <div className={s.pair}>
+                  <span className={s.col}><em>{d.views.toLocaleString()}</em><i data-k="views" style={{ height: `${Math.round((d.views / maxDay) * 100)}%` }} /></span>
+                  <span className={s.col}><em>{d.visits.toLocaleString()}</em><i data-k="visits" style={{ height: `${Math.round((d.visits / maxDay) * 100)}%` }} /></span>
+                </div>
+                <span className={s.dlabel}>{Number(d.date.slice(8))}<small>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small></span>
+              </div>
+            ))}
           </div>
           <div className={s.dailyBox} data-testid="daily">
             <table className={s.table}><thead><tr><th>날짜</th><th>요일</th><th className={s.r}>조회</th><th className={s.r}>방문</th></tr></thead>
