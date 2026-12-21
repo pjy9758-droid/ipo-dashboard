@@ -12,7 +12,7 @@ const sub = () => screen.queryByTestId('nav-sub');
 describe('묶음 메뉴', () => {
   it('the top row has eight groups, 신고서 Q&A on its own', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', '신고서 Q&A']);
+    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', 'AI에게 묻기']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
@@ -23,7 +23,7 @@ describe('묶음 메뉴', () => {
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
     expect(href('공시·정책')).toMatch(/^\/policy\/?$/);
     expect(href('딜 분석')).toMatch(/^\/deals\/?$/);
-    expect(href('신고서 Q&A')).toMatch(/^\/ask\/?$/);
+    expect(href('AI에게 묻기')).toMatch(/^\/ask\/?$/);
     expect(document.querySelector('a[href^="/peers"]')).toBeNull();   // 비교회사 사전은 없앰
   });
   it('home has no second row', () => {
@@ -80,8 +80,8 @@ describe('신고서 Q&A stands out in the top menu', () => {
   it('only the Q&A link is marked for the highlight color, and the 딜 분석 tabs no longer hold it', () => {
     render(<SiteNav current="deals" />);
     const hl = top().filter(a => a.hasAttribute('data-hl'));
-    expect(hl.map(a => a.textContent)).toEqual(['신고서 Q&A']);
-    expect(within(screen.getByTestId('nav-sub')).queryByRole('link', { name: '신고서 Q&A' })).toBeNull();
+    expect(hl.map(a => a.textContent)).toEqual(['AI에게 묻기']);
+    expect(within(screen.getByTestId('nav-sub')).queryByRole('link', { name: 'AI에게 묻기' })).toBeNull();
   });
   it('the highlight is dark bold text with a red AI mark', () => {
     const css = readFileSync('src/components/sitenav.module.css', 'utf8');

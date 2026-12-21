@@ -14,7 +14,7 @@ const GROUPS: { label: string; hl?: boolean; tabs: { key: Page; href: string; la
   { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '예비심사 순위' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '경쟁력' }, { key: 'holdings', href: '/holdings/', label: '주관사 물량' }] },
   { label: '딜 분석', tabs: [{ key: 'deals', href: '/deals/', label: '딜 비교' }, { key: 'risks', href: '/deals/risks/', label: '위험요소' }, { key: 'estimates', href: '/deals/estimates/', label: '추정 vs 실제' }] },
   { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }] },
-  { label: '신고서 Q&A', hl: true, tabs: [{ key: 'ask', href: '/ask/', label: '신고서 Q&A' }] },
+  { label: 'AI에게 묻기', hl: true, tabs: [{ key: 'ask', href: '/ask/', label: 'AI에게 묻기' }] },
 ];
 
 export function SiteNav({ current }: { current: Page }) {

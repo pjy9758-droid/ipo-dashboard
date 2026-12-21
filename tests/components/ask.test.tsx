@@ -15,7 +15,7 @@ function stubFetch(answer: unknown, status = 200) {
   return f;
 }
 
-describe('신고서 Q&A', () => {
+describe('AI에게 묻기', () => {
   it('sends the question to the chat server and shows the answer with source links and visits left', async () => {
     const f = stubFetch({ answer: '로봇 딜은 2곳입니다.\n근거: 가로봇', sources: [{ id: 'a', name: '가로봇' }], left: 4 });
     render(<AskBoard filings={837} />);
@@ -41,9 +41,9 @@ describe('신고서 Q&A', () => {
     expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
     expect(screen.getByTestId('ask-note').textContent).toContain('하루 3번까지');
   });
-  it('the top menu has a 신고서 Q&A link', () => {
+  it('the top menu has an AI에게 묻기 link', () => {
     render(<SiteNav current="ask" />);
-    expect(screen.getByRole('link', { name: '신고서 Q&A' }).getAttribute('href')).toMatch(/^\/ask\/?$/);
+    expect(screen.getByRole('link', { name: 'AI에게 묻기' }).getAttribute('href')).toMatch(/^\/ask\/?$/);
   });
 });
 
@@ -53,5 +53,13 @@ describe('예시 질문 look like examples', () => {
     render(<AskBoard filings={837} />);
     const box = screen.getByRole('group', { name: '예시 질문' });
     expect(box.querySelectorAll('button').length).toBe(3);
+  });
+});
+
+describe('AI에게 묻기 title', () => {
+  it('the page heading is AI에게 묻기', () => {
+    stubFetch({});
+    render(<AskBoard filings={837} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('AI에게 묻기');
   });
 });

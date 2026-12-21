@@ -3,7 +3,7 @@ import { AskBoard } from '@/components/AskBoard';
 import { loadRecords, loadRisks, loadEstimates, loadThemeInfo } from '@/lib/data';
 import { buildChatData } from '@/lib/chat-data';
 
-export const metadata = { title: '신고서 Q&A · ipoipoipo' };
+export const metadata = { title: 'AI에게 묻기 · ipoipoipo' };
 
 export default function AskPage() {
   const filings = buildChatData(loadRecords(), loadRisks(), loadEstimates(), loadThemeInfo()).filter(c => c.dt.filed).length;

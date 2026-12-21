@@ -8,7 +8,7 @@ import k from './ask.module.css';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const EXAMPLES = ['2025년 이후 로봇 테마 IPO의 기관경쟁률과 첫날 수익률을 비교해 줘', '2차전지 테마 IPO 신고서에 자주 나오는 투자위험은?', '기술특례 딜 중 추정 순이익을 달성한 곳은?'];
 
-/** 신고서 Q&A: 질문을 Worker로 보내고, Claude가 사이트의 공개 데이터에서 찾은 답을 보여 준다 */
+/** AI에게 묻기: 질문을 Worker로 보내고, Claude가 사이트의 공개 데이터에서 찾은 답을 보여 준다 */
 export function AskBoard({ filings }: { filings: number }) {
   const [endpoint, setEndpoint] = useState<string | null | undefined>(undefined);
   const [q, setQ] = useState('');
@@ -36,7 +36,7 @@ export function AskBoard({ filings }: { filings: number }) {
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>신고서 Q&amp;A</FitLine>
+        <FitLine>AI에게 묻기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>사이트에 모은 증권신고서·DART·KIND 자료에서 AI가 찾아 답합니다</FitLine>
       </header>
       <p className={k.note} data-testid="ask-note">미리 수집한 {filings.toLocaleString('ko-KR')}건의 증권신고서 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
