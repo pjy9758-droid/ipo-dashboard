@@ -454,12 +454,12 @@ describe('밸류에이션 칸', () => {
     expect(cell.textContent).toBe('EV/EBITDA17.9배\n할인 18.0%');   // 배수와 할인율은 줄을 나눠서
     expect(cell.getAttribute('title')).toBe('EV/EBITDA, 실적치 2026년 반기 LTM EBITDA, 배수 17.89배, 주당 평가가액 6,950원, 적용 할인율 18.0% (확정공모가 ÷ 주당 평가가액)');
   });
-  it('before the final price only the multiple shows', () => {
+  it('before the final price the filing discount range shows', () => {
     const v = rec({ id: 'v2', name: '확정전', listingType: 'general', market: 'KOSDAQ',
       dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-12-10', demandForecastStart: '2026-12-20' },
       offer: { priceBandLow: 4700, priceBandHigh: 5700, underwriters: ['한국투자증권'], valuation: { model: 'PER', multiple: 20, perShare: 8000, discount: [30, 40] } } });
     render(<Dashboard records={[v]} meta={okMeta} today={TODAY} />);
-    expect(within(screen.getAllByTestId('company-row')[0]).getByTestId('valuation').textContent).toBe('PER20.0배');
+    expect(within(screen.getAllByTestId('company-row')[0]).getByTestId('valuation').textContent).toBe('PER20.0배\n할인 30.0~40.0%');
   });
 });
 
@@ -752,5 +752,58 @@ describe('홈 순서: 회사 목록 다음에 온도계·계산기', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const list = screen.getByTestId('company-list'), calc = screen.getByTestId('allot');
     expect(list.compareDocumentPosition(calc) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('뉴스 순서와 정책 기사 대신 보여주기', () => {
+  const ipoItems = [{ title: '보통 IPO 기사', url: 'n1', source: '머니투데이', published: '2026-12-16T01:00:00.000Z' }];
+  const feed = [
+    { title: '거래소, 데스틴파워 코스닥 상장 승인', url: 'f1', source: '연합뉴스', published: '2026-12-18T01:00:00.000Z' },
+    { title: '금감원, 회계부정 4건 공개', url: 'f2', source: '뉴시스', published: '2026-12-16T01:00:00.000Z' },
+  ];
+  it('IPO 뉴스 comes before 정책 뉴스', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={ipoItems} policyFeed={feed} />);
+    const ipo = screen.getByTestId('news'), pol = screen.getByTestId('policy-news');
+    expect(ipo.compareDocumentPosition(pol) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('with no policy story, shows the latest 금융당국·거래소 stories instead of an empty box', () => {
+    render(<Dashboard records={[]} meta={okMeta} today={TODAY} news={ipoItems} policyFeed={feed} />);
+    const pol = screen.getByTestId('policy-news');
+    expect(within(pol).getAllByRole('link').map(a => a.getAttribute('href')).slice(0, 2)).toEqual(['f1', 'f2']);
+    expect(pol.textContent).not.toContain('기사가 없습니다');
+  });
+});
+
+describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
+  it('sits right after the monthly chart, outside the news row, with 12 numbers', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const trend = screen.getByTestId('trend'), facts = screen.getByTestId('facts');
+    expect(trend.nextElementSibling).toBe(facts);
+    expect(facts.querySelectorAll('[data-testid="fact"]').length).toBe(12);
+    for (const t of ['예비심사 청구', '일반청약 경쟁률 중간값', '확약 비율 평균', '첫날 공모가 아래 마감']) expect(facts.textContent).toContain(t);
+  });
+});
+
+describe('수요예측 전 공모 진행 회사', () => {
+  const pre = rec({ id: 'pre', name: '수요예측전', market: 'KOSDAQ', listingType: 'general', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-12-10', demandForecastStart: '2027-01-15', subscriptionStart: '2027-01-26' }, reviewOutcome: 'approved',
+    offer: { underwriters: ['한국투자증권'], priceBandLow: 15000, priceBandHigh: 18000, shares: 1_400_000 } });
+  it('shows the expected offer amount from the price band and says the final price comes after the 수요예측', () => {
+    render(<Dashboard records={[pre]} meta={okMeta} today={TODAY} />);
+    const row = screen.getAllByTestId('company-row').find(x => x.textContent!.includes('수요예측전'))!;
+    expect(within(row as HTMLElement).getByTestId('amount').textContent).toContain('210~252억');
+    expect(within(row as HTMLElement).getByTestId('final-price').textContent).toContain('수요예측 후');
+  });
+});
+
+describe('머리 문장의 숫자를 누르면 그 회사들', () => {
+  it('clicking 1곳 상장 narrows the list to today’s listing; 공모를 기다리는 곳 opens the 공모 대기 tab', () => {
+    const rs = [rec({ id: 'L0', name: '오늘상장사', market: 'KOSDAQ', listingType: 'general', dates: { listing: TODAY }, offer: { underwriters: [], finalPrice: 10000 } }),
+      rec({ id: 'L1', name: '목요상장사', market: 'KOSDAQ', listingType: 'general', dates: { listing: '2026-12-24' }, offer: { underwriters: [], finalPrice: 10000 } }),
+      ...records];
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('button', { name: '1곳 상장' }));
+    const names = screen.getAllByTestId('company-row').map(r => r.textContent!);
+    expect(names.length).toBe(1);
+    expect(names[0]).toContain('오늘상장사');
   });
 });

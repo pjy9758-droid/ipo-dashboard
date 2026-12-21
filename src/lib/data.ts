@@ -31,6 +31,9 @@ export const loadDisclosures = (): Record<string, Disclosure[]> =>
 /** 금융위·금감원·거래소 IPO 관련 보도. 첫 수집 전에는 파일이 없다 */
 export const loadPress = (): PressRelease[] =>
   existsSync(join(process.cwd(), 'data', 'press.json')) ? read<PressRelease[]>('press.json') : [];
+/** 금융당국·거래소 소식 전체 (정책·규제 기사가 없을 때 홈에 대신 보여 준다) */
+export const loadPolicyFeed = (): NewsItem[] =>
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json') : [];
 export const loadPolicyNews = (): NewsItem[] =>
   existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json').filter(x => isRegulationNews(x.title)) : [];
 

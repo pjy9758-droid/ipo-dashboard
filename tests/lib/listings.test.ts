@@ -100,11 +100,11 @@ describe('monthlyListings', () => {
 });
 
 describe('밸류에이션 항목', () => {
-  it('is a default column right after 밴드 위치, showing method and multiple', () => {
+  it('is a default column right after 밴드 위치, showing method, multiple and the filing discount range before pricing', () => {
     expect(DEFAULT_COLUMNS[DEFAULT_COLUMNS.indexOf('band') + 1]).toBe('valuation');
     const c = COLUMNS.find(x => x.key === 'valuation')!;
     expect(c.label).toBe('밸류에이션');
-    expect(c.format(rec({ offer: { underwriters: [], valuation: { model: 'PER', multiple: 21.04, discount: [20, 30] } } }))).toBe('PER 21.0배');
+    expect(c.format(rec({ offer: { underwriters: [], valuation: { model: 'PER', multiple: 21.04, discount: [20, 30] } } }))).toBe('PER 21.0배\n할인 20.0~30.0%');
   });
   it('puts the applied discount on a second line so the table stays narrow', () => {
     const c = COLUMNS.find(x => x.key === 'valuation')!;

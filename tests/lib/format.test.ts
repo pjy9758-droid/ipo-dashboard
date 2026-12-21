@@ -93,3 +93,11 @@ describe('bizLine (딜 목록 한 줄 사업 요약은 항상 보이게)', () =>
     expect(bizLine('유캐스트', undefined, 'LTE 및 5G 통신장비')).toBe('주요 제품: LTE 및 5G 통신장비');
   });
 });
+
+describe('확정 전 밸류에이션: 신고서의 할인율 범위', () => {
+  it('shows the filing’s discount range until the final price is set', async () => {
+    const { valuationText } = await import('@/lib/format');
+    expect(valuationText({ model: 'PER', multiple: 16.34, perShare: 20688, discount: [12.99, 27.49] })!.sub).toBe('16.3배\n할인 13.0~27.5%');
+    expect(valuationText({ model: 'PER', multiple: 16.34, perShare: 20000, discount: [12.99, 27.49] }, 16000)!.sub).toBe('16.3배\n할인 20.0%');
+  });
+});

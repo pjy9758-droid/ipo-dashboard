@@ -246,3 +246,19 @@ describe('예비심사 승인율 표도 화면 너비를 꽉 채운다', () => {
     expect(css).toMatch(/\.rateNarrow \.mix\s*\{[^}]*width:\s*100%/);
   });
 });
+
+describe('홈 뉴스 두 칸의 제목 높이', () => {
+  it('the two news boxes side by side start at the same height', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css).toMatch(/\.bottom \.news \+ \.news\s*\{\s*margin-top:\s*0/);
+  });
+});
+
+describe('시장 숫자 칸 수는 화면 폭을 따른다', () => {
+  it('the phone rule for .factGrid comes after its base rule', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    const base = css.indexOf('.factGrid { display: grid'), phone = css.lastIndexOf('.factGrid { grid-template-columns: repeat(2');
+    expect(base).toBeGreaterThan(-1);
+    expect(phone).toBeGreaterThan(base);
+  });
+});

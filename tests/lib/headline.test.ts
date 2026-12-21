@@ -36,3 +36,14 @@ describe('todayHeadline: 줄 맨 앞에 쉼표가 오지 않게', () => {
     expect(parts.map(p => p.text + (p.after ?? '')).join('')).toBe('오늘 1곳 상장, 이번 주 3곳 상장, 14곳은 공모를 기다리는 중');
   });
 });
+
+describe('todayHeadline: 숫자 조각은 눌러서 회사를 볼 수 있게', () => {
+  it('event parts carry the companies behind them; the waiting part is marked', () => {
+    const rs = [rec({ id: 'a', name: 'a', dates: { listing: '2026-12-21' } }), rec({ id: 'b', name: 'b', dates: { listing: '2026-12-22' } }),
+      rec({ id: 'c', name: 'c', dates: { listing: '2026-12-23' } })];
+    const parts = todayHeadline(rs, '2026-12-21', 14);
+    expect(parts.find(p => p.text === '1곳 상장')!.ids).toEqual(['a']);
+    expect(parts.find(p => p.text === '2곳 상장')!.ids).toEqual(['b', 'c']);
+    expect(parts.find(p => p.text.startsWith('14곳'))!.waiting).toBe(true);
+  });
+});

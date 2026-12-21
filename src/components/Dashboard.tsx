@@ -1,6 +1,6 @@
 'use client';
 import { MetaLine } from './MetaLine';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { HomeExtras } from './HomeExtras';
 import { StackBar } from './StackBar';
@@ -49,7 +49,7 @@ function writeFilter(f: Filter, today: string) {
 const toggle = <T,>(xs: T[], x: T) => (xs.includes(x) ? xs.filter(y => y !== x) : [...xs, x]);
 
 // ---------- 화면 ----------
-export function Dashboard({ records, meta, today: buildToday, news = [], themes = {}, changes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: RankedNews[]; themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]> }) {
+export function Dashboard({ records, meta, today: buildToday, news = [], policyFeed = [], themes = {}, changes = {} }: { records: IpoRecord[]; meta: Meta; today: string; news?: RankedNews[]; policyFeed?: RankedNews[]; themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]> }) {
   const [today, setToday] = useState(buildToday);
   const [filter, setFilter] = useState<Filter>({ markets: MARKETS, types: DEFAULT_TYPES, from: yearStart(buildToday), to: buildToday });
   // 정적 페이지는 빌드 시각에 만들어지므로 '오늘'과 URL의 필터는 브라우저에서 다시 읽는다 (서버 HTML과 첫 화면을 같게 유지)
@@ -104,7 +104,11 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
       <div className={s.wrap}>
         <section className={s.hero}>
           <LastUpdated meta={meta} />
-          <FitLine min={20}>{head.map((p, i) => (p.em ? <span key={i}><em>{p.text}</em>{p.after}</span> : <span key={i}>{p.text}{p.after}</span>))}</FitLine>
+          <FitLine min={20}>{head.map((p, i) => {
+            const inner = p.em ? <em>{p.text}</em> : p.text;
+            const click = p.ids ? () => open({ pick: { label: `${p.text.replace(/^\d+곳 /, '')} ${p.ids!.length}곳`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
+            return <span key={i}>{click ? <button type="button" className={s.headLink} onClick={click}>{inner}</button> : inner}{p.after}</span>;
+          })}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">
               {inDemand.length > 0 && <div><span className={s.heroKind}>수요예측</span>{inDemand.map(r => (
@@ -127,9 +131,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [], themes 
           <HomeExtras records={records} today={today} />
           <HomeWatch rows={live} today={today} />
           <Trend rows={rows} today={today} />
+          <Facts rows={rows} filter={filter} today={today} />
           <div className={s.bottom}>
-            <News items={news} />
-            <Facts rows={rows} filter={filter} today={today} />
+            <News items={news} feed={policyFeed} />
           </div>
           <p className={s.pcOnlyNote}>단계별 숫자, 필터, 그래프, 뉴스는 PC 화면에서 볼 수 있습니다.</p>
         </section>
@@ -243,6 +247,14 @@ function BidCell({ r }: { r: IpoRecord }) {
   );
 }
 
+/** 확정 전 예정 공모금액: 희망공모가 × 공모주식수 ('210~252억') */
+function expectedAmount(r: IpoRecord): string | undefined {
+  const { priceBandLow: lo, priceBandHigh: hi, shares } = r.offer;
+  if (!lo || !hi || !shares) return undefined;
+  const e = (x: number) => Math.round(x * shares / 1e8).toLocaleString('ko-KR');
+  return `${e(lo)}~${e(hi)}억`;
+}
+
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
   const v = valuationText(r.offer.valuation, r.offer.finalPrice);
@@ -329,7 +341,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                   <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
                     <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
                 </> : <>
-                  <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : DASH}</b>
+                  <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : expectedAmount(r) ?? DASH}</b>
                   <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
                   <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
@@ -338,7 +350,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
                   <BidCell r={r} />
                   <ValCell r={r} />
                 </>}
-                {!rv && <div className={`${s.col} ${s.priceCol}`}><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (vt === 'now' ? ' ' : band || ' ')}</span></div>}
+                {!rv && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span></div>}
                 {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
                       <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))}, D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
@@ -479,13 +491,15 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
 /** IPO 관련 최신 뉴스 (Google 뉴스 검색, 하루 2회 수집) */
 /** IPO 뉴스: 정책 변동·대형 IPO 기사가 먼저 (순서는 rankNews). 처음 8개, 더보기마다 10개씩 */
 /** 홈 오른쪽 뉴스: 정책 기사는 '정책 뉴스' 칸에 따로, 나머지는 'IPO 뉴스' */
-function News({ items }: { items: RankedNews[] }) {
+function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {
   const policy = items.filter(n => n.tag === '정책'), ipo = items.filter(n => n.tag !== '정책');
+  // 정책·규제 기사가 없으면 금융당국·거래소 최근 소식을 대신 보여 준다
+  const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published));
   return <>
-    {policy.length > 0 ? <NewsBox title="정책 뉴스" testId="policy-news" items={policy} first={4} showTag={false} />
+    {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
+    {shownPolicy.length > 0 ? <NewsBox title="정책 뉴스" testId="policy-news" items={shownPolicy} first={8} showTag={false} />
       : <div className={s.news} data-testid="policy-news"><h3 className={s.asideTitle}>정책 뉴스</h3>
           <p className={s.newsEmpty}>최근 정책·규제 기사가 없습니다. 지난 기사는 <Link href="/policy/">정책·규제</Link>에서 볼 수 있습니다.</p></div>}
-    {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
   </>;
 }
 
@@ -512,19 +526,35 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
   const decided = rows.filter(r => r.reviewOutcome).length;
   const avgDays = avgReviewDays(rows);
   const ret = avgFirstDayReturn(listed);
+  const rates = outcomeRates(rows);
+  const median = (xs: number[]) => { const v = [...xs].sort((a, b) => a - b), m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null; };
+  const nums = (xs: (number | undefined | null)[]) => xs.filter((x): x is number => x != null);
+  const retail = median(nums(rows.map(r => r.results.retailCompetition)));
+  const locks = nums(rows.map(r => r.results.lockupRatio));
+  const firsts = nums(listed.map(r => returnOf(r, r.prices.firstDayClose)));
+  const filed = rows.filter(r => r.dates.preReviewFiled).length;
   const period = `${filter.from.slice(0, 7).replace('-', '.')} – ${filter.to.slice(0, 7).replace('-', '.')}`;
+  const f = (label: string, value: ReactNode, sub?: string, cls?: string) => (
+    <div className={s.fact} data-testid="fact"><span>{label}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
+  );
   return (
-    <div className={s.facts}>
+    <div className={s.facts} data-testid="facts">
       <h3 className={s.asideTitle}>시장 숫자 <small>{period}</small></h3>
-      <div className={s.fact}><span>평균 심사 기간</span><b>{avgDays == null ? DASH : Math.round(avgDays)}<small>일</small></b></div>
-      <div className={s.fact}><span>심사 승인률</span><b>{decided ? fmtPct(outcomeRates(rows).approved) : DASH}<small>{decided}곳 중</small></b></div>
-      <div className={s.fact}><span>미승인·철회율</span><b>{decided ? `${fmtPct(outcomeRates(rows).rejected)}, ${fmtPct(outcomeRates(rows).withdrawn)}` : DASH}</b></div>
-      <div className={s.fact} data-testid="fact-competition"><span>기관경쟁률 중간값</span><b>{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
-      <div className={s.fact}><span>밴드 상단 이상 확정</span><b>{fmtPct(aboveBandRatio(rows))}</b></div>
-      <div className={s.fact}><span>공모금액 합계</span><b>{fmtKrwBig(totalOfferAmount(rows))}</b></div>
-      <div className={s.fact}><span>상장 첫날 평균 (종가)</span><b className={ret != null && ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</b></div>
-      <div className={s.fact}><span>상장</span><b>{listed.length}<small>곳</small></b></div>
-      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중간값 계산에서 제외.</p>
+      <div className={s.factGrid}>
+        {f('예비심사 청구', filed, '곳')}
+        {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
+        {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
+        {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH)}
+        <div className={s.fact} data-testid="fact"><span>기관경쟁률 중간값</span><b data-testid="fact-competition">{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
+        {f('일반청약 경쟁률 중간값', fmtComp(retail))}
+        {f('확약 비율 평균', locks.length ? fmtPct(locks.reduce((a, b) => a + b, 0) / locks.length) : DASH)}
+        {f('밴드 상단 이상 확정', fmtPct(aboveBandRatio(rows)))}
+        {f('공모금액 합계', fmtKrwBig(totalOfferAmount(rows)))}
+        {f('상장', listed.length, '곳')}
+        {f('상장 첫날 평균 (종가)', fmtSignedPct(ret), undefined, ret != null && ret >= 0 ? s.up : s.down)}
+        {f('첫날 공모가 아래 마감', firsts.length ? fmtPct(firsts.filter(x => x < 0).length / firsts.length) : DASH, firsts.length ? `${firsts.length}곳 중` : undefined)}
+      </div>
+      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중간값 계산에서 제외. 위 필터(시장·유형·기간)를 따릅니다.</p>
     </div>
   );
 }

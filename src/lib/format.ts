@@ -68,11 +68,13 @@ export const appliedDiscount = (finalPrice?: number, v?: import('./types').Valua
 export function valuationText(v?: import('./types').Valuation, finalPrice?: number): { main: string; sub: string; title: string } | undefined {
   if (!v) return undefined;
   const disc = appliedDiscount(finalPrice, v);
+  // 확정 전에는 신고서에 적힌 할인율 범위
+  const range = disc == null && v.discount ? `할인 ${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : undefined;
   return {
     main: canonModel(v.model),
-    sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null && `할인 ${disc.toFixed(1)}%`].filter(Boolean).join('\n'),
+    sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null ? `할인 ${disc.toFixed(1)}%` : range].filter(Boolean).join('\n'),
     title: [canonModel(v.model), v.basis, v.multiple != null && `배수 ${v.multiple}배`, v.perShare != null && `주당 평가가액 ${v.perShare.toLocaleString('ko-KR')}원`,
-      disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`].filter(Boolean).join(', '),
+      disc != null && `적용 할인율 ${disc.toFixed(1)}% (확정공모가 ÷ 주당 평가가액)`, range && `신고서 할인율 범위 ${range.replace('할인 ', '')}`].filter(Boolean).join(', '),
   };
 }
 
