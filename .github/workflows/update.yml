@@ -46,8 +46,8 @@ jobs:
       - name: Business sections for themes (테마)
         timeout-minutes: 90
         continue-on-error: true
-        # 한 번에 700건: 한 줄 요약 규칙을 바꾼 뒤 전부 다시 읽는 데 한 번이면 됨 (이후엔 새 회사만 읽음)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '700' }
+        # 한 번에 300건: 220건에 약 50분 걸려서, 90분 제한 안에 끝나는 만큼 (다 끝나야 저장됨)
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '300' }
         run: npm run themes
       - name: DART filings for ten years, one file per company (공시 10년치)
         timeout-minutes: 60
