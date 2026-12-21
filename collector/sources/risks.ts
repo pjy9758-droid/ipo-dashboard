@@ -60,6 +60,60 @@ export function riskHeadings(lines: string[]): RiskHeadings {
 }
 
 
+export interface RiskItem { t: string; s: string }
+export interface RiskDetail { b: RiskItem[]; c: RiskItem[]; e: RiskItem[] }
+const SUMMARY_MAX = 600;
+const STOP = /^(\(\d+\)|\([가-하]\)|\[|※|주\s?\d*\)|<)/;
+
+/** 제목과 그 뒤 글 나누기 (riskHeadings와 같은 규칙). 제목이 아니면 undefined */
+function splitTitle(body: string): { title: string; rest: string } | undefined {
+  const end = body.match(END_WORD);
+  if (!end || end.index! > MAX_TITLE) return undefined;
+  let title = body.slice(0, end.index! + end[0].length).trim();
+  let rest = body.slice(end.index! + end[0].length).trim();
+  if (rest.startsWith('(') && rest.indexOf(')') > 0 && rest.indexOf(')') < 40) { title += ' ' + rest.slice(0, rest.indexOf(')') + 1); rest = rest.slice(rest.indexOf(')') + 1).trim(); }
+  if (/^(제\s?\d|영\s?제|[가-하]목)/.test(title)) return undefined;
+  return { title, rest };
+}
+
+/** 600자 안에서 문장이 끝나는 곳까지 */
+function cutSummary(text: string): string {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= SUMMARY_MAX) return t;
+  const cut = t.slice(0, SUMMARY_MAX);
+  const at = cut.lastIndexOf('니다.');
+  return at > 0 ? cut.slice(0, at + 3) : cut;
+}
+
+/** 위험 제목마다 바로 아래 요약 문단 (신고서가 제목 밑 상자에 쓰는 글). 첫 소제목·표 앞에서 멈춘다.
+ *  짧은 제목이 없는 옛 신고서는 문단 첫 문장을 제목, 나머지를 요약으로 */
+export function riskDetails(lines: string[]): RiskDetail {
+  const out: RiskDetail = { b: [], c: [], e: [] }, fb: RiskDetail = { b: [], c: [], e: [] };
+  const key = { 사업: 'b', 회사: 'c', 기타: 'e' } as const;
+  let sec: 'b' | 'c' | 'e' | undefined;
+  let cur: { t: string; parts: string[]; open: boolean } | undefined;
+  const flush = () => { if (cur && sec && !out[sec].some(x => x.t === cur!.t)) out[sec].push({ t: cur.t, s: cutSummary(cur.parts.join(' ')) }); cur = undefined; };
+  for (const line of lines) {
+    const sm = line.match(SECTION);
+    if (sm) { flush(); sec = key[sm[1] as keyof typeof key]; continue; }
+    if (!sec) continue;
+    const m = line.match(HEAD);
+    if (m) {
+      const sp = splitTitle(m[1]);
+      if (sp) { flush(); cur = { t: sp.title, parts: sp.rest ? [sp.rest] : [], open: true }; continue; }
+      const first = m[1].match(/^.{10,120}?니다\./)?.[0];
+      if (first && !fb[sec].some(x => x.t === first)) fb[sec].push({ t: first, s: cutSummary(m[1].slice(first.length)) });
+      if (cur) cur.open = false;
+      continue;
+    }
+    if (!cur?.open) continue;
+    if (STOP.test(line) || (line.length < 20 && !line.includes('니다'))) { cur.open = false; continue; }
+    cur.parts.push(line);
+  }
+  flush();
+  return out.b.length + out.c.length + out.e.length ? out : fb;
+}
+
 /** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */
 export const RISKS_V = 3;   // 2: 옛 신고서의 Ⅲ. 투자위험요소 3: 제목 없는 옛 신고서는 첫 문장과 본문 특례 문구
 export type RiskEntry = RiskHeadings | { none: true };
@@ -96,4 +150,35 @@ export async function updateRisks(records: IpoRecord[], prev: RisksFile, rceptOf
 export function risksRemaining(records: IpoRecord[], prev: RisksFile, rceptOf: (corpCode: string) => string | undefined): number {
   const done = (id: string) => { const h = prev.byId[id]; return !!h && (prev.v === RISKS_V || !('none' in h)); };
   return records.filter(r => r.corpCode && rceptOf(r.corpCode) && !done(r.id)).length;
+}
+
+/** 위험 제목별 요약 문단 (data/risk-text.json). 화면에서 회사마다 따로 받는다 */
+export const RISK_TEXT_V = 1;
+export type RiskTextEntry = RiskDetail | { none: true };
+export interface RiskTextFile { v: number; byId: Record<string, RiskTextEntry> }
+
+export async function updateRiskText(records: IpoRecord[], prev: RiskTextFile, rceptOf: (corpCode: string) => string | undefined,
+  detailOf: (rceptNo: string) => Promise<RiskDetail | null | undefined>, limit: number,
+  seen: Map<string, RiskDetail | null> = new Map()): Promise<RiskTextFile> {
+  const byId: Record<string, RiskTextEntry> = prev.v === RISK_TEXT_V ? { ...prev.byId } : {};
+  const newest = (a: IpoRecord, b: IpoRecord) => (b.dates.listing ?? b.dates.registrationFiled ?? '9').localeCompare(a.dates.listing ?? a.dates.registrationFiled ?? '9');
+  let fetched = 0;
+  for (const r of records.filter(x => x.corpCode && rceptOf(x.corpCode) && !byId[x.id]).sort(newest)) {
+    const no = rceptOf(r.corpCode!)!;
+    let d: RiskDetail | null | undefined;
+    if (seen.has(no)) d = seen.get(no);
+    else {
+      if (fetched >= limit) continue;
+      fetched++;
+      try { d = await detailOf(no); } catch (e) { console.warn(`위험 요약 ${r.name}: ${(e as Error).message}`); continue; }
+    }
+    if (d === undefined) continue;
+    byId[r.id] = d && d.b.length + d.c.length + d.e.length ? d : { none: true };
+  }
+  return { v: RISK_TEXT_V, byId };
+}
+
+export function riskTextRemaining(records: IpoRecord[], prev: RiskTextFile, rceptOf: (corpCode: string) => string | undefined): number {
+  const byId = prev.v === RISK_TEXT_V ? prev.byId : {};
+  return records.filter(r => r.corpCode && rceptOf(r.corpCode) && !byId[r.id]).length;
 }

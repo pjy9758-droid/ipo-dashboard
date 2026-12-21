@@ -116,3 +116,45 @@ describe('2016~2017년 신고서 (제목 없이 가. 뒤에 긴 문단)', () => 
     expect(h.k).toBeUndefined();
   });
 });
+
+import { riskDetails } from '../../collector/sources/risks';
+describe('riskDetails (제목 아래 요약 문단)', () => {
+  const xml = `<TITLE>Ⅲ. 투자위험요소</TITLE><TITLE>1. 사업위험</TITLE>
+<P>가. 국내외 경기 변동에 따른 불확실성 관련 위험&cr;</P>
+<TABLE><TR><TD>당사가 영위하는 이차전지 전해질 제조 사업은 전방산업인 전기차 산업의 영향을 받습니다. 경기침체로 투자가 줄 수 있습니다.</TD></TR></TABLE>
+<P>국내외 경기 변동은 당사의 실적에 부정적인 영향을 미칠 수 있습니다.</P>
+<P>(1) 글로벌 경기 동향</P><P>2026년 IMF 전망에 따르면 세계 경제성장률은 3.1%입니다.</P>
+<P>나. 원재료 가격 변동 위험 당사는 리튬을 주원료로 사용합니다. 가격이 오르면 원가가 오릅니다.</P>
+<P>[원재료 가격 추이]</P>
+<TITLE>2. 회사위험</TITLE><P>가. 특정 매출처 의존도 관련 위험</P><P>당사 매출의 70%가 A사에서 나옵니다.</P>
+<TITLE>Ⅳ. 인수인의 의견</TITLE>`;
+  it('keeps the summary paragraph written right under each title, up to the first sub-heading or table', () => {
+    const d = riskDetails(riskSectionLines(xml));
+    expect(d.b[0].t).toBe('국내외 경기 변동에 따른 불확실성 관련 위험');
+    expect(d.b[0].s).toBe('당사가 영위하는 이차전지 전해질 제조 사업은 전방산업인 전기차 산업의 영향을 받습니다. 경기침체로 투자가 줄 수 있습니다. 국내외 경기 변동은 당사의 실적에 부정적인 영향을 미칠 수 있습니다.');
+    expect(d.b[1]).toEqual({ t: '원재료 가격 변동 위험', s: '당사는 리튬을 주원료로 사용합니다. 가격이 오르면 원가가 오릅니다.' });
+    expect(d.c[0]).toEqual({ t: '특정 매출처 의존도 관련 위험', s: '당사 매출의 70%가 A사에서 나옵니다.' });
+  });
+  it('cuts a long summary at a sentence end within 600 characters', () => {
+    const long = '당사는 많은 위험에 노출되어 있습니다. '.repeat(40);
+    const d = riskDetails(riskSectionLines(`<TITLE>Ⅲ. 투자위험요소</TITLE><TITLE>1. 사업위험</TITLE><P>가. 긴 위험</P><P>${long}</P><TITLE>Ⅳ. 인수인의 의견</TITLE>`));
+    expect(d.b[0].s.length).toBeLessThanOrEqual(600);
+    expect(d.b[0].s.endsWith('니다.')).toBe(true);
+  });
+});
+
+import { updateRiskText, riskTextRemaining, RISK_TEXT_V } from '../../collector/sources/risks';
+describe('updateRiskText', () => {
+  const rs = [rec({ id: 'a', corpCode: '1', dates: { listing: '2025-01-01' } }), rec({ id: 'b', corpCode: '2', dates: { listing: '2024-01-01' } }), rec({ id: 'c', dates: { listing: '2024-01-01' } })];
+  const d = { b: [{ t: '경기 위험', s: '경기가 나빠질 수 있습니다.' }], c: [], e: [] };
+  it('reads companies without text, newest first, up to the limit, reusing documents already read', async () => {
+    const asked: string[] = [];
+    const out = await updateRiskText(rs, { v: RISK_TEXT_V, byId: {} }, c => `r${c}`, async n => { asked.push(n); return d; }, 1, new Map([['r2', null]]));
+    expect(asked).toEqual(['r1']);
+    expect(out.byId.a).toEqual(d);
+    expect(out.byId.b).toEqual({ none: true });
+    expect(out.byId.c).toBeUndefined();
+    expect(riskTextRemaining(rs, out, c => `r${c}`)).toBe(0);
+    expect(riskTextRemaining(rs, { v: RISK_TEXT_V, byId: {} }, c => `r${c}`)).toBe(2);
+  });
+});

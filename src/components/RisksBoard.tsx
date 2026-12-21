@@ -1,5 +1,7 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { MarketTag } from './MarketTag';
+import { trackLabel } from '@/lib/format';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
@@ -11,12 +13,16 @@ import k from './risks.module.css';
 
 /** 투자위험요소 벤치마크: 같은 테마 회사들이 신고서에 쓴 위험을 유형별로, 고른 회사에 빠진 흔한 위험 */
 export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecord[]; risks: Record<string, RiskEntry>; themes: Record<string, { t: string[] }>; asOf: string }) {
-  const [theme, setTheme] = useState('');
+  const [q, setQ] = useState('');
   const [like, setLike] = useState('');
+  const [shown, setShown] = useState(10);
   const withRisks = useMemo(() => records.filter(r => risks[r.id] && !('none' in risks[r.id])), [records, risks]);
   const anchor = withRisks.find(r => r.id === like);
-  const useTheme = theme || (anchor ? themes[anchor.id]?.t[0] ?? '' : '');
-  const pool = useMemo(() => useTheme ? withRisks.filter(r => themes[r.id]?.t.includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
+  const useTheme = q.trim() || (anchor ? themes[anchor.id]?.t[0] ?? '' : '');
+  // 테마 이름이나 업종(KIND 업종명)의 한 부분으로 찾는다
+  const pool = useMemo(() => useTheme ? withRisks.filter(r => (themes[r.id]?.t ?? []).some(t => t.includes(useTheme)) || (r.financials?.industry ?? '').includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
+  const newest = useMemo(() => [...pool].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')), [pool]);
+  const industries = useMemo(() => [...new Set(withRisks.map(r => r.financials?.industry).filter((x): x is string => !!x))].sort(), [withRisks]);
   const bench = useMemo(() => riskBenchmark(pool, risks), [pool, risks]);
   const titles = useMemo(() => useTheme ? themeTitles(pool, risks) : [], [useTheme, pool, risks]);
   const anchorCats = useMemo(() => {
@@ -40,11 +46,12 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
             {[...withRisks].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
         </FilterGroup>
-        <FilterGroup label="테마" aria="테마 고르기">
-          <select aria-label="테마" className={s.sel} value={theme} onChange={e => setTheme(e.target.value)}>
-            <option value="">{anchor && useTheme ? `기준 회사 테마 (${useTheme})` : '전체'}</option>
-            {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
-          </select>
+        <FilterGroup label="테마·업종" aria="테마나 업종으로 찾기">
+          <input aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder={anchor && useTheme ? `기준 회사 테마 (${useTheme})` : '예: 로봇, 2차전지, 의약품'} onChange={e => { setQ(e.target.value); setShown(10); }} />
+          <datalist id="risk-q">
+            {THEME_GROUPS.flatMap(g => g.themes.map(t => <option key={'t' + t.name} value={t.name} />))}
+            {industries.map(x => <option key={'i' + x} value={x} />)}
+          </datalist>
         </FilterGroup>
       </FilterBar>
 
@@ -54,6 +61,14 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
           {gap.length === 0 ? <p className={k.none}>빠진 흔한 유형이 없습니다.</p> : (
             <ul>{gap.map(x => <li key={x.category}><b>{x.category}</b> <span>{pct(x.share)}가 씀</span>{x.examples[0] && <em>예: {x.examples[0].title} ({x.examples[0].name})</em>}</li>)}</ul>
           )}
+        </section>
+      )}
+
+      {useTheme && (
+        <section data-testid="risk-companies" className={k.cards}>
+          <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
+          {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
+          {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
         </section>
       )}
 
@@ -94,5 +109,41 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
     </main>
+  );
+}
+
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+const GROUPS = [['b', '사업위험'], ['c', '회사위험'], ['e', '기타위험']] as const;
+type Item = { t: string; s: string };
+type Detail = { b: Item[]; c: Item[]; e: Item[] };
+
+/** 회사 하나의 위험 제목과 요약. 요약은 회사마다 따로 받는다 (없으면 제목만) */
+function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
+  const [detail, setDetail] = useState<Detail | null | undefined>(undefined);
+  useEffect(() => {
+    let live = true;
+    fetch(`${BASE}/risk-text/${r.id}.json`).then(x => (x.ok ? x.json() : null)).catch(() => null)
+      .then((d: Detail | { none: true } | null) => { if (live) setDetail(d && !('none' in d) ? d : null); });
+    return () => { live = false; };
+  }, [r.id]);
+  const h = 'none' in titles ? { b: [], c: [], e: [] } : titles;
+  const groups = GROUPS.map(([key, label]) => ({ label, items: detail ? detail[key] : h[key].map(t => ({ t, s: '' })) })).filter(g => g.items.length);
+  return (
+    <article className={k.card} data-testid="risk-card">
+      <header>
+        <Link href={`/company/${r.id}/`}><b>{r.name}</b></Link>
+        <span>{r.dates.listing ? `${r.dates.listing.replace(/-/g, '.')} 상장` : '상장 전'}</span>
+        <MarketTag market={r.market} />
+        {trackLabel(r) && <span>{trackLabel(r)}</span>}
+        {r.financials?.industry && <span>{r.financials.industry}</span>}
+      </header>
+      {detail === null && <p className={k.noSum}>요약 없음: 신고서에서 제목 아래 요약 글을 찾지 못해 제목만 보입니다.</p>}
+      {groups.map(g => (
+        <div key={g.label} className={k.grp}>
+          <h3>{g.label} <small>{g.items.length}개</small></h3>
+          <ol>{g.items.map(x => <li key={x.t}><b>{x.t}</b>{x.s && <p>{x.s}</p>}</li>)}</ol>
+        </div>
+      ))}
+    </article>
   );
 }

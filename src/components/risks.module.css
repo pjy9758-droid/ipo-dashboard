@@ -34,3 +34,20 @@
 .cos a:hover { color: var(--accent); }
 @media (max-width: 600px) { .ttl { min-width: 200px; } .cos { min-width: 160px; } }
 .noEx { font-style: normal; color: var(--g400); font-size: 13px; }
+
+/* 테마·업종 검색과 회사별 위험 요약 */
+.q { min-width: 240px; }
+.cards { margin: 8px 0 32px; }
+.card { border-top: 1px solid var(--g200, #e5e8eb); padding: 18px 0 8px; }
+.card header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-bottom: 10px; }
+.card header a { color: var(--g900, #191f28); text-decoration: none; font-size: 17px; }
+.card header span { font-size: 14px; color: var(--g600, #4e5968); }
+.grp { margin: 8px 0 12px; }
+.grp h3 { font-size: 14px; font-weight: 700; color: var(--accent, #c8283e); margin: 0 0 6px; }
+.grp h3 small { font-weight: 400; color: var(--g500, #8b95a1); margin-left: 4px; }
+.grp ol { margin: 0; padding-left: 22px; }
+.grp li { margin: 0 0 10px; font-size: 15px; line-height: 1.55; }
+.grp li b { font-weight: 600; color: var(--g900, #191f28); }
+.grp li p { margin: 3px 0 0; color: var(--g700, #333d4b); font-size: 14px; line-height: 1.65; }
+.noSum { font-size: 13px; color: var(--g500, #8b95a1); margin: 0 0 6px; }
+.more { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--g300, #d1d6db); background: #fff; border-radius: 8px; font-size: 15px; cursor: pointer; }

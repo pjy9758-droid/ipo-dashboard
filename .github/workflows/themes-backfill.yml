@@ -1,6 +1,6 @@
 name: themes-backfill
 # 테마·사업 요약·투자위험 제목을 300건씩 연달아 다시 읽는다 (손으로 시작, Claude API 안 씀).
-# 한 묶음이 끝날 때마다 data/themes.json, data/risks.json 만 올린다. 남은 회사가 없어질 때까지 이어 가고,
+# 한 묶음이 끝날 때마다 data/themes.json, data/risks.json, data/risk-text/ 만 올린다. 남은 회사가 없어질 때까지 이어 가고,
 # 한 실행(6시간 한도)에 다 못 끝내면 사이트를 배포한 뒤 스스로 다음 실행을 건다.
 on:
   workflow_dispatch:
@@ -47,12 +47,12 @@ jobs:
             echo "== 묶음 $c"
             timeout 100m npm run -s themes || { echo "묶음 $c 중단"; break; }
             if grep -rqF -e "$DART_API_KEY" data; then echo "key found in data"; exit 1; fi
-            cp data/themes.json /tmp/themes.json && cp data/risks.json /tmp/risks.json
+            cp data/themes.json /tmp/themes.json && cp data/risks.json /tmp/risks.json && rm -rf /tmp/risk-text && cp -r data/risk-text /tmp/risk-text
             ok=0
             for i in 1 2 3 4; do
               git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" \
-                && cp /tmp/themes.json data/themes.json && cp /tmp/risks.json data/risks.json \
-                && git add data/themes.json data/risks.json \
+                && cp /tmp/themes.json data/themes.json && cp /tmp/risks.json data/risks.json && rm -rf data/risk-text && cp -r /tmp/risk-text data/risk-text \
+                && git add data/themes.json data/risks.json data/risk-text \
                 && { git diff --cached --quiet || git commit -q -m "data: 테마·위험요소 다시 읽기 $c/${{ inputs.chunks }} $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } \
                 && git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }
               sleep $((i*10))

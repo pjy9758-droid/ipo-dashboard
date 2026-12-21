@@ -105,7 +105,7 @@ jobs:
           cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
           for i in 1 2 3 4; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && { cp data/visitors.enc.json /tmp/vh 2>/dev/null || rm -f /tmp/vh; } && rm -rf data && cp -r /tmp/fresh-data data && { [ ! -f /tmp/vh ] || cp /tmp/vh data/visitors.enc.json; } && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
-              && { [ ! -f /tmp/themes-backfill-active ] || git checkout -q HEAD -- data/themes.json data/risks.json; } \
+              && { [ ! -f /tmp/themes-backfill-active ] || git checkout -q HEAD -- data/themes.json data/risks.json && { rm -rf data/risk-text; git checkout -q HEAD -- data/risk-text 2>/dev/null || true; }; } \
               && { [ ! -f /tmp/estimates-backfill-active ] || git checkout -q HEAD -- data/estimates.json; } \
               && { git checkout -q HEAD -- data/live-prices.json 2>/dev/null || true; } \
               && git add -A data public && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
