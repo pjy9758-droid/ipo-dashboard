@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Raw start of an old risk section (옛 위험요소 장 원문 앞부분)
-        env: { K: '${{ secrets.DART_API_KEY }}', SPAN: '9000' }
-        run: python3 repo/.github/probe-raw.py "shinshin 20170112000338 Ⅲ.&#160;투자위험요소" "shinshin2 20170112000338 투자위험요소</" || true
+      - name: Find corp codes for listed companies without one (고유번호 없는 상장사 찾기)
+        env: { K: '${{ secrets.DART_API_KEY }}' }
+        run: python3 repo/.github/probe-corp.py || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
