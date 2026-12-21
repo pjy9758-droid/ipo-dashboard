@@ -25,6 +25,9 @@ const prev: EstimatesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'ut
 const byId = prev.v === ESTIMATES_V ? { ...prev.byId } : {};
 const today = todayKst();
 
+// EST_COUNT=1: 아직 안 읽은 대상 회사 수만 출력 (일괄 읽기가 언제 멈출지 정할 때)
+if (process.env.EST_COUNT) { console.log(estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, 1e9).length); process.exit(0); }
+
 // 1) 추정치: 새 회사의 신고서를 Claude가 읽음 (키가 없으면 건너뛰고 실제 실적만 채움)
 let cost = 0, made = 0, none = 0;
 if (process.env.ANTHROPIC_API_KEY) {

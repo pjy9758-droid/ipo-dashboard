@@ -1,0 +1,76 @@
+name: estimates-backfill
+# 추정 실적(증권신고서 추정 손익, Claude가 읽음)을 100곳씩 연달아 읽는다 (손으로 시작).
+# 한 묶음이 끝날 때마다 data/estimates.json 만 올리고, 남은 회사가 없거나 묶음 수를 다 쓰면 사이트를 배포한다.
+# 건당 약 $0.04. 다 못 끝내면 스스로 다음 실행을 건다.
+on:
+  workflow_dispatch:
+    inputs:
+      chunks: { description: '한 실행에서 돌릴 100곳 묶음 수 상한', default: '8' }
+permissions:
+  actions: write
+  contents: write
+concurrency: { group: estimates-backfill, cancel-in-progress: false }
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Wait for the running collection to finish
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          while gh run list --repo "$GITHUB_REPOSITORY" --workflow update.yml --limit 40 --json event,status \
+                -q '.[]|select(.event!="push" and .status=="in_progress")|.status' | grep -q .; do
+            echo "수집 진행 중, 5분 뒤 다시 확인"; sleep 300
+          done
+  estimates:
+    needs: wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      left: ${{ steps.read.outputs.left }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Read estimates in chunks of 100
+        id: read
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', EST_LIMIT: '100' }
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          left=$(EST_COUNT=1 npm run -s estimates)
+          for c in $(seq 1 "${{ inputs.chunks }}"); do
+            echo "남은 회사 $left곳"
+            [ "$left" = 0 ] && break
+            echo "== 묶음 $c"
+            timeout 60m npm run -s estimates || { echo "묶음 $c 중단"; break; }
+            if grep -rqF -e "$DART_API_KEY" -e "$ANTHROPIC_API_KEY" data; then echo "key found in data"; exit 1; fi
+            cp data/estimates.json /tmp/estimates.json
+            ok=0
+            for i in 1 2 3 4; do
+              git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" \
+                && cp /tmp/estimates.json data/estimates.json && git add data/estimates.json \
+                && { git diff --cached --quiet || git commit -q -m "data: 추정 실적 일괄 읽기 $c/${{ inputs.chunks }} $(TZ=Asia/Seoul date '+%F %H:%M') KST"; } \
+                && git push -q origin "HEAD:$GITHUB_REF_NAME" && { ok=1; break; }
+              sleep $((i*10))
+            done
+            [ "$ok" = 1 ] || exit 1
+            new=$(EST_COUNT=1 npm run -s estimates)
+            [ "$new" = "$left" ] && { echo "더 줄지 않음: 멈춤"; left=0; break; }
+            left=$new
+          done
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: estimates
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy the site, and keep going if companies are left
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          if [ "${{ needs.estimates.result }}" = success ] && [ -n "${{ needs.estimates.outputs.left }}" ] && [ "${{ needs.estimates.outputs.left }}" != 0 ]; then
+            gh workflow run estimates-backfill.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f chunks=8
+          fi

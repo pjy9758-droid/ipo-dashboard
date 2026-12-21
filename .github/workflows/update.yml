@@ -72,8 +72,13 @@ jobs:
       - name: Estimated vs actual results (추정 vs 실제 실적)
         timeout-minutes: 30
         continue-on-error: true
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
-        run: npm run estimates
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          # 추정 실적 일괄 읽기(estimates-backfill)가 도는 중이면 그쪽에 맡긴다
+          if gh run list --repo "$GITHUB_REPOSITORY" --workflow estimates-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q .; then
+            echo "추정 실적 일괄 읽기 중: 건너뜀"; touch /tmp/estimates-backfill-active; exit 0
+          fi
+          npm run estimates
       - name: Listed-company list (상장법인목록, 유사기업 후보)
         timeout-minutes: 5
         continue-on-error: true
@@ -96,10 +101,12 @@ jobs:
           # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
           # 테마 일괄 다시 읽기가 도는 중이면 테마·위험요소 파일은 그쪽 결과를 그대로 둔다
           gh run list --repo "$GITHUB_REPOSITORY" --workflow themes-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q . && touch /tmp/themes-backfill-active || true
+          gh run list --repo "$GITHUB_REPOSITORY" --workflow estimates-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q . && touch /tmp/estimates-backfill-active || true
           cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
           for i in 1 2 3 4; do
             git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && { cp data/visitors.enc.json /tmp/vh 2>/dev/null || rm -f /tmp/vh; } && rm -rf data && cp -r /tmp/fresh-data data && { [ ! -f /tmp/vh ] || cp /tmp/vh data/visitors.enc.json; } && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
               && { [ ! -f /tmp/themes-backfill-active ] || git checkout -q HEAD -- data/themes.json data/risks.json; } \
+              && { [ ! -f /tmp/estimates-backfill-active ] || git checkout -q HEAD -- data/estimates.json; } \
               && { git checkout -q HEAD -- data/live-prices.json 2>/dev/null || true; } \
               && git add -A data public && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
