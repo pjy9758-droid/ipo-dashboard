@@ -14,7 +14,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
   const [q, setQ] = useState('');
   const [kinds, setKinds] = useState<DisclosureKind[]>([]);
   const [limit, setLimit] = useState(100);
-  // 회사 하나를 고르면 그 회사의 10년치 파일을 불러와 그 목록만 보여 준다
+  // 회사 하나를 고르면 그 회사의 과거 공시 파일(IPO 회사 10년, 그 밖 상장사 5년)을 불러와 그 목록만 보여 준다
   const [picked, setPicked] = useState<{ id: string; name: string; rows: DisclosureRow[] } | null>(null);
   const [loading, setLoading] = useState<string | null>(null);
   const [year, setYear] = useState<string>('전체');
@@ -37,7 +37,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>공시 검색</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`IPO 회사 ${companies}곳 최근 1년 공시, 상장사 ${history.length.toLocaleString('ko-KR')}곳은 검색하면 10년치`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`IPO 회사 ${companies}곳 최근 1년 공시, 상장사 ${history.length.toLocaleString('ko-KR')}곳은 검색하면 과거 공시(IPO 회사 10년, 그 밖 5년)`}</FitLine>
       </header>
       <section className={s.box} aria-label="공시 검색">
         <input type="search" aria-label="회사명" className={s.search} placeholder="회사명을 입력하세요" value={q}

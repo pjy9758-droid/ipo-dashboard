@@ -33,3 +33,12 @@ describe('searchDisclosures', () => {
     expect(searchDisclosures(rows, '스트라드', ['기타공시'])).toEqual([]);
   });
 });
+
+import { historyCompanies } from '@/lib/disclosures';
+describe('historyCompanies (공시 검색에서 찾을 수 있는 회사)', () => {
+  it('uses the IPO record name, else the name kept in the index; skips empty ones; 가나다 순', () => {
+    const idx = { a: { through: '2026-12-21', n: 3 }, c00126380: { through: '2026-12-21', n: 900, name: '삼성전자' }, z: { through: '2026-12-21', n: 0, name: '빈회사' }, q: { through: '2026-12-21', n: 2 } };
+    expect(historyCompanies(idx, new Map([['a', '가나바이오']]))).toEqual([
+      { id: 'a', name: '가나바이오', n: 3 }, { id: 'c00126380', name: '삼성전자', n: 900 }]);
+  });
+});

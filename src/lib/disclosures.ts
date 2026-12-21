@@ -39,3 +39,11 @@ export function decodeHistory(f: HistoryFile, recordId: string): DisclosureRow[]
   return f.items.map(([no, title, filer, rm]) => ({ recordId, company: f.name, rceptNo: no, date: `${no.slice(0, 4)}-${no.slice(4, 6)}-${no.slice(6, 8)}`, title,
     ...(filer ? { filer } : {}), ...(rm ? { rm } : {}) }));
 }
+
+/** 공시 검색에서 이름으로 찾을 수 있는 회사: IPO 회사는 기록의 이름, 그 밖의 상장사는 받아 둘 때 적어 둔 이름. 가나다 순 */
+export function historyCompanies(index: Record<string, { through: string; n: number; name?: string }>, names: Map<string, string>): { id: string; name: string; n: number }[] {
+  return Object.entries(index).flatMap(([id, x]) => {
+    const name = names.get(id) ?? x.name;
+    return name && x.n > 0 ? [{ id, name, n: x.n }] : [];
+  }).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+}

@@ -92,7 +92,7 @@ export function loadThemes(): Record<string, string[]> {
 }
 
 /** 공시 10년치를 받아 둔 회사 (data/disclosure-index.json): id → 받은 날·건수 */
-export function loadDisclosureIndex(): Record<string, { through: string; n: number }> {
+export function loadDisclosureIndex(): Record<string, { through: string; n: number; name?: string }> {
   return existsSync(join(process.cwd(), 'data', 'disclosure-index.json')) ? read('disclosure-index.json') : {};
 }
 

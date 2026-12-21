@@ -4,7 +4,7 @@ import type { HistoryFile, HistoryItem } from '../../src/lib/disclosures';
 import { addDays } from '../../src/lib/dates';
 export type { HistoryFile } from '../../src/lib/disclosures';
 
-export type HistoryIndex = Record<string, { through: string; n: number }>;
+export type HistoryIndex = Record<string, { through: string; n: number; name?: string }>;
 type ListJson = { status: string; total_page?: number | string; list?: Record<string, string>[] };
 
 const YEARS = 10;
@@ -15,16 +15,17 @@ const YEARS = 10;
  */
 export async function updateHistory(records: IpoRecord[], index: HistoryIndex, read: (id: string) => HistoryFile | undefined,
   write: (id: string, f: HistoryFile) => void, today: string,
-  fetchPage: (corp: string, from: string, to: string, page: number) => Promise<ListJson>, limit: number): Promise<HistoryIndex> {
+  fetchPage: (corp: string, from: string, to: string, page: number) => Promise<ListJson>, limit: number,
+  yearsOf: (r: IpoRecord) => number = () => YEARS): Promise<HistoryIndex> {
   const out: HistoryIndex = { ...index };
-  const start = addDays(today, -365 * YEARS - Math.floor(YEARS / 4));
+  const startOf = (r: IpoRecord) => { const y = yearsOf(r); return addDays(today, -365 * y - Math.floor(y / 4)); };
   const rs = records.filter(r => r.corpCode);
   const fresh = rs.filter(r => !out[r.id]).sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? ''));
   const stale = rs.filter(r => out[r.id] && out[r.id].through < today).sort((a, b) => out[a.id].through.localeCompare(out[b.id].through));
   let calls = 0;
   for (const r of [...fresh, ...stale]) {
     if (calls >= limit) break;
-    const from = out[r.id]?.through ?? start;
+    const from = out[r.id]?.through ?? startOf(r);
     const got: HistoryItem[] = [];
     let ok = true;
     for (let p = 1; ; p++) {
@@ -48,7 +49,7 @@ export async function updateHistory(records: IpoRecord[], index: HistoryIndex, r
     const seen = new Set(got.map(x => x[0]));
     const items = [...got, ...prev.filter(x => !seen.has(x[0]))].sort((a, b) => b[0].localeCompare(a[0]));
     write(r.id, { name: r.name, items });
-    out[r.id] = { through: today, n: items.length };
+    out[r.id] = { through: today, n: items.length, name: r.name };
   }
   return out;
 }

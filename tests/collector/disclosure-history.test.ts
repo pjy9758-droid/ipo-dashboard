@@ -16,7 +16,7 @@ describe('updateHistory', () => {
         return p === 1 ? page([['20261201000001', '분기보고서 (2026.09)'], ['20200101000002', '임원ㆍ주요주주특정증권등소유상황보고서', '홍길동']], 2)
           : page([['20170101000003', '감사보고서제출']], 2); }, 100);
     expect(calls).toEqual(['c1 2016-12-18 2026-12-18 1', 'c1 2016-12-18 2026-12-18 2']);
-    expect(idx.a).toEqual({ through: '2026-12-18', n: 3 });
+    expect(idx.a).toEqual({ through: '2026-12-18', n: 3, name: 'a' });
     expect(files.a.items).toEqual([['20261201000001', '분기보고서 (2026.09)'], ['20200101000002', '임원ㆍ주요주주특정증권등소유상황보고서', '홍길동'], ['20170101000003', '감사보고서제출']]);
   });
 
@@ -43,5 +43,14 @@ describe('updateHistory', () => {
     expect(decodeHistory({ name: '가나', items: [['20200101000002', '임원 보고', '홍길동'], ['20261201000001', '분기보고서']] }, 'a')).toEqual([
       { recordId: 'a', company: '가나', rceptNo: '20200101000002', date: '2020-01-01', title: '임원 보고', filer: '홍길동' },
       { recordId: 'a', company: '가나', rceptNo: '20261201000001', date: '2026-12-01', title: '분기보고서' }]);
+  });
+  it('takes a per-company span (5 years for listed companies outside the IPO list) and keeps the name in the index', async () => {
+    const calls: string[] = [];
+    const files: Record<string, HistoryFile> = {};
+    const other = rec({ id: 'c00126380', name: '삼성전자', corpCode: '00126380', dates: { listing: '1975-06-11' } });
+    const idx = await updateHistory([other], {}, id => files[id], (id, f) => { files[id] = f; }, '2026-12-18',
+      async (corp, from) => { calls.push(`${corp} ${from}`); return page([['20261201000001', '분기보고서']]); }, 100, r => (r.id.startsWith('c') ? 5 : 10));
+    expect(calls).toEqual(['00126380 2021-12-18']);
+    expect(idx.c00126380).toEqual({ through: '2026-12-18', n: 1, name: '삼성전자' });
   });
 });
