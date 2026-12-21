@@ -69,15 +69,15 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>회사</th><th>상장일</th><th>대표주관</th><th>트랙</th><th>기준 연도</th><th className={s.r}>추정 매출</th><th className={s.r}>실제 매출</th><th className={s.r}>달성률</th><th className={s.r}>추정 순이익</th><th className={s.r}>실제 순이익</th><th className={s.r}>달성률</th><th>원문</th></tr></thead>
+            <thead><tr><th>회사</th><th>상장일</th><th>대표주관</th><th>트랙</th><th className={s.r}>추정 매출</th><th className={s.r}>실제 매출</th><th className={s.r}>달성률</th><th className={s.r}>추정 순이익</th><th className={s.r}>실제 순이익</th><th className={s.r}>달성률</th><th>원문</th></tr></thead>
             <tbody>{rows.map(x => (
               <tr key={x.id} data-testid={`es-${x.id}`}>
                 <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link></td>
                 <td>{x.listing}</td>
                 <td>{x.brokers.join(', ')}</td>
                 <td data-testid="est-track" className={recOf.get(x.id) && trackLabel(recOf.get(x.id)!) ? undefined : s.unk}>{(recOf.get(x.id) && trackLabel(recOf.get(x.id)!)) ?? '미확인'}</td>
-                <td title={x.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{x.year}{x.used ? '' : ' (참고)'}</td>
-                <td className={s.r}>{eok(x.est.rev)}</td><td className={s.r}>{eok(x.act.rev)}</td><td className={`${s.r} ${tone(x.revRate)}`}>{pct(x.revRate)}</td>
+                <td className={s.r} data-testid="est-rev" title={x.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{eok(x.est.rev)}<small className={s.yr}>{x.year}년 추정{x.used ? '' : ' (참고)'}</small></td>
+                <td className={s.r} data-testid="act-rev">{eok(x.act.rev)}<small className={s.yr}>{x.year}년 실적</small></td><td className={`${s.r} ${tone(x.revRate)}`}>{pct(x.revRate)}</td>
                 <td className={s.r}>{eok(x.est.net)}</td><td className={s.r}>{eok(x.act.net)}</td><td className={`${s.r} ${tone(x.netRate)}`}>{pct(x.netRate)}</td>
                 <td><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${rcept(x.id)}`} target="_blank" rel="noopener noreferrer">신고서</a>{x.ok ? '' : ' (확인 필요)'}</td>
               </tr>))}

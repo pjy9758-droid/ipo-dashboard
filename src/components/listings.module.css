@@ -139,3 +139,4 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 /* 보기 탭 글자: 본문보다 조금 크게 (상장 / 미승인·철회) */
 .views button { font-size: 16px; margin-right: 18px; }
 .unk { color: var(--g500, #8b95a1); }
+.yr { display: block; font-size: 12px; font-weight: 400; color: var(--g500, #8b95a1); white-space: nowrap; }

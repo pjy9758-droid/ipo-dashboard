@@ -98,3 +98,16 @@ describe('추정 실적 표의 트랙 칸', () => {
     expect(cell('나회사')).toBe('미확인');
   });
 });
+
+describe('추정·실제 매출 연도', () => {
+  it('writes the year beside the estimated and the actual figures, without a separate year column', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    const row = screen.getByTestId('es-a');
+    const yr = (id: string) => row.querySelector(`[data-testid="${id}"]`)!.textContent!;
+    expect(yr('est-rev')).toMatch(/20\d\d년 추정/);
+    expect(yr('act-rev')).toMatch(/20\d\d년 실적/);
+    expect(yr('est-rev').match(/20\d\d/)![0]).toBe(yr('act-rev').match(/20\d\d/)![0]);
+    const table = row.closest('table')!;
+    expect([...table.querySelectorAll('thead th')].map(t => t.textContent)).not.toContain('기준 연도');
+  });
+});
