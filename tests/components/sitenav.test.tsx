@@ -12,7 +12,7 @@ const sub = () => screen.queryByTestId('nav-sub');
 describe('묶음 메뉴', () => {
   it('the top row has eight groups, 신고서 Q&A on its own', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '신고서 Q&A', '공시·정책']);
+    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', '신고서 Q&A']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
@@ -83,11 +83,11 @@ describe('신고서 Q&A stands out in the top menu', () => {
     expect(hl.map(a => a.textContent)).toEqual(['신고서 Q&A']);
     expect(within(screen.getByTestId('nav-sub')).queryByRole('link', { name: '신고서 Q&A' })).toBeNull();
   });
-  it('the highlight uses its own color, not the site red, with an AI mark', () => {
+  it('the highlight is dark bold text with a red AI mark', () => {
     const css = readFileSync('src/components/sitenav.module.css', 'utf8');
-    expect(css).toMatch(/\[data-hl\][^{]*\{[^}]*color:\s*#[0-9a-f]{6}/i);
-    expect(css).not.toMatch(/\[data-hl\][^{]*\{[^}]*color:\s*(var\(--accent\)|#c8283e)/i);
-    expect(css).toMatch(/\[data-hl\]::after\s*\{[^}]*content:\s*'AI'/);
+    expect(css).toMatch(/a\[data-hl\]\s*\{[^}]*color:\s*#191f28[^}]*font-weight:\s*700/i);
+    expect(css).toMatch(/\[data-hl\]::after\s*\{[^}]*content:\s*'AI'[^}]*background:\s*(#c8283e|var\(--accent\))[^}]*color:\s*#fff/i);
+    expect(css).not.toContain('#2f5bd3');
   });
 });
 

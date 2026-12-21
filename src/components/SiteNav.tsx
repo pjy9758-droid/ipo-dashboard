@@ -13,8 +13,8 @@ const GROUPS: { label: string; hl?: boolean; tabs: { key: Page; href: string; la
   { label: '통계', tabs: [{ key: 'stats', href: '/stats/', label: '개요' }, { key: 'stats-review', href: '/stats/review/', label: '예비심사' }, { key: 'stats-pricing', href: '/stats/pricing/', label: '수요예측' }, { key: 'stats-after', href: '/stats/after/', label: '상장 후 성과' }, { key: 'stats-sectors', href: '/stats/sectors/', label: '섹터·테마' }] },
   { label: '주관사', tabs: [{ key: 'brokers', href: '/brokers/', label: '예비심사 순위' }, { key: 'league', href: '/league/', label: '리그테이블' }, { key: 'compete', href: '/compete/', label: '경쟁력' }, { key: 'holdings', href: '/holdings/', label: '주관사 물량' }] },
   { label: '딜 분석', tabs: [{ key: 'deals', href: '/deals/', label: '딜 비교' }, { key: 'risks', href: '/deals/risks/', label: '위험요소' }, { key: 'estimates', href: '/deals/estimates/', label: '추정 vs 실제' }] },
-  { label: '신고서 Q&A', hl: true, tabs: [{ key: 'ask', href: '/ask/', label: '신고서 Q&A' }] },
   { label: '공시·정책', tabs: [{ key: 'policy', href: '/policy/', label: '정책·규제' }, { key: 'disclosures', href: '/disclosures/', label: 'DART 공시' }] },
+  { label: '신고서 Q&A', hl: true, tabs: [{ key: 'ask', href: '/ask/', label: '신고서 Q&A' }] },
 ];
 
 export function SiteNav({ current }: { current: Page }) {

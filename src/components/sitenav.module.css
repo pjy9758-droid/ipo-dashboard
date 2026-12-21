@@ -32,7 +32,7 @@
 /* 휴대폰: 탭이 넘치면 옆으로 숨기지 말고 다음 줄로 */
 @media (max-width: 640px) { .tabs { flex-wrap: wrap; overflow: visible; gap: 6px 18px; } .tabs a { font-size: 15px; padding-bottom: 8px; } }
 
-/* 신고서 Q&A: 사이트 빨강과 다른 파랑으로 강조하고 작은 AI 표시 */
-.links a[data-hl] { color: #2f5bd3; font-weight: 700; }
-.links a[data-hl]:hover { color: #1f45b0; }
-.links a[data-hl]::after { content: 'AI'; display: inline-block; margin-left: 4px; padding: 1px 4px; border-radius: 4px; background: #e8eefc; color: #2f5bd3; font-size: 10px; font-weight: 800; line-height: 1.3; vertical-align: 2px; }
+/* 신고서 Q&A: 진한 검정 굵은 글씨 + 사이트 빨강으로 채운 작은 AI 표시 */
+.links a[data-hl] { color: #191f28; font-weight: 700; }
+.links a[data-hl]:hover { color: #000; }
+.links a[data-hl]::after { content: 'AI'; display: inline-block; margin-left: 4px; padding: 1px 4px; border-radius: 4px; background: var(--accent); color: #fff; font-size: 10px; font-weight: 800; line-height: 1.3; vertical-align: 2px; }
