@@ -1,0 +1,14 @@
+# 프로브: 문서 원문(XML)에서 키워드 주변을 그대로 잘라 저장한다 (표 구조 확인용)
+import io, os, sys, urllib.request, zipfile
+K = os.environ['K']; API = 'https://opendart.fss.or.kr/api'
+os.makedirs('out/raw', exist_ok=True)
+for arg in sys.argv[1:]:
+    name, no, kw = arg.split()
+    b = urllib.request.urlopen(f'{API}/document.xml?crtfc_key={K}&rcept_no={no}', timeout=60).read()
+    z = zipfile.ZipFile(io.BytesIO(b)); n = [f for f in z.namelist() if f.startswith(no)] or z.namelist()
+    raw = z.read(n[0])
+    for enc in ('utf-8', 'euc-kr', 'cp949'):
+        try: t = raw.decode(enc); break
+        except UnicodeDecodeError: pass
+    i = t.find(kw)
+    open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - 2000): i + 30000] if i >= 0 else 'not found')
