@@ -47,3 +47,41 @@ describe('청약 배정 계산기', () => {
     expect((within(box).getByLabelText('경쟁률') as HTMLInputElement).value).toBe('1000');   // 기본 예상값
   });
 });
+
+describe('온도계 점수와 근거', () => {
+  const old = Array.from({ length: 20 }, (_, i) => L(`o${i}`, `2026-0${1 + (i % 6)}-10`, 500, 0.1, 12000));
+  const hot = Array.from({ length: 10 }, (_, i) => L(`h${i}`, `2026-12-${String(1 + i).padStart(2, '0')}`, 1000, 0.3, 20000));
+  it('shows a 0~100 score with a gauge, and each measure’s score and gap from the average', () => {
+    render(<TempCard records={[...old, ...hot]} today={TODAY} />);
+    const card = screen.getByTestId('temp');
+    expect(within(card).getByTestId('temp-score').textContent).toMatch(/^\d{1,3}점$/);
+    const gauge = within(card).getByRole('meter', { name: 'IPO 온도' });
+    expect(gauge.getAttribute('aria-valuemin')).toBe('0');
+    expect(gauge.getAttribute('aria-valuemax')).toBe('100');
+    expect(card.textContent).toContain('평균 +50%');      // 경쟁률 1000 vs 667
+    expect(card.textContent).toMatch(/평균 \+\d+\.\d%p/); // 첫날 수익률은 %p
+  });
+  it('lists the 10 companies used, linked to their pages, behind a toggle', () => {
+    render(<TempCard records={[...old, ...hot]} today={TODAY} />);
+    const card = screen.getByTestId('temp');
+    expect(within(card).queryByTestId('temp-companies')).toBeNull();
+    fireEvent.click(within(card).getByRole('button', { name: /계산에 쓴 10곳/ }));
+    const list = within(card).getByTestId('temp-companies');
+    const links = within(list).getAllByRole('link');
+    expect(links).toHaveLength(10);
+    expect(links[0].textContent).toBe('h9');
+    expect(links[0].getAttribute('href')).toMatch(/company\/h9\/?$/);
+    expect(list.textContent).toContain('12.10');
+  });
+});
+
+describe('온도계 아이콘', () => {
+  it('uses a drawn thermometer icon filled to the score, not emoji', () => {
+    const old = Array.from({ length: 20 }, (_, i) => L(`o${i}`, `2026-0${1 + (i % 6)}-10`, 500, 0.1, 12000));
+    const hot = Array.from({ length: 10 }, (_, i) => L(`h${i}`, `2026-12-${String(1 + i).padStart(2, '0')}`, 1000, 0.3, 20000));
+    render(<TempCard records={[...old, ...hot]} today={TODAY} />);
+    const lv = screen.getByTestId('temp-level');
+    expect(lv.textContent).not.toMatch(/🔥|🌤|🧊/u);
+    expect(lv.querySelector('svg[data-testid="temp-icon"]')).toBeTruthy();
+  });
+});

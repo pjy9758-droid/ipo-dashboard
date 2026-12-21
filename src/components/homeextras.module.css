@@ -3,7 +3,7 @@
 .card { border: 1px solid var(--g200); border-radius: 12px; padding: 20px 22px; background: #fff; min-width: 0; }
 .card h3 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
 .card h3 small { font-size: 12.5px; color: var(--g500); font-weight: 500; margin-left: 6px; }
-.level { margin: 0 0 14px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.level { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
 .hot { color: var(--accent); } .normal { color: var(--g800); } .cold { color: #2f5bd3; }
 .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .m span { display: block; font-size: 12.5px; color: var(--g500); }
@@ -20,3 +20,20 @@
 .result { margin: 14px 0 0; font-size: 15px; }
 .result b { font-size: 20px; color: var(--accent); }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.score { font-size: 26px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.gauge { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2f5bd3 0%, #c9d3ea 40%, #e8e8ea 50%, #f1c9cf 60%, var(--accent) 100%); }
+.gauge i { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--g900); }
+.scale { position: relative; height: 16px; margin: 4px 0 14px; font-size: 11.5px; color: var(--g500); }
+.scale span { position: absolute; white-space: nowrap; }
+.scale span:nth-child(1) { left: 0; } .scale span:nth-child(2) { left: 40%; transform: translateX(-50%); }
+.scale span:nth-child(3) { left: 60%; transform: translateX(-50%); } .scale span:nth-child(4) { right: 0; }
+.m span em { font-style: normal; font-weight: 700; color: var(--g700); margin-left: 6px; }
+.m small.why { display: block; margin-top: 2px; white-space: nowrap; }
+.toggle { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.cos { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13px; }
+.cos th { text-align: right; font-weight: 600; color: var(--g500); padding: 4px 0 4px 10px; border-bottom: 1px solid var(--g200); white-space: nowrap; }
+.cos td { text-align: right; padding: 5px 0 5px 10px; border-bottom: 1px solid var(--g100); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cos th:first-child, .cos td:first-child { text-align: left; }
+.cos td:first-child, .cos th:first-child { padding-left: 0; } .cos td:first-child { white-space: normal; word-break: keep-all; padding-right: 8px; }
+.cos a { color: var(--g900); text-decoration: none; } .cos a:hover { text-decoration: underline; }
