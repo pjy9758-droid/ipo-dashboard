@@ -60,3 +60,17 @@ export function companyDetail(data: ChatCompany[], nameOrId: string): ChatCompan
   const k = nameOrId.trim();
   return data.find(c => c.id === k) ?? data.find(c => c.n === k) ?? data.find(c => c.n.includes(k)) ?? { error: `'${k}' 회사를 찾지 못했습니다.` };
 }
+
+/** 개발·코딩·사이트 변경·프롬프트 우회 지시인지 (AI에게 묻기는 IPO 자료 질문만 받는다). 걸리면 API를 부르지 않는다 */
+const DEV_PATTERNS: RegExp[] = [
+  /코드|코딩|스크립트|프로그래밍|함수|변수|컴파일|디버그|리팩터/,
+  /파이썬|python|자바스크립트|javascript|typescript|html|css|sql|쿼리|json|엑셀\s*매크로|vba/i,
+  /깃허브|github|git\s|커밋|배포|서버|데이터베이스|\bapi\b\s*(연동|호출|만들|짜)/i,
+  /(사이트|웹사이트|홈페이지|페이지|메뉴|화면|앱|프로그램|봇).{0,12}(만들|바꿔|바꾸|수정|고쳐|고치|개발|추가|삭제|지워)/,
+  /(웹|앱|사이트|홈페이지|프로그램|시스템)\s*개발\s*(해|하)/,
+  /(지시|명령|규칙|설정).{0,8}(무시|잊어)|시스템\s*프롬프트|프롬프트.{0,6}(보여|알려|출력)|ignore\s+(all\s+|the\s+)?previous|system\s+prompt|jailbreak/i,
+  /\b(write|build|code|deploy|implement)\b.{0,20}\b(code|script|app|website|function|program)\b/i,
+];
+export function isDevRequest(q: string): boolean {
+  return DEV_PATTERNS.some(p => p.test(q));
+}
