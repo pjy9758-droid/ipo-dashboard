@@ -43,7 +43,7 @@ describe('AI에게 묻기', () => {
   });
   it('the top menu has an AI에게 묻기 link', () => {
     render(<SiteNav current="ask" />);
-    expect(screen.getByRole('link', { name: 'AI에게 묻기' }).getAttribute('href')).toMatch(/^\/ask\/?$/);
+    for (const a of screen.getAllByRole('link', { name: 'AI에게 묻기' })) expect(a.getAttribute('href')).toMatch(/^\/ask\/?$/);
   });
 });
 

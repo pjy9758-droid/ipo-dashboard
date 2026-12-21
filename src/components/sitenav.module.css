@@ -36,3 +36,14 @@
 .nav .links a[data-hl] { color: var(--accent); font-weight: 700; border: 1.5px solid var(--accent); border-radius: 999px; padding: 4px 12px; line-height: 1.2; }
 .nav .links a[data-hl]:hover { background: #fdf1f3; }
 .nav .links a[data-hl].on { background: #fdf1f3; }
+/* 휴대폰: AI에게 묻기는 로고 옆 윗줄로 올리고, 아래 메뉴 줄에서는 숨긴다 (아래 줄이 한 화면에 들어가게) */
+.aiMobile { display: none; }
+@media (max-width: 960px) {
+  .links a[data-hl] { display: none; }
+  .nav a.aiMobile { display: inline-flex; align-items: center; order: 1; margin: 0 10px 8px 0; color: var(--accent); font-weight: 700; font-size: 13.5px; border: 1.5px solid var(--accent); border-radius: 999px; padding: 4px 10px; line-height: 1.2; }
+  .nav a.aiMobile.on { background: #fdf1f3; }
+  .searchDesk { order: 2; min-width: 0; }
+  .links { order: 3; }
+}
+/* 'AI에게 묻기'의 AI 두 글자: 빨간 음영 */
+.nav [data-ai] { background: var(--accent); color: #fff; border-radius: 4px; padding: 0 4px; margin-right: 2px; font-weight: 800; }

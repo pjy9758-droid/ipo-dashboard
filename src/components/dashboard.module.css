@@ -255,10 +255,11 @@
 .pairCol em { font-style: normal; font-size: 11px; color: var(--g600); font-weight: 600; margin-bottom: 3px; }
 .pairCol i { width: 100%; min-height: 2px; border-radius: 5px 5px 2px 2px; }
 .pFiled { background: var(--g300); }
-.pApproved { background: var(--ok); }
+.pApproved { background: var(--accent); }
 .pairs > div > span { font-size: 12.5px; color: var(--g500); }
 .pairs > div.now > span { color: var(--g900); font-weight: 700; }
 .pairs > div.now .pFiled { background: var(--g500); }
+.pairs > div.now .pApproved { background: #a01f32; }
 .valCol { min-width: 0; }
 .valCol b { font-size: 13.5px !important; }
 .valCol > span { white-space: pre-line !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.35; }

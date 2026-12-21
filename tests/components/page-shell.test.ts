@@ -220,3 +220,10 @@ describe('홈 필터도 B안만', () => {
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).not.toMatch(/\.chip(\.off)?::before/);
   });
 });
+
+describe('월별 청구·승인 그래프는 붉은 톤', () => {
+  it('approval bars use the site red, not green', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css).toMatch(/\.pApproved\s*\{[^}]*background:\s*var\(--accent\)/);
+  });
+});

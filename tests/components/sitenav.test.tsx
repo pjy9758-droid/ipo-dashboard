@@ -10,9 +10,9 @@ const top = () => within(screen.getByTestId('nav-top')).getAllByRole('link');
 const sub = () => screen.queryByTestId('nav-sub');
 
 describe('묶음 메뉴', () => {
-  it('the top row has eight groups, 신고서 Q&A on its own', () => {
+  it('the top row has seven groups (no 홈: the logo goes home), AI에게 묻기 last', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['홈', '일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', 'AI에게 묻기']);
+    expect(top().map(a => a.textContent)).toEqual(['일정', 'IPO 기업', '통계', '주관사', '딜 분석', '공시·정책', 'AI에게 묻기']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
@@ -39,7 +39,7 @@ describe('묶음 메뉴', () => {
   });
   it('groups hold the right pages', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
-    expect(tabsOf('listings')).toEqual(['기업 리스트', '심사 대기 현황']);
+    expect(tabsOf('listings')).toEqual(['상장기업 리스트', '심사 대기 현황']);
     expect(tabsOf('stats-after')).toEqual(['개요', '예비심사', '수요예측', '상장 후 성과', '섹터·테마']);
     expect(tabsOf('league')).toEqual(['심사 청구 순위', '리그테이블', '업종별 강점', '보유 물량']);
     expect(tabsOf('policy')).toEqual(['정책·규제', '공시 검색']);
@@ -99,5 +99,33 @@ describe('page headings follow the renamed menus', () => {
     expect(h('RisksBoard.tsx')).toBe('투자위험 비교');
     expect(h('EstimatesBoard.tsx')).toBe('추정 실적 검증');
     expect(h('DisclosureSearch.tsx')).toBe('공시 검색');
+  });
+});
+
+describe('phone menu fits', () => {
+  it('the logo links home and there is no separate 홈 menu', () => {
+    render(<SiteNav current="home" />);
+    expect(screen.getByRole('link', { name: 'ipoipoipo' }).getAttribute('href')).toBe('/');
+    expect(top().find(a => a.textContent === '홈')).toBeUndefined();
+  });
+  it('a phone-only AI에게 묻기 link sits beside the logo, and the one in the menu row hides on phones', () => {
+    render(<SiteNav current="home" />);
+    expect(screen.getByTestId('nav-ai-mobile').getAttribute('href')).toMatch(/^\/ask\/?$/);
+    const css = readFileSync('src/components/sitenav.module.css', 'utf8');
+    expect(css).toMatch(/\.aiMobile\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 960px\)\s*\{[^@]*\.links a\[data-hl\]\s*\{\s*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 960px\)\s*\{[^@]*\.aiMobile\s*\{[^}]*display:\s*inline-flex/);
+  });
+});
+
+
+describe('AI mark inside the name', () => {
+  it('the AI letters of AI에게 묻기 are wrapped so they can be shaded red, with no badge after the name', () => {
+    render(<SiteNav current="home" />);
+    const links = screen.getAllByRole('link', { name: 'AI에게 묻기' });
+    for (const a of links) expect(a.querySelector('[data-ai]')?.textContent).toBe('AI');
+    const css = readFileSync('src/components/sitenav.module.css', 'utf8');
+    expect(css).toMatch(/\[data-ai\]\s*\{[^}]*background:\s*var\(--accent\)[^}]*color:\s*#fff/);
+    expect(css).not.toContain("content: 'AI'");
   });
 });
