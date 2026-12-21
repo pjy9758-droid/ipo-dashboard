@@ -33,6 +33,19 @@ jobs:
           if [ -z "$ID" ]; then ID=$(curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "content-type: application/json" -d '{"title":"ipoipoipo-chat"}' "$API" | jq -r '.result.id'); fi
           [ -n "$ID" ] && [ "$ID" != "null" ] || { echo "KV 이름공간을 만들지 못했습니다 (토큰 권한 확인: Workers KV 저장소 편집)"; exit 1; }
           sed -i "s/KV_ID/$ID/" worker/wrangler.toml
+      - name: workers.dev subdomain (register once if missing)
+        if: env.SKIP != '1'
+        run: |
+          API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain"
+          SUB=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$API" | jq -r '.result.subdomain // empty')
+          if [ -z "$SUB" ]; then
+            for name in ipoipoipo ipoipoipo-chat "ipoipoipo-$(date +%s | tail -c 5)"; do
+              ok=$(curl -s -X PUT -H "Authorization: Bearer $CF_TOKEN" -H "content-type: application/json" -d "{\"subdomain\":\"$name\"}" "$API" | jq -r '.success')
+              if [ "$ok" = "true" ]; then SUB=$name; break; fi
+            done
+          fi
+          [ -n "$SUB" ] || { echo "workers.dev 하위 도메인을 등록하지 못했습니다"; exit 1; }
+          echo "workers.dev: $SUB"
       - name: Deploy
         if: env.SKIP != '1'
         working-directory: worker
