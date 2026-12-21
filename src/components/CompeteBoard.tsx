@@ -6,6 +6,7 @@ import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type
 import { MarketTag } from './MarketTag';
 import { DASH } from '@/lib/format';
 import s from './stats.module.css';
+import { HScroll } from './HScroll';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 
@@ -64,10 +65,10 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
       {view === 'sector' && by === 'sector' && (
         <div data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수, 칸 색은 그 증권사 딜 중 비율 (진할수록 높음), 가장 많은 섹터 표시<span className={s.swipe}>, 옆으로 밀면 섹터 전체</span></p>
-        <div className={s.scroll} data-hscroll="">
-          <table className={`${s.table} ${s.fixed} ${s.narrow}`}>
-            {/* 섹터 칸은 모두 같은 너비 */}
-            <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{sector.sectors.map(x => <col key={x} data-sector="" style={{ width: 70 }} />)}</colgroup>
+        <HScroll className={s.scroll}>
+          <table className={`${s.table} ${s.fixed} ${s.narrow} ${s.fill}`}>
+            {/* 섹터 칸은 남은 너비를 똑같이 나눠 화면을 꽉 채운다 */}
+            <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{sector.sectors.map(x => <col key={x} data-sector="" />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody>
               {[{ broker: '전체', total: sector.totals.total, top: sector.sectors[0], companies: sector.totals.companies }, ...sector.rows].map(r => (
@@ -84,14 +85,14 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
             ))}
             </tbody>
           </table>
-        </div>
+        </HScroll>
         </div>
       )}
       {view === 'sector' && by === 'theme' && (
         <div data-testid="themes">
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. (확인 {tm.covered}곳 / 상장 {tm.listed}곳)</p>
           {tm.rows.length ? (
-        <div className={s.scroll} data-hscroll="">
+        <HScroll className={s.scroll}>
           <table className={`${s.table} ${s.fixed} ${s.wide} ${s.narrow}`}>
             <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{tm.cols.map(x => <col key={x} style={{ width: 70 }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
@@ -110,7 +111,7 @@ export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { rec
             ))}
             </tbody>
           </table>
-        </div>
+        </HScroll>
           ) : <p className={s.secNote}>{tm.covered ? '이 분야 상장 없음' : '테마 수집 중 (몇 번의 수집에 걸쳐 채워짐)'}</p>}
         </div>
       )}

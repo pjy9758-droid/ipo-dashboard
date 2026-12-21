@@ -227,3 +227,13 @@ describe('월별 청구·승인 그래프는 붉은 톤', () => {
     expect(css).toMatch(/\.pApproved\s*\{[^}]*background:\s*var\(--accent\)/);
   });
 });
+
+describe('섹터별 표는 화면 너비를 꽉 채운다', () => {
+  it('the sector table fills the width and its sector columns share the space', () => {
+    const src = readFileSync('src/components/CompeteBoard.tsx', 'utf8');
+    expect(src).toContain('${s.fixed} ${s.narrow} ${s.fill}');
+    expect(src).toMatch(/sector\.sectors\.map\(x => <col key=\{x\} data-sector="" \/>\)/);
+    const css = readFileSync('src/components/stats.module.css', 'utf8');
+    expect(css).toMatch(/\.table\.fixed\.narrow\.fill\s*\{\s*width:\s*100%/);
+  });
+});

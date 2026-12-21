@@ -201,6 +201,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 
 /* 경쟁력 표 좁게: 칸 폭 고정, 표가 화면 끝까지 늘어나지 않게 */
 .table.fixed.narrow { width: max-content; min-width: 0; }
+.table.fixed.narrow.fill { width: 100%; min-width: 840px; }   /* 섹터별: 남는 오른쪽 빈칸 없이 꽉 채움 */
 .fixed.narrow th, .fixed.narrow td { padding-left: 6px; padding-right: 6px; }
 
 /* 예비심사 승인율 표: 좁게, 줄마다 승인·미승인·철회 짧은 막대 */
