@@ -16,6 +16,7 @@ for rid, no in json.load(open(sys.argv[1])):
                 except UnicodeDecodeError: t = ''
             t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))
             files.append([n, len(t)]); text += f'\n[[{n}]] ' + t
+        open(f'out/est/{rid}.txt', 'w').write(text)
         hits = {}
         for p in pats:
             ms = list(re.finditer(p, text))
