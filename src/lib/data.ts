@@ -1,5 +1,5 @@
 import type { EstimatesFile } from './estimates';
-import type { RiskEntry } from './risks';
+import { applyRiskTracks, type RiskEntry } from './risks';
 import { isRegulationNews } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly, withBasis } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
@@ -14,7 +14,10 @@ import { applyLive, type LivePrices } from './live-prices';
 const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), 'data', f), 'utf-8')) as T;
 /** 상장 당일이면 장중 가격(data/live-prices.json)을 첫날 종가 자리에 얹는다 */
 export const loadRecords = (): IpoRecord[] =>
-  applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null);
+  applyRiskTracks(
+    applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null),
+    existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
+  );
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

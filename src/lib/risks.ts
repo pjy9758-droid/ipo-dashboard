@@ -1,4 +1,4 @@
-import type { IpoRecord } from './types';
+import type { IpoRecord, ListingTrack } from './types';
 
 /** 증권신고서 투자위험요소 제목 (data/risks.json): b 사업위험, c 회사위험, e 기타위험 */
 export type RiskHeadings = { b: string[]; c: string[]; e: string[] };
@@ -108,4 +108,30 @@ export function themeTitles(records: IpoRecord[], risks: Record<string, RiskEntr
     const title = [...g.titles].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
     return { title, category: riskCategory(title), count: g.companies.length, companies: g.companies };
   }).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title)).slice(0, limit);
+}
+
+/** 특례 상장 신고서는 기타위험에 '기술성장기업 상장요건 적용 위험' 같은 제목을 거의 빠짐없이 쓴다.
+ *  기술특례 문구를 이익미실현보다 먼저 본다 (기술특례 제목에도 '이익 미실현'이 흔함) */
+const RISK_TRACKS: [ListingTrack, RegExp][] = [
+  ['bizmodel', /사업\s?모델\s?특례/],
+  ['growth', /성장성\s?추천/],
+  ['tech', /기술\s?성장\s?(기업|특례)|기술\s?특례|기술성\s?평가|혁신\s?기술\s?기업|기술평가\s?특례/],
+  ['unprofitable', /이익\s?미실현\s?기업/],
+];
+export function trackFromRisks(h: RiskHeadings): ListingTrack | undefined {
+  const titles = [...h.b, ...h.c, ...h.e];
+  return RISK_TRACKS.find(([, re]) => titles.some(t => re.test(t)))?.[0];
+}
+
+/** 신고서 문구로 찾은 트랙을 위험요소 제목으로 바로잡는다.
+ *  특례 제목이 있으면 그 트랙, 위험요소를 읽었는데 특례 제목이 없으면 일반, 못 읽었으면 '일반'은 짐작이라 지운다 */
+export function applyRiskTracks(records: IpoRecord[], risks: Record<string, RiskEntry>): IpoRecord[] {
+  return records.map(r => {
+    if (r.listingType !== 'general') return r;
+    const h = risks[r.id];
+    const read = h && !('none' in h);
+    const fromRisk = read ? trackFromRisks(h) : undefined;
+    const track = fromRisk ?? (r.track && r.track !== 'general' ? r.track : read ? 'general' : undefined);
+    return track === r.track ? r : { ...r, track };
+  });
 }

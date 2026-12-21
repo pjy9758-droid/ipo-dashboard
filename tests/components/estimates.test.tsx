@@ -57,3 +57,29 @@ describe('추정 vs 실제 page', () => {
     expect(screen.getAllByRole('link', { name: '추정 실적 검증' })[0].getAttribute('href')).toMatch(/^\/deals\/estimates\/?$/);
   });
 });
+
+import { fireEvent } from '@testing-library/react';
+describe('상장 트랙으로 나눠 보기', () => {
+  const rs2 = [
+    rec({ id: 'a', name: '아이에스티이', track: 'tech', dates: { listing: '2025-02-12' }, offer: { underwriters: ['KB증권'] } }),
+    rec({ id: 'b', name: '나회사', track: 'general', dates: { listing: '2024-06-01' }, offer: { underwriters: ['KB증권'] } }),
+  ];
+  it('filters to 특례 or 일반 listings', () => {
+    render(<EstimatesBoard records={rs2} data={data} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('상장 트랙'), { target: { value: 'special' } });
+    expect(screen.queryByText('나회사')).toBeNull();
+    expect(screen.getByText('아이에스티이')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('상장 트랙'), { target: { value: 'general' } });
+    expect(screen.queryByText('아이에스티이')).toBeNull();
+    expect(screen.getByText('나회사')).toBeTruthy();
+  });
+});
+
+describe('트랙 확인 안내', () => {
+  it('says which companies have a confirmed track when one is picked', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    expect(screen.queryByTestId('track-note')).toBeNull();
+    fireEvent.change(screen.getByLabelText('상장 트랙'), { target: { value: 'general' } });
+    expect(screen.getByTestId('track-note').textContent).toContain('트랙을 확인한 회사만');
+  });
+});

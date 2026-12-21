@@ -19,10 +19,13 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
   const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort();
   const [from, setFrom] = useState('');
   const [broker, setBroker] = useState('');
-  const rows = all.filter(x => (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)));
+  const [track, setTrack] = useState('');
+  const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
+  const trackOk = (id: string) => !track || (track === 'general' ? trackOf.get(id) === 'general' : !!trackOf.get(id) && trackOf.get(id) !== 'general');
+  const rows = all.filter(x => (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)) && trackOk(x.id));
   const net = rows.flatMap(x => (x.netRate == null ? [] : [x.netRate]));
   const rev = rows.flatMap(x => (x.revRate == null ? [] : [x.revRate]));
-  const brokers = brokerAccuracy(all.filter(x => !from || x.listing.slice(0, 4) >= from));
+  const brokers = brokerAccuracy(all.filter(x => (!from || x.listing.slice(0, 4) >= from) && trackOk(x.id)));
   const rcept = (id: string) => { const e = data[id]; return e && !('none' in e) ? e.rcept : ''; };
 
   return (
@@ -45,6 +48,13 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
             {years.map(y => <option key={y} value={y}>{y}년 상장부터</option>)}
           </select>
         </FilterGroup>
+        <FilterGroup label="상장 트랙" aria="상장 트랙 고르기">
+          <select aria-label="상장 트랙" className={s.sel} value={track} onChange={e => setTrack(e.target.value)}>
+            <option value="">전체</option>
+            <option value="general">일반</option>
+            <option value="special">기술특례 등 특례</option>
+          </select>
+        </FilterGroup>
         <FilterGroup label="대표주관" aria="대표주관 고르기">
           <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
             <option value="">전체</option>
@@ -52,6 +62,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
           </select>
         </FilterGroup>
       </FilterBar>
+      {track && <p className={k.count} data-testid="track-note">트랙을 확인한 회사만: 신고서 위험요소를 읽은 회사(2021년 말 이후 상장)와 신고서에 특례 문구가 있는 회사</p>}
 
       {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>

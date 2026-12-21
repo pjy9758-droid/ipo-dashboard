@@ -92,3 +92,36 @@ describe('themeTitles (테마 회사들이 쓴 제목, 많이 쓴 순)', () => {
     expect(themeTitles([rs[0]], risks)).toEqual([]);
   });
 });
+
+import { trackFromRisks, applyRiskTracks } from '@/lib/risks';
+
+describe('trackFromRisks (위험요소 제목으로 특례 상장 가리기)', () => {
+  const h = (...e: string[]) => ({ b: [], c: [], e });
+  it('finds the special listing track from 기타위험 titles', () => {
+    expect(trackFromRisks(h('기술성장기업(기술특례상장) 상장요건 적용 위험'))).toBe('tech');
+    expect(trackFromRisks(h('기술성장특례 적용 기업에 따른 이익 미실현 관련 위험'))).toBe('tech');
+    expect(trackFromRisks(h('기술성장기업(혁신기술기업) 상장요건 적용 위험'))).toBe('tech');
+    expect(trackFromRisks(h('이익미실현기업 상장 관련 위험'))).toBe('unprofitable');
+    expect(trackFromRisks(h('성장성 추천 특례 상장 관련 위험'))).toBe('growth');
+    expect(trackFromRisks(h('사업모델 특례 상장 관련 위험'))).toBe('bizmodel');
+  });
+  it('gives nothing when no title mentions a special track', () => {
+    expect(trackFromRisks(h('상장 이후 유통물량 출회 관련 위험'))).toBeUndefined();
+  });
+});
+
+describe('applyRiskTracks', () => {
+  const R = { t: { b: [], c: [], e: ['기술성장기업 특례 적용에 따른 관리종목 지정 위험'] }, g: { b: [], c: [], e: ['유통물량 위험'] } };
+  it('a 기술특례 risk title overrides a guessed 일반', () => {
+    const [x] = applyRiskTracks([rec({ id: 't', track: 'general' })], R);
+    expect(x.track).toBe('tech');
+  });
+  it('일반 stays only when the risk titles were read and show no special track', () => {
+    const [g, u] = applyRiskTracks([rec({ id: 'g', track: 'general' }), rec({ id: 'u', track: 'general' })], R);
+    expect(g.track).toBe('general');
+    expect(u.track).toBeUndefined();   // 위험요소를 못 읽은 회사의 '일반'은 짐작이라 지운다
+  });
+  it('keeps a special track found in the filing even without risk titles', () => {
+    expect(applyRiskTracks([rec({ id: 'x', track: 'tech' })], R)[0].track).toBe('tech');
+  });
+});
