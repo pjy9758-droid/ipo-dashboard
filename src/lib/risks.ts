@@ -136,11 +136,20 @@ export function trackFromText(text: string): ListingTrack | undefined {
   return TEXT_TRACKS.find(([, re]) => re.test(text))?.[0];
 }
 
+/** 신고서 원문을 대조해 정한 트랙 (DART 고유번호). '기술성장기업'이라는 제목 아래 본문에서 성장성 추천·사업모델기업이라 밝혔거나, 특례가 아니라고 적은 회사 */
+const CHECKED: Record<string, ListingTrack> = Object.fromEntries([
+  ...'01070149 01327092 01058101 01227039 01114586 01274310 01405451 01201970 01258428 01261644 00405506 01437858 01441611 01406265 01722066'.split(' ').map(c => [c, 'growth']),   // 올리패스, 라닉스, 라파스, 파라택시스코리아, 셀레믹스, 이오플로우, 알체라, 셀레스트라, 프레스티지바이오로직스, 레인보우로보틱스, 삼영에스앤씨, 진시스템, 원티드랩, 와이랩, 빅웨이브로보틱스
+  ...'01237434 01116502 01051065 01082418 01585155 00426828'.split(' ').map(c => [c, 'bizmodel']),   // 플리토, 아티스트컴퍼니, 엔비티, SAMG엔터, 오픈놀, 케이웨더
+  ...'00114686 00231354 00554352'.split(' ').map(c => [c, 'general']),   // 동구바이오제약, 파워넷, 아이큐어
+]);
+
 /** 신고서 문구로 찾은 트랙을 위험요소 제목으로 바로잡는다.
  *  특례 제목이 있으면 그 트랙, 위험요소를 읽었는데 특례 제목이 없으면 일반, 못 읽었으면 '일반'은 짐작이라 지운다 */
 export function applyRiskTracks(records: IpoRecord[], risks: Record<string, RiskEntry>): IpoRecord[] {
   return records.map(r => {
     if (r.listingType !== 'general') return r;
+    const checked = r.corpCode ? CHECKED[r.corpCode] : undefined;
+    if (checked) return checked === r.track ? r : { ...r, track: checked };
     const h = risks[r.id];
     const read = h && !('none' in h);
     const fromRisk = read ? trackFromRisks(h) : undefined;

@@ -1,5 +1,5 @@
 /** 증권신고서에서 기술특례 전문평가기관의 등급을 읽는다. 문장이 분명할 때만 적고, 'A등급 이상'처럼 요건만 말한 글은 등급으로 보지 않는다 */
-import type { TechGrade } from '../../src/lib/tech-grade';
+import type { TechGrade, TechGrades } from '../../src/lib/tech-grade';
 import type { IpoRecord } from '../../src/lib/types';
 
 /** 평가기관: 신고서에 쓰인 이름 → 보여 줄 이름 */
@@ -28,7 +28,7 @@ function agenciesIn(text: string): string[] {
 function readSentence(cur: string, before: string): TechGrade | undefined {
   const s = cur.replace(RULE, ' ').replace(/^.*받아야\s?하(며|여|고)/, ' ');   // 앞의 요건 설명은 떼고 당사 결과만
   if (!/등급/.test(s) || !/(통보|취득|획득|수령|수취|부여|판정|평가되|평가를 받|받았|받은|받아|득\s?하)/.test(s) || /받아야|하여야|해야|필요합|신용\s?등급|신용평가\s?등급|기업신용|예비\s?기술\s?평가/.test(s)) return undefined;
-  if (!/전문\s?평가|기술\s?(성\s?)?평가|평가\s?기관|사업모델/.test(before + s)) return undefined;
+  if (!/전문\s?평가|기술\s?(성\s?)?평가|평가\s?기관|사업모델/.test(before + cur)) return undefined;
   const hits = [...s.matchAll(new RegExp(`${EDGE}${GR}${END}`, 'g'))].filter(m => /등급/.test(s.slice(m.index!, m.index! + 45)) || /등급\s?(?:은\s|인\s)?(?:[A-Z]{1,3}\s?[,와과및]\s?)?$/.test(s.slice(Math.max(0, m.index! - 14), m.index!)));
   let g = hits.map(m => m[0]);
   if (!g.length || g.length > 3) return undefined;
@@ -45,23 +45,28 @@ function readSentence(cur: string, before: string): TechGrade | undefined {
 /** 신고서 글에서 등급. 같은 말이 여러 번 나오므로 가장 많이 나온 결과, 같으면 나중 것. 두 기관의 결과가 있으면 기관 하나의 결과보다 먼저 본다 */
 export function techGrade(text: string): TechGrade | undefined {
   const sentences = text.replace(/&cr;|&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').split(/(?<=니다\.?)\s?(?=[^)])/);
-  const found = new Map<string, { n: number; at: number; v: TechGrade }>();
+  const found = new Map<string, { n: number; at: number; v: TechGrade; pairs: Set<string> }>();
   sentences.forEach((cur, i) => {
     if (!/등급/.test(cur)) return;
     const v = readSentence(cur.slice(-900), (sentences[i - 1] ?? '').slice(-400));
     if (!v) return;
     const k = v.g.join(), o = found.get(k);
-    found.set(k, { n: (o?.n ?? 0) + 1, at: i, v: o && score(o.v) > score(v) ? o.v : v });
+    const pairs = o?.pairs ?? new Set<string>(); if (v.a && v.o) pairs.add(v.a.map((n, j) => `${n} ${v.g[j]}`).sort().join());
+    found.set(k, { n: (o?.n ?? 0) + 1, at: i, v: o && score(o.v) > score(v) ? o.v : v, pairs });
   });
-  return [...found.values()].sort((x, y) => Number(y.v.g.length > 1) - Number(x.v.g.length > 1) || y.n - x.n || y.at - x.at)[0]?.v;
+  const top = [...found.values()].sort((x, y) => Number(y.v.g.length > 1) - Number(x.v.g.length > 1) || y.n - x.n || y.at - x.at)[0];
+  const names = [...(top?.pairs ?? [])].map(k => k.replace(/ [AB]+/g, ''));
+  if (top && new Set(names).size < names.length) { const v = { ...top.v }; delete v.o; return v; }   // 신고서가 앞뒤로 다르게 적음: 누가 어떤 등급을 줬는지 말하지 않는다
+  return top?.v;
 }
 const score = (v: TechGrade) => (v.a ? 1 : 0) + (v.o ? 1 : 0);
 
 export const GRADES_V = 1;
 export interface GradesFile { v: number; byId: Record<string, TechGrade | { none: true }> }
 /** 기술특례 계열 회사의 첫 증권신고서를 한 번씩만 읽는다. 받지 못한 문서는 적지 않아 다음에 다시 읽는다 */
-export async function updateTechGrades(records: IpoRecord[], prev: GradesFile, first: (corp: string) => string | undefined, doc: (rcept: string) => Promise<string | undefined>, limit: number): Promise<GradesFile> {
+export async function updateTechGrades(records: IpoRecord[], prev: GradesFile, first: (corp: string) => string | undefined, doc: (rcept: string) => Promise<string | undefined>, limit: number, checked: TechGrades = {}): Promise<GradesFile> {
   const byId: GradesFile['byId'] = prev.v === GRADES_V ? { ...prev.byId } : {};
+  for (const [id, v] of Object.entries(checked)) byId[id] = v;   // 원문을 눈으로 대조한 값이 먼저
   let n = 0;
   for (const r of records) {
     if (n >= limit) break;

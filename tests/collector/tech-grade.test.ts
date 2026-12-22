@@ -42,6 +42,13 @@ describe('기술평가 등급 읽기', () => {
     expect(techGrade('2022년 1월 예비기술평가 AA 등급 획득 (나이스디앤비) 하였습니다.')).toBeUndefined();
     expect(techGrade('외부기관 평가 4개에서 기술성 평가 결과 모두 A 등급을 획득하였습니다.')).toBeUndefined();
   });
+  it('keeps the evidence that stood in the rule clause it drops', () => {
+    expect(techGrade('기술성장기업 중 기술 특례를 통해 코스닥시장 상장예비심사를 청구하기 위해서는 전문평가기관 2개 기관으로부터 기술평가를 받아야 하며, 당사는 이크레더블 및 NICE평가정보로부터 각각 AA, A 등급을 득하였습니다.')).toEqual({ g: ['AA', 'A'], a: ['이크레더블', '나이스평가정보'], o: true });
+    expect(techGrade("외부 전문평가기관(2개 기관)으로부터 사전에 사업모델평가를 받아야하며, 당사는 기술보증기금과 한국기업데이터로부터 'KRX 사업평가등급 A, A'를 득하였습니다.")).toEqual({ g: ['A', 'A'], a: ['기술보증기금', '한국기업데이터'], o: true });
+  });
+  it('does not pair agencies when the filing contradicts itself', () => {
+    const out = techGrade('전문평가기관 2개 기관(기술보증기금, 한국기술신용평가)으로부터 기술평가를 받아 각각 A, BBB 등급을 통보받았습니다. 당사는 전문평가기관인 한국기술신용평가와 기술보증기금으로부터 기술평가 결과 각각 A등급, BBB등급을 취득하였습니다.')!; expect(out.g).toEqual(['A', 'BBB']); expect([...out.a!].sort()).toEqual(['기술보증기금', '한국기술신용평가']); expect(out.o).toBeUndefined();
+  });
   it('credit ratings and other companies are not technology grades', () => {
     expect(techGrade('당사는 나이스평가정보로부터 기업신용평가 BB 등급을 받았습니다.')).toBeUndefined(); expect(techGrade('')).toBeUndefined();
   });

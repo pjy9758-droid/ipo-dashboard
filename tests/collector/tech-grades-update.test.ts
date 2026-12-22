@@ -11,6 +11,10 @@ describe('기술평가 등급 모으기', () => {
     expect(asked).toEqual(['n3', 'n4']);
     expect(out.byId).toEqual({ old: { g: ['A', 'A'] }, none: { none: true }, new: { g: ['A', 'BBB'], a: ['이크레더블', '나이스디앤비'], o: true } });
   });
+  it('grades checked by hand in the filing win, and are never asked for again', async () => {
+    const asked: string[] = []; const out = await updateTechGrades([rec({ id: 'h', corpCode: 'c1', track: 'tech' })], { v: GRADES_V, byId: { h: { none: true } } }, () => 'n1', async n => { asked.push(n); return ''; }, 5, { h: { g: ['A', 'A'] } });
+    expect(out.byId).toEqual({ h: { g: ['A', 'A'] } }); expect(asked).toEqual([]);
+  });
   it('a document that cannot be fetched is tried again next time', async () => {
     const out = await updateTechGrades([rec({ id: 'x', corpCode: 'c1', track: 'tech' })], { v: GRADES_V, byId: {} }, () => 'n1', async () => { throw new Error('down'); }, 5);
     expect(out.byId).toEqual({});

@@ -57,6 +57,9 @@ describe('listing track', () => {
     expect(parseOfferingTerms(readFileSync('tests/fixtures/dart/demand-20210215001076.xml', 'utf-8')).track).toBe('tech');
     expect(parseOfferingTerms(readFileSync('tests/fixtures/dart/demand-20260119000297.xml', 'utf-8')).track).toBe('general');
   });
+  it('"기술성장기업에 해당하지 않습니다" is not a tech listing', () => {
+    expect(parseOfferingTerms(doc('주2) 당사는 기술성장기업에 해당하지 않습니다. 공모')).track).toBe('general'); expect(parseOfferingTerms(doc('공모 시 기술성장기업에 해당하는 경우 유예')).track).toBe('general');
+  });
   it('reads 기술성장기업에 해당 in the lock-up section, but not the rule it quotes', () => {
     expect(parseOfferingTerms(doc('공모 후 최대주주 등이 보유한 13,039,830주는 코스닥시장규정 제26조1항제1호에 의거한 기술성장기업에 해당하므로 상장일로부터 1년간 의무보유 설정됩니다.')).track).toBe('tech');
     expect(parseOfferingTerms(doc('공모 후 「코스닥시장 상장규정」 제26조 제1항 제1호에 의거한 기술성장기업에 해당하므로 1년간 의무보유')).track).toBe('tech');

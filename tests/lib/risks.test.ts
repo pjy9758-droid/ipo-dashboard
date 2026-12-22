@@ -121,6 +121,12 @@ describe('applyRiskTracks', () => {
     expect(g.track).toBe('general');
     expect(u.track).toBeUndefined();   // 위험요소를 못 읽은 회사의 '일반'은 짐작이라 지운다
   });
+  it('a track read by eye in the filing beats the risk titles', () => {
+    const t = (corpCode: string) => applyRiskTracks([rec({ id: 't', corpCode, track: 'tech' })], R)[0].track;
+    expect(t('01070149')).toBe('growth');     // 올리패스: 성장성 특례상장
+    expect(t('01237434')).toBe('bizmodel');   // 플리토: 사업모델기업
+    expect(t('00231354')).toBe('general');    // 파워넷: 기술성장기업에 해당하지 않음
+  });
   it('keeps a special track found in the filing even without risk titles', () => {
     expect(applyRiskTracks([rec({ id: 'x', track: 'tech' })], R)[0].track).toBe('tech');
   });
