@@ -28,7 +28,7 @@ const bandOf = (r: IpoRecord) => {
   if (p == null || lo == null || hi == null) return undefined;
   return p > hi ? 'above' : p === hi ? 'top' : p > lo ? 'within' : p === lo ? 'bottom' : 'below';
 };
-const disc = (r: IpoRecord) => { const d = appliedDiscount(r.offer.finalPrice, r.offer.valuation); return d == null ? undefined : d / 100; };
+const disc = (r: IpoRecord) => { const d = appliedDiscount(r.offer.finalPrice, r.offer.valuation, r.offer); return d == null ? undefined : d / 100; };
 const BUCKETS: Record<Exclude<Factor, 'broker'>, Bucket[]> = {
   inst: between(r => r.results.institutionalCompetition, [['lt100', '100:1 미만', 0, 100], ['100', '100~500:1', 100, 500], ['500', '500~1,000:1', 500, 1000], ['1000', '1,000:1 이상', 1000, Infinity]]),
   band: (['above', 'top', 'within', 'bottom', 'below'] as const).map((k, i) => ({ key: k, label: ['상단 초과', '상단', '밴드 내', '하단', '하단 미만'][i], test: r => bandOf(r) === k })),

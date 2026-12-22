@@ -61,15 +61,27 @@ export const returnOf = (r: IpoRecord, px?: number): number | undefined => {
 export const canonModel = (m: string) => m.replace(/\s*\(.*?\)\s*/g, '').replace(/\s*\/\s*/g, '/').trim();
 
 /** 실제 적용 할인율(%) = 1 − 확정공모가 ÷ 주당 평가가액. 확정공모가 전에는 알 수 없다 */
-export const appliedDiscount = (finalPrice?: number, v?: import('./types').Valuation): number | undefined =>
-  finalPrice && v?.perShare ? (1 - finalPrice / v.perShare) * 100 : undefined;
+type Band = { priceBandLow?: number; priceBandHigh?: number };
+/** 주당 평가가액이 비었으면 희망공모가 상·하단과 신고서 할인율 범위로 되짚는다. 두 값이 3% 넘게 어긋나면 모르는 것으로 둔다 */
+const impliedPerShare = (p: number, v: import('./types').Valuation, b: Band): number | undefined => {
+  if (!v.discount || !b.priceBandLow || !b.priceBandHigh) return undefined;
+  const hi = b.priceBandHigh / (1 - v.discount[0] / 100), lo = b.priceBandLow / (1 - v.discount[1] / 100);
+  if (Math.abs(hi / lo - 1) >= 0.03) return undefined;
+  const at = b.priceBandHigh > b.priceBandLow ? Math.min(1, Math.max(0, (p - b.priceBandLow) / (b.priceBandHigh - b.priceBandLow))) : 1;
+  return lo + (hi - lo) * at;   // 상단이면 신고서의 낮은 할인율, 하단이면 높은 할인율이 그대로 나온다
+};
+export const appliedDiscount = (finalPrice?: number, v?: import('./types').Valuation, band: Band = {}): number | undefined => {
+  if (!finalPrice || !v) return undefined;
+  const per = v.perShare ?? impliedPerShare(finalPrice, v, band);
+  return per ? (1 - finalPrice / per) * 100 : undefined;
+};
 
 /** 밸류에이션 한 칸: 방법 'EV/EBITDA', 그 아래 '17.9배' / '할인 18.0%' (줄바꿈으로 나눔), 마우스 설명 */
-export function valuationText(v?: import('./types').Valuation, finalPrice?: number): { main: string; sub: string; title: string } | undefined {
+export function valuationText(v?: import('./types').Valuation, finalPrice?: number, band?: Band): { main: string; sub: string; title: string } | undefined {
   if (!v) return undefined;
-  const disc = appliedDiscount(finalPrice, v);
+  const disc = appliedDiscount(finalPrice, v, band);
   // 확정 전에는 신고서에 적힌 할인율 범위
-  const range = disc == null && v.discount ? `할인 ${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : undefined;
+  const range = !finalPrice && v.discount ? `할인 ${v.discount[0].toFixed(1)}~${v.discount[1].toFixed(1)}%` : undefined;
   return {
     main: canonModel(v.model),
     sub: [v.multiple != null && `${v.multiple.toFixed(1)}배`, disc != null ? `할인 ${disc.toFixed(1)}%` : range].filter(Boolean).join('\n'),

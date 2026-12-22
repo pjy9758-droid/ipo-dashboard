@@ -191,7 +191,7 @@ describe('밸류에이션 칸 줄바꿈', () => {
     expect(Number(m?.[1])).toBeGreaterThanOrEqual(104);
   });
   it('renders 배수 and 할인 as separate lines', () => {
-    const r = rec({ id: 'v1', name: '밸류사', dates: { listing: '2026-11-01' }, offer: { finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000, valuation: { model: 'PER', multiple: 24.9, discount: [20, 30] } } });
+    const r = rec({ id: 'v1', name: '밸류사', dates: { listing: '2026-11-01' }, offer: { finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000, valuation: { model: 'PER', multiple: 24.9, perShare: 14000, discount: [20, 30] } } });
     render(<DealsBoard records={[r]} today="2026-12-21" asOf="2026-12-21" />);
     const lines = [...document.querySelectorAll('[data-testid="val-line"]')].map(x => x.textContent);
     expect(lines.length).toBeGreaterThanOrEqual(2);

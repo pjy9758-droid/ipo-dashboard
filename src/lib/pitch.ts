@@ -15,7 +15,7 @@ const median = (xs: number[]): number | null => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 const mean = (xs: number[]): number | null => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-const applied = (r: IpoRecord) => appliedDiscount(r.offer.finalPrice, r.offer.valuation);
+const applied = (r: IpoRecord) => appliedDiscount(r.offer.finalPrice, r.offer.valuation, r.offer);
 const def = <T,>(xs: (T | undefined)[]) => xs.filter((x): x is T => x !== undefined);
 
 /** 일반 상장 중 조건에 맞는 딜, 최근 상장 순 */

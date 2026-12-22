@@ -1,7 +1,7 @@
 'use client';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
-import { COUNTED } from '@/lib/yearly';
+import { ALL_TYPES } from '@/lib/yearly';
 import { TYPE_LABEL } from '@/lib/format';
 import type { ListingType } from '@/lib/types';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
@@ -60,14 +60,13 @@ function YearCells({ row, home, now, label, open, onPick }: {
 }
 
 const FIRST_YEAR = 2016;
-const ALL_TYPES: ListingType[] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
 
 /** 증권사별 예비심사 청구·결과. 기본은 전년 / 올해, 두 해를 골라 비교할 수 있다 */
 type Sort = { side: 0 | 1; key: 'filed' | 'approved' | 'rate' | 'name'; dir: 'desc' | 'asc' };
 
 export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
-  const [types, setTypes] = useState<ListingType[]>(COUNTED);
+  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
   const [yearA, setYearA] = useState(thisYear - 1);
   const [year, setYear] = useState(thisYear);
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);

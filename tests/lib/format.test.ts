@@ -140,3 +140,17 @@ describe('josa 이름 뒤 조사', () => {
     expect(josa('LS', '을/를')).toBe('LS을(를)');
   });
 });
+
+import { appliedDiscount as disc1, valuationText as vt1 } from '@/lib/format';
+describe('확정공모가가 있으면 할인율은 하나 (주당 평가가액이 없을 때)', () => {
+  const v = { model: 'EV/EBITDA', multiple: 25.27, discount: [17.8, 31] as [number, number] }, band = { priceBandLow: 10000, priceBandHigh: 12000 };
+  it('works it out from the filing range at the band ends', () => {
+    expect(disc1(12000, v, band)).toBeCloseTo(17.8); expect(disc1(10000, v, band)).toBeCloseTo(31);
+    expect(vt1(v, 12000, band)!.sub).toBe('25.3배\n할인 17.8%');
+  });
+  it('leaves it blank when the band is missing or does not fit the range, and keeps the range before pricing', () => {
+    expect(vt1(v, 12000)!.sub).toBe('25.3배');
+    expect(disc1(9000, v, { priceBandLow: 5000, priceBandHigh: 12000 })).toBeUndefined();
+    expect(vt1(v, undefined, band)!.sub).toBe('25.3배\n할인 17.8~31.0%');
+  });
+});

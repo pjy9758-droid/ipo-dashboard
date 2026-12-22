@@ -5,10 +5,9 @@ import { THEME_GROUPS } from '@/lib/themes';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
-import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
+import { ALL_TYPES, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL } from '@/lib/format';
 
-const ALL_TYPES: IpoRecord['listingType'][] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
 const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -26,8 +25,8 @@ export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
 /** view를 주면 그 탭의 섹션만 (통계 탭마다 따로 페이지), 없으면 전부 */
 export function StatsBoard({ records: all, allRecords, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; allRecords?: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
   const show = (v: StatsView) => !view || view === v;
-  // 통계에 넣을 상장 유형: 기본은 일반·스팩합병. 사용자가 고르며, 통계 탭을 옮겨도 고른 것이 남는다
-  const [types, setTypesState] = useState<IpoRecord['listingType'][]>(COUNTED);
+  // 통계에 넣을 상장 유형: 기본은 전체. 사용자가 고르며, 통계 탭을 옮겨도 고른 것이 남는다
+  const [types, setTypesState] = useState<IpoRecord['listingType'][]>(ALL_TYPES);
   useEffect(() => {
     try { const v = JSON.parse(sessionStorage.getItem(TYPES_KEY) ?? 'null'); if (Array.isArray(v)) setTypesState(v.filter(t => ALL_TYPES.includes(t))); } catch { /* 저장된 값이 없으면 기본값 */ }
   }, []);

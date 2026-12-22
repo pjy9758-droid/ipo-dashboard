@@ -20,18 +20,16 @@ const TODAY = '2026-12-15';
 /** 아래 회사 목록의 줄 (맨 위 문장 아래에도 같은 이름이 나온다) */
 const listRow = (name: string) => screen.getAllByText(name).map(e => e.closest('a')!).find(a => a.querySelector('[data-testid="fin"]'))!;
 
-/** 유형 목록을 열고 스팩을 켠다 */
-const spacOn = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); };
+/** 유형 목록을 열고 스팩을 끈다 */
+const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); };
 
 describe('Dashboard', () => {
-  it('SPACs are off at first; turning 스팩 on adds and off removes them in the pipeline and the list', () => {
+  it('every type is on at first; turning 스팩 off removes SPACs in the pipeline and the list', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    expect(screen.queryByText('엔에이치스팩1호')).toBeNull();   // 처음 값은 일반·스팩합병
-    spacOn();
     const flow = screen.getByTestId('pipeline');
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('2');
     expect(screen.getAllByText('엔에이치스팩1호').length).toBeGreaterThan(0);
-    fireEvent.click(screen.getByRole('button', { name: '스팩' }));
+    spacOff();
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('1');
     expect(screen.queryByText('엔에이치스팩1호')).toBeNull();
   });
@@ -181,7 +179,6 @@ describe('Dashboard', () => {
       rec({ id: 't2', name: '스팩사', listingType: 'spac', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } }),
       rec({ id: 't3', name: '모름사', dates: { preReviewFiled: '2026-12-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    spacOn();
     expect(screen.getByTestId('list-head').textContent).toContain('트랙');
     expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
     expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
@@ -196,7 +193,6 @@ describe('Dashboard', () => {
     const sp = rec({ id: 'sp', name: '어떤스팩', listingType: 'spac', dates: { registrationFiled: '2026-10-01', demandForecastStart: '2026-11-01', listing: '2026-12-20' },
       offer: { priceBandLow: 2000, finalPrice: 2000 }, results: { bids: { above: 0, top: 0, within: 1889, bottom: 0, below: 0 } } });
     render(<Dashboard records={[sp]} meta={okMeta} today={TODAY} />);
-    spacOn();
     const row = screen.getAllByTestId('company-row').find(r => r.textContent?.includes('어떤스팩'))!;
     expect(within(row).queryByTestId('bid-bar')).toBeNull();
   });
@@ -460,8 +456,6 @@ describe('시장 숫자의 기간은 그 일이 일어난 날로 센다', () => 
   it('a company filed last year but listed this year counts, and offer figures use general listings only', () => {
     render(<Dashboard records={[L('작년청구', '2025-09-01', '2026-02-01', 20000), L('올해청구', '2026-01-05', '2026-06-01', 10000), L('작년상장', '2025-01-01', '2025-06-01', 40000),
       L('스팩', '2026-01-05', '2026-06-02', 2000, { listingType: 'spac', offer: { finalPrice: 2000, amountKrw: 1e10 }, results: { institutionalCompetition: 10 } })]} meta={okMeta} today={TODAY} />);
-    expect(fact('상장')).toBe('상장2곳');
-    spacOn();
     expect(fact('상장')).toBe('상장3곳'); expect(fact('예비심사 청구')).toBe('예비심사 청구2곳');
     expect(fact('상장 첫날 평균')).toContain('+50.0%'); expect(fact('기관경쟁률 중간값')).toContain('1,000'); expect(fact('공모금액 합계')).toContain('300억');
   });
@@ -538,17 +532,17 @@ describe('홈 관리 카드 3개', () => {
 });
 
 describe('재상장 유형', () => {
-  it('is off by default (not counted as an IPO) and can be turned on', () => {
+  it('is on at first like every type and can be turned off', () => {
     const rs = [rec({ id: 'k', name: '분할재상장', listingType: 'relisting', dates: { preReviewFiled: '2026-08-21' } }),
       rec({ id: 'n', name: '신규청구', dates: { preReviewFiled: '2026-09-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     const pre = () => within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent;
-    expect(pre()).toContain('1');
+    expect(pre()).toContain('2');
     fireEvent.click(screen.getByRole('button', { name: /^유형/ }));
     const chip = screen.getByRole('button', { name: '재상장' });
-    expect(chip.getAttribute('aria-pressed')).toBe('false');
+    expect(chip.getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(chip);
-    expect(pre()).toContain('2');
+    expect(pre()).toContain('1');
   });
 });
 
@@ -898,17 +892,17 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
   it('시장·유형 sit at the top, above the numbers they filter; 기간 stays on the tab row', () => {
     const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const top = screen.getByTestId('filter-top');
-    expect(within(top).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형일반, 스팩합병']);
+    expect(within(top).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형전체']);
     expect(top.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const row = container.querySelector('[role="tablist"]')!.parentElement!;
     expect(within(within(row).getByTestId('filter-drops')).getAllByRole('button').map(b => b.textContent)).toEqual(['기간2026.01 ~ 2026.12']);
   });
-  it('the top numbers and the 상장 tab move together when a type is turned on', () => {
+  it('the top numbers and the 상장 tab move together when a type is turned off', () => {
     const l = (id: string, listingType: 'general' | 'spac') => rec({ id, name: id, listingType, dates: { listing: '2026-06-10' } });
     render(<Dashboard records={[l('일반사', 'general'), l('스팩사', 'spac')]} meta={okMeta} today={TODAY} />);
     const nums = () => [screen.getByTestId('stage-listed').querySelector('b')!.textContent, screen.getByRole('tab', { name: /^상장/ }).querySelector('small')!.textContent];
-    expect(nums()).toEqual(['1곳', '1']);
-    spacOn(); expect(nums()).toEqual(['2곳', '2']);
+    expect(nums()).toEqual(['2곳', '2']);
+    spacOff(); expect(nums()).toEqual(['1곳', '1']);
   });
   it('market and type menus are a vertical list with a check on the right, saying several can be chosen (C안)', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
@@ -951,5 +945,13 @@ describe('홈 아래쪽 순서', () => {
     const L = (id: string) => rec({ id, name: id, listingType: 'general', dates: { listing: '2026-11-02' }, offer: { finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000 }, prices: { firstDayClose: 12000 }, results: { institutionalCompetition: 900, lockupRatio: 0.1 } });
     render(<Dashboard records={['a', 'b', 'c', 'd', 'e', 'f'].map(L)} meta={okMeta} today={TODAY} />);
     expect(screen.getByTestId('allot').compareDocumentPosition(screen.getByTestId('home-pricing')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe('기준 줄은 PC에서 따라온다', () => {
+  it('the 시장·유형 row sticks under the menu on wide screens and the list header sticks below it', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/min-width: 961px[^}]*\{\s*\.heroTop \{[^}]*position: sticky;[^}]*top: var\(--stick\)/);
+    expect(css).toMatch(/\.listhead \{ top: calc\(var\(--stick\) \+ 52px\)/);
   });
 });

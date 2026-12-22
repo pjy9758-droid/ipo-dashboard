@@ -437,7 +437,11 @@
 .ddMenu[data-list] button[aria-pressed="true"]::after { content: ''; flex-shrink: 0; width: 10px; height: 5px; border-left: 2px solid var(--g800); border-bottom: 2px solid var(--g800); transform: rotate(-45deg) translateY(-2px); }
 .ddFoot { border-top: 1px solid var(--g100); margin: 4px 0 0; padding: 8px 10px 2px; font-size: 13px; color: var(--g500); }
 .wait { font-size: 13px; color: var(--g500); white-space: nowrap; }
-/* 맨 위 줄: 왼쪽 갱신 시각, 오른쪽 시장·유형 */
-.heroTop { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 8px; }
+/* 맨 위 줄: 왼쪽 갱신 시각, 오른쪽 시장·유형. PC에서는 내려도 메뉴 밑에 붙어 따라온다 */
+.heroTop { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; }
 .dropsTop { padding-bottom: 0; }
-@media (max-width: 640px) { .heroTop { flex-direction: column; align-items: flex-start; } .dropsTop .ddMenu { left: 0; right: auto; } }
+.heroTop + .hero { padding-top: 0; }
+@media (min-width: 961px) {
+  .heroTop { position: sticky; top: var(--stick); z-index: 4; height: 52px; box-sizing: border-box; margin-top: 24px; padding: 0; background: #fff; }
+  .listhead { top: calc(var(--stick) + 52px); }
+}

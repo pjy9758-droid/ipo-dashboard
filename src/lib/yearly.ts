@@ -26,6 +26,8 @@ export const plausibleFirstDay = (x: number) => x >= -0.4 && x <= 3;
 /** 2016년부터 올해까지 연도별 상장·수요예측·상장 후 성과·예비심사 통계. 최신 연도가 먼저 */
 /** 통계에 세는 상장 유형: 일반 상장과 스팩합병 상장 */
 export const COUNTED: IpoRecord['listingType'][] = ['general', 'spac_merger'];
+/** 화면에서 유형을 고를 때의 처음 값: 전체 (사용자 요청) */
+export const ALL_TYPES: IpoRecord['listingType'][] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
 
 export function yearlyStats(records: IpoRecord[], today: string, types: IpoRecord['listingType'][] = COUNTED): YearStats[] {
   const out: YearStats[] = [];
@@ -83,14 +85,14 @@ export function pricingByPeriod(records: IpoRecord[], today: string, unit: Perio
 }
 
 /** 한 해를 월-일(MM-DD)까지만 센 통계. 같은 시점 비교용 */
-export function yearAsOf(records: IpoRecord[], year: number, mmdd: string): YearStats | undefined {
-  return yearlyStats(records, `${year}-${mmdd}`)[0];
+export function yearAsOf(records: IpoRecord[], year: number, mmdd: string, types = COUNTED): YearStats | undefined {
+  return yearlyStats(records, `${year}-${mmdd}`, types)[0];
 }
 
 /** 월별 누적 상장 건수 (일반 상장과 스팩합병 상장). mmdd를 주면 그 달 뒤는 null */
-export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: string): (number | null)[] {
+export function cumulativeListings(records: IpoRecord[], year: number, mmdd?: string, types = COUNTED): (number | null)[] {
   const cut = mmdd ? `${year}-${mmdd}` : `${year}-12-31`;
-  const ds = records.filter(r => COUNTED.includes(r.listingType)).map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
+  const ds = records.filter(r => types.includes(r.listingType)).map(r => r.dates.listing).filter((d): d is string => !!d && d.startsWith(String(year)) && d <= cut);
   const lastMonth = Number(cut.slice(5, 7));
   return Array.from({ length: 12 }, (_, i) => (i + 1 > lastMonth ? null : ds.filter(d => Number(d.slice(5, 7)) <= i + 1).length));
 }

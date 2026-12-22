@@ -18,7 +18,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
-import { COUNTED } from '@/lib/yearly';
+import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
 import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
@@ -30,8 +30,8 @@ import x from './homeextras.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
-/** 처음 켜 둘 유형: 사이트 전체가 같다 (일반, 스팩합병) */
-const DEFAULT_TYPES: ListingType[] = COUNTED;
+/** 처음 켜 둘 유형: 사이트 전체가 같다 (전체) */
+const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
 const START = '2016-01-01';
 /** 기본 기간: 올해 1월 1일부터 */
 const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
@@ -87,7 +87,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const open = (f: Focus) => {
     setFocus(f);
     const el = listRef.current; if (!el) return;
-    const navBottom = Math.max(0, ...[...document.querySelectorAll('nav')].map(n => n.getBoundingClientRect().bottom).filter(b => b < window.innerHeight / 2));
+    const navBottom = Math.max(0, ...[...document.querySelectorAll('nav, [data-stick]')].map(n => n.getBoundingClientRect().bottom).filter(b => b < window.innerHeight / 2));
     const top = el.getBoundingClientRect().top + window.scrollY - navBottom - 16;
     if (typeof window.scrollTo === 'function') window.scrollTo({ top, behavior: 'smooth' });
   };
@@ -114,8 +114,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     <>
       <SiteNav current="home" />
       <div className={s.wrap}>
+        <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><FilterBar part="top" filter={filter} onChange={update} today={today} /></div>
         <section className={s.hero}>
-          <div className={s.heroTop}><LastUpdated meta={meta} /><FilterBar part="top" filter={filter} onChange={update} today={today} /></div>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
             const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
@@ -297,7 +297,7 @@ function expectedAmount(r: IpoRecord): string | undefined {
 
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
-  const v = valuationText(r.offer.valuation, r.offer.finalPrice);
+  const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
   if (!v) return <div className={`${s.col} ${s.valCol}`}><b>{DASH}</b><span> </span></div>;
   return <div className={`${s.col} ${s.valCol}`} data-testid="valuation" title={v.title}><b>{v.main}</b><span>{v.sub}</span></div>;
 }

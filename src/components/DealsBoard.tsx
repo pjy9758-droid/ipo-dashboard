@@ -157,7 +157,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
               <th className={s.r}>기관경쟁률</th><th className={s.r}>일반경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {
-              const v = valuationText(r.offer.valuation, r.offer.finalPrice);
+              const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
               const first = returnOf(r, r.prices.firstDayClose), cur = returnOf(r, r.prices.latest);
               const tr = trackLabel(r);
               return (

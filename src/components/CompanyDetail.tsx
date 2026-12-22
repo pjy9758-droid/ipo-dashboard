@@ -58,7 +58,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')];
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
-  const val = valuationText(r.offer.valuation, r.offer.finalPrice);
+  const val = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
   // 신주·구주 비율은 신고서 때 주식수와 확정된 주식수가 같을 때만 보인다
   const split = r.offer.shares && r.offer.secondaryShares != null && offeredShares(r) === r.offer.shares ? (() => {
     const total = r.offer.shares!, old = r.offer.secondaryShares!, neu = total - old;

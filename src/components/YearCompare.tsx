@@ -1,7 +1,7 @@
 'use client';
 import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
-import { yearAsOf, cumulativeListings, type YearStats } from '@/lib/yearly';
+import { ALL_TYPES, yearAsOf, cumulativeListings, type YearStats } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
 import s from './stats.module.css';
 
@@ -57,8 +57,8 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
   const mmdd = today.slice(5, 10);
   const md = `${Number(today.slice(5, 7))}.${Number(today.slice(8, 10))}`;
   const until = `${md}까지`;
-  const ya = same ? yearAsOf(records, a, mmdd) : years.find(y => y.year === a);
-  const yb = same ? yearAsOf(records, b, mmdd) : years.find(y => y.year === b);
+  const ya = same ? yearAsOf(records, a, mmdd, ALL_TYPES) : years.find(y => y.year === a);
+  const yb = same ? yearAsOf(records, b, mmdd, ALL_TYPES) : years.find(y => y.year === b);
   const pick = (label: string, v: number, set: (n: number) => void) => (
     <select aria-label={label} className={s.sel} value={v} onChange={e => set(Number(e.target.value))}>
       {years.map(y => <option key={y.year} value={y.year}>{y.year}년{y.year === thisYear ? ` (${until})` : ''}</option>)}
@@ -92,13 +92,13 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
 
 /** 두 해의 월별 누적 상장 건수 선 그래프. 올해 선은 오늘에서 멈춘다 */
 function Cumulative({ records, a, b, thisYear, mmdd, md }: { records: IpoRecord[]; a: number; b: number; thisYear: number; mmdd: string; md: string }) {
-  const line = (y: number) => cumulativeListings(records, y, y === thisYear ? mmdd : undefined);
+  const line = (y: number) => cumulativeListings(records, y, y === thisYear ? mmdd : undefined, ALL_TYPES);
   const la = line(a), lb = line(b);
   const max = Math.max(1, ...[...la, ...lb].map(v => v ?? 0));
   const W = 1200, H = 200, X = (i: number) => 20 + (i * (W - 40)) / 11, Y = (v: number) => H - 24 - (v / max) * (H - 44);
   const path = (vs: (number | null)[]) => vs.map((v, i) => (v == null ? '' : `${i && vs[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).join('');
   const last = (vs: (number | null)[]) => [...vs].reverse().find(v => v != null) ?? 0;
-  const sameA = yearAsOf(records, a, mmdd)?.listed ?? 0;
+  const sameA = yearAsOf(records, a, mmdd, ALL_TYPES)?.listed ?? 0;
   return (
     <div className={s.cum} data-testid="cumulative">
       <div className={s.cumHead}>

@@ -7,7 +7,7 @@ import { StackBar } from './StackBar';
 import { bandMix } from '@/lib/pricing';
 import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListings, reviewRows, REVIEW_KIND_LABEL, type ReviewRow } from '@/lib/listings';
 import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
-import { COUNTED } from '@/lib/yearly';
+import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon } from '@/lib/format';
 import s from './listings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -23,7 +23,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const thisYear = Number(today.slice(0, 4));
   const [year, setYear] = useState<number | null>(thisYear);
   const [markets, setMarkets] = useState<Market[]>([]);
-  const [types, setTypes] = useState<ListingType[]>(COUNTED);
+  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
   const [broker, setBroker] = useState('');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
@@ -46,7 +46,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     for (const r of records) if (r.dates.listing) for (const b of leadBrokers(r)) n.set(b, (n.get(b) ?? 0) + 1);
     return sortBrokerNames(n.keys());   // 가나다순, 영문 이름(KB, NH 등)은 한글 다음
   }, [records]);
-  const isDefault = types.length === COUNTED.length && COUNTED.every(t => types.includes(t));
+  const isDefault = types.length === ALL_TYPES.length && ALL_TYPES.every(t => types.includes(t));
   const review = reviewRows(records, { year, markets, types, broker, q }, today);
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
@@ -98,7 +98,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
         </FilterGroup>
         <FilterGroup label="유형">
           {TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
-          {(markets.length > 0 || !isDefault || broker || q) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setTypes(COUNTED); setBroker(''); setQ(''); }}>필터 지우기</button>}
+          {(markets.length > 0 || !isDefault || broker || q) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setTypes(ALL_TYPES); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 

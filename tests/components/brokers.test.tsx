@@ -181,10 +181,9 @@ describe('심사 청구 순위의 상장 유형 고르기', () => {
   const rs = [t('일반사', 'general', '신규상장'), t('합병사', 'spac_merger', '스팩 소멸합병'), t('스팩사', 'spac', '신규상장'), t('리츠사', 'reit', '신규상장'), t('이전사', 'transfer', '이전상장'), t('재상장사', 'relisting', '재상장')];
   const on = () => within(screen.getByTestId('broker-types')).getAllByRole('button', { pressed: true }).map(b => b.textContent);
   const filed = () => screen.getByRole('button', { name: /^26년 청구 \d+건/ }).textContent;
-  it('starts on 일반 and 스팩합병, and each type can be added or taken out', () => {
+  it('starts with every type, and each can be taken out', () => {
     render(<BrokerBoard records={rs} today="2026-12-22" asOf="2026-12-22" />);
-    expect(on()).toEqual(['일반', '스팩합병']); expect(filed()).toBe('2');
-    for (const [n, k] of [['스팩', '3'], ['리츠', '4'], ['이전상장', '5'], ['재상장', '6']]) { fireEvent.click(screen.getByRole('button', { name: n })); expect(filed()).toBe(k); }
-    fireEvent.click(screen.getByRole('button', { name: '일반' })); expect(filed()).toBe('5');
+    expect(on()).toHaveLength(6); expect(filed()).toBe('6');
+    for (const [n, k] of [['재상장', '5'], ['이전상장', '4'], ['리츠', '3'], ['스팩', '2']]) { fireEvent.click(screen.getByRole('button', { name: n })); expect(filed()).toBe(k); }
   });
 });
