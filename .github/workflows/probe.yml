@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Probe SPAC merger filings
+      - name: Probe track sentences
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: mkdir -p out && python3 repo/.github/probe-spac.py
+        run: mkdir -p out && python3 repo/.github/probe-track.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
