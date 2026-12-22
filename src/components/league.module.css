@@ -60,6 +60,10 @@
   .listhead, .row { grid-template-columns: 22px minmax(0, 1fr) 92px 78px; gap: 6px; }
   .row > :first-child { white-space: nowrap; font-size: 13px; }
   .listhead > :nth-child(n+5), .row > :nth-child(n+5) { display: none; }
+  /* 인수수수료로 볼 때는 대표주관 건수 자리에 수수료를 놓는다 */
+  .list[data-key='fee'] .listhead > :nth-child(4), .list[data-key='fee'] .row > :nth-child(4) { display: none; }
+  .list[data-key='fee'] .listhead > :nth-child(6) { display: block; }
+  .list[data-key='fee'] .row > :nth-child(6) { display: flex; }
   .scroll { max-height: none; overflow: visible; }
   .listhead { top: var(--stick); }
   .row small { white-space: nowrap; font-size: 11.5px; }

@@ -11,7 +11,7 @@ const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 기술평가 등급 건너뜀'); process.exit(0); }
 const json = (p: string) => JSON.parse(readFileSync(p, 'utf-8'));
 const file = 'data/tech-grades.json', fill = loadCorpFill();
-const records = applyRiskTracks(withCorpFill(json('data/ipo.json') as IpoRecord[], fill), existsSync('data/risks.json') ? json('data/risks.json').byId ?? {} : {}).filter(r => r.listingType === 'general');
+const records = applyRiskTracks(withCorpFill(json('data/ipo.json') as IpoRecord[], fill), existsSync('data/risks.json') ? json('data/risks.json').byId ?? {} : {}, existsSync('data/track-basis.json') ? json('data/track-basis.json').byId : {}).filter(r => r.listingType === 'general');
 const first = firstFilings(json('data/raw.json').dart, fill);
 // 표나 연혁에만 적혀 있어 규칙으로 못 읽는 옛 신고서: 원문을 대조해 적은 값 (r은 접수번호)
 const checked: TechGrades = Object.fromEntries(Object.entries(json('collector/tech-grade-fill.json') as Record<string, TechGrade & { r: string }>).map(([id, x]) => [id, { g: x.g, ...(x.a && { a: x.a }), ...(x.o && { o: x.o }) }]));

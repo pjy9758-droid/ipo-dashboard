@@ -1,3 +1,4 @@
+import type { TrackBases } from './track-basis';
 import type { IpoRecord, ListingTrack } from './types';
 
 /** 증권신고서 투자위험요소 제목 (data/risks.json): b 사업위험, c 회사위험, e 기타위험 */
@@ -136,24 +137,27 @@ export function trackFromText(text: string): ListingTrack | undefined {
   return TEXT_TRACKS.find(([, re]) => re.test(text))?.[0];
 }
 
-/** 신고서 원문을 대조해 정한 트랙 (DART 고유번호). '기술성장기업'이라는 제목 아래 본문에서 성장성 추천·사업모델기업이라 밝혔거나, 특례가 아니라고 적은 회사 */
-const CHECKED: Record<string, ListingTrack> = Object.fromEntries([
-  ...'01070149 01327092 01058101 01227039 01114586 01274310 01405451 01201970 01258428 01261644 00405506 01437858 01441611 01406265 01722066'.split(' ').map(c => [c, 'growth']),   // 올리패스, 라닉스, 라파스, 파라택시스코리아, 셀레믹스, 이오플로우, 알체라, 셀레스트라, 프레스티지바이오로직스, 레인보우로보틱스, 삼영에스앤씨, 진시스템, 원티드랩, 와이랩, 빅웨이브로보틱스
-  ...'01237434 01116502 01051065 01082418 01585155 00426828'.split(' ').map(c => [c, 'bizmodel']),   // 플리토, 아티스트컴퍼니, 엔비티, SAMG엔터, 오픈놀, 케이웨더
-  ...'00114686 00231354 00554352'.split(' ').map(c => [c, 'general']),   // 동구바이오제약, 파워넷, 아이큐어
-]);
-
 /** 신고서 문구로 찾은 트랙을 위험요소 제목으로 바로잡는다.
  *  특례 제목이 있으면 그 트랙, 위험요소를 읽었는데 특례 제목이 없으면 일반, 못 읽었으면 '일반'은 짐작이라 지운다 */
-export function applyRiskTracks(records: IpoRecord[], risks: Record<string, RiskEntry>): IpoRecord[] {
+export function applyRiskTracks(records: IpoRecord[], risks: Record<string, RiskEntry>, basis: TrackBases = {}): IpoRecord[] {
   return records.map(r => {
     if (r.listingType !== 'general') return r;
-    const checked = r.corpCode ? CHECKED[r.corpCode] : undefined;
-    if (checked) return checked === r.track ? r : { ...r, track: checked };
+    const b = basis[r.id];   // 신고서가 스스로 밝힌 문장
+    if (b && 't' in b && (r.market !== 'KOSPI' || b.t === 'general')) return b.t === r.track ? r : { ...r, track: b.t };
     const h = risks[r.id];
     const read = h && !('none' in h);
     const fromRisk = read ? trackFromRisks(h) : undefined;
-    const track = fromRisk ?? (r.track && r.track !== 'general' ? r.track : read ? 'general' : undefined);
+    const track = fromRisk ?? (b ? 'general' : r.track && r.track !== 'general' ? r.track : read ? 'general' : undefined);
     return track === r.track ? r : { ...r, track };
   });
+}
+
+/** 상세페이지에 보여 줄 트랙 근거: 신고서 문장, 없으면 투자위험 제목. 보이는 트랙과 어긋나는 문장은 근거가 아니다 */
+export function trackReason(track: ListingTrack | undefined, basis: TrackBases[string] | undefined, risk: RiskEntry | undefined): { by: string; q: string } | undefined {
+  if (!track) return undefined;
+  if (basis && 't' in basis) return basis.t === track ? { by: '증권신고서', q: basis.q } : undefined;
+  if (track === 'general') return basis ? { by: '증권신고서', q: '특례 상장을 적용받는다는 문장 없음' } : undefined;
+  const re = RISK_TRACKS.find(([t]) => t === track)?.[1];
+  const title = re && risk && !('none' in risk) ? [...risk.e, ...risk.c, ...risk.b].find(x => re.test(x)) : undefined;
+  return title ? { by: '증권신고서 투자위험 제목', q: title } : undefined;
 }

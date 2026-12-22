@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
-import { similarDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER, type ThemeInfo } from '@/lib/pitch';
+import { similarDeals, nameAnchor, relatedDeals, dealSummary, modelStats, brokerCompare, EMPTY_DEAL_FILTER, type ThemeInfo } from '@/lib/pitch';
 import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
@@ -24,7 +24,7 @@ const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
-export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {} }: { grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
+export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {}, sectors = {} }: { sectors?: Record<string, string | undefined>; grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
   const [markets, setMarkets] = useState<Market[]>([]);
@@ -43,14 +43,20 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
   const byId = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const anchor = like ? peers[like] : undefined;
   // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)
-  const why = useMemo(() => new Map((anchor?.similar ?? []).map(x => [x.id, reasonWithoutName(x.reason, x.name)])), [anchor]);
+  const filter = useMemo(() => ({ ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }), [from, markets, minA, maxA, q, theme]);
+  // 회사명을 검색하면 그 회사만이 아니라 비슷한 딜을 찾는다
+  const named = useMemo(() => (anchor ? undefined : nameAnchor(records, q)), [anchor, records, q]);
+  const related = useMemo(() => (named ? relatedDeals(records, named, filter, today, themes, (peers[named.id]?.similar ?? []).map(x => ({ id: x.id, reason: reasonWithoutName(x.reason, x.name) })), sectors) : []), [named, records, filter, today, themes, peers, sectors]);
+  const why = useMemo(() => new Map(named ? related.map(x => [x.r.id, x.why] as const) : (anchor?.similar ?? []).map(x => [x.id, reasonWithoutName(x.reason, x.name)] as const)), [anchor, named, related]);
   const found = useMemo(() => anchor
     ? anchor.similar.flatMap(x => { const r = byId.get(x.id); return r ? [r] : []; })
-    : similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
-    [anchor, byId, records, from, markets, minA, maxA, q, theme, today, themes]);
+    : named ? related.map(x => x.r) : similarDeals(records, filter, today, themes),
+    [anchor, byId, named, related, records, filter, today, themes]);
   const rows = useMemo(() => (grade && !anchor ? found.filter(r => grades[r.id] && gradeGroup(grades[r.id]) === grade) : found), [found, grade, anchor, grades]);
   const byGrade = useMemo(() => gradeStats(found, grades), [found, grades]);   // 등급을 골라도 비교표는 그대로 둔다
   const anchorList = useMemo(() => Object.keys(peers).flatMap(id => { const r = byId.get(id); return r ? [r] : []; }).sort((a, b) => a.name.localeCompare(b.name, 'ko')), [peers, byId]);
+  // 찾는 회사 자신은 맨 위에 두되 통계에는 넣지 않는다
+  const shown = named?.dates.listing && named.dates.listing <= today ? [named, ...rows] : rows;
   const sum = dealSummary(rows);
   const models = modelStats(rows);
 
@@ -167,26 +173,31 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           </table>
         </section>)}
 
-      <h2 className={d.h2}>딜 목록 <small>최근 상장 순</small></h2>
+      <h2 className={d.h2}>딜 목록 {!anchor && !named && <small>최근 상장 순</small>}</h2>
+      {named && (
+        <div className={d.likeHead} data-testid="name-head">
+          <p><b>{named.name}</b>{gwaWa(named.name)} 비슷한 딜 {rows.length}곳. {rows.length > 0 ? '2016년 이후 상장에서 AI 추천, 같은 테마, 같은 업종(적으면 같은 분야까지) 순으로 찾았고 위 숫자에는 이 회사를 넣지 않았습니다.' : '같은 테마나 업종으로 상장한 회사를 찾지 못했습니다.'}</p>
+        </div>
+      )}
       {anchor && (
         <div className={d.likeHead} data-testid="like-head">
           <p><b>{byId.get(like)?.name}</b>{gwaWa(byId.get(like)?.name ?? '')} 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
           {anchor.peers.length > 0 && <p><span>신고서 비교회사</span> {anchor.peers.join(', ')}</p>}
         </div>
       )}
-      {rows.length === 0 ? <p className={s.empty}>조건에 맞는 딜 없음</p> : (
+      {shown.length === 0 ? <p className={s.empty}>조건에 맞는 딜 없음</p> : (
         <div className={s.scroll} data-testid="deals">
           <table className={`${s.table} ${d.dealT}`}>
             <thead><tr>
               <th>회사</th><th>상장일</th><th>사업·테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
               <th className={s.r}>기관경쟁률</th><th className={s.r}>일반경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
-            <tbody>{rows.map(r => {
+            <tbody>{shown.map(r => {
               const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
               const first = returnOf(r, r.prices.firstDayClose), cur = returnOf(r, r.prices.latest);
               const tr = trackLabel(r);
               return (
-                <tr key={r.id}>
+                <tr key={r.id} className={r.id === named?.id ? d.self : undefined}>
                   <td className={s.name}><Link href={`/company/${r.id}/`} {...(r.name.length > 8 ? { 'data-long': '' } : {})}><span data-testid="deal-name">{r.name}</span></Link>
                     <span className={d.meta} data-testid="deal-meta"><MarketTag market={r.market} />{leadBrokers(r).length > 0 && <span className={d.uw} data-testid="deal-uw">{leadBrokers(r).join('·')}</span>}</span>
                     {tr && <small className={d.tr}>{tr}</small>}{grades[r.id] && <small className={d.tr} data-testid="deal-grade">기술평가 {gradeText(grades[r.id])}</small>}</td>

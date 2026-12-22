@@ -232,3 +232,15 @@ describe('유사 딜: 기술평가 등급', () => {
   });
   it('has no grade table when no deal has a grade', () => { render(<DealsBoard records={rs} today={T} asOf={T} />); expect(screen.queryByTestId('grades')).toBeNull(); });
 });
+
+describe('회사명으로 검색하면 비슷한 회사들을 보여 준다', () => {
+  const all = [D('엠디에스코리아', '2026-12-10', { financials: { industry: '기타 식품 제조업' } }), D('옛식품', '2018-05-02', { financials: { industry: '기타 식품 제조업' } }), D('상관없음', '2026-01-02')];
+  it('lists the company first, then same theme or industry, and says how they were found', () => {
+    render(<DealsBoard records={all} today={T} asOf={T} />);
+    fireEvent.change(screen.getByLabelText('회사명·업종·제품 검색'), { target: { value: '엠디에스코리아' } });
+    expect(names()).toEqual(['엠디에스코리아', '옛식품']);
+    expect(screen.getByTestId('name-head').textContent).toContain('엠디에스코리아와 비슷한 딜 1곳');
+    expect(screen.getByTestId('deals').textContent).toContain('같은 업종 기타 식품 제조업');
+    expect(screen.getByTestId('sum-count').textContent).toContain('1건');   // 찾는 회사 자신은 통계에서 뺀다
+  });
+});

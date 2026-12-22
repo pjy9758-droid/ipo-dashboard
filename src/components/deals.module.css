@@ -89,3 +89,4 @@
 .gradeBtn[aria-pressed='true'] { color: var(--accent); text-decoration-color: currentColor; }
 @media (max-width: 600px) { .gradeT th:nth-child(4), .gradeT td:nth-child(4), .gradeT th:nth-child(7), .gradeT td:nth-child(7) { display: none; } }
 @media (min-width: 1200px) and (max-width: 1340px) { .dealT td.biz { min-width: 210px; } }   /* 1280 화면에서 대표주관 칸이 잘리지 않게 */
+.self td { background: var(--g50, #f7f8fa); }   /* 검색한 회사 자신: 비슷한 딜과 견주는 기준 줄 */

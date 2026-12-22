@@ -47,7 +47,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}
         </p>
       </header>
-      <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 대표 딜 평균·인수수수료·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
+      <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 인수수수료는 기준에서 고르면 나오고, 대표 딜 평균·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
 
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기">
@@ -76,7 +76,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
 
       {t.rows.length === 0 ? <p className={s.empty}>이 해에 인수 정보가 있는 상장 없음</p> : (
         <div className={s.scroll}>
-          <div className={s.list}>
+          <div className={s.list} data-key={key}>
             <div className={s.listhead}>
               <span /><span>증권사</span><span className={s.r}>인수금액</span><span className={s.r}>대표주관</span>
               <span className={s.r}>대표 딜 평균</span><span className={s.r}>인수수수료</span><span>최근 대표주관</span>

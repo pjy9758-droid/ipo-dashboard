@@ -1,3 +1,4 @@
+import type { TrackBases } from './track-basis';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
@@ -21,6 +22,7 @@ export const loadRecords = (): IpoRecord[] =>
     cleanRecords(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
+    loadTrackBases(),
   );
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
@@ -50,6 +52,11 @@ export const loadPolicyNews = (): NewsItem[] =>
 /** KRX 지수 종가 (지수 대비 성과). 아직 없으면 undefined */
 export function loadIndex(): import('./benchmark').IndexData | undefined {
   return existsSync(join(process.cwd(), 'data', 'index.json')) ? read('index.json') : undefined;
+}
+
+/** KIND 상장법인목록 (이름, 업종) */
+export function loadCorpList(): { name: string; industry?: string }[] {
+  return existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read('corp-list.json') : [];
 }
 
 /** 회사 id → 표준산업분류 코드 (섹터별 통계). 아직 없으면 빈 값 */
@@ -86,6 +93,11 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: s
 /** 회사 id → 신고서 추정 손익과 실제 실적 (data/estimates.json). 아직 없으면 빈 값 */
 export function loadEstimates(): EstimatesFile['byId'] {
   return existsSync(join(process.cwd(), 'data', 'estimates.json')) ? (read('estimates.json') as EstimatesFile).byId : {};
+}
+
+/** 회사 id → 신고서가 스스로 밝힌 트랙과 그 문장 (data/track-basis.json) */
+export function loadTrackBases(): TrackBases {
+  return existsSync(join(process.cwd(), 'data', 'track-basis.json')) ? (read('track-basis.json') as { byId: TrackBases }).byId : {};
 }
 
 /** 회사 id → 기술특례 전문평가 등급 (data/tech-grades.json). 읽지 못한 회사는 뺀다 */

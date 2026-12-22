@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { LeagueBoard } from '@/components/LeagueBoard';
@@ -77,5 +78,16 @@ describe('고른 기준의 칸 음영', () => {
     expect(cols()).toEqual(cols().map(() => [2]));
     fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' })); expect(cols()).toEqual(cols().map(() => [3]));
     fireEvent.click(screen.getByRole('button', { name: '인수수수료' })); expect(cols()).toEqual(cols().map(() => [5]));
+  });
+});
+
+describe('휴대폰에서 인수수수료를 고르면', () => {
+  it('the fee column takes the place of the lead-count column', () => {
+    const { container } = render(<LeagueBoard records={records} today={T} asOf={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '인수수수료' }));
+    expect(container.querySelector('[data-key="fee"]')).toBeTruthy();
+    const css = readFileSync('src/components/league.module.css', 'utf8'), phone = css.slice(css.indexOf('/* 휴대폰: 순위'));
+    expect(phone).toMatch(/\[data-key='fee'\] \.row > :nth-child\(4\)[^{]*\{ display: none; \}/);
+    expect(phone).toMatch(/\[data-key='fee'\] \.row > :nth-child\(6\)[^{]*\{ display: flex/);
   });
 });

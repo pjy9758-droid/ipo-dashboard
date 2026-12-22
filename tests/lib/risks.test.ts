@@ -110,6 +110,19 @@ describe('trackFromRisks (위험요소 제목으로 특례 상장 가리기)', (
   });
 });
 
+import type { TrackBases } from '@/lib/track-basis';
+import { trackReason } from '@/lib/risks';
+describe('trackReason: 상세페이지에 보여 줄 근거', () => {
+  const h = { b: [], c: [], e: ['기술성장기업 특례 적용에 따른 관리종목 지정 위험'] };
+  it('quotes the filing, else the risk title, else says no such sentence was found', () => {
+    expect(trackReason('tech', { t: 'tech', q: '당사는 기술성장특례를 적용받았습니다.' }, h)).toEqual({ by: '증권신고서', q: '당사는 기술성장특례를 적용받았습니다.' });
+    expect(trackReason('tech', { none: true }, h)).toEqual({ by: '증권신고서 투자위험 제목', q: '기술성장기업 특례 적용에 따른 관리종목 지정 위험' });
+    expect(trackReason('general', { none: true }, undefined)).toEqual({ by: '증권신고서', q: '특례 상장을 적용받는다는 문장 없음' });
+    expect(trackReason('tech', { t: 'growth', q: '다른 트랙 문장' }, undefined)).toBeUndefined();
+    expect(trackReason('general', undefined, undefined)).toBeUndefined();
+  });
+});
+
 describe('applyRiskTracks', () => {
   const R = { t: { b: [], c: [], e: ['기술성장기업 특례 적용에 따른 관리종목 지정 위험'] }, g: { b: [], c: [], e: ['유통물량 위험'] } };
   it('a 기술특례 risk title overrides a guessed 일반', () => {
@@ -121,11 +134,15 @@ describe('applyRiskTracks', () => {
     expect(g.track).toBe('general');
     expect(u.track).toBeUndefined();   // 위험요소를 못 읽은 회사의 '일반'은 짐작이라 지운다
   });
-  it('a track read by eye in the filing beats the risk titles', () => {
-    const t = (corpCode: string) => applyRiskTracks([rec({ id: 't', corpCode, track: 'tech' })], R)[0].track;
-    expect(t('01070149')).toBe('growth');     // 올리패스: 성장성 특례상장
-    expect(t('01237434')).toBe('bizmodel');   // 플리토: 사업모델기업
-    expect(t('00231354')).toBe('general');    // 파워넷: 기술성장기업에 해당하지 않음
+  it('a filing read in full with neither a sentence nor a risk title is 일반, whatever the first guess was', () => {
+    expect(applyRiskTracks([rec({ id: 'x', track: 'tech' }), rec({ id: 'y' })], {}, { x: { none: true }, y: { none: true } }).map(r => r.track)).toEqual(['general', 'general']);
+  });
+  it('코스닥 special tracks do not apply to a 코스피 listing', () => {
+    expect(applyRiskTracks([rec({ id: 'k', market: 'KOSPI', track: 'general' })], {}, { k: { t: 'tech', q: '당사는 코스닥시장 …' } })[0].track).toBe('general');
+  });
+  it('the sentence in which the filing names its own track beats the risk titles', () => {
+    const f = (b: TrackBases) => applyRiskTracks([rec({ id: 'g', track: 'tech' })], R, b)[0].track;
+    expect(f({ g: { t: 'growth', q: '당사는 …' } })).toBe('growth'); expect(f({ g: { none: true } })).toBe('general'); expect(f({})).toBe('tech');
   });
   it('keeps a special track found in the filing even without risk titles', () => {
     expect(applyRiskTracks([rec({ id: 'x', track: 'tech' })], R)[0].track).toBe('tech');

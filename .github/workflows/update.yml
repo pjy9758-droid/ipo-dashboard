@@ -63,6 +63,11 @@ jobs:
             echo "테마 일괄 다시 읽기 중: 건너뜀"; touch /tmp/themes-backfill-active; exit 0
           fi
           npm run themes
+      - name: Listing-track sentences from prospectuses (트랙 근거)
+        timeout-minutes: 15
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run tracks
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
         timeout-minutes: 15
         continue-on-error: true
