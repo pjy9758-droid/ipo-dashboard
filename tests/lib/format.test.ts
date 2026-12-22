@@ -126,3 +126,17 @@ describe('bizLine 회사 소개 문장 찾기 더', () => {
     expect(bizLine('카페24', '- (가) 회사의 현황 - (4) 신규사업 』을 참고하시기 바랍니다.', '쇼핑몰 플랫폼')).toBe('주요 제품: 쇼핑몰 플랫폼');
   });
 });
+
+import { josa } from '@/lib/format';
+describe('josa 이름 뒤 조사', () => {
+  it('picks the particle by the last syllable', () => {
+    expect(josa('다비오', '을/를')).toBe('다비오를');
+    expect(josa('씨아이에스케미칼', '을/를')).toBe('씨아이에스케미칼을');
+    expect(josa('다비오', '은/는')).toBe('다비오는');
+    expect(josa('제논', '은/는')).toBe('제논은');
+    expect(josa('제논', '이/가')).toBe('제논이');
+  });
+  it('writes both when the name does not end in Hangul', () => {
+    expect(josa('LS', '을/를')).toBe('LS을(를)');
+  });
+});

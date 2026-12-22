@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { MarketTag } from './MarketTag';
-import { trackLabel } from '@/lib/format';
+import { josa, trackLabel } from '@/lib/format';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
@@ -69,21 +69,20 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         <FilterGroup label="기준 회사" aria="기준 회사 고르기">
           <input aria-label="기준 회사" className={`${s.sel} ${k.q}`} list="risk-co" value={likeName} placeholder="회사 이름" onChange={e => pickAnchor(e.target.value)} />
           <datalist id="risk-co">
-            {[...withRisks].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => <option key={r.id} value={r.name} />)}
+            {[...withRisks].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(r => <option key={r.id} value={r.name} />)}
           </datalist>
         </FilterGroup>
         <FilterGroup label="테마·업종" aria="테마나 업종으로 찾기">
           <input aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder="예: 로봇, 2차전지, 의약품" onChange={e => { setQ(e.target.value); setShown(10); }} />
           <datalist id="risk-q">
-            {THEME_GROUPS.flatMap(g => g.themes.map(t => <option key={'t' + t.name} value={t.name} />))}
-            {industries.map(x => <option key={'i' + x} value={x} />)}
+            {[...new Set([...THEME_GROUPS.flatMap(g => g.themes.map(t => t.name)), ...industries])].sort((a, b) => a.localeCompare(b, 'ko')).map(x => <option key={x} value={x} />)}
           </datalist>
         </FilterGroup>
       </FilterBar>
       {anchor && anchorTerms.length > 0 && (
         <p className={k.terms}>{anchor.name}의 테마·업종으로 비교: {anchorTerms.map(t => <button key={t} type="button" aria-pressed={t === useTheme} onClick={() => { setQ(t); setShown(10); }}>{t}</button>)}</p>
       )}
-      {mismatch && <p className={k.warn} data-testid="risk-mismatch">{anchor!.name}은 {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
+      {mismatch && <p className={k.warn} data-testid="risk-mismatch">{josa(anchor!.name, '은/는')} {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
       {!started && (
         <section className={k.start} data-testid="risk-start">
           <div>
@@ -103,7 +102,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
 
       {anchor && (
         <section className={k.gap} data-testid="risk-gap">
-          <h2>{anchor.name} 신고서에 없는 흔한 위험 <small>{anchor.name}을 뺀 {useTheme ? `${useTheme} ` : ''}회사 {peerBench.companies}곳 중 30% 이상이 쓴 유형</small></h2>
+          <h2>{anchor.name} 신고서에 없는 흔한 위험 <small>{josa(anchor.name, '을/를')} 뺀 {useTheme ? `${useTheme} ` : ''}회사 {peerBench.companies}곳 중 30% 이상이 쓴 유형</small></h2>
           {gap.length === 0 ? <p className={k.none}>빠진 흔한 유형이 없습니다.</p> : (
             <ul>{gap.map(x => <li key={x.category}><b>{x.category}</b> <span>{pct(x.share)}가 씀 ({peerBench.companies}곳 중 {x.count}곳)</span>
               {x.examples.slice(0, 2).map(e => <em key={e.id}>예: {e.title} (<Link href={`/company/${e.id}/`}>{e.name}</Link>)</em>)}</li>)}</ul>
@@ -173,16 +172,19 @@ type Detail = { b: Item[]; c: Item[]; e: Item[] };
 /** 회사 하나의 위험 제목과 요약. 요약은 회사마다 따로 받는다 (없으면 제목만) */
 function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
   const [detail, setDetail] = useState<Detail | null | undefined>(undefined);
+  const [open, setOpen] = useState(false);   // 처음엔 회사 줄만
   useEffect(() => {
+    if (!open) return;
     let live = true;
     fetch(`${BASE}/risk-text/${r.id}.json`).then(x => (x.ok ? x.json() : null)).catch(() => null)
       .then((d: Detail | { none: true } | null) => { if (live) setDetail(d && !('none' in d) ? d : null); });
     return () => { live = false; };
-  }, [r.id]);
+  }, [r.id, open]);
   const h = 'none' in titles ? { b: [], c: [], e: [] } : titles;
   const groups = GROUPS.map(([key, label]) => ({ label, items: detail ? detail[key] : h[key].map(t => ({ t, s: '' })) })).filter(g => g.items.length);
   const [all, setAll] = useState(false);   // 요약 모두 펼치기
   const hasSum = groups.some(g => g.items.some(x => x.s));
+  const count = h.b.length + h.c.length + h.e.length;
   return (
     <article className={k.card} data-testid="risk-card">
       <header>
@@ -191,10 +193,11 @@ function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
         <MarketTag market={r.market} />
         {trackLabel(r) && <span>{trackLabel(r)}</span>}
         {r.financials?.industry && <span>{r.financials.industry}</span>}
-        {hasSum && <button type="button" className={k.openAll} onClick={() => setAll(!all)}>{all ? '요약 모두 접기' : '요약 모두 펼치기'}</button>}
+        <button type="button" className={k.fold} aria-expanded={open} onClick={() => setOpen(!open)}>위험 {count}개</button>
+        {open && hasSum && <button type="button" className={k.openAll} onClick={() => setAll(!all)}>{all ? '요약 모두 접기' : '요약 모두 펼치기'}</button>}
       </header>
-      {detail === null && <p className={k.noSum}>요약 없음: 신고서에서 제목 아래 요약 글을 찾지 못해 제목만 보입니다.</p>}
-      {groups.map(g => (
+      {open && detail === null && <p className={k.noSum}>요약 없음: 신고서에서 제목 아래 요약 글을 찾지 못해 제목만 보입니다.</p>}
+      {open && groups.map(g => (
         <div key={g.label} className={k.grp}>
           <h3>{g.label} <small>{g.items.length}개</small></h3>
           <ol key={String(all)}>{g.items.map(x => <li key={x.t}>{x.s ? <details open={all}><summary>{x.t}</summary><p>{x.s}</p></details> : <b>{x.t}</b>}</li>)}</ol>

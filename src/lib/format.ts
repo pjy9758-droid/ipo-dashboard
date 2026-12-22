@@ -162,3 +162,11 @@ export function bizLine(name: string, summary: string | undefined, mainProducts?
   }
   return mainProducts ? `주요 제품: ${mainProducts}` : '';
 }
+
+/** 이름에 받침에 맞는 조사를 붙인다 ('을/를', '은/는', '이/가'). 한글로 끝나지 않으면 '을(를)'처럼 둘 다 */
+export function josa(name: string, pair: '을/를' | '은/는' | '이/가' | '과/와'): string {
+  const [withB, without] = pair.split('/');
+  const c = name.trim().slice(-1).charCodeAt(0);
+  if (!(c >= 0xac00 && c <= 0xd7a3)) return `${name}${withB}(${without})`;
+  return name + ((c - 0xac00) % 28 ? withB : without);
+}

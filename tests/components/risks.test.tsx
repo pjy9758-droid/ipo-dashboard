@@ -149,6 +149,7 @@ describe('테마·업종으로 찾아 회사별 위험 요약 보기', () => {
     const list = screen.getByTestId('risk-companies');
     const cards = within(list).getAllByTestId('risk-card');
     expect(cards.map(c => within(c).getByRole('link').textContent)).toEqual(['나로봇', '가로봇']);   // 최근 상장 먼저
+    cards.forEach(c => fireEvent.click(within(c).getByRole('button', { name: /위험 \d+개/ })));
     await waitFor(() => expect(cards[1].textContent).toContain('가격 경쟁이 심해질 수 있습니다.'));
     expect(cards[1].textContent).toContain('핵심연구인력 유출 관련 위험');
     expect(cards[1].textContent).toContain('회사위험');
@@ -160,6 +161,7 @@ describe('테마·업종으로 찾아 회사별 위험 요약 보기', () => {
     render(<RisksBoard records={rs2} risks={risks} themes={themes} asOf="2026-12-21" />);
     fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
     const card = within(screen.getByTestId('risk-companies')).getAllByTestId('risk-card')[1];
+    fireEvent.click(within(card).getByRole('button', { name: /위험 \d+개/ }));
     await waitFor(() => expect(card.querySelectorAll('details').length).toBeGreaterThan(0));
     const ds = [...card.querySelectorAll('details')];
     expect(ds.every(d => !d.open)).toBe(true);                       // 처음엔 제목만
@@ -167,6 +169,27 @@ describe('테마·업종으로 찾아 회사별 위험 요약 보기', () => {
     fireEvent.click(within(card).getByRole('button', { name: '요약 모두 펼치기' }));
     expect([...card.querySelectorAll('details')].every(d => d.open)).toBe(true);
     expect(within(card).getByRole('button', { name: '요약 모두 접기' })).toBeTruthy();
+  });
+  it('cards start folded to the company line and open with a count button', () => {
+    render(<RisksBoard records={rs2} risks={risks} themes={themes} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
+    const card = within(screen.getByTestId('risk-companies')).getAllByTestId('risk-card')[1];
+    expect(card.textContent).not.toContain('사업위험');
+    const btn = within(card).getByRole('button', { name: /위험 \d+개/ });
+    expect(btn.getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(btn);
+    expect(card.textContent).toContain('사업위험');
+    expect(btn.getAttribute('aria-expanded')).toBe('true');
+  });
+  it('the theme and industry list is in 가나다 order', () => {
+    const { container } = render(<RisksBoard records={rs2} risks={risks} themes={themes} asOf="2026-12-21" />);
+    const vals = [...container.querySelectorAll('#risk-q option')].map(o => o.getAttribute('value')!);
+    expect(vals.length).toBeGreaterThan(2);
+    expect(vals).toEqual([...vals].sort((x, y) => x.localeCompare(y, 'ko')));
+  });
+  it('the base company list is in 가나다 order', () => {
+    const { container } = render(<RisksBoard records={rs2} risks={risks} themes={themes} asOf="2026-12-21" />);
+    expect([...container.querySelectorAll('#risk-co option')].map(o => o.getAttribute('value'))).toEqual(['가로봇', '나로봇', '다바이오']);
   });
   it('a sector (업종) word finds companies by their industry', () => {
     render(<RisksBoard records={rs2} risks={risks} themes={themes} asOf="2026-12-21" />);
