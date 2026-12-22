@@ -73,6 +73,11 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run grades
+      - name: SPAC mergers from DART (스팩합병 조건·일정)
+        timeout-minutes: 20
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
+        run: npm run mergers
       - name: DART filings for ten years, one file per company (공시 10년치)
         timeout-minutes: 60
         continue-on-error: true

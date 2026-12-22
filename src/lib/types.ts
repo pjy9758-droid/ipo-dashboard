@@ -1,3 +1,4 @@
+import type { Merger } from './spac-merger';
 export type Market = 'KOSPI' | 'KOSDAQ' | 'KONEX';
 /** 상장 트랙: 일반, 기술특례(기술평가·성장성 포함 아님), 성장성 추천, 이익미실현(테슬라), 사업모델 특례 */
 export type ListingTrack = 'general' | 'tech' | 'growth' | 'unprofitable' | 'bizmodel';
@@ -52,6 +53,8 @@ export interface IpoRecord {
   profile?: Profile;
   prices: { firstDayClose?: number; adjOfferPrice?: number; month1?: number; month3?: number; month6?: number; year1?: number; latest?: number; latestDate?: string; /** 상장 당일 장중 가격이면 그 시각 (HH:MM) */ liveAt?: string };
   links: { dart?: string; kind?: string };
+  /** 스팩합병 내용 (DART 합병 증권신고서) */
+  merger?: Merger;
   /** KIND 예비심사 원문 값: 상장주선인, 심사결과 문구, 상장유형 문구 */
   preReview?: { sponsors: string[]; result?: string; type?: string };
 }

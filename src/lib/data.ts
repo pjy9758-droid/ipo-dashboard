@@ -1,3 +1,5 @@
+import { applyMergers, type Merger } from './spac-merger';
+import { todayKst } from './dates';
 import { settleSimilar } from './similar-deals';
 import type { TrackBases } from './track-basis';
 import type { TechGrade, TechGrades } from './tech-grade';
@@ -18,13 +20,15 @@ import { applyLive, type LivePrices } from './live-prices';
 // 빌드 시에만 쓰인다 (정적 내보내기). 저장소의 data/ 폴더를 읽는다
 const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), 'data', f), 'utf-8')) as T;
 /** 상장 당일이면 장중 가격(data/live-prices.json)을 첫날 종가 자리에 얹는다 */
+/** 스팩합병 내용 (npm run mergers). 아직 없으면 빈 값 */
+const loadMergers = (): Merger[] => existsSync(join(process.cwd(), 'data', 'spac-mergers.json')) ? read<{ list: Merger[] }>('spac-mergers.json').list : [];
 export const loadRecords = (): IpoRecord[] =>
-  applyRiskTracks(
+  applyMergers(applyRiskTracks(
     cleanRecords(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),
-  );
+  ), loadMergers(), todayKst());
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

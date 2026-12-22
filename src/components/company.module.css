@@ -143,3 +143,4 @@
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 }
 .simTag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.keyfacts dd.spacName { font-size: 17px; line-height: 1.35; white-space: normal; word-break: keep-all; }

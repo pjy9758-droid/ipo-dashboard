@@ -1,0 +1,39 @@
+import type { Merger } from '../../src/lib/spac-merger';
+
+type Row = Record<string, string>;
+export type MgRs = { status: string; group?: { title: string; list: Row[] }[] };
+const clean = (s = '') => s.replace(/㈜|\(주\)|주식회사|\((?:[A-Za-z][^)]*)\)/g, '').replace(/\s+/g, '').trim();
+const isSpac = (s: string) => /기업인수목적|스팩/.test(s.replace(/\s/g, ''));
+const num = (s = '') => { const n = Number(s.replace(/[,\s원주]/g, '')); return Number.isFinite(n) && n > 0 ? n : undefined; };
+const day = (s = '') => { const m = s.match(/(\d{4})\s*[년.-]\s*(\d{1,2})\s*[월.-]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : undefined; };
+const near = (a: number, b: number) => Math.abs(a / b - 1) < 0.005;
+
+/** DART 합병 증권신고서 주요정보(mgRs)에서 스팩합병만 추린다. 신고서가 여럿이면 접수 순 */
+export function parseMergers(corpCode: string, j: MgRs): Merger[] {
+  const g = (t: string) => j.group?.find(x => x.title.startsWith(t))?.list ?? [];
+  const out: Merger[] = [];
+  for (const m of g('일반사항')) {
+    const mine = (x: Row) => x.rcept_no === m.rcept_no, sides = g('당사회사').filter(mine), issues = g('발행증권').filter(mine);
+    const spac = sides.find(x => isSpac(x.cmpnm)), co = sides.find(x => !isSpac(x.cmpnm));
+    if (!spac || !co) continue;
+    const keep = /소멸|피합병/.test(co.sen) || (/존속|합병회사|합병법인/.test(spac.sen) && !/소멸|피합병/.test(spac.sen)) ? 'spac' : 'co';
+    // 발행가액은 존속회사 1주의 값이다. 다른 쪽 값은 '가액' 문구에서, 없으면 비율로 셈한다
+    const text = (m.rt_vl ?? '').replace(/(\d)\s*[\r\n]+\s*(?=[\d,.])/g, '$1'), own = num(issues.map(x => x.slprc).find(x => num(x)));
+    const wons = [...text.matchAll(/([\d,]{3,})\s*원/g)].map(x => num(x[1])!).filter(Boolean), rates = [...text.matchAll(/\d+\.\d{3,}/g)].map(x => Number(x[0]));
+    const other = own && wons.find(w => w !== own && (!rates.length || rates.some(r => near(w / own, r) || near(own / w, r))));
+    const rate = own && other ? rates.find(r => near(other / own, r)) : rates[0];
+    const lost = other ?? (own && rate ? Math.round(own * rate) : undefined);
+    const coPrice = keep === 'spac' ? lost : own, spacPrice = keep === 'spac' ? own : lost;
+    const coShares = sides.filter(x => x.cmpnm === co.cmpnm).reduce((a, x) => a + (num(x.isstk_cnt) ?? 0), 0), newShares = issues.reduce((a, x) => a + (num(x.cnt) ?? 0), 0);
+    const set: Merger = { co: clean(co.cmpnm), spac: clean(spac.cmpnm), keep, corpCode, rcept: m.rcept_no, coPrice, spacPrice, ratio: rate,
+      value: coPrice && coShares ? coPrice * coShares : undefined, newShares: newShares || undefined,
+      board: day(m.bddd), meeting: day(m.ap_gmtsck), merged: day(m.mgdt_etc), auditor: m.exevl_int && m.exevl_int !== '-' ? m.exevl_int.replace(/\s+/g, ' ').trim() : undefined };
+    out.push(Object.fromEntries(Object.entries(set).filter(([, v]) => v !== undefined)) as unknown as Merger);
+  }
+  return out.sort((a, b) => a.rcept.localeCompare(b.rcept));
+}
+
+/** 회사합병 결정(cmpMgDecsn)에서 그 회사와의 합병 신주 상장(예정)일. 정정본이 최신 */
+export function listingDay(co: string, decisions: Row[]): string | undefined {
+  return decisions.filter(x => clean(x.mgptncmp_cmpnm) === co).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)).map(x => day(x.mgsc_nstklstprd)).find(Boolean);
+}

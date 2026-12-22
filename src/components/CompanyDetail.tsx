@@ -36,6 +36,24 @@ function PriceRow({ id, label, price, offer }: { id: string; label: string; pric
   );
 }
 
+/** 스팩합병: 공모 대신 합병으로 상장하므로 합병 조건을 보인다. 아는 값만 */
+function MergerBox({ r }: { r: IpoRecord }) {
+  const m = r.merger, gone = m ? m.keep === 'co' : /소멸/.test(r.preReview?.type ?? '');
+  const rows: [string, string | undefined][] = [
+    ['합병 방식', gone ? '스팩 소멸합병 (스팩이 사라지고 회사가 남음)' : '스팩 존속합병 (회사가 스팩에 합쳐지고 스팩이 남음)'],
+    ['합병 상대', m?.spac], ['회사 1주 가액', m?.coPrice ? fmtWon(m.coPrice) : undefined], ['스팩 1주 가액', m?.spacPrice ? fmtWon(m.spacPrice) : undefined],
+    ['합병비율', m?.ratio ? (gone ? `스팩 1주에 회사 ${m.ratio}주` : `회사 1주에 스팩 ${m.ratio}주`) : undefined],
+    ['합병 신주', m?.newShares ? shares(m.newShares) : undefined], ['외부평가', m?.auditor], ['이사회 결의', m?.board ? dot(m.board) : undefined],
+    ['상장주선인', r.offer.underwriters.join(', ') || undefined],
+  ];
+  return (
+    <section>
+      <h2>합병 조건</h2>
+      <dl className={s.dl} data-testid="merger">{rows.filter(([, v]) => v).map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+    </section>
+  );
+}
+
 const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
@@ -45,15 +63,19 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
+  const isMerger = r.listingType === 'spac_merger', m = r.merger;
   const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
     { stage: 'pre_review', label: '예비심사 청구', when: dot(r.dates.preReviewFiled), done: !!r.dates.preReviewFiled },
     { stage: 'approved', label: r.reviewOutcome === 'rejected' ? '심사 미승인' : r.reviewOutcome === 'withdrawn' ? '철회' : '심사 결과',
       when: dot(r.dates.reviewResult), done: !!r.reviewOutcome },
     { stage: 'filed', label: '증권신고서 제출', when: dot(r.dates.registrationFiled), done: !!r.dates.registrationFiled },
-    { stage: 'demand_forecast', label: '수요예측', when: range(r.dates.demandForecastStart, r.dates.demandForecastEnd),
+    ...(isMerger ? [
+      { stage: 'demand_forecast' as Stage, label: '주주총회', when: dot(m?.meeting), done: !!m?.meeting && m.meeting < today },
+      { stage: 'subscription' as Stage, label: '합병기일', when: dot(m?.merged), done: !!m?.merged && m.merged < today }] : [
+    { stage: 'demand_forecast' as Stage, label: '수요예측', when: range(r.dates.demandForecastStart, r.dates.demandForecastEnd),
       done: !!r.dates.demandForecastEnd && r.dates.demandForecastEnd < today },
-    { stage: 'subscription', label: '청약', when: range(r.dates.subscriptionStart, r.dates.subscriptionEnd),
-      done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
+    { stage: 'subscription' as Stage, label: '청약', when: range(r.dates.subscriptionStart, r.dates.subscriptionEnd),
+      done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today }]),
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
   const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], ...(grade ? [`기술평가 ${gradeText(grade)}`] : []), r.offer.underwriters.join(', ')];
@@ -78,7 +100,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </header>
 
         {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}
-        <section className={s.timeline}>
+        <section className={s.timeline} data-testid="timeline">
           {steps.map(x => (
             <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && ORDER.indexOf(x.stage) === ORDER.indexOf(st === 'listing_scheduled' ? 'listed' : st) ? s.cur : ''}`}>
               <span>{x.label}</span><b>{x.when}</b>
@@ -86,6 +108,13 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           ))}
         </section>
 
+        {isMerger ? m && <dl className={s.keyfacts} data-testid="keyfacts">
+          <div><dt>합병 상대</dt><dd className={s.spacName}>{m.spac}</dd></div>
+          <div><dt>합병 때 기업가치</dt><dd title="합병가액 × 회사 발행주식수">{m.value ? fmtKrwBig(m.value) : DASH}</dd></div>
+          <div><dt>합병가액</dt><dd>{fmtWon(m.coPrice)}</dd></div>
+          <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}</dd></div>
+          <div><dt>시가총액</dt><dd>{m.close && m.shares ? fmtKrwBig(m.close * m.shares) : DASH}</dd></div>
+        </dl> : <>
         <dl className={s.keyfacts} data-testid="keyfacts">
           <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : DASH}</dd></div>
           <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : DASH}</dd></div>
@@ -93,12 +122,13 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
           <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>
         </dl>
-        <BidMix r={r} />
+        <BidMix r={r} /></>}
 
         {brief && <AiBriefBox b={brief} />}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
 
         <div className={s.grid}>
+          {isMerger ? <MergerBox r={r} /> : <>
           <section>
             <h2>공모가 산정</h2>
             <dl className={s.dl} data-testid="offer">
@@ -153,6 +183,8 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
                 <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
             </dl>
           </section>
+
+          </>}
 
           <section>
             <h2>회사 정보</h2>

@@ -260,3 +260,20 @@ describe('상장 트랙 근거', () => {
     render(<CompanyDetail record={r} today="2026-12-22" />); expect(screen.queryByTestId('track-why')).toBeNull(); expect(screen.getByTestId('track-row').textContent).toBe('성장성 추천');
   });
 });
+
+describe('스팩합병 상세', () => {
+  const merger = { co: '휴럼', spac: '엔에이치기업인수목적16호', keep: 'spac' as const, corpCode: '1', rcept: '20210526000297', coPrice: 12300, spacPrice: 2000, ratio: 6.15, value: 54665812500, newShares: 27332536, board: '2021-01-27', meeting: '2021-06-10', merged: '2021-07-13', listing: '2021-07-27', auditor: '한미회계법인', filed: '2021-05-24' };
+  const r = { ...rec({ id: 'h', name: '휴럼', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2021-01-29', reviewResult: '2021-05-06', registrationFiled: '2021-05-24', listing: '2021-07-27' } }), merger };
+  it('shows the merger terms and schedule in place of the offering boxes that a SPAC merger does not have', () => {
+    render(<CompanyDetail record={r} today="2026-12-23" />);
+    const t = screen.getByTestId('merger').textContent!;
+    for (const x of ['엔에이치기업인수목적16호', '존속합병', '12,300원', '2,000원', '6.15주', '27,332,536주', '한미회계법인']) expect(t).toContain(x);
+    const steps = screen.getByTestId('timeline').textContent!; for (const x of ['주주총회', '2021.06.10', '합병기일', '2021.07.13', '2021.07.27']) expect(steps).toContain(x);
+    for (const x of ['수요예측', '청약', '확정공모가', '기관경쟁률', '첫날 수익률', '공모가 산정']) expect(document.querySelector('main')!.textContent).not.toContain(x);
+    expect(screen.getByTestId('keyfacts').textContent).toContain('547억');
+  });
+  it('without a merger filing only what is known is shown, not a row of dashes', () => {
+    render(<CompanyDetail record={{ ...r, merger: undefined, reviewOutcome: 'withdrawn', preReview: { sponsors: ['키움증권(주)'], type: '스팩 소멸합병' } }} today="2026-12-23" />);
+    expect(screen.queryByTestId('keyfacts')).toBeNull(); expect(screen.getByTestId('merger').textContent).toContain('소멸합병'); expect(screen.getByTestId('merger').textContent).not.toContain('—');
+  });
+});

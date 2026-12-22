@@ -1,0 +1,20 @@
+import { describe, it, expect } from 'vitest';
+import { applyMergers, type Merger } from '@/lib/spac-merger';
+import { rec } from '../helpers/record';
+const M = (o: Partial<Merger>): Merger => ({ co: '휴럼', spac: '엔에이치기업인수목적16호', keep: 'spac', corpCode: '01453670', stockCode: '353190', rcept: '20210526000297', listing: '2021-07-27', ...o });
+const R = (o = {}) => rec({ id: 'h', name: '휴럼', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2021-01-29', reviewResult: '2021-05-06' }, links: {}, ...o });
+describe('applyMergers', () => {
+  it('adds the merger, listing day, stock code and filing link', () => {
+    const [r] = applyMergers([R()], [M({ filed: '2021-05-24' })], '2026-12-23');
+    expect(r).toMatchObject({ corpCode: '01453670', stockCode: '353190', merger: { spac: '엔에이치기업인수목적16호' } });
+    expect(r.dates).toMatchObject({ listing: '2021-07-27', registrationFiled: '2021-05-24' }); expect(r.links.dart).toContain('20210526000297');
+  });
+  it('keeps a listing day already known, and gives none to a merger that was not approved', () => {
+    expect(applyMergers([R({ dates: { preReviewFiled: '2021-01-29', listing: '2021-07-28' } })], [M({})], '2026-12-23')[0].dates.listing).toBe('2021-07-28');
+    expect(applyMergers([R({ reviewOutcome: 'withdrawn' })], [M({})], '2026-12-23')[0].dates.listing).toBeUndefined();
+  });
+  it('uses the filing that followed this review, not an earlier or later attempt; other listing types are untouched', () => {
+    expect(applyMergers([R()], [M({ rcept: '20180101000001' }), M({ rcept: '20240101000001' })], '2026-12-23')[0].merger).toBeUndefined();
+    const g = R({ listingType: 'general' }); expect(applyMergers([g], [M({})], '2026-12-23')[0]).toBe(g);
+  });
+});
