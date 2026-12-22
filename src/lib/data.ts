@@ -1,6 +1,7 @@
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
+import { withLinks } from './news-links';
 import { isRegulationNews, onePerTopic } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
@@ -25,11 +26,14 @@ export const loadMeta = (): Meta => read<Meta>('meta.json');
 export const loadHoldings = (): Holding[] =>
   existsSync(join(process.cwd(), 'data', 'holdings.json')) ? cleanHoldings(read<Holding[]>('holdings.json')) : [];
 
+/** 구글 뉴스 중간 주소 → 언론사 주소 (npm run news:links). 아직 없으면 빈 값 */
+let linkCache: Record<string, string> | undefined;
+const newsLinks = (): Record<string, string> => linkCache ??= existsSync(join(process.cwd(), 'data', 'news-links.json')) ? read<Record<string, string>>('news-links.json') : {};
 export const loadNews = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'news.json')) ? read<NewsItem[]>('news.json') : [];
+  existsSync(join(process.cwd(), 'data', 'news.json')) ? withLinks(read<NewsItem[]>('news.json'), newsLinks()) : [];
 /** 회사별 최근 기사 (레코드 id → 기사). 첫 수집 전에는 파일이 없다 */
 export const loadCompanyNews = (): Record<string, NewsItem[]> =>
-  existsSync(join(process.cwd(), 'data', 'company-news.json')) ? read<Record<string, NewsItem[]>>('company-news.json') : {};
+  existsSync(join(process.cwd(), 'data', 'company-news.json')) ? Object.fromEntries(Object.entries(read<Record<string, NewsItem[]>>('company-news.json')).map(([id, xs]) => [id, withLinks(xs, newsLinks())])) : {};
 /** 회사별 최근 DART 공시 (레코드 id → 공시). 첫 수집 전에는 파일이 없다 */
 export const loadDisclosures = (): Record<string, Disclosure[]> =>
   existsSync(join(process.cwd(), 'data', 'disclosures.json')) ? read<Record<string, Disclosure[]>>('disclosures.json') : {};
@@ -38,9 +42,9 @@ export const loadPress = (): PressRelease[] =>
   existsSync(join(process.cwd(), 'data', 'press.json')) ? read<PressRelease[]>('press.json') : [];
 /** 금융당국·거래소 소식 전체 (정책·규제 기사가 없을 때 홈에 대신 보여 준다) */
 export const loadPolicyFeed = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json') : [];
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? withLinks(read<NewsItem[]>('policy-news.json'), newsLinks()) : [];
 export const loadPolicyNews = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? onePerTopic(read<NewsItem[]>('policy-news.json').filter(x => isRegulationNews(x.title))) : [];
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? onePerTopic(withLinks(read<NewsItem[]>('policy-news.json'), newsLinks()).filter(x => isRegulationNews(x.title))) : [];
 
 /** KRX 지수 종가 (지수 대비 성과). 아직 없으면 undefined */
 export function loadIndex(): import('./benchmark').IndexData | undefined {

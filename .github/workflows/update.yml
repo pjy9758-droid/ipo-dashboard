@@ -48,6 +48,10 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run nowfin
+      - name: Publisher links for news (뉴스 링크)
+        timeout-minutes: 5
+        continue-on-error: true
+        run: npm run news:links
       - name: Business sections for themes (테마)
         timeout-minutes: 90
         continue-on-error: true
