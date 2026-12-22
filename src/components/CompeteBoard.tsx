@@ -25,8 +25,10 @@ const eok = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
 const days = (x: number | null) => (x == null ? DASH : `${Math.round(x)}일`);
 
 /** 주관사 경쟁력: 업종 전문성 · 공모 규모별 점유율 · 예비심사 승인율 · 청구부터 상장까지 걸린 기간 */
-export function CompeteBoard({ records, codes, themes = {}, today, asOf }: { records: IpoRecord[]; codes: Record<string, string>; themes?: Record<string, string[]>; today: string; asOf: string }) {
+export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: { records: IpoRecord[]; codes: Record<string, string>; themes?: Record<string, string[]>; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
+  // 상장 예정일만 잡힌 회사는 아직 상장 건수에 넣지 않는다
+  const records = useMemo(() => all.map(r => (r.dates.listing && r.dates.listing > today ? { ...r, dates: { ...r.dates, listing: undefined } } : r)), [all, today]);
   const [from, setFrom] = useState(thisYear - 2);
   const [to, setTo] = useState(thisYear);
   const [view, setView] = useState<View>('sector');

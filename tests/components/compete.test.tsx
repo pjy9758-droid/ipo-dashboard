@@ -239,3 +239,10 @@ describe('예비심사 승인율 표 모양', () => {
     expect(bar.getAttribute('aria-label')).toBe('승인 1, 미승인 0, 철회 1');
   });
 });
+
+describe('아직 상장하지 않은 회사', () => {
+  it('a company with a future listing day is not counted as listed', () => {
+    const one = (extra: ReturnType<typeof L>[]) => { render(<CompeteBoard records={[...rs, ...extra]} codes={{ a: '21210', b: '26110', c: '26110' }} today="2026-12-18" asOf="2026-12-18" />); fireEvent.click(screen.getByRole('button', { name: '섹터별' })); const t = screen.getByTestId('sector').textContent; cleanup(); return t; };
+    expect(one([L('c', 'NH투자증권', '2026-12-29')])).toBe(one([]));
+  });
+});
