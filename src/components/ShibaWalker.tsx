@@ -47,7 +47,7 @@ export function ShibaWalker() {
   const hop = (e: MouseEvent<HTMLDivElement>) => {
     if (jump) return;   // 뛰는 중에는 높이를 바꾸지 않는다
     const lane = e.currentTarget.parentElement!.parentElement!, dog = e.currentTarget.getBoundingClientRect(), box = lane.getBoundingClientRect();
-    const max = Math.max(MIN, lane.clientHeight - e.currentTarget.offsetHeight - 6);   // 6: 바닥 여백 2 + 머리 위 여백
+    const max = Math.max(MIN, Math.floor(lane.clientHeight - e.currentTarget.offsetHeight * 1.18 - 6));   // 머리 위에 뜬 왕관 자리와 여백까지 뺀다
     const u = Math.random(), h = Math.round(MIN + u * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
     const cm = Math.round((LOW + u * (HIGH - LOW)) * 10) / 10, me = ++turn.current;
     setJump({ h, t });

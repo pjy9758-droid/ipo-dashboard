@@ -62,7 +62,7 @@ describe('Shiba jumps to a random height, never above the notes box', () => {
   it('goes from a small hop up to the top edge of the box, higher jumps taking longer', () => {
     const lo = jumpAt(0), hi = jumpAt(0.9999);
     expect(lo.h).toBe(30);
-    expect(hi.h).toBeGreaterThan(220); expect(hi.h + 70 + 2).toBeLessThanOrEqual(300);   // 바닥 여백 2px + 키 70px + 높이가 박스를 넘지 않는다
+    expect(hi.h).toBeGreaterThan(200); expect(hi.h + 70 * 1.17 + 2).toBeLessThanOrEqual(300);   // 바닥 여백 2px + 키 70px + 머리 위에 뜬 왕관까지 박스를 넘지 않는다
     expect(hi.t).toBeGreaterThan(lo.t);
     expect(jumpAt(0.5).h).not.toBe(jumpAt(0.2).h);
   });
@@ -114,5 +114,12 @@ describe('오늘 1위면 왕관', () => {
     localStorage.setItem('shiba-crown', '2020-01-01'); server(2);
     const c = render(<ShibaWalker />).container; expect(crown(c)).toBeNull();
     hop(c); await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toContain('2위')); expect(crown(c)).toBeNull();
+  });
+  it('floats above the ears like a halo instead of sitting on the head', () => {
+    const css = readFileSync('src/components/shiba.module.css', 'utf-8');
+    const bob = css.match(/@keyframes bob \{(.*?)\} \}/s)![1];
+    const tops = [...bob.matchAll(/\* (-?[\d.]+)\)/g)].map(m => Number(m[1]) * 94), ears = [13, 8, 3, 9, 14, 8, 4, 8];
+    expect(tops.length).toBeGreaterThanOrEqual(8);
+    ears.forEach((e, i) => { const gap = e - (tops[i] + 14); expect(gap).toBeGreaterThanOrEqual(4); expect(gap).toBeLessThanOrEqual(12); });   // 94칸 그림에서 왕관 아래와 귀 끝 사이
   });
 });
