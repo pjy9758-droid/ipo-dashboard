@@ -1,27 +1,31 @@
-"""프로브: 신고서에서 트랙(기술특례 등)을 가리키는 문장만 잘라 저장한다. 인자: 이름:접수번호 ..."""
-import io, os, re, sys, urllib.request, zipfile
+# 프로브: 모든 일반 상장 회사 신고서에서 자기 트랙을 밝히는 문장을 저장한다
+import io, os, re, json, time, urllib.request, zipfile, html
+from concurrent.futures import ThreadPoolExecutor
 K = os.environ['K']; API = 'https://opendart.fss.or.kr/api'
-def doc(no):
-    b = urllib.request.urlopen(f'{API}/document.xml?crtfc_key={K}&rcept_no={no}', timeout=90).read()
-    try:
-        z = zipfile.ZipFile(io.BytesIO(b)); n = [f for f in z.namelist() if f.startswith(no)] or z.namelist()
-        raw = z.read(n[0])
-        for enc in ('utf-8', 'euc-kr', 'cp949'):
-            try: return raw.decode(enc)
-            except UnicodeDecodeError: pass
-    except zipfile.BadZipFile: return None
-os.makedirs('out/track', exist_ok=True)
-for arg in sys.argv[1:]:
-    name, no = arg.split(':')
-    t = doc(no) or ''
-    open(f'out/track/{name}.xml', 'w').write(t)
-    txt = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t))
-    seen = set(); out = [f'{name} {no} len={len(txt)}']
-    for m in re.finditer(r'기술\s*성장|기술\s*특례|기술\s*평가|기술성\s*평가|전문\s*평가기관|특례\s*상장|상장\s*특례|성장성|이익\s*미실현|제\s*2[0-9]\s*조의?\s*\d*', txt):
-        s = txt[max(0, m.start() - 120): m.end() + 160]
-        k = s[100:200]
-        if k in seen: continue
-        seen.add(k); out.append('  ' + s)
-        if len(out) > 40: break
-    open(f'out/track/{name}.txt', 'w').write('\n'.join(out) + '\n')
-    print(out[0], len(out) - 1)
+W = re.compile(r'기술\s?성장|기술\s?특례|특례\s?상장|성장성\s?(특례|추천)|추천한|사업\s?모델|이익\s?미실현|혁신\s?기술\s?기업|기술\s?평가\s?특례')
+SELF = re.compile(r'당사|동사')
+def text(no):
+    z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(f'{API}/document.xml?crtfc_key={K}&rcept_no={no}', timeout=90).read()))
+    raw = z.read(next((f for f in z.namelist() if f.startswith(no)), z.namelist()[0]))
+    for enc in ('utf-8', 'euc-kr', 'cp949'):
+        try: t = raw.decode(enc); break
+        except UnicodeDecodeError: pass
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)).replace('&cr;', ' '))
+def one(a):
+    i, name, no = a; t = None
+    for k in range(3):
+        try: t = text(no); break
+        except Exception as e: err = type(e).__name__; time.sleep(5 * (k + 1))
+    if t is None: return i, {'name': name, 'no': no, 'err': err}
+    out = {}
+    for x in re.split(r'(?<=다)\s?\.\s?|(?<=음)\s?\.\s', t):   # 문장
+        m = W.search(x)
+        if not m: continue
+        x = x[max(0, m.start() - 220):m.end() + 260].strip()
+        if SELF.search(x): out[x] = out.get(x, 0) + 1
+    out = sorted(out.items(), key=lambda a: -a[1])[:60]
+    return i, {'name': name, 'no': no, 'n': len(t), 'hits': out}
+os.makedirs('out', exist_ok=True)
+with ThreadPoolExecutor(5) as ex: r = dict(ex.map(one, json.load(open('repo/.github/probe-track.json'))))
+json.dump(r, open('out/track.json', 'w'), ensure_ascii=False)
+print(len(r), '곳', sum(1 for v in r.values() if v.get('hits')), '실패', [v for v in r.values() if 'err' in v])

@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Nothing to probe right now (조사할 것이 생기면 이 자리에 단계를 넣는다)
-        run: mkdir -p out && echo none > out/none.txt
+      - name: Listing-track sentences of every company (트랙 근거 문장)
+        env: { K: '${{ secrets.DART_API_KEY }}' }
+        run: python3 repo/.github/probe-track.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
