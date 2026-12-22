@@ -2,6 +2,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
+import { VisitPing } from '@/components/VisitPing';
 import { loadMeta, loadVisitCount } from '@/lib/data';
 
 const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
@@ -28,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <body>
-        {children}<SiteFooter updatedAt={loadMeta().updatedAt} visits={loadVisitCount()} />
+        {children}<SiteFooter updatedAt={loadMeta().updatedAt} visits={loadVisitCount()} /><VisitPing />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>
     </html>

@@ -6,7 +6,7 @@ import { loadRecords, loadThemes, loadIndustry, loadDisclosureIndex } from '../s
 import { todayKst } from '../src/lib/dates';
 import { adminStats } from '../src/lib/admin-stats';
 import { encryptJson } from '../src/lib/admin-crypto';
-import { parseVisitors, visitorsQuery, mergeDaily, visitCounts, type Visitors } from './sources/visitors';
+import { parseVisitors, visitorsQuery, mergeDaily, exactDays, withCounted, type Counted, visitCounts, type Visitors } from './sources/visitors';
 import { decryptJson, type AdminPack } from '../src/lib/admin-crypto';
 import { addDays } from '../src/lib/dates';
 
@@ -39,7 +39,7 @@ if (token && account) {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ query: visitorsQuery(account, host, addDays(today, -29), today) }),
     });
-    const v = parseVisitors(await res.json());
+    let v = parseVisitors(await res.json());
     // 일별 기록은 하루씩 쌓아 둔다 (data/visitors.enc.json, 같은 비밀번호로 잠금). 못 열면 새로 시작
     const HIST = 'data/visitors.enc.json';
     let old: Visitors['daily'] = [];
@@ -47,11 +47,22 @@ if (token && account) {
       try { old = await decryptJson<Visitors['daily']>(JSON.parse(readFileSync(HIST, 'utf-8')) as AdminPack, PW); }
       catch { console.error('admin: visitor history could not be opened (password changed?) — starting over'); }
     }
-    v.daily = mergeDaily(old, v.daily);
+    // Cloudflare 숫자는 일부만 뽑아 불린 추정치(10단위)라, 우리 서버가 한 건씩 센 날은 그 값을 쓴다
+    let counted: Visitors['daily'] = [];
+    try {
+      const ep = JSON.parse(readFileSync('public/chat-endpoint.json', 'utf-8')) as { url?: string };
+      const r = await fetch(`${ep.url}/visits`, { headers: { 'x-stats-key': createHash('sha256').update(`${PW}:chat-stats`).digest('hex') } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const c = await r.json() as Counted;
+      counted = exactDays(c.daily);
+      v = withCounted(v, c, addDays(today, -29));
+      console.log(`admin: exact visit days ${counted.length}`);
+    } catch (e) { console.error(`admin: exact visits skipped: ${(e as Error).message}`); }
+    v.daily = mergeDaily(old, [...v.daily, ...counted]);
     writeFileSync(HIST, JSON.stringify(await encryptJson(v.daily, PW)));
     visitors = v;
-    // 바닥글 '관리' 옆 숫자 (오늘, 전체). 배포 산출물에만 쓰고 저장소에는 올리지 않는다. Cloudflare 날짜는 UTC 기준
-    writeFileSync('data/visit-count.json', JSON.stringify(visitCounts(v.daily, new Date().toISOString().slice(0, 10))));
+    // 바닥글 '관리' 옆 숫자 (오늘, 전체). 배포 산출물에만 쓰고 저장소에는 올리지 않는다.
+    writeFileSync('data/visit-count.json', JSON.stringify(visitCounts(v.daily, today)));
   } catch (e) { visitors = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: visitors failed: ${(e as Error).message}`); }
 }
 

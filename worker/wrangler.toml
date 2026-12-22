@@ -21,3 +21,12 @@ class_name = "ShibaJumps"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["ShibaJumps"]
+
+# 방문 계수기 (날짜별 조회·방문 수만)
+[[durable_objects.bindings]]
+name = "VISITS"
+class_name = "VisitCounter"
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["VisitCounter"]

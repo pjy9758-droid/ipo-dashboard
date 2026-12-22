@@ -11,7 +11,7 @@ import { FitLine } from './FitLine';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 interface Run { createdAt: string; event: string; status: string; conclusion: string; minutes?: number }
-interface Visitors { daily: { date: string; views: number; visits: number }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[] }
+interface Visitors { daily: { date: string; views: number; visits: number; exact?: true }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[]; since?: string }
 interface ChatUsage { month: string; questions: number; costUsd: number; avgUsd: number; refused: number; refusals: { day: string; kind: string; q: string }[] }
 interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string }; chat?: ChatUsage | { error: string } }
 const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투자 권유', offtopic: 'IPO 무관' };
@@ -96,6 +96,8 @@ export function AdminBoard() {
   const c = chat && 'month' in chat ? chat : undefined;
   const v = visitors && 'daily' in visitors ? visitors : undefined;
   const last30 = v?.daily.slice(-30) ?? [];
+  const lastEst = v?.daily.filter(d => !d.exact).at(-1)?.date;
+  const about = (n: number, d: { exact?: boolean }) => `${d.exact || !n ? '' : '약 '}${n.toLocaleString()}`;
   const maxDay = Math.max(1, ...last30.map(d => Math.max(d.views, d.visits)));
   const sum = (k: 'views' | 'visits') => last30.reduce((a, d) => a + d[k], 0);
   const all = (k: 'views' | 'visits') => v?.daily.reduce((a, d) => a + d[k], 0) ?? 0;
@@ -126,6 +128,7 @@ export function AdminBoard() {
             <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
             <div><b>{all('views').toLocaleString()}</b><span>{v.daily[0] ? `${md(v.daily[0].date)}부터 누적 조회` : '누적 조회'}</span></div>
           </div>
+          {lastEst && <p className={s.muted} data-testid="est-note">{md(lastEst)}까지는 10단위 추정치, 그 뒤는 한 건씩 센 값</p>}
           <p className={s.legend} data-testid="chart-legend"><i data-k="views" />조회 <i data-k="visits" />방문</p>
           <div className={s.days} aria-label="일별 조회">
             {last30.map(d => (
@@ -140,13 +143,14 @@ export function AdminBoard() {
           </div>
           <div className={s.dailyBox} data-testid="daily">
             <table className={s.table}><thead><tr><th>날짜</th><th>요일</th><th className={s.r}>조회</th><th className={s.r}>방문</th></tr></thead>
-              <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{d.views.toLocaleString()}</td><td className={s.r}>{d.visits.toLocaleString()}</td></tr>)}</tbody></table>
+              <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{about(d.views, d)}</td><td className={s.r}>{about(d.visits, d)}</td></tr>)}</tbody></table>
           </div>
+          <p className={s.muted}>{v.since ? `아래 두 표는 ${md(v.since)}부터 한 건씩 센 값` : '아래 두 표는 최근 30일, 10단위 추정치'}</p>
           <div className={s.two}>
             <table className={s.table} data-testid="admin-pages"><thead><tr><th>많이 본 페이지</th><th>메뉴</th><th className={s.r}>조회</th><th className={s.r}>비율</th></tr></thead>
-              <tbody>{pageRows(v.pages).slice(0, 10).map(p => <tr key={p.path}><td title={p.path}>{p.name}</td><td className={s.muted}>{p.group}</td><td className={s.r}>{p.views.toLocaleString()}</td><td className={s.r}>{Math.round(p.share * 100)}%</td></tr>)}</tbody></table>
-            <table className={s.table}><thead><tr><th>기기</th><th>조회</th></tr></thead>
-              <tbody>{v.devices.map(d => <tr key={d.type}><td>{DEVICE[d.type] ?? d.type}</td><td>{d.views.toLocaleString()}</td></tr>)}</tbody></table>
+              <tbody>{pageRows(v.pages).slice(0, 10).map(p => <tr key={p.path}><td title={p.path}>{p.name}</td><td className={s.muted}>{p.group}</td><td className={s.r}>{about(p.views, { exact: !!v.since })}</td><td className={s.r}>{Math.round(p.share * 100)}%</td></tr>)}</tbody></table>
+            <table className={s.table} data-testid="admin-devices"><thead><tr><th>기기</th><th className={s.r}>조회</th><th className={s.r}>비율</th></tr></thead>
+              <tbody>{v.devices.map(d => <tr key={d.type}><td>{DEVICE[d.type] ?? d.type}</td><td className={s.r}>{about(d.views, { exact: !!v.since })}</td><td className={s.r}>{Math.round(d.views / Math.max(1, v.devices.reduce((n, x) => n + x.views, 0)) * 100)}%</td></tr>)}</tbody></table>
           </div>
         </>}
       </section>

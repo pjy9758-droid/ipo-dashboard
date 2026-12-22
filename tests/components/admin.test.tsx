@@ -182,3 +182,16 @@ describe('관리 화면의 오류 제보', () => {
     expect(calls.some(c => c.u === 'https://w.example/reports/read' && c.m === 'POST' && c.key === want)).toBe(true);
   });
 });
+
+describe('추정치 표시', () => {
+  it('says which days are Cloudflare estimates in tens, and marks them in the table', async () => {
+    const daily = [{ date: '2026-12-22', views: 530, visits: 50 }, { date: '2026-12-23', views: 413, visits: 37, exact: true }];
+    const pack = await encryptJson({ ...payload, visitors: { ...payload.visitors, daily } }, 'right');
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(pack), { status: 200 })));
+    render(<AdminBoard />); login('right');
+    await waitFor(() => expect(screen.getByTestId('daily')).toBeTruthy(), { timeout: 5000 });
+    expect(screen.getByTestId('est-note').textContent).toBe('12.22까지는 10단위 추정치, 그 뒤는 한 건씩 센 값');
+    const rows = within(screen.getByTestId('daily')).getAllByRole('row').slice(1).map(r => r.textContent);
+    expect(rows[0]).not.toContain('약'); expect(rows[1]).toContain('약 530');
+  }, 15000);
+});

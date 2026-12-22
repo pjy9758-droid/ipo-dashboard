@@ -3,10 +3,11 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
 import { addReport, listReports, markReportsRead, unreadReports, takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
 
+export { VisitCounter } from './visits';
 export { ShibaJumps } from './shiba';   // Durable Object 클래스는 진입 파일에서 내보내야 한다
 
 interface ShibaNs { idFromName(n: string): unknown; get(id: unknown): { fetch(r: Request): Promise<Response> } }
-interface Env { SHIBA?: ShibaNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
+interface Env { SHIBA?: ShibaNs; VISITS?: ShibaNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ROUNDS = 5;
@@ -66,6 +67,19 @@ export default {
       const b = await req.json().catch(() => ({})) as { text?: string; page?: string; contact?: string };
       const r = await addReport(env.CHAT_KV, b, req.headers.get('cf-connecting-ip') ?? 'unknown', new Date());
       return json(r, 'error' in r ? 400 : 200, h);
+    }
+    // 방문 수: 사이트에서 연 화면만 한 건씩 더하고, 날짜별 합계는 관리자 키로만 보여 준다
+    if (path === '/visit' && req.method === 'POST') {
+      if (!env.VISITS) return json({ error: 'off' }, 503, h);
+      if (!(env.ALLOW_ORIGIN ?? 'https://ipoipoipo.com').split(',').includes(req.headers.get('origin') ?? '')) return json({ error: 'forbidden' }, 403, h);
+      const text = await req.text();
+      if (text.length > 200) return json({ error: 'bad visit' }, 400, h);
+      const r = await env.VISITS.get(env.VISITS.idFromName('site')).fetch(new Request('https://visits/visit', { method: 'POST', body: text }));
+      return json(await r.json(), r.status, h);
+    }
+    if (path === '/visits' && req.method === 'GET') {
+      if (!admin) return json({ error: 'forbidden' }, 403, h);
+      return env.VISITS ? json(await (await env.VISITS.get(env.VISITS.idFromName('site')).fetch(new Request('https://visits/visits'))).json(), 200, h) : json({ daily: [], pages: [], devices: [] }, 200, h);
     }
     // 시바 점프: 뛴 높이를 보내면 오늘 순위를 돌려준다
     if (path === '/shiba' && req.method === 'POST') {

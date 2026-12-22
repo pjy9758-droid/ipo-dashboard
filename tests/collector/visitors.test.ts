@@ -25,7 +25,7 @@ describe('parseVisitors (Cloudflare Web Analytics)', () => {
   });
 });
 
-import { mergeDaily } from '../../collector/sources/visitors';
+import { mergeDaily, exactDays, withCounted } from '../../collector/sources/visitors';
 
 describe('mergeDaily (하루씩 쌓기)', () => {
   it('keeps old days, takes fresh numbers for days it has again, sorted by date', () => {
@@ -44,5 +44,25 @@ describe('visitCounts', () => {
     expect(visitCounts(d, '2026-12-18')).toEqual({ today: 5, total: 17 });
     expect(visitCounts(d, '2026-12-19')).toEqual({ today: 0, total: 17 });
     expect(visitCounts([], '2026-12-18')).toEqual({ today: 0, total: 0 });
+  });
+});
+
+describe('정확히 센 날과 추정한 날', () => {
+  it('an exact day replaces the estimate and is never overwritten by one; the first (partial) counted day stays an estimate', () => {
+    const est = [{ date: '2026-12-22', views: 530, visits: 50 }, { date: '2026-12-23', views: 400, visits: 40 }];
+    const got = mergeDaily([], [...est, ...exactDays([{ date: '2026-12-22', views: 7, visits: 3 }, { date: '2026-12-23', views: 413, visits: 37 }])]);
+    expect(got).toEqual([est[0], { date: '2026-12-23', views: 413, visits: 37, exact: true }]);
+    expect(mergeDaily(got, est)).toEqual(got);
+  });
+});
+
+describe('페이지·기기도 한 건씩 센 값으로', () => {
+  const est = { daily: [], pages: [{ path: '/', views: 300 }], devices: [{ type: 'desktop', views: 1000 }] };
+  const day = (date: string) => ({ date, views: 1, visits: 1 });
+  it('uses counted pages and devices from the first whole day, and keeps the estimate until then', () => {
+    const c = { daily: [day('2026-12-22'), day('2026-12-23'), day('2026-12-24')], devices: [{ date: '2026-12-23', name: 'mobile', views: 4 }],
+      pages: [{ date: '2026-12-22', name: '/', views: 99 }, { date: '2026-12-23', name: '/', views: 3 }, { date: '2026-12-24', name: '/', views: 2 }, { date: '2026-12-24', name: '/stats/', views: 7 }] };
+    expect(withCounted(est, c, '2026-11-25')).toEqual({ daily: [], since: '2026-12-23', pages: [{ path: '/stats/', views: 7 }, { path: '/', views: 5 }], devices: [{ type: 'mobile', views: 4 }] });
+    expect(withCounted(est, { ...c, daily: [day('2026-12-22')] }, '2026-11-25')).toBe(est);
   });
 });

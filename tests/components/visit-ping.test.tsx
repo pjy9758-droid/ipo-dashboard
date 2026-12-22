@@ -1,0 +1,23 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, cleanup, waitFor } from '@testing-library/react';
+let path = '/';
+vi.mock('next/navigation', () => ({ usePathname: () => path }));
+vi.mock('@/lib/chat-endpoint', () => ({ chatEndpoint: async () => 'https://w' }));
+import { VisitPing } from '@/components/VisitPing';
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear(); path = '/'; });
+
+describe('방문 알림', () => {
+  it('sends one count per page, marks only the first of the day, and sends nothing that identifies the visitor', async () => {
+    const f = vi.fn(async (_u: string, _o: RequestInit) => new Response('{}')); vi.stubGlobal('fetch', f);
+    const v = render(<VisitPing host="localhost" />); await waitFor(() => expect(f).toHaveBeenCalledTimes(1));
+    path = '/company/a-1/'; v.rerender(<VisitPing host="localhost" />); await waitFor(() => expect(f).toHaveBeenCalledTimes(2));
+    expect(f.mock.calls.map(c => [c[0], c[1].body])).toEqual([
+      ['https://w/visit', '{"first":true,"path":"/","device":"desktop"}'], ['https://w/visit', '{"first":false,"path":"/company/","device":"desktop"}']]);
+  });
+  it('does not count the admin page or other hosts', async () => {
+    const f = vi.fn(async () => new Response('{}')); vi.stubGlobal('fetch', f);
+    path = '/admin/'; render(<VisitPing host="localhost" />); path = '/'; render(<VisitPing />);
+    await new Promise(r => setTimeout(r, 30)); expect(f).not.toHaveBeenCalled();
+  });
+});

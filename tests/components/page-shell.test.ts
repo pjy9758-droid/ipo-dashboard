@@ -410,3 +410,9 @@ describe('작은 옛날 모니터(1024 폭)에서도 옆으로 밀리지 않게'
     expect(px.reduce((a, b) => a + b, 0) + Number(cols[2]) * 6).toBeLessThanOrEqual(928);
   });
 });
+
+describe('관리자: 나란한 두 표', () => {
+  it('the short device table keeps its own row height instead of stretching to the page table', () => {
+    expect(readFileSync('src/components/admin.module.css', 'utf-8')).toMatch(/\.two\s*\{[^}]*align-items:\s*start/);
+  });
+});
