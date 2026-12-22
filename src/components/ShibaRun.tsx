@@ -14,21 +14,22 @@ const PACE = 330;   // 출발점까지 걷는 빠르기 (적어도)
 
 const HIGH = 210, ROAD = 14;   // 그림의 높이와, 바닥에서 길까지
 /** 화면 폭에 맞춘 보기. 폰과 PC 모두 시바 앞으로 보이는 거리는 같고(480), 넓은 화면은 시바 뒤쪽(left)이 더 보인다. 시바는 바닥에서 걷던 크기 그대로 */
-export function view(width: number) { const k = Math.min(70.5 / DOG.w, width / FIELD.w) || 1; return { k, left: width / k - FIELD.w }; }
+export function view(width: number) { const k = Math.min(70.5 / DOG.w, width / FIELD.w) || 1; return { k, left: (width / k - FIELD.w) / 2 }; }
 
 function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, crowns: number[]) {
   const g = c.getContext('2d'); if (!g) return;
   const { k, left } = view(c.clientWidth), d = window.devicePixelRatio || 1, W = Math.round(c.clientWidth * d), H = Math.round(HIGH * k * d);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; c.style.height = `${HIGH * k}px`; }
-  g.setTransform(k * d, 0, 0, k * d, left * k * d, 0); g.clearRect(-left, 0, FIELD.w + left, HIGH);
+  g.setTransform(k * d, 0, 0, k * d, left * k * d, 0); g.clearRect(-left, 0, FIELD.w + left * 2, HIGH);
   const floor = HIGH - ROAD;
-  g.lineWidth = 1.5; g.strokeStyle = '#b0b8c1'; g.beginPath(); g.moveTo(-left, floor); g.lineTo(FIELD.w, floor); g.stroke();
+  g.lineWidth = 1.5; g.strokeStyle = '#b0b8c1'; g.beginPath(); g.moveTo(-left, floor); g.lineTo(FIELD.w + left, floor); g.stroke();
   g.strokeStyle = '#d1d6db'; g.setLineDash([6, 8]); g.lineDashOffset = r.things.length || r.time ? (r.time * r.speed) % 14 : 0;
-  g.beginPath(); g.moveTo(-left, floor + 7); g.lineTo(FIELD.w, floor + 7); g.stroke(); g.setLineDash([]);
+  g.beginPath(); g.moveTo(-left, floor + 7); g.lineTo(FIELD.w + left, floor + 7); g.stroke(); g.setLineDash([]);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 2.5;
   for (const t of r.things) {
     const cx = t.x + t.w / 2, cy = floor - t.y - t.h / 2, ok = t.kind === '승인', up = t.y > 0;
-    g.save(); g.translate(cx, cy); g.fillStyle = '#fff'; g.strokeStyle = ok ? RED : INK; g.beginPath();
+    g.save(); if (left > 1) g.globalAlpha = Math.max(0, Math.min(1, (FIELD.w - t.x) / 45));   // 넓은 화면에서는 길 한가운데서 나오므로 서서히 드러난다
+    g.translate(cx, cy); g.fillStyle = '#fff'; g.strokeStyle = ok ? RED : INK; g.beginPath();
     if (up) { g.rotate(-0.2); g.arc(0, 0, t.w / 2 - 1.5, 0, Math.PI * 2); } else g.roundRect(-t.w / 2 + 1.5, -t.h / 2 + 1.5, t.w - 3, t.h - 3, 5);
     g.fill(); g.stroke(); g.fillStyle = ok ? RED : INK; g.font = `800 ${up ? (t.kind.length > 2 ? 12.5 : 15) : 16}px 'Pretendard Variable', system-ui, sans-serif`; g.fillText(t.kind, 0, 1); g.restore();
   }

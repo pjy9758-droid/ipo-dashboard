@@ -3,11 +3,11 @@
 .all[data-run] { cursor: pointer; }
 /* 놀이 중 화면 전체를 덮는 투명한 판: 어디를 눌러도 점프 */
 .page { position: fixed; inset: 0; z-index: 60; touch-action: none; }
-.stage { position: absolute; inset: 0; z-index: 61; background: rgba(249, 250, 251, .93); outline: none; touch-action: none; }
+.stage { position: absolute; inset: 0; z-index: 61; background: rgba(249, 250, 251, .97); outline: none; touch-action: none; }
 .canvas { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: 210px; }
 .canvas[data-over] { opacity: .15; }
-/* 점수와 안내: 시바가 달리는 쪽(오른쪽 480칸)에만 */
-.view { position: absolute; right: 0; bottom: 0; width: min(546px, 100%); height: min(286px, 100%); display: flex; flex-direction: column; }
+/* 점수와 안내: 시바가 달리는 가운데 480칸에만 */
+.view { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; width: min(546px, 100%); height: min(286px, 100%); display: flex; flex-direction: column; }
 .head { display: flex; align-items: center; gap: 14px; padding: 6px 12px 0 20px; font-variant-numeric: tabular-nums; }
 .head b { font-size: 24px; font-weight: 800; white-space: nowrap; }
 .head span { margin-left: auto; font-size: 14px; color: var(--g600); white-space: nowrap; }

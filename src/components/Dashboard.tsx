@@ -144,8 +144,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           </div>
           <Trend rows={live} today={today} />
-          <HomeWatch rows={live} today={today} />
           <Facts rows={live} filter={filter} today={today} />
+          <HomeWatch rows={live} today={today} />
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
           </div>

@@ -799,11 +799,11 @@ describe('뉴스 순서와 정책 기사 대신 보여주기', () => {
 });
 
 describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
-  it('comes after the monthly chart and the watch boxes, outside the news row, with 12 numbers', () => {
+  it('comes after the monthly chart and before the watch boxes, outside the news row, with 12 numbers', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const trend = screen.getByTestId('trend'), facts = screen.getByTestId('facts');
-    expect(trend.nextElementSibling).toBe(screen.getByTestId('watch'));   // 월별 그래프, 세 칸, 시장 숫자 순
-    expect(screen.getByTestId('watch').nextElementSibling).toBe(facts);
+    expect(trend.nextElementSibling).toBe(facts);   // 월별 그래프, 시장 숫자, 세 칸 순
+    expect(facts.nextElementSibling).toBe(screen.getByTestId('watch'));
     expect(facts.querySelectorAll('[data-testid="fact"]').length).toBe(12);
     for (const t of ['예비심사 청구', '일반청약 경쟁률 중간값', '확약 비율 평균', '첫날 공모가 아래 마감']) expect(facts.textContent).toContain(t);
   });

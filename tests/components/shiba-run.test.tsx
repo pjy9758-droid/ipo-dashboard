@@ -57,9 +57,9 @@ describe('시바 장애물 넘기 화면', () => {
     fireEvent.pointerDown(screen.getByRole('button', { name: '닫기' })); expect(air()).toBeNull();
     fireEvent.pointerDown(screen.getByTestId('run-page')); expect(air()).toBe('1');
   });
-  it('shows the same distance ahead on every screen: the Shiba runs that far from the right edge', () => {
+  it('shows the same distance ahead on every screen, with the course in the middle of a wide one', () => {
     expect(view(390)).toMatchObject({ left: 0 }); expect(view(390).k * 480).toBeCloseTo(390);
-    const pc = view(1280); expect((pc.left + 480) * pc.k).toBeCloseTo(1280); expect(pc.k * 62).toBeCloseTo(70.5, 0);   // 시바 크기는 걷던 때와 같다
+    const pc = view(1280); expect((pc.left + 240) * pc.k).toBeCloseTo(640); expect(pc.k * 62).toBeCloseTo(70.5, 0);   // 시바 크기는 걷던 때와 같다
   });
   it('touch phones are told to tap, even those that report a mouse-like pointer', () => { expect(readFileSync('src/components/shibarun.module.css', 'utf-8')).toMatch(/@media \(hover: none\), \(pointer: coarse\)/); });
   it('closes with Escape', () => { const close = vi.fn(); render(<ShibaRun onClose={close} />); fireEvent.keyDown(window, { code: 'Escape' }); expect(close).toHaveBeenCalled(); });

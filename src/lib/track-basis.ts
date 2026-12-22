@@ -7,9 +7,12 @@ export type TrackBases = Record<string, TrackBasis | { none: true }>;
 const NOT = /(기술\s?성장\s?기업|특례\s?(상장\s?)?(기업|대상)?|이익\s?미실현\s?기업)\s?(에|에는|이|은)?\s?(해당(하지|되지)\s?않|아닙니다|아님|아닌\s?일반)|기술\s?성장\s?기업의\s?요건으로[^.]{0,20}상장을?\s?하지\s?않/;
 /** 할인율 표본으로 든 다른 회사들, 비교회사 설명, 상장요건 표 */
 const OTHERS = /(신규\s?)?상장(한|된)\s?[^.]{0,30}(기업|추천|미실현|특례)|일반\s?기업\s?및\s?(기술\s?성장|기술\s?특례)|(당사|동사)와\s?(동일|유사)한|통해\s?상장한|①|택일|해당\s?사항\s?없음/;
+/** 규정 문구: 성장성 추천과 사업모델 특례가 함께 쓴다. 이 말뿐이면 성장성 추천으로 보되, 사업모델이라 밝힌 문장이 있으면 그쪽이 맞다 */
+const LEGAL = /성장성을\s?평가하여\s?추천한/;
 const TRACKS: [ListingTrack, RegExp][] = [
-  ['growth', /성장성을\s?평가하여\s?추천한|성장성\s?['’"]?\s?(특례|추천)/],
+  ['growth', /성장성\s?['’"]?\s?(특례|추천)/],
   ['bizmodel', /사업\s?모델\s?(기업|특례|평가\s?특례|\s?등에\s?대한\s?평가)/],
+  ['growth', LEGAL],
   ['tech', /기술\s?성장\s?(기업|특례)|기술\s?특례|기술\s?(성\s?)?평가\s?특례|혁신\s?기술\s?기업/],
   ['unprofitable', /이익\s?미실현/],
 ];
@@ -53,6 +56,8 @@ export function trackBasis(text: string): TrackBasis | undefined {
   const s = Math.max(...pool.map(x => x.s)), top = pool.filter(x => x.s === s);
   // 같은 무게면 좁은 제도(성장성 추천, 사업모델)가 넓은 말(기술성장기업)보다 정확하다
   const order = ['growth', 'bizmodel', 'tech', 'unprofitable', 'general'], t = order.find(o => top.some(x => x.t === o)) as ListingTrack;
+  const sure = t === 'growth' && !top.some(x => x.t === 'growth' && TRACKS[0][1].test(x.q)) ? all.filter(x => x.t === 'bizmodel') : [];
+  if (sure.length) return { t: 'bizmodel', q: sure.sort((a, b) => b.s - a.s || a.q.length - b.q.length)[0].q };
   const best = top.filter(x => x.t === t).sort((a, b) => a.q.length - b.q.length)[0];
   return { t, q: best.q };
 }
