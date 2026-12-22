@@ -80,9 +80,12 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
     if (o.underwriters.length) r.offer.underwriters = o.underwriters;
   }
 
-  for (const d of input.dart) {
-    const r = findRecord(byName, d.name, d.registrationFiled);
-    if (!r) { unmatched.push({ source: 'dart', name: d.name, date: d.registrationFiled }); continue; }
+  const listed = new Map<string, string[]>();
+  for (const p of input.prices) { const k = normalizeName(p.name); listed.set(k, [...(listed.get(k) ?? []), p.listing]); }
+  for (const raw of input.dart) {
+    const r = findRecord(byName, raw.name, raw.registrationFiled);
+    if (!r) { unmatched.push({ source: 'dart', name: raw.name, date: raw.registrationFiled }); continue; }
+    const d = ownOffering(raw, listed.get(normalizeName(raw.name)) ?? []);
     r.corpCode = d.corpCode;
     r.offer.priceBandLow = d.priceBandLow ?? r.offer.priceBandLow;
     r.offer.priceBandHigh = d.priceBandHigh ?? r.offer.priceBandHigh;
@@ -97,6 +100,7 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
       if (d.demandForecastStart) Object.assign(r.dates, { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd });
       delete r.dates.listing;
     }
+    else if (d.subscriptionStart && !r.dates.subscriptionStart && !d.withdrawn) Object.assign(r.dates, { subscriptionStart: d.subscriptionStart, subscriptionEnd: d.subscriptionEnd });
     if (d.postponed && !d.withdrawn) r.postponed = d.postponed;
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;
@@ -135,6 +139,15 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
   return { records: kept, unmatched, moves };
 }
 
+/** DART 값이 상장 뒤 다른 공모(유상증자)의 것이면 그 값들을 뺀다: 청약일이 신고서 1년 뒤이거나 실제 상장일보다 늦다 */
+function ownOffering(d: MergeInput['dart'][number], listings: string[]): MergeInput['dart'][number] {
+  const s = d.subscriptionStart;
+  if (!s || (daysBetween(d.registrationFiled, s) <= 365 && !listings.some(l => l > d.registrationFiled && l < s))) return d;
+  const { shares: _1, faceValue: _2, paymentDate: _3, allotmentNoticeDate: _4, subscriptionStart: _5, subscriptionEnd: _6, syndicate: _7, secondaryShares: _8, ...rest } = d;
+  if (rest.priceBandHigh == null) delete rest.priceBandLow;
+  return { ...rest, underwriters: [] };
+}
+
 /** 심사 청구 뒤 상호를 바꿔 공모한 회사: 예비심사 기록(옛 이름)과 공모 기록(새 이름)이 DART 고유번호가 같으면 하나로 합친다.
  *  id는 예비심사 기록 것을 쓰고, 이름은 공모 때 이름, 옛 이름은 formerNames에. moves: 없어진 id → 남은 id */
 export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: Record<string, string> } {
@@ -151,7 +164,9 @@ export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: R
     }
     if (!best) continue;
     const k = best;
-    for (const [key, v] of Object.entries(n.dates)) if (v !== undefined) (k.dates as Record<string, unknown>)[key] = v;
+    // 실제 상장일(주가 목록)과 정정된 청약일(DART)은 이미 맞춰진 쪽에 있으므로 KIND 예정 일정으로 덮지 않는다
+    const keepDates = new Set([...(k.prices.firstDayClose !== undefined || k.prices.latest !== undefined ? ['listing'] : []), ...(k.dates.subscriptionStart ? ['subscriptionStart', 'subscriptionEnd'] : [])]);
+    for (const [key, v] of Object.entries(n.dates)) if (v !== undefined && !(keepDates.has(key) && (k.dates as Record<string, unknown>)[key])) (k.dates as Record<string, unknown>)[key] = v;
     const keepUw = k.offer.underwriters;
     k.offer = { ...k.offer, ...Object.fromEntries(Object.entries(n.offer).filter(([, v]) => v !== undefined)) };
     if (!n.offer.underwriters.length) k.offer.underwriters = keepUw;

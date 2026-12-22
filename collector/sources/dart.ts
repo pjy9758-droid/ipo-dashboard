@@ -35,12 +35,13 @@ const koDate = (s?: string) => {
 const koDates = (s?: string) =>
   [...(s ?? '').matchAll(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g)].map(m => `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`);
 
-/** DART estkRs(증권신고서 주요정보). 구간에 신고서가 여럿이면 가장 최근 접수분만 쓴다 */
-export function parseDartEstk(json: unknown): DartEstk {
+/** DART estkRs(증권신고서 주요정보). 구간에 신고서가 여럿이면 가장 최근 접수분만 쓴다. until 뒤에 접수된 것(상장 뒤 유상증자)은 버린다 */
+export function parseDartEstk(json: unknown, until?: string): DartEstk {
   const d = json as { status: string; group?: { title: string; list: Record<string, string>[] }[] };
   if (d.status === '013') return { underwriters: [] };
   if (d.status !== '000') throw new Error(`DART ${d.status}`);
-  const all = d.group?.flatMap(x => x.list.map(r => r.rcept_no)) ?? [];
+  const all = (d.group?.flatMap(x => x.list.map(r => r.rcept_no)) ?? []).filter(n => !until || n.slice(0, 8) <= until.replace(/-/g, ''));
+  if (!all.length) return { underwriters: [] };
   const latest = all.sort().at(-1);
   const g = (t: string) => (d.group?.find(x => x.title === t)?.list ?? []).filter(r => r.rcept_no === latest);
   const stock = g('증권의종류').find(x => x.stksen?.includes('보통'));
@@ -258,7 +259,7 @@ export function groupDartFilings(rows: DartListRow[],
     let g = current.get(r.corpCode);
     const inCycle = !!g?.initial && r.filed <= addDays(g.initial.filed, CYCLE_DAYS);
     if (/^(\[첨부(추가|정정)\])?증권신고서\((지분증권|증권예탁증권)\)$/.test(n)) {
-      if (g && inCycle && !g.withdrawn) continue;
+      if (g && inCycle && !g.withdrawn && !g.issuance) continue;   // 실적보고서까지 낸 뒤의 새 신고서는 다른 공모(유상증자)다
       g = { corpCode: r.corpCode, name: r.name, corpCls: r.corpCls, initial: r, withdrawn: false };
       current.set(r.corpCode, g); cycles.push(g);
     } else if (!g || !inCycle) continue;
@@ -282,6 +283,32 @@ export function groupDartFilings(rows: DartListRow[],
     const k = byCode ?? byName;
     if (k) out.push(byCode && normalizeName(byCode.name) !== normalizeName(g.name) ? { ...g, name: byCode.name } : g);
   }
+  return out;
+}
+
+/** 이 공모의 증권신고서 주요정보를 물을 마지막 날: 실적보고서를 낸 날, 없으면 최초 신고서 1년 뒤 (오늘을 넘지 않게) */
+export function estkUntil(g: DartCompanyFilings, today: string): string {
+  const end = g.issuance?.filed ?? addDays(g.initial!.filed, CYCLE_DAYS);
+  return end < today ? end : today;
+}
+
+const ESTK_KEYS = ['shares', 'underwriters', 'faceValue', 'paymentDate', 'allotmentNoticeDate', 'subscriptionStart', 'subscriptionEnd', 'syndicate', 'secondaryShares'] as const;
+/** 주요정보에서 온 값을 새로 받은 것으로 모두 바꾼다 (본문에서 읽은 값은 그대로) */
+export function refreshEstk(o: DartOffering, estk: DartEstk): DartOffering {
+  const rest = Object.fromEntries(Object.entries(o).filter(([k]) => !(ESTK_KEYS as readonly string[]).includes(k)));
+  const { priceAtFiling, ...e } = estk;
+  const out = { ...rest, ...e } as DartOffering;
+  if (o.priceBandHigh == null) { if (priceAtFiling === undefined) delete out.priceBandLow; else out.priceBandLow = priceAtFiling; }
+  return out;
+}
+
+const DOC_KEYS = ['track', 'valuation', 'allotment', 'depositRate', 'refundDate', 'statements', 'demandForecastStart', 'demandForecastEnd'] as const;
+/** 다시 읽었는데 전에 읽은 값이 안 나오면 전 값을 지킨다 (문서가 DART에서 사라졌거나 정정 본문에 그 표가 없을 때) */
+export function keepRead(prev: DartOffering | undefined, next: DartOffering): DartOffering {
+  if (!prev) return next;
+  const out = { ...next };
+  if (next.priceBandHigh == null && prev.priceBandHigh != null) { out.priceBandLow = prev.priceBandLow; out.priceBandHigh = prev.priceBandHigh; }
+  for (const k of DOC_KEYS) if (out[k] === undefined && prev[k] !== undefined) (out as Record<string, unknown>)[k] = prev[k];
   return out;
 }
 
@@ -314,6 +341,7 @@ const valGap = (v?: import('../../src/lib/types').Valuation) => !v || v.multiple
 
 const DART = 'https://opendart.fss.or.kr/api';
 /** 저장된 행의 상세 항목 버전. 올리면 다음 수집 때 한 번 다시 받는다 */
+const ESTK_V = 2;   // 2: 주요정보를 이 공모 기간 안에서만 받음 (상장 뒤 유상증자 신고서를 집던 것 고침)
 const DETAIL_V = 15;   // 15: 확약 표 뒤 줄 이름 없는 외국 기관 표, 14: 일정 연기(정정 전 일정·밴드), 13: 정정 문서는 정정표 다음 본문을 읽음 (정정 후 밴드·수요예측 일정), 12: 요약표 전 신고서(2021~2023)와 단위 없는 배수, 11: 배수·할인율 두 표 모양, 10: 공모가 산정 요약표, 6: 트랙 문구 보강 (기술성장기업에 해당), 7: 수요예측 신청가격 분포, 8: 2025년 트랙 문구 (비교표 무시), 9: 신청가격 분포 합계 칸 빈 문서
 const compact = (d: string) => d.replace(/-/g, '');
 
@@ -374,6 +402,11 @@ export async function fetchDartData(from: string, to: string, key: string,
   const results: DartDemandResult[] = [];
   let fixBudget = VAL_FIX_BUDGET, resBudget = RES_FIX_BUDGET;
   const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);
+  const fetchEstk = async (g: DartCompanyFilings) => {
+    const until = estkUntil(g, to);
+    return parseDartEstk(JSON.parse(await fetchText(
+      `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial!.filed)}&end_de=${compact(until)}`, { minIntervalMs: 300 })), until);
+  };
   for (const g of groups) {
     if (!g.initial) continue;
     const fin = finalTerms(g);
@@ -381,7 +414,7 @@ export async function fetchDartData(from: string, to: string, key: string,
     // 이미 받은 문서는 다시 받지 않는다 (같은 최초 신고서 + 같은 밴드 문서)
     const cached = prev.dart.find(o => o.rceptNo === g.initial!.rceptNo && o.bandRceptNo === bandRceptNo && !o.docMissing && o.v === DETAIL_V);
     if (cached) {
-      let o = cached;
+      let o = cached.estkV === ESTK_V ? cached : { ...refreshEstk(cached, await fetchEstk(g)), estkV: ESTK_V };
       // 예전에 빈칸으로 받은 밸류에이션: 밴드 문서를 지금 규칙으로 다시 읽고, 그래도 비면 처음 신고서로 채운다 (한 번만)
       if (o.valFix !== VAL_FIX && valGap(o.valuation) && fixBudget > 0) {
         fixBudget--;
@@ -409,8 +442,7 @@ export async function fetchDartData(from: string, to: string, key: string,
       }
       if (r) results.push(r);
     } else {
-      const estk = parseDartEstk(JSON.parse(await fetchText(
-        `${DART}/estkRs.json?crtfc_key=${key}&corp_code=${g.corpCode}&bgn_de=${compact(g.initial.filed)}&end_de=${compact(to)}`, { minIntervalMs: 300 })));
+      const estk = await fetchEstk(g);
       // 희망 공모가 밴드는 발행조건확정 문서(없으면 최초 신고서) 본문에서 읽는다
       // 2016~2020년 초 발행조건확정 문서는 DART에 파일이 없다(014). 그때는 같은 날 이후 낸 투자설명서를 읽는다
       const bandFiled = termsDocument(g)!.filed;
@@ -437,11 +469,11 @@ export async function fetchDartData(from: string, to: string, key: string,
         statements = full ? parseSummaryFinancials(full, { interim: true }) : undefined;
       }
       const { shares, underwriters, priceAtFiling, ...estkMore } = estk;
-      offerings.push({ corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed,
+      offerings.push(keepRead(prev.dart.find(o => o.rceptNo === g.initial!.rceptNo), { corpCode: g.corpCode, name: g.name, rceptNo: g.initial.rceptNo, registrationFiled: g.initial.filed, estkV: ESTK_V,
         priceBandLow: band.low ?? priceAtFiling, priceBandHigh: band.high, shares, underwriters, bandRceptNo, v: DETAIL_V,
         ...(demand.start ? { demandForecastStart: demand.start, demandForecastEnd: demand.end } : {}),
         ...(postponed ? { postponed } : {}), valFix: VAL_FIX,
-        ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
+        ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) }));
       if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc), resFix: RES_FIX });
     }
     if (g.issuance) {

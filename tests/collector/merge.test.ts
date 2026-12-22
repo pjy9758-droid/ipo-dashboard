@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mergeSources } from '../../collector/merge';
+import { mergeSources, joinRenamed } from '../../collector/merge';
 import type { KindPreReview, KindOffering, DartOffering, KindPriceResult, DartDemandResult } from '../../collector/sources/types';
 import type { ReviewOutcome } from '../../src/lib/types';
 
@@ -234,5 +234,29 @@ describe('상호를 바꾼 회사는 한 기록으로', () => {
     const { records, moves } = mergeSources(input, { [newId]: { corpCode: '09999999', rceptNo: '2' } });
     expect(records).toHaveLength(2);
     expect(moves).toEqual({});
+  });
+});
+
+describe('다른 공모(상장 뒤 유상증자)의 DART 값은 쓰지 않는다', () => {
+  const offering = { name: '가나다', market: 'KOSDAQ' as const, registrationFiled: '2018-04-26', subscriptionStart: '2018-05-29', subscriptionEnd: '2018-05-30', listing: '2018-06-08', underwriters: ['하나금융투자'] };
+  const dart = (subscriptionStart: string) => [{ corpCode: '1', name: '가나다', rceptNo: '20180426000347', registrationFiled: '2018-04-26', underwriters: ['한양증권'], priceBandLow: 6220, shares: 5600000, faceValue: 500, syndicate: [{ name: '한양증권', role: '대표' }], subscriptionStart, subscriptionEnd: subscriptionStart, paymentDate: '2022-09-16' }];
+  const none = { preReviews: [], results: [], prices: [] };
+  it('years later: KIND dates stay, and nothing from the other filing is shown', () => {
+    const [r] = mergeSources({ ...none, offerings: [offering], dart: dart('2022-09-05') }).records;
+    expect(r.dates).toMatchObject({ subscriptionStart: '2018-05-29', listing: '2018-06-08' }); expect(r.dates.payment).toBeUndefined();
+    expect(r.offer.syndicate).toBeUndefined(); expect(r.offer.priceBandLow).toBeUndefined(); expect(r.offer.underwriters).toEqual(['하나금융투자']); expect(r.corpCode).toBe('1');
+  });
+  it('within a year but after the real listing: same', () => {
+    const [r] = mergeSources({ ...none, offerings: [offering], prices: [{ name: '가나다', listing: '2018-06-08' }], dart: dart('2018-11-05') }).records;
+    expect(r.dates).toMatchObject({ subscriptionStart: '2018-05-29', listing: '2018-06-08' }); expect(r.offer.syndicate).toBeUndefined();
+  });
+  it('a renamed company keeps the real listing day and the corrected subscription days', () => {
+    const [r] = mergeSources({ preReviews: [{ name: '옛이름', market: 'KOSDAQ', preReviewFiled: '2024-06-26', reviewResult: '2024-11-13', outcome: 'approved', underwriters: [] } as never], results: [],
+      offerings: [{ ...offering, name: '새이름', registrationFiled: '2024-12-13', subscriptionStart: '2025-01-17', subscriptionEnd: '2025-01-20', listing: '2025-02-03' }],
+      dart: [{ corpCode: '1', name: '옛이름', rceptNo: '1', registrationFiled: '2024-12-13', underwriters: [], subscriptionStart: '2025-02-13', subscriptionEnd: '2025-02-14' }],
+      prices: [{ name: '옛이름', listing: '2025-02-24', firstDayClose: 34000 }] }, { 'x': { corpCode: '1' } } as never).records;
+    expect(r.name).toBe('옛이름');
+    const j = joinRenamed([{ ...r }, { ...r, id: 'n', name: '새이름', dates: { registrationFiled: '2024-12-13', subscriptionStart: '2025-01-17', listing: '2025-02-03' }, prices: {}, corpCode: '1' } as never]).kept[0];
+    expect(j.dates).toMatchObject({ subscriptionStart: '2025-02-13', listing: '2025-02-24', registrationFiled: '2024-12-13' });
   });
 });

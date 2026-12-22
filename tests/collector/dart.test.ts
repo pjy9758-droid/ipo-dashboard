@@ -318,3 +318,36 @@ describe('수요예측 표의 여러 모양', () => {
     expect(lock('(다) 의무보유확약 신청내역', '구분|신청수량(주)', '6개월 확약|100', '3개월 확약|100', '합계|200')).toBeUndefined();
   });
 });
+
+import { refreshEstk, keepRead, estkUntil } from '../../collector/sources/dart';
+describe('상장 뒤 유상증자 신고서를 공모 신고서로 잘못 읽지 않는다', () => {
+  const row = (rceptNo: string, reportName: string) => ({ corpCode: '1', name: '가나다', rceptNo, reportName, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}`, corpCls: 'K' });
+  it('a rights issue filed after the issuance report starts its own group, even within a year', () => {
+    const g = groupDartFilings([row('20221229000001', '증권신고서(지분증권)'), row('20230131000001', '[발행조건확정]증권신고서(지분증권)'), row('20230208000001', '증권발행실적보고서'),
+      row('20230512000001', '증권신고서(지분증권)'), row('20230615000001', '[발행조건확정]증권신고서(지분증권)'), row('20230623000001', '증권발행실적보고서')], [{ name: '가나다', registrationFiled: '2022-12-29' }]);
+    expect(g).toHaveLength(1);
+    expect([g[0].final?.rceptNo, g[0].issuance?.rceptNo]).toEqual(['20230131000001', '20230208000001']);
+    expect(estkUntil(g[0], '2026-12-22')).toBe('2023-02-08');
+  });
+  it('without an issuance report the window ends a year after the first filing, never past today', () => {
+    const [g] = groupDartFilings([row('20180426000347', '증권신고서(지분증권)')], [{ name: '가나다', registrationFiled: '2018-04-26' }]);
+    expect(estkUntil(g, '2026-12-22')).toBe('2019-04-26'); expect(estkUntil(g, '2018-06-01')).toBe('2018-06-01');
+  });
+  it('ignores filings received after the window', () => {
+    const j = JSON.parse(fx('estkRs-sample.json')); const day = String(j.group[1].list[0].rcept_no).slice(0, 8);
+    const late = JSON.parse(JSON.stringify(j.group[1].list[0])); late.rcept_no = '20991101000001'; late.fv = '100'; j.group[1].list.push(late);
+    expect(parseDartEstk(j, `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}`).faceValue).toBe(500);
+  });
+  it('refreshing replaces every field that came from the wrong filing and keeps what the document said', () => {
+    const o = { corpCode: '1', name: '가나다', rceptNo: '1', registrationFiled: '2018-04-26', priceBandLow: 6220, shares: 5600000, underwriters: ['한양증권'], syndicate: [{ name: '한양증권' }], secondaryShares: 5, subscriptionStart: '2022-09-05', refundDate: '2018-06-01' };
+    expect(refreshEstk(o, { shares: 4500000, underwriters: ['하나금융투자'], priceAtFiling: 2000, subscriptionStart: '2018-05-29' }))
+      .toMatchObject({ priceBandLow: 2000, shares: 4500000, underwriters: ['하나금융투자'], subscriptionStart: '2018-05-29', refundDate: '2018-06-01' });
+    expect(refreshEstk(o, { underwriters: [] })).not.toHaveProperty('syndicate');
+    expect(refreshEstk({ ...o, priceBandLow: 5000, priceBandHigh: 6000 }, { underwriters: [], priceAtFiling: 6500 }).priceBandLow).toBe(5000);
+  });
+  it('a re-read that finds less keeps the price band and other values read before', () => {
+    const base = { corpCode: '1', name: '가나다', rceptNo: '1', registrationFiled: '2016-03-29', underwriters: [] };
+    expect(keepRead({ ...base, priceBandLow: 12300, priceBandHigh: 15100, track: 'general' as const }, { ...base, priceBandLow: 18000 })).toMatchObject({ priceBandLow: 12300, priceBandHigh: 15100, track: 'general' });
+    expect(keepRead({ ...base, priceBandLow: 1136000, priceBandHigh: 136000 }, { ...base, priceBandLow: 113000, priceBandHigh: 136000 }).priceBandLow).toBe(113000);
+  });
+});

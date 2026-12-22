@@ -54149,7 +54149,8 @@
      "operatingIncome": 0,
      "netIncome": 0
     }
-   ]
+   ],
+   "priceBandHigh": 15100
   },
   {
    "corpCode": "00365989",
@@ -54247,7 +54248,7 @@
    "name": "로스웰",
    "rceptNo": "20160428000551",
    "registrationFiled": "2016-04-28",
-   "priceBandLow": 994,
+   "priceBandLow": 2100,
    "shares": 51000000,
    "underwriters": [
     "NH투자증권"
@@ -54270,7 +54271,8 @@
     "model": "PER",
     "multiple": 18.38
    },
-   "refundDate": "2016-06-22"
+   "refundDate": "2016-06-22",
+   "priceBandHigh": 3200
   },
   {
    "corpCode": "01128622",
@@ -54920,7 +54922,8 @@
     "model": "PER",
     "multiple": 17.89
    },
-   "refundDate": "2016-08-11"
+   "refundDate": "2016-08-11",
+   "priceBandHigh": 5300
   },
   {
    "corpCode": "00587925",
@@ -56252,7 +56255,8 @@
     }
    ],
    "track": "general",
-   "refundDate": "2016-10-21"
+   "refundDate": "2016-10-21",
+   "priceBandHigh": 54000
   },
   {
    "corpCode": "00225706",
@@ -56332,7 +56336,8 @@
    "valuation": {
     "model": "PER",
     "multiple": 26.93
-   }
+   },
+   "priceBandHigh": 6000
   },
   {
    "corpCode": "01011438",
@@ -57361,7 +57366,7 @@
    "name": "엘앤케이바이오",
    "rceptNo": "20161028000286",
    "registrationFiled": "2016-10-28",
-   "priceBandLow": 5610,
+   "priceBandLow": 14500,
    "shares": 6524000,
    "underwriters": [
     "BNK투자증권",
@@ -57431,7 +57436,8 @@
      ]
     }
    },
-   "refundDate": "2016-11-24"
+   "refundDate": "2016-11-24",
+   "priceBandHigh": 18000
   },
   {
    "corpCode": "00919966",
@@ -57731,7 +57737,8 @@
      ]
     }
    },
-   "refundDate": "2016-12-12"
+   "refundDate": "2016-12-12",
+   "priceBandHigh": 1550
   },
   {
    "corpCode": "01109715",
@@ -57791,7 +57798,7 @@
    "name": "유바이오로직스",
    "rceptNo": "20161111000333",
    "registrationFiled": "2016-11-11",
-   "priceBandLow": 11350,
+   "priceBandLow": 6000,
    "shares": 4095570,
    "underwriters": [
     "한국투자증권"
@@ -57840,7 +57847,8 @@
      ]
     }
    },
-   "refundDate": "2017-01-18"
+   "refundDate": "2017-01-18",
+   "priceBandHigh": 6800
   },
   {
    "corpCode": "01113949",
@@ -58150,7 +58158,8 @@
      "operatingIncome": 5893,
      "netIncome": 3471
     }
-   ]
+   ],
+   "priceBandHigh": 9400
   },
   {
    "corpCode": "00226316",
@@ -58210,7 +58219,8 @@
      ]
     }
    },
-   "refundDate": "2017-01-24"
+   "refundDate": "2017-01-24",
+   "priceBandHigh": 35000
   },
   {
    "corpCode": "01179839",
@@ -58384,7 +58394,8 @@
      "operatingIncome": 990,
      "netIncome": 482
     }
-   ]
+   ],
+   "priceBandHigh": 13000
   },
   {
    "corpCode": "01051092",
@@ -59053,7 +59064,9 @@
      ]
     }
    },
-   "refundDate": "2017-04-21"
+   "refundDate": "2017-04-21",
+   "priceBandLow": 16500,
+   "priceBandHigh": 18500
   },
   {
    "corpCode": "00660750",
@@ -59163,7 +59176,8 @@
      "operatingIncome": 3889,
      "netIncome": 1492
     }
-   ]
+   ],
+   "priceBandHigh": 12000
   },
   {
    "corpCode": "01182408",
@@ -59835,7 +59849,8 @@
      ]
     }
    },
-   "refundDate": "2017-07-06"
+   "refundDate": "2017-07-06",
+   "priceBandHigh": 30000
   },
   {
    "corpCode": "01027794",
@@ -59915,7 +59930,8 @@
      "operatingIncome": 1468,
      "netIncome": 1478
     }
-   ]
+   ],
+   "priceBandHigh": 17700
   },
   {
    "corpCode": "00554024",
@@ -60067,7 +60083,8 @@
      ]
     }
    },
-   "refundDate": "2017-08-03"
+   "refundDate": "2017-08-03",
+   "priceBandHigh": 5800
   },
   {
    "corpCode": "00861720",
@@ -60172,7 +60189,8 @@
      "operatingIncome": -9,
      "netIncome": -7
     }
-   ]
+   ],
+   "priceBandHigh": 10000
   },
   {
    "corpCode": "01234525",
@@ -60255,7 +60273,8 @@
      ]
     }
    },
-   "refundDate": "2017-07-27"
+   "refundDate": "2017-07-27",
+   "priceBandHigh": 13500
   },
   {
    "corpCode": "00877819",
@@ -60426,7 +60445,7 @@
    "name": "알에스오토메이션",
    "rceptNo": "20170630000608",
    "registrationFiled": "2017-06-30",
-   "priceBandLow": 9940,
+   "priceBandLow": 5250,
    "shares": 3536700,
    "underwriters": [
     "삼성증권"
@@ -60488,7 +60507,8 @@
      "operatingIncome": 2118,
      "netIncome": 1595
     }
-   ]
+   ],
+   "priceBandHigh": 6000
   },
   {
    "corpCode": "00961507",
@@ -60694,7 +60714,8 @@
      ]
     }
    },
-   "refundDate": "2017-08-22"
+   "refundDate": "2017-08-22",
+   "priceBandHigh": 15500
   },
   {
    "corpCode": "01152470",
@@ -61442,7 +61463,8 @@
      "operatingIncome": 866,
      "netIncome": 746
     }
-   ]
+   ],
+   "priceBandHigh": 5100
   },
   {
    "corpCode": "01243161",
@@ -62545,7 +62567,8 @@
      "operatingIncome": 2462,
      "netIncome": 2252
     }
-   ]
+   ],
+   "priceBandHigh": 17500
   },
   {
    "corpCode": "01257526",
@@ -63058,7 +63081,8 @@
      ]
     }
    },
-   "refundDate": "2018-02-07"
+   "refundDate": "2018-02-07",
+   "priceBandHigh": 14500
   },
   {
    "corpCode": "01082348",
@@ -63113,7 +63137,7 @@
    "name": "엔지켐생명과학",
    "rceptNo": "20180122000172",
    "registrationFiled": "2018-01-22",
-   "priceBandLow": 56900,
+   "priceBandLow": 45000,
    "shares": 5300000,
    "underwriters": [
     "케이비증권"
@@ -63162,7 +63186,8 @@
      ]
     }
    },
-   "refundDate": "2018-02-13"
+   "refundDate": "2018-02-13",
+   "priceBandHigh": 70000
   },
   {
    "corpCode": "00616962",
@@ -63222,7 +63247,7 @@
    "name": "에코마이스터",
    "rceptNo": "20180131000428",
    "registrationFiled": "2018-01-31",
-   "priceBandLow": 1275,
+   "priceBandLow": 6000,
    "shares": 13000000,
    "underwriters": [
     "한양증권",
@@ -63273,7 +63298,8 @@
      "operatingIncome": 13602,
      "netIncome": 12581
     }
-   ]
+   ],
+   "priceBandHigh": 8500
   },
   {
    "corpCode": "00139454",
@@ -63945,7 +63971,8 @@
      ]
     }
    },
-   "refundDate": "2018-05-31"
+   "refundDate": "2018-05-31",
+   "priceBandHigh": 6500
   },
   {
    "corpCode": "01182550",
@@ -64278,7 +64305,7 @@
    "name": "한국유니온제약",
    "rceptNo": "20180612000421",
    "registrationFiled": "2018-06-12",
-   "priceBandLow": 10100,
+   "priceBandLow": 13500,
    "shares": 2000000,
    "underwriters": [
     "한국투자증권"
@@ -64324,7 +64351,8 @@
      ]
     }
    },
-   "refundDate": "2018-07-19"
+   "refundDate": "2018-07-19",
+   "priceBandHigh": 16000
   },
   {
    "corpCode": "01309795",
@@ -64670,7 +64698,8 @@
      ]
     }
    },
-   "refundDate": "2018-07-30"
+   "refundDate": "2018-07-30",
+   "priceBandHigh": 10000
   },
   {
    "corpCode": "00384948",
@@ -64938,7 +64967,8 @@
      "operatingIncome": 4010,
      "netIncome": 3173
     }
-   ]
+   ],
+   "priceBandHigh": 24000
   },
   {
    "corpCode": "00867849",
@@ -65315,7 +65345,8 @@
      ]
     }
    },
-   "refundDate": "2018-10-19"
+   "refundDate": "2018-10-19",
+   "priceBandHigh": 12000
   },
   {
    "corpCode": "00522007",
@@ -66051,7 +66082,8 @@
      ]
     }
    },
-   "refundDate": "2018-10-30"
+   "refundDate": "2018-10-30",
+   "priceBandHigh": 25500
   },
   {
    "corpCode": "01182444",
@@ -67841,7 +67873,8 @@
      "operatingIncome": -747,
      "netIncome": -1197
     }
-   ]
+   ],
+   "priceBandHigh": 7400
   },
   {
    "corpCode": "01256864",
@@ -68017,7 +68050,7 @@
    "name": "유틸렉스",
    "rceptNo": "20181116000091",
    "registrationFiled": "2018-11-16",
-   "priceBandLow": 13800,
+   "priceBandLow": 38000,
    "shares": 7000000,
    "underwriters": [
     "신한금융투자"
@@ -68080,7 +68113,8 @@
      ]
     }
    },
-   "refundDate": "2018-12-18"
+   "refundDate": "2018-12-18",
+   "priceBandHigh": 50000
   },
   {
    "corpCode": "01109070",
@@ -68173,7 +68207,7 @@
    "name": "에어부산",
    "rceptNo": "20181122000299",
    "registrationFiled": "2018-11-22",
-   "priceBandLow": 2865,
+   "priceBandLow": 3600,
    "shares": 52000000,
    "underwriters": [
     "한국투자증권",
@@ -68248,7 +68282,8 @@
      ]
     }
    },
-   "refundDate": "2018-12-21"
+   "refundDate": "2018-12-21",
+   "priceBandHigh": 4000
   },
   {
    "corpCode": "00323868",
@@ -68421,7 +68456,8 @@
      ]
     }
    },
-   "refundDate": "2019-01-24"
+   "refundDate": "2019-01-24",
+   "priceBandHigh": 19000
   },
   {
    "corpCode": "00897752",
@@ -69356,7 +69392,8 @@
      ]
     }
    },
-   "refundDate": "2019-05-16"
+   "refundDate": "2019-05-16",
+   "priceBandHigh": 4000
   },
   {
    "corpCode": "01063954",
@@ -69633,7 +69670,8 @@
      ]
     }
    },
-   "refundDate": "2019-06-07"
+   "refundDate": "2019-06-07",
+   "priceBandHigh": 25000
   },
   {
    "corpCode": "01181807",
@@ -70379,7 +70417,8 @@
      ]
     }
    },
-   "refundDate": "2019-07-26"
+   "refundDate": "2019-07-26",
+   "priceBandHigh": 27000
   },
   {
    "corpCode": "00876166",
@@ -70541,7 +70580,8 @@
      ]
     }
    },
-   "refundDate": "2019-07-26"
+   "refundDate": "2019-07-26",
+   "priceBandHigh": 19000
   },
   {
    "corpCode": "01211232",
@@ -71155,7 +71195,8 @@
      ]
     }
    },
-   "refundDate": "2019-08-30"
+   "refundDate": "2019-08-30",
+   "priceBandHigh": 15100
   },
   {
    "corpCode": "01327092",
@@ -71496,7 +71537,8 @@
      ]
     }
    },
-   "refundDate": "2019-10-07"
+   "refundDate": "2019-10-07",
+   "priceBandHigh": 11300
   },
   {
    "corpCode": "00595182",
@@ -72864,7 +72906,8 @@
      ]
     }
    },
-   "refundDate": "2019-11-11"
+   "refundDate": "2019-11-11",
+   "priceBandHigh": 28000
   },
   {
    "corpCode": "00765462",
@@ -73150,7 +73193,9 @@
      "operatingIncome": 10259,
      "netIncome": 9088
     }
-   ]
+   ],
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000
   },
   {
    "corpCode": "00403766",
@@ -73376,7 +73421,7 @@
    "name": "브릿지바이오",
    "rceptNo": "20191030000449",
    "registrationFiled": "2019-10-30",
-   "priceBandLow": 1705,
+   "priceBandLow": 70000,
    "shares": 13700000,
    "underwriters": [
     "한국투자증권",
@@ -73423,7 +73468,8 @@
     "institution": 0,
     "retail": 50
    },
-   "refundDate": "2019-12-16"
+   "refundDate": "2019-12-16",
+   "priceBandHigh": 80000
   },
   {
    "corpCode": "01275665",
@@ -73459,7 +73505,7 @@
    "name": "제이엘케이인스펙션",
    "rceptNo": "20191104000313",
    "registrationFiled": "2019-11-04",
-   "priceBandLow": 9560,
+   "priceBandLow": 11000,
    "shares": 5133698,
    "underwriters": [
     "한국투자증권",
@@ -73531,14 +73577,15 @@
      "revenue": 556,
      "operatingIncome": -2138
     }
-   ]
+   ],
+   "priceBandHigh": 14500
   },
   {
    "corpCode": "01336373",
    "name": "메드팩토",
    "rceptNo": "20191107000319",
    "registrationFiled": "2019-11-07",
-   "priceBandLow": 6530,
+   "priceBandLow": 34000,
    "shares": 12500000,
    "underwriters": [
     "삼성증권",
@@ -73607,7 +73654,8 @@
      "equity": 758,
      "netIncome": 362
     }
-   ]
+   ],
+   "priceBandHigh": 43000
   },
   {
    "corpCode": "01344336",
@@ -73823,7 +73871,7 @@
    "name": "메탈라이프",
    "rceptNo": "20191118000160",
    "registrationFiled": "2019-11-18",
-   "priceBandLow": 83900,
+   "priceBandLow": 10500,
    "shares": 500000,
    "underwriters": [
     "교보증권",
@@ -73876,14 +73924,15 @@
      ]
     }
    },
-   "refundDate": "2019-12-17"
+   "refundDate": "2019-12-17",
+   "priceBandHigh": 13000
   },
   {
    "corpCode": "01071041",
    "name": "천랩",
    "rceptNo": "20191121000152",
    "registrationFiled": "2019-11-21",
-   "priceBandLow": 20100,
+   "priceBandLow": 63000,
    "shares": 3233830,
    "underwriters": [
     "NH투자증권"
@@ -73922,7 +73971,8 @@
      ]
     }
    },
-   "refundDate": "2019-12-20"
+   "refundDate": "2019-12-20",
+   "priceBandHigh": 78000
   },
   {
    "corpCode": "00374738",
@@ -74085,7 +74135,8 @@
      ]
     }
    },
-   "refundDate": "2020-02-13"
+   "refundDate": "2020-02-13",
+   "priceBandHigh": 3100
   },
   {
    "corpCode": "00447575",
@@ -74129,7 +74180,8 @@
     "multiple": 14.5,
     "perShare": 12342
    },
-   "refundDate": "2020-02-27"
+   "refundDate": "2020-02-27",
+   "priceBandHigh": 10500
   },
   {
    "corpCode": "01217829",
@@ -74332,7 +74384,8 @@
      ]
     }
    },
-   "refundDate": "2020-02-25"
+   "refundDate": "2020-02-25",
+   "priceBandHigh": 15000
   },
   {
    "corpCode": "00488402",
@@ -74398,7 +74451,8 @@
      "operatingIncome": 29399,
      "netIncome": 13039
     }
-   ]
+   ],
+   "priceBandHigh": 7500
   },
   {
    "corpCode": "00862853",
@@ -74676,7 +74730,37 @@
    ],
    "secondaryShares": 990500,
    "docMissing": true,
-   "withdrawn": true
+   "withdrawn": true,
+   "priceBandHigh": 16500,
+   "track": "general",
+   "valuation": {
+    "model": "PER",
+    "multiple": 10.81,
+    "perShare": 24749
+   },
+   "allotment": {
+    "institution": {
+     "pct": [
+      80,
+      80
+     ],
+     "shares": [
+      1752400,
+      1752400
+     ]
+    },
+    "retail": {
+     "pct": [
+      20,
+      20
+     ],
+     "shares": [
+      438100,
+      438100
+     ]
+    }
+   },
+   "refundDate": "2020-03-19"
   },
   {
    "corpCode": "01265251",
@@ -120962,7 +121046,7 @@
    "filed": "2016-11-18",
    "finalPrice": 10000,
    "institutionalCompetition": 501.2,
-   "lockupRatio": 1,
+   "lockupRatio": 0.078,
    "resFix": 1
   },
   {
@@ -123962,7 +124046,7 @@
     "bottom": 0,
     "below": 20
    },
-   "lockupRatio": 0.00005,
+   "lockupRatio": 5e-05,
    "resFix": 1
   },
   {
@@ -126102,7 +126186,8 @@
    "name": "세림B&G",
    "rceptNo": "20191213000135",
    "filed": "2019-12-13",
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 54.68
   },
   {
    "corpCode": "01416572",
@@ -137830,7 +137915,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.000051690551044419155,
+   "lockupRatio": 5.1690551044419155e-05,
    "resFix": 1
   },
   {
@@ -138165,7 +138250,7 @@
     "bottom": 0,
     "below": 629
    },
-   "lockupRatio": 0.00009263946217803927,
+   "lockupRatio": 9.263946217803927e-05,
    "resFix": 1
   },
   {
@@ -138300,7 +138385,7 @@
     "bottom": 10,
     "below": 719
    },
-   "lockupRatio": 0.000008151487238846727,
+   "lockupRatio": 8.151487238846727e-06,
    "resFix": 1
   },
   {
@@ -140188,7 +140273,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.00007414525754704584,
+   "lockupRatio": 7.414525754704584e-05,
    "resFix": 1
   },
   {
@@ -140776,7 +140861,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.000038607432467674585,
+   "lockupRatio": 3.8607432467674585e-05,
    "resFix": 1
   },
   {
@@ -140847,7 +140932,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.00003787202366023327
+   "lockupRatio": 3.787202366023327e-05
   },
   {
    "corpCode": "01784677",
@@ -141244,7 +141329,7 @@
     "below": 0
    },
    "institutionalCompetition": 1228.71,
-   "lockupRatio": 0.00004272240128604681,
+   "lockupRatio": 4.272240128604681e-05,
    "resFix": 1
   },
   {
@@ -141622,7 +141707,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.000030649048776122184,
+   "lockupRatio": 3.0649048776122184e-05,
    "resFix": 1
   },
   {
@@ -141833,7 +141918,7 @@
     "bottom": 165,
     "below": 8
    },
-   "lockupRatio": 0.00002644265457053729,
+   "lockupRatio": 2.644265457053729e-05,
    "resFix": 1
   },
   {
@@ -141972,7 +142057,7 @@
     "below": 0
    },
    "institutionalCompetition": 1160.7,
-   "lockupRatio": 0.00004730060194746038,
+   "lockupRatio": 4.730060194746038e-05,
    "resFix": 1
   },
   {
@@ -142019,7 +142104,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.00007804408238858783,
+   "lockupRatio": 7.804408238858783e-05,
    "resFix": 1
   },
   {
@@ -142043,7 +142128,7 @@
     "below": 0
    },
    "institutionalCompetition": 1270.51,
-   "lockupRatio": 7.496058572402631e-7,
+   "lockupRatio": 7.496058572402631e-07,
    "resFix": 1
   },
   {
@@ -142223,7 +142308,7 @@
     "bottom": 207,
     "below": 434
    },
-   "lockupRatio": 0.000019803089720040672,
+   "lockupRatio": 1.9803089720040672e-05,
    "resFix": 1
   },
   {
@@ -142584,7 +142669,7 @@
     "bottom": 53,
     "below": 344
    },
-   "lockupRatio": 0.000025022019377051804
+   "lockupRatio": 2.5022019377051804e-05
   },
   {
    "corpCode": "01950720",
