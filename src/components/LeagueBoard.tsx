@@ -1,7 +1,7 @@
 'use client';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
-import { DEFAULT_FOCUS } from '@/lib/brokers';
+import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -58,7 +58,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <FilterGroup label="강조" aria="강조할 증권사 고르기">
         <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
           <option value="">강조 안 함</option>
-          {t.rows.map(r => r.broker).sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
+          {sortBrokerNames(t.rows.map(r => r.broker)).map(b => <option key={b} value={b}>{b}</option>)}
         </select>
         </FilterGroup>
         <FilterGroup label="기준" aria="순위 기준">

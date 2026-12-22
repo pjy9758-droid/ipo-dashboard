@@ -6,7 +6,7 @@ import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { StackBar } from './StackBar';
 import { bandMix } from '@/lib/pricing';
 import { COLUMNS, DEFAULT_COLUMNS, listedRows, sortRows, averages, monthlyListings, reviewRows, REVIEW_KIND_LABEL, type ReviewRow } from '@/lib/listings';
-import { leadBrokers } from '@/lib/brokers';
+import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon } from '@/lib/format';
 import s from './listings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -43,7 +43,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
   const brokers = useMemo(() => {
     const n = new Map<string, number>();
     for (const r of records) if (r.dates.listing) for (const b of leadBrokers(r)) n.set(b, (n.get(b) ?? 0) + 1);
-    return [...n].sort((a, b) => b[1] - a[1]).map(([b]) => b);
+    return sortBrokerNames(n.keys());   // 가나다순, 영문 이름(KB, NH 등)은 한글 다음
   }, [records]);
   const review = reviewRows(records, { year, markets, types, broker, q }, today);
   const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);

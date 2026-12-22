@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { DEFAULT_FOCUS } from '@/lib/brokers';
+import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
 import s from './holdings.module.css';
@@ -38,7 +38,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   // 처음엔 전체 (DEFAULT_FOCUS 가 비어 있음)
   const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
   const all = visibleHoldings(holdings, today);
-  const brokers = [...new Set(all.flatMap(h => h.broker.split('·')))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const brokers = sortBrokerNames(new Set(all.flatMap(h => h.broker.split('·'))));
   const [showUnconfirmed, setShowUnconfirmed] = useState(false);
   const byBroker = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
   const unconfirmed = byBroker.filter(h => h.unconfirmed).length;

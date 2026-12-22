@@ -168,3 +168,17 @@ describe('미승인·철회 표에는 희망공모가 칸이 없다', () => {
     expect(document.body.textContent).not.toContain('20,000원~24,000원');
   });
 });
+
+describe('주관사 고르기 순서', () => {
+  it('lists underwriters in 가나다 order, not by deal count', () => {
+    const rs = [
+      rec({ id: 'x1', name: 'x1', dates: { listing: '2026-03-01' }, offer: { underwriters: ['한국투자증권'] } }),
+      rec({ id: 'x2', name: 'x2', dates: { listing: '2026-03-02' }, offer: { underwriters: ['한국투자증권'] } }),
+      rec({ id: 'x3', name: 'x3', dates: { listing: '2026-03-03' }, offer: { underwriters: ['대신증권'] } }),
+      rec({ id: 'x4', name: 'x4', dates: { listing: '2026-03-04' }, offer: { underwriters: ['KB증권'] } }),
+    ];
+    render(<ListingsBoard records={rs} today={T} asOf={T} />);
+    const opts = [...(screen.getByLabelText('주관사') as HTMLSelectElement).options].map(o => o.textContent);
+    expect(opts).toEqual(['전체', '대신', '한투', 'KB']);   // 한글 가나다 다음 영문
+  });
+});

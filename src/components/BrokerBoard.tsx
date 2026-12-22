@@ -1,7 +1,7 @@
 'use client';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
-import { DEFAULT_FOCUS } from '@/lib/brokers';
+import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
@@ -133,7 +133,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <FilterGroup label="강조" aria="강조할 증권사 고르기">
           <select aria-label="강조할 증권사" className={s.year} value={focus} onChange={e => setFocus(e.target.value)}>
             <option value="">강조 안 함</option>
-            {[...brokers].sort((a, b) => a.localeCompare(b, 'ko')).map(b => <option key={b} value={b}>{b}</option>)}
+            {sortBrokerNames(brokers).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
         </FilterGroup>
       </FilterBar>

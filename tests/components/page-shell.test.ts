@@ -346,3 +346,11 @@ describe('달력 색은 차분하게 (C안: 회색 계열 + 중요한 것만 색
     expect(css).toMatch(/\.bar span\s*\{[^}]*white-space:\s*nowrap/);
   });
 });
+
+describe('홈 드롭다운 안 선택지 밑줄', () => {
+  it('chosen options in the home dropdown menus get a grey underline like the period selects, not red', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.ddMenu button\[data-check\]\[aria-pressed="true"\]\s*\{[^}]*border-bottom-color:\s*var\(--g300\)\s*!important/);
+    expect(css).toMatch(/\.ddMenu button\[data-check\]:hover\s*\{[^}]*color:\s*var\(--g900\)\s*!important/);
+  });
+});

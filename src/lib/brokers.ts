@@ -18,6 +18,12 @@ export function brokerShort(raw: string): string {
   return s.replace(/\(주\)|주식회사|\s|서울지점/g, '').replace(/(금융투자|투자증권|증권(회사)?)$/, '') || s;
 }
 
+/** 주관사 고르기 순서: 한글 이름은 가나다순으로 먼저, 영문 이름(KB, NH 등)은 그 뒤 */
+export function sortBrokerNames(names: Iterable<string>): string[] {
+  const latin = (x: string) => /^[A-Za-z]/.test(x);
+  return [...names].sort((a, b) => Number(latin(a)) - Number(latin(b)) || a.localeCompare(b, 'ko'));
+}
+
 /** 0건이어도 항상 보여 줄 주요 증권사 */
 export const MAIN_BROKERS = ['NH', '미래', 'KB', '한투', '대신', '삼성', '신한', '하나', '유진', '신영', '키움', 'IBK', '교보', '한화', 'DB'];
 

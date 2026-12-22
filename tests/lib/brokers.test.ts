@@ -74,3 +74,10 @@ describe('brokerTable company market', () => {
     expect(brokerTable([r], 2026).rows[0].companies[0].market).toBe('코스피');
   });
 });
+
+import { sortBrokerNames } from '@/lib/brokers';
+describe('sortBrokerNames (주관사 고르기 순서)', () => {
+  it('puts Hangul names in 가나다 order first and English names after', () => {
+    expect(sortBrokerNames(['NH', '한투', 'KB', '대신', '미래', 'IBK'])).toEqual(['대신', '미래', '한투', 'IBK', 'KB', 'NH']);
+  });
+});

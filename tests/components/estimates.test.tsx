@@ -138,3 +138,11 @@ describe('추정·실제 매출 연도', () => {
     expect([...table.querySelectorAll('thead th')].map(t => t.textContent)).not.toContain('기준 연도');
   });
 });
+
+describe('대표주관 고르기 순서', () => {
+  it('uses the shared broker order (Hangul first, English after)', () => {
+    const src = require('node:fs').readFileSync('src/components/EstimatesBoard.tsx', 'utf-8') as string;
+    expect(src).toContain('sortBrokerNames(');
+    for (const f of ['HoldingsBoard', 'ListingsBoard', 'BrokerBoard', 'LeagueBoard']) expect(require('node:fs').readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('sortBrokerNames(');
+  });
+});

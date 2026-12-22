@@ -4,7 +4,7 @@ import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figures } from '@/lib/estimates';
-import { leadBrokers } from '@/lib/brokers';
+import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import s from './listings.module.css';
@@ -69,7 +69,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
         <FilterGroup label="대표주관" aria="대표주관 고르기">
           <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
             <option value="">전체</option>
-            {[...new Set(all.flatMap(x => x.brokers))].sort().map(b => <option key={b} value={b}>{b}</option>)}
+            {sortBrokerNames(new Set(all.flatMap(x => x.brokers))).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
         </FilterGroup>
       </FilterBar>
