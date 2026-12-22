@@ -118,3 +118,4 @@ tr.home .rate.now b { color: var(--accent); }
 /* 두 연도 묶음 사이 빈 칸: 앞 연도 승인율과 뒤 연도 청구가 붙어 읽히지 않게 */
 .table .gap { width: 28px; min-width: 28px; padding: 0 !important; border: 0 !important; background: #fff !important; }
 .table tr:hover .gap, .home .gap { background: #fff !important; }
+@media (min-width: 961px) and (max-width: 1199px) { .table { min-width: 0; } .cols th:not(.resultH), td.num { padding-left: 14px; } }

@@ -396,3 +396,17 @@ describe('홈: 휴대폰에서는 계산기가 맨 아래', () => {
     expect(readFileSync('src/components/Dashboard.tsx', 'utf8')).toContain('className={`${s.main} ${x.page}`}');
   });
 });
+
+describe('작은 옛날 모니터(1024 폭)에서도 옆으로 밀리지 않게', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}`, 'utf-8');
+  it('the top menu tightens and the search box can shrink', () => {
+    expect(css('sitenav.module.css')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{ \.nav \{ gap: 20px; \} \.searchDesk \{ min-width: 0; flex: 0 1 260px; \}/);
+    expect(css('searchbox.module.css')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{ \.wrap \{ flex-shrink: 1; min-width: 0; \}/);
+  });
+  it('broker tables fit in 928px (1024 minus the page margins)', () => {
+    expect(css('brokers.module.css')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{ \.table \{ min-width: 0; \}/);
+    const cols = css('league.module.css').match(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{ \.listhead, \.row \{ grid-template-columns: ([^;]+); gap: (\d+)px/)!;
+    const px = [...cols[1].matchAll(/(\d+)px/g)].map(m => Number(m[1]));
+    expect(px.reduce((a, b) => a + b, 0) + Number(cols[2]) * 6).toBeLessThanOrEqual(928);
+  });
+});

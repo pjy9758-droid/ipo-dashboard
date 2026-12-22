@@ -72,7 +72,7 @@ export default {
       if (!env.SHIBA) return json({ error: 'off' }, 503, h);
       const text = await req.text();
       if (text.length > 200) return json({ error: 'bad jump' }, 400, h);
-      const r = await env.SHIBA.get(env.SHIBA.idFromName('board')).fetch(new Request('https://shiba/jump', { method: 'POST', body: text }));
+      const r = await env.SHIBA.get(env.SHIBA.idFromName('screen-cm')).fetch(new Request('https://shiba/jump', { method: 'POST', body: text }));
       return json(await r.json(), r.status, h);
     }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);

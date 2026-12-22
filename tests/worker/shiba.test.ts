@@ -10,9 +10,10 @@ describe('시바 점프 순위', () => {
     expect(b.add('a', 180)).toEqual({ rank: 1, total: 2, best: 180, improved: true });
     expect(b.add('c', 150)).toMatchObject({ rank: 2, total: 3 });                        // 같은 높이는 같은 순위
   });
-  it('accepts only a sane height and an anonymous browser id', () => {
-    expect(parseJump({ cid: 'abcd-1234-efgh', cm: 123.456 })).toEqual({ cid: 'abcd-1234-efgh', cm: 123.5 });
-    for (const bad of [{ cid: 'abcd-1234-efgh', cm: 201 }, { cid: 'abcd-1234-efgh', cm: 9 }, { cid: 'abcd-1234-efgh', cm: '100' }, { cid: '<x>', cm: 100 }, {}, null]) expect(parseJump(bad)).toBeNull();
+  it('takes the pixels really jumped on screen and turns them into cm (96px = 2.54cm)', () => {
+    expect(parseJump({ cid: 'abcd-1234-efgh', px: 339 })).toEqual({ cid: 'abcd-1234-efgh', cm: 9 });
+    expect(parseJump({ cid: 'abcd-1234-efgh', px: 30 })).toEqual({ cid: 'abcd-1234-efgh', cm: 0.8 });
+    for (const bad of [{ cid: 'abcd-1234-efgh', px: 601 }, { cid: 'abcd-1234-efgh', px: 29 }, { cid: 'abcd-1234-efgh', px: '100' }, { cid: 'abcd-1234-efgh', cm: 100 }, { cid: '<x>', px: 100 }, {}, null]) expect(parseJump(bad)).toBeNull();
   });
   it('keeps today only: a new day (Korean time) starts from zero, and a restart reloads today', async () => {
     const rows: { day: string; cid: string; cm: number }[] = [];
@@ -23,7 +24,7 @@ describe('시바 점프 순위', () => {
     } };
     let now = new Date('2026-12-22T14:00:00Z');   // 한국 23시
     const make = () => new ShibaJumps({ storage: { sql } }, undefined, () => now);
-    const post = async (o: ShibaJumps, cid: string, cm: number) => (await o.fetch(new Request('https://x/jump', { method: 'POST', body: JSON.stringify({ cid, cm }) }))).json();
+    const post = async (o: ShibaJumps, cid: string, px: number) => (await o.fetch(new Request('https://x/jump', { method: 'POST', body: JSON.stringify({ cid, px }) }))).json();
     const o = make(); await post(o, 'aaaa-1111', 100);
     expect(await post(make(), 'bbbb-2222', 50)).toMatchObject({ rank: 2, total: 2 });
     now = new Date('2026-12-22T15:30:00Z');       // 한국 다음 날 0시 반

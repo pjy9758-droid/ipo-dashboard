@@ -63,3 +63,5 @@
 .print { margin-left: auto; align-self: flex-start; font: inherit; font-size: 14px; color: var(--g700); background: #fff; border: 1px solid var(--g300); border-radius: 8px; padding: 5px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
 .print:hover { border-color: var(--g500); color: var(--g900); }
 @media (max-width: 640px) { .print { display: none; } }   /* 휴대폰은 인쇄 대신 화면으로 본다 */
+/* 작은 옛날 모니터(1024 폭): 메뉴 사이를 좁히고 검색칸이 줄어들게 */
+@media (min-width: 961px) and (max-width: 1199px) { .nav { gap: 20px; } .searchDesk { min-width: 0; flex: 0 1 260px; } }

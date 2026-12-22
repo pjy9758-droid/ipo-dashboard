@@ -232,3 +232,4 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
   .typePick button { margin-right: 0; white-space: nowrap; }
   .typeLab { display: none; }
 }
+@media (min-width: 961px) and (max-width: 1199px) { .cardVals { gap: 6px; } .cardVals b { font-size: 20px; } }   /* 작은 옛날 모니터 */

@@ -15,10 +15,13 @@ export class JumpBoard {
   }
 }
 
+const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm
+
+/** 화면에서 실제로 뛴 픽셀을 cm로 */
 export function parseJump(b: unknown): { cid: string; cm: number } | null {
-  const x = (b ?? {}) as { cid?: unknown; cm?: unknown };
-  if (typeof x.cid !== 'string' || !/^[a-z0-9-]{8,64}$/i.test(x.cid) || typeof x.cm !== 'number' || !(x.cm >= 10 && x.cm <= 200)) return null;
-  return { cid: x.cid, cm: Math.round(x.cm * 10) / 10 };
+  const x = (b ?? {}) as { cid?: unknown; px?: unknown };
+  if (typeof x.cid !== 'string' || !/^[a-z0-9-]{8,64}$/i.test(x.cid) || typeof x.px !== 'number' || !(x.px >= 30 && x.px <= 600)) return null;
+  return { cid: x.cid, cm: Math.round(x.px / PX_PER_CM * 10) / 10 };
 }
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }

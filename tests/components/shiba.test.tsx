@@ -62,7 +62,7 @@ describe('Shiba jumps to a random height, never above the notes box', () => {
   it('goes from a small hop up to the top edge of the box, higher jumps taking longer', () => {
     const lo = jumpAt(0), hi = jumpAt(0.9999);
     expect(lo.h).toBe(30);
-    expect(hi.h).toBeGreaterThan(200); expect(hi.h + 70 * 1.17 + 2).toBeLessThanOrEqual(300);   // 바닥 여백 2px + 키 70px + 머리 위에 뜬 왕관까지 박스를 넘지 않는다
+    expect(hi.h).toBeGreaterThan(200); expect(hi.h + 70 * 1.31 + 2).toBeLessThanOrEqual(300);   // 바닥 여백 2px + 키 70px + 머리 위에 뜬 왕관까지 박스를 넘지 않는다
     expect(hi.t).toBeGreaterThan(lo.t);
     expect(jumpAt(0.5).h).not.toBe(jumpAt(0.2).h);
   });
@@ -78,22 +78,22 @@ describe('시바가 뛴 높이와 오늘 순위', () => {
   beforeEach(() => resetChatEndpoint());
   const jump = (random: number) => { vi.spyOn(Math, 'random').mockReturnValue(random); const { container } = render(<ShibaWalker />); fireEvent.click(container.querySelector('[data-testid="shiba-hop"]')!); return container; };
   const server = (reply: object) => { const calls: string[] = []; vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => { if (o?.body) calls.push(o.body); return new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : reply)); }); return calls; };
-  it('shows the height in cm on the same 10–200cm scale on every device, then the rank among today\'s visitors', async () => {
-    const calls = server({ rank: 5, total: 37, best: 105 });
+  it('shows the height really jumped on screen in cm, then the rank among today\'s visitors', async () => {
+    const calls = server({ rank: 5, total: 37, best: 0.8 });
     const c = jump(0.5), tip = () => c.querySelector('[data-testid="shiba-tip"]')!.textContent;
-    expect(tip()).toBe('105.0cm');
-    await waitFor(() => expect(tip()).toBe('105.0cm오늘 37명 중 5위'));
-    expect(JSON.parse(calls[0])).toMatchObject({ cm: 105 }); expect(JSON.parse(calls[0]).cid).toMatch(/^[a-z0-9-]{8,64}$/);
+    expect(tip()).toBe('0.8cm');
+    await waitFor(() => expect(tip()).toBe('0.8cm오늘 37명 중 5위'));
+    expect(JSON.parse(calls[0])).toMatchObject({ px: 30 }); expect(JSON.parse(calls[0]).cid).toMatch(/^[a-z0-9-]{8,64}$/);
   });
   it('adds my best when this jump was lower', async () => {
-    server({ rank: 2, total: 9, best: 180.2 });
+    server({ rank: 2, total: 9, best: 7.4 });
     const c = jump(0.5);
-    await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('105.0cm오늘 9명 중 2위내 최고 180.2cm'));
+    await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm오늘 9명 중 2위내 최고 7.4cm'));
   });
   it('still shows the height when the server cannot be reached', async () => {
     vi.stubGlobal('fetch', async () => { throw new Error('offline'); });
     const c = jump(0); await new Promise(r => setTimeout(r, 20));
-    expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('10.0cm');
+    expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm');
   });
 });
 
@@ -117,9 +117,11 @@ describe('오늘 1위면 왕관', () => {
   });
   it('floats above the ears like a halo instead of sitting on the head', () => {
     const css = readFileSync('src/components/shiba.module.css', 'utf-8');
+    const left = Number(css.match(/\.crown \{[^}]*left: ([\d.]+)%/)![1]), width = Number(css.match(/\.crown \{[^}]*width: ([\d.]+)%/)![1]);
+    expect(left + width / 2).toBeCloseTo((32 + 73) / 2 / 94 * 100, 0);   // 머리(32~73칸) 한가운데
     const bob = css.match(/@keyframes bob \{(.*?)\} \}/s)![1];
     const tops = [...bob.matchAll(/\* (-?[\d.]+)\)/g)].map(m => Number(m[1]) * 94), ears = [13, 8, 3, 9, 14, 8, 4, 8];
     expect(tops.length).toBeGreaterThanOrEqual(8);
-    ears.forEach((e, i) => { const gap = e - (tops[i] + 14); expect(gap).toBeGreaterThanOrEqual(4); expect(gap).toBeLessThanOrEqual(12); });   // 94칸 그림에서 왕관 아래와 귀 끝 사이
+    ears.forEach((e, i) => { const gap = e - (tops[i] + 14); expect(gap).toBeGreaterThanOrEqual(15); expect(gap).toBeLessThanOrEqual(24); });   // 94칸 그림에서 왕관 아래와 귀 끝 사이
   });
 });

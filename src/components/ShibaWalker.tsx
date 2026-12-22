@@ -5,7 +5,7 @@ import { todayKst } from '@/lib/dates';
 import s from './shiba.module.css';
 
 const MIN = 30;   // 가장 낮은 점프(px)
-const LOW = 10, HIGH = 200;   // 화면 크기와 상관없이 같은 자(cm)로 잰다: 가장 낮은 점프 10cm, 박스 끝까지 200cm
+const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm. 화면에서 실제로 뛴 높이를 cm로 적는다
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 interface Rank { rank: number; total: number; best: number }
 
@@ -14,11 +14,11 @@ function myId(): string {
   const make = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
   try { const k = 'shiba-id'; const v = localStorage.getItem(k) ?? make(); localStorage.setItem(k, v); return v; } catch { return make(); }
 }
-async function sendJump(cm: number): Promise<Rank | null> {
+async function sendJump(px: number): Promise<Rank | null> {
   try {
     const u = await chatEndpoint();
     if (!u) return null;
-    const r = await fetch(`${u}/shiba`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: myId(), cm }) });
+    const r = await fetch(`${u}/shiba`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: myId(), px }) });
     const x = r.ok ? await r.json() as Rank : null;
     return x && typeof x.rank === 'number' ? x : null;
   } catch { return null; }
@@ -47,13 +47,13 @@ export function ShibaWalker() {
   const hop = (e: MouseEvent<HTMLDivElement>) => {
     if (jump) return;   // 뛰는 중에는 높이를 바꾸지 않는다
     const lane = e.currentTarget.parentElement!.parentElement!, dog = e.currentTarget.getBoundingClientRect(), box = lane.getBoundingClientRect();
-    const max = Math.max(MIN, Math.floor(lane.clientHeight - e.currentTarget.offsetHeight * 1.18 - 6));   // 머리 위에 뜬 왕관 자리와 여백까지 뺀다
-    const u = Math.random(), h = Math.round(MIN + u * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
-    const cm = Math.round((LOW + u * (HIGH - LOW)) * 10) / 10, me = ++turn.current;
+    const max = Math.max(MIN, Math.floor(lane.clientHeight - e.currentTarget.offsetHeight * 1.32 - 6));   // 머리 위에 뜬 왕관 자리와 여백까지 뺀다
+    const h = Math.round(MIN + Math.random() * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
+    const cm = Math.round(h / PX_PER_CM * 10) / 10, me = ++turn.current;
     setJump({ h, t });
     setTip({ cm, left: dog.left + dog.width / 2 > box.left + box.width / 2 });   // 화면 오른쪽 반에 있으면 왼쪽에 띄워 잘리지 않게
     clearTimeout(timer.current); timer.current = setTimeout(() => setTip(null), t + 4000);
-    sendJump(cm).then(r => { if (r && me === turn.current) { setTip(x => x && { ...x, r }); crown(r.rank === 1); } });
+    sendJump(h).then(r => { if (r && me === turn.current) { setTip(x => x && { ...x, r }); crown(r.rank === 1); } });
   };
   return (
     <div className={s.track} aria-hidden="true">
