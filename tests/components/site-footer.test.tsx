@@ -78,3 +78,11 @@ describe('오류 제보와 관리 표시', () => {
     expect(screen.getByRole('link', { name: '관리' }).getAttribute('data-new')).toBeNull();
   });
 });
+
+describe('무단 복제 금지', () => {
+  it('forbids copying what this site made, without claiming the public filings themselves', () => {
+    render(<SiteFooter />);
+    const li = screen.getByText(/무단으로 복제/);
+    expect(li.textContent).toBe('이 사이트가 정리하고 계산한 자료와 화면을 무단으로 복제하거나 자동으로 수집해 다시 게시하는 것을 금합니다. DART, KIND, KRX의 공시 원문은 해당하지 않습니다.');
+  });
+});
