@@ -132,9 +132,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
-        <FilterBar filter={filter} onChange={update} today={today} />
         <section className={s.main}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <HomeExtras records={records} today={today} />
           <HomeWatch rows={live} today={today} />
           <Trend rows={rows} today={today} />
@@ -282,8 +281,8 @@ function ReturnCell({ r }: { r: IpoRecord }) {
   );
 }
 
-function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
-  { rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
+function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
+  { filterBar?: ReactNode; rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
@@ -322,6 +321,7 @@ function CompanyList({ rows: periodRows, live, period, today, focus, setFocus, t
           </button>
         ))}
       </div>
+      {filterBar}
       <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">

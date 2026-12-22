@@ -304,9 +304,9 @@ describe('주관사 표 머리 글자와 숫자 정렬', () => {
   });
 });
 
-describe('홈: 이번 주 일정과 필터 줄 사이', () => {
-  it('leaves more room under the week box than between other blocks', () => {
+describe('홈: 단계 탭 아래 필터 줄', () => {
+  it('gives the filter row its own room between the tabs and the list header', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/\.weekTop\s*\+\s*\.chips\s*\{[^}]*margin-top:\s*44px/);
+    expect(css).toMatch(/\.tabs\s*\+\s*\.chips\s*\{[^}]*margin:\s*18px 0 6px/);
   });
 });

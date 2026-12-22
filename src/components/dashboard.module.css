@@ -409,4 +409,5 @@
 @media (max-width: 960px) { .trackInline { display: inline; } }
 .trackWait { font-size: 12px; font-weight: 500; color: var(--g500, #8b95a1); }
 /* 이번 주 일정 표와 필터 줄이 붙어 보이지 않게 */
-@media (min-width: 961px) { .weekTop + .chips { margin-top: 44px; } }   /* 휴대폰은 블록 순서가 달라 그대로 */
+/* 필터 줄은 단계 탭 아래, 표 머리 위 */
+.tabs + .chips { margin: 18px 0 6px; }

@@ -853,3 +853,14 @@ describe('이번 주 일정: 시장 옆 트랙', () => {
     expect([...info('주간일반').querySelectorAll('span')].map(x => x.textContent)).not.toContain('기술특례');
   });
 });
+
+describe('필터 줄 위치', () => {
+  it('sits between the stage tabs and the list header', () => {
+    const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const tabs = container.querySelector('[role="tablist"]')!;
+    const filter = screen.getByRole('button', { name: '코스피' }).closest('div')!;
+    const head = screen.getByTestId('list-head');
+    expect(tabs.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(filter.compareDocumentPosition(head) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
