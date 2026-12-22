@@ -1,4 +1,5 @@
 'use client';
+import { offeredShares } from '@/lib/clean';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -80,7 +81,7 @@ export function TempCard({ records, today }: { records: IpoRecord[]; today: stri
 }
 
 const sh = (x: number) => { const v = Math.round(x * 10) / 10; return `${v.toLocaleString('ko-KR')}주`; };
-const retailOf = (r: IpoRecord) => r.offer.allotment?.retail?.shares[1] ?? (r.offer.shares ? Math.round(r.offer.shares * 0.25) : undefined);
+const retailOf = (r: IpoRecord) => r.offer.allotment?.retail?.shares[1] ?? (offeredShares(r) ? Math.round(offeredShares(r)! * 0.25) : undefined);
 const priceOf = (r: IpoRecord) => r.offer.finalPrice ?? r.offer.priceBandHigh;
 
 /** 청약 배정 계산기: 증거금으로 균등·비례 배정 주수를 어림한다 */

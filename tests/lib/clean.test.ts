@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest';
+import { cleanRecords, cleanHoldings, offeredShares } from '@/lib/clean';
+import { rec } from '../helpers/record';
+
+const one = (r: Parameters<typeof rec>[0], corps: { name: string; listed: string }[] = []) => cleanRecords([rec(r)], corps)[0];
+describe('cleanRecords: 원문 오타와 잘못 분류된 기록 바로잡기', () => {
+  it('a 2,000원 offer without a band top is a SPAC that now carries the merged company\'s name', () => {
+    expect(one({ id: 'a', listingType: 'general', track: 'general', dates: { listing: '2019-01-01' }, offer: { finalPrice: 2000, priceBandLow: 2000 } })).toMatchObject({ listingType: 'spac' });
+    expect(one({ id: 'a', listingType: 'general', track: 'general', dates: {}, offer: { finalPrice: 2000 } }).track).toBeUndefined();
+    expect(one({ id: 'b', listingType: 'general', dates: {}, offer: { finalPrice: 2000, priceBandLow: 1800, priceBandHigh: 2000 } }).listingType).toBe('general');
+  });
+  it('fills the listing day of an approved SPAC merger from the KIND listed-company list', () => {
+    const m = (type: string, listed: string) => one({ id: 'm', name: '비스토스', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2022-03-01', reviewResult: '2022-06-27' }, preReview: { sponsors: [], result: '심사 승인', type } }, [{ name: '(주)비스토스', listed }]).dates.listing;
+    expect(m('스팩 소멸합병', '2022-10-18')).toBe('2022-10-18');
+    expect(m('스팩 소멸합병', '2021-10-18')).toBeUndefined();       // 승인보다 앞이면 다른 상장
+    expect(m('스팩 소멸합병', '2024-10-18')).toBeUndefined();
+    expect(m('스팩 존속합병', '2022-10-18')).toBeUndefined();       // 존속합병은 목록의 날이 스팩 상장일
+  });
+  it('drops an institutional rate that cannot be right, and keeps the rest', () => {
+    const c = (x: number) => one({ id: 'c', dates: {}, results: { institutionalCompetition: x } }).results.institutionalCompetition;
+    expect([c(77173), c(0), c(0.92), c(2500)]).toEqual([undefined, undefined, 0.92, 2500]);
+  });
+  it('drops a 100% lock-up ratio: thousands of bidders never all commit', () => {
+    const l = (x: number) => one({ id: 'o', dates: {}, results: { lockupRatio: x } }).results.lockupRatio;
+    expect([l(1), l(0.97), l(0)]).toEqual([undefined, 0.97, 0]);
+  });
+  it('fixes a band typed ten times too big, and drops a band bottom above its top', () => {
+    expect(one({ id: 'd', dates: {}, offer: { priceBandLow: 146000, priceBandHigh: 165000, finalPrice: 15000 } }).offer).toMatchObject({ priceBandLow: 14600, priceBandHigh: 16500 });
+    expect(one({ id: 'e', dates: {}, offer: { priceBandLow: 1136000, priceBandHigh: 136000, finalPrice: 136000 } }).offer.priceBandLow).toBeUndefined();
+    expect(one({ id: 'f', dates: {}, offer: { priceBandLow: 37000, priceBandHigh: 45000, finalPrice: 20000 } }).offer.priceBandLow).toBe(37000);
+  });
+  it('drops dates that contradict each other', () => {
+    const d = one({ id: 'g', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2021-04-27', reviewResult: '2021-10-15', demandForecastStart: '2021-08-19', demandForecastEnd: '2021-02-20', subscriptionStart: '2021-08-24', subscriptionEnd: '2021-08-25', registrationFiled: '2021-12-01', listing: '2021-09-03' } });
+    expect(d.dates).toEqual({ demandForecastStart: '2021-08-19', subscriptionStart: '2021-08-24', subscriptionEnd: '2021-08-25', listing: '2021-09-03' });
+    expect(d.reviewOutcome).toBeUndefined();
+  });
+  it('a company that did list is not shown as withdrawn, and a withdrawn SPAC merger has no listing of its own', () => {
+    expect(one({ id: 'j', offerWithdrawn: true, dates: { listing: '2016-11-18' }, prices: { firstDayClose: 35900 } }).offerWithdrawn).toBeUndefined();
+    const m = one({ id: 'k', listingType: 'spac_merger', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2018-05-03', reviewResult: '2018-07-24', listing: '2019-12-03' }, prices: { firstDayClose: 2100 } });
+    expect(m.dates.listing).toBeUndefined(); expect(m.prices).toEqual({});
+  });
+  it('underwritten amounts are scaled to the final offer amount (the filing uses the price before the demand forecast)', () => {
+    const syn = one({ id: 'l', dates: {}, offer: { finalPrice: 15000, amountKrw: 30000, syndicate: [{ name: 'A', role: '대표', amount: 15000, shares: 1 }, { name: 'B', role: '인수', amount: 5000, shares: 1 }] } }).offer.syndicate!;
+    expect(syn.map(m => m.amount)).toEqual([22500, 7500]);
+    expect(syn.map(m => m.shares)).toEqual([2, 1]);
+    const part = one({ id: 'm', dates: {}, offer: { finalPrice: 15000, amountKrw: 30000, syndicate: [{ name: 'A', amount: 15000 }, { name: 'B' }] } }).offer.syndicate!;
+    expect(part.map(m => m.amount)).toEqual([15000, undefined]);     // 한 곳이라도 비면 나눌 수 없어 그대로
+    const before = one({ id: 'n', dates: {}, offer: { amountKrw: 30000, syndicate: [{ name: 'A', amount: 15000 }] } }).offer.syndicate!;
+    expect(before[0].amount).toBe(15000);                            // 확정가가 나오기 전
+  });
+  it('a holding whose total is really the price of one share gets shares × price', () => {
+    const h = { recordId: 'x', company: '마키나락스', broker: '미래', kind: 'obligation' as const, source: '' };
+    expect(cleanHoldings([{ ...h, shares: 66666, pricePerShare: 15000, amountKrw: 15000 }])[0].amountKrw).toBe(999990000);
+    expect(cleanHoldings([{ ...h, shares: 66666, pricePerShare: 15000, amountKrw: 999990000 }])[0].amountKrw).toBe(999990000);
+  });
+  it('offered shares follow the final amount, not the first filing', () => {
+    expect(offeredShares(rec({ id: 'h', dates: {}, offer: { shares: 2200000, finalPrice: 6000, amountKrw: 12000000000 } }))).toBe(2000000);
+    expect(offeredShares(rec({ id: 'i', dates: {}, offer: { shares: 2200000 } }))).toBe(2200000);
+  });
+});

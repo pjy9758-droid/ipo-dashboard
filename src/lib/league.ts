@@ -29,7 +29,7 @@ export function leagueTable(records: IpoRecord[], year: number | null, key: Leag
   let deals = 0, missing = 0, total = 0;
   for (const r of records) {
     const d = r.dates.listing;
-    if (!d || d > today || r.listingType === 'spac' || (year !== null && !d.startsWith(String(year)))) continue;
+    if (!d || d > today || r.listingType === 'spac' || r.listingType === 'spac_merger' || (year !== null && !d.startsWith(String(year)))) continue;
     const price = r.offer.finalPrice ?? r.offer.priceBandHigh;
     const members = (r.offer.syndicate ?? [])
       .map(m => ({ broker: brokerShort(m.name), role: role(m.role), amount: m.amount ?? (m.shares && price ? m.shares * price : 0), fee: m.fee ?? 0 }))

@@ -27,12 +27,17 @@ export interface EstimateRow {
   others: { year: string; used: boolean; est: Figures; act: Figures | null; revRate: number | null; netRate: number | null }[];
 }
 
+/** 달러로 공시하는 외국 법인: 추정치(원)와 실제 실적(달러)을 비교할 수 없다 */
+const DOLLAR_FILERS = new Set(['코오롱티슈진', '네오이뮨텍']);
+/** 실제 매출이 추정의 6배를 넘으면 단위를 잘못 읽었거나 일부 사업만의 추정치다 */
+const comparable = (e: EstimateEntry) => !Object.keys(e.est).some(y => { const a = e.actual[y]?.rev, x = e.est[y].rev; return a != null && x != null && x > 0 && a / x > 6; });
+
 /** 표 한 줄 = 회사 하나의 대표 연도: 공모가 산정에 쓴 연도 중 실적이 나온 가장 늦은 해, 없으면 실적이 나온 가장 늦은 추정 연도 */
 export function estimateRows(records: IpoRecord[], data: EstimatesFile['byId'], brokersOf: (r: IpoRecord) => string[]): EstimateRow[] {
   const rows: EstimateRow[] = [];
   for (const r of records) {
     const e = data[r.id];
-    if (!e || 'none' in e) continue;
+    if (!e || 'none' in e || DOLLAR_FILERS.has(r.name) || !comparable(e)) continue;
     const years = Object.keys(e.est).filter(y => e.actual[y]).sort();
     if (!years.length) continue;
     const usedDone = years.filter(y => e.used.includes(Number(y)));

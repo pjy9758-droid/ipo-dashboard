@@ -1,3 +1,4 @@
+import { offeredShares } from '@/lib/clean';
 import { Fragment } from 'react';
 import { MetaLine } from './MetaLine';
 import Link from 'next/link';
@@ -57,7 +58,8 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
   const val = valuationText(r.offer.valuation, r.offer.finalPrice);
-  const split = r.offer.shares && r.offer.secondaryShares != null ? (() => {
+  // 신주·구주 비율은 신고서 때 주식수와 확정된 주식수가 같을 때만 보인다
+  const split = r.offer.shares && r.offer.secondaryShares != null && offeredShares(r) === r.offer.shares ? (() => {
     const total = r.offer.shares!, old = r.offer.secondaryShares!, neu = total - old;
     const pc = (x: number) => `${(x / total * 100).toFixed(2)}%`;
     return [`신주모집 ${neu.toLocaleString('ko-KR')}주 (${pc(neu)})`, `구주매출 ${old.toLocaleString('ko-KR')}주 (${pc(old)})`];
@@ -101,7 +103,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
               <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : DASH}</dd>
               <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : DASH}</dd>
-              <dt>공모주식수</dt><dd>{shares(r.offer.shares)}</dd>
+              <dt>공모주식수</dt><dd>{shares(offeredShares(r))}</dd>
               <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
               <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
             </dl>

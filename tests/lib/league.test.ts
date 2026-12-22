@@ -61,3 +61,11 @@ describe('leagueTable deal track', () => {
     expect(leagueTable(rs, 2026, 'amount', T).rows[0].dealList[0].track).toBe('기술특례');
   });
 });
+
+describe('스팩합병은 공모가 없어 리그 표에 넣지 않는다', () => {
+  it('is neither a deal nor a deal with missing data', () => {
+    const m = rec({ id: 'mg', name: 'mg', listingType: 'spac_merger', dates: { listing: '2026-03-01' }, offer: { underwriters: ['NH투자증권'] } });
+    const a = leagueTable(records, 2026, 'amount', T), b = leagueTable([...records, m], 2026, 'amount', T);
+    expect([b.deals, b.missing]).toEqual([a.deals, a.missing]);
+  });
+});

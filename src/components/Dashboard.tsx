@@ -2,6 +2,7 @@
 import { MetaLine } from './MetaLine';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { offeredShares } from '@/lib/clean';
 import { HomePricing } from './HomePricing';
 import { HomeExtras } from './HomeExtras';
 import { StackBar } from './StackBar';
@@ -379,7 +380,7 @@ function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, 
                     <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
                 </> : <>
                   <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : expectedAmount(r) ?? DASH}</b>
-                  <span>{r.offer.shares ? `${r.offer.shares.toLocaleString('ko-KR')}주` : ' '}</span></div>
+                  <span>{offeredShares(r) ? `${offeredShares(r)!.toLocaleString('ko-KR')}주` : ' '}</span></div>
                   <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
                   <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>

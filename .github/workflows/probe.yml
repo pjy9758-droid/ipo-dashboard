@@ -12,9 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: How estimate tables are written in the 54 filings (추정 손익 표 표현 찾기)
+      - name: Demand-forecast result tables whose institutional rate was not read (기관경쟁률 표 원문)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-est.py repo/.github/val20.json || true
+        run: |
+          for a in 져스텍:20260616000249 케이뱅크:20260212001569 마키나락스:20260508000911 폴레드:20260430000407 매드업:20260622000382 인제니아:20260728000400 니어스랩:20260811000060 엠비디:20261110000253 래블업:20261021000334 동원파츠:20261030000113 티앤이코리아:20261016000158; do
+            python3 repo/.github/probe-raw.py "${a%%:*} ${a##*:} 경쟁률" || true
+          done
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
