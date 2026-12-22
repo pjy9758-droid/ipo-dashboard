@@ -161,3 +161,16 @@ describe('정렬 표시와 칸 눌러 정렬', () => {
     expect(screen.getByText(/증권사 가나다 순/)).toBeTruthy();
   });
 });
+
+describe('연도 사이 띄우기', () => {
+  it('puts an empty gap column between the two year blocks in every row', () => {
+    render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
+    const rows = screen.getAllByTestId(/^row-/);
+    for (const r of rows) {
+      const cells = [...r.children];
+      const gap = cells.findIndex(c => c.getAttribute('data-gap') === '1');
+      expect(gap).toBe(2 + 4);   // 번호, 증권사, 앞 연도 4칸 다음
+      expect(cells[gap].textContent).toBe('');
+    }
+  });
+});

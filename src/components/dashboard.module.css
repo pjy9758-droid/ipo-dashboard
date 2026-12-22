@@ -408,3 +408,5 @@
 .trackInline { display: none; margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--g300, #d1d6db); font-weight: 600; color: var(--g700, #333d4b); white-space: nowrap; }
 @media (max-width: 960px) { .trackInline { display: inline; } }
 .trackWait { font-size: 12px; font-weight: 500; color: var(--g500, #8b95a1); }
+/* 이번 주 일정 표와 필터 줄이 붙어 보이지 않게 */
+@media (min-width: 961px) { .weekTop + .chips { margin-top: 44px; } }   /* 휴대폰은 블록 순서가 달라 그대로 */

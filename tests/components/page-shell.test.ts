@@ -154,7 +154,7 @@ describe('예비심사 순위 표 (휴대폰)', () => {
   it('tints the newer year columns, separates the two years and drops the per-number underline', () => {
     const css = readFileSync('src/components/brokers.module.css', 'utf-8');
     const phone = css.slice(css.lastIndexOf('/* 휴대폰 가독성'));
-    expect(phone).toMatch(/:nth-child\(7\)[^{]*\{[^}]*background: var\(--g50\)/);
+    expect(phone).toMatch(/:nth-child\(8\)[^{]*\{[^}]*background: var\(--g50\)/);
     expect(phone).toMatch(/border-left: 1px solid var\(--g200\)/);
     expect(phone).toMatch(/\.countBtn \{ text-decoration: none/);
   });
@@ -301,5 +301,12 @@ describe('주관사 표 머리 글자와 숫자 정렬', () => {
     const css = readFileSync('src/components/brokers.module.css', 'utf8');
     const tail = css.slice(css.lastIndexOf('/* 정렬 화살표'));
     expect(tail).toMatch(/\.arrow\s*\{[^}]*position:\s*absolute/);
+  });
+});
+
+describe('홈: 이번 주 일정과 필터 줄 사이', () => {
+  it('leaves more room under the week box than between other blocks', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.weekTop\s*\+\s*\.chips\s*\{[^}]*margin-top:\s*44px/);
   });
 });

@@ -146,6 +146,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             <tr className={s.years}>
               <th rowSpan={2} className={s.idx} />{(() => { const th = sortTh(0, 'name', '증권사', null, s.broker); return <th {...th.props} rowSpan={2} />; })()}
               <th colSpan={4} className={s.first}>{yy(yearA)}년 누적</th>
+              <th rowSpan={2} className={s.gap} aria-hidden="true" />
               <th colSpan={4} className={`${s.first} ${s.cur}`}>{yy(year)}년 누적</th>
             </tr>
             <tr className={s.cols}>{head(yearA, 0)}{head(year, 1)}</tr>
@@ -162,13 +163,14 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                     <th className={s.broker}>{b}</th>
                     <YearCells row={find(prev, b)} home={b === focus} now={false} label={`${yy(yearA)}년`}
                       open={op?.side === 0 ? op.kind : undefined} onPick={k => toggle(b, 0, k)} />
+                    <td className={s.gap} data-gap="1" aria-hidden="true" />
                     <YearCells row={find(cur, b)} home={b === focus} now label={`${yy(year)}년`}
                       open={op?.side === 1 ? op.kind : undefined} onPick={k => toggle(b, 1, k)} />
                   </tr>
                   {op && (
                     <tr className={s.picksRow}>
                       <td />
-                      <td colSpan={9} data-testid={`picks-${b}`}>
+                      <td colSpan={10} data-testid={`picks-${b}`}>
                         <p className={s.picksHead}>{b}, {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>
                         <ul className={s.picks}>
                           {picked.map(c => (
