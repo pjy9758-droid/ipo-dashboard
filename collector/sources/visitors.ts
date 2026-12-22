@@ -45,8 +45,3 @@ export function withCounted(v: Visitors, c: Counted, from: string): Visitors {
   const sum = (rows: Counted['pages']) => { const m = new Map<string, number>(); for (const r of rows) if (r.date >= since) m.set(r.name, (m.get(r.name) ?? 0) + r.views); return [...m].sort((a, b) => b[1] - a[1]); };
   return { ...v, since, pages: sum(c.pages).map(([path, views]) => ({ path, views })), devices: sum(c.devices).map(([type, views]) => ({ type, views })) };
 }
-
-/** 바닥글 숫자: 그날 방문과 쌓인 날 전체 방문 */
-export function visitCounts(daily: Visitors['daily'], today: string): { today: number; total: number } {
-  return { today: daily.find(d => d.date === today)?.visits ?? 0, total: daily.reduce((n, d) => n + d.visits, 0) };
-}

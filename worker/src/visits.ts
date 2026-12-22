@@ -12,6 +12,10 @@ export class VisitCounter {
   async fetch(req: Request): Promise<Response> {
     const sql = this.ctx.storage.sql;
     const list = (kind: string) => sql.exec('SELECT date, name, n AS views FROM hits WHERE kind = ? ORDER BY date, n DESC, name', kind).toArray();
+    if (new URL(req.url).pathname === '/count') {
+      const [r] = sql.exec('SELECT COALESCE(SUM(visits), 0) AS total, COALESCE(SUM(CASE WHEN date = ? THEN visits END), 0) AS today FROM visits', kstStamp(this.now()).day).toArray() as { today: number; total: number }[];
+      return Response.json({ today: r.today, total: r.total });
+    }
     if (req.method !== 'POST') return Response.json({ daily: sql.exec('SELECT date, views, visits FROM visits ORDER BY date').toArray(), pages: list('page'), devices: list('device') });
     const b = (await req.json().catch(() => null) ?? {}) as { first?: unknown; path?: unknown; device?: unknown };
     const { day } = kstStamp(this.now());

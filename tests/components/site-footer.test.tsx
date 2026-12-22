@@ -33,13 +33,17 @@ describe('footer admin link', () => {
 });
 
 describe('visit count next to 관리', () => {
-  afterEach(cleanup);
-  it('shows today and total visits as bare numbers in brackets after the 관리 link', () => {
-    const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" visits={{ today: 12, total: 3456 }} />);
-    expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('(12) (3,456)');
-  });
-  it('shows nothing when there is no count yet', () => {
+  afterEach(() => { cleanup(); vi.unstubAllGlobals(); resetChatEndpoint(); });
+  const server = (body: unknown) => { resetChatEndpoint(); vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(u.endsWith('chat-endpoint.json') ? { url: 'https://w' } : u === 'https://w/visits/count' ? body : { n: 0 })))); };
+  it('shows today and total visits, read live, as bare numbers in brackets after the 관리 link', async () => {
+    server({ today: 12, total: 3456 });
     const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
+    await waitFor(() => expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('(12) (3,456)'));
+  });
+  it('shows nothing when the server gives no count', async () => {
+    server({ error: 'off' });
+    const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
+    await new Promise(r => setTimeout(r, 30));
     expect(container.querySelector('[data-testid="visits"]')).toBeNull();
   });
 });

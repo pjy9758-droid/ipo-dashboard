@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { decryptJson, type AdminPack } from '@/lib/admin-crypto';
 import type { AdminStats } from '@/lib/admin-stats';
 import s from './admin.module.css';
+import { countedVisitors, type CountedVisits } from '@/lib/visits';
 import { FitLine } from './FitLine';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -68,6 +69,19 @@ export function AdminBoard() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [data, setData] = useState<Payload>();
+  const [counted, setCounted] = useState<Visitors>();
+  // 방문자: 들어오는 순간 서버에서 실제 숫자를 읽는다. 못 읽을 때만 배포 때 담아 둔 값을 보여 준다
+  useEffect(() => {
+    if (!data) return;
+    let live = true;
+    (async () => {
+      const url = await chatEndpoint();
+      if (!url) return;
+      const r = await fetch(`${url}/visits`, { headers: { 'x-stats-key': await hex(`${pw}:chat-stats`) }, cache: 'no-store' });
+      if (r.ok && live) setCounted(countedVisitors(await r.json() as CountedVisits));
+    })().catch(() => {});
+    return () => { live = false; };
+  }, [data, pw]);
 
   async function open(e: FormEvent) {
     e.preventDefault(); setBusy(true); setErr('');
@@ -94,7 +108,7 @@ export function AdminBoard() {
 
   const { stats, runs = [], visitors, chat } = data;
   const c = chat && 'month' in chat ? chat : undefined;
-  const v = visitors && 'daily' in visitors ? visitors : undefined;
+  const v = counted ?? (visitors && 'daily' in visitors ? visitors : undefined);
   const last30 = v?.daily.slice(-30) ?? [];
   const lastEst = v?.daily.filter(d => !d.exact).at(-1)?.date;
   const about = (n: number, d: { exact?: boolean }) => `${d.exact || !n ? '' : '약 '}${n.toLocaleString()}`;
@@ -122,7 +136,7 @@ export function AdminBoard() {
       </section>
 
       <section className={s.sec} data-testid="visitors">
-        <h2>방문자 <small>하루 단위 집계, 매일 쌓음</small></h2>
+        <h2>방문자 {counted && <small>{md(counted.daily[0].date)}부터 한 건씩 센 값, 지금 기준</small>}</h2>
         {!v ? <p className={s.muted}>{visitors && 'error' in visitors ? `불러오지 못함: ${visitors.error}` : '방문자 통계 설정 전 (Cloudflare 웹 애널리틱스)'}</p> : <>
           <div className={s.kpis}>
             <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
@@ -145,7 +159,7 @@ export function AdminBoard() {
             <table className={s.table}><thead><tr><th>날짜</th><th>요일</th><th className={s.r}>조회</th><th className={s.r}>방문</th></tr></thead>
               <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{about(d.views, d)}</td><td className={s.r}>{about(d.visits, d)}</td></tr>)}</tbody></table>
           </div>
-          <p className={s.muted}>{v.since ? `아래 두 표는 ${md(v.since)}부터 한 건씩 센 값` : '아래 두 표는 최근 30일, 10단위 추정치'}</p>
+          {!counted && <p className={s.muted}>{v.since ? `아래 두 표는 ${md(v.since)}부터 한 건씩 센 값` : '아래 두 표는 최근 30일, 10단위 추정치'}</p>}
           <div className={s.two}>
             <table className={s.table} data-testid="admin-pages"><thead><tr><th>많이 본 페이지</th><th>메뉴</th><th className={s.r}>조회</th><th className={s.r}>비율</th></tr></thead>
               <tbody>{pageRows(v.pages).slice(0, 10).map(p => <tr key={p.path}><td title={p.path}>{p.name}</td><td className={s.muted}>{p.group}</td><td className={s.r}>{about(p.views, { exact: !!v.since })}</td><td className={s.r}>{Math.round(p.share * 100)}%</td></tr>)}</tbody></table>

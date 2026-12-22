@@ -52,12 +52,6 @@ export function loadIndex(): import('./benchmark').IndexData | undefined {
 }
 
 /** 회사 id → 표준산업분류 코드 (섹터별 통계). 아직 없으면 빈 값 */
-/** 바닥글 방문 숫자 (배포 때만 생김) */
-export function loadVisitCount(): { today: number; total: number } | undefined {
-  const f = join(process.cwd(), 'data', 'visit-count.json');
-  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf-8')) : undefined;
-}
-
 export function loadIndustry(): Record<string, string> {
   return existsSync(join(process.cwd(), 'data', 'industry.json')) ? read('industry.json') : {};
 }

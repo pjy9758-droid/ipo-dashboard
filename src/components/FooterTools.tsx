@@ -16,6 +16,18 @@ export function AdminLink() {
   return <Link href="/admin/" className={s.admin} data-new={fresh ? '' : undefined}>관리</Link>;
 }
 
+/** 관리 옆 숫자: (오늘 방문) (전체 방문). 서버가 센 값을 화면을 열 때 읽는다 */
+export function VisitCount() {
+  const [n, setN] = useState<{ today: number; total: number }>();
+  useEffect(() => {
+    let live = true;
+    chatEndpoint().then(u => (u ? fetch(`${u}/visits/count`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)) : null))
+      .then((x: { today?: number; total?: number } | null) => { if (live && typeof x?.today === 'number' && typeof x.total === 'number') setN({ today: x.today, total: x.total }); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
+  return n ? <span className={s.admin} data-testid="visits">({n.today.toLocaleString('ko-KR')}) ({n.total.toLocaleString('ko-KR')})</span> : null;
+}
+
 /** 오류 제보: 누르면 글 칸이 열리고, 보내면 관리자 화면에 쌓인다 */
 export function ReportButton() {
   const [open, setOpen] = useState(false);

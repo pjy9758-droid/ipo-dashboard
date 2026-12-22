@@ -37,16 +37,6 @@ describe('mergeDaily (하루씩 쌓기)', () => {
   });
 });
 
-import { visitCounts } from '../../collector/sources/visitors';
-describe('visitCounts', () => {
-  it('gives today\'s visits and the total over every stored day', () => {
-    const d = [{ date: '2026-12-17', views: 30, visits: 12 }, { date: '2026-12-18', views: 9, visits: 5 }];
-    expect(visitCounts(d, '2026-12-18')).toEqual({ today: 5, total: 17 });
-    expect(visitCounts(d, '2026-12-19')).toEqual({ today: 0, total: 17 });
-    expect(visitCounts([], '2026-12-18')).toEqual({ today: 0, total: 0 });
-  });
-});
-
 describe('정확히 센 날과 추정한 날', () => {
   it('an exact day replaces the estimate and is never overwritten by one; the first (partial) counted day stays an estimate', () => {
     const est = [{ date: '2026-12-22', views: 530, visits: 50 }, { date: '2026-12-23', views: 400, visits: 40 }];

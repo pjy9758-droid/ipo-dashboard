@@ -1,11 +1,11 @@
-import { AdminLink, ReportButton } from './FooterTools';
+import { AdminLink, ReportButton, VisitCount } from './FooterTools';
 import s from './sitefooter.module.css';
 import { ShibaWalker } from './ShibaWalker';
 
 const kst = (iso: string) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
 
 /** 모든 페이지 맨 아래 유의사항 */
-export function SiteFooter({ updatedAt, visits }: { updatedAt?: string; visits?: { today: number; total: number } }) {
+export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
   return (
     <footer className={s.foot}>
       <div className={s.inner}>
@@ -18,7 +18,7 @@ export function SiteFooter({ updatedAt, visits }: { updatedAt?: string; visits?:
             <a href="https://dart.fss.or.kr" target="_blank" rel="noreferrer">DART 전자공시</a>,{' '}
             <a href="https://kind.krx.co.kr" target="_blank" rel="noreferrer">KIND</a></li>
           <li>이 사이트가 정리하고 계산한 자료와 화면을 무단으로 복제하거나 자동으로 수집해 다시 게시하는 것을 금합니다. DART, KIND, KRX의 공시 원문은 해당하지 않습니다.</li>
-          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'}, 평일 하루 4번(오전 7시, 낮 12시, 오후 4시, 오후 7시), 주말 2번(오전 7시, 오후 7시) 갱신합니다. <AdminLink />{visits && <span className={s.admin} data-testid="visits">({visits.today.toLocaleString('ko-KR')}) ({visits.total.toLocaleString('ko-KR')})</span>}</li>
+          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'}, 평일 하루 4번(오전 7시, 낮 12시, 오후 4시, 오후 7시), 주말 2번(오전 7시, 오후 7시) 갱신합니다. <AdminLink /><VisitCount /></li>
         </ul>
         <ReportButton />
       </div>

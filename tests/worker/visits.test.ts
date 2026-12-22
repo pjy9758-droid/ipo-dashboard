@@ -25,3 +25,11 @@ describe('방문 계수기', () => {
     expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 2, visits: 0 }], pages: [], devices: [] });
   });
 });
+
+describe('바닥글 숫자', () => {
+  it('gives only today and the total visits, by Korean date', async () => {
+    let now = new Date('2026-12-22T01:00:00Z'); const o = make(() => now);
+    await hit(o, { first: true }); await hit(o, { first: true }); now = new Date('2026-12-23T01:00:00Z'); await hit(o, { first: true }); await hit(o, { first: false });
+    expect(await (await o.fetch(new Request('https://x/count'))).json()).toEqual({ today: 1, total: 3 });
+  });
+});

@@ -77,6 +77,11 @@ export default {
       const r = await env.VISITS.get(env.VISITS.idFromName('site')).fetch(new Request('https://visits/visit', { method: 'POST', body: text }));
       return json(await r.json(), r.status, h);
     }
+    // 바닥글 숫자: 오늘과 전체 방문 수만 누구에게나
+    if (path === '/visits/count' && req.method === 'GET') {
+      if (!env.VISITS) return json({ error: 'off' }, 503, h);
+      return json(await (await env.VISITS.get(env.VISITS.idFromName('site')).fetch(new Request('https://visits/count'))).json(), 200, { ...h, 'cache-control': 'no-store' });
+    }
     if (path === '/visits' && req.method === 'GET') {
       if (!admin) return json({ error: 'forbidden' }, 403, h);
       return env.VISITS ? json(await (await env.VISITS.get(env.VISITS.idFromName('site')).fetch(new Request('https://visits/visits'))).json(), 200, h) : json({ daily: [], pages: [], devices: [] }, 200, h);
