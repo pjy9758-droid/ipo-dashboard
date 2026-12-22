@@ -81,13 +81,13 @@ describe('고른 기준의 칸 음영', () => {
   });
 });
 
-describe('휴대폰에서 인수수수료를 고르면', () => {
-  it('the fee column takes the place of the lead-count column', () => {
-    const { container } = render(<LeagueBoard records={records} today={T} asOf={T} />);
-    fireEvent.click(screen.getByRole('button', { name: '인수수수료' }));
-    expect(container.querySelector('[data-key="fee"]')).toBeTruthy();
+describe('휴대폰 리그테이블', () => {
+  it('the amount sits under the bar, so lead count and fee always have a column each', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    expect(document.body.textContent).toContain('휴대폰에서는 대표 딜 평균·최근 딜을 뺍니다');
     const css = readFileSync('src/components/league.module.css', 'utf8'), phone = css.slice(css.indexOf('/* 휴대폰: 순위'));
-    expect(phone).toMatch(/\[data-key='fee'\] \.row > :nth-child\(4\)[^{]*\{ display: none; \}/);
-    expect(phone).toMatch(/\[data-key='fee'\] \.row > :nth-child\(6\)[^{]*\{ display: flex/);
+    expect(phone).toMatch(/\.row > :nth-child\(3\) \{[^}]*grid-column: 2; grid-row: 2/);
+    expect(phone).toMatch(/\.row > :nth-child\(5\), [^{]*\.row > :nth-child\(7\) \{ display: none; \}/);
+    expect(phone).not.toContain("data-key='fee'");
   });
 });

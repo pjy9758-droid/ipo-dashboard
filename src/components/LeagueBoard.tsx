@@ -47,7 +47,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}
         </p>
       </header>
-      <PcNote>휴대폰에서는 인수금액·대표주관 건수만 보여 줍니다. 인수수수료는 기준에서 고르면 나오고, 대표 딜 평균·최근 딜은 PC 화면에서 볼 수 있습니다.</PcNote>
+      <PcNote>휴대폰에서는 대표 딜 평균·최근 딜을 뺍니다. PC 화면에서 볼 수 있습니다.</PcNote>
 
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기">
@@ -76,7 +76,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
 
       {t.rows.length === 0 ? <p className={s.empty}>이 해에 인수 정보가 있는 상장 없음</p> : (
         <div className={s.scroll}>
-          <div className={s.list} data-key={key}>
+          <div className={s.list}>
             <div className={s.listhead}>
               <span /><span>증권사</span><span className={s.r}>인수금액</span><span className={s.r}>대표주관</span>
               <span className={s.r}>대표 딜 평균</span><span className={s.r}>인수수수료</span><span>최근 대표주관</span>
@@ -95,7 +95,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 </span>
                 <span className={s.r} data-hit={hit('amount')}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
                 <span className={s.r} data-hit={hit('lead')}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
-                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동\u00a0${r.deals.co}`, r.deals.under && `인수\u00a0${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
