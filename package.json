@@ -8,6 +8,7 @@
     "test": "vitest run",
     "collect": "tsx collector/run.ts",
     "backfill": "tsx collector/backfill.ts",
+    "remerge": "tsx collector/remerge.ts",
     "index": "tsx collector/index-bench.ts",
     "industry": "tsx collector/industry-codes.ts",
     "nowfin": "tsx collector/now-fin.ts",

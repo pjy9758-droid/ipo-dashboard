@@ -107,13 +107,14 @@ jobs:
           mkdir -p public && git add data public
           git diff --cached --quiet && { echo "no change"; exit 0; }
           MSG="data: update $(TZ=Asia/Seoul date '+%F %H:%M') KST"
-          # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
+          # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 실행이 바꾼 파일만 얹고, 회사 목록은 최신 코드로 다시 합친다.
           # 테마 일괄 다시 읽기가 도는 중이면 테마·위험요소 파일은 그쪽 결과를 그대로 둔다
           gh run list --repo "$GITHUB_REPOSITORY" --workflow themes-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q . && touch /tmp/themes-backfill-active || true
           gh run list --repo "$GITHUB_REPOSITORY" --workflow estimates-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q . && touch /tmp/estimates-backfill-active || true
-          cp -r data /tmp/fresh-data && mkdir -p public/disclosures && cp -r public/disclosures /tmp/fresh-disclosures
+          bash .github/apply-fresh.sh save /tmp/fresh
           for i in 1 2 3 4; do
-            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && { cp data/visitors.enc.json /tmp/vh 2>/dev/null || rm -f /tmp/vh; } && rm -rf data && cp -r /tmp/fresh-data data && { [ ! -f /tmp/vh ] || cp /tmp/vh data/visitors.enc.json; } && mkdir -p public && rm -rf public/disclosures && cp -r /tmp/fresh-disclosures public/disclosures \
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && bash /tmp/fresh/apply-fresh.sh apply /tmp/fresh \
+              && npm run remerge \
               && { [ ! -f /tmp/themes-backfill-active ] || git checkout -q HEAD -- data/themes.json data/risks.json && { rm -rf data/risk-text; git checkout -q HEAD -- data/risk-text 2>/dev/null || true; }; } \
               && { [ ! -f /tmp/estimates-backfill-active ] || git checkout -q HEAD -- data/estimates.json; } \
               && { git checkout -q HEAD -- data/live-prices.json 2>/dev/null || true; } \

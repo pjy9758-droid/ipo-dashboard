@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { marketTemperature } from '@/lib/temperature';
 import { estimateAllotment } from '@/lib/allot-calc';
-import { fmtSignedPct, fmtPct } from '@/lib/format';
+import { fmtMD, fmtSignedPct, fmtPct } from '@/lib/format';
 
 const comp0 = (x: number) => `${Math.round(x).toLocaleString('ko-KR')}:1`;
 import s from './homeextras.module.css';
@@ -102,7 +102,7 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
       <h3>청약 배정 계산기 <small>예상치</small></h3>
       {!co ? <p className={s.note}>지금 청약을 앞둔 회사가 없습니다.</p> : <>
         <div className={s.form}>
-          <label>회사<select value={id} onChange={ev => { setId(ev.target.value); setCompIn(undefined); }}>{cands.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}</select></label>
+          <label>회사<select value={id} onChange={ev => { setId(ev.target.value); setCompIn(undefined); }}>{cands.map(r => <option key={r.id} value={r.id}>{r.name} {`(청약 ${fmtMD(r.dates.subscriptionStart)}${r.dates.subscriptionEnd && r.dates.subscriptionEnd !== r.dates.subscriptionStart ? `~${fmtMD(r.dates.subscriptionEnd)}` : ''})`}</option>)}</select></label>
           <label>증거금<input inputMode="numeric" aria-label="증거금" value={deposit ? Number(deposit).toLocaleString('ko-KR') : ''} onChange={ev => setDeposit(ev.target.value.replace(/\D/g, ''))} /><em>원</em></label>
           <label>경쟁률<input inputMode="decimal" aria-label="경쟁률" value={comp} onChange={ev => setCompIn(ev.target.value.replace(/[^\d.]/g, ''))} /><em>:1</em></label>
           <label>청약 건수<input inputMode="numeric" aria-label="청약 건수" placeholder="모르면 비움" value={accounts ? Number(accounts).toLocaleString('ko-KR') : ''} onChange={ev => setAccounts(ev.target.value.replace(/\D/g, ''))} /><em>건</em></label>

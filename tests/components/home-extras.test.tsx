@@ -40,6 +40,10 @@ describe('청약 배정 계산기', () => {
     expect(out).toContain('비례 0.1주');
     expect(box.textContent).toContain('예상');
   });
+  it('each company choice says when its subscription is, so it is clear why only these are listed', () => {
+    render(<AllotCalc records={[up]} today={TODAY} />);
+    expect(within(screen.getByTestId('allot')).getByRole('option').textContent).toBe('청약예정 (청약 12.28)');
+  });
   it('a company without competition yet uses the expected competition you type', () => {
     const noComp = { ...up, results: {} };
     render(<AllotCalc records={[noComp]} today={TODAY} />);

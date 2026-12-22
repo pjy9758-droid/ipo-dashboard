@@ -34,10 +34,10 @@ jobs:
           git add data
           git diff --cached --quiet && { echo "no change"; exit 0; }
           MSG="data: backfill 2016 → $(TZ=Asia/Seoul date +%F)"
-          # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 수집 결과(data/)만 얹는다.
-          cp -r data /tmp/fresh-data
+          # 실행이 시작된 뒤 다른 커밋(코드나 데이터)이 올라왔을 수 있다. 최신 브랜치 위에 이번 실행이 바꾼 파일만 얹고, 회사 목록은 최신 코드로 다시 합친다.
+          bash .github/apply-fresh.sh save /tmp/fresh
           for i in 1 2 3 4; do
-            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && rm -rf data && cp -r /tmp/fresh-data data \
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard "origin/$GITHUB_REF_NAME" && bash /tmp/fresh/apply-fresh.sh apply /tmp/fresh && npm run remerge \
               && git add -A data && { git diff --cached --quiet || git commit -q -m "$MSG"; } && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
             sleep $((i*10))
           done
