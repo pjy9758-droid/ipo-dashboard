@@ -16,7 +16,7 @@ const median = (xs: number[]) => {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };
 
-/** 분기별 확정공모가 위치와 첫날 수익률 구간. 상장일 기준, 스팩 제외, 최근 n개 분기 */
+/** 분기별 확정공모가 위치와 첫날 수익률 구간. 상장일 기준, 일반 상장만, 최근 n개 분기 */
 export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): QuarterPricing[] {
   return group(records, today, d => `${d.slice(0, 4)} ${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}Q`).slice(0, n);
 }
@@ -30,12 +30,12 @@ export function pricingGroups(records: IpoRecord[], today: string, unit: 'year' 
     : group(inYear, today, d => `${d.slice(0, 4)}.${d.slice(5, 7)}`);
 }
 
-/** 오늘까지 상장한 회사(스팩 제외)를 key별로 묶어 확정가 위치·기관경쟁률·첫날 수익률을 센다 */
+/** 오늘까지 상장한 회사(일반 상장만)를 key별로 묶어 확정가 위치·기관경쟁률·첫날 수익률을 센다 */
 function group(records: IpoRecord[], today: string, keyOf: (listing: string) => string): QuarterPricing[] {
   const by = new Map<string, IpoRecord[]>();
   for (const r of records) {
     const d = r.dates.listing;
-    if (!d || d > today || r.listingType === 'spac') continue;
+    if (!d || d > today || r.listingType !== 'general') continue;
     const k = keyOf(d);
     by.set(k, [...(by.get(k) ?? []), r]);
   }

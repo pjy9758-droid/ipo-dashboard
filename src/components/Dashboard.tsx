@@ -2,6 +2,7 @@
 import { MetaLine } from './MetaLine';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
+import { HomePricing } from './HomePricing';
 import { HomeExtras } from './HomeExtras';
 import { StackBar } from './StackBar';
 import { FitLine } from './FitLine';
@@ -134,6 +135,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={s.main}>
           <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
+          <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           <HomeExtras records={records} today={today} />
           <HomeWatch rows={live} today={today} />
           <Trend rows={live} today={today} />

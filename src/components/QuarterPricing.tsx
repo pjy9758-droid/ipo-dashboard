@@ -23,7 +23,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
   return (
     <section className={s.pricing} data-testid="quarters">
       <h3>확정공모가와 첫날 수익률</h3>
-      <p>상장일 기준, 스팩 제외, 줄을 누르면 회사 목록</p>
+      <p>상장일 기준, 일반 상장만, 줄을 누르면 회사 목록</p>
       <div className={s.pUnits}>
         {UNITS.map(([u, label]) => (
           <button key={u} type="button" aria-pressed={unit === u} className={unit === u ? s.on : ''} onClick={() => { setUnit(u); setOpen(null); }}>{label}</button>

@@ -1,0 +1,35 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
+import { HomePricing } from '@/components/HomePricing';
+import { pricingGroups } from '@/lib/pricing';
+import { rec } from '../helpers/record';
+
+afterEach(cleanup);
+const L = (id: string, listing: string, finalPrice: number, close: number | undefined, extra = {}) =>
+  rec({ id, name: id, listingType: 'general', dates: { listing }, offer: { priceBandLow: 8000, priceBandHigh: 10000, finalPrice }, prices: close ? { firstDayClose: close } : {}, results: { institutionalCompetition: 100 }, ...extra });
+const rs = [L('a', '2026-10-01', 10000, 25000), L('b', '2026-11-01', 12000, 13000), L('c', '2026-12-01', 7000, 6000), L('today', '2026-12-22', 10000, undefined),
+  L('q3', '2026-08-01', 8000, 7000), L('q1', '2026-02-01', 10000, 11000), L('old', '2025-11-01', 10000, 11000),
+  L('merge', '2026-12-02', 10000, 10000, { listingType: 'spac_merger' }), L('tr', '2026-12-03', 10000, 10000, { listingType: 'transfer' })];
+
+describe('홈: 확정공모가와 첫날 수익률', () => {
+  it('shows the last four quarters with listings, oldest first, general listings only', () => {
+    render(<HomePricing rows={rs} today="2026-12-22" onPick={() => {}} />);
+    expect(screen.getAllByTestId('hp-q').map(q => within(q).getByRole('heading', { level: 4 }).textContent)).toEqual(['25년 4분기', '26년 1분기', '26년 3분기', '26년 4분기']);
+    const q4 = screen.getAllByTestId('hp-q')[3];
+    expect(within(q4).getByTestId('hp-listed').textContent).toBe('상장 4곳');
+    expect(within(q4).getByTestId('hp-band').textContent).toContain('75%');       // 10000·12000·10000 / 4
+    expect(within(q4).getByTestId('hp-first').textContent).toContain('67%');      // 종가가 나온 3곳 중 2곳
+    expect(within(q4).getByTestId('hp-first').textContent).toContain('3곳 중 2곳');
+  });
+  it('each number opens the companies behind it', () => {
+    const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
+    const q4 = screen.getAllByTestId('hp-q')[3];
+    fireEvent.click(within(q4).getByTestId('hp-band')); expect(pick.mock.calls[0]).toEqual(['26년 4분기 상단 이상 확정', ['today', 'b', 'a']]);
+    fireEvent.click(within(q4).getByTestId('hp-first')); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]);
+    fireEvent.click(within(q4).getByTestId('hp-listed')); expect(pick.mock.calls[2][1]).toHaveLength(4);
+  });
+  it('the statistics table counts general listings only, like its note says', () => {
+    expect(pricingGroups(rs, '2026-12-22', 'quarter', 2026).find(q => q.quarter === '2026 4Q')!.listed).toBe(4);
+  });
+});
