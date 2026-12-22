@@ -12,12 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Demand-forecast result tables whose institutional rate was not read (기관경쟁률 표 원문)
+      - name: Technology-evaluation grades in prospectuses (기술평가 등급 문장)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: |
-          for a in 2017_데이타솔루션:20170721000019 2017_이더블유케이:20170808000038 2018_엔지켐생명과학:20180207000113 2018_베스파:20181119000238 2019_코윈테크:20190723000071 2019_라닉스:20190903000122 2020_드림씨아이에스:20200511000330 2020_서울바이오시스:20200225001767 2021_솔루엠:20210120000138 2021_프레스티지바이오파마:20210122000280 2022_더블유씨피:20220919000100 2022_삼성기업인수목적7호:20221014000033 2023_스마트레이더시스템:20230809000641 2023_삼성기업인수목적8호:20230217000785 2024_하나31호기업인수목적:20240221001629 2024_그리드위즈:20240531001586 2025_미래에셋비전스팩11호:20251209000369 2025_비엔케이제3호스팩:20251110000136 2026_메리츠제2호스팩:20260608000229 2026_매드업:20260622000382; do
-            SPAN=45000 BEFORE=3000 LAST=1 python3 repo/.github/probe-raw.py "${a%%:*} ${a##*:} 확약기간별|확약 기간별|확약 기관수|확약기관수|확약 신청" || true
-          done
+        run: python3 repo/.github/probe-grade.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
