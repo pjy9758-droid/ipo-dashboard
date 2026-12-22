@@ -20,3 +20,4 @@
 .left { margin-top: 6px; font-size: 13px; color: var(--g500); }
 @media (max-width: 600px) { .form { flex-direction: column; } .go { padding: 12px; } .exLabel { width: 100%; } }
 .bot { display: flex; justify-content: flex-end; }   /* 확인이 필요할 때만 상자가 나타난다 */
+.note + .note { margin-top: 4px; }

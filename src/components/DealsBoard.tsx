@@ -162,7 +162,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
               const tr = trackLabel(r);
               return (
                 <tr key={r.id}>
-                  <td className={s.name}><Link href={`/company/${r.id}/`}><span data-testid="deal-name">{r.name}</span></Link>
+                  <td className={s.name}><Link href={`/company/${r.id}/`} {...(r.name.length > 8 ? { 'data-long': '' } : {})}><span data-testid="deal-name">{r.name}</span></Link>
                     <span className={d.meta} data-testid="deal-meta"><MarketTag market={r.market} />{leadBrokers(r).length > 0 && <span className={d.uw} data-testid="deal-uw">{leadBrokers(r).join('·')}</span>}</span>
                     {tr && <small className={d.tr}>{tr}</small>}</td>
                   <td>{r.dates.listing}</td>

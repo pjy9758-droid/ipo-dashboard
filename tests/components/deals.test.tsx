@@ -210,3 +210,12 @@ describe('딜 목록 일반경쟁률', () => {
     expect(cells[heads.indexOf('일반경쟁률')]).toBe('1,795.6:1');
   });
 });
+
+describe('휴대폰 딜 이름 칸', () => {
+  it('marks long names so they may break, and lets the broker list wrap', () => {
+    const r = rec({ id: 'L', name: 'HD현대마린솔루션', dates: { listing: '2026-11-01' }, offer: { finalPrice: 10000 } });
+    render(<DealsBoard records={[r]} today="2026-12-21" asOf="2026-12-21" />);
+    expect(screen.getByTestId('deal-name').closest('a')!.hasAttribute('data-long')).toBe(true);
+    expect(readFileSync('src/components/deals.module.css', 'utf-8')).not.toMatch(/\.uw\s*\{[^}]*nowrap/);
+  });
+});

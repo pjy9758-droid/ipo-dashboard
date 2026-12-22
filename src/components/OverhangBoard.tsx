@@ -5,6 +5,7 @@ import type { IpoRecord } from '@/lib/types';
 import type { Holding } from '@/lib/holdings';
 import { overhangRows } from '@/lib/overhang';
 import { DASH, MARKET_LABEL, fmtSignedPct } from '@/lib/format';
+import { leadBrokers } from '@/lib/brokers';
 import s from './overhang.module.css';
 import { FitLine } from './FitLine';
 
@@ -20,6 +21,7 @@ export function OverhangBoard({ records, holdings, today, asOf }: { records: Ipo
   const all = useMemo(() => overhangRows(records, holdings, today, days), [records, holdings, today, days]);
   const rows = above ? all.filter(r => (r.ret ?? -1) > 0) : all;
   const companies = new Set(rows.map(r => r.id)).size;
+  const byId = useMemo(() => new Map(records.map(r => [r.id, leadBrokers(r).join(', ')])), [records]);
   return (
     <main className={s.wrap}>
       <header className={s.head}>
@@ -35,11 +37,12 @@ export function OverhangBoard({ records, holdings, today, asOf }: { records: Ipo
       {rows.length ? (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>해제일</th><th>회사</th><th>풀리는 물량</th><th className={s.r}>규모</th><th className={s.r}>공모가</th><th className={s.r}>현재가</th><th className={s.r}>공모가 대비</th></tr></thead>
+            <thead><tr><th>해제일</th><th>회사</th><th>대표주관</th><th>풀리는 물량</th><th className={s.r}>규모</th><th className={s.r}>공모가</th><th className={s.r}>현재가</th><th className={s.r}>공모가 대비</th></tr></thead>
             <tbody>{rows.map(r => (
               <tr key={`${r.date}-${r.id}-${r.label}`} data-testid="oh-row">
                 <td className={s.when}><b>{md(r.date)}</b><span className={r.dday <= 7 ? s.soon : s.wait}>{r.dday === 0 ? '오늘' : `D-${r.dday}`}</span></td>
-                <td className={s.company}><Link href={`/company/${r.id}/`}>{r.name}</Link><small>{MARKET_LABEL[r.market]}</small></td>
+                <td className={s.company}><Link href={`/company/${r.id}/`}>{r.name}</Link><small>{MARKET_LABEL[r.market]}<span className={s.uwPh}>{byId.get(r.id) ? ` ${byId.get(r.id)}` : ''}</span></small></td>
+                <td className={s.uw}>{byId.get(r.id) || DASH}</td>
                 <td><span className={`${s.kind} ${r.kind === 'institution' ? s.inst : r.kind === 'warrant' ? s.warrant : ''}`}>{r.label}</span></td>
                 <td className={s.r}>{r.kind === 'institution'
                   ? <span className={s.muted}>확약 비율 {((r.lockupRatio ?? 0) * 100).toFixed(1)}%</span>

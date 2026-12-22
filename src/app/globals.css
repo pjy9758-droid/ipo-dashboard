@@ -48,3 +48,12 @@ select:not([multiple]):hover { border-bottom-color: var(--g900) !important; }
 button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !important; }
 /* 고르기 상자 글자: 브라우저 기본(13.3px) 대신 본문 크기. :where라 페이지별 크기 지정이 이긴다 */
 :where(select:not([multiple])) { font: inherit; font-size: 15px; color: var(--g900); }
+
+/* 인쇄: 메뉴·바닥글·필터·버튼 줄은 빼고, 옆으로 넘치던 표는 다 보이게 */
+@media print {
+  nav, footer, [data-noprint], [data-testid="nav-sub"] { display: none !important; }
+  [class*="scroll"], [class*="Scroll"] { overflow: visible !important; }
+  table { min-width: 0 !important; }
+  body { font-size: 12px; }
+  a { color: inherit; text-decoration: none; }
+}

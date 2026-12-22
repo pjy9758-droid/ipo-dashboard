@@ -28,9 +28,12 @@
 /* 머리줄 고정은 표가 옆으로 안 밀리는 넓은 화면에서만 (좁은 화면에선 첫 줄을 덮음) */
 @media (min-width: 1440px) { .scroll { overflow-x: visible; } .table thead th { position: sticky; top: var(--stick); z-index: 2; } }
 /* 휴대폰: 해제일·회사·풀리는 물량·공모가 대비만 */
+.uw { color: var(--g800); word-break: keep-all; }
+.uwPh { display: none; }
 @media (max-width: 640px) {
   .table { min-width: 0; font-size: 13.5px; }
-  .table th:nth-child(4), .table td:nth-child(4), .table th:nth-child(5), .table td:nth-child(5), .table th:nth-child(6), .table td:nth-child(6) { display: none; }
+  .table th:nth-child(3), .table td:nth-child(3), .table th:nth-child(5), .table td:nth-child(5), .table th:nth-child(6), .table td:nth-child(6), .table th:nth-child(7), .table td:nth-child(7) { display: none; }
+  .uwPh { display: inline; }   /* 휴대폰은 대표주관을 시장 옆에 */
   .table th, .table td { padding: 10px 6px; white-space: normal; word-break: keep-all; }
   .when b { display: block; margin: 0 0 4px; } .kind { display: inline-block; line-height: 1.35; }
 }

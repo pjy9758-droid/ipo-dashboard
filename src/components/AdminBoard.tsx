@@ -50,7 +50,7 @@ function ReportsBox({ pw }: { pw: string }) {
   };
   return (
     <section className={s.sec} data-testid="admin-reports">
-      <h2>오류 제보 {list && list !== 'err' && <small>{list.items.length}건, 안 읽음 {list.unread}건</small>}
+      <h2>오류 제보·건의사항 {list && list !== 'err' && <small>{list.items.length}건, 안 읽음 {list.unread}건</small>}
         {list && list !== 'err' && list.unread > 0 && <button type="button" className={s.readAll} onClick={readAll}>모두 읽음</button>}</h2>
       {list === null ? <p className={s.muted}>불러오는 중</p> : list === 'err' ? <p className={s.muted}>제보를 불러오지 못했습니다. 채팅 서버 배포와 ADMIN_PASSWORD를 확인하십시오.</p>
         : list.items.length === 0 ? <p className={s.muted}>아직 없음</p> : (

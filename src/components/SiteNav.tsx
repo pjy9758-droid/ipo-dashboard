@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import s from './sitenav.module.css';
 import { NavScroll } from './NavScroll';
+import { PrintButton } from './PrintButton';
 import { SearchBox } from './SearchBox';
 
 type Page = 'home' | 'calendar' | 'listings' | 'stats' | 'stats-pricing' | 'stats-after' | 'stats-review' | 'stats-sectors' | 'brokers' | 'league' | 'compete' | 'holdings' | 'overhang' | 'weekly' | 'queue' | 'deals' | 'risks' | 'estimates' | 'ask' | 'policy' | 'disclosures' | 'company';
@@ -52,6 +53,7 @@ export function SiteNav({ current }: { current: Page }) {
       {group && group.tabs.length > 1 && (
         <NavScroll className={s.tabs} testId="nav-sub">
           {group.tabs.map(t => <Link key={t.key} href={t.href} className={t.key === current ? s.tabOn : ''} aria-current={t.key === current ? 'page' : undefined}>{t.label}</Link>)}
+          {group.work && <PrintButton />}
         </NavScroll>
       )}
     </>

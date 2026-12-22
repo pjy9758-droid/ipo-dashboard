@@ -49,3 +49,14 @@ describe('nav', () => {
     expect(screen.getAllByRole('link', { name: '오버행' })[0].getAttribute('href')).toMatch(/^\/overhang\/?$/);
   });
 });
+
+describe('물량 해제 대표주관', () => {
+  it('shows the lead underwriter of each company in its own column', () => {
+    const c = rec({ id: 'c', name: '마바', dates: { listing: '2026-11-20' }, offer: { finalPrice: 10_000, underwriters: ['한국투자증권', '삼성증권'] }, results: { lockupRatio: 0.2 } });
+    const { container } = render(<OverhangBoard records={[c]} holdings={[]} today={T} asOf={T} />);
+    const heads = [...container.querySelectorAll('thead th')].map(x => x.textContent);
+    const i = heads.indexOf('대표주관');
+    expect(i).toBe(heads.indexOf('회사') + 1);
+    expect(screen.getAllByTestId('oh-row')[0].children[i].textContent).toBe('한투, 삼성');
+  });
+});

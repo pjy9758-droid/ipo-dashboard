@@ -32,15 +32,15 @@ export function ReportButton() {
       const r = await fetch(`${u}/report`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, contact, page: location.pathname }) });
       const x = await r.json() as { ok?: boolean; error?: string };
       if (!x.ok) throw new Error(x.error ?? '보내지 못했습니다. 잠시 뒤 다시 보내 주세요.');
-      setText(''); setContact(''); setState({ ok: true, msg: '제보를 보냈습니다. 확인한 뒤 고치겠습니다.' });
+      setText(''); setContact(''); setState({ ok: true, msg: '보냈습니다. 확인한 뒤 반영하겠습니다.' });
     } catch (err) { setState({ msg: (err as Error).message }); }
   };
   return (
     <div className={s.report}>
-      <button type="button" className={s.reportBtn} aria-expanded={open} onClick={() => setOpen(!open)}>오류 제보</button>
+      <button type="button" className={s.reportBtn} aria-expanded={open} onClick={() => setOpen(!open)}>오류 제보·건의사항</button>
       {open && (
         <form onSubmit={send} className={s.reportForm}>
-          <textarea aria-label="제보 내용" value={text} maxLength={2000} rows={3} placeholder="틀린 숫자나 날짜, 안 보이는 화면 등을 적어 주십시오. 지금 보고 있는 페이지 주소는 함께 보내집니다." onChange={e => setText(e.target.value)} />
+          <textarea aria-label="제보 내용" value={text} maxLength={2000} rows={3} placeholder="틀린 숫자나 날짜, 안 보이는 화면, 있었으면 하는 기능을 적어 주십시오. 지금 보고 있는 페이지 주소는 함께 보내집니다." onChange={e => setText(e.target.value)} />
           <div>
             <input aria-label="연락처 (선택)" value={contact} maxLength={200} placeholder="연락처 (선택, 답이 필요할 때만)" onChange={e => setContact(e.target.value)} />
             <button type="submit" disabled={state.busy}>보내기</button>

@@ -68,6 +68,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
         <FitLine as="p" className={s.sub} min={11}>사이트에 모은 증권신고서·DART·KIND 자료에서 AI가 찾아 답합니다</FitLine>
       </header>
       <p className={k.note} data-testid="ask-note">미리 수집한 {years ? `${years[0]}~${years[1]}년 ` : ''}증권신고서 {filings.toLocaleString('ko-KR')}건의 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
+      <p className={k.note} data-testid="ask-limits">질문 수에는 한도가 있습니다. 한 사람당 하루 3번, 사이트 전체 하루 30번을 넘으면 그날은 더 물을 수 없고 자정(한국 시간)에 다시 열립니다. 이번 달 이용 금액이 정해 둔 상한에 닿으면 다음 달 1일까지 쉽니다.</p>
 
       {endpoint === null ? <p className={k.wait}>준비 중입니다. 곧 열립니다.</p> : (
         <form className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>

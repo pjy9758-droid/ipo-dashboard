@@ -312,3 +312,37 @@ describe('홈: 탭 줄 오른쪽 필터 드롭다운', () => {
     expect(css).toMatch(/\.drops,[^{]*\{ display: none !important; \}/);
   });
 });
+
+describe('휴대폰 메타 줄과 메뉴', () => {
+  it('meta items may wrap on phones, and the top menu gap is narrow enough for all seven groups', () => {
+    const meta = readFileSync('src/components/metaline.module.css', 'utf-8');
+    expect(meta).toMatch(/@media \(max-width: 640px\)[^@]*\.meta > span\s*\{[^}]*white-space:\s*normal/);
+    const nav = readFileSync('src/components/sitenav.module.css', 'utf-8');
+    expect(nav).toMatch(/@media \(max-width: 640px\)[^@]*\.links\s*\{[^}]*gap:\s*13px/);
+    const co = readFileSync('src/components/company.module.css', 'utf-8');
+    expect(co).toMatch(/@media \(max-width: 640px\)[^@]*\.dl\s*\{[^}]*grid-template-columns:\s*minmax\(96px, max-content\) minmax\(0, 1fr\)/);
+  });
+});
+
+describe('심사 대기 현황 글씨 크기', () => {
+  it('company names read at 17px and their market/underwriter line at 14px', () => {
+    const css = readFileSync('src/components/queue.module.css', 'utf-8');
+    expect(css).toMatch(/\.who a\s*\{[^}]*font-size:\s*17px/);
+    expect(css).toMatch(/\.who small\s*\{[^}]*font-size:\s*14px/);
+    expect(css).toMatch(/\.list em\s*\{[^}]*font-size:\s*15px/);
+  });
+});
+
+describe('달력 색은 차분하게 (C안: 회색 계열 + 중요한 것만 색)', () => {
+  it('most events are grey; 청약 red, 상장 dark, 수요예측 pale navy; no left stripe', () => {
+    const css = readFileSync('src/components/calendar.module.css', 'utf-8');
+    expect(css).toMatch(/\.bar\s*\{[^}]*background:\s*var\(--t\)[^}]*color:\s*var\(--c\)/);
+    expect(css).not.toMatch(/inset 3px 0 0/);
+    expect(css).toMatch(/\.subscription\s*\{[^}]*--t:\s*#c8283e/);
+    expect(css).toMatch(/\.listing\s*\{[^}]*--t:\s*#333d4b/);
+    expect(css).toMatch(/\.demand\s*\{[^}]*--t:\s*#e4e9f0/);
+    for (const k of ['filing', 'unlock', 'expiry']) expect(css).toMatch(new RegExp(`\\.${k}\\s*\\{[^}]*--t:\\s*var\\(--g100\\)`));
+    expect(css).toMatch(/\.dot\s*\{[^}]*background:\s*var\(--d\)/);
+    expect(css).toMatch(/\.bar span\s*\{[^}]*white-space:\s*nowrap/);
+  });
+});

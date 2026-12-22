@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup, within } from '@testing-library/react';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { SiteNav } from '@/components/SiteNav';
@@ -161,5 +161,24 @@ describe('실무 표시', () => {
     render(<SiteNav current="home" />);
     const tags = screen.getAllByTestId('work-tag');
     expect(tags.map(t => t.closest('a')!.textContent!.replace('실무', ''))).toEqual(['딜 분석', '주관사']);
+  });
+});
+
+describe('실무 화면 인쇄하기', () => {
+  it('shows a print button only on pages in the 실무 groups, and it opens the print dialog', () => {
+    const spy = vi.spyOn(window, 'print').mockImplementation(() => {});
+    render(<SiteNav current="deals" />);
+    fireEvent.click(screen.getByRole('button', { name: '인쇄하기' }));
+    expect(spy).toHaveBeenCalled();
+    cleanup();
+    render(<SiteNav current="calendar" />);
+    expect(screen.queryByRole('button', { name: '인쇄하기' })).toBeNull();
+    spy.mockRestore();
+  });
+  it('printing leaves out menus, footer and filters and lets wide tables show whole', () => {
+    const css = readFileSync('src/app/globals.css', 'utf-8');
+    const pr = css.slice(css.indexOf('@media print'));
+    expect(pr).toMatch(/nav,[^{]*footer,[^{]*\[data-noprint\][^{]*\{[^}]*display:\s*none/);
+    expect(pr).toMatch(/overflow:\s*visible/);
   });
 });

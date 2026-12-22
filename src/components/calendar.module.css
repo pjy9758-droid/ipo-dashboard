@@ -15,7 +15,7 @@
 .reset { font: inherit; font-size: 13px; color: var(--g500); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .search { border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-size: 14px; width: 220px; color: var(--g900); }
 .chip:focus-visible, .search:focus-visible, .reset:focus-visible, .bar:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
-.dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; background: var(--d); }
 
 .cal { margin-top: 28px; border-top: 2px solid var(--g900); }
 .dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: sticky; top: var(--stick); z-index: 2; background: #fff; border-bottom: 1px solid var(--g200); }
@@ -29,19 +29,20 @@
 .num { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; width: 26px; height: 26px; line-height: 26px; text-align: center; margin-left: -4px; }
 .today { background: var(--accent); color: #fff; border-radius: 50%; }
 .more { font-size: 12px; color: var(--g500); font-weight: 600; padding: 2px 10px; position: relative; z-index: 1; }
-.bar { position: relative; z-index: 1; margin: 0 4px; min-height: 24px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600; color: #fff;
-  white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
-.bar span { font-weight: 500; opacity: .8; margin-right: 6px; }
-.bar:hover { filter: brightness(1.08); }
+.bar { position: relative; z-index: 1; margin: 0 4px; min-height: 24px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; font-size: 12.5px; font-weight: 600;
+  background: var(--t); color: var(--c); white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
+.bar span { font-weight: 500; color: var(--k, inherit); opacity: .8; margin-right: 6px; white-space: nowrap; }   /* "해제 3개월" 꼬리표는 한 줄로 */
+.bar:hover { filter: brightness(.97); }
 .cont { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .goes { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.filing { background: var(--g700); }
-.demand { background: var(--down); }
-.subscription { background: var(--accent); }
-.payment { background: var(--g400); }
-.listing { background: var(--ok); }
-.unlock { background: #8a6dd1; }
-.expiry { background: #d98a1f; }
+/* 일정 종류별 색 (C안): 대부분 회색, 청약은 빨강, 상장은 검정, 수요예측은 옅은 남색. --t 바탕, --c 글자, --k 앞 꼬리표, --d 범례 점 */
+.filing { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
+.demand { --t: #e4e9f0; --c: #2f4566; --k: #6b7f9c; --d: #b9c6d8; }
+.subscription { --t: #c8283e; --c: #fff; --k: #fff; --d: #c8283e; }
+.payment { --t: #fff; --c: var(--g600); --k: var(--g500); --d: var(--g200); box-shadow: inset 0 0 0 1px var(--g300); }
+.listing { --t: #333d4b; --c: #fff; --k: #fff; --d: #333d4b; }
+.unlock { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
+.expiry { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; }
 @media (max-width: 960px) {
   .wrap { padding: 40px 12px 80px; } .head h1 { font-size: 28px; }
@@ -52,7 +53,7 @@
 .list { display: none; list-style: none; padding: 0; margin: 16px 0 0; }
 .list li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 3px; padding: 12px 6px; border-bottom: 1px solid var(--g100); font-size: 14.5px; }
 .liDate { width: 54px; font-size: 13px; font-weight: 700; color: var(--g700); }
-.liKind { font-size: 11.5px; font-weight: 700; color: #fff; padding: 2px 6px; border-radius: 5px; justify-self: start; }
+.liKind { font-size: 11.5px; font-weight: 700; background: var(--t); color: var(--c); padding: 2px 6px; border-radius: 5px; justify-self: start; }
 .liName { font-weight: 600; color: var(--g900); }
 .list small { color: var(--g500); font-size: 12.5px; }
 .liInfo { flex-basis: 100%; padding-left: 62px; font-style: normal; font-size: 12.5px; color: var(--g500); }

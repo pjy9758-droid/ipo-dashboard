@@ -59,10 +59,10 @@ describe('오류 제보와 관리 표시', () => {
     const sent: { text: string; page: string }[] = [];
     stub(0, sent);
     render(<SiteFooter />);
-    fireEvent.click(screen.getByRole('button', { name: '오류 제보' }));
+    fireEvent.click(screen.getByRole('button', { name: '오류 제보·건의사항' }));
     fireEvent.change(screen.getByLabelText('제보 내용'), { target: { value: '상장일이 틀립니다' } });
     fireEvent.click(screen.getByRole('button', { name: '보내기' }));
-    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('제보를 보냈습니다'));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('보냈습니다'));
     expect(sent[0]).toMatchObject({ text: '상장일이 틀립니다', page: '/' });
   });
   it('the 관리 link turns dark and bold when an unread report waits', async () => {

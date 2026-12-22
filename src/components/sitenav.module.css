@@ -60,3 +60,7 @@
 }
 /* 실무자용 묶음 표시 */
 .work { margin-left: 3px; font-size: 10px; font-weight: 700; color: var(--accent, #c8283e); vertical-align: 6px; letter-spacing: 0; }
+@media (max-width: 640px) { .links { gap: 13px; } }   /* 일곱 묶음이 390 폭에 다 보이게 */
+.print { margin-left: auto; align-self: flex-start; font: inherit; font-size: 14px; color: var(--g700); background: #fff; border: 1px solid var(--g300); border-radius: 8px; padding: 5px 12px; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+.print:hover { border-color: var(--g500); color: var(--g900); }
+@media (max-width: 640px) { .print { display: none; } }   /* 휴대폰은 인쇄 대신 화면으로 본다 */
