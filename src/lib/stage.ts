@@ -1,4 +1,5 @@
 import type { IpoRecord, Stage } from './types';
+import { addDays, addMonths } from './dates';
 
 /** 기록과 오늘 날짜(KST, YYYY-MM-DD)로 현재 단계를 판정한다. 위에서부터 처음 맞는 규칙. */
 export function currentStage(r: IpoRecord, today: string): Stage {
@@ -14,4 +15,19 @@ export function currentStage(r: IpoRecord, today: string): Stage {
   if (d.listing && d.listing > today) return 'listing_scheduled';
   if (r.reviewOutcome === 'approved') return 'approved';
   return 'pre_review';
+}
+
+export interface Approval { until: string; state: 'valid' | 'checking' | 'extended' }
+/**
+ * 심사 승인이 아직 살아 있는지. 효력은 통지일부터 6개월, 거래소가 연장을 승인하면 최대 1년.
+ * 6개월이 지났어도 KIND가 '심사 승인'으로 두면 지우지 않는다 (만료되면 '승인효력기간 만료', 상장하면 '상장 승인'으로 바뀐다).
+ * 만료 처리가 며칠 늦을 수 있어 처음 14일은 '확인 중', 그 뒤로 '연장'으로 본다
+ */
+export function approvalOf(r: IpoRecord, today: string): Approval | undefined {
+  const d = r.dates.reviewResult, res = r.preReview?.result?.replace(/\s/g, '');
+  if (!d || r.reviewOutcome !== 'approved' || res === '승인효력기간만료' || res === '상장승인') return undefined;
+  const until = addMonths(d, 6);
+  if (today <= until) return { until, state: 'valid' };
+  if (res !== '심사승인' || today > addMonths(d, 12)) return undefined;
+  return today <= addDays(until, 14) ? { until, state: 'checking' } : { until: addMonths(d, 12), state: 'extended' };
 }

@@ -951,3 +951,13 @@ describe('기준 줄은 PC에서 따라온다', () => {
     expect(css).toMatch(/\.listhead \{ top: calc\(var\(--stick\) \+ 52px\)/);
   });
 });
+
+describe('승인 효력을 연장한 회사', () => {
+  it('stays in 심사 승인 and 공모 대기, labelled 효력 연장', () => {
+    const r = rec({ id: 'ext', name: '연장사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-05', reviewResult: '2026-05-20' }, preReview: { sponsors: [], result: '심사 승인' } });
+    render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
+    expect(screen.getByTestId('stage-approved').querySelector('b')!.textContent).toBe('1곳');
+    fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
+    expect(screen.getByTestId('approved-at').textContent).toBe('승인 5.20효력 연장');
+  });
+});

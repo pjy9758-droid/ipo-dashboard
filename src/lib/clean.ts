@@ -18,6 +18,11 @@ export function cleanRecords(records: IpoRecord[], corps: { name: string; listed
       const l = listed.get(key(r.name)); const gap = l ? daysBetween(d.reviewResult, l) : -1;
       if (l && gap > 0 && gap <= 365) d.listing = l;
     }
+    // 재상장·리츠 등도 KIND가 '상장 승인'(상장까지 마침)인데 상장일이 비면 같은 목록에서 채운다
+    if (r.listingType !== 'spac_merger' && !d.listing && d.reviewResult && r.preReview?.result?.replace(/\s/g, '') === '상장승인') {
+      const l = listed.get(key(r.name)); const gap = l ? daysBetween(d.reviewResult, l) : -1;
+      if (l && gap >= 0 && gap <= 365) d.listing = l;
+    }
     // 공모를 한 번 거뒀다가 다시 해서 상장한 회사는 철회가 아니다
     if (r.offerWithdrawn && d.listing && r.prices.firstDayClose != null) r = drop(r, 'offerWithdrawn');
     // 심사를 철회·미승인 받은 스팩합병에 붙은 상장일은 다른 상장의 것

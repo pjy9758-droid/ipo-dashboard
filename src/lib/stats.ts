@@ -1,6 +1,6 @@
 import type { Filter, IpoRecord, Market, Stage } from './types';
-import { currentStage } from './stage';
-import { addMonths, daysBetween } from './dates';
+import { approvalOf, currentStage } from './stage';
+import { daysBetween } from './dates';
 import { returnOf } from './format';
 
 /** 기간 판단에 쓰는 기준일: 예비심사 청구일 → 신고서 제출일 → 상장일 순. */
@@ -21,8 +21,8 @@ const STAGES: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', '
 /** 파이프라인에 넣을 단계. 심사 승인은 올해 결과가 나온 곳만 (승인 후 공모를 안 한 과거 기업이 쌓이지 않게) */
 export function pipelineStage(r: IpoRecord, today: string): Stage | undefined {
   const st = currentStage(r, today);
-  // 심사 승인: 승인 효력(6개월)이 남은 것만 ('공모 대기' 탭과 같은 기준, 다른 칸처럼 '지금' 기준)
-  return st === 'approved' && !(r.dates.reviewResult && addMonths(r.dates.reviewResult, 6) >= today) ? undefined : st;
+  // 심사 승인: 승인 효력이 남은 것만 (연장 포함) ('공모 대기' 탭과 같은 기준, 다른 칸처럼 '지금' 기준)
+  return st === 'approved' && !approvalOf(r, today) ? undefined : st;
 }
 
 export function pipelineCounts(records: IpoRecord[], today: string): Record<Stage, number> {

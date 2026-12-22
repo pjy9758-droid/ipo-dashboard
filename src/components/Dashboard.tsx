@@ -16,13 +16,11 @@ import type { RankedNews } from '@/lib/news-rank';
 import { mobileKey } from '@/lib/mobile-key';
 import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
-import { currentStage } from '@/lib/stage';
+import { approvalOf, currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
-import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
-/** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
-const approvalExpiry = (d: string) => addMonths(d, 6);
+import { toKstDate, daysBetween, addDays } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import s from './dashboard.module.css';
@@ -32,6 +30,11 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
 /** 처음 켜 둘 유형: 사이트 전체가 같다 (전체) */
 const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
+/** 공모 대기 회사의 승인 효력: 남은 날, 6개월을 넘겼으면 연장 여부 */
+const approvalText = (r: IpoRecord, today: string) => {
+  const a = approvalOf(r, today);
+  return !a ? ' ' : a.state === 'extended' ? '효력 연장' : a.state === 'checking' ? '6개월 지남, 확인 중' : `만료 ${fmtMD(a.until)}, D-${daysBetween(today, a.until)}`;
+};
 const START = '2016-01-01';
 /** 홈은 올해 것만 보여 준다 (기간 고르기 없음, 지난 해는 상장기업 리스트에서) */
 const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
@@ -98,7 +101,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
   const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
-  const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!r.dates.reviewResult && approvalExpiry(r.dates.reviewResult) >= today).length;
+  const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!approvalOf(r, today)).length;
   const head = todayHeadline(live, today, waiting);
   // 이번 주(월요일~오늘) 변화
   const monday = addDays(today, -((new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7));
@@ -239,8 +242,8 @@ const TABS: { key: string; label: string; hint?: string; stages: Stage[]; period
   { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
   { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
     sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
-  { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월)', live: true, stages: ['approved'],
-    keep: (r, today) => !!r.dates.reviewResult && approvalExpiry(r.dates.reviewResult) >= today, sort: r => r.dates.reviewResult ?? '' },
+  { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월, 연장 포함)', live: true, stages: ['approved'],
+    keep: (r, today) => !!approvalOf(r, today), sort: r => r.dates.reviewResult ?? '' },
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
     sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
   { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
@@ -371,7 +374,7 @@ function CompanyList({ note, rows: periodRows, live, period, today, focus, setFo
                 {!rv && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span></div>}
                 {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
-                      <span>{r.dates.reviewResult ? `만료 ${fmtMD(approvalExpiry(r.dates.reviewResult))}, D-${daysBetween(today, approvalExpiry(r.dates.reviewResult))}` : ' '}</span></div>
+                      <span>{approvalText(r, today)}</span></div>
                   : (vt === 'review' || vt === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span></div>
@@ -445,7 +448,7 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const listed = rows.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today)
     .sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)).slice(0, 10);
   const expiring = rows.filter(r => currentStage(r, today) === 'approved' && r.dates.reviewResult)
-    .map(r => ({ r, exp: approvalExpiry(r.dates.reviewResult!) }))
+    .map(r => ({ r, ap: approvalOf(r, today) })).filter(x => x.ap?.state === 'valid').map(x => ({ r: x.r, exp: x.ap!.until }))
     .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp));
   const slow = rows.filter(r => currentStage(r, today) === 'pre_review' && r.dates.preReviewFiled)
     .map(r => ({ r, days: daysBetween(r.dates.preReviewFiled!, today) })).filter(x => x.days >= 90).sort((a, b) => b.days - a.days);

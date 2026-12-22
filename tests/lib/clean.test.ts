@@ -58,3 +58,13 @@ describe('cleanRecords: 원문 오타와 잘못 분류된 기록 바로잡기', 
     expect(offeredShares(rec({ id: 'i', dates: {}, offer: { shares: 2200000 } }))).toBe(2200000);
   });
 });
+
+describe('상장 승인인데 상장일이 빈 회사', () => {
+  const r = (listingType: 'relisting' | 'spac_merger', type: string, result = '상장 승인') => rec({ id: 'n', name: '네오뷰', listingType, reviewOutcome: 'approved', dates: { reviewResult: '2026-03-12' }, preReview: { sponsors: [], result, type } });
+  const corps = [{ name: '네오뷰', listed: '2026-07-27' }], day = (x: ReturnType<typeof r>) => cleanRecords([x], corps)[0].dates.listing;
+  it('takes the day from the listed-company list, but not for a surviving-SPAC merger or before KIND says listed', () => {
+    expect(day(r('relisting', '재상장'))).toBe('2026-07-27');
+    expect(day(r('relisting', '재상장', '심사 승인'))).toBeUndefined();
+    expect(day(r('spac_merger', '스팩 존속합병'))).toBeUndefined();
+  });
+});

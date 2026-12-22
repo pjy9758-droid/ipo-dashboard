@@ -31,3 +31,20 @@ describe('withdrawn offering', () => {
     expect(currentStage(rec({ dates: { registrationFiled: '2016-07-15' } }), '2026-12-16')).toBe('filed');
   });
 });
+
+import { approvalOf } from '@/lib/stage';
+describe('승인 효력: KIND 상태를 따른다', () => {
+  const a = (result: string | undefined, reviewResult = '2026-06-01') => rec({ reviewOutcome: 'approved', dates: { reviewResult }, ...(result ? { preReview: { sponsors: [], result } } : {}) });
+  it('inside 6 months it is in force', () => { expect(approvalOf(a('심사 승인'), '2026-12-01')).toEqual({ until: '2026-12-01', state: 'valid' }); });
+  it('past 6 months but still 심사 승인 on KIND: kept, first as being checked, then as extended up to a year', () => {
+    expect(approvalOf(a('심사 승인'), '2026-12-10')).toEqual({ until: '2026-12-01', state: 'checking' });
+    expect(approvalOf(a('심사 승인'), '2026-12-20')).toEqual({ until: '2027-06-01', state: 'extended' });
+    expect(approvalOf(a('심사 승인'), '2027-06-02')).toBeUndefined();
+  });
+  it('expired, already listed or unknown on KIND is dropped', () => {
+    expect(approvalOf(a('승인효력기간 만료'), '2026-11-01')).toBeUndefined();
+    expect(approvalOf(a('상장 승인'), '2026-11-01')).toBeUndefined();
+    expect(approvalOf(a(undefined), '2026-12-10')).toBeUndefined();
+    expect(approvalOf(a(undefined), '2026-11-01')?.state).toBe('valid');
+  });
+});
