@@ -140,7 +140,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <HomeExtras records={records} today={today} />
           <HomeWatch rows={live} today={today} />
           <Trend rows={live} today={today} />
-          <Facts rows={rows} filter={filter} today={today} />
+          <Facts rows={live} filter={filter} today={today} />
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
           </div>
@@ -571,17 +571,21 @@ function NewsBox({ title, testId, items, first, showTag }: { title: string; test
 }
 
 function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; today: string }) {
-  const listed = rows.filter(r => r.dates.listing && r.dates.listing <= today);
-  const decided = rows.filter(r => r.reviewOutcome).length;
-  const avgDays = avgReviewDays(rows);
-  const ret = avgFirstDayReturn(listed);
-  const rates = outcomeRates(rows);
+  // 기간은 그 일이 일어난 날로 거른다: 청구는 청구일, 심사는 결과일, 공모·수익률은 상장일 (작년에 청구해 올해 상장한 회사도 올해에)
+  const inP = (d?: string) => !!d && d >= filter.from && d <= filter.to && d <= today;
+  const listed = rows.filter(r => inP(r.dates.listing));
+  const gen = listed.filter(r => r.listingType === 'general');   // 경쟁률·수익률은 통계 화면과 같이 일반 상장만
+  const reviewed = rows.filter(r => r.reviewOutcome && inP(r.dates.reviewResult));
+  const decided = reviewed.length;
+  const avgDays = avgReviewDays(reviewed);
+  const ret = avgFirstDayReturn(gen);
+  const rates = outcomeRates(reviewed);
   const median = (xs: number[]) => { const v = [...xs].sort((a, b) => a - b), m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null; };
   const nums = (xs: (number | undefined | null)[]) => xs.filter((x): x is number => x != null);
-  const retail = median(nums(rows.map(r => r.results.retailCompetition)));
-  const locks = nums(rows.map(r => r.results.lockupRatio));
-  const firsts = nums(listed.map(r => returnOf(r, r.prices.firstDayClose)));
-  const filed = rows.filter(r => r.dates.preReviewFiled).length;
+  const retail = median(nums(gen.map(r => r.results.retailCompetition)));
+  const locks = nums(gen.map(r => r.results.lockupRatio));
+  const firsts = nums(gen.map(r => returnOf(r, r.prices.firstDayClose)));
+  const filed = rows.filter(r => inP(r.dates.preReviewFiled)).length;
   const period = `${filter.from.slice(0, 7).replace('-', '.')} – ${filter.to.slice(0, 7).replace('-', '.')}`;
   const f = (label: string, value: ReactNode, sub?: string, cls?: string) => (
     <div className={s.fact} data-testid="fact"><span>{label}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
@@ -594,16 +598,16 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
         {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
         {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
         {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH)}
-        <div className={s.fact} data-testid="fact"><span>기관경쟁률 중간값</span><b data-testid="fact-competition">{fmtComp(medianInstitutionalCompetition(rows))}</b></div>
+        <div className={s.fact} data-testid="fact"><span>기관경쟁률 중간값</span><b data-testid="fact-competition">{fmtComp(medianInstitutionalCompetition(gen))}</b></div>
         {f('일반청약 경쟁률 중간값', fmtComp(retail))}
         {f('확약 비율 평균', locks.length ? fmtPct(locks.reduce((a, b) => a + b, 0) / locks.length) : DASH)}
-        {f('밴드 상단 이상 확정', fmtPct(aboveBandRatio(rows)))}
-        {f('공모금액 합계', fmtKrwBig(totalOfferAmount(rows)))}
+        {f('밴드 상단 이상 확정', fmtPct(aboveBandRatio(gen)))}
+        {f('공모금액 합계', fmtKrwBig(totalOfferAmount(listed)))}
         {f('상장', listed.length, '곳')}
         {f('상장 첫날 평균 (종가)', fmtSignedPct(ret), undefined, ret != null && ret >= 0 ? s.up : s.down)}
         {f('첫날 공모가 아래 마감', firsts.length ? fmtPct(firsts.filter(x => x < 0).length / firsts.length) : DASH, firsts.length ? `${firsts.length}곳 중` : undefined)}
       </div>
-      <p className={s.note}>값이 없는 회사(수요예측 전 등)는 평균·중간값 계산에서 제외. 위 필터(시장·유형·기간)를 따릅니다.</p>
+      <p className={s.note}>위 필터(시장·유형·기간)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다. 경쟁률·확약·밴드·첫날 숫자는 일반 상장만.</p>
     </div>
   );
 }

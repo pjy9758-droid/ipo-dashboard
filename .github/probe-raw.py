@@ -10,5 +10,5 @@ for arg in sys.argv[1:]:
     for enc in ('utf-8', 'euc-kr', 'cp949'):
         try: t = raw.decode(enc); break
         except UnicodeDecodeError: pass
-    i = t.find(kw)
+    i = next((x for x in (t.find(k) for k in kw.split('|')) if x >= 0), -1)   # 앞에서부터 처음 나오는 키워드
     open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - 2000): i + int(os.environ.get("SPAN", "30000"))] if i >= 0 else 'not found')

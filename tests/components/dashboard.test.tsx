@@ -449,6 +449,17 @@ describe('예비심사 월별 그래프', () => {
   });
 });
 
+describe('시장 숫자의 기간은 그 일이 일어난 날로 센다', () => {
+  const L = (id: string, filed: string, listing: string, close: number, x = {}) => rec({ id, name: id, listingType: 'general', reviewOutcome: 'approved', dates: { preReviewFiled: filed, reviewResult: listing, listing }, offer: { finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000, amountKrw: 1e10 }, prices: { firstDayClose: close }, results: { institutionalCompetition: 1000 }, ...x });
+  const fact = (label: string) => screen.getAllByTestId('fact').find(f => f.textContent!.startsWith(label))!.textContent;
+  it('a company filed last year but listed this year counts, and offer figures use general listings only', () => {
+    render(<Dashboard records={[L('작년청구', '2025-09-01', '2026-02-01', 20000), L('올해청구', '2026-01-05', '2026-06-01', 10000), L('작년상장', '2025-01-01', '2025-06-01', 40000),
+      L('스팩', '2026-01-05', '2026-06-02', 2000, { listingType: 'spac', offer: { finalPrice: 2000, amountKrw: 1e10 }, results: { institutionalCompetition: 10 } })]} meta={okMeta} today={TODAY} />);
+    expect(fact('상장')).toBe('상장3곳'); expect(fact('예비심사 청구')).toBe('예비심사 청구2곳');
+    expect(fact('상장 첫날 평균')).toContain('+50.0%'); expect(fact('기관경쟁률 중간값')).toContain('1,000'); expect(fact('공모금액 합계')).toContain('300억');
+  });
+});
+
 describe('예비심사 월별 그래프: 3년 평균 점선', () => {
   const f = (id: string, filed: string, result?: string) => rec({ id, name: id, dates: { preReviewFiled: filed, ...(result ? { reviewResult: result } : {}) }, ...(result ? { reviewOutcome: 'approved' as const } : {}) });
   const rs = [f('a', '2023-12-01'), f('b', '2024-12-01'), f('c', '2025-12-01'), f('d', '2025-12-02'), f('e', '2025-12-03'), f('e2', '2025-12-04'), f('old', '2022-12-01'),
