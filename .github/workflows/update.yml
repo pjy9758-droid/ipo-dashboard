@@ -43,6 +43,11 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run industry
+      - name: Latest annual results and share counts (현재가 기준 PSR·PER·EV/EBITDA)
+        timeout-minutes: 30
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run nowfin
       - name: Business sections for themes (테마)
         timeout-minutes: 90
         continue-on-error: true

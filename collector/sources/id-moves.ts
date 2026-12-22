@@ -3,7 +3,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const empty = (v: unknown) => v == null || (typeof v === 'object' && v !== null && 'none' in v);
 
-export const ID_FILES = ['ai-briefs', 'ai-peers', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'risks', 'themes']
+export const ID_FILES = ['ai-briefs', 'ai-peers', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes']
   .map(f => `data/${f}.json`);
 
 /** 옮긴 항목 수를 돌려준다. 남은 id에 이미 제대로 된 값이 있으면 그것을 두고, 빈 값('none')이면 옮겨 온 값으로 바꾼다 */
