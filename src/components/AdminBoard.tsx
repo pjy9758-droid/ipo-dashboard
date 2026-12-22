@@ -71,7 +71,7 @@ export function AdminBoard() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [data, setData] = useState<Payload>();
-  const [counted, setCounted] = useState<Visitors>();
+  const [counted, setCounted] = useState<ReturnType<typeof countedVisitors>>();
   // 방문자: 들어오는 순간 서버에서 실제 숫자를 읽는다. 못 읽을 때만 배포 때 담아 둔 값을 보여 준다
   useEffect(() => {
     if (!data) return;
@@ -162,6 +162,11 @@ export function AdminBoard() {
               <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{about(d.views, d)}</td><td className={s.r}>{about(d.visits, d)}</td></tr>)}</tbody></table>
           </div>
           {!counted && <p className={s.muted}>{v.since ? `아래 두 표는 ${md(v.since)}부터 한 건씩 센 값` : '아래 두 표는 최근 30일, 10단위 추정치'}</p>}
+          {counted && <>
+            <h3 className={s.sub}>들어온 경로 <small>최근 30일</small></h3>
+            {!counted.from.length ? <p className={s.muted}>아직 없음</p> : <table className={s.table} data-testid="admin-from"><thead><tr><th>경로</th><th className={s.r}>오늘</th><th className={s.r}>30일</th><th className={s.r}>비율</th></tr></thead>
+              <tbody>{counted.from.slice(0, 20).map(x => <tr key={x.name}><td>{x.name}</td><td className={s.r}>{x.today.toLocaleString()}</td><td className={s.r}>{x.views.toLocaleString()}</td><td className={s.r}>{Math.round(x.views / counted.from.reduce((n, y) => n + y.views, 0) * 100)}%</td></tr>)}</tbody></table>}
+            <p className={`${s.muted} ${s.fromNote}`}>주소 뒤에 <code>?from=단톡방</code>처럼 이름을 붙여 보내면 &#39;링크: 단톡방&#39;으로 따로 셉니다.</p></>}
           <div className={s.two}>
             <table className={s.table} data-testid="admin-pages"><thead><tr><th>많이 본 페이지</th><th>메뉴</th><th className={s.r}>조회</th><th className={s.r}>비율</th></tr></thead>
               <tbody>{pageRows(v.pages).slice(0, 10).map(p => <tr key={p.path}><td title={p.path}>{p.name}</td><td className={s.muted}>{p.group}</td><td className={s.r}>{about(p.views, { exact: !!v.since })}</td><td className={s.r}>{Math.round(p.share * 100)}%</td></tr>)}</tbody></table>

@@ -17,12 +17,20 @@ describe('방문 계수기', () => {
     expect(await all(o)).toEqual({
       daily: [{ date: '2026-12-22', views: 3, visits: 2 }, { date: '2026-12-23', views: 1, visits: 1 }],
       pages: [{ date: '2026-12-22', name: '/', views: 2 }, { date: '2026-12-22', name: '/stats/', views: 1 }, { date: '2026-12-23', name: '/', views: 1 }],
-      devices: [{ date: '2026-12-22', name: 'desktop', views: 2 }, { date: '2026-12-22', name: 'mobile', views: 1 }, { date: '2026-12-23', name: 'mobile', views: 1 }] });
+      devices: [{ date: '2026-12-22', name: 'desktop', views: 2 }, { date: '2026-12-22', name: 'mobile', views: 1 }, { date: '2026-12-23', name: 'mobile', views: 1 }], from: [] });
   });
   it('an odd path or device is not stored, only the view is counted', async () => {
     const o = make(() => new Date('2026-12-22T01:00:00Z'));
     await hit(o, { path: '<script>', device: 'x' }); await hit(o, null);
-    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 2, visits: 0 }], pages: [], devices: [] });
+    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 2, visits: 0 }], pages: [], devices: [], from: [] });
+  });
+});
+
+describe('들어온 경로', () => {
+  it('counts entries by place and day, and ignores odd names', async () => {
+    const o = make(() => new Date('2026-12-22T01:00:00Z'));
+    for (const from of ['네이버 검색', '네이버 검색', '링크: 단톡방', 'X(트위터)', '<b>', 'a'.repeat(41), 3, undefined]) await hit(o, { from });
+    expect((await all(o)).from).toEqual([{ date: '2026-12-22', name: '네이버 검색', views: 2 }, { date: '2026-12-22', name: 'X(트위터)', views: 1 }, { date: '2026-12-22', name: '링크: 단톡방', views: 1 }]);
   });
 });
 

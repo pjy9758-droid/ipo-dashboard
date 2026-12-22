@@ -71,3 +71,7 @@ dl.kpis { margin: 0 0 16px; flex-wrap: wrap; row-gap: 12px; }
   .reports tr.newRow { box-shadow: inset 3px 0 0 var(--accent, #c8283e); }
   .reports tr.newRow td:first-child { box-shadow: none; }
 }
+.sub { font-size: 15px; font-weight: 700; margin: 24px 0 8px; } .sub small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
+.muted code { font: inherit; color: var(--g800); background: var(--g100); border-radius: 4px; padding: 1px 5px; }
+.table .r { white-space: nowrap; word-break: keep-all; }
+.fromNote { margin: 10px 0 24px; }

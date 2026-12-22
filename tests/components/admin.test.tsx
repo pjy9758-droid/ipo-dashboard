@@ -196,15 +196,20 @@ describe('추정치 표시', () => {
   }, 15000);
 });
 
+it('number cells never break inside a number', () => { expect(readFileSync('src/components/admin.module.css', 'utf-8')).toMatch(/\.table \.r \{ white-space: nowrap; word-break: keep-all; \}/); });
+
 describe('방문자: 서버에서 바로 읽은 실제 숫자', () => {
   it('shows the counted numbers right away instead of the estimates, with no 약', async () => {
     const pack = await encryptJson({ ...payload, visitors: { ...payload.visitors, daily: [{ date: '2026-12-22', views: 530, visits: 50 }] } }, 'right');
-    const counted = { daily: [{ date: '2026-12-22', views: 37, visits: 9 }, { date: '2026-12-23', views: 8, visits: 3 }], pages: [{ date: '2026-12-22', name: '/', views: 21 }, { date: '2026-12-23', name: '/', views: 4 }], devices: [{ date: '2026-12-22', name: 'mobile', views: 13 }] };
+    const counted = { daily: [{ date: '2026-12-22', views: 37, visits: 9 }, { date: '2026-12-23', views: 8, visits: 3 }], pages: [{ date: '2026-12-22', name: '/', views: 21 }, { date: '2026-12-23', name: '/', views: 4 }], devices: [{ date: '2026-12-22', name: 'mobile', views: 13 }],
+      from: [{ date: '2026-12-22', name: '네이버 검색', views: 4 }, { date: '2026-12-22', name: '카카오톡', views: 2 }, { date: '2026-12-23', name: '네이버 검색', views: 2 }] };
     vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(/admin\.enc/.test(u) ? pack : /chat-endpoint/.test(u) ? { url: 'https://w' } : /\/visits$/.test(u) ? counted : { items: [], unread: 0 }), { status: 200 })));
     resetChatEndpoint(); render(<AdminBoard />); login('right');
     await waitFor(() => expect(screen.getByTestId('daily').textContent).toContain('37'), { timeout: 5000 });
     const box = screen.getByTestId('visitors').textContent!;
     expect(box).not.toContain('530'); expect(box).not.toContain('약 '); expect(box).toContain('12.22부터 한 건씩 센 값');
+    const rows = within(screen.getByTestId('admin-from')).getAllByRole('row').slice(1).map(r => [...r.children].map(c => c.textContent));
+    expect(rows).toEqual([['네이버 검색', '2', '6', '75%'], ['카카오톡', '0', '2', '25%']]);
     expect(screen.getByTestId('admin-pages').textContent).toContain('25'); expect(screen.getByTestId('admin-devices').textContent).toContain('13');
   }, 15000);
 });
