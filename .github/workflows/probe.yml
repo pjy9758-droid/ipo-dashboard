@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Technology-evaluation grades in prospectuses (기술평가 등급 문장)
+      - name: Technology-evaluation passages of companies without a grade (기술평가 대목)
         env: { K: '${{ secrets.DART_API_KEY }}' }
         run: python3 repo/.github/probe-grade.py
       - name: Save responses to probe-data branch
