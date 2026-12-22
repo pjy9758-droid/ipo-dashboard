@@ -115,7 +115,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
       <SiteNav current="home" />
       <div className={s.wrap}>
         <section className={s.hero}>
-          <LastUpdated meta={meta} />
+          <div className={s.heroTop}><LastUpdated meta={meta} /><FilterBar part="top" filter={filter} onChange={update} today={today} /></div>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
             const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
@@ -138,7 +138,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar part="period" filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
@@ -216,8 +216,8 @@ function monthOptions(today: string) {
 }
 
 const ym = (d: string) => d.slice(0, 7).replace('-', '.');
-/** 탭 줄 오른쪽 드롭다운 셋 (시장·유형·기간). 기본값에서 바꾼 칸은 빨갛게, 한 번에 하나만 열린다 */
-function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: Filter) => void; today: string }) {
+/** 드롭다운: 시장·유형은 화면 맨 위(모든 숫자가 따른다), 기간은 목록 탭 줄 오른쪽(목록만 따른다). 기본값에서 바꾼 칸은 빨갛게, 한 번에 하나만 열린다 */
+function FilterBar({ part, filter, onChange, today }: { part: 'top' | 'period'; filter: Filter; onChange: (f: Filter) => void; today: string }) {
   const [open, setOpen] = useState<'' | 'market' | 'type' | 'period'>('');
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -242,12 +242,16 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
         : <div className={s.ddMenu} role="group" aria-label={label} data-list="">{body}<p className={s.ddFoot}>여러 개 고를 수 있습니다</p></div>)}
     </div>
   );
-  return (
-    <div className={s.drops} ref={box} data-testid="filter-drops">
+  if (part === 'top') return (
+    <div className={`${s.drops} ${s.dropsTop}`} ref={box} data-testid="filter-top">
       {drop('market', '시장', mkText, filter.markets.length !== MARKETS.length,
         MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) }))))}
       {drop('type', '유형', tyText, filter.types.length !== DEFAULT_TYPES.length || DEFAULT_TYPES.some(t => !filter.types.includes(t)),
         TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) }))))}
+    </div>
+  );
+  return (
+    <div className={s.drops} ref={box} data-testid="filter-drops">
       {drop('period', '기간', `${ym(filter.from)} ~ ${ym(filter.to)}`, filter.from !== defFrom || filter.to.slice(0, 7) !== today.slice(0, 7), <>
         <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
           onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>

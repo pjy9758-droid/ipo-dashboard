@@ -895,12 +895,20 @@ describe('이번 주 일정: 시장 옆 트랙', () => {
 });
 
 describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
-  it('puts market, type and period dropdowns on the tab row, before the list header', () => {
+  it('시장·유형 sit at the top, above the numbers they filter; 기간 stays on the tab row', () => {
     const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const top = screen.getByTestId('filter-top');
+    expect(within(top).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형일반, 스팩합병']);
+    expect(top.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const row = container.querySelector('[role="tablist"]')!.parentElement!;
-    const drops = within(row).getByTestId('filter-drops');
-    expect(within(drops).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형일반, 스팩합병', '기간2026.01 ~ 2026.12']);
-    expect(drops.compareDocumentPosition(screen.getByTestId('list-head')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(within(row).getByTestId('filter-drops')).getAllByRole('button').map(b => b.textContent)).toEqual(['기간2026.01 ~ 2026.12']);
+  });
+  it('the top numbers and the 상장 tab move together when a type is turned on', () => {
+    const l = (id: string, listingType: 'general' | 'spac') => rec({ id, name: id, listingType, dates: { listing: '2026-06-10' } });
+    render(<Dashboard records={[l('일반사', 'general'), l('스팩사', 'spac')]} meta={okMeta} today={TODAY} />);
+    const nums = () => [screen.getByTestId('stage-listed').querySelector('b')!.textContent, screen.getByRole('tab', { name: /^상장/ }).querySelector('small')!.textContent];
+    expect(nums()).toEqual(['1곳', '1']);
+    spacOn(); expect(nums()).toEqual(['2곳', '2']);
   });
   it('market and type menus are a vertical list with a check on the right, saying several can be chosen (C안)', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
@@ -921,7 +929,7 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코넥스' }));
     expect(mk.textContent).toBe('시장코스피, 코스닥');
     expect(mk.getAttribute('data-changed')).toBe('');
-    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
+    fireEvent.mouseDown(screen.getByRole('button', { name: /^기간/ })); fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
     expect(screen.getByLabelText('시작 월')).toBeTruthy();
     expect(screen.queryByRole('group', { name: '시장' })).toBeNull();   // 하나만 열린다
   });
