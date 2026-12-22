@@ -120,7 +120,7 @@ describe('관리자: AI에게 묻기 사용 현황', () => {
     expect(box.textContent).toContain('4건');
     expect(box.textContent).toContain('$0.60');
     expect(box.textContent).toContain('$0.150');
-    expect(box.textContent).toContain('거절 2건');
+    expect(box.textContent).toContain('거절2건');
     expect(box.textContent).toContain('개발 요청');
     expect(box.textContent).toContain('파이썬 코드 짜줘');
     expect(box.textContent).toContain('투자 권유');
@@ -206,6 +206,19 @@ describe('방문자: 서버에서 바로 읽은 실제 숫자', () => {
     const box = screen.getByTestId('visitors').textContent!;
     expect(box).not.toContain('530'); expect(box).not.toContain('약 '); expect(box).toContain('12.22부터 한 건씩 센 값');
     expect(screen.getByTestId('admin-pages').textContent).toContain('25'); expect(screen.getByTestId('admin-devices').textContent).toContain('13');
+  }, 15000);
+});
+
+describe('오류 제보 표', () => {
+  it('writes the time to the minute on one line and the page by its menu name', async () => {
+    const pack = await encryptJson(payload, 'right');
+    const items = [{ at: '2026-12-22T07:42:31Z', page: '/ask/', text: '감사합니다' }, { at: '2026-12-22T01:07:05Z', page: '/', text: '강아지', contact: '익명' }];
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(/admin\.enc/.test(u) ? pack : /chat-endpoint/.test(u) ? { url: 'https://w' } : { items, unread: 1 }))));
+    resetChatEndpoint(); render(<AdminBoard />); login('right');
+    await waitFor(() => expect(screen.getByTestId('admin-reports').textContent).toContain('강아지'), { timeout: 5000 });
+    const cells = within(screen.getByTestId('admin-reports')).getAllByRole('row').slice(1).map(r => [...r.children].slice(0, 2).map(c => c.textContent));
+    expect(cells).toEqual([['12.22 16:42', 'AI에게 묻기'], ['12.22 10:07', '홈']]);
+    expect(readFileSync('src/components/admin.module.css', 'utf-8')).toMatch(/\.when\s*\{[^}]*white-space:\s*nowrap/);
   }, 15000);
 });
 

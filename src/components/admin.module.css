@@ -59,3 +59,15 @@ dl.kpis { margin: 0 0 16px; flex-wrap: wrap; row-gap: 12px; }
 .newRow td { font-weight: 700; color: var(--g900); }
 .newRow td:first-child { box-shadow: inset 3px 0 0 var(--accent, #c8283e); }
 .reportText { white-space: pre-wrap; word-break: keep-all; min-width: 240px; }
+/* 시각과 페이지 이름은 줄을 바꾸지 않는다. 휴대폰에서는 제보마다 시각, 페이지, 연락처가 한 줄이고 그 아래 내용 */
+.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .reports, .reports tbody { display: block; }
+  .reports thead { display: none; }
+  .reports tr { display: flex; flex-wrap: wrap; gap: 3px 12px; padding: 12px 10px; border-bottom: 1px solid var(--g100); }
+  .reports td { padding: 0; border: 0; font-size: 13px; color: var(--g600); }
+  .reports td:empty { display: none; }
+  .reports td.reportText { order: 1; flex: 1 0 100%; min-width: 0; font-size: 15px; color: var(--g900); }
+  .reports tr.newRow { box-shadow: inset 3px 0 0 var(--accent, #c8283e); }
+  .reports tr.newRow td:first-child { box-shadow: none; }
+}

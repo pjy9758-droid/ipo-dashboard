@@ -20,7 +20,8 @@ const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투�
 const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_merger: '스팩합병', reit: '리츠', transfer: '이전상장', relisting: '재상장' };
 const EVENT: Record<string, string> = { schedule: '정기', workflow_dispatch: '수동', push: '배포만' };
 const DEVICE: Record<string, string> = { desktop: 'PC', mobile: '휴대폰', tablet: '태블릿' };
-const kst = (iso: string) => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+/** 한국 시간 '12.22 16:42' (분까지) */
+const kst = (iso: string) => { const t = new Date(Date.parse(iso) + 9 * 3600_000).toISOString(); return `${Number(t.slice(5, 7))}.${t.slice(8, 10)} ${t.slice(11, 16)}`; };
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 const md = (d: string) => `${Number(d.slice(5, 7))}.${d.slice(8, 10)}`;
 const result = (r: Run) => r.status !== 'completed' ? '진행 중' : r.conclusion === 'success' ? '성공' : r.conclusion === 'cancelled' ? '취소' : '실패';
@@ -56,10 +57,10 @@ function ReportsBox({ pw }: { pw: string }) {
         {list && list !== 'err' && list.unread > 0 && <button type="button" className={s.readAll} onClick={readAll}>모두 읽음</button>}</h2>
       {list === null ? <p className={s.muted}>불러오는 중</p> : list === 'err' ? <p className={s.muted}>제보를 불러오지 못했습니다. 채팅 서버 배포와 ADMIN_PASSWORD를 확인하십시오.</p>
         : list.items.length === 0 ? <p className={s.muted}>아직 없음</p> : (
-        <table className={s.table}><thead><tr><th>받은 때</th><th>페이지</th><th>내용</th><th>연락처</th></tr></thead>
+        <table className={`${s.table} ${s.reports}`}><thead><tr><th>받은 때</th><th>페이지</th><th>내용</th><th>연락처</th></tr></thead>
           <tbody>{list.items.slice(0, 100).map((x, i) => (
             <tr key={x.at + i} data-testid={i < list.unread ? 'report-new' : undefined} className={i < list.unread ? s.newRow : undefined}>
-              <td>{kst(x.at)}</td><td><Link href={x.page || '/'}>{x.page || '/'}</Link></td><td className={s.reportText}>{x.text}</td><td>{x.contact ?? ''}</td>
+              <td className={s.when}>{kst(x.at)}</td><td className={s.when}><Link href={x.page || '/'}>{pageRows([{ path: x.page || '/', views: 1 }])[0].name}</Link></td><td className={s.reportText}>{x.text}</td><td>{x.contact ?? ''}</td>
             </tr>))}</tbody></table>)}
     </section>
   );
@@ -128,8 +129,8 @@ export function AdminBoard() {
           <dl className={s.kpis}>
             <div><dt>질문</dt><dd>{c.questions.toLocaleString()}건</dd></div>
             <div><dt>쓴 비용</dt><dd>${c.costUsd.toFixed(2)}</dd></div>
-            <div><dt>질문당 평균</dt><dd>${c.avgUsd.toFixed(3)}</dd></div>
-            <div><dt>거절</dt><dd>거절 {c.refused.toLocaleString()}건</dd></div>
+            <div><dt>질문당 평균</dt><dd>{c.questions ? `$${c.avgUsd.toFixed(3)}` : '–'}</dd></div>
+            <div><dt>거절</dt><dd>{c.refused.toLocaleString()}건</dd></div>
           </dl>
           {c.refusals.length > 0 && <table className={s.table}><thead><tr><th>날짜</th><th>종류</th><th>질문 앞부분</th></tr></thead>
             <tbody>{c.refusals.slice(0, 30).map((x, i) => <tr key={i}><td>{md(x.day)}</td><td>{KIND_LABEL[x.kind] ?? x.kind}</td><td>{x.q}</td></tr>)}</tbody></table>}
@@ -185,7 +186,7 @@ export function AdminBoard() {
         <h2>수집 이력 <small>최근 {runs.length}번</small></h2>
         {runs.length === 0 ? <p className={s.muted}>이력 없음</p> :
           <table className={s.table}><thead><tr><th>시작</th><th>종류</th><th>결과</th><th>걸린 시간</th></tr></thead>
-            <tbody>{runs.map(r => <tr key={r.createdAt}><td>{kst(r.createdAt)}</td><td>{EVENT[r.event] ?? r.event}</td><td data-result={result(r)}>{result(r)}</td><td>{r.minutes != null ? `${r.minutes}분` : '-'}</td></tr>)}</tbody></table>}
+            <tbody>{runs.map(r => <tr key={r.createdAt}><td className={s.when}>{kst(r.createdAt)}</td><td>{EVENT[r.event] ?? r.event}</td><td data-result={result(r)}>{result(r)}</td><td>{r.minutes != null ? `${r.minutes}분` : '-'}</td></tr>)}</tbody></table>}
       </section>
 
       <section className={s.sec}>
