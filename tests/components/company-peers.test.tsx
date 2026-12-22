@@ -7,7 +7,7 @@ import type { AiPeers } from '@/lib/ai-peers';
 
 afterEach(cleanup);
 const r = rec({ id: 't', name: '대상', dates: { registrationFiled: '2026-12-01' } });
-const peerRec = rec({ id: 'a', name: '가열교', market: 'KOSDAQ', dates: { listing: '2024-05-02' }, offer: { finalPrice: 10000 }, prices: { firstDayClose: 15000 }, results: { institutionalCompetition: 812.3 } });
+const peerRec = rec({ id: 'a', name: '가열교', market: 'KOSDAQ', dates: { listing: '2024-05-02' }, offer: { finalPrice: 10000, valuation: { model: 'PER', multiple: 24.13, discount: [26.7, 38.9] } }, prices: { firstDayClose: 15000 }, results: { institutionalCompetition: 812.3 } });
 const peers: AiPeers = { rcept: 'R1', at: '2026-12-20', model: 'm', method: 'PER', multiple: '16.14배', criteria: '열교환기 매출 비중 50% 이상',
   peers: ['SNT에너지', '비에이치아이'], excluded: [{ name: '두산에너빌리티', reason: '사업 규모 차이' }], similar: [{ id: 'a', name: '가열교', reason: '같은 열교환기 수주형' }],
   listed: [{ name: '한텍', market: 'KOSDAQ', industry: '일반 목적용 기계 제조업', reason: '열교환기·압력용기 수주 제조' }] };
@@ -29,6 +29,7 @@ describe('유사기업 on the company page', () => {
     expect(deal.textContent).toContain('같은 열교환기 수주형');
     expect(deal.textContent).toContain('+50.0%');
     expect(deal.textContent).toContain('812.3:1');
+    expect(deal.textContent).toContain('PER 24.1배');   // 그 딜이 공모가를 정한 평가 배수
     expect(box.textContent).toContain('AI 추천');
     expect(within(box).getByRole('link', { name: '유사 딜에서 비교' }).getAttribute('href')).toMatch(/^\/deals\/?\?like=t$/);
     // AI가 고른 '비슷한 상장사'는 보이지 않는다. 비교회사는 주관사가 신고서에 쓴 회사만

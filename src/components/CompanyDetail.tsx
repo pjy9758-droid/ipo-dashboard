@@ -223,6 +223,7 @@ function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }
           <li key={x.id} data-testid="similar-deal">
             <Link href={`/company/${x.id}/`}>{x.name}</Link>
             {r && <MetaLine className={s.unit} parts={[MARKET_LABEL[r.market], r.dates.listing?.slice(0, 4) && `${r.dates.listing.slice(0, 4)}년 상장`,
+              r.offer.valuation?.model && `${r.offer.valuation.model}${r.offer.valuation.multiple != null ? ` ${r.offer.valuation.multiple.toFixed(1)}배` : ''}`,
               r.results.institutionalCompetition != null && `기관 ${fmtComp(r.results.institutionalCompetition)}`,
               returnOf(r, r.prices.firstDayClose) != null && `첫날 ${fmtSignedPct(returnOf(r, r.prices.firstDayClose))}`]} />}
             <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span>
