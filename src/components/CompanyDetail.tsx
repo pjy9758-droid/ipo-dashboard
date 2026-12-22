@@ -68,6 +68,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
           <FitLine>{r.name}</FitLine>
+          {r.formerNames?.length ? <p className={s.former} data-testid="former-names">옛 이름 {r.formerNames.join(', ')}</p> : null}
           <p><MetaLine parts={[<MarketTag key="m" market={r.market} />, ...sub]} /></p>
         </header>
 

@@ -1,4 +1,5 @@
 import { loadCorpFill } from './sources/corp-fill';
+import { moveIds } from './sources/id-moves';
 import type { IpoRecord, Meta } from '../src/lib/types';
 import { todayKst, addDays } from '../src/lib/dates';
 import { mergeSources, type Unmatched } from './merge';
@@ -44,7 +45,7 @@ export interface CollectDeps {
     disclosures?(corpCode: string): Promise<Disclosure[]>;
   };
   readPrev(): RawData | null;
-  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; holdings?: Holding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]>; disclosures?: Record<string, Disclosure[]> }): void;
+  write(files: { ipo: IpoRecord[]; meta: Meta; unmatched: Unmatched[]; raw: RawData; moves?: Record<string, string>; holdings?: Holding[]; news?: NewsItem[]; policyNews?: NewsItem[]; press?: PressRelease[]; companyNews?: Record<string, NewsItem[]>; disclosures?: Record<string, Disclosure[]> }): void;
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
@@ -143,7 +144,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
     const corpFill = loadCorpFill();
-    const { records, unmatched } = mergeSources(raw, corpFill);
+    const { records, unmatched, moves } = mergeSources(raw, corpFill);
     validateRecords(records, mergeSources(prev, corpFill).records);
     const meta: Meta = {
       updatedAt: now.toISOString(),
@@ -189,7 +190,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       }
       if (okCount) disclosures = got;
     }
-    deps.write({ ipo: records, meta, unmatched, raw, ...(holdings ? { holdings } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
+    deps.write({ ipo: records, meta, unmatched, raw, moves, ...(holdings ? { holdings } : {}), ...(news ? { news } : {}), ...(policyNews ? { policyNews } : {}), ...(press ? { press } : {}),
       ...(companyNews ? { companyNews } : {}), ...(disclosures ? { disclosures } : {}) });
     return 0;
   } catch (e) {
@@ -228,7 +229,7 @@ export function fileDeps(from: string): CollectDeps {
       disclosures: corp => fetchDartDisclosures(corp, key, todayKst(new Date())),
     },
     readPrev: () => existsSync('data/raw.json') ? JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData : null,
-    write: ({ ipo, meta, unmatched, raw, holdings, news, policyNews, press, companyNews, disclosures }) => {
+    write: ({ ipo, meta, unmatched, raw, moves, holdings, news, policyNews, press, companyNews, disclosures }) => {
       if (holdings) writeFileSync('data/holdings.json', json(holdings));
       if (news) writeFileSync('data/news.json', json(news));
       if (policyNews) writeFileSync('data/policy-news.json', json(mergeNewsHistory(existsSync('data/policy-news.json') ? JSON.parse(readFileSync('data/policy-news.json', 'utf-8')) : [], policyNews)));
@@ -236,6 +237,8 @@ export function fileDeps(from: string): CollectDeps {
       if (companyNews) writeFileSync('data/company-news.json', json(companyNews));
       if (disclosures) writeFileSync('data/disclosures.json', json(disclosures));
       writeFileSync('data/raw.json', json(raw));
+      // 상호를 바꿔 합친 회사: 옛 id에 묶인 테마·위험요소 등을 남은 id로 옮긴다
+      if (moves && Object.keys(moves).length) console.log(`renamed companies joined: ${Object.keys(moves).length}, moved entries: ${moveIds(moves)}`);
       writeFileSync('data/unmatched.json', json(unmatched));
       // 일정 변경 기록: 지난 수집과 비교해 가까운 일정이 옮겨진 것을 쌓는다 (홈에 '일정 변경' 표시)
       try {

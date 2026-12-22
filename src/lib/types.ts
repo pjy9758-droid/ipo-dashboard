@@ -31,6 +31,8 @@ export interface IpoRecord {
   track?: ListingTrack;
   /** 증권신고서를 낸 뒤 공모를 철회함 (DART 철회신고서) */
   offerWithdrawn?: boolean;
+  /** 심사 청구 뒤 상호를 바꾼 회사의 옛 이름 */
+  formerNames?: string[];
   /** 정정신고서로 일정을 미룬 경우 바뀌기 전 일정·밴드 */
   postponed?: Postponed;
   offer: {

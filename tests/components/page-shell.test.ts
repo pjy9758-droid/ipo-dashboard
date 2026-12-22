@@ -307,6 +307,6 @@ describe('주관사 표 머리 글자와 숫자 정렬', () => {
 describe('홈: 단계 탭 아래 필터 줄', () => {
   it('gives the filter row its own room between the tabs and the list header', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/\.tabs\s*\+\s*\.chips\s*\{[^}]*margin:\s*18px 0 6px/);
+    expect(css).toMatch(/\.tabs\s*\+\s*\.chips\s*\{[^}]*margin:\s*12px 0 2px/);
   });
 });

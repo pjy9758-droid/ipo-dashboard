@@ -209,3 +209,30 @@ describe('보충 목록은 수집 데이터 폴더 밖에 둔다', () => {
     expect(Object.keys(fill).length).toBe(127);
   });
 });
+
+import { makeRecordId, nameKey } from '../../collector/normalize';
+describe('상호를 바꾼 회사는 한 기록으로', () => {
+  const newId = makeRecordId(nameKey('씨메스로보틱스'), '2024-08-23');
+  const input = { ...empty,
+    preReviews: [pr('씨메스', '2024-04-01', 'approved')],
+    offerings: [off('씨메스로보틱스', '2024-08-23', { finalPrice: 15000, listing: '2024-10-24' })],
+    dart: [{ name: '씨메스', registrationFiled: '2024-04-02', corpCode: '01588189', rceptNo: '1', underwriters: [] } as unknown as DartOffering],
+  };
+  it('joins the pre-review and the offering filed under a new name when the DART company number is the same', () => {
+    const { records, moves } = mergeSources(input, { [newId]: { corpCode: '01588189', rceptNo: '20240823000001' } });
+    expect(records).toHaveLength(1);
+    const r = records[0];
+    expect(r.id).toBe('01588189-20240401');
+    expect(r.name).toBe('씨메스로보틱스');          // 지금 이름
+    expect(r.formerNames).toEqual(['씨메스']);       // 심사 청구 때 이름
+    expect(r.dates).toMatchObject({ preReviewFiled: '2024-04-01', registrationFiled: '2024-08-23', listing: '2024-10-24' });
+    expect(r.reviewOutcome).toBe('approved');
+    expect(r.offer.finalPrice).toBe(15000);
+    expect(moves).toEqual({ [newId]: '01588189-20240401' });
+  });
+  it('leaves different companies apart', () => {
+    const { records, moves } = mergeSources(input, { [newId]: { corpCode: '09999999', rceptNo: '2' } });
+    expect(records).toHaveLength(2);
+    expect(moves).toEqual({});
+  });
+});

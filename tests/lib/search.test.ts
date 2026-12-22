@@ -40,3 +40,11 @@ describe('searchCompanies', () => {
     expect(searchCompanies(ix, '엘', 2)).toHaveLength(2);
   });
 });
+
+describe('옛 이름으로 찾기', () => {
+  it('finds a renamed company by its former name', () => {
+    const ix = buildSearchIndex([rec({ id: 'h', name: '하이브', formerNames: ['빅히트'], dates: { listing: '2020-10-15' } } as never)], '2026-12-22');
+    expect(searchCompanies(ix, '빅히트').map(x => x.n)).toEqual(['하이브']);
+    expect(ix[0].f).toEqual(['빅히트']);
+  });
+});

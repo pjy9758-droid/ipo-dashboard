@@ -44,3 +44,10 @@ describe('유사기업 on the company page', () => {
     expect(screen.getByTestId('filing-peers').textContent).toBe('—');
   });
 });
+
+describe('옛 이름 표시', () => {
+  it('shows the former name under the company name', () => {
+    render(<CompanyDetail record={rec({ id: 'h', name: '하이브', formerNames: ['빅히트'], dates: { listing: '2020-10-15' } } as never)} today="2026-12-22" />);
+    expect(screen.getByTestId('former-names').textContent).toBe('옛 이름 빅히트');
+  });
+});

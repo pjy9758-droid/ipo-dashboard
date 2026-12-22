@@ -34,7 +34,7 @@ function findRecord(byName: Map<string, IpoRecord[]>, name: string, date: string
   return best;
 }
 
-export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { records: IpoRecord[]; unmatched: Unmatched[] } {
+export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { records: IpoRecord[]; unmatched: Unmatched[]; moves: Record<string, string> } {
   const records: IpoRecord[] = [];
   const byName = new Map<string, IpoRecord[]>();
   const add = (r: IpoRecord) => {
@@ -131,7 +131,41 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
   for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);
   // id를 정한 뒤에 붙인다 (보충한 고유번호로 id가 바뀌지 않게)
   for (const r of records) if (!r.corpCode && corpFill[r.id]) r.corpCode = corpFill[r.id].corpCode;
-  return { records, unmatched };
+  const { kept, moves } = joinRenamed(records);
+  return { records: kept, unmatched, moves };
+}
+
+/** 심사 청구 뒤 상호를 바꿔 공모한 회사: 예비심사 기록(옛 이름)과 공모 기록(새 이름)이 DART 고유번호가 같으면 하나로 합친다.
+ *  id는 예비심사 기록 것을 쓰고, 이름은 공모 때 이름, 옛 이름은 formerNames에. moves: 없어진 id → 남은 id */
+export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: Record<string, string> } {
+  const moves: Record<string, string> = {};
+  const gone = new Set<IpoRecord>();
+  for (const n of records) {
+    if (n.dates.preReviewFiled || !n.dates.registrationFiled || !n.corpCode) continue;
+    let best: IpoRecord | undefined;
+    for (const k of records) {
+      if (k === n || gone.has(k) || k.corpCode !== n.corpCode || !k.dates.preReviewFiled || k.dates.registrationFiled) continue;
+      if (k.dates.preReviewFiled > n.dates.registrationFiled || daysBetween(k.dates.preReviewFiled, n.dates.registrationFiled) > MAX_GAP_DAYS) continue;
+      if (normalizeName(k.name) === normalizeName(n.name)) continue;
+      if (!best || k.dates.preReviewFiled > best.dates.preReviewFiled!) best = k;
+    }
+    if (!best) continue;
+    const k = best;
+    for (const [key, v] of Object.entries(n.dates)) if (v !== undefined) (k.dates as Record<string, unknown>)[key] = v;
+    const keepUw = k.offer.underwriters;
+    k.offer = { ...k.offer, ...Object.fromEntries(Object.entries(n.offer).filter(([, v]) => v !== undefined)) };
+    if (!n.offer.underwriters.length) k.offer.underwriters = keepUw;
+    k.results = { ...k.results, ...n.results };
+    k.prices = { ...k.prices, ...n.prices };
+    k.links = { ...k.links, ...n.links };
+    for (const key of ['statements', 'track', 'postponed', 'offerWithdrawn'] as const) if (n[key] !== undefined) (k as unknown as Record<string, unknown>)[key] = n[key];
+    if (n.market) k.market = n.market;
+    k.formerNames = [...new Set([...(k.formerNames ?? []), k.name])];
+    k.name = n.name;
+    moves[n.id] = k.id;
+    gone.add(n);
+  }
+  return { kept: records.filter(r => !gone.has(r)), moves };
 }
 
 /** 희망공모가 상단이 주당 평가가액의 20%도 안 되면(할인율 80% 초과) 다른 숫자를 잘못 읽은 것으로 보고 주당 평가가액을 버린다 */
