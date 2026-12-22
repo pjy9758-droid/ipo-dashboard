@@ -12,3 +12,12 @@ ALLOW_ORIGIN = "https://ipoipoipo.com,https://www.ipoipoipo.com,https://pjy9758-
 [[kv_namespaces]]
 binding = "CHAT_KV"
 id = "KV_ID"
+
+# 시바 점프 순위 (무료 요금제에서 되는 SQLite 방식)
+[[durable_objects.bindings]]
+name = "SHIBA"
+class_name = "ShibaJumps"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ShibaJumps"]

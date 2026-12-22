@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach, vi } from 'vitest';
-import { render, cleanup } from '@testing-library/react';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { render, cleanup, waitFor } from '@testing-library/react';
+import { resetChatEndpoint } from '@/lib/chat-endpoint';
 import { ShibaWalker } from '@/components/ShibaWalker';
 
 afterEach(cleanup);
@@ -69,5 +70,49 @@ describe('Shiba jumps to a random height, never above the notes box', () => {
     const css = readFileSync('src/components/shiba.module.css', 'utf-8');
     expect(css).toMatch(/\.track \{[^}]*inset: 0;[^}]*overflow: hidden/);
     expect(css).toMatch(/translateY\(calc\(var\(--jump[^)]*\) \* -1\)\)/);
+  });
+});
+
+describe('시바가 뛴 높이와 오늘 순위', () => {
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); localStorage.clear(); resetChatEndpoint(); });
+  beforeEach(() => resetChatEndpoint());
+  const jump = (random: number) => { vi.spyOn(Math, 'random').mockReturnValue(random); const { container } = render(<ShibaWalker />); fireEvent.click(container.querySelector('[data-testid="shiba-hop"]')!); return container; };
+  const server = (reply: object) => { const calls: string[] = []; vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => { if (o?.body) calls.push(o.body); return new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : reply)); }); return calls; };
+  it('shows the height in cm on the same 10–200cm scale on every device, then the rank among today\'s visitors', async () => {
+    const calls = server({ rank: 5, total: 37, best: 105 });
+    const c = jump(0.5), tip = () => c.querySelector('[data-testid="shiba-tip"]')!.textContent;
+    expect(tip()).toBe('105.0cm');
+    await waitFor(() => expect(tip()).toBe('105.0cm오늘 37명 중 5위'));
+    expect(JSON.parse(calls[0])).toMatchObject({ cm: 105 }); expect(JSON.parse(calls[0]).cid).toMatch(/^[a-z0-9-]{8,64}$/);
+  });
+  it('adds my best when this jump was lower', async () => {
+    server({ rank: 2, total: 9, best: 180.2 });
+    const c = jump(0.5);
+    await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('105.0cm오늘 9명 중 2위내 최고 180.2cm'));
+  });
+  it('still shows the height when the server cannot be reached', async () => {
+    vi.stubGlobal('fetch', async () => { throw new Error('offline'); });
+    const c = jump(0); await new Promise(r => setTimeout(r, 20));
+    expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('10.0cm');
+  });
+});
+
+describe('오늘 1위면 왕관', () => {
+  beforeEach(() => { resetChatEndpoint(); localStorage.clear(); });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); localStorage.clear(); resetChatEndpoint(); });
+  const server = (rank: number) => vi.stubGlobal('fetch', async (u: string) => new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : { rank, total: 9, best: 200 })));
+  const crown = (c: HTMLElement) => c.querySelector('[data-testid="shiba-crown"]')!.getAttribute('data-on');
+  const hop = (c: HTMLElement) => { const h = c.querySelector('[data-testid="shiba-hop"]')!; for (const t of ['animationend', 'webkitAnimationEnd']) fireEvent(h, new Event(t, { bubbles: true })); fireEvent.click(h); };
+  it('puts the crown on at rank 1, keeps it on the next page, and takes it off once someone jumps higher', async () => {
+    server(1); const a = render(<ShibaWalker />).container; expect(crown(a)).toBeNull();
+    hop(a); await waitFor(() => expect(crown(a)).toBe('1')); cleanup();
+    const b = render(<ShibaWalker />).container; await waitFor(() => expect(crown(b)).toBe('1'));   // 다른 화면으로 옮겨도 그대로
+    server(2); hop(b); await waitFor(() => expect(crown(b)).toBeNull()); cleanup();
+    expect(crown(render(<ShibaWalker />).container)).toBeNull();
+  });
+  it('no crown for rank 2, and yesterday\'s crown is gone', async () => {
+    localStorage.setItem('shiba-crown', '2020-01-01'); server(2);
+    const c = render(<ShibaWalker />).container; expect(crown(c)).toBeNull();
+    hop(c); await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toContain('2위')); expect(crown(c)).toBeNull();
   });
 });

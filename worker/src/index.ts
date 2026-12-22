@@ -3,7 +3,10 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
 import { addReport, listReports, markReportsRead, unreadReports, takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
 
-interface Env { ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
+export { ShibaJumps } from './shiba';   // Durable Object 클래스는 진입 파일에서 내보내야 한다
+
+interface ShibaNs { idFromName(n: string): unknown; get(id: unknown): { fetch(r: Request): Promise<Response> } }
+interface Env { SHIBA?: ShibaNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ROUNDS = 5;
@@ -63,6 +66,14 @@ export default {
       const b = await req.json().catch(() => ({})) as { text?: string; page?: string; contact?: string };
       const r = await addReport(env.CHAT_KV, b, req.headers.get('cf-connecting-ip') ?? 'unknown', new Date());
       return json(r, 'error' in r ? 400 : 200, h);
+    }
+    // 시바 점프: 뛴 높이를 보내면 오늘 순위를 돌려준다
+    if (path === '/shiba' && req.method === 'POST') {
+      if (!env.SHIBA) return json({ error: 'off' }, 503, h);
+      const text = await req.text();
+      if (text.length > 200) return json({ error: 'bad jump' }, 400, h);
+      const r = await env.SHIBA.get(env.SHIBA.idFromName('board')).fetch(new Request('https://shiba/jump', { method: 'POST', body: text }));
+      return json(await r.json(), r.status, h);
     }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);
     const body = await req.json().catch(() => ({})) as { question?: string; cid?: string; token?: string };
