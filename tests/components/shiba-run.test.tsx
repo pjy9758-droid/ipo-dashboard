@@ -60,6 +60,7 @@ describe('시바 장애물 넘기 화면', () => {
     expect(view(390)).toMatchObject({ left: 0 }); expect(view(390).k * 480).toBeCloseTo(390);
     const pc = view(1280); expect((pc.left + 480) * pc.k).toBeCloseTo(1280); expect(pc.k * 62).toBeCloseTo(70.5, 0);   // 시바 크기는 걷던 때와 같다
   });
+  it('touch phones are told to tap, even those that report a mouse-like pointer', () => { expect(readFileSync('src/components/shibarun.module.css', 'utf-8')).toMatch(/@media \(hover: none\), \(pointer: coarse\)/); });
   it('closes with Escape', () => { const close = vi.fn(); render(<ShibaRun onClose={close} />); fireEvent.keyDown(window, { code: 'Escape' }); expect(close).toHaveBeenCalled(); });
   it('the worker has the address the page calls', () => { expect(readFileSync('worker/src/index.ts', 'utf-8')).toContain("path === '/shiba/run'"); });
 });

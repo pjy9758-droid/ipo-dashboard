@@ -19,6 +19,6 @@
 .panel b { font-size: 34px; line-height: 1.15; font-weight: 800; color: var(--g900); }
 .panel button { margin-top: 8px; padding: 8px 20px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .phone { display: none; }
-@media (hover: none) { .pc { display: none; } .phone { display: inline; } }
+@media (hover: none), (pointer: coarse) { .pc { display: none; } .phone { display: inline; } }
 @media (max-width: 480px) { .view { height: 250px; } .panel { font-size: 14px; } .panel b { font-size: 28px; } }
 @media print { .all { display: none; } }

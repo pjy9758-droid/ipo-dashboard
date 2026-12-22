@@ -7,7 +7,8 @@ const basePath = process.env.BASE_PATH ?? '/ipo-dashboard';
 const config: NextConfig = {
   output: 'export',
   basePath,
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // 배포마다 달라지는 번호 (열려 있던 옛 화면을 알아보는 데 쓴다)
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_BUILD: process.env.GITHUB_RUN_ID ?? '' },
   images: { unoptimized: true },
   trailingSlash: true,
 };

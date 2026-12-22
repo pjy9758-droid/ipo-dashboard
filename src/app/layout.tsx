@@ -2,6 +2,7 @@ import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
+import { FreshPage } from '@/components/FreshPage';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
 
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <body>
-        {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing />
+        {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>
     </html>
