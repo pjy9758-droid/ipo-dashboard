@@ -2,7 +2,7 @@
 import io, os, re, json, urllib.request, zipfile, html
 from concurrent.futures import ThreadPoolExecutor
 K = os.environ['K']; API = 'https://opendart.fss.or.kr/api'
-W = re.compile(r'기술\s?성?\s?평가|전문\s?평가\s?기관|사업\s?모델\s?평가|평가\s?등급|성장성\s?추천|이익\s?미실현|테슬라|특례\s?상장|상장\s?특례')
+W = re.compile(r'기술\s?성장|기술\s?특례|기술\s?상장|성장성\s?(특례|추천)|기술\s?성\s?평가|기술\s?평가|기술\s?사업성|전문\s?평가|(?<![A-Za-z0-9])(AA|A|BBB)\s?(등급|를 받|를 획득|를 취득)')
 def one(a):
     i, name, no, tr = a
     try:
@@ -16,8 +16,8 @@ def one(a):
     out, end = [], -1
     for m in W.finditer(t):
         if m.start() < end: continue
-        a0 = max(0, m.start() - 200); end = m.end() + 450; out.append(t[a0:end])
-        if len(out) >= 40: break
+        a0 = max(0, m.start() - 160); end = m.end() + 240; out.append(t[a0:end])
+        if len(out) >= 120: break
     return i, {'name': name, 'track': tr, 'no': no, 'n': len(t), 'hits': out}
 os.makedirs('out', exist_ok=True)
 with ThreadPoolExecutor(6) as ex: r = dict(ex.map(one, json.load(open('repo/.github/probe-grade.json'))))
