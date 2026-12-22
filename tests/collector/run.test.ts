@@ -207,3 +207,14 @@ describe('runCollect', () => {
     expect(bad.written[0].disclosures).toBeUndefined();   // 모두 실패하면 이전 파일을 그대로 둔다
   });
 });
+
+describe('상장 당일 장중 가격이 이전 수집에 남아 있을 때', () => {
+  it('drops a saved price for today\'s listing before the close, so +0.0% does not carry over', async () => {
+    const prev = emptyRaw();
+    prev.prices = [{ name: '오늘사', listing: '2026-12-15', firstDayClose: 6000 } as never];
+    const { d, written } = deps({}, prev);       // KST 2026-12-15 07:30
+    await runCollect(d);
+    const raw = written.at(-1)!.raw as RawData;
+    expect(raw.prices.find(p => p.name === '오늘사')?.firstDayClose).toBeUndefined();
+  });
+});

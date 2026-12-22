@@ -125956,9 +125956,7 @@
    },
    "retailCompetition": 41.37822
   },
-  "prices": {
-   "firstDayClose": 6000
-  },
+  "prices": {},
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260330000617",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000434"
