@@ -2819,7 +2819,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01169434"
  },
  {
   "id": "01165739-20160509",
@@ -3400,7 +3401,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01020524"
  },
  {
   "id": "00819073-20160531",
@@ -15441,7 +15443,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "00605328"
  },
  {
   "id": "00606886-20170918",
@@ -31915,7 +31918,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01251489"
  },
  {
   "id": "n1bf8feeb-20190620",
@@ -44534,7 +44538,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01217829"
  },
  {
   "id": "00331016-20200902",
@@ -50915,7 +50920,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01210066"
  },
  {
   "id": "00636656-20210423",
@@ -61208,7 +61214,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01182259"
  },
  {
   "id": "n6b1598fc-20211217",
@@ -125949,7 +125956,9 @@
    },
    "retailCompetition": 41.37822
   },
-  "prices": {},
+  "prices": {
+   "firstDayClose": 6000
+  },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260330000617",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000434"
@@ -129002,7 +129011,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00874803"
  },
  {
   "id": "01117103-20160119",
@@ -129384,7 +129394,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00109806"
  },
  {
   "id": "00899459-20160225",
@@ -129647,7 +129658,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00365989"
  },
  {
   "id": "01128622-20160428",
@@ -129808,7 +129820,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01010642"
  },
  {
   "id": "nf49e65b9-20160519",
@@ -129832,7 +129845,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00915508"
  },
  {
   "id": "01160512-20160601",
@@ -129912,7 +129926,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00300557"
  },
  {
   "id": "n92ee429d-20160603",
@@ -129936,7 +129951,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00587925"
  },
  {
   "id": "n540f3859-20160615",
@@ -129960,7 +129976,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00615723"
  },
  {
   "id": "n001b5cab-20160617",
@@ -129984,7 +130001,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01084364"
  },
  {
   "id": "00250599-20160715",
@@ -130221,7 +130239,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01093007"
  },
  {
   "id": "01166109-20160812",
@@ -130454,7 +130473,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01073678"
  },
  {
   "id": "01169267-20160923",
@@ -130609,7 +130629,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00793155"
  },
  {
   "id": "nf5281acd-20161021",
@@ -130633,7 +130654,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01113754"
  },
  {
   "id": "n52b5c1f2-20161024",
@@ -130657,7 +130679,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00808086"
  },
  {
   "id": "01174038-20161025",
@@ -130753,7 +130776,8 @@
    "retailCompetition": 1.960807560137457
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00408266"
  },
  {
   "id": "n72d6a398-20161103",
@@ -130777,7 +130801,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00654175"
  },
  {
   "id": "n37d26e1e-20161104",
@@ -130801,7 +130826,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00874195"
  },
  {
   "id": "nfff31809-20161109",
@@ -130825,7 +130851,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00778235"
  },
  {
   "id": "n7cf327a3-20161114",
@@ -130849,7 +130876,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01113949"
  },
  {
   "id": "01179617-20161123",
@@ -131029,7 +131057,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00904672"
  },
  {
   "id": "01182408-20170321",
@@ -131273,7 +131302,8 @@
    "retailCompetition": 2.3166875
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00992543"
  },
  {
   "id": "01208849-20170512",
@@ -131359,7 +131389,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00148364"
  },
  {
   "id": "01187494-20170518",
@@ -131477,7 +131508,8 @@
    "retailCompetition": 1160.1511261261262
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00961507"
  },
  {
   "id": "01228515-20170714",
@@ -131561,7 +131593,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01037214"
  },
  {
   "id": "nd2718059-20170808",
@@ -131586,7 +131619,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00971090"
  },
  {
   "id": "n080e28a6-20170823",
@@ -131610,7 +131644,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01185566"
  },
  {
   "id": "01243161-20170824",
@@ -131678,7 +131713,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00617998"
  },
  {
   "id": "01245062-20170908",
@@ -131747,7 +131783,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00117726"
  },
  {
   "id": "n7f112091-20171030",
@@ -131771,7 +131808,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01144028"
  },
  {
   "id": "01255652-20171102",
@@ -131838,7 +131876,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00624509"
  },
  {
   "id": "n53826863-20171221",
@@ -131862,7 +131901,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01267602"
  },
  {
   "id": "nd23bfc29-20180131",
@@ -131889,7 +131929,8 @@
    "retailCompetition": 163.14414179104477
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00127699"
  },
  {
   "id": "ne975c3a2-20180213",
@@ -131913,7 +131954,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01187148"
  },
  {
   "id": "01170865-20180226",
@@ -132152,7 +132194,8 @@
    "retailCompetition": 51.31153464363709
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00671978"
  },
  {
   "id": "01309795-20180612",
@@ -132236,7 +132279,8 @@
    "retailCompetition": 34.21871208586094
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01262032"
  },
  {
   "id": "n960f1529-20180625",
@@ -132263,7 +132307,8 @@
    "retailCompetition": 1.151728125
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00671376"
  },
  {
   "id": "nb3ab6343-20180716",
@@ -132289,7 +132334,8 @@
    "retailCompetition": 22.68570652173913
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00544577"
  },
  {
   "id": "01318933-20180725",
@@ -132374,7 +132420,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01144569"
  },
  {
   "id": "nc94903b7-20180807",
@@ -132401,7 +132448,8 @@
    "retailCompetition": 1
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01276901"
  },
  {
   "id": "01318261-20180817",
@@ -132500,7 +132548,8 @@
    "retailCompetition": 64.8946
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00651017"
  },
  {
   "id": "n65c6f219-20180820",
@@ -132524,7 +132573,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01031229"
  },
  {
   "id": "nc9e69a99-20180827",
@@ -132548,7 +132598,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01257872"
  },
  {
   "id": "01325429-20180918",
@@ -132635,7 +132686,8 @@
    "retailCompetition": 665.0399244332493
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01207761"
  },
  {
   "id": "n37f33dd5-20181019",
@@ -132659,7 +132711,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01246034"
  },
  {
   "id": "01326224-20181024",
@@ -132726,7 +132779,8 @@
    "retailCompetition": 3.33840625
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01259056"
  },
  {
   "id": "01326792-20181026",
@@ -132793,7 +132847,8 @@
    "retailCompetition": 8.902339285714286
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01182578"
  },
  {
   "id": "01329957-20181108",
@@ -133087,7 +133142,8 @@
    "retailCompetition": 463.3705
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01110182"
  },
  {
   "id": "01351114-20190218",
@@ -133472,7 +133528,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01181807"
  },
  {
   "id": "01384477-20190513",
@@ -133598,7 +133655,8 @@
    "retailCompetition": 309.60117484450586
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00763701"
  },
  {
   "id": "nd01d9bc7-20190618",
@@ -133624,7 +133682,8 @@
    "retailCompetition": 532.834479015919
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00863038"
  },
  {
   "id": "nea49facf-20190625",
@@ -133650,7 +133709,8 @@
    "retailCompetition": 707.2550347222223
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01231786"
  },
  {
   "id": "nef650464-20190625",
@@ -133676,7 +133736,8 @@
    "retailCompetition": 1019.6248809190249
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00876166"
  },
  {
   "id": "nc08fd6ee-20190626",
@@ -133700,7 +133761,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01211232"
  },
  {
   "id": "01390399-20190709",
@@ -133797,7 +133859,8 @@
    "retailCompetition": 2.5844298245614037
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01136001"
  },
  {
   "id": "01359815-20190806",
@@ -134166,7 +134229,8 @@
    "retailCompetition": 1066.9954395604395
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01267222"
  },
  {
   "id": "n8ce954f7-20190920",
@@ -134192,7 +134256,8 @@
    "retailCompetition": 1164.1604444444445
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01309388"
  },
  {
   "id": "01396676-20190926",
@@ -134261,7 +134326,8 @@
    "retailCompetition": 126.681203125
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01199550"
  },
  {
   "id": "nac453005-20191014",
@@ -134287,7 +134353,8 @@
    "retailCompetition": 11.1566
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01189438"
  },
  {
   "id": "n0c5336f3-20191015",
@@ -134313,7 +134380,8 @@
    "retailCompetition": 580.5019761904762
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00450010"
  },
  {
   "id": "n6c4e6b10-20191016",
@@ -134337,7 +134405,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00403766"
  },
  {
   "id": "01408999-20191018",
@@ -134474,7 +134543,8 @@
    "retailCompetition": 33.520857142857146
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01227039"
  },
  {
   "id": "n3e57b038-20191104",
@@ -134500,7 +134570,8 @@
    "retailCompetition": 8.4858
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01153293"
  },
  {
   "id": "01407909-20191108",
@@ -134716,7 +134787,8 @@
    "retailCompetition": 1397.9662142857144
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01343665"
  },
  {
   "id": "n3b7520d7-20191121",
@@ -134742,7 +134814,8 @@
    "retailCompetition": 638.6295348837209
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01071041"
  },
  {
   "id": "n8e28700b-20200131",
@@ -134768,7 +134841,8 @@
    "retailCompetition": 32.6512582781457
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00876643"
  },
  {
   "id": "01265251-20200221",
@@ -134929,7 +135003,8 @@
    "retailCompetition": 814.9130277777778
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01110474"
  },
  {
   "id": "n5646a591-20200513",
@@ -134955,7 +135030,8 @@
    "retailCompetition": 1552.1618570778335
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00523936"
  },
  {
   "id": "01440153-20200515",
@@ -135077,7 +135153,8 @@
    "retailCompetition": 887.9684642857143
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00877174"
  },
  {
   "id": "n9b0bc780-20200609",
@@ -135127,7 +135204,8 @@
    "retailCompetition": 176.82581709145427
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00670766"
  },
  {
   "id": "n45f2b2c0-20200617",
@@ -135202,7 +135280,8 @@
    "retailCompetition": 808.6156196581196
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00619640"
  },
  {
   "id": "n44e86851-20200624",
@@ -135252,7 +135331,8 @@
    "retailCompetition": 712.1312095548492
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01015160"
  },
  {
   "id": "n76c91135-20200708",
@@ -135279,7 +135359,8 @@
    "retailCompetition": 8.535569536580805
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01391103"
  },
  {
   "id": "01416235-20200709",
@@ -135346,7 +135427,8 @@
    "retailCompetition": 1727.116368114644
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01290381"
  },
  {
   "id": "01476219-20200731",
@@ -135433,7 +135515,8 @@
    "retailCompetition": 51.0757
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01118281"
  },
  {
   "id": "n66704ee6-20200810",
@@ -135459,7 +135542,8 @@
    "retailCompetition": 1251.2939615384616
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01265251"
  },
  {
   "id": "01487446-20200814",
@@ -135542,7 +135626,8 @@
    "retailCompetition": 348.7718183589943
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00304076"
  },
  {
   "id": "n8fb1332a-20200902",
@@ -135568,7 +135653,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01204056"
  },
  {
   "id": "n4d95edf8-20200909",
@@ -135594,7 +135680,8 @@
    "retailCompetition": 41.73786
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01049167"
  },
  {
   "id": "n33b13508-20200925",
@@ -135620,7 +135707,8 @@
    "retailCompetition": 1660.0793952383124
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00605522"
  },
  {
   "id": "n56fbc22f-20201016",
@@ -135646,7 +135734,8 @@
    "retailCompetition": 1396.1036551724137
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00148470"
  },
  {
   "id": "n6f8ddf06-20201026",
@@ -135672,7 +135761,8 @@
    "retailCompetition": 341.4647180358207
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01201970"
  },
  {
   "id": "n94ee047b-20201106",
@@ -135853,7 +135943,8 @@
    "retailCompetition": 1357.9794
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01116502"
  },
  {
   "id": "01508855-20201117",
@@ -135977,7 +136068,8 @@
    "retailCompetition": 674.04159375
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00875237"
  },
  {
   "id": "01493535-20201228",
@@ -136113,7 +136205,8 @@
    "retailCompetition": 683.5523559125538
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01368637"
  },
  {
   "id": "nebc4d054-20210119",
@@ -136139,7 +136232,8 @@
    "retailCompetition": 1774.57492
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01336762"
  },
  {
   "id": "nf9b5bc30-20210222",
@@ -136165,7 +136259,8 @@
    "retailCompetition": 2053.2652
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00453442"
  },
  {
   "id": "n3ea89585-20210331",
@@ -136191,7 +136286,8 @@
    "retailCompetition": 1
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01230255"
  },
  {
   "id": "n2eb8cc9c-20210409",
@@ -136217,7 +136313,8 @@
    "retailCompetition": 872.02376
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00911229"
  },
  {
   "id": "na3b84dca-20210416",
@@ -136243,7 +136340,8 @@
    "retailCompetition": 2345.4011111111113
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01409022"
  },
  {
   "id": "nabbd7bae-20210428",
@@ -136292,7 +136390,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01409095"
  },
  {
   "id": "n1fa55d6b-20210630",
@@ -136369,7 +136468,8 @@
    "retailCompetition": 42.16253164556962
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01141599"
  },
  {
   "id": "n6455ae6f-20210810",
@@ -136397,7 +136497,8 @@
    "retailCompetition": 415.23076
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01390344"
  },
  {
   "id": "01573284-20210813",
@@ -136477,7 +136578,8 @@
    "retailCompetition": 8.700830466973533
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01323032"
  },
  {
   "id": "n03d11d14-20210903",
@@ -136503,7 +136605,8 @@
    "retailCompetition": 590.1394688556253
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01381984"
  },
  {
   "id": "nb0fc73e3-20210916",
@@ -136529,7 +136632,8 @@
    "retailCompetition": 1479.8669192982456
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00958327"
  },
  {
   "id": "nf2d26651-20210929",
@@ -136604,7 +136708,8 @@
    "retailCompetition": 89.85957714323528
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01297898"
  },
  {
   "id": "n25570998-20211022",
@@ -136678,7 +136783,8 @@
    "retailCompetition": 326.785512
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00682992"
  },
  {
   "id": "nb526c7af-20211117",
@@ -136704,7 +136810,8 @@
    "retailCompetition": 2054.626
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00990819"
  },
  {
   "id": "n3525e262-20220119",
@@ -136827,7 +136934,8 @@
    "retailCompetition": 7.536785714285714
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01307335"
  },
  {
   "id": "n02afb272-20220211",
@@ -136853,7 +136961,8 @@
    "retailCompetition": 2490.291127819549
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00534701"
  },
  {
   "id": "01601222-20220221",
@@ -136975,7 +137084,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01622331"
  },
  {
   "id": "n018d31a2-20220420",
@@ -137001,7 +137111,8 @@
    "retailCompetition": 26.8591
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00980043"
  },
  {
   "id": "n52724f1c-20220422",
@@ -137027,7 +137138,8 @@
    "retailCompetition": 111.26369479453382
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01175499"
  },
  {
   "id": "n1a4a13ea-20220602",
@@ -137053,7 +137165,8 @@
    "retailCompetition": 682.1290833333334
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "00619507"
  },
  {
   "id": "n93030ca8-20220704",
@@ -137127,7 +137240,8 @@
    "retailCompetition": 781.2158885432615
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01341630"
  },
  {
   "id": "n65d4a0a8-20221222",
@@ -137153,7 +137267,8 @@
    "retailCompetition": 117.63426087544059
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01526806"
  },
  {
   "id": "n2c7f3f67-20230207",
@@ -137230,7 +137345,8 @@
    "retailCompetition": 53.044266666666665
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01315042"
  },
  {
   "id": "n9f1a30f5-20230404",
@@ -137256,7 +137372,8 @@
    "retailCompetition": 35.42925
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01267958"
  },
  {
   "id": "01693922-20230406",
@@ -137350,7 +137467,8 @@
    "retailCompetition": 1931.6548254620122
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01113499"
  },
  {
   "id": "ndad808d8-20230728",
@@ -137376,7 +137494,8 @@
    "retailCompetition": 618.9058181818182
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01222113"
  },
  {
   "id": "n088fb966-20230821",
@@ -137402,7 +137521,8 @@
    "retailCompetition": 452.56488
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01467451"
  },
  {
   "id": "nae1c540a-20230906",
@@ -137428,7 +137548,8 @@
    "retailCompetition": 1286.8544900418174
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01026616"
  },
  {
   "id": "naebf2f7f-20240110",
@@ -137454,7 +137575,8 @@
    "retailCompetition": 381.1612743362832
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01516890"
  },
  {
   "id": "n81ff6cc7-20240405",
@@ -137480,7 +137602,8 @@
    "retailCompetition": 1436.9572615384616
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01514227"
  },
  {
   "id": "nfa257b60-20240508",
@@ -137531,7 +137654,8 @@
    "retailCompetition": 1585.9244444444444
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01419205"
  },
  {
   "id": "n1419c7b0-20240705",
@@ -137557,7 +137681,8 @@
    "retailCompetition": 672.1765853658536
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01480708"
  },
  {
   "id": "n331875d7-20240819",
@@ -137583,7 +137708,8 @@
    "retailCompetition": 895.7461818181819
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01293485"
  },
  {
   "id": "n07a84a88-20240823",
@@ -137610,7 +137736,8 @@
    "retailCompetition": 425.73353846153844
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01588189"
  },
  {
   "id": "nbed0e71a-20241018",
@@ -137636,7 +137763,8 @@
    "retailCompetition": 1170.3466105263158
   },
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01453944"
  },
  {
   "id": "n6267a2c9-20241213",
@@ -137660,7 +137788,8 @@
   },
   "results": {},
   "prices": {},
-  "links": {}
+  "links": {},
+  "corpCode": "01137860"
  },
  {
   "id": "n8c2ebb6f-20250509",

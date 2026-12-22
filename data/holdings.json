@@ -2724,5 +2724,17 @@
   "sellableFrom": "2027-02-10",
   "until": "2028-05-10",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113"
+ },
+ {
+  "recordId": "n6267a2c9-20241213",
+  "company": "위너스일렉",
+  "listing": "2025-02-03",
+  "broker": "미래",
+  "kind": "obligation",
+  "shares": 51000,
+  "amountKrw": 433500000,
+  "pricePerShare": 8500,
+  "sellableFrom": "2025-05-03",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606"
  }
 ]
