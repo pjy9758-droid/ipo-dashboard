@@ -25,7 +25,6 @@
    "finalPrice": 15100,
    "amountKrw": 88033000000,
    "priceBandLow": 12300,
-   "priceBandHigh": 15100,
    "shares": 5830000,
    "faceValue": 500,
    "secondaryShares": 2125160,
@@ -276,15 +275,15 @@
   "dates": {
    "preReviewFiled": "2016-03-04",
    "reviewResult": "2016-04-28",
-   "subscriptionStart": "2016-06-15",
-   "subscriptionEnd": "2016-06-16",
    "payment": "2016-06-20",
    "refund": "2016-06-20",
    "allotmentNotice": "2016-06-20",
    "listing": "2016-06-23",
    "registrationFiled": "2016-05-16",
    "demandForecastStart": "2016-06-08",
-   "demandForecastEnd": "2016-06-09"
+   "demandForecastEnd": "2016-06-09",
+   "subscriptionStart": "2016-06-15",
+   "subscriptionEnd": "2016-06-16"
   },
   "offer": {
    "underwriters": [
@@ -632,7 +631,9 @@
   "dates": {
    "preReviewFiled": "2016-03-18",
    "reviewResult": "2016-05-19",
+   "payment": "2022-07-29",
    "refund": "2016-07-14",
+   "allotmentNotice": "2022-07-29",
    "listing": "2016-07-20",
    "registrationFiled": "2016-06-15",
    "demandForecastStart": "2016-07-05",
@@ -646,6 +647,16 @@
    ],
    "priceBandLow": 5000,
    "priceBandHigh": 5900,
+   "shares": 59000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표",
+     "shares": 59000000,
+     "amount": 42067000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 15.22,
@@ -1120,15 +1131,15 @@
   "dates": {
    "preReviewFiled": "2016-03-29",
    "reviewResult": "2016-07-01",
-   "subscriptionStart": "2016-09-08",
-   "subscriptionEnd": "2016-09-09",
    "payment": "2016-09-13",
    "refund": "2016-09-12",
    "allotmentNotice": "2016-09-13",
    "listing": "2016-09-22",
    "registrationFiled": "2016-08-11",
    "demandForecastStart": "2016-09-05",
-   "demandForecastEnd": "2016-09-06"
+   "demandForecastEnd": "2016-09-06",
+   "subscriptionStart": "2016-09-08",
+   "subscriptionEnd": "2016-09-09"
   },
   "offer": {
    "underwriters": [
@@ -1261,15 +1272,15 @@
   "dates": {
    "preReviewFiled": "2016-03-30",
    "reviewResult": "2016-05-26",
-   "subscriptionStart": "2016-07-04",
-   "subscriptionEnd": "2016-07-05",
    "payment": "2016-07-07",
    "refund": "2016-07-07",
    "allotmentNotice": "2016-07-07",
    "listing": "2016-07-14",
    "registrationFiled": "2016-06-01",
    "demandForecastStart": "2016-06-27",
-   "demandForecastEnd": "2016-06-28"
+   "demandForecastEnd": "2016-06-28",
+   "subscriptionStart": "2016-07-04",
+   "subscriptionEnd": "2016-07-05"
   },
   "offer": {
    "underwriters": [
@@ -1366,15 +1377,15 @@
   "dates": {
    "preReviewFiled": "2016-03-31",
    "reviewResult": "2016-05-12",
-   "subscriptionStart": "2016-06-13",
-   "subscriptionEnd": "2016-06-14",
    "payment": "2016-06-16",
    "refund": "2016-06-16",
    "allotmentNotice": "2016-06-16",
    "listing": "2016-06-22",
    "registrationFiled": "2016-05-19",
    "demandForecastStart": "2016-06-07",
-   "demandForecastEnd": "2016-06-08"
+   "demandForecastEnd": "2016-06-08",
+   "subscriptionStart": "2016-06-13",
+   "subscriptionEnd": "2016-06-14"
   },
   "offer": {
    "underwriters": [
@@ -1733,10 +1744,12 @@
    "registrationFiled": "2016-10-28",
    "demandForecastStart": "2016-11-14",
    "demandForecastEnd": "2016-11-15",
-   "subscriptionStart": "2016-11-21",
-   "subscriptionEnd": "2016-11-22",
-   "listing": "2016-11-30",
-   "refund": "2016-11-24"
+   "subscriptionStart": "2023-07-19",
+   "subscriptionEnd": "2023-07-20",
+   "payment": "2023-07-27",
+   "refund": "2016-11-24",
+   "allotmentNotice": "2023-07-27",
+   "listing": "2016-11-30"
   },
   "offer": {
    "underwriters": [
@@ -1744,8 +1757,29 @@
    ],
    "finalPrice": 15000,
    "amountKrw": 15345000000,
-   "priceBandLow": 14500,
-   "priceBandHigh": 18000,
+   "priceBandLow": 5610,
+   "shares": 6524000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "BNK투자증권",
+     "role": "대표",
+     "shares": 2609600,
+     "amount": 14639856000
+    },
+    {
+     "name": "하이투자증권",
+     "role": "인수",
+     "shares": 2087680,
+     "amount": 11711884800
+    },
+    {
+     "name": "유진증권",
+     "role": "인수",
+     "shares": 1826720,
+     "amount": 10247899200
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -1899,15 +1933,15 @@
   "dates": {
    "preReviewFiled": "2016-04-08",
    "reviewResult": "2016-06-09",
-   "subscriptionStart": "2016-07-19",
-   "subscriptionEnd": "2016-07-20",
    "payment": "2016-07-22",
    "refund": "2016-07-22",
    "allotmentNotice": "2016-07-22",
    "listing": "2016-07-28",
    "registrationFiled": "2016-06-17",
    "demandForecastStart": "2016-07-13",
-   "demandForecastEnd": "2016-07-14"
+   "demandForecastEnd": "2016-07-14",
+   "subscriptionStart": "2016-07-19",
+   "subscriptionEnd": "2016-07-20"
   },
   "offer": {
    "underwriters": [
@@ -2792,7 +2826,7 @@
   },
   "results": {
    "institutionalCompetition": 501.2,
-   "lockupRatio": 0.078,
+   "lockupRatio": 1,
    "retailCompetition": 116.61911111111111
   },
   "prices": {
@@ -2985,7 +3019,6 @@
    "finalPrice": 25000,
    "amountKrw": 41617000000,
    "priceBandLow": 30000,
-   "priceBandHigh": 35000,
    "shares": 1664670,
    "faceValue": 500,
    "secondaryShares": 536660,
@@ -3966,7 +3999,6 @@
    "finalPrice": 8000,
    "amountKrw": 35200000000,
    "priceBandLow": 7400,
-   "priceBandHigh": 9400,
    "shares": 4650000,
    "faceValue": 100,
    "secondaryShares": 150000,
@@ -4166,7 +4198,6 @@
    "finalPrice": 54000,
    "amountKrw": 72360000000,
    "priceBandLow": 48000,
-   "priceBandHigh": 54000,
    "shares": 1340000,
    "faceValue": 500,
    "syndicate": [
@@ -4223,8 +4254,6 @@
    "preReviewFiled": "2016-07-04",
    "reviewResult": "2016-08-12",
    "registrationFiled": "2016-10-13",
-   "subscriptionStart": "2016-11-08",
-   "subscriptionEnd": "2016-11-09",
    "payment": "2016-11-11",
    "refund": "2016-11-11",
    "allotmentNotice": "2016-11-11",
@@ -4350,15 +4379,15 @@
   "dates": {
    "preReviewFiled": "2016-07-07",
    "reviewResult": "2016-10-13",
-   "subscriptionStart": "2016-11-15",
-   "subscriptionEnd": "2016-11-16",
    "payment": "2016-11-18",
    "refund": "2016-11-18",
    "allotmentNotice": "2016-11-18",
    "listing": "2016-11-24",
    "registrationFiled": "2016-10-21",
    "demandForecastStart": "2016-11-07",
-   "demandForecastEnd": "2016-11-08"
+   "demandForecastEnd": "2016-11-08",
+   "subscriptionStart": "2016-11-15",
+   "subscriptionEnd": "2016-11-16"
   },
   "offer": {
    "underwriters": [
@@ -4458,10 +4487,12 @@
    "registrationFiled": "2017-02-10",
    "demandForecastStart": "2017-03-13",
    "demandForecastEnd": "2017-03-14",
-   "subscriptionStart": "2017-03-16",
-   "subscriptionEnd": "2017-03-17",
-   "listing": "2017-03-27",
-   "refund": "2017-03-21"
+   "subscriptionStart": "2018-07-23",
+   "subscriptionEnd": "2018-07-24",
+   "payment": "2018-07-31",
+   "refund": "2017-03-21",
+   "allotmentNotice": "2018-07-31",
+   "listing": "2017-03-27"
   },
   "offer": {
    "underwriters": [
@@ -4471,6 +4502,14 @@
    "amountKrw": 35750000000,
    "priceBandLow": 21000,
    "priceBandHigh": 25000,
+   "shares": 2661596,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -4547,14 +4586,14 @@
   "dates": {
    "preReviewFiled": "2016-07-15",
    "reviewResult": "2016-09-29",
-   "subscriptionStart": "2016-11-30",
-   "subscriptionEnd": "2016-12-01",
    "payment": "2016-12-05",
    "allotmentNotice": "2016-12-05",
    "listing": "2016-12-09",
    "registrationFiled": "2016-11-04",
    "demandForecastStart": "2016-11-24",
-   "demandForecastEnd": "2016-11-25"
+   "demandForecastEnd": "2016-11-25",
+   "subscriptionStart": "2016-11-30",
+   "subscriptionEnd": "2016-12-01"
   },
   "offer": {
    "underwriters": [
@@ -4881,14 +4920,14 @@
   "dates": {
    "preReviewFiled": "2016-08-08",
    "reviewResult": "2016-10-13",
-   "subscriptionStart": "2016-11-21",
-   "subscriptionEnd": "2016-11-22",
    "payment": "2016-11-24",
    "allotmentNotice": "2016-11-23",
    "listing": "2016-12-01",
    "registrationFiled": "2016-10-21",
    "demandForecastStart": "2016-11-15",
-   "demandForecastEnd": "2016-11-16"
+   "demandForecastEnd": "2016-11-16",
+   "subscriptionStart": "2016-11-21",
+   "subscriptionEnd": "2016-11-22"
   },
   "offer": {
    "underwriters": [
@@ -5094,10 +5133,12 @@
    "registrationFiled": "2016-10-04",
    "demandForecastStart": "2016-10-26",
    "demandForecastEnd": "2016-10-27",
-   "subscriptionStart": "2016-11-02",
-   "subscriptionEnd": "2016-11-03",
-   "listing": "2016-11-10",
-   "refund": "2016-11-07"
+   "subscriptionStart": "2026-11-09",
+   "subscriptionEnd": "2026-11-10",
+   "payment": "2026-11-17",
+   "refund": "2016-11-07",
+   "allotmentNotice": "2026-11-17",
+   "listing": "2016-11-10"
   },
   "offer": {
    "underwriters": [
@@ -5108,6 +5149,34 @@
    "amountKrw": 2249617000000,
    "priceBandLow": 113000,
    "priceBandHigh": 136000,
+   "shares": 2270000,
+   "faceValue": 2500,
+   "syndicate": [
+    {
+     "name": "신한투자증권",
+     "role": "대표",
+     "shares": 681000,
+     "amount": 799494000000
+    },
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 681000,
+     "amount": 799494000000
+    },
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 454000,
+     "amount": 532996000000
+    },
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 454000,
+     "amount": 532996000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -5278,7 +5347,9 @@
   "dates": {
    "preReviewFiled": "2016-08-22",
    "reviewResult": "2016-10-21",
+   "payment": "2023-12-21",
    "refund": "2016-12-01",
+   "allotmentNotice": "2023-12-21",
    "listing": "2016-12-07",
    "registrationFiled": "2016-10-24",
    "demandForecastStart": "2016-11-22",
@@ -5292,6 +5363,16 @@
    ],
    "priceBandLow": 22000,
    "priceBandHigh": 26000,
+   "shares": 1410000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "신한투자증권",
+     "role": "대표",
+     "shares": 1410000,
+     "amount": 18076200000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -5568,7 +5649,9 @@
   "dates": {
    "preReviewFiled": "2016-08-31",
    "reviewResult": "2016-10-27",
+   "payment": "2026-06-29",
    "refund": "2016-12-06",
+   "allotmentNotice": "2026-06-29",
    "listing": "2016-12-12",
    "registrationFiled": "2016-11-03",
    "demandForecastStart": "2016-11-28",
@@ -5582,6 +5665,22 @@
    ],
    "priceBandLow": 7300,
    "priceBandHigh": 8500,
+   "shares": 9180134,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5508080,
+     "amount": 22555587600
+    },
+    {
+     "name": "유안타증권",
+     "role": "인수",
+     "shares": 3672054,
+     "amount": 15037061130
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -5656,7 +5755,9 @@
   "dates": {
    "preReviewFiled": "2016-09-01",
    "reviewResult": "2016-10-25",
+   "payment": "2019-06-14",
    "refund": "2016-12-15",
+   "allotmentNotice": "2019-06-14",
    "listing": "2016-12-21",
    "registrationFiled": "2016-11-14",
    "demandForecastStart": "2016-12-06",
@@ -5670,6 +5771,8 @@
    ],
    "priceBandLow": 10000,
    "priceBandHigh": 11500,
+   "shares": 58300000,
+   "faceValue": 500,
    "allotment": {
     "employee": {
      "pct": [
@@ -5781,8 +5884,10 @@
    "registrationFiled": "2016-10-26",
    "demandForecastStart": "2016-11-16",
    "demandForecastEnd": "2016-11-17",
-   "subscriptionStart": "2016-11-23",
-   "subscriptionEnd": "2016-11-24",
+   "subscriptionStart": "2026-09-03",
+   "subscriptionEnd": "2026-09-04",
+   "payment": "2026-09-11",
+   "allotmentNotice": "2026-09-11",
    "listing": "2016-12-01"
   },
   "offer": {
@@ -5793,6 +5898,16 @@
    "amountKrw": 21000000000,
    "priceBandLow": 19000,
    "priceBandHigh": 22000,
+   "shares": 3389830,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 3389830,
+     "amount": 22271183000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 49.02
@@ -5896,14 +6011,14 @@
   "dates": {
    "preReviewFiled": "2016-09-05",
    "reviewResult": "2016-10-21",
-   "subscriptionStart": "2016-11-28",
-   "subscriptionEnd": "2016-11-29",
    "payment": "2016-12-01",
    "allotmentNotice": "2016-11-30",
    "listing": "2016-12-07",
    "registrationFiled": "2016-11-02",
    "demandForecastStart": "2016-11-21",
-   "demandForecastEnd": "2016-11-22"
+   "demandForecastEnd": "2016-11-22",
+   "subscriptionStart": "2016-11-28",
+   "subscriptionEnd": "2016-11-29"
   },
   "offer": {
    "underwriters": [
@@ -5961,22 +6076,21 @@
   "dates": {
    "preReviewFiled": "2016-09-07",
    "reviewResult": "2016-11-03",
-   "subscriptionStart": "2016-12-07",
-   "subscriptionEnd": "2016-12-08",
    "payment": "2016-12-12",
    "refund": "2016-12-12",
    "allotmentNotice": "2016-12-12",
    "listing": "2016-12-15",
    "registrationFiled": "2016-11-09",
    "demandForecastStart": "2016-12-01",
-   "demandForecastEnd": "2016-12-02"
+   "demandForecastEnd": "2016-12-02",
+   "subscriptionStart": "2016-12-07",
+   "subscriptionEnd": "2016-12-08"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
    "priceBandLow": 1450,
-   "priceBandHigh": 1550,
    "shares": 5700000,
    "faceValue": 500,
    "secondaryShares": 650000,
@@ -6299,10 +6413,12 @@
    "registrationFiled": "2016-11-01",
    "demandForecastStart": "2016-11-23",
    "demandForecastEnd": "2016-11-24",
-   "subscriptionStart": "2016-11-28",
-   "subscriptionEnd": "2016-11-29",
-   "listing": "2016-12-06",
-   "refund": "2016-12-01"
+   "subscriptionStart": "2024-06-17",
+   "subscriptionEnd": "2024-06-18",
+   "payment": "2024-06-25",
+   "refund": "2016-12-01",
+   "allotmentNotice": "2024-06-25",
+   "listing": "2016-12-06"
   },
   "offer": {
    "underwriters": [
@@ -6314,6 +6430,34 @@
    "amountKrw": 150000000000,
    "priceBandLow": 15000,
    "priceBandHigh": 18000,
+   "shares": 34500000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 17250000,
+     "amount": 57183750000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 5747700,
+     "amount": 19053625500
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 5751150,
+     "amount": 19065062250
+    },
+    {
+     "name": "이베스트투자증권",
+     "role": "인수",
+     "shares": 5751150,
+     "amount": 19065062250
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -6392,10 +6536,12 @@
    "registrationFiled": "2016-11-21",
    "demandForecastStart": "2017-03-06",
    "demandForecastEnd": "2017-03-07",
-   "subscriptionStart": "2017-03-09",
-   "subscriptionEnd": "2017-03-10",
-   "listing": "2017-03-20",
-   "refund": "2017-03-14"
+   "subscriptionStart": "2018-08-01",
+   "subscriptionEnd": "2018-08-02",
+   "payment": "2018-08-09",
+   "refund": "2017-03-14",
+   "allotmentNotice": "2018-08-09",
+   "listing": "2017-03-20"
   },
   "offer": {
    "underwriters": [
@@ -6405,6 +6551,14 @@
    "amountKrw": 14000000000,
    "priceBandLow": 13000,
    "priceBandHigh": 18000,
+   "shares": 2000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -6496,8 +6650,10 @@
    "registrationFiled": "2017-01-12",
    "demandForecastStart": "2017-02-08",
    "demandForecastEnd": "2017-02-09",
-   "subscriptionStart": "2017-02-13",
-   "subscriptionEnd": "2017-02-14",
+   "subscriptionStart": "2023-09-04",
+   "subscriptionEnd": "2023-09-05",
+   "payment": "2023-09-12",
+   "allotmentNotice": "2023-09-12",
    "listing": "2017-02-23"
   },
   "offer": {
@@ -6508,6 +6664,22 @@
    "amountKrw": 12000000000,
    "priceBandLow": 10500,
    "priceBandHigh": 13000,
+   "shares": 5200000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "교보증권",
+     "role": "대표",
+     "shares": 3120000,
+     "amount": 13868400000
+    },
+    {
+     "name": "하이투자증권",
+     "role": "인수",
+     "shares": 2080000,
+     "amount": 9245600000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 27.05,
@@ -6553,10 +6725,12 @@
    "registrationFiled": "2016-11-11",
    "demandForecastStart": "2017-01-09",
    "demandForecastEnd": "2017-01-10",
-   "subscriptionStart": "2017-01-16",
-   "subscriptionEnd": "2017-01-17",
-   "listing": "2017-01-24",
-   "refund": "2017-01-18"
+   "subscriptionStart": "2020-12-17",
+   "subscriptionEnd": "2020-12-18",
+   "payment": "2020-12-28",
+   "refund": "2017-01-18",
+   "allotmentNotice": "2020-12-28",
+   "listing": "2017-01-24"
   },
   "offer": {
    "underwriters": [
@@ -6564,8 +6738,17 @@
    ],
    "finalPrice": 6000,
    "amountKrw": 19200000000,
-   "priceBandLow": 6000,
-   "priceBandHigh": 6800,
+   "priceBandLow": 11350,
+   "shares": 4095570,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 4095570,
+     "amount": 46484719500
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -6747,15 +6930,15 @@
   "dates": {
    "preReviewFiled": "2016-09-30",
    "reviewResult": "2016-12-16",
-   "subscriptionStart": "2017-04-25",
-   "subscriptionEnd": "2017-04-26",
    "payment": "2017-04-28",
    "refund": "2017-04-28",
    "allotmentNotice": "2017-04-28",
    "listing": "2017-05-12",
    "registrationFiled": "2017-03-20",
    "demandForecastStart": "2017-04-11",
-   "demandForecastEnd": "2017-04-20"
+   "demandForecastEnd": "2017-04-20",
+   "subscriptionStart": "2017-04-25",
+   "subscriptionEnd": "2017-04-26"
   },
   "offer": {
    "underwriters": [
@@ -7494,7 +7677,6 @@
    "finalPrice": 26000,
    "amountKrw": 26000000000,
    "priceBandLow": 26000,
-   "priceBandHigh": 30000,
    "shares": 1000000,
    "faceValue": 500,
    "syndicate": [
@@ -7610,7 +7792,6 @@
    "finalPrice": 14000,
    "amountKrw": 14000000000,
    "priceBandLow": 11000,
-   "priceBandHigh": 13000,
    "shares": 1000000,
    "faceValue": 500,
    "syndicate": [
@@ -7727,10 +7908,12 @@
    "registrationFiled": "2017-01-10",
    "demandForecastStart": "2017-02-14",
    "demandForecastEnd": "2017-02-15",
-   "subscriptionStart": "2017-02-20",
-   "subscriptionEnd": "2017-02-21",
-   "listing": "2017-03-02",
-   "refund": "2017-02-23"
+   "subscriptionStart": "2022-10-12",
+   "subscriptionEnd": "2022-10-13",
+   "payment": "2022-10-20",
+   "refund": "2017-02-23",
+   "allotmentNotice": "2022-10-20",
+   "listing": "2017-03-02"
   },
   "offer": {
    "underwriters": [
@@ -7741,6 +7924,14 @@
    "amountKrw": 57600000000,
    "priceBandLow": 15000,
    "priceBandHigh": 18000,
+   "shares": 19000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "BNK투자증권",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -8173,8 +8364,6 @@
    ],
    "finalPrice": 21000,
    "amountKrw": 11815000000,
-   "priceBandLow": 16500,
-   "priceBandHigh": 18500,
    "allotment": {
     "employee": {
      "pct": [
@@ -8309,7 +8498,6 @@
    "finalPrice": 12000,
    "amountKrw": 23280000000,
    "priceBandLow": 10000,
-   "priceBandHigh": 12000,
    "shares": 1940000,
    "faceValue": 500,
    "syndicate": [
@@ -8930,7 +9118,9 @@
   "dates": {
    "preReviewFiled": "2017-01-24",
    "reviewResult": "2017-04-13",
+   "payment": "2025-11-18",
    "refund": "2017-05-26",
+   "allotmentNotice": "2025-11-18",
    "listing": "2017-06-02",
    "registrationFiled": "2017-04-18",
    "demandForecastStart": "2017-05-18",
@@ -8944,6 +9134,16 @@
    ],
    "priceBandLow": 16700,
    "priceBandHigh": 20600,
+   "shares": 19720000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 19720000,
+     "amount": 23999240000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 18.6,
@@ -9064,8 +9264,6 @@
   "dates": {
    "preReviewFiled": "2017-02-09",
    "reviewResult": "2017-03-10",
-   "subscriptionStart": "2017-04-27",
-   "subscriptionEnd": "2017-04-28",
    "payment": "2017-05-04",
    "refund": "2017-05-02",
    "allotmentNotice": "2017-05-02",
@@ -9206,7 +9404,6 @@
    "finalPrice": 3800,
    "amountKrw": 53200000000,
    "priceBandLow": 3800,
-   "priceBandHigh": 5800,
    "shares": 14000000,
    "syndicate": [
     {
@@ -9693,7 +9890,6 @@
    "finalPrice": 17700,
    "amountKrw": 32373000000,
    "priceBandLow": 15200,
-   "priceBandHigh": 17700,
    "shares": 1829000,
    "faceValue": 500,
    "secondaryShares": 366000,
@@ -9980,14 +10176,14 @@
   "dates": {
    "preReviewFiled": "2017-03-27",
    "reviewResult": "2017-05-11",
-   "subscriptionStart": "2017-06-19",
-   "subscriptionEnd": "2017-06-20",
    "payment": "2017-06-22",
    "allotmentNotice": "2017-06-22",
    "listing": "2017-06-30",
    "registrationFiled": "2017-05-15",
    "demandForecastStart": "2017-06-12",
-   "demandForecastEnd": "2017-06-13"
+   "demandForecastEnd": "2017-06-13",
+   "subscriptionStart": "2017-06-19",
+   "subscriptionEnd": "2017-06-20"
   },
   "offer": {
    "underwriters": [
@@ -10306,7 +10502,6 @@
    "finalPrice": 7500,
    "amountKrw": 11400000000,
    "priceBandLow": 7500,
-   "priceBandHigh": 10000,
    "shares": 1520000,
    "faceValue": 500,
    "secondaryShares": 120000,
@@ -10448,7 +10643,6 @@
    "finalPrice": 13500,
    "amountKrw": 11205000000,
    "priceBandLow": 12000,
-   "priceBandHigh": 13500,
    "shares": 830000,
    "faceValue": 500,
    "syndicate": [
@@ -10520,15 +10714,15 @@
   "dates": {
    "preReviewFiled": "2017-04-10",
    "reviewResult": "2017-07-06",
-   "subscriptionStart": "2017-08-09",
-   "subscriptionEnd": "2017-08-10",
    "payment": "2017-08-14",
    "refund": "2017-08-14",
    "allotmentNotice": "2017-08-14",
    "listing": "2017-08-22",
    "registrationFiled": "2017-07-12",
    "demandForecastStart": "2017-08-03",
-   "demandForecastEnd": "2017-08-04"
+   "demandForecastEnd": "2017-08-04",
+   "subscriptionStart": "2017-08-09",
+   "subscriptionEnd": "2017-08-10"
   },
   "offer": {
    "underwriters": [
@@ -10873,10 +11067,12 @@
    "registrationFiled": "2017-06-28",
    "demandForecastStart": "2017-07-20",
    "demandForecastEnd": "2017-07-21",
-   "subscriptionStart": "2017-07-27",
-   "subscriptionEnd": "2017-07-28",
-   "listing": "2017-08-04",
-   "refund": "2017-07-31"
+   "subscriptionStart": "2020-02-24",
+   "subscriptionEnd": "2020-02-25",
+   "payment": "2020-03-03",
+   "refund": "2017-07-31",
+   "allotmentNotice": "2020-03-03",
+   "listing": "2017-08-04"
   },
   "offer": {
    "underwriters": [
@@ -10886,6 +11082,16 @@
    "amountKrw": 68940000000,
    "priceBandLow": 31200,
    "priceBandHigh": 38300,
+   "shares": 5440000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "현대차증권",
+     "role": "대표",
+     "shares": 5440000,
+     "amount": 11696000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 12.79,
@@ -11048,15 +11254,15 @@
   "dates": {
    "preReviewFiled": "2017-04-27",
    "reviewResult": "2017-07-06",
-   "subscriptionStart": "2017-09-07",
-   "subscriptionEnd": "2017-09-08",
    "payment": "2017-09-12",
    "refund": "2017-09-12",
    "allotmentNotice": "2017-09-12",
    "listing": "2017-09-15",
    "registrationFiled": "2017-08-08",
    "demandForecastStart": "2017-08-31",
-   "demandForecastEnd": "2017-09-01"
+   "demandForecastEnd": "2017-09-01",
+   "subscriptionStart": "2017-09-07",
+   "subscriptionEnd": "2017-09-08"
   },
   "offer": {
    "underwriters": [
@@ -11197,10 +11403,12 @@
    "registrationFiled": "2017-06-30",
    "demandForecastStart": "2017-07-24",
    "demandForecastEnd": "2017-07-25",
-   "subscriptionStart": "2017-07-31",
-   "subscriptionEnd": "2017-08-01",
-   "listing": "2017-08-11",
-   "refund": "2017-08-03"
+   "subscriptionStart": "2025-12-04",
+   "subscriptionEnd": "2025-12-05",
+   "payment": "2025-12-12",
+   "refund": "2017-08-03",
+   "allotmentNotice": "2025-12-12",
+   "listing": "2017-08-11"
   },
   "offer": {
    "underwriters": [
@@ -11208,8 +11416,17 @@
    ],
    "finalPrice": 6000,
    "amountKrw": 14628000000,
-   "priceBandLow": 5250,
-   "priceBandHigh": 6000,
+   "priceBandLow": 9940,
+   "shares": 3536700,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "삼성증권",
+     "role": "대표",
+     "shares": 3536700,
+     "amount": 35154798000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "perShare": 7838,
@@ -11293,14 +11510,14 @@
   "dates": {
    "preReviewFiled": "2017-04-28",
    "reviewResult": "2017-07-06",
-   "subscriptionStart": "2017-08-28",
-   "subscriptionEnd": "2017-08-29",
    "payment": "2017-08-31",
    "allotmentNotice": "2017-08-31",
    "listing": "2017-09-06",
    "registrationFiled": "2017-08-04",
    "demandForecastStart": "2017-08-23",
-   "demandForecastEnd": "2017-08-24"
+   "demandForecastEnd": "2017-08-24",
+   "subscriptionStart": "2017-08-28",
+   "subscriptionEnd": "2017-08-29"
   },
   "offer": {
    "underwriters": [
@@ -11402,7 +11619,6 @@
    "finalPrice": 15500,
    "amountKrw": 38750000000,
    "priceBandLow": 13500,
-   "priceBandHigh": 15500,
    "shares": 2500000,
    "faceValue": 500,
    "secondaryShares": 1000000,
@@ -11958,7 +12174,6 @@
    "finalPrice": 16000,
    "amountKrw": 33106000000,
    "priceBandLow": 12000,
-   "priceBandHigh": 14500,
    "shares": 2069120,
    "faceValue": 500,
    "secondaryShares": 150000,
@@ -12309,21 +12524,20 @@
   "dates": {
    "preReviewFiled": "2017-05-31",
    "reviewResult": "2017-07-27",
-   "subscriptionStart": "2017-09-19",
-   "subscriptionEnd": "2017-09-20",
    "payment": "2017-09-22",
    "allotmentNotice": "2017-09-21",
    "listing": "2017-09-28",
    "registrationFiled": "2017-08-23",
    "demandForecastStart": "2017-09-14",
-   "demandForecastEnd": "2017-09-15"
+   "demandForecastEnd": "2017-09-15",
+   "subscriptionStart": "2017-09-19",
+   "subscriptionEnd": "2017-09-20"
   },
   "offer": {
    "underwriters": [
     "대신증권(주)"
    ],
    "priceBandLow": 4300,
-   "priceBandHigh": 5100,
    "shares": 2000000,
    "faceValue": 500,
    "syndicate": [
@@ -12576,6 +12790,8 @@
   "dates": {
    "preReviewFiled": "2017-06-09",
    "reviewResult": "2017-08-24",
+   "payment": "2022-07-21",
+   "allotmentNotice": "2022-07-21",
    "listing": "2017-10-20",
    "registrationFiled": "2017-08-31",
    "demandForecastStart": "2017-09-26",
@@ -12586,6 +12802,15 @@
   "offer": {
    "underwriters": [
     "현대차증권주식회사"
+   ],
+   "priceBandLow": 2545,
+   "shares": 10000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표"
+    }
    ],
    "finalPrice": 5700,
    "amountKrw": 6270000000
@@ -13012,15 +13237,15 @@
   "dates": {
    "preReviewFiled": "2017-06-16",
    "reviewResult": "2017-08-30",
-   "subscriptionStart": "2017-11-28",
-   "subscriptionEnd": "2017-11-29",
    "payment": "2017-12-01",
    "refund": "2017-12-01",
    "allotmentNotice": "2017-12-01",
    "listing": "2017-12-08",
    "registrationFiled": "2017-10-27",
    "demandForecastStart": "2017-11-22",
-   "demandForecastEnd": "2017-11-23"
+   "demandForecastEnd": "2017-11-23",
+   "subscriptionStart": "2017-11-28",
+   "subscriptionEnd": "2017-11-29"
   },
   "offer": {
    "underwriters": [
@@ -13642,10 +13867,12 @@
    "registrationFiled": "2017-10-26",
    "demandForecastStart": "2017-11-16",
    "demandForecastEnd": "2017-11-17",
-   "subscriptionStart": "2017-11-22",
-   "subscriptionEnd": "2017-11-23",
-   "listing": "2017-12-04",
-   "refund": "2017-11-24"
+   "subscriptionStart": "2021-09-08",
+   "subscriptionEnd": "2021-09-09",
+   "payment": "2021-09-16",
+   "refund": "2017-11-24",
+   "allotmentNotice": "2021-09-16",
+   "listing": "2017-12-04"
   },
   "offer": {
    "underwriters": [
@@ -13655,6 +13882,16 @@
    "amountKrw": 28914000000,
    "priceBandLow": 4300,
    "priceBandHigh": 4700,
+   "shares": 19000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 19000000,
+     "amount": 28595000000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -13854,8 +14091,10 @@
    "registrationFiled": "2017-09-27",
    "demandForecastStart": "2017-10-23",
    "demandForecastEnd": "2017-10-24",
-   "subscriptionStart": "2017-10-30",
-   "subscriptionEnd": "2017-10-31",
+   "subscriptionStart": "2021-06-08",
+   "subscriptionEnd": "2021-06-09",
+   "payment": "2021-06-11",
+   "allotmentNotice": "2021-06-11",
    "listing": "2017-11-09"
   },
   "offer": {
@@ -13863,7 +14102,10 @@
     "신영증권(주)"
    ],
    "finalPrice": 10000,
-   "amountKrw": 13500000000
+   "amountKrw": 13500000000,
+   "priceBandLow": 4880,
+   "shares": 10000000,
+   "faceValue": 500
   },
   "results": {
    "retailCompetition": 1239.8253703703704
@@ -14536,10 +14778,12 @@
    "registrationFiled": "2017-10-31",
    "demandForecastStart": "2017-11-23",
    "demandForecastEnd": "2017-11-24",
-   "subscriptionStart": "2017-11-29",
-   "subscriptionEnd": "2017-11-30",
-   "listing": "2017-12-08",
-   "refund": "2017-12-04"
+   "subscriptionStart": "2021-11-01",
+   "subscriptionEnd": "2021-11-02",
+   "payment": "2021-11-09",
+   "refund": "2017-12-04",
+   "allotmentNotice": "2021-11-09",
+   "listing": "2017-12-08"
   },
   "offer": {
    "underwriters": [
@@ -14549,6 +14793,34 @@
    "amountKrw": 381600000000,
    "priceBandLow": 26800,
    "priceBandHigh": 31800,
+   "shares": 7200000,
+   "faceValue": 1000,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표"
+    },
+    {
+     "name": "키움증권",
+     "role": "대표"
+    },
+    {
+     "name": "유진증권",
+     "role": "인수"
+    },
+    {
+     "name": "DB금융투자",
+     "role": "인수"
+    },
+    {
+     "name": "아이비케이투자증권",
+     "role": "인수"
+    },
+    {
+     "name": "교보증권",
+     "role": "인수"
+    }
+   ],
    "valuation": {
     "model": "PER",
     "perShare": 33507,
@@ -14662,10 +14934,12 @@
    "registrationFiled": "2017-10-27",
    "demandForecastStart": "2017-11-20",
    "demandForecastEnd": "2017-11-21",
-   "subscriptionStart": "2017-11-23",
-   "subscriptionEnd": "2017-11-24",
-   "listing": "2017-12-05",
-   "refund": "2017-11-27"
+   "subscriptionStart": "2021-12-17",
+   "subscriptionEnd": "2021-12-20",
+   "payment": "2021-12-27",
+   "refund": "2017-11-27",
+   "allotmentNotice": "2021-12-24",
+   "listing": "2017-12-05"
   },
   "offer": {
    "underwriters": [
@@ -14675,6 +14949,8 @@
    "amountKrw": 21300000000,
    "priceBandLow": 8000,
    "priceBandHigh": 10000,
+   "shares": 2800000,
+   "faceValue": 500,
    "valuation": {
     "model": "PER",
     "multiple": 14.2,
@@ -14727,8 +15003,10 @@
    "registrationFiled": "2017-12-15",
    "demandForecastStart": "2018-01-11",
    "demandForecastEnd": "2018-01-12",
-   "subscriptionStart": "2018-01-18",
-   "subscriptionEnd": "2018-01-19",
+   "subscriptionStart": "2026-09-03",
+   "subscriptionEnd": "2026-09-04",
+   "payment": "2026-09-11",
+   "allotmentNotice": "2026-09-11",
    "listing": "2018-01-26"
   },
   "offer": {
@@ -14737,6 +15015,17 @@
    ],
    "finalPrice": 6000,
    "amountKrw": 18795000000,
+   "priceBandLow": 1064,
+   "shares": 41000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "유안타증권",
+     "role": "대표",
+     "shares": 41000000,
+     "amount": 43624000000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -14953,22 +15242,21 @@
   "dates": {
    "preReviewFiled": "2017-09-08",
    "reviewResult": "2017-11-09",
-   "subscriptionStart": "2017-12-11",
-   "subscriptionEnd": "2017-12-12",
    "payment": "2017-12-14",
    "refund": "2017-12-14",
    "allotmentNotice": "2017-12-14",
    "listing": "2017-12-20",
    "registrationFiled": "2017-11-10",
    "demandForecastStart": "2017-12-04",
-   "demandForecastEnd": "2017-12-05"
+   "demandForecastEnd": "2017-12-05",
+   "subscriptionStart": "2017-12-11",
+   "subscriptionEnd": "2017-12-12"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
    "priceBandLow": 15500,
-   "priceBandHigh": 17500,
    "shares": 1750000,
    "faceValue": 500,
    "secondaryShares": 150000,
@@ -15079,15 +15367,15 @@
   "dates": {
    "preReviewFiled": "2017-09-08",
    "reviewResult": "2017-10-24",
-   "subscriptionStart": "2017-11-27",
-   "subscriptionEnd": "2017-11-28",
    "payment": "2017-11-30",
    "refund": "2017-11-30",
    "allotmentNotice": "2017-11-30",
    "listing": "2017-12-07",
    "registrationFiled": "2017-10-30",
    "demandForecastStart": "2017-11-21",
-   "demandForecastEnd": "2017-11-22"
+   "demandForecastEnd": "2017-11-22",
+   "subscriptionStart": "2017-11-27",
+   "subscriptionEnd": "2017-11-28"
   },
   "offer": {
    "underwriters": [
@@ -15472,7 +15760,9 @@
    "preReviewFiled": "2017-09-18",
    "reviewResult": "2017-11-23",
    "registrationFiled": "2018-01-22",
+   "payment": "2022-03-02",
    "refund": "2018-02-13",
+   "allotmentNotice": "2022-02-28",
    "listing": "2018-02-21"
   },
   "offer": {
@@ -15481,8 +15771,17 @@
    ],
    "finalPrice": 56000,
    "amountKrw": 43120000000,
-   "priceBandLow": 45000,
-   "priceBandHigh": 70000,
+   "priceBandLow": 56900,
+   "shares": 5300000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5300000,
+     "amount": 301570000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -16517,7 +16816,9 @@
   "dates": {
    "preReviewFiled": "2017-11-07",
    "reviewResult": "2017-12-27",
+   "payment": "2020-07-14",
    "refund": "2018-03-07",
+   "allotmentNotice": "2020-07-14",
    "listing": "2018-03-15",
    "registrationFiled": "2018-01-31",
    "demandForecastStart": "2018-02-26",
@@ -16530,8 +16831,19 @@
     "대신증권(주)",
     "한화투자증권(주)"
    ],
-   "priceBandLow": 6000,
-   "priceBandHigh": 8500,
+   "priceBandLow": 1275,
+   "shares": 13000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표"
+    },
+    {
+     "name": "이베스트투자증권",
+     "role": "인수"
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -16746,15 +17058,15 @@
   "dates": {
    "preReviewFiled": "2017-11-24",
    "reviewResult": "2018-02-08",
-   "subscriptionStart": "2018-03-19",
-   "subscriptionEnd": "2018-03-20",
    "payment": "2018-03-22",
    "refund": "2018-03-22",
    "allotmentNotice": "2018-03-22",
    "listing": "2018-03-28",
    "registrationFiled": "2018-02-13",
    "demandForecastStart": "2018-03-12",
-   "demandForecastEnd": "2018-03-13"
+   "demandForecastEnd": "2018-03-13",
+   "subscriptionStart": "2018-03-19",
+   "subscriptionEnd": "2018-03-20"
   },
   "offer": {
    "underwriters": [
@@ -17008,7 +17320,6 @@
    "finalPrice": 6500,
    "amountKrw": 23210000000,
    "priceBandLow": 5500,
-   "priceBandHigh": 6500,
    "shares": 3570748,
    "faceValue": 1000,
    "secondaryShares": 1785374,
@@ -17235,10 +17546,12 @@
    "registrationFiled": "2018-05-16",
    "demandForecastStart": "2018-06-11",
    "demandForecastEnd": "2018-06-12",
-   "subscriptionStart": "2018-06-18",
-   "subscriptionEnd": "2018-06-19",
-   "listing": "2018-06-26",
-   "refund": "2018-06-21"
+   "subscriptionStart": "2023-10-19",
+   "subscriptionEnd": "2023-10-20",
+   "payment": "2023-10-27",
+   "refund": "2018-06-21",
+   "allotmentNotice": "2023-10-27",
+   "listing": "2018-06-26"
   },
   "offer": {
    "underwriters": [
@@ -17248,6 +17561,8 @@
    "amountKrw": 46800000000,
    "priceBandLow": 4700,
    "priceBandHigh": 5700,
+   "shares": 74000000,
+   "faceValue": 100,
    "allotment": {
     "employee": {
      "pct": [
@@ -17698,10 +18013,12 @@
    "registrationFiled": "2018-05-25",
    "demandForecastStart": "2018-06-28",
    "demandForecastEnd": "2018-06-29",
-   "subscriptionStart": "2018-07-04",
-   "subscriptionEnd": "2018-07-05",
-   "listing": "2018-07-12",
-   "refund": "2018-07-09"
+   "subscriptionStart": "2022-12-05",
+   "subscriptionEnd": "2022-12-06",
+   "payment": "2022-12-13",
+   "refund": "2018-07-09",
+   "allotmentNotice": "2022-12-13",
+   "listing": "2018-07-12"
   },
   "offer": {
    "underwriters": [
@@ -17711,6 +18028,28 @@
    "amountKrw": 78000000000,
    "priceBandLow": 44000,
    "priceBandHigh": 55000,
+   "shares": 12326650,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 3697995,
+     "amount": 12092443650
+    },
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 3697995,
+     "amount": 12092443650
+    },
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 4930660,
+     "amount": 16123258200
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -17833,14 +18172,14 @@
   "dates": {
    "preReviewFiled": "2018-03-15",
    "reviewResult": "2018-06-18",
-   "subscriptionStart": "2018-07-17",
-   "subscriptionEnd": "2018-07-18",
    "payment": "2018-07-20",
    "allotmentNotice": "2018-07-20",
    "listing": "2018-07-27",
    "registrationFiled": "2018-06-20",
    "demandForecastStart": "2018-07-11",
-   "demandForecastEnd": "2018-07-12"
+   "demandForecastEnd": "2018-07-12",
+   "subscriptionStart": "2018-07-17",
+   "subscriptionEnd": "2018-07-18"
   },
   "offer": {
    "underwriters": [
@@ -18256,7 +18595,6 @@
    "finalPrice": 10000,
    "amountKrw": 13905000000,
    "priceBandLow": 8700,
-   "priceBandHigh": 10000,
    "shares": 1390530,
    "faceValue": 500,
    "secondaryShares": 200000,
@@ -18462,15 +18800,15 @@
   "dates": {
    "preReviewFiled": "2018-03-29",
    "reviewResult": "2018-05-31",
-   "subscriptionStart": "2018-07-12",
-   "subscriptionEnd": "2018-07-13",
    "payment": "2018-07-17",
    "refund": "2018-07-16",
    "allotmentNotice": "2018-07-16",
    "listing": "2018-07-23",
    "registrationFiled": "2018-06-05",
    "demandForecastStart": "2018-07-05",
-   "demandForecastEnd": "2018-07-06"
+   "demandForecastEnd": "2018-07-06",
+   "subscriptionStart": "2018-07-12",
+   "subscriptionEnd": "2018-07-13"
   },
   "offer": {
    "underwriters": [
@@ -18657,7 +18995,9 @@
   "dates": {
    "preReviewFiled": "2018-03-30",
    "reviewResult": "2018-06-18",
+   "payment": "2026-03-19",
    "refund": "2018-07-26",
+   "allotmentNotice": "2026-03-19",
    "listing": "2018-08-01",
    "registrationFiled": "2018-06-25",
    "demandForecastStart": "2018-07-17",
@@ -18672,6 +19012,22 @@
    ],
    "priceBandLow": 14600,
    "priceBandHigh": 16700,
+   "shares": 76985450,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 38492725,
+     "amount": 43766228325
+    },
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 38492725,
+     "amount": 43766228325
+    }
+   ],
    "valuation": {
     "model": "PER",
     "perShare": 21200,
@@ -18734,10 +19090,12 @@
    "registrationFiled": "2018-06-12",
    "demandForecastStart": "2018-07-09",
    "demandForecastEnd": "2018-07-10",
-   "subscriptionStart": "2018-07-17",
-   "subscriptionEnd": "2018-07-18",
-   "listing": "2018-07-26",
-   "refund": "2018-07-19"
+   "subscriptionStart": "2020-09-03",
+   "subscriptionEnd": "2020-09-04",
+   "payment": "2020-09-11",
+   "refund": "2018-07-19",
+   "allotmentNotice": "2020-09-11",
+   "listing": "2018-07-26"
   },
   "offer": {
    "underwriters": [
@@ -18745,8 +19103,17 @@
    ],
    "finalPrice": 18000,
    "amountKrw": 27000000000,
-   "priceBandLow": 13500,
-   "priceBandHigh": 16000,
+   "priceBandLow": 10100,
+   "shares": 2000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 2000000,
+     "amount": 20200000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -19213,8 +19580,10 @@
    "registrationFiled": "2018-06-29",
    "demandForecastStart": "2018-07-24",
    "demandForecastEnd": "2018-07-25",
-   "subscriptionStart": "2018-08-01",
-   "subscriptionEnd": "2018-08-02",
+   "subscriptionStart": "2022-02-10",
+   "subscriptionEnd": "2022-02-11",
+   "payment": "2022-02-18",
+   "allotmentNotice": "2022-02-18",
    "listing": "2018-08-10"
   },
   "offer": {
@@ -19222,7 +19591,18 @@
     "KB증권(주)"
    ],
    "finalPrice": 9000,
-   "amountKrw": 27720000000
+   "amountKrw": 27720000000,
+   "priceBandLow": 4750,
+   "shares": 8000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 8000000,
+     "amount": 38000000000
+    }
+   ]
   },
   "results": {},
   "prices": {
@@ -19257,7 +19637,9 @@
   "dates": {
    "preReviewFiled": "2018-04-17",
    "reviewResult": "2018-06-14",
+   "payment": "2020-12-28",
    "refund": "2018-10-05",
+   "allotmentNotice": "2020-12-28",
    "listing": "2018-10-15",
    "registrationFiled": "2018-08-27",
    "demandForecastStart": "2018-09-18",
@@ -19271,6 +19653,14 @@
    ],
    "priceBandLow": 10600,
    "priceBandHigh": 14000,
+   "shares": 800000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -19403,10 +19793,12 @@
    "registrationFiled": "2018-11-06",
    "demandForecastStart": "2018-11-28",
    "demandForecastEnd": "2018-11-29",
-   "subscriptionStart": "2018-12-04",
-   "subscriptionEnd": "2018-12-05",
-   "listing": "2018-12-14",
-   "refund": "2018-12-06"
+   "subscriptionStart": "2020-11-30",
+   "subscriptionEnd": "2020-12-01",
+   "payment": "2020-12-08",
+   "refund": "2018-12-06",
+   "allotmentNotice": "2020-12-08",
+   "listing": "2018-12-14"
   },
   "offer": {
    "underwriters": [
@@ -19416,6 +19808,16 @@
    "amountKrw": 5000000000,
    "priceBandLow": 15000,
    "priceBandHigh": 17000,
+   "shares": 1246105,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 1246105,
+     "amount": 12149523750
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -19549,10 +19951,12 @@
    "registrationFiled": "2018-10-08",
    "demandForecastStart": "2018-10-30",
    "demandForecastEnd": "2018-10-31",
-   "subscriptionStart": "2018-11-05",
-   "subscriptionEnd": "2018-11-06",
-   "listing": "2018-11-14",
-   "refund": "2018-11-07"
+   "subscriptionStart": "2022-08-09",
+   "subscriptionEnd": "2022-08-10",
+   "payment": "2022-08-18",
+   "refund": "2018-11-07",
+   "allotmentNotice": "2022-08-18",
+   "listing": "2018-11-14"
   },
   "offer": {
    "underwriters": [
@@ -19562,6 +19966,16 @@
    "amountKrw": 18240000000,
    "priceBandLow": 19000,
    "priceBandHigh": 24000,
+   "shares": 900000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 900000,
+     "amount": 26235000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -19695,7 +20109,6 @@
    "finalPrice": 20000,
    "amountKrw": 24000000000,
    "priceBandLow": 20000,
-   "priceBandHigh": 24000,
    "shares": 1200000,
    "faceValue": 500,
    "syndicate": [
@@ -19876,15 +20289,15 @@
   "dates": {
    "preReviewFiled": "2018-05-03",
    "reviewResult": "2018-07-12",
-   "subscriptionStart": "2018-08-13",
-   "subscriptionEnd": "2018-08-14",
    "payment": "2018-08-17",
    "refund": "2018-08-16",
    "allotmentNotice": "2018-08-16",
    "listing": "2018-08-23",
    "registrationFiled": "2018-07-16",
    "demandForecastStart": "2018-08-07",
-   "demandForecastEnd": "2018-08-08"
+   "demandForecastEnd": "2018-08-08",
+   "subscriptionStart": "2018-08-13",
+   "subscriptionEnd": "2018-08-14"
   },
   "offer": {
    "underwriters": [
@@ -20335,15 +20748,15 @@
   "dates": {
    "preReviewFiled": "2018-05-15",
    "reviewResult": "2018-07-12",
-   "subscriptionStart": "2018-09-12",
-   "subscriptionEnd": "2018-09-13",
    "payment": "2018-09-17",
    "refund": "2018-09-14",
    "allotmentNotice": "2018-09-14",
    "listing": "2018-09-21",
    "registrationFiled": "2018-08-20",
    "demandForecastStart": "2018-09-04",
-   "demandForecastEnd": "2018-09-05"
+   "demandForecastEnd": "2018-09-05",
+   "subscriptionStart": "2018-09-12",
+   "subscriptionEnd": "2018-09-13"
   },
   "offer": {
    "underwriters": [
@@ -20761,6 +21174,8 @@
   "dates": {
    "preReviewFiled": "2018-05-31",
    "reviewResult": "2018-08-02",
+   "payment": "2020-12-22",
+   "allotmentNotice": "2020-12-21",
    "listing": "2018-09-13",
    "registrationFiled": "2018-08-06",
    "demandForecastStart": "2018-08-29",
@@ -20774,6 +21189,8 @@
    ],
    "priceBandLow": 16100,
    "priceBandHigh": 18700,
+   "shares": 2200000,
+   "faceValue": 500,
    "valuation": {
     "model": "PER",
     "multiple": 30.24,
@@ -20872,7 +21289,6 @@
    "finalPrice": 10000,
    "amountKrw": 29459000000,
    "priceBandLow": 10000,
-   "priceBandHigh": 12000,
    "shares": 2945890,
    "faceValue": 500,
    "secondaryShares": 745890,
@@ -20997,10 +21413,12 @@
    "registrationFiled": "2018-09-11",
    "demandForecastStart": "2018-10-10",
    "demandForecastEnd": "2018-10-11",
-   "subscriptionStart": "2018-10-17",
-   "subscriptionEnd": "2018-10-18",
-   "listing": "2018-10-26",
-   "refund": "2018-10-19"
+   "subscriptionStart": "2025-11-07",
+   "subscriptionEnd": "2025-11-10",
+   "payment": "2025-11-17",
+   "refund": "2018-10-19",
+   "allotmentNotice": "2025-11-17",
+   "listing": "2018-10-26"
   },
   "offer": {
    "underwriters": [
@@ -21010,6 +21428,16 @@
    "amountKrw": 23800000000,
    "priceBandLow": 9200,
    "priceBandHigh": 11300,
+   "shares": 1349528,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 1349528,
+     "amount": 100000024800
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 24.92,
@@ -21061,15 +21489,15 @@
   "dates": {
    "preReviewFiled": "2018-06-08",
    "reviewResult": "2018-08-09",
-   "subscriptionStart": "2018-09-17",
-   "subscriptionEnd": "2018-09-18",
    "payment": "2018-09-20",
    "refund": "2018-09-20",
    "allotmentNotice": "2018-09-20",
    "listing": "2018-10-04",
    "registrationFiled": "2018-08-17",
    "demandForecastStart": "2018-09-10",
-   "demandForecastEnd": "2018-09-11"
+   "demandForecastEnd": "2018-09-11",
+   "subscriptionStart": "2018-09-17",
+   "subscriptionEnd": "2018-09-18"
   },
   "offer": {
    "underwriters": [
@@ -21423,10 +21851,11 @@
    "registrationFiled": "2018-09-28",
    "demandForecastStart": "2018-11-14",
    "demandForecastEnd": "2018-11-15",
-   "subscriptionStart": "2018-11-21",
-   "subscriptionEnd": "2018-11-22",
-   "listing": "2018-11-30",
-   "refund": "2018-11-26"
+   "subscriptionStart": "2024-11-26",
+   "subscriptionEnd": "2024-11-26",
+   "payment": "2024-11-26",
+   "refund": "2018-11-26",
+   "listing": "2018-11-30"
   },
   "offer": {
    "underwriters": [
@@ -21436,6 +21865,7 @@
    "amountKrw": 20400000000,
    "priceBandLow": 2000,
    "priceBandHigh": 3000,
+   "shares": 2050000,
    "valuation": {
     "model": "PER",
     "multiple": 15.77
@@ -21739,10 +22169,12 @@
    "registrationFiled": "2018-09-06",
    "demandForecastStart": "2018-10-16",
    "demandForecastEnd": "2018-10-17",
-   "subscriptionStart": "2018-10-23",
-   "subscriptionEnd": "2018-10-24",
-   "listing": "2018-11-01",
-   "refund": "2018-10-26"
+   "subscriptionStart": "2026-10-14",
+   "subscriptionEnd": "2026-10-15",
+   "payment": "2026-10-22",
+   "refund": "2018-10-26",
+   "allotmentNotice": "2026-10-22",
+   "listing": "2018-11-01"
   },
   "offer": {
    "underwriters": [
@@ -21752,6 +22184,16 @@
    "amountKrw": 24000000000,
    "priceBandLow": 18000,
    "priceBandHigh": 20000,
+   "shares": 3700000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표",
+     "shares": 3700000,
+     "amount": 140600000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -21865,15 +22307,15 @@
   "dates": {
    "preReviewFiled": "2018-07-06",
    "reviewResult": "2018-10-23",
-   "subscriptionStart": "2018-11-27",
-   "subscriptionEnd": "2018-11-28",
    "payment": "2018-11-30",
    "refund": "2018-11-30",
    "allotmentNotice": "2018-11-30",
    "listing": "2018-12-07",
    "registrationFiled": "2018-10-30",
    "demandForecastStart": "2018-11-21",
-   "demandForecastEnd": "2018-11-22"
+   "demandForecastEnd": "2018-11-22",
+   "subscriptionStart": "2018-11-27",
+   "subscriptionEnd": "2018-11-28"
   },
   "offer": {
    "underwriters": [
@@ -21928,7 +22370,7 @@
   },
   "results": {
    "institutionalCompetition": 299.23,
-   "lockupRatio": 5e-05,
+   "lockupRatio": 0.00005,
    "bids": {
     "above": 27,
     "top": 0,
@@ -22099,7 +22541,9 @@
   "dates": {
    "preReviewFiled": "2018-07-13",
    "reviewResult": "2018-09-17",
+   "payment": "2020-11-17",
    "refund": "2018-11-22",
+   "allotmentNotice": "2020-11-17",
    "listing": "2018-11-28",
    "registrationFiled": "2018-10-19",
    "demandForecastStart": "2018-11-12",
@@ -22113,6 +22557,16 @@
    ],
    "priceBandLow": 10000,
    "priceBandHigh": 12500,
+   "shares": 6500000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6500000,
+     "amount": 21320000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -22210,7 +22664,6 @@
    "finalPrice": 31000,
    "amountKrw": 25420000000,
    "priceBandLow": 22500,
-   "priceBandHigh": 25500,
    "shares": 820000,
    "faceValue": 500,
    "secondaryShares": 220000,
@@ -22297,10 +22750,12 @@
    "registrationFiled": "2018-10-18",
    "demandForecastStart": "2018-11-12",
    "demandForecastEnd": "2018-11-13",
-   "subscriptionStart": "2018-11-19",
-   "subscriptionEnd": "2018-11-20",
-   "listing": "2018-12-05",
-   "refund": "2018-11-23"
+   "subscriptionStart": "2022-05-31",
+   "subscriptionEnd": "2022-06-02",
+   "payment": "2022-06-10",
+   "refund": "2018-11-23",
+   "allotmentNotice": "2022-06-10",
+   "listing": "2018-12-05"
   },
   "offer": {
    "underwriters": [
@@ -22310,6 +22765,14 @@
    "amountKrw": 16800000000,
    "priceBandLow": 4200,
    "priceBandHigh": 5200,
+   "shares": 5600000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "신한금융투자",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -22587,15 +23050,15 @@
   "dates": {
    "preReviewFiled": "2018-07-19",
    "reviewResult": "2018-09-20",
-   "subscriptionStart": "2018-11-21",
-   "subscriptionEnd": "2018-11-22",
    "payment": "2018-11-26",
    "refund": "2018-11-23",
    "allotmentNotice": "2018-11-23",
    "listing": "2018-12-03",
    "registrationFiled": "2018-10-24",
    "demandForecastStart": "2018-11-15",
-   "demandForecastEnd": "2018-11-16"
+   "demandForecastEnd": "2018-11-16",
+   "subscriptionStart": "2018-11-21",
+   "subscriptionEnd": "2018-11-22"
   },
   "offer": {
    "underwriters": [
@@ -22818,10 +23281,12 @@
    "registrationFiled": "2019-01-29",
    "demandForecastStart": "2019-02-25",
    "demandForecastEnd": "2019-02-26",
-   "subscriptionStart": "2019-03-04",
-   "subscriptionEnd": "2019-03-05",
-   "listing": "2019-03-14",
-   "refund": "2019-03-07"
+   "subscriptionStart": "2020-12-07",
+   "subscriptionEnd": "2020-12-08",
+   "payment": "2020-12-15",
+   "refund": "2019-03-07",
+   "allotmentNotice": "2020-12-15",
+   "listing": "2019-03-14"
   },
   "offer": {
    "underwriters": [
@@ -22831,6 +23296,14 @@
    "amountKrw": 59092000000,
    "priceBandLow": 11000,
    "priceBandHigh": 13000,
+   "shares": 3725700,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "미래에셋대우",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -22919,7 +23392,9 @@
   "dates": {
    "preReviewFiled": "2018-07-26",
    "reviewResult": "2018-10-04",
+   "payment": "2021-12-30",
    "refund": "2018-11-09",
+   "allotmentNotice": "2021-12-30",
    "listing": "2018-11-15",
    "registrationFiled": "2018-10-10",
    "demandForecastStart": "2018-11-01",
@@ -22933,6 +23408,8 @@
    ],
    "priceBandLow": 9000,
    "priceBandHigh": 10100,
+   "shares": 5400000,
+   "faceValue": 500,
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -22989,10 +23466,12 @@
    "registrationFiled": "2018-10-19",
    "demandForecastStart": "2018-11-12",
    "demandForecastEnd": "2018-11-13",
-   "subscriptionStart": "2018-11-15",
-   "subscriptionEnd": "2018-11-16",
-   "listing": "2018-11-28",
-   "refund": "2018-11-20"
+   "subscriptionStart": "2025-10-20",
+   "subscriptionEnd": "2025-10-21",
+   "payment": "2025-10-28",
+   "refund": "2018-11-20",
+   "allotmentNotice": "2025-10-28",
+   "listing": "2018-11-28"
   },
   "offer": {
    "underwriters": [
@@ -23002,6 +23481,16 @@
    "amountKrw": 21600000000,
    "priceBandLow": 18000,
    "priceBandHigh": 23000,
+   "shares": 15904582,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 15904582,
+     "amount": 28294251378
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -23256,10 +23745,12 @@
    "registrationFiled": "2018-10-12",
    "demandForecastStart": "2018-11-05",
    "demandForecastEnd": "2018-11-06",
-   "subscriptionStart": "2018-11-12",
-   "subscriptionEnd": "2018-11-13",
-   "listing": "2018-11-21",
-   "refund": "2018-11-15"
+   "subscriptionStart": "2021-08-09",
+   "subscriptionEnd": "2021-08-10",
+   "payment": "2021-08-18",
+   "refund": "2018-11-15",
+   "allotmentNotice": "2021-08-18",
+   "listing": "2018-11-21"
   },
   "offer": {
    "underwriters": [
@@ -23270,6 +23761,22 @@
    "amountKrw": 48000000000,
    "priceBandLow": 43000,
    "priceBandHigh": 55000,
+   "shares": 6300000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 3150000,
+     "amount": 29515500000
+    },
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 3150000,
+     "amount": 29515500000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 22.08
@@ -24016,7 +24523,6 @@
    "finalPrice": 7400,
    "amountKrw": 14944000000,
    "priceBandLow": 6000,
-   "priceBandHigh": 7400,
    "shares": 2019400,
    "faceValue": 500,
    "syndicate": [
@@ -24276,7 +24782,6 @@
    "finalPrice": 20000,
    "amountKrw": 20000000000,
    "priceBandLow": 15500,
-   "priceBandHigh": 19000,
    "shares": 1000000,
    "faceValue": 500,
    "secondaryShares": 264350,
@@ -24726,10 +25231,12 @@
    "registrationFiled": "2018-11-22",
    "demandForecastStart": "2018-12-13",
    "demandForecastEnd": "2018-12-14",
-   "subscriptionStart": "2018-12-18",
-   "subscriptionEnd": "2018-12-19",
-   "listing": "2018-12-27",
-   "refund": "2018-12-21"
+   "subscriptionStart": "2022-09-19",
+   "subscriptionEnd": "2022-09-20",
+   "payment": "2022-09-27",
+   "refund": "2018-12-21",
+   "allotmentNotice": "2022-09-27",
+   "listing": "2018-12-27"
   },
   "offer": {
    "underwriters": [
@@ -24738,8 +25245,35 @@
    ],
    "finalPrice": 3600,
    "amountKrw": 18745000000,
-   "priceBandLow": 3600,
-   "priceBandHigh": 4000,
+   "priceBandLow": 2865,
+   "shares": 52000000,
+   "faceValue": 1000,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 15600000,
+     "amount": 44694000000
+    },
+    {
+     "name": "BNK투자증권",
+     "role": "대표",
+     "shares": 14560000,
+     "amount": 41714400000
+    },
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 8840000,
+     "amount": 25326600000
+    },
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 13000000,
+     "amount": 37245000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -24999,10 +25533,12 @@
    "registrationFiled": "2018-11-16",
    "demandForecastStart": "2018-12-10",
    "demandForecastEnd": "2018-12-11",
-   "subscriptionStart": "2018-12-13",
-   "subscriptionEnd": "2018-12-14",
-   "listing": "2018-12-24",
-   "refund": "2018-12-18"
+   "subscriptionStart": "2022-06-30",
+   "subscriptionEnd": "2022-07-01",
+   "payment": "2022-07-08",
+   "refund": "2018-12-18",
+   "allotmentNotice": "2022-07-08",
+   "listing": "2018-12-24"
   },
   "offer": {
    "underwriters": [
@@ -25010,8 +25546,15 @@
    ],
    "finalPrice": 50000,
    "amountKrw": 36350000000,
-   "priceBandLow": 38000,
-   "priceBandHigh": 50000,
+   "priceBandLow": 13800,
+   "shares": 7000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "신한금융투자",
+     "role": "대표"
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -25154,15 +25697,15 @@
   "dates": {
    "preReviewFiled": "2018-09-19",
    "reviewResult": "2018-11-15",
-   "subscriptionStart": "2019-01-23",
-   "subscriptionEnd": "2019-01-24",
    "payment": "2019-01-28",
    "refund": "2019-01-25",
    "allotmentNotice": "2019-01-25",
    "listing": "2019-02-01",
    "registrationFiled": "2018-12-18",
    "demandForecastStart": "2019-01-16",
-   "demandForecastEnd": "2019-01-17"
+   "demandForecastEnd": "2019-01-17",
+   "subscriptionStart": "2019-01-23",
+   "subscriptionEnd": "2019-01-24"
   },
   "offer": {
    "underwriters": [
@@ -25641,10 +26184,12 @@
    "registrationFiled": "2019-01-07",
    "demandForecastStart": "2019-01-29",
    "demandForecastEnd": "2019-01-30",
-   "subscriptionStart": "2019-02-11",
-   "subscriptionEnd": "2019-02-12",
-   "listing": "2019-02-20",
-   "refund": "2019-02-14"
+   "subscriptionStart": "2025-06-16",
+   "subscriptionEnd": "2025-06-17",
+   "payment": "2025-06-24",
+   "refund": "2019-02-14",
+   "allotmentNotice": "2025-06-24",
+   "listing": "2019-02-20"
   },
   "offer": {
    "underwriters": [
@@ -25654,6 +26199,22 @@
    "amountKrw": 39600000000,
    "priceBandLow": 25000,
    "priceBandHigh": 31000,
+   "shares": 8400000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "엘에스증권",
+     "role": "대표",
+     "shares": 5040000,
+     "amount": 12171600000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 3360000,
+     "amount": 8114400000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -25799,10 +26360,12 @@
    "registrationFiled": "2019-01-18",
    "demandForecastStart": "2019-02-14",
    "demandForecastEnd": "2019-02-15",
-   "subscriptionStart": "2019-02-21",
-   "subscriptionEnd": "2019-02-22",
-   "listing": "2019-03-05",
-   "refund": "2019-02-25"
+   "subscriptionStart": "2026-10-15",
+   "subscriptionEnd": "2026-10-16",
+   "payment": "2026-10-23",
+   "refund": "2019-02-25",
+   "allotmentNotice": "2026-10-23",
+   "listing": "2019-03-05"
   },
   "offer": {
    "underwriters": [
@@ -25812,6 +26375,46 @@
    "amountKrw": 172800000000,
    "priceBandLow": 37500,
    "priceBandHigh": 42900,
+   "shares": 9900990,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 2970297,
+     "amount": 359999996400
+    },
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 2277227,
+     "amount": 275999912400
+    },
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 1584158,
+     "amount": 191999949600
+    },
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 1584158,
+     "amount": 191999949600
+    },
+    {
+     "name": "메리츠증권",
+     "role": "공동",
+     "shares": 792080,
+     "amount": 96000096000
+    },
+    {
+     "name": "하나증권",
+     "role": "공동",
+     "shares": 693070,
+     "amount": 84000084000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -26763,7 +27366,9 @@
   "dates": {
    "preReviewFiled": "2018-12-14",
    "reviewResult": "2019-04-25",
+   "payment": "2025-07-18",
    "refund": "2019-06-03",
+   "allotmentNotice": "2025-07-17",
    "listing": "2019-06-10",
    "registrationFiled": "2019-05-03",
    "demandForecastStart": "2019-05-27",
@@ -26777,6 +27382,16 @@
    ],
    "priceBandLow": 16000,
    "priceBandHigh": 19000,
+   "shares": 6000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 6000000,
+     "amount": 20520000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -26975,7 +27590,6 @@
    "finalPrice": 30000,
    "amountKrw": 65400000000,
    "priceBandLow": 21000,
-   "priceBandHigh": 25000,
    "shares": 2180000,
    "faceValue": 500,
    "syndicate": [
@@ -27102,10 +27716,12 @@
    "registrationFiled": "2019-10-11",
    "demandForecastStart": "2019-11-04",
    "demandForecastEnd": "2019-11-05",
-   "subscriptionStart": "2019-11-11",
-   "subscriptionEnd": "2019-11-12",
-   "listing": "2019-11-21",
-   "refund": "2019-11-14"
+   "subscriptionStart": "2022-06-09",
+   "subscriptionEnd": "2022-06-10",
+   "payment": "2022-06-17",
+   "refund": "2019-11-14",
+   "allotmentNotice": "2022-06-17",
+   "listing": "2019-11-21"
   },
   "offer": {
    "underwriters": [
@@ -27115,6 +27731,16 @@
    "amountKrw": 19992000000,
    "priceBandLow": 7400,
    "priceBandHigh": 8400,
+   "shares": 3919600,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 3919600,
+     "amount": 50758820000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -27816,15 +28442,15 @@
   "dates": {
    "preReviewFiled": "2019-03-28",
    "reviewResult": "2019-05-23",
-   "subscriptionStart": "2019-07-04",
-   "subscriptionEnd": "2019-07-05",
    "payment": "2019-07-09",
    "refund": "2019-07-09",
    "allotmentNotice": "2019-07-09",
    "listing": "2019-07-12",
    "registrationFiled": "2019-06-04",
    "demandForecastStart": "2019-06-27",
-   "demandForecastEnd": "2019-06-28"
+   "demandForecastEnd": "2019-06-28",
+   "subscriptionStart": "2019-07-04",
+   "subscriptionEnd": "2019-07-05"
   },
   "offer": {
    "underwriters": [
@@ -27919,22 +28545,21 @@
   "dates": {
    "preReviewFiled": "2019-03-28",
    "reviewResult": "2019-05-31",
-   "subscriptionStart": "2019-07-23",
-   "subscriptionEnd": "2019-07-24",
    "payment": "2019-07-26",
    "refund": "2019-07-26",
    "allotmentNotice": "2019-07-26",
    "listing": "2019-08-01",
    "registrationFiled": "2019-06-25",
    "demandForecastStart": "2019-07-16",
-   "demandForecastEnd": "2019-07-17"
+   "demandForecastEnd": "2019-07-17",
+   "subscriptionStart": "2019-07-23",
+   "subscriptionEnd": "2019-07-24"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
    "priceBandLow": 23000,
-   "priceBandHigh": 27000,
    "shares": 864000,
    "faceValue": 500,
    "secondaryShares": 224000,
@@ -28733,15 +29358,15 @@
   "dates": {
    "preReviewFiled": "2019-04-12",
    "reviewResult": "2019-06-13",
-   "subscriptionStart": "2019-08-07",
-   "subscriptionEnd": "2019-08-08",
    "payment": "2019-08-12",
    "refund": "2019-08-12",
    "allotmentNotice": "2019-08-12",
    "listing": "2019-08-19",
    "registrationFiled": "2019-07-10",
    "demandForecastStart": "2019-08-01",
-   "demandForecastEnd": "2019-08-02"
+   "demandForecastEnd": "2019-08-02",
+   "subscriptionStart": "2019-08-07",
+   "subscriptionEnd": "2019-08-08"
   },
   "offer": {
    "underwriters": [
@@ -28819,15 +29444,15 @@
   "dates": {
    "preReviewFiled": "2019-04-12",
    "reviewResult": "2019-06-11",
-   "subscriptionStart": "2019-07-16",
-   "subscriptionEnd": "2019-07-17",
    "payment": "2019-07-19",
    "refund": "2019-07-19",
    "allotmentNotice": "2019-07-19",
    "listing": "2019-07-25",
    "registrationFiled": "2019-06-18",
    "demandForecastStart": "2019-07-10",
-   "demandForecastEnd": "2019-07-11"
+   "demandForecastEnd": "2019-07-11",
+   "subscriptionStart": "2019-07-16",
+   "subscriptionEnd": "2019-07-17"
   },
   "offer": {
    "underwriters": [
@@ -28946,7 +29571,6 @@
    "finalPrice": 11000,
    "amountKrw": 121000000000,
    "priceBandLow": 8500,
-   "priceBandHigh": 10500,
    "shares": 11000000,
    "faceValue": 500,
    "secondaryShares": 5000000,
@@ -29016,15 +29640,15 @@
   "dates": {
    "preReviewFiled": "2019-04-12",
    "reviewResult": "2019-06-13",
-   "subscriptionStart": "2019-07-23",
-   "subscriptionEnd": "2019-07-24",
    "payment": "2019-07-26",
    "refund": "2019-07-25",
    "allotmentNotice": "2019-07-25",
    "listing": "2019-08-01",
    "registrationFiled": "2019-06-25",
    "demandForecastStart": "2019-07-17",
-   "demandForecastEnd": "2019-07-18"
+   "demandForecastEnd": "2019-07-18",
+   "subscriptionStart": "2019-07-23",
+   "subscriptionEnd": "2019-07-24"
   },
   "offer": {
    "underwriters": [
@@ -29515,15 +30139,15 @@
   "dates": {
    "preReviewFiled": "2019-04-18",
    "reviewResult": "2019-06-20",
-   "subscriptionStart": "2019-07-25",
-   "subscriptionEnd": "2019-07-26",
    "payment": "2019-07-29",
    "refund": "2019-07-29",
    "allotmentNotice": "2019-07-29",
    "listing": "2019-08-05",
    "registrationFiled": "2019-06-26",
    "demandForecastStart": "2019-07-18",
-   "demandForecastEnd": "2019-07-19"
+   "demandForecastEnd": "2019-07-19",
+   "subscriptionStart": "2019-07-25",
+   "subscriptionEnd": "2019-07-26"
   },
   "offer": {
    "underwriters": [
@@ -29649,7 +30273,6 @@
    "finalPrice": 19000,
    "amountKrw": 76864000000,
    "priceBandLow": 17000,
-   "priceBandHigh": 19000,
    "shares": 4061847,
    "faceValue": 500,
    "secondaryShares": 840670,
@@ -30166,10 +30789,12 @@
    "registrationFiled": "2019-09-24",
    "demandForecastStart": "2019-10-21",
    "demandForecastEnd": "2019-10-22",
-   "subscriptionStart": "2019-10-28",
-   "subscriptionEnd": "2019-10-29",
-   "listing": "2019-11-06",
-   "refund": "2019-10-31"
+   "subscriptionStart": "2021-04-26",
+   "subscriptionEnd": "2021-04-27",
+   "payment": "2021-05-04",
+   "refund": "2019-10-31",
+   "allotmentNotice": "2021-05-04",
+   "listing": "2019-11-06"
   },
   "offer": {
    "underwriters": [
@@ -30179,6 +30804,16 @@
    "amountKrw": 45760000000,
    "priceBandLow": 4200,
    "priceBandHigh": 5200,
+   "shares": 12000000,
+   "faceValue": 1000,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 12000000,
+     "amount": 114240000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -30325,10 +30960,12 @@
    "registrationFiled": "2019-07-10",
    "demandForecastStart": "2019-08-01",
    "demandForecastEnd": "2019-08-02",
-   "subscriptionStart": "2019-08-07",
-   "subscriptionEnd": "2019-08-08",
-   "listing": "2019-08-20",
-   "refund": "2019-08-12"
+   "subscriptionStart": "2021-05-28",
+   "subscriptionEnd": "2021-05-31",
+   "payment": "2021-06-07",
+   "refund": "2019-08-12",
+   "allotmentNotice": "2021-06-04",
+   "listing": "2019-08-20"
   },
   "offer": {
    "underwriters": [
@@ -30338,6 +30975,14 @@
    "amountKrw": 10400000000,
    "priceBandLow": 3400,
    "priceBandHigh": 4000,
+   "shares": 5000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "유진증권",
+     "role": "대표"
+    }
+   ],
    "valuation": {
     "model": "PER"
    }
@@ -30538,15 +31183,15 @@
   "dates": {
    "preReviewFiled": "2019-04-30",
    "reviewResult": "2019-07-04",
-   "subscriptionStart": "2019-10-21",
-   "subscriptionEnd": "2019-10-22",
    "payment": "2019-10-24",
    "refund": "2019-10-23",
    "allotmentNotice": "2019-10-23",
    "listing": "2019-10-29",
    "registrationFiled": "2019-09-19",
    "demandForecastStart": "2019-10-14",
-   "demandForecastEnd": "2019-10-15"
+   "demandForecastEnd": "2019-10-15",
+   "subscriptionStart": "2019-10-21",
+   "subscriptionEnd": "2019-10-22"
   },
   "offer": {
    "underwriters": [
@@ -30658,10 +31303,12 @@
    "registrationFiled": "2019-08-06",
    "demandForecastStart": "2019-08-29",
    "demandForecastEnd": "2019-08-30",
-   "subscriptionStart": "2019-09-05",
-   "subscriptionEnd": "2019-09-06",
-   "listing": "2019-09-18",
-   "refund": "2019-09-09"
+   "subscriptionStart": "2025-07-09",
+   "subscriptionEnd": "2025-07-10",
+   "payment": "2025-07-17",
+   "refund": "2019-09-09",
+   "allotmentNotice": "2025-07-17",
+   "listing": "2019-09-18"
   },
   "offer": {
    "underwriters": [
@@ -30671,6 +31318,16 @@
    "amountKrw": 9600000000,
    "priceBandLow": 8000,
    "priceBandHigh": 10500,
+   "shares": 5600000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 5600000,
+     "amount": 10035200000
+    }
+   ],
    "allotment": {
     "retail": {
      "pct": [
@@ -31132,7 +31789,6 @@
    "finalPrice": 11300,
    "amountKrw": 50850000000,
    "priceBandLow": 9400,
-   "priceBandHigh": 11300,
    "shares": 4500000,
    "faceValue": 500,
    "syndicate": [
@@ -31224,15 +31880,15 @@
   "dates": {
    "preReviewFiled": "2019-05-28",
    "reviewResult": "2019-09-19",
-   "subscriptionStart": "2019-10-23",
-   "subscriptionEnd": "2019-10-24",
    "payment": "2019-10-28",
    "refund": "2019-10-28",
    "allotmentNotice": "2019-10-28",
    "listing": "2019-10-31",
    "registrationFiled": "2019-09-20",
    "demandForecastStart": "2019-10-16",
-   "demandForecastEnd": "2019-10-17"
+   "demandForecastEnd": "2019-10-17",
+   "subscriptionStart": "2019-10-23",
+   "subscriptionEnd": "2019-10-24"
   },
   "offer": {
    "underwriters": [
@@ -31381,22 +32037,21 @@
   "dates": {
    "preReviewFiled": "2019-05-29",
    "reviewResult": "2019-07-30",
-   "subscriptionStart": "2019-11-07",
-   "subscriptionEnd": "2019-11-08",
    "payment": "2019-11-11",
    "refund": "2019-11-11",
    "allotmentNotice": "2019-11-11",
    "listing": "2019-11-19",
    "registrationFiled": "2019-10-10",
    "demandForecastStart": "2019-11-04",
-   "demandForecastEnd": "2019-11-05"
+   "demandForecastEnd": "2019-11-05",
+   "subscriptionStart": "2019-11-07",
+   "subscriptionEnd": "2019-11-08"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
    ],
    "priceBandLow": 24000,
-   "priceBandHigh": 28000,
    "shares": 4000000,
    "faceValue": 5000,
    "syndicate": [
@@ -31550,15 +32205,15 @@
   "dates": {
    "preReviewFiled": "2019-06-04",
    "reviewResult": "2019-09-19",
-   "subscriptionStart": "2019-11-14",
-   "subscriptionEnd": "2019-11-15",
    "payment": "2019-11-19",
    "refund": "2019-11-18",
    "allotmentNotice": "2019-11-18",
    "listing": "2019-11-27",
    "registrationFiled": "2019-10-14",
    "demandForecastStart": "2019-11-07",
-   "demandForecastEnd": "2019-11-08"
+   "demandForecastEnd": "2019-11-08",
+   "subscriptionStart": "2019-11-14",
+   "subscriptionEnd": "2019-11-15"
   },
   "offer": {
    "underwriters": [
@@ -31780,7 +32435,6 @@
    "finalPrice": 15100,
    "amountKrw": 10570000000,
    "priceBandLow": 13300,
-   "priceBandHigh": 15100,
    "shares": 700000,
    "faceValue": 500,
    "syndicate": [
@@ -33000,8 +33654,6 @@
    "underwriters": [
     "한국투자증권(주)"
    ],
-   "priceBandLow": 5000,
-   "priceBandHigh": 6000,
    "valuation": {
     "model": "PER",
     "perShare": 7319,
@@ -33545,10 +34197,12 @@
    "registrationFiled": "2019-11-07",
    "demandForecastStart": "2019-12-05",
    "demandForecastEnd": "2019-12-06",
-   "subscriptionStart": "2019-12-10",
-   "subscriptionEnd": "2019-12-11",
-   "listing": "2019-12-19",
-   "refund": "2019-12-13"
+   "subscriptionStart": "2023-12-07",
+   "subscriptionEnd": "2023-12-08",
+   "payment": "2023-12-15",
+   "refund": "2019-12-13",
+   "allotmentNotice": "2023-12-15",
+   "listing": "2019-12-19"
   },
   "offer": {
    "underwriters": [
@@ -33556,8 +34210,23 @@
    ],
    "finalPrice": 40000,
    "amountKrw": 60440000000,
-   "priceBandLow": 34000,
-   "priceBandHigh": 43000,
+   "priceBandLow": 6530,
+   "shares": 12500000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "삼성증권",
+     "role": "대표",
+     "shares": 7500000,
+     "amount": 48975000000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 5000000,
+     "amount": 32650000000
+    }
+   ],
    "allotment": {
     "retail": {
      "pct": [
@@ -33736,10 +34405,12 @@
    "registrationFiled": "2019-11-07",
    "demandForecastStart": "2019-12-02",
    "demandForecastEnd": "2019-12-03",
-   "subscriptionStart": "2019-12-09",
-   "subscriptionEnd": "2019-12-10",
-   "listing": "2019-12-17",
-   "refund": "2019-12-12"
+   "subscriptionStart": "2025-12-11",
+   "subscriptionEnd": "2025-12-12",
+   "payment": "2025-12-19",
+   "refund": "2019-12-12",
+   "allotmentNotice": "2025-12-19",
+   "listing": "2019-12-17"
   },
   "offer": {
    "underwriters": [
@@ -33749,6 +34420,28 @@
    "amountKrw": 19200000000,
    "priceBandLow": 15000,
    "priceBandHigh": 19000,
+   "shares": 9000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "상상인증권",
+     "role": "대표",
+     "shares": 4950000,
+     "amount": 13365750000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 2250000,
+     "amount": 6075000000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 1800000,
+     "amount": 4860000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 24.39,
@@ -33806,10 +34499,12 @@
    "registrationFiled": "2019-10-04",
    "demandForecastStart": "2019-10-21",
    "demandForecastEnd": "2019-10-30",
-   "subscriptionStart": "2019-11-04",
-   "subscriptionEnd": "2019-11-05",
-   "listing": "2019-11-13",
-   "refund": "2019-11-07"
+   "subscriptionStart": "2021-06-03",
+   "subscriptionEnd": "2021-06-04",
+   "payment": "2021-06-11",
+   "refund": "2019-11-07",
+   "allotmentNotice": "2021-06-11",
+   "listing": "2019-11-13"
   },
   "offer": {
    "underwriters": [
@@ -33821,6 +34516,34 @@
    "amountKrw": 402552000000,
    "priceBandLow": 12250,
    "priceBandHigh": 14000,
+   "shares": 78689000,
+   "faceValue": 5000,
+   "syndicate": [
+    {
+     "name": "대신증권",
+     "role": "대표"
+    },
+    {
+     "name": "한국투자증권",
+     "role": "대표"
+    },
+    {
+     "name": "미래에셋증권",
+     "role": "공동"
+    },
+    {
+     "name": "케이비증권",
+     "role": "공동"
+    },
+    {
+     "name": "NH투자증권",
+     "role": "공동"
+    },
+    {
+     "name": "한화투자증권",
+     "role": "-"
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -34044,7 +34767,9 @@
   "dates": {
    "preReviewFiled": "2019-08-30",
    "reviewResult": "2019-10-15",
+   "payment": "2026-03-19",
    "refund": "2019-12-19",
+   "allotmentNotice": "2026-03-19",
    "listing": "2019-12-26",
    "registrationFiled": "2019-10-16",
    "demandForecastStart": "2019-12-10",
@@ -34058,6 +34783,22 @@
    ],
    "priceBandLow": 6000,
    "priceBandHigh": 7000,
+   "shares": 15000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "상상인증권",
+     "role": "대표",
+     "shares": 11100000,
+     "amount": 23143500000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 3900000,
+     "amount": 8131500000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -34112,7 +34853,9 @@
   "dates": {
    "preReviewFiled": "2019-09-03",
    "reviewResult": "2019-10-24",
+   "payment": "2024-07-25",
    "refund": "2019-12-16",
+   "allotmentNotice": "2024-07-25",
    "listing": "2019-12-20",
    "registrationFiled": "2019-10-30",
    "demandForecastStart": "2019-12-09",
@@ -34125,8 +34868,29 @@
     "대신증권(주)",
     "KB증권(주)"
    ],
-   "priceBandLow": 70000,
-   "priceBandHigh": 80000,
+   "priceBandLow": 1705,
+   "shares": 13700000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6850000,
+     "amount": 11679250000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 4110000,
+     "amount": 7007550000
+    },
+    {
+     "name": "엘에스증권",
+     "role": "인수",
+     "shares": 2740000,
+     "amount": 4671700000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -34218,7 +34982,9 @@
   "dates": {
    "preReviewFiled": "2019-09-05",
    "reviewResult": "2019-11-07",
+   "payment": "2023-08-18",
    "refund": "2019-12-20",
+   "allotmentNotice": "2023-08-18",
    "listing": "2019-12-26",
    "registrationFiled": "2019-11-21",
    "demandForecastStart": "2019-12-12",
@@ -34230,8 +34996,17 @@
    "underwriters": [
     "한국투자증권(주)"
    ],
-   "priceBandLow": 63000,
-   "priceBandHigh": 78000,
+   "priceBandLow": 20100,
+   "shares": 3233830,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 3233830,
+     "amount": 64999983000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -34327,7 +35102,9 @@
   "dates": {
    "preReviewFiled": "2019-09-06",
    "reviewResult": "2019-10-30",
+   "payment": "2024-10-16",
    "refund": "2019-12-05",
+   "allotmentNotice": "2024-10-16",
    "listing": "2019-12-11",
    "registrationFiled": "2019-11-04",
    "demandForecastStart": "2019-11-26",
@@ -34339,8 +35116,23 @@
    "underwriters": [
     "한국투자증권(주)"
    ],
-   "priceBandLow": 11000,
-   "priceBandHigh": 14500,
+   "priceBandLow": 9560,
+   "shares": 5133698,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 4106959,
+     "amount": 39262528040
+    },
+    {
+     "name": "키움증권",
+     "role": "인수",
+     "shares": 1026739,
+     "amount": 9815624840
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -34518,8 +35310,6 @@
   "dates": {
    "preReviewFiled": "2019-09-17",
    "reviewResult": "2019-11-07",
-   "subscriptionStart": "2020-11-23",
-   "subscriptionEnd": "2020-11-24",
    "payment": "2020-11-26",
    "allotmentNotice": "2020-11-26"
   },
@@ -34670,7 +35460,9 @@
   "dates": {
    "preReviewFiled": "2019-09-26",
    "reviewResult": "2019-11-07",
+   "payment": "2026-06-26",
    "refund": "2019-12-17",
+   "allotmentNotice": "2026-06-26",
    "listing": "2019-12-24",
    "registrationFiled": "2019-11-18",
    "demandForecastStart": "2019-12-09",
@@ -34682,8 +35474,29 @@
    "underwriters": [
     "한국투자증권(주)"
    ],
-   "priceBandLow": 10500,
-   "priceBandHigh": 13000,
+   "priceBandLow": 83900,
+   "shares": 500000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "교보증권",
+     "role": "대표",
+     "shares": 300000,
+     "amount": 25170000000
+    },
+    {
+     "name": "NH투자증권",
+     "role": "인수",
+     "shares": 100000,
+     "amount": 8390000000
+    },
+    {
+     "name": "유진증권",
+     "role": "인수",
+     "shares": 100000,
+     "amount": 8390000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -34891,10 +35704,12 @@
    "registrationFiled": "2020-01-17",
    "demandForecastStart": "2020-02-12",
    "demandForecastEnd": "2020-02-13",
-   "subscriptionStart": "2020-02-19",
-   "subscriptionEnd": "2020-02-20",
-   "listing": "2020-02-28",
-   "refund": "2020-02-21"
+   "subscriptionStart": "2023-10-10",
+   "subscriptionEnd": "2023-10-11",
+   "payment": "2023-10-19",
+   "refund": "2020-02-21",
+   "allotmentNotice": "2023-10-19",
+   "listing": "2020-02-28"
   },
   "offer": {
    "underwriters": [
@@ -34904,6 +35719,16 @@
    "amountKrw": 29520000000,
    "priceBandLow": 6200,
    "priceBandHigh": 7200,
+   "shares": 5000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "현대차증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 16075000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 24.9,
@@ -35337,7 +36162,6 @@
    "type": "신규상장"
   },
   "corpCode": "00920555",
-  "track": "general",
   "offerWithdrawn": true,
   "statements": [
    {
@@ -35377,7 +36201,8 @@
     "operatingIncome": 17387,
     "netIncome": 13947
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00876643-20191018",
@@ -35387,15 +36212,15 @@
   "dates": {
    "preReviewFiled": "2019-10-18",
    "reviewResult": "2020-01-09",
-   "subscriptionStart": "2020-03-03",
-   "subscriptionEnd": "2020-03-04",
    "payment": "2020-03-06",
    "refund": "2020-03-06",
    "allotmentNotice": "2020-03-06",
    "listing": "2020-03-16",
    "registrationFiled": "2020-01-31",
    "demandForecastStart": "2020-02-25",
-   "demandForecastEnd": "2020-02-26"
+   "demandForecastEnd": "2020-02-26",
+   "subscriptionStart": "2020-03-03",
+   "subscriptionEnd": "2020-02-04"
   },
   "offer": {
    "underwriters": [
@@ -35845,14 +36670,14 @@
   "dates": {
    "preReviewFiled": "2019-10-29",
    "reviewResult": "2019-12-26",
-   "subscriptionStart": "2020-06-11",
-   "subscriptionEnd": "2020-06-12",
    "payment": "2020-06-15",
    "allotmentNotice": "2020-06-15",
    "listing": "2020-06-22",
    "registrationFiled": "2020-05-13",
    "demandForecastStart": "2020-06-04",
-   "demandForecastEnd": "2020-06-05"
+   "demandForecastEnd": "2020-06-05",
+   "subscriptionStart": "2020-06-11",
+   "subscriptionEnd": "2020-06-12"
   },
   "offer": {
    "underwriters": [
@@ -35968,7 +36793,6 @@
    "finalPrice": 3100,
    "amountKrw": 10850000000,
    "priceBandLow": 2700,
-   "priceBandHigh": 3100,
    "shares": 3500000,
    "faceValue": 500,
    "syndicate": [
@@ -36149,7 +36973,6 @@
    "finalPrice": 10000,
    "amountKrw": 13140000000,
    "priceBandLow": 13000,
-   "priceBandHigh": 15000,
    "shares": 1572330,
    "faceValue": 500,
    "secondaryShares": 258330,
@@ -36243,7 +37066,6 @@
    "finalPrice": 7500,
    "amountKrw": 15000000000,
    "priceBandLow": 6500,
-   "priceBandHigh": 7500,
    "shares": 2000000,
    "faceValue": 500,
    "syndicate": [
@@ -36544,6 +37366,8 @@
   "dates": {
    "preReviewFiled": "2019-11-13",
    "reviewResult": "2020-01-15",
+   "payment": "2023-09-14",
+   "allotmentNotice": "2023-09-14",
    "listing": "2020-06-17",
    "registrationFiled": "2020-05-12",
    "demandForecastStart": "2020-06-02",
@@ -36557,6 +37381,16 @@
    ],
    "priceBandLow": 14000,
    "priceBandHigh": 17000,
+   "shares": 4800000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표",
+     "shares": 4800000,
+     "amount": 21120000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 31.63,
@@ -37243,14 +38077,14 @@
   "dates": {
    "preReviewFiled": "2020-01-20",
    "reviewResult": "2020-03-26",
-   "subscriptionStart": "2020-06-18",
-   "subscriptionEnd": "2020-06-19",
    "payment": "2020-06-23",
    "allotmentNotice": "2020-06-23",
    "listing": "2020-07-01",
    "registrationFiled": "2020-05-22",
    "demandForecastStart": "2020-06-15",
-   "demandForecastEnd": "2020-06-16"
+   "demandForecastEnd": "2020-06-16",
+   "subscriptionStart": "2020-06-18",
+   "subscriptionEnd": "2020-06-19"
   },
   "offer": {
    "underwriters": [
@@ -37565,14 +38399,14 @@
   "dates": {
    "preReviewFiled": "2020-02-10",
    "reviewResult": "2020-09-17",
-   "subscriptionStart": "2021-01-25",
-   "subscriptionEnd": "2021-01-26",
    "payment": "2021-01-28",
    "allotmentNotice": "2021-01-28",
    "listing": "2021-02-03",
    "registrationFiled": "2020-11-17",
    "demandForecastStart": "2021-01-18",
-   "demandForecastEnd": "2021-01-19"
+   "demandForecastEnd": "2021-01-19",
+   "subscriptionStart": "2021-01-25",
+   "subscriptionEnd": "2021-01-26"
   },
   "offer": {
    "underwriters": [
@@ -37685,14 +38519,14 @@
   "dates": {
    "preReviewFiled": "2020-02-12",
    "reviewResult": "2020-04-17",
-   "subscriptionStart": "2020-09-15",
-   "subscriptionEnd": "2020-09-16",
    "payment": "2020-09-18",
    "allotmentNotice": "2020-09-18",
    "listing": "2020-09-24",
    "registrationFiled": "2020-08-18",
    "demandForecastStart": "2020-09-08",
-   "demandForecastEnd": "2020-09-09"
+   "demandForecastEnd": "2020-09-09",
+   "subscriptionStart": "2020-09-15",
+   "subscriptionEnd": "2020-09-16"
   },
   "offer": {
    "underwriters": [
@@ -37773,8 +38607,10 @@
    "registrationFiled": "2020-05-27",
    "demandForecastStart": "2020-06-10",
    "demandForecastEnd": "2020-06-11",
-   "subscriptionStart": "2020-06-15",
-   "subscriptionEnd": "2020-06-16",
+   "subscriptionStart": "2023-04-12",
+   "subscriptionEnd": "2023-04-13",
+   "payment": "2023-04-20",
+   "allotmentNotice": "2023-04-20",
    "listing": "2020-06-25"
   },
   "offer": {
@@ -37785,6 +38621,16 @@
    "amountKrw": 18160000000,
    "priceBandLow": 22700,
    "priceBandHigh": 26100,
+   "shares": 6474000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6474000,
+     "amount": 19810440000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 33.4,
@@ -38577,14 +39423,14 @@
   "dates": {
    "preReviewFiled": "2020-04-09",
    "reviewResult": "2020-06-11",
-   "subscriptionStart": "2020-07-16",
-   "subscriptionEnd": "2020-07-17",
    "payment": "2020-07-21",
    "allotmentNotice": "2020-07-20",
    "listing": "2020-07-29",
    "registrationFiled": "2020-06-17",
    "demandForecastStart": "2020-07-09",
-   "demandForecastEnd": "2020-07-10"
+   "demandForecastEnd": "2020-07-10",
+   "subscriptionStart": "2020-07-16",
+   "subscriptionEnd": "2020-07-17"
   },
   "offer": {
    "underwriters": [
@@ -38851,14 +39697,14 @@
   "dates": {
    "preReviewFiled": "2020-04-14",
    "reviewResult": "2020-05-28",
-   "subscriptionStart": "2020-07-21",
-   "subscriptionEnd": "2020-07-22",
    "payment": "2020-07-24",
    "allotmentNotice": "2020-07-24",
    "listing": "2020-07-31",
    "registrationFiled": "2020-06-24",
    "demandForecastStart": "2020-07-16",
-   "demandForecastEnd": "2020-07-17"
+   "demandForecastEnd": "2020-07-17",
+   "subscriptionStart": "2020-07-21",
+   "subscriptionEnd": "2020-07-22"
   },
   "offer": {
    "underwriters": [
@@ -39091,6 +39937,8 @@
   "dates": {
    "preReviewFiled": "2020-04-14",
    "reviewResult": "2020-07-09",
+   "payment": "2023-10-19",
+   "allotmentNotice": "2023-10-19",
    "listing": "2020-10-19",
    "registrationFiled": "2020-08-06",
    "demandForecastStart": "2020-09-23",
@@ -39104,6 +39952,16 @@
    ],
    "priceBandLow": 25000,
    "priceBandHigh": 30000,
+   "shares": 5080000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 5080000,
+     "amount": 32664400000
+    }
+   ],
    "finalPrice": 20000,
    "amountKrw": 10000000000
   },
@@ -39356,10 +40214,12 @@
    "registrationFiled": "2020-07-16",
    "demandForecastStart": "2020-08-27",
    "demandForecastEnd": "2020-08-28",
-   "subscriptionStart": "2020-09-03",
-   "subscriptionEnd": "2020-09-04",
-   "listing": "2020-09-14",
-   "refund": "2020-09-08"
+   "subscriptionStart": "2024-12-13",
+   "subscriptionEnd": "2024-12-16",
+   "payment": "2024-12-23",
+   "refund": "2020-09-08",
+   "allotmentNotice": "2024-12-23",
+   "listing": "2020-09-14"
   },
   "offer": {
    "underwriters": [
@@ -39369,6 +40229,28 @@
    "amountKrw": 26600000000,
    "priceBandLow": 18000,
    "priceBandHigh": 21000,
+   "shares": 9100000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 3185000,
+     "amount": 13488475000
+    },
+    {
+     "name": "한양증권",
+     "role": "공동",
+     "shares": 3185000,
+     "amount": 13488475000
+    },
+    {
+     "name": "한국투자증권",
+     "role": "인수",
+     "shares": 2730000,
+     "amount": 11561550000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 20.61,
@@ -39892,14 +40774,14 @@
   "dates": {
    "preReviewFiled": "2020-04-28",
    "reviewResult": "2020-07-02",
-   "subscriptionStart": "2020-08-04",
-   "subscriptionEnd": "2020-08-05",
    "payment": "2020-08-07",
    "allotmentNotice": "2020-08-06",
    "listing": "2020-08-13",
    "registrationFiled": "2020-07-08",
    "demandForecastStart": "2020-07-30",
-   "demandForecastEnd": "2020-07-31"
+   "demandForecastEnd": "2020-07-31",
+   "subscriptionStart": "2020-08-04",
+   "subscriptionEnd": "2020-08-05"
   },
   "offer": {
    "underwriters": [
@@ -40122,14 +41004,14 @@
   "dates": {
    "preReviewFiled": "2020-04-28",
    "reviewResult": "2020-07-02",
-   "subscriptionStart": "2020-08-31",
-   "subscriptionEnd": "2020-09-01",
    "payment": "2020-09-03",
    "allotmentNotice": "2020-09-02",
    "listing": "2020-09-09",
    "registrationFiled": "2020-07-13",
    "demandForecastStart": "2020-08-25",
-   "demandForecastEnd": "2020-08-26"
+   "demandForecastEnd": "2020-08-26",
+   "subscriptionStart": "2020-08-31",
+   "subscriptionEnd": "2020-09-01"
   },
   "offer": {
    "underwriters": [
@@ -40200,6 +41082,8 @@
   "dates": {
    "preReviewFiled": "2020-04-29",
    "reviewResult": "2020-06-11",
+   "payment": "2024-07-19",
+   "allotmentNotice": "2024-07-19",
    "listing": "2020-07-30",
    "registrationFiled": "2020-06-23",
    "demandForecastStart": "2020-07-14",
@@ -40213,6 +41097,22 @@
    ],
    "priceBandLow": 12350,
    "priceBandHigh": 14400,
+   "shares": 3404256,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 2127660,
+     "amount": 75000015000
+    },
+    {
+     "name": "키움증권",
+     "role": "공동",
+     "shares": 1276596,
+     "amount": 45000009000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 23.8,
@@ -40294,6 +41194,8 @@
   "dates": {
    "preReviewFiled": "2020-05-06",
    "reviewResult": "2020-07-23",
+   "payment": "2023-11-14",
+   "allotmentNotice": "2023-11-14",
    "listing": "2020-10-22",
    "registrationFiled": "2020-09-09",
    "demandForecastStart": "2020-10-06",
@@ -40307,6 +41209,16 @@
    ],
    "priceBandLow": 12000,
    "priceBandHigh": 15000,
+   "shares": 18000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 18000000,
+     "amount": 48060000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 36.3,
@@ -40504,10 +41416,12 @@
    "registrationFiled": "2020-08-07",
    "demandForecastStart": "2020-09-03",
    "demandForecastEnd": "2020-09-04",
-   "subscriptionStart": "2020-09-10",
-   "subscriptionEnd": "2020-09-11",
-   "listing": "2020-09-22",
-   "refund": "2020-09-15"
+   "subscriptionStart": "2023-11-01",
+   "subscriptionEnd": "2023-11-02",
+   "payment": "2023-11-09",
+   "refund": "2020-09-15",
+   "allotmentNotice": "2023-11-09",
+   "listing": "2020-09-22"
   },
   "offer": {
    "underwriters": [
@@ -40517,6 +41431,22 @@
    "amountKrw": 29555000000,
    "priceBandLow": 30000,
    "priceBandHigh": 35000,
+   "shares": 3938000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 3150400,
+     "amount": 75137040000
+    },
+    {
+     "name": "신한투자증권",
+     "role": "대표",
+     "shares": 787600,
+     "amount": 18784260000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 34.76,
@@ -40905,6 +41835,8 @@
   "dates": {
    "preReviewFiled": "2020-05-25",
    "reviewResult": "2020-07-23",
+   "payment": "2024-12-12",
+   "allotmentNotice": "2024-12-11",
    "listing": "2020-09-16",
    "registrationFiled": "2020-08-10",
    "demandForecastStart": "2020-09-02",
@@ -40918,6 +41850,28 @@
    ],
    "priceBandLow": 20000,
    "priceBandHigh": 25000,
+   "shares": 12300000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "BNK투자증권",
+     "role": "대표",
+     "shares": 4108200,
+     "amount": 6642959400
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 4095900,
+     "amount": 6623070300
+    },
+    {
+     "name": "상상인증권",
+     "role": "인수",
+     "shares": 4095900,
+     "amount": 6623070300
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 33.71,
@@ -41032,6 +41986,8 @@
   "dates": {
    "preReviewFiled": "2020-05-28",
    "reviewResult": "2020-08-07",
+   "payment": "2021-06-09",
+   "allotmentNotice": "2021-06-09",
    "listing": "2020-10-15",
    "registrationFiled": "2020-09-02",
    "demandForecastStart": "2020-09-24",
@@ -41044,6 +42000,17 @@
     "한국투자증권(주)",
     "제이피모간증권회사 서울지점",
     "엔에이치투자증권(주)"
+   ],
+   "priceBandLow": 200000,
+   "shares": 2227848,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 2227848,
+     "amount": 445569600000
+    }
    ],
    "valuation": {
     "model": "EV/EBITDA",
@@ -41280,14 +42247,14 @@
   "dates": {
    "preReviewFiled": "2020-05-29",
    "reviewResult": "2020-10-15",
-   "subscriptionStart": "2020-11-17",
-   "subscriptionEnd": "2020-11-18",
    "payment": "2020-11-20",
    "allotmentNotice": "2020-11-20",
    "listing": "2020-11-26",
    "registrationFiled": "2020-10-16",
    "demandForecastStart": "2020-11-10",
-   "demandForecastEnd": "2020-11-11"
+   "demandForecastEnd": "2020-11-11",
+   "subscriptionStart": "2020-11-17",
+   "subscriptionEnd": "2020-11-18"
   },
   "offer": {
    "underwriters": [
@@ -42401,8 +43368,9 @@
    "registrationFiled": "2020-10-15",
    "demandForecastStart": "2020-12-03",
    "demandForecastEnd": "2020-12-04",
-   "subscriptionStart": "2020-12-10",
-   "subscriptionEnd": "2020-12-11",
+   "subscriptionStart": "2025-02-04",
+   "subscriptionEnd": "2025-02-05",
+   "payment": "2025-02-07",
    "listing": "2020-12-21"
   },
   "offer": {
@@ -42413,6 +43381,8 @@
    "amountKrw": 20000000000,
    "priceBandLow": 8000,
    "priceBandHigh": 10000,
+   "shares": 15000000,
+   "faceValue": 500,
    "valuation": {
     "model": "PER",
     "multiple": 22.15,
@@ -42719,14 +43689,14 @@
   "dates": {
    "preReviewFiled": "2020-07-06",
    "reviewResult": "2020-09-18",
-   "subscriptionStart": "2020-10-29",
-   "subscriptionEnd": "2020-10-30",
    "payment": "2020-11-02",
    "allotmentNotice": "2020-11-02",
    "listing": "2020-11-06",
    "registrationFiled": "2020-09-25",
    "demandForecastStart": "2020-10-23",
-   "demandForecastEnd": "2020-10-26"
+   "demandForecastEnd": "2020-10-26",
+   "subscriptionStart": "2020-10-29",
+   "subscriptionEnd": "2020-10-30"
   },
   "offer": {
    "underwriters": [
@@ -42797,6 +43767,8 @@
   "dates": {
    "preReviewFiled": "2020-07-10",
    "reviewResult": "2020-09-25",
+   "payment": "2023-08-10",
+   "allotmentNotice": "2023-08-09",
    "listing": "2020-12-04",
    "registrationFiled": "2020-10-26",
    "demandForecastStart": "2020-11-17",
@@ -42810,6 +43782,16 @@
    ],
    "priceBandLow": 10900,
    "priceBandHigh": 13900,
+   "shares": 7800000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 7800000,
+     "amount": 35412000000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -43490,8 +44472,10 @@
    "registrationFiled": "2020-12-18",
    "demandForecastStart": "2021-02-08",
    "demandForecastEnd": "2021-02-09",
-   "subscriptionStart": "2021-02-16",
-   "subscriptionEnd": "2021-02-17",
+   "subscriptionStart": "2026-12-18",
+   "subscriptionEnd": "2026-12-21",
+   "payment": "2026-12-29",
+   "allotmentNotice": "2026-12-29",
    "listing": "2021-02-26"
   },
   "offer": {
@@ -43503,6 +44487,28 @@
    "amountKrw": 37800000000,
    "priceBandLow": 15000,
    "priceBandHigh": 19500,
+   "shares": 6300000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표",
+     "shares": 3780000,
+     "amount": 18824400000
+    },
+    {
+     "name": "엘에스증권",
+     "role": "인수",
+     "shares": 1260000,
+     "amount": 6274800000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 1260000,
+     "amount": 6274800000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "perShare": 28315
@@ -43755,8 +44761,10 @@
    "registrationFiled": "2020-10-30",
    "demandForecastStart": "2020-11-23",
    "demandForecastEnd": "2020-11-24",
-   "subscriptionStart": "2020-12-01",
-   "subscriptionEnd": "2020-12-02",
+   "subscriptionStart": "2026-09-09",
+   "subscriptionEnd": "2026-09-10",
+   "payment": "2026-09-17",
+   "allotmentNotice": "2026-09-16",
    "listing": "2020-12-10"
   },
   "offer": {
@@ -43767,6 +44775,16 @@
    "amountKrw": 34216000000,
    "priceBandLow": 10500,
    "priceBandHigh": 14000,
+   "shares": 7150000,
+   "faceValue": 1000,
+   "syndicate": [
+    {
+     "name": "상상인증권",
+     "role": "대표",
+     "shares": 7150000,
+     "amount": 7679100000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 40.04,
@@ -44707,14 +45725,14 @@
   "dates": {
    "preReviewFiled": "2020-09-07",
    "reviewResult": "2020-11-05",
-   "subscriptionStart": "2021-01-19",
-   "subscriptionEnd": "2021-01-20",
    "payment": "2021-01-22",
    "allotmentNotice": "2021-01-22",
    "listing": "2021-01-28",
    "registrationFiled": "2020-12-15",
    "demandForecastStart": "2021-01-12",
-   "demandForecastEnd": "2021-01-13"
+   "demandForecastEnd": "2021-01-13",
+   "subscriptionStart": "2021-01-19",
+   "subscriptionEnd": "2021-01-20"
   },
   "offer": {
    "underwriters": [
@@ -44791,8 +45809,10 @@
    "registrationFiled": "2020-11-09",
    "demandForecastStart": "2020-11-30",
    "demandForecastEnd": "2020-12-01",
-   "subscriptionStart": "2020-12-03",
-   "subscriptionEnd": "2020-12-04",
+   "subscriptionStart": "2026-07-06",
+   "subscriptionEnd": "2026-07-07",
+   "payment": "2026-07-14",
+   "allotmentNotice": "2026-07-14",
    "listing": "2020-12-14"
   },
   "offer": {
@@ -44801,6 +45821,35 @@
    ],
    "finalPrice": 38000,
    "amountKrw": 38000000000,
+   "priceBandLow": 57900,
+   "shares": 2073000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 849930,
+     "amount": 49210947000
+    },
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 829200,
+     "amount": 48010680000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 207300,
+     "amount": 12002670000
+    },
+    {
+     "name": "NH투자증권",
+     "role": "인수",
+     "shares": 186570,
+     "amount": 10802403000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 16.43,
@@ -44906,8 +45955,10 @@
    "registrationFiled": "2020-12-21",
    "demandForecastStart": "2021-02-08",
    "demandForecastEnd": "2021-02-09",
-   "subscriptionStart": "2021-02-15",
-   "subscriptionEnd": "2021-02-16",
+   "subscriptionStart": "2025-08-06",
+   "subscriptionEnd": "2025-08-07",
+   "payment": "2025-08-14",
+   "allotmentNotice": "2025-08-14",
    "listing": "2021-02-24"
   },
   "offer": {
@@ -44918,6 +45969,16 @@
    "amountKrw": 22750000000,
    "priceBandLow": 23000,
    "priceBandHigh": 31000,
+   "shares": 3290000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 3290000,
+     "amount": 17864700000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -45763,6 +46824,8 @@
   "dates": {
    "preReviewFiled": "2020-09-22",
    "reviewResult": "2020-12-23",
+   "payment": "2023-12-14",
+   "allotmentNotice": "2023-12-14",
    "listing": "2021-03-23",
    "registrationFiled": "2021-01-19",
    "demandForecastStart": "2021-03-08",
@@ -45776,6 +46839,16 @@
    ],
    "priceBandLow": 9000,
    "priceBandHigh": 12500,
+   "shares": 5436560,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 5436560,
+     "amount": 12313808400
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -46099,8 +47172,10 @@
    "registrationFiled": "2021-01-18",
    "demandForecastStart": "2021-03-09",
    "demandForecastEnd": "2021-03-10",
-   "subscriptionStart": "2021-03-15",
-   "subscriptionEnd": "2021-03-16",
+   "subscriptionStart": "2021-12-09",
+   "subscriptionEnd": "2021-12-10",
+   "payment": "2021-12-17",
+   "allotmentNotice": "2021-12-17",
    "listing": "2021-03-24"
   },
   "offer": {
@@ -46109,6 +47184,15 @@
    ],
    "finalPrice": 11000,
    "amountKrw": 15400000000,
+   "priceBandLow": 78100,
+   "shares": 1261262,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표"
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 29.55,
@@ -46153,14 +47237,14 @@
   "dates": {
    "preReviewFiled": "2020-09-28",
    "reviewResult": "2021-02-18",
-   "subscriptionStart": "2021-04-12",
-   "subscriptionEnd": "2021-04-13",
    "payment": "2021-04-15",
    "allotmentNotice": "2021-04-15",
    "listing": "2021-04-21",
    "registrationFiled": "2021-02-22",
    "demandForecastStart": "2021-04-06",
-   "demandForecastEnd": "2021-04-07"
+   "demandForecastEnd": "2021-04-07",
+   "subscriptionStart": "2021-04-12",
+   "subscriptionEnd": "2021-04-13"
   },
   "offer": {
    "underwriters": [
@@ -46431,6 +47515,8 @@
   "dates": {
    "preReviewFiled": "2020-10-14",
    "reviewResult": "2020-12-17",
+   "payment": "2025-12-29",
+   "allotmentNotice": "2025-12-29",
    "listing": "2021-02-25",
    "registrationFiled": "2021-01-13",
    "demandForecastStart": "2021-02-04",
@@ -46444,6 +47530,28 @@
    ],
    "priceBandLow": 11000,
    "priceBandHigh": 14000,
+   "shares": 18800000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "엘에스증권",
+     "role": "대표",
+     "shares": 7520000,
+     "amount": 13415680000
+    },
+    {
+     "name": "BNK투자증권",
+     "role": "인수",
+     "shares": 7520000,
+     "amount": 13415680000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 3760000,
+     "amount": 6707840000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 27.72
@@ -47461,14 +48569,14 @@
   "dates": {
    "preReviewFiled": "2020-11-23",
    "reviewResult": "2021-02-25",
-   "subscriptionStart": "2021-05-10",
-   "subscriptionEnd": "2021-05-11",
    "payment": "2021-05-18",
    "allotmentNotice": "2021-05-18",
    "listing": "2021-05-26",
    "registrationFiled": "2021-03-31",
    "demandForecastStart": "2021-05-11",
-   "demandForecastEnd": "2021-05-12"
+   "demandForecastEnd": "2021-05-12",
+   "subscriptionStart": "2021-05-13",
+   "subscriptionEnd": "2021-05-14"
   },
   "offer": {
    "underwriters": [
@@ -47551,7 +48659,9 @@
   "dates": {
    "preReviewFiled": "2020-11-26",
    "reviewResult": "2021-04-08",
+   "payment": "2026-08-13",
    "refund": "2021-05-28",
+   "allotmentNotice": "2026-08-13",
    "listing": "2021-06-03",
    "registrationFiled": "2021-04-16",
    "demandForecastStart": "2021-05-17",
@@ -47565,6 +48675,16 @@
    ],
    "priceBandLow": 2900,
    "priceBandHigh": 3300,
+   "shares": 8500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "유안타증권",
+     "role": "대표",
+     "shares": 8500000,
+     "amount": 73865000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -47685,14 +48805,14 @@
   "dates": {
    "preReviewFiled": "2020-11-27",
    "reviewResult": "2021-04-08",
-   "subscriptionStart": "2021-06-07",
-   "subscriptionEnd": "2021-06-08",
    "payment": "2021-06-10",
    "allotmentNotice": "2021-06-10",
    "listing": "2021-06-17",
    "registrationFiled": "2021-04-09",
    "demandForecastStart": "2021-05-31",
-   "demandForecastEnd": "2021-06-01"
+   "demandForecastEnd": "2021-06-01",
+   "subscriptionStart": "2021-06-07",
+   "subscriptionEnd": "2021-06-08"
   },
   "offer": {
    "underwriters": [
@@ -48161,8 +49281,10 @@
    "registrationFiled": "2021-06-18",
    "demandForecastStart": "2021-08-02",
    "demandForecastEnd": "2021-08-03",
-   "subscriptionStart": "2021-08-05",
-   "subscriptionEnd": "2021-08-06",
+   "subscriptionStart": "2025-12-08",
+   "subscriptionEnd": "2025-12-09",
+   "payment": "2025-12-16",
+   "allotmentNotice": "2025-12-16",
    "listing": "2021-08-17"
   },
   "offer": {
@@ -48173,6 +49295,16 @@
    "amountKrw": 12600000000,
    "priceBandLow": 31500,
    "priceBandHigh": 42000,
+   "shares": 6835444,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6835444,
+     "amount": 21463294160
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 27.52,
@@ -49057,10 +50189,12 @@
    "registrationFiled": "2021-06-11",
    "demandForecastStart": "2021-07-05",
    "demandForecastEnd": "2021-07-06",
-   "subscriptionStart": "2021-07-08",
-   "subscriptionEnd": "2021-07-09",
-   "listing": "2021-07-16",
-   "refund": "2021-07-13"
+   "subscriptionStart": "2023-07-25",
+   "subscriptionEnd": "2023-07-26",
+   "payment": "2023-07-28",
+   "refund": "2021-07-13",
+   "allotmentNotice": "2023-07-27",
+   "listing": "2021-07-16"
   },
   "offer": {
    "underwriters": [
@@ -49071,6 +50205,8 @@
    "amountKrw": 776381000000,
    "priceBandLow": 45000,
    "priceBandHigh": 52000,
+   "shares": 20000000,
+   "faceValue": 500,
    "allotment": {
     "employee": {
      "pct": [
@@ -49252,8 +50388,6 @@
    "preReviewFiled": "2021-02-04",
    "reviewResult": "2021-02-17",
    "registrationFiled": "2021-03-30",
-   "subscriptionStart": "2021-04-28",
-   "subscriptionEnd": "2021-04-29",
    "payment": "2021-05-03",
    "refund": "2021-05-03",
    "allotmentNotice": "2021-05-03",
@@ -49437,8 +50571,6 @@
   "dates": {
    "preReviewFiled": "2021-03-02",
    "reviewResult": "2021-04-22",
-   "subscriptionStart": "2021-06-02",
-   "subscriptionEnd": "2021-06-03",
    "payment": "2021-06-07",
    "allotmentNotice": "2021-06-07",
    "listing": "2021-06-11"
@@ -49524,6 +50656,8 @@
   "dates": {
    "preReviewFiled": "2021-03-09",
    "reviewResult": "2021-05-20",
+   "payment": "2024-11-14",
+   "allotmentNotice": "2024-11-13",
    "listing": "2021-07-27",
    "registrationFiled": "2021-05-27",
    "demandForecastStart": "2021-07-12",
@@ -49534,6 +50668,29 @@
   "offer": {
    "underwriters": [
     "하나증권주식회사"
+   ],
+   "priceBandLow": 2340,
+   "shares": 10700000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 6420000,
+     "amount": 15022800000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 2140000,
+     "amount": 5007600000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 2140000,
+     "amount": 5007600000
+    }
    ],
    "valuation": {
     "model": "PER",
@@ -50009,8 +51166,10 @@
    "registrationFiled": "2021-06-15",
    "demandForecastStart": "2021-07-07",
    "demandForecastEnd": "2021-07-08",
-   "subscriptionStart": "2021-07-13",
-   "subscriptionEnd": "2021-07-14",
+   "subscriptionStart": "2025-09-01",
+   "subscriptionEnd": "2025-09-02",
+   "payment": "2025-09-09",
+   "allotmentNotice": "2025-09-09",
    "listing": "2021-07-22"
   },
   "offer": {
@@ -50021,6 +51180,22 @@
    "amountKrw": 53333000000,
    "priceBandLow": 20000,
    "priceBandHigh": 25000,
+   "shares": 7000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표",
+     "shares": 4900000,
+     "amount": 17517500000
+    },
+    {
+     "name": "삼성증권",
+     "role": "인수",
+     "shares": 2100000,
+     "amount": 7507500000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -51507,15 +52682,15 @@
   "dates": {
    "preReviewFiled": "2021-04-26",
    "reviewResult": "2021-08-05",
-   "subscriptionStart": "2021-10-12",
-   "subscriptionEnd": "2021-10-13",
    "payment": "2021-10-15",
    "refund": "2021-10-15",
    "allotmentNotice": "2021-10-15",
    "listing": "2021-10-22",
    "registrationFiled": "2021-08-09",
    "demandForecastStart": "2021-10-05",
-   "demandForecastEnd": "2021-10-06"
+   "demandForecastEnd": "2021-10-06",
+   "subscriptionStart": "2021-10-12",
+   "subscriptionEnd": "2021-10-13"
   },
   "offer": {
    "underwriters": [
@@ -51811,7 +52986,9 @@
   "dates": {
    "preReviewFiled": "2021-04-28",
    "reviewResult": "2021-08-19",
+   "payment": "2024-11-05",
    "refund": "2021-11-04",
+   "allotmentNotice": "2024-11-04",
    "listing": "2021-11-10",
    "registrationFiled": "2021-09-03",
    "demandForecastStart": "2021-10-25",
@@ -51825,6 +53002,22 @@
    ],
    "priceBandLow": 8700,
    "priceBandHigh": 9700,
+   "shares": 11000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "상상인증권",
+     "role": "대표",
+     "shares": 7700000,
+     "amount": 16016000000
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 3300000,
+     "amount": 6864000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -51920,10 +53113,12 @@
    "registrationFiled": "2021-08-02",
    "demandForecastStart": "2021-08-24",
    "demandForecastEnd": "2021-08-25",
-   "subscriptionStart": "2021-08-30",
-   "subscriptionEnd": "2021-08-31",
-   "listing": "2021-09-08",
-   "refund": "2021-09-02"
+   "subscriptionStart": "2025-11-20",
+   "subscriptionEnd": "2025-11-21",
+   "payment": "2025-11-28",
+   "refund": "2021-09-02",
+   "allotmentNotice": "2025-11-27",
+   "listing": "2021-09-08"
   },
   "offer": {
    "underwriters": [
@@ -51934,6 +53129,34 @@
    "amountKrw": 38760000000,
    "priceBandLow": 14500,
    "priceBandHigh": 17000,
+   "shares": 20600000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 8240000,
+     "amount": 28180800000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 4120000,
+     "amount": 14090400000
+    },
+    {
+     "name": "엘에스증권",
+     "role": "인수",
+     "shares": 4120000,
+     "amount": 14090400000
+    },
+    {
+     "name": "유안타증권",
+     "role": "인수",
+     "shares": 4120000,
+     "amount": 14090400000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 28.6,
@@ -52527,14 +53750,14 @@
   "dates": {
    "preReviewFiled": "2021-05-06",
    "reviewResult": "2021-08-05",
-   "subscriptionStart": "2021-09-07",
-   "subscriptionEnd": "2021-09-08",
    "payment": "2021-09-10",
    "allotmentNotice": "2021-09-10",
    "listing": "2021-09-17",
    "registrationFiled": "2021-08-10",
    "demandForecastStart": "2021-09-02",
-   "demandForecastEnd": "2021-09-03"
+   "demandForecastEnd": "2021-09-03",
+   "subscriptionStart": "2021-09-07",
+   "subscriptionEnd": "2021-09-08"
   },
   "offer": {
    "underwriters": [
@@ -53687,15 +54910,15 @@
   "dates": {
    "preReviewFiled": "2021-06-03",
    "reviewResult": "2021-08-31",
-   "subscriptionStart": "2021-10-19",
-   "subscriptionEnd": "2021-10-20",
    "payment": "2021-10-22",
    "refund": "2021-10-22",
    "allotmentNotice": "2021-10-22",
    "listing": "2021-10-29",
    "registrationFiled": "2021-09-16",
    "demandForecastStart": "2021-10-14",
-   "demandForecastEnd": "2021-10-15"
+   "demandForecastEnd": "2021-10-15",
+   "subscriptionStart": "2021-10-19",
+   "subscriptionEnd": "2021-10-20"
   },
   "offer": {
    "underwriters": [
@@ -53796,14 +55019,14 @@
   "dates": {
    "preReviewFiled": "2021-06-04",
    "reviewResult": "2021-08-27",
-   "subscriptionStart": "2021-09-30",
-   "subscriptionEnd": "2021-10-01",
    "payment": "2021-10-06",
    "allotmentNotice": "2021-10-06",
    "listing": "2021-10-13",
    "registrationFiled": "2021-08-30",
    "demandForecastStart": "2021-09-27",
-   "demandForecastEnd": "2021-09-28"
+   "demandForecastEnd": "2021-09-28",
+   "subscriptionStart": "2021-09-30",
+   "subscriptionEnd": "2021-10-01"
   },
   "offer": {
    "underwriters": [
@@ -54449,8 +55672,10 @@
    "registrationFiled": "2021-11-30",
    "demandForecastStart": "2022-01-06",
    "demandForecastEnd": "2022-01-07",
-   "subscriptionStart": "2022-01-13",
-   "subscriptionEnd": "2022-01-14",
+   "subscriptionStart": "2025-03-06",
+   "subscriptionEnd": "2025-03-07",
+   "payment": "2025-03-11",
+   "allotmentNotice": "2025-03-10",
    "listing": "2022-01-24"
   },
   "offer": {
@@ -54461,6 +55686,8 @@
    "amountKrw": 9520000000,
    "priceBandLow": 7000,
    "priceBandHigh": 8000,
+   "shares": 4026171,
+   "faceValue": 500,
    "allotment": {
     "institution": {
      "pct": [
@@ -55123,10 +56350,12 @@
    "registrationFiled": "2021-12-20",
    "demandForecastStart": "2022-01-13",
    "demandForecastEnd": "2022-01-14",
-   "subscriptionStart": "2022-01-20",
-   "subscriptionEnd": "2022-01-21",
-   "listing": "2022-02-04",
-   "refund": "2022-01-25"
+   "subscriptionStart": "2025-07-22",
+   "subscriptionEnd": "2025-07-23",
+   "payment": "2025-07-31",
+   "refund": "2022-01-25",
+   "allotmentNotice": "2025-07-30",
+   "listing": "2022-02-04"
   },
   "offer": {
    "underwriters": [
@@ -55136,6 +56365,16 @@
    "amountKrw": 28942000000,
    "priceBandLow": 9000,
    "priceBandHigh": 12000,
+   "shares": 8800000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 8800000,
+     "amount": 25608000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 30.2,
@@ -55215,14 +56454,14 @@
   "dates": {
    "preReviewFiled": "2021-06-28",
    "reviewResult": "2021-10-07",
-   "subscriptionStart": "2021-11-11",
-   "subscriptionEnd": "2021-11-12",
    "payment": "2021-11-16",
    "allotmentNotice": "2021-11-16",
    "listing": "2021-11-23",
    "registrationFiled": "2021-10-15",
    "demandForecastStart": "2021-11-08",
-   "demandForecastEnd": "2021-11-09"
+   "demandForecastEnd": "2021-11-09",
+   "subscriptionStart": "2021-11-11",
+   "subscriptionEnd": "2021-11-12"
   },
   "offer": {
    "underwriters": [
@@ -56353,8 +57592,6 @@
   "dates": {
    "preReviewFiled": "2021-08-11",
    "reviewResult": "2021-10-07",
-   "subscriptionStart": "2021-11-09",
-   "subscriptionEnd": "2021-11-10",
    "payment": "2021-11-12",
    "refund": "2021-11-12",
    "allotmentNotice": "2021-11-12",
@@ -56565,14 +57802,14 @@
   "dates": {
    "preReviewFiled": "2021-08-18",
    "reviewResult": "2021-10-28",
-   "subscriptionStart": "2021-12-06",
-   "subscriptionEnd": "2021-12-07",
    "payment": "2021-12-09",
    "allotmentNotice": "2021-12-09",
    "listing": "2021-12-16",
    "registrationFiled": "2021-11-05",
    "demandForecastStart": "2021-11-29",
-   "demandForecastEnd": "2021-11-30"
+   "demandForecastEnd": "2021-11-30",
+   "subscriptionStart": "2021-12-06",
+   "subscriptionEnd": "2021-12-07"
   },
   "offer": {
    "underwriters": [
@@ -56809,10 +58046,12 @@
    "registrationFiled": "2022-01-19",
    "demandForecastStart": "2022-02-15",
    "demandForecastEnd": "2022-02-16",
-   "subscriptionStart": "2022-02-21",
-   "subscriptionEnd": "2022-02-22",
-   "listing": "2022-03-03",
-   "refund": "2022-02-24"
+   "subscriptionStart": "2025-12-04",
+   "subscriptionEnd": "2025-12-05",
+   "payment": "2025-12-12",
+   "refund": "2022-02-24",
+   "allotmentNotice": "2025-12-12",
+   "listing": "2022-03-03"
   },
   "offer": {
    "underwriters": [
@@ -56823,6 +58062,16 @@
    "amountKrw": 15000000000,
    "priceBandLow": 13000,
    "priceBandHigh": 17000,
+   "shares": 14344263,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 14344263,
+     "amount": 25647542244
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -56986,10 +58235,12 @@
    "registrationFiled": "2022-05-13",
    "demandForecastStart": "2022-06-08",
    "demandForecastEnd": "2022-06-09",
-   "subscriptionStart": "2022-06-14",
-   "subscriptionEnd": "2022-06-15",
-   "listing": "2022-06-24",
-   "refund": "2022-06-17"
+   "subscriptionStart": "2023-09-04",
+   "subscriptionEnd": "2023-09-05",
+   "payment": "2023-09-12",
+   "refund": "2022-06-17",
+   "allotmentNotice": "2023-09-12",
+   "listing": "2022-06-24"
   },
   "offer": {
    "underwriters": [
@@ -57000,6 +58251,16 @@
    "amountKrw": 52000000000,
    "priceBandLow": 40000,
    "priceBandHigh": 46000,
+   "shares": 1287600,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 1287600,
+     "amount": 53564160000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -57120,14 +58381,14 @@
   "dates": {
    "preReviewFiled": "2021-08-31",
    "reviewResult": "2022-01-20",
-   "subscriptionStart": "2022-03-14",
-   "subscriptionEnd": "2022-03-15",
    "payment": "2022-03-17",
    "allotmentNotice": "2022-03-17",
    "listing": "2022-03-23",
    "registrationFiled": "2022-02-10",
    "demandForecastStart": "2022-03-07",
-   "demandForecastEnd": "2022-03-08"
+   "demandForecastEnd": "2022-03-08",
+   "subscriptionStart": "2022-03-14",
+   "subscriptionEnd": "2022-03-15"
   },
   "offer": {
    "underwriters": [
@@ -57912,10 +59173,12 @@
    "registrationFiled": "2021-11-10",
    "demandForecastStart": "2021-11-25",
    "demandForecastEnd": "2021-11-26",
-   "subscriptionStart": "2021-12-02",
-   "subscriptionEnd": "2021-12-03",
-   "listing": "2021-12-10",
-   "refund": "2021-12-06"
+   "subscriptionStart": "2026-09-16",
+   "subscriptionEnd": "2026-09-17",
+   "payment": "2026-09-28",
+   "refund": "2021-12-06",
+   "allotmentNotice": "2026-09-28",
+   "listing": "2021-12-10"
   },
   "offer": {
    "underwriters": [
@@ -57925,6 +59188,22 @@
    "amountKrw": 70000000000,
    "priceBandLow": 100000,
    "priceBandHigh": 120000,
+   "shares": 777000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 388500,
+     "amount": 12024075000
+    },
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 388500,
+     "amount": 12024075000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -58216,14 +59495,14 @@
   "dates": {
    "preReviewFiled": "2021-09-16",
    "reviewResult": "2021-10-28",
-   "subscriptionStart": "2021-12-15",
-   "subscriptionEnd": "2021-12-16",
    "payment": "2021-12-23",
    "allotmentNotice": "2021-12-23",
    "listing": "2021-12-30",
    "registrationFiled": "2021-11-17",
    "demandForecastStart": "2021-12-15",
-   "demandForecastEnd": "2021-12-16"
+   "demandForecastEnd": "2021-12-16",
+   "subscriptionStart": "2021-12-20",
+   "subscriptionEnd": "2021-12-21"
   },
   "offer": {
    "underwriters": [
@@ -60128,10 +61407,12 @@
    "registrationFiled": "2022-05-23",
    "demandForecastStart": "2022-06-16",
    "demandForecastEnd": "2022-06-17",
-   "subscriptionStart": "2022-06-21",
-   "subscriptionEnd": "2022-06-22",
-   "listing": "2022-07-01",
-   "refund": "2022-06-24"
+   "subscriptionStart": "2025-12-03",
+   "subscriptionEnd": "2025-12-04",
+   "payment": "2025-12-11",
+   "refund": "2022-06-24",
+   "allotmentNotice": "2025-12-11",
+   "listing": "2022-07-01"
   },
   "offer": {
    "underwriters": [
@@ -60141,6 +61422,22 @@
    "amountKrw": 33800000000,
    "priceBandLow": 9900,
    "priceBandHigh": 11600,
+   "shares": 12700000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "엘에스증권",
+     "role": "대표",
+     "shares": 7620000,
+     "amount": 13662660000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 5080000,
+     "amount": 9108440000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -60218,14 +61515,14 @@
   "dates": {
    "preReviewFiled": "2021-11-12",
    "reviewResult": "2022-01-18",
-   "subscriptionStart": "2022-03-15",
-   "subscriptionEnd": "2022-03-16",
    "payment": "2022-03-18",
    "allotmentNotice": "2022-03-18",
    "listing": "2022-03-24",
    "registrationFiled": "2022-02-11",
    "demandForecastStart": "2022-03-10",
-   "demandForecastEnd": "2022-03-11"
+   "demandForecastEnd": "2022-03-11",
+   "subscriptionStart": "2022-03-15",
+   "subscriptionEnd": "2022-03-16"
   },
   "offer": {
    "underwriters": [
@@ -60535,14 +61832,14 @@
   "dates": {
    "preReviewFiled": "2021-11-15",
    "reviewResult": "2022-04-07",
-   "subscriptionStart": "2022-06-09",
-   "subscriptionEnd": "2022-06-10",
    "payment": "2022-06-13",
    "allotmentNotice": "2022-06-13",
    "listing": "2022-06-20",
    "registrationFiled": "2022-04-20",
    "demandForecastStart": "2022-06-02",
-   "demandForecastEnd": "2022-06-03"
+   "demandForecastEnd": "2022-06-03",
+   "subscriptionStart": "2022-06-09",
+   "subscriptionEnd": "2022-06-10"
   },
   "offer": {
    "underwriters": [
@@ -60895,10 +62192,12 @@
    "registrationFiled": "2022-06-15",
    "demandForecastStart": "2022-07-07",
    "demandForecastEnd": "2022-07-08",
-   "subscriptionStart": "2022-07-12",
-   "subscriptionEnd": "2022-07-13",
-   "listing": "2022-07-21",
-   "refund": "2022-07-15"
+   "subscriptionStart": "2026-04-22",
+   "subscriptionEnd": "2026-04-23",
+   "payment": "2026-04-30",
+   "refund": "2022-07-15",
+   "allotmentNotice": "2026-04-30",
+   "listing": "2022-07-21"
   },
   "offer": {
    "underwriters": [
@@ -60908,6 +62207,16 @@
    "amountKrw": 36474000000,
    "priceBandLow": 44000,
    "priceBandHigh": 49000,
+   "shares": 7906816,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 7906816,
+     "amount": 211507328000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -61058,8 +62367,10 @@
    "registrationFiled": "2022-05-19",
    "demandForecastStart": "2022-06-21",
    "demandForecastEnd": "2022-06-22",
-   "subscriptionStart": "2022-06-27",
-   "subscriptionEnd": "2022-06-28",
+   "subscriptionStart": "2025-10-16",
+   "subscriptionEnd": "2025-10-17",
+   "payment": "2025-10-24",
+   "allotmentNotice": "2025-10-24",
    "listing": "2022-07-07"
   },
   "offer": {
@@ -61070,6 +62381,16 @@
    "amountKrw": 30000000000,
    "priceBandLow": 21000,
    "priceBandHigh": 25000,
+   "shares": 1000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 1000000,
+     "amount": 29050000000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 27.94,
@@ -61128,10 +62449,12 @@
    "registrationFiled": "2022-03-22",
    "demandForecastStart": "2022-04-14",
    "demandForecastEnd": "2022-04-15",
-   "subscriptionStart": "2022-04-19",
-   "subscriptionEnd": "2022-04-20",
-   "listing": "2022-04-28",
-   "refund": "2022-04-22"
+   "subscriptionStart": "2025-12-10",
+   "subscriptionEnd": "2025-12-11",
+   "payment": "2025-12-18",
+   "refund": "2022-04-22",
+   "allotmentNotice": "2025-12-18",
+   "listing": "2022-04-28"
   },
   "offer": {
    "underwriters": [
@@ -61141,6 +62464,16 @@
    "amountKrw": 30174000000,
    "priceBandLow": 11000,
    "priceBandHigh": 14000,
+   "shares": 3100000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 3100000,
+     "amount": 24025000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -61309,14 +62642,14 @@
   "dates": {
    "preReviewFiled": "2021-12-15",
    "reviewResult": "2022-04-14",
-   "subscriptionStart": "2022-06-14",
-   "subscriptionEnd": "2022-06-15",
    "payment": "2022-06-17",
    "allotmentNotice": "2022-06-17",
    "listing": "2022-06-23",
    "registrationFiled": "2022-04-22",
    "demandForecastStart": "2022-06-09",
-   "demandForecastEnd": "2022-06-10"
+   "demandForecastEnd": "2022-06-10",
+   "subscriptionStart": "2022-06-14",
+   "subscriptionEnd": "2022-06-15"
   },
   "offer": {
    "underwriters": [
@@ -61530,15 +62863,15 @@
   "dates": {
    "preReviewFiled": "2021-12-17",
    "reviewResult": "2022-05-12",
-   "subscriptionStart": "2022-07-04",
-   "subscriptionEnd": "2022-07-05",
    "payment": "2022-07-07",
    "refund": "2022-07-07",
    "allotmentNotice": "2022-07-07",
    "listing": "2022-07-14",
    "registrationFiled": "2022-06-02",
    "demandForecastStart": "2022-06-27",
-   "demandForecastEnd": "2022-06-28"
+   "demandForecastEnd": "2022-06-28",
+   "subscriptionStart": "2022-07-04",
+   "subscriptionEnd": "2022-07-05"
   },
   "offer": {
    "underwriters": [
@@ -62330,10 +63663,12 @@
    "registrationFiled": "2022-08-12",
    "demandForecastStart": "2022-09-29",
    "demandForecastEnd": "2022-09-30",
-   "subscriptionStart": "2022-10-06",
-   "subscriptionEnd": "2022-10-07",
-   "listing": "2022-10-19",
-   "refund": "2022-10-12"
+   "subscriptionStart": "2025-11-03",
+   "subscriptionEnd": "2025-11-04",
+   "payment": "2025-11-11",
+   "refund": "2022-10-12",
+   "allotmentNotice": "2025-11-10",
+   "listing": "2022-10-19"
   },
   "offer": {
    "underwriters": [
@@ -62343,6 +63678,28 @@
    "amountKrw": 13735000000,
    "priceBandLow": 8200,
    "priceBandHigh": 10200,
+   "shares": 16100000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 8050000,
+     "amount": 15021300000
+    },
+    {
+     "name": "SK증권",
+     "role": "공동",
+     "shares": 4830000,
+     "amount": 9012780000
+    },
+    {
+     "name": "한양증권",
+     "role": "공동",
+     "shares": 3220000,
+     "amount": 6008520000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -62627,8 +63984,10 @@
    "registrationFiled": "2022-06-21",
    "demandForecastStart": "2022-07-13",
    "demandForecastEnd": "2022-07-14",
-   "subscriptionStart": "2022-07-19",
-   "subscriptionEnd": "2022-07-20",
+   "subscriptionStart": "2026-02-02",
+   "subscriptionEnd": "2026-02-03",
+   "payment": "2026-02-10",
+   "allotmentNotice": "2026-02-09",
    "listing": "2022-07-29"
   },
   "offer": {
@@ -62639,6 +63998,16 @@
    "amountKrw": 40120000000,
    "priceBandLow": 34000,
    "priceBandHigh": 44000,
+   "shares": 8000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 8000000,
+     "amount": 9008000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -62800,8 +64169,10 @@
    "registrationFiled": "2022-05-16",
    "demandForecastStart": "2022-06-09",
    "demandForecastEnd": "2022-06-10",
-   "subscriptionStart": "2022-06-14",
-   "subscriptionEnd": "2022-06-15",
+   "subscriptionStart": "2025-12-15",
+   "subscriptionEnd": "2025-12-16",
+   "payment": "2025-12-23",
+   "allotmentNotice": "2025-12-23",
    "listing": "2022-06-24"
   },
   "offer": {
@@ -62812,6 +64183,16 @@
    "amountKrw": 25600000000,
    "priceBandLow": 12000,
    "priceBandHigh": 14000,
+   "shares": 4300000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표",
+     "shares": 4300000,
+     "amount": 6600500000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -63675,10 +65056,12 @@
    "registrationFiled": "2022-08-31",
    "demandForecastStart": "2022-10-20",
    "demandForecastEnd": "2022-10-21",
-   "subscriptionStart": "2022-10-26",
-   "subscriptionEnd": "2022-10-27",
-   "listing": "2022-11-04",
-   "refund": "2022-10-31"
+   "subscriptionStart": "2026-07-27",
+   "subscriptionEnd": "2026-07-28",
+   "payment": "2026-08-04",
+   "refund": "2022-10-31",
+   "allotmentNotice": "2026-08-04",
+   "listing": "2022-11-04"
   },
   "offer": {
    "underwriters": [
@@ -63688,6 +65071,28 @@
    "amountKrw": 25350000000,
    "priceBandLow": 14000,
    "priceBandHigh": 16900,
+   "shares": 3196465,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 2237527,
+     "amount": 88606069200
+    },
+    {
+     "name": "NH투자증권",
+     "role": "인수",
+     "shares": 479469,
+     "amount": 18986972400
+    },
+    {
+     "name": "삼성증권",
+     "role": "인수",
+     "shares": 479469,
+     "amount": 18986972400
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -64775,15 +66180,15 @@
   "dates": {
    "preReviewFiled": "2022-04-19",
    "reviewResult": "2022-07-21",
-   "subscriptionStart": "2022-09-27",
-   "subscriptionEnd": "2022-09-28",
    "payment": "2022-09-30",
    "refund": "2022-09-30",
    "allotmentNotice": "2022-09-30",
    "listing": "2022-10-07",
    "registrationFiled": "2022-08-17",
    "demandForecastStart": "2022-09-22",
-   "demandForecastEnd": "2022-09-23"
+   "demandForecastEnd": "2022-09-23",
+   "subscriptionStart": "2022-09-27",
+   "subscriptionEnd": "2022-09-28"
   },
   "offer": {
    "underwriters": [
@@ -64972,10 +66377,12 @@
    "registrationFiled": "2023-01-30",
    "demandForecastStart": "2023-02-21",
    "demandForecastEnd": "2023-02-22",
-   "subscriptionStart": "2023-02-27",
-   "subscriptionEnd": "2023-02-28",
-   "listing": "2023-03-30",
-   "refund": "2023-03-24"
+   "subscriptionStart": "2025-03-19",
+   "subscriptionEnd": "2025-03-20",
+   "payment": "2025-03-27",
+   "refund": "2023-03-24",
+   "allotmentNotice": "2025-03-27",
+   "listing": "2023-03-30"
   },
   "offer": {
    "underwriters": [
@@ -64987,6 +66394,16 @@
    "amountKrw": 26000000000,
    "priceBandLow": 16000,
    "priceBandHigh": 21000,
+   "shares": 11644800,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 11644800,
+     "amount": 79999776000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -65367,8 +66784,6 @@
   "dates": {
    "preReviewFiled": "2022-04-22",
    "reviewResult": "2022-06-23",
-   "subscriptionStart": "2022-08-16",
-   "subscriptionEnd": "2022-08-17",
    "payment": "2022-08-19",
    "allotmentNotice": "2022-08-19",
    "listing": "2022-08-26"
@@ -68437,15 +69852,15 @@
   "dates": {
    "preReviewFiled": "2022-06-15",
    "reviewResult": "2022-10-27",
-   "subscriptionStart": "2023-01-25",
-   "subscriptionEnd": "2023-01-26",
    "payment": "2023-01-30",
    "refund": "2023-01-30",
    "allotmentNotice": "2023-01-30",
    "listing": "2023-02-03",
    "registrationFiled": "2022-12-22",
    "demandForecastStart": "2023-01-17",
-   "demandForecastEnd": "2023-01-18"
+   "demandForecastEnd": "2023-01-18",
+   "subscriptionStart": "2023-01-25",
+   "subscriptionEnd": "2023-01-26"
   },
   "offer": {
    "underwriters": [
@@ -69360,15 +70775,15 @@
   "dates": {
    "preReviewFiled": "2022-07-07",
    "reviewResult": "2023-02-02",
-   "subscriptionStart": "2023-05-09",
-   "subscriptionEnd": "2023-05-10",
    "payment": "2023-05-12",
    "refund": "2023-05-12",
    "allotmentNotice": "2023-05-12",
    "listing": "2023-05-19",
    "registrationFiled": "2023-03-28",
    "demandForecastStart": "2023-05-03",
-   "demandForecastEnd": "2023-05-04"
+   "demandForecastEnd": "2023-05-04",
+   "subscriptionStart": "2023-05-09",
+   "subscriptionEnd": "2023-05-10"
   },
   "offer": {
    "underwriters": [
@@ -70503,10 +71918,12 @@
    "registrationFiled": "2022-11-18",
    "demandForecastStart": "2023-01-04",
    "demandForecastEnd": "2023-01-05",
-   "subscriptionStart": "2023-01-10",
-   "subscriptionEnd": "2023-01-11",
-   "listing": "2023-01-19",
-   "refund": "2023-01-13"
+   "subscriptionStart": "2024-06-20",
+   "subscriptionEnd": "2024-06-21",
+   "payment": "2024-06-28",
+   "refund": "2023-01-13",
+   "allotmentNotice": "2024-06-28",
+   "listing": "2023-01-19"
   },
   "offer": {
    "underwriters": [
@@ -70517,6 +71934,16 @@
    "amountKrw": 20150000000,
    "priceBandLow": 2700,
    "priceBandHigh": 3100,
+   "shares": 13000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 13000000,
+     "amount": 21840000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -73440,15 +74867,15 @@
   "dates": {
    "preReviewFiled": "2022-10-06",
    "reviewResult": "2023-03-30",
-   "subscriptionStart": "2023-06-07",
-   "subscriptionEnd": "2023-06-08",
    "payment": "2023-06-12",
    "refund": "2023-06-08",
    "allotmentNotice": "2023-06-12",
    "listing": "2023-06-16",
    "registrationFiled": "2023-04-04",
    "demandForecastStart": "2023-05-31",
-   "demandForecastEnd": "2023-06-01"
+   "demandForecastEnd": "2023-06-01",
+   "subscriptionStart": "2023-06-07",
+   "subscriptionEnd": "2023-06-08"
   },
   "offer": {
    "underwriters": [
@@ -74385,8 +75812,10 @@
    "registrationFiled": "2022-12-29",
    "demandForecastStart": "2023-01-26",
    "demandForecastEnd": "2023-01-27",
-   "subscriptionStart": "2023-01-31",
-   "subscriptionEnd": "2023-02-01",
+   "subscriptionStart": "2023-06-19",
+   "subscriptionEnd": "2023-06-20",
+   "payment": "2023-06-22",
+   "allotmentNotice": "2023-06-22",
    "listing": "2023-02-09"
   },
   "offer": {
@@ -74395,6 +75824,9 @@
    ],
    "finalPrice": 5000,
    "amountKrw": 10000000000,
+   "priceBandLow": 13460,
+   "shares": 1500000,
+   "faceValue": 100,
    "valuation": {
     "model": "PER",
     "multiple": 23.2,
@@ -75152,8 +76584,10 @@
    "registrationFiled": "2023-06-07",
    "demandForecastStart": "2023-07-03",
    "demandForecastEnd": "2023-07-04",
-   "subscriptionStart": "2023-07-10",
-   "subscriptionEnd": "2023-07-11",
+   "subscriptionStart": "2026-08-13",
+   "subscriptionEnd": "2026-08-14",
+   "payment": "2026-08-24",
+   "allotmentNotice": "2026-08-24",
    "listing": "2023-07-19"
   },
   "offer": {
@@ -75164,6 +76598,22 @@
    "amountKrw": 17550000000,
    "priceBandLow": 2900,
    "priceBandHigh": 3600,
+   "shares": 18957345,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "상상인증권",
+     "role": "대표",
+     "shares": 14218009,
+     "amount": 29999998990
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 4739336,
+     "amount": 9999998960
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -75505,15 +76955,15 @@
   "dates": {
    "preReviewFiled": "2022-11-30",
    "reviewResult": "2023-04-13",
-   "subscriptionStart": "2023-06-20",
-   "subscriptionEnd": "2023-06-21",
    "payment": "2023-06-23",
    "refund": "2023-06-23",
    "allotmentNotice": "2023-06-23",
    "listing": "2023-06-29",
    "registrationFiled": "2023-05-12",
    "demandForecastStart": "2023-06-14",
-   "demandForecastEnd": "2023-06-15"
+   "demandForecastEnd": "2023-06-15",
+   "subscriptionStart": "2023-06-20",
+   "subscriptionEnd": "2023-06-21"
   },
   "offer": {
    "underwriters": [
@@ -76408,8 +77858,9 @@
    "registrationFiled": "2023-06-07",
    "demandForecastStart": "2023-07-18",
    "demandForecastEnd": "2023-07-19",
-   "subscriptionStart": "2023-07-24",
-   "subscriptionEnd": "2023-07-25",
+   "subscriptionStart": "2025-12-18",
+   "subscriptionEnd": "2025-12-19",
+   "payment": "2025-12-23",
    "listing": "2023-08-03"
   },
   "offer": {
@@ -76420,6 +77871,8 @@
    "amountKrw": 22500000000,
    "priceBandLow": 18000,
    "priceBandHigh": 20000,
+   "shares": 1800000,
+   "faceValue": 500,
    "allotment": {
     "institution": {
      "pct": [
@@ -78652,10 +80105,12 @@
    "registrationFiled": "2023-09-27",
    "demandForecastStart": "2023-10-23",
    "demandForecastEnd": "2023-10-27",
-   "subscriptionStart": "2023-11-01",
-   "subscriptionEnd": "2023-11-02",
-   "listing": "2023-11-13",
-   "refund": "2023-11-06"
+   "subscriptionStart": "2025-09-03",
+   "subscriptionEnd": "2025-09-04",
+   "payment": "2025-09-11",
+   "refund": "2023-11-06",
+   "allotmentNotice": "2025-09-11",
+   "listing": "2023-11-13"
   },
   "offer": {
    "underwriters": [
@@ -78665,6 +80120,16 @@
    "amountKrw": 12600000000,
    "priceBandLow": 1200,
    "priceBandHigh": 1500,
+   "shares": 15000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 15000000,
+     "amount": 50175000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -79244,14 +80709,14 @@
   "dates": {
    "preReviewFiled": "2023-04-11",
    "reviewResult": "2023-07-27",
-   "subscriptionStart": "2023-09-14",
-   "subscriptionEnd": "2023-09-15",
    "payment": "2023-09-19",
    "allotmentNotice": "2023-09-15",
    "listing": "2023-09-25",
    "registrationFiled": "2023-07-28",
    "demandForecastStart": "2023-09-06",
-   "demandForecastEnd": "2023-09-12"
+   "demandForecastEnd": "2023-09-12",
+   "subscriptionStart": "2023-09-14",
+   "subscriptionEnd": "2023-09-15"
   },
   "offer": {
    "underwriters": [
@@ -79439,15 +80904,15 @@
   "dates": {
    "preReviewFiled": "2023-04-12",
    "reviewResult": "2023-07-20",
-   "subscriptionStart": "2023-10-23",
-   "subscriptionEnd": "2023-10-24",
    "payment": "2023-10-26",
    "refund": "2023-10-26",
    "allotmentNotice": "2023-10-26",
    "listing": "2023-11-02",
    "registrationFiled": "2023-09-06",
    "demandForecastStart": "2023-10-18",
-   "demandForecastEnd": "2023-10-19"
+   "demandForecastEnd": "2023-10-19",
+   "subscriptionStart": "2023-10-23",
+   "subscriptionEnd": "2023-10-24"
   },
   "offer": {
    "underwriters": [
@@ -81128,8 +82593,10 @@
    "registrationFiled": "2023-09-06",
    "demandForecastStart": "2023-10-06",
    "demandForecastEnd": "2023-10-13",
-   "subscriptionStart": "2023-10-18",
-   "subscriptionEnd": "2023-10-19",
+   "subscriptionStart": "2024-07-15",
+   "subscriptionEnd": "2024-07-16",
+   "payment": "2024-07-23",
+   "allotmentNotice": "2024-07-23",
    "listing": "2023-10-27"
   },
   "offer": {
@@ -81138,6 +82605,17 @@
    ],
    "finalPrice": 17000,
    "amountKrw": 30600000000,
+   "priceBandLow": 23000,
+   "shares": 2588452,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 2588452,
+     "amount": 59534396000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 26.11,
@@ -82259,7 +83737,9 @@
   "dates": {
    "preReviewFiled": "2023-05-12",
    "reviewResult": "2023-12-21",
+   "payment": "2025-12-23",
    "refund": "2024-02-16",
+   "allotmentNotice": "2025-12-23",
    "listing": "2024-02-23",
    "registrationFiled": "2024-01-10",
    "demandForecastStart": "2024-01-29",
@@ -82273,6 +83753,22 @@
    ],
    "priceBandLow": 14500,
    "priceBandHigh": 18500,
+   "shares": 7000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "엘에스증권",
+     "role": "대표",
+     "shares": 4200000,
+     "amount": 7442400000
+    },
+    {
+     "name": "한양증권",
+     "role": "인수",
+     "shares": 2800000,
+     "amount": 4961600000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "basis": "추정치",
@@ -83191,14 +84687,14 @@
   "dates": {
    "preReviewFiled": "2023-06-01",
    "reviewResult": "2023-08-14",
-   "subscriptionStart": "2023-09-18",
-   "subscriptionEnd": "2023-09-19",
    "payment": "2023-09-21",
    "allotmentNotice": "2023-09-21",
    "listing": "2023-09-27",
    "registrationFiled": "2023-08-21",
    "demandForecastStart": "2023-09-07",
-   "demandForecastEnd": "2023-09-13"
+   "demandForecastEnd": "2023-09-13",
+   "subscriptionStart": "2023-09-18",
+   "subscriptionEnd": "2023-09-19"
   },
   "offer": {
    "underwriters": [
@@ -83970,10 +85466,12 @@
    "registrationFiled": "2023-10-06",
    "demandForecastStart": "2023-11-09",
    "demandForecastEnd": "2023-11-15",
-   "subscriptionStart": "2023-11-21",
-   "subscriptionEnd": "2023-11-22",
-   "listing": "2023-12-01",
-   "refund": "2023-11-24"
+   "subscriptionStart": "2026-04-22",
+   "subscriptionEnd": "2026-04-23",
+   "payment": "2026-04-30",
+   "refund": "2023-11-24",
+   "allotmentNotice": "2026-04-29",
+   "listing": "2023-12-01"
   },
   "offer": {
    "underwriters": [
@@ -83983,6 +85481,16 @@
    "amountKrw": 11700000000,
    "priceBandLow": 23000,
    "priceBandHigh": 30000,
+   "shares": 4000000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 4000000,
+     "amount": 13960000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -85592,15 +87100,15 @@
   "dates": {
    "preReviewFiled": "2023-08-10",
    "reviewResult": "2024-03-14",
-   "subscriptionStart": "2024-06-10",
-   "subscriptionEnd": "2024-06-11",
    "payment": "2024-06-13",
    "refund": "2024-06-13",
    "allotmentNotice": "2024-06-13",
    "listing": "2024-06-19",
    "registrationFiled": "2024-04-05",
    "demandForecastStart": "2024-05-27",
-   "demandForecastEnd": "2024-05-31"
+   "demandForecastEnd": "2024-05-31",
+   "subscriptionStart": "2024-06-10",
+   "subscriptionEnd": "2024-06-11"
   },
   "offer": {
    "underwriters": [
@@ -87046,6 +88554,18 @@
    ],
    "finalPrice": 2000,
    "amountKrw": 9000000000,
+   "priceBandLow": 2000,
+   "shares": 4500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 4500000,
+     "amount": 9000000000,
+     "fee": 300000000
+    }
+   ],
    "allotment": {
     "institution": {
      "pct": [
@@ -89192,8 +90712,10 @@
    "registrationFiled": "2024-05-13",
    "demandForecastStart": "2024-06-24",
    "demandForecastEnd": "2024-06-28",
-   "subscriptionStart": "2024-07-03",
-   "subscriptionEnd": "2024-07-04",
+   "subscriptionStart": "2025-11-12",
+   "subscriptionEnd": "2025-11-13",
+   "payment": "2025-11-20",
+   "allotmentNotice": "2025-11-20",
    "listing": "2024-07-15"
   },
   "offer": {
@@ -89204,6 +90726,16 @@
    "amountKrw": 16180000000,
    "priceBandLow": 6200,
    "priceBandHigh": 7700,
+   "shares": 6355932,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6355932,
+     "amount": 14999999520
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -89889,14 +91421,14 @@
   "dates": {
    "preReviewFiled": "2023-11-14",
    "reviewResult": "2024-05-16",
-   "subscriptionStart": "2024-07-22",
-   "subscriptionEnd": "2024-07-23",
    "payment": "2024-07-25",
    "allotmentNotice": "2024-07-25",
    "listing": "2024-07-31",
    "registrationFiled": "2024-06-05",
    "demandForecastStart": "2024-07-11",
-   "demandForecastEnd": "2024-07-17"
+   "demandForecastEnd": "2024-07-17",
+   "subscriptionStart": "2024-07-22",
+   "subscriptionEnd": "2024-07-23"
   },
   "offer": {
    "underwriters": [
@@ -90308,7 +91840,7 @@
   },
   "results": {
    "institutionalCompetition": 1159.89,
-   "lockupRatio": 5.1690551044419155e-05,
+   "lockupRatio": 0.000051690551044419155,
    "bids": {
     "above": 2397,
     "top": 0,
@@ -90763,8 +92295,10 @@
    "registrationFiled": "2024-05-03",
    "demandForecastStart": "2024-06-11",
    "demandForecastEnd": "2024-06-17",
-   "subscriptionStart": "2024-06-20",
-   "subscriptionEnd": "2024-06-21",
+   "subscriptionStart": "2026-06-04",
+   "subscriptionEnd": "2026-06-05",
+   "payment": "2026-06-12",
+   "allotmentNotice": "2026-06-12",
    "listing": "2024-07-02"
   },
   "offer": {
@@ -90775,6 +92309,22 @@
    "amountKrw": 57589000000,
    "priceBandLow": 36400,
    "priceBandHigh": 43300,
+   "shares": 7000000,
+   "faceValue": 1000,
+   "syndicate": [
+    {
+     "name": "키움증권",
+     "role": "대표",
+     "shares": 3500000,
+     "amount": 40390000000
+    },
+    {
+     "name": "한양증권",
+     "role": "공동",
+     "shares": 3500000,
+     "amount": 40390000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -91287,15 +92837,15 @@
   "dates": {
    "preReviewFiled": "2023-12-15",
    "reviewResult": "2024-06-07",
-   "subscriptionStart": "2024-10-24",
-   "subscriptionEnd": "2024-10-25",
    "payment": "2024-10-29",
    "refund": "2024-10-29",
    "allotmentNotice": "2024-10-29",
    "listing": "2024-11-05",
    "registrationFiled": "2024-07-05",
    "demandForecastStart": "2024-10-14",
-   "demandForecastEnd": "2024-10-18"
+   "demandForecastEnd": "2024-10-18",
+   "subscriptionStart": "2024-10-24",
+   "subscriptionEnd": "2024-10-25"
   },
   "offer": {
    "underwriters": [
@@ -93830,15 +95380,15 @@
   "dates": {
    "preReviewFiled": "2024-04-01",
    "reviewResult": "2024-07-25",
-   "subscriptionStart": "2024-10-15",
-   "subscriptionEnd": "2024-10-16",
    "payment": "2024-10-18",
    "refund": "2024-10-18",
    "allotmentNotice": "2024-10-18",
    "listing": "2024-10-24",
    "registrationFiled": "2024-08-23",
    "demandForecastStart": "2024-09-30",
-   "demandForecastEnd": "2024-10-08"
+   "demandForecastEnd": "2024-10-08",
+   "subscriptionStart": "2024-10-15",
+   "subscriptionEnd": "2024-10-16"
   },
   "offer": {
    "underwriters": [
@@ -95191,8 +96741,10 @@
    "registrationFiled": "2024-08-26",
    "demandForecastStart": "2024-10-07",
    "demandForecastEnd": "2024-10-14",
-   "subscriptionStart": "2024-10-16",
-   "subscriptionEnd": "2024-10-17",
+   "subscriptionStart": "2026-08-13",
+   "subscriptionEnd": "2026-08-14",
+   "payment": "2026-08-24",
+   "allotmentNotice": "2026-08-24",
    "listing": "2024-10-28"
   },
   "offer": {
@@ -95203,6 +96755,28 @@
    "amountKrw": 39000000000,
    "priceBandLow": 9400,
    "priceBandHigh": 10900,
+   "shares": 5494500,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 4395600,
+     "amount": 159999840000
+    },
+    {
+     "name": "NH투자증권",
+     "role": "인수",
+     "shares": 549450,
+     "amount": 19999980000
+    },
+    {
+     "name": "삼성증권",
+     "role": "인수",
+     "shares": 549450,
+     "amount": 19999980000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -95557,14 +97131,14 @@
   "dates": {
    "preReviewFiled": "2024-04-22",
    "reviewResult": "2024-08-14",
-   "subscriptionStart": "2024-09-19",
-   "subscriptionEnd": "2024-09-20",
    "payment": "2024-09-24",
    "allotmentNotice": "2024-09-24",
    "listing": "2024-09-30",
    "registrationFiled": "2024-08-19",
    "demandForecastStart": "2024-09-05",
-   "demandForecastEnd": "2024-09-11"
+   "demandForecastEnd": "2024-09-11",
+   "subscriptionStart": "2024-09-19",
+   "subscriptionEnd": "2024-09-20"
   },
   "offer": {
    "underwriters": [
@@ -97481,7 +99055,7 @@
   },
   "results": {
    "institutionalCompetition": 343.66,
-   "lockupRatio": 9.263946217803927e-05,
+   "lockupRatio": 0.00009263946217803927,
    "bids": {
     "above": 6,
     "top": 0,
@@ -98553,15 +100127,15 @@
   "dates": {
    "preReviewFiled": "2024-05-30",
    "reviewResult": "2024-09-27",
-   "subscriptionStart": "2024-12-04",
-   "subscriptionEnd": "2024-12-05",
    "payment": "2024-12-09",
    "refund": "2024-12-09",
    "allotmentNotice": "2024-12-09",
    "listing": "2024-12-16",
    "registrationFiled": "2024-10-18",
    "demandForecastStart": "2024-11-25",
-   "demandForecastEnd": "2024-11-29"
+   "demandForecastEnd": "2024-11-29",
+   "subscriptionStart": "2024-12-04",
+   "subscriptionEnd": "2024-12-05"
   },
   "offer": {
    "underwriters": [
@@ -98887,7 +100461,7 @@
   },
   "results": {
    "institutionalCompetition": 129.1,
-   "lockupRatio": 8.151487238846727e-06,
+   "lockupRatio": 0.000008151487238846727,
    "bids": {
     "above": 1,
     "top": 8,
@@ -99530,14 +101104,14 @@
   "dates": {
    "preReviewFiled": "2024-06-26",
    "reviewResult": "2024-11-13",
-   "subscriptionStart": "2025-02-13",
-   "subscriptionEnd": "2025-02-14",
    "payment": "2025-02-18",
    "allotmentNotice": "2025-02-18",
-   "listing": "2025-02-24",
+   "listing": "2025-02-03",
    "registrationFiled": "2024-12-13",
    "demandForecastStart": "2025-01-08",
-   "demandForecastEnd": "2025-01-14"
+   "demandForecastEnd": "2025-01-14",
+   "subscriptionStart": "2025-01-17",
+   "subscriptionEnd": "2025-01-20"
   },
   "offer": {
    "underwriters": [
@@ -103568,8 +105142,10 @@
    "registrationFiled": "2025-03-14",
    "demandForecastStart": "2025-04-22",
    "demandForecastEnd": "2025-04-28",
-   "subscriptionStart": "2025-05-07",
-   "subscriptionEnd": "2025-05-08",
+   "subscriptionStart": "2026-05-13",
+   "subscriptionEnd": "2026-05-14",
+   "payment": "2026-05-21",
+   "allotmentNotice": "2026-05-21",
    "listing": "2025-05-19"
   },
   "offer": {
@@ -103580,6 +105156,16 @@
    "amountKrw": 32906000000,
    "priceBandLow": 3000,
    "priceBandHigh": 3600,
+   "shares": 16830200,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 16830200,
+     "amount": 119999326000
+    }
+   ],
    "valuation": {
     "model": "PER",
     "basis": "추정치",
@@ -111545,7 +113131,7 @@
   },
   "results": {
    "institutionalCompetition": 1181.37,
-   "lockupRatio": 3.787202366023327e-05,
+   "lockupRatio": 0.00003787202366023327,
    "bids": {
     "above": 0,
     "top": 0,
@@ -111801,7 +113387,7 @@
   },
   "results": {
    "institutionalCompetition": 915.92,
-   "lockupRatio": 7.414525754704584e-05,
+   "lockupRatio": 0.00007414525754704584,
    "bids": {
     "above": 0,
     "top": 0,
@@ -116549,7 +118135,7 @@
   },
   "results": {
    "institutionalCompetition": 948.16,
-   "lockupRatio": 3.8607432467674585e-05,
+   "lockupRatio": 0.000038607432467674585,
    "bids": {
     "above": 0,
     "top": 0,
@@ -118361,7 +119947,7 @@
   },
   "results": {
    "institutionalCompetition": 1228.71,
-   "lockupRatio": 4.272240128604681e-05,
+   "lockupRatio": 0.00004272240128604681,
    "bids": {
     "above": 0,
     "top": 0,
@@ -120522,7 +122108,7 @@
   },
   "results": {
    "institutionalCompetition": 1087.58,
-   "lockupRatio": 3.0649048776122184e-05,
+   "lockupRatio": 0.000030649048776122184,
    "bids": {
     "above": 0,
     "top": 0,
@@ -121408,7 +122994,7 @@
   },
   "results": {
    "institutionalCompetition": 240.46,
-   "lockupRatio": 1.9803089720040672e-05,
+   "lockupRatio": 0.000019803089720040672,
    "bids": {
     "above": 2,
     "top": 183,
@@ -122323,7 +123909,7 @@
   },
   "results": {
    "institutionalCompetition": 213.31,
-   "lockupRatio": 2.644265457053729e-05,
+   "lockupRatio": 0.00002644265457053729,
    "bids": {
     "above": 7,
     "top": 442,
@@ -123790,7 +125376,7 @@
   },
   "results": {
    "institutionalCompetition": 1160.7,
-   "lockupRatio": 4.730060194746038e-05,
+   "lockupRatio": 0.00004730060194746038,
    "bids": {
     "above": 0,
     "top": 0,
@@ -124608,7 +126194,7 @@
   },
   "results": {
    "institutionalCompetition": 1270.51,
-   "lockupRatio": 7.496058572402631e-07,
+   "lockupRatio": 7.496058572402631e-7,
    "bids": {
     "above": 0,
     "top": 0,
@@ -126420,7 +128006,7 @@
   },
   "results": {
    "institutionalCompetition": 65.52,
-   "lockupRatio": 2.5022019377051804e-05,
+   "lockupRatio": 0.000025022019377051804,
    "bids": {
     "above": 3,
     "top": 31,
@@ -129840,10 +131426,12 @@
    "registrationFiled": "2016-01-19",
    "demandForecastStart": "2016-02-15",
    "demandForecastEnd": "2016-02-16",
-   "subscriptionStart": "2016-02-18",
-   "subscriptionEnd": "2016-02-19",
-   "listing": "2016-02-29",
-   "refund": "2016-02-23"
+   "subscriptionStart": "2026-11-25",
+   "subscriptionEnd": "2026-11-26",
+   "payment": "2026-12-03",
+   "refund": "2016-02-23",
+   "allotmentNotice": "2026-12-03",
+   "listing": "2016-02-29"
   },
   "offer": {
    "underwriters": [
@@ -129853,6 +131441,22 @@
    "amountKrw": 32508000000,
    "priceBandLow": 18000,
    "priceBandHigh": 21000,
+   "shares": 7100000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "유안타증권",
+     "role": "대표",
+     "shares": 3550000,
+     "amount": 52895000000
+    },
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 3550000,
+     "amount": 52895000000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -130449,10 +132053,12 @@
    "registrationFiled": "2016-04-28",
    "demandForecastStart": "2016-06-13",
    "demandForecastEnd": "2016-06-14",
-   "subscriptionStart": "2016-06-17",
-   "subscriptionEnd": "2016-06-20",
-   "listing": "2016-06-30",
-   "refund": "2016-06-22"
+   "subscriptionStart": "2019-07-10",
+   "subscriptionEnd": "2019-07-11",
+   "payment": "2019-07-18",
+   "refund": "2016-06-22",
+   "allotmentNotice": "2019-07-18",
+   "listing": "2016-06-30"
   },
   "offer": {
    "underwriters": [
@@ -130460,8 +132066,14 @@
    ],
    "finalPrice": 3200,
    "amountKrw": 96000000000,
-   "priceBandLow": 2100,
-   "priceBandHigh": 3200,
+   "priceBandLow": 994,
+   "shares": 51000000,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표"
+    }
+   ],
    "valuation": {
     "model": "PER",
     "multiple": 18.38
@@ -130561,7 +132173,6 @@
    "finalPrice": 3600,
    "amountKrw": 72000000000,
    "priceBandLow": 3400,
-   "priceBandHigh": 5300,
    "shares": 20000000,
    "syndicate": [
     {
@@ -130901,10 +132512,12 @@
    "registrationFiled": "2016-08-26",
    "demandForecastStart": "2016-09-28",
    "demandForecastEnd": "2016-09-29",
-   "subscriptionStart": "2016-10-06",
-   "subscriptionEnd": "2016-10-07",
-   "listing": "2016-10-18",
-   "refund": "2016-10-11"
+   "subscriptionStart": "2023-07-05",
+   "subscriptionEnd": "2023-07-06",
+   "payment": "2023-07-13",
+   "refund": "2016-10-11",
+   "allotmentNotice": "2023-07-13",
+   "listing": "2016-10-18"
   },
   "offer": {
    "underwriters": [
@@ -130912,6 +132525,17 @@
    ],
    "finalPrice": 19000,
    "amountKrw": 27550000000,
+   "priceBandLow": 58300,
+   "shares": 1546000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 1546000,
+     "amount": 90131800000
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -130991,7 +132615,6 @@
    "finalPrice": 5000,
    "amountKrw": 86875000000,
    "priceBandLow": 4000,
-   "priceBandHigh": 6000,
    "shares": 16875000,
    "syndicate": [
     {
@@ -131192,10 +132815,11 @@
    "registrationFiled": "2016-10-25",
    "demandForecastStart": "2016-11-17",
    "demandForecastEnd": "2016-11-18",
-   "subscriptionStart": "2016-11-22",
-   "subscriptionEnd": "2016-11-23",
-   "listing": "2016-12-02",
-   "refund": "2016-11-25"
+   "subscriptionStart": "2023-05-02",
+   "subscriptionEnd": "2023-05-03",
+   "payment": "2023-05-11",
+   "refund": "2016-11-25",
+   "allotmentNotice": "2023-05-11"
   },
   "offer": {
    "underwriters": [
@@ -131203,6 +132827,17 @@
    ],
    "finalPrice": 2000,
    "amountKrw": 8000000000,
+   "priceBandLow": 1850,
+   "shares": 6500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 6500000,
+     "amount": 12025000000
+    }
+   ],
    "depositRate": {
     "institution": 0,
     "retail": 50
@@ -131249,17 +132884,29 @@
    "registrationFiled": "2016-11-23",
    "demandForecastStart": "2016-12-14",
    "demandForecastEnd": "2016-12-15",
-   "subscriptionStart": "2016-12-19",
-   "subscriptionEnd": "2016-12-20",
-   "listing": "2016-12-28",
-   "refund": "2016-12-22"
+   "subscriptionStart": "2022-03-07",
+   "subscriptionEnd": "2022-03-08",
+   "payment": "2022-03-17",
+   "refund": "2016-12-22",
+   "allotmentNotice": "2022-03-16"
   },
   "offer": {
    "underwriters": [
     "엔에이치투자증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 13000000000
+   "amountKrw": 13000000000,
+   "priceBandLow": 15650,
+   "shares": 13000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 13000000,
+     "amount": 203450000000
+    }
+   ]
   },
   "results": {
    "institutionalCompetition": 1.94,
@@ -132138,16 +133785,26 @@
    "registrationFiled": "2018-04-26",
    "demandForecastStart": "2018-05-23",
    "demandForecastEnd": "2018-05-24",
-   "subscriptionStart": "2018-05-29",
-   "subscriptionEnd": "2018-05-30",
-   "listing": "2018-06-08"
+   "subscriptionStart": "2022-09-05",
+   "subscriptionEnd": "2022-09-06",
+   "payment": "2022-09-16",
+   "allotmentNotice": "2022-09-16"
   },
   "offer": {
    "underwriters": [
     "하나증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 9000000000
+   "amountKrw": 9000000000,
+   "priceBandLow": 6220,
+   "shares": 5600000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "한양증권",
+     "role": "대표"
+    }
+   ]
   },
   "results": {
    "retailCompetition": 0.36616666666666664
@@ -132557,17 +134214,29 @@
    "registrationFiled": "2018-11-08",
    "demandForecastStart": "2018-12-03",
    "demandForecastEnd": "2018-12-04",
-   "subscriptionStart": "2018-12-10",
-   "subscriptionEnd": "2018-12-11",
-   "listing": "2018-12-19",
-   "refund": "2018-12-13"
+   "subscriptionStart": "2021-06-10",
+   "subscriptionEnd": "2021-06-11",
+   "payment": "2021-06-18",
+   "refund": "2018-12-13",
+   "allotmentNotice": "2021-06-18"
   },
   "offer": {
    "underwriters": [
     "대신증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 9000000000
+   "amountKrw": 9000000000,
+   "priceBandLow": 5810,
+   "shares": 9500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 9500000,
+     "amount": 55195000000
+    }
+   ]
   },
   "results": {
    "institutionalCompetition": 11.52,
@@ -132987,7 +134656,6 @@
    "finalPrice": 4500,
    "amountKrw": 18000000000,
    "priceBandLow": 3600,
-   "priceBandHigh": 4000,
    "shares": 4000000,
    "faceValue": 500,
    "syndicate": [
@@ -133176,17 +134844,29 @@
    "registrationFiled": "2019-05-13",
    "demandForecastStart": "2019-06-04",
    "demandForecastEnd": "2019-06-05",
-   "subscriptionStart": "2019-06-10",
-   "subscriptionEnd": "2019-06-11",
-   "listing": "2019-06-19",
-   "refund": "2019-06-13"
+   "subscriptionStart": "2021-12-06",
+   "subscriptionEnd": "2021-12-07",
+   "payment": "2021-12-14",
+   "refund": "2019-06-13",
+   "allotmentNotice": "2021-12-14"
   },
   "offer": {
    "underwriters": [
     "신한투자증권 주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 8000000000
+   "amountKrw": 8000000000,
+   "priceBandLow": 1505,
+   "shares": 10000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 10000000,
+     "amount": 15050000000
+    }
+   ]
   },
   "results": {
    "institutionalCompetition": 520.93
@@ -133222,16 +134902,28 @@
    "registrationFiled": "2019-05-16",
    "demandForecastStart": "2019-06-10",
    "demandForecastEnd": "2019-06-11",
-   "subscriptionStart": "2019-06-13",
-   "subscriptionEnd": "2019-06-14",
-   "listing": "2019-06-24"
+   "subscriptionStart": "2025-02-17",
+   "subscriptionEnd": "2025-02-18",
+   "payment": "2025-02-25",
+   "allotmentNotice": "2025-02-25"
   },
   "offer": {
    "underwriters": [
     "신영증권(주)"
    ],
    "finalPrice": 2000,
-   "amountKrw": 6800000000
+   "amountKrw": 6800000000,
+   "priceBandLow": 18590,
+   "shares": 4550000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "아이엠증권",
+     "role": "대표",
+     "shares": 4550000,
+     "amount": 84584500000
+    }
+   ]
   },
   "results": {},
   "prices": {},
@@ -133321,16 +135013,34 @@
    "registrationFiled": "2019-08-06",
    "demandForecastStart": "2019-08-29",
    "demandForecastEnd": "2019-08-30",
-   "subscriptionStart": "2019-09-05",
-   "subscriptionEnd": "2019-09-06",
-   "listing": "2019-09-18"
+   "subscriptionStart": "2026-11-09",
+   "subscriptionEnd": "2026-11-10",
+   "payment": "2026-11-17",
+   "allotmentNotice": "2026-11-16"
   },
   "offer": {
    "underwriters": [
     "하나증권주식회사"
    ],
    "finalPrice": 2000,
-   "amountKrw": 6000000000
+   "amountKrw": 6000000000,
+   "priceBandLow": 5030,
+   "shares": 3800000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "SK증권",
+     "role": "대표",
+     "shares": 2280000,
+     "amount": 11468400000
+    },
+    {
+     "name": "상상인증권",
+     "role": "인수",
+     "shares": 1520000,
+     "amount": 7645600000
+    }
+   ]
   },
   "results": {
    "retailCompetition": 254.809
@@ -133971,7 +135681,6 @@
    }
   },
   "results": {
-   "institutionalCompetition": 54.68,
    "retailCompetition": 8.996475
   },
   "prices": {},
@@ -133995,6 +135704,28 @@
    ],
    "priceBandLow": 18000,
    "priceBandHigh": 23000,
+   "shares": 12300000,
+   "faceValue": 500,
+   "syndicate": [
+    {
+     "name": "BNK투자증권",
+     "role": "대표",
+     "shares": 4108200,
+     "amount": 6642959400
+    },
+    {
+     "name": "SK증권",
+     "role": "인수",
+     "shares": 4095900,
+     "amount": 6623070300
+    },
+    {
+     "name": "상상인증권",
+     "role": "인수",
+     "shares": 4095900,
+     "amount": 6623070300
+    }
+   ],
    "allotment": {
     "employee": {
      "pct": [
@@ -135515,7 +137246,7 @@
   },
   "results": {
    "institutionalCompetition": 1232.51,
-   "lockupRatio": 7.804408238858783e-05,
+   "lockupRatio": 0.00007804408238858783,
    "bids": {
     "above": 0,
     "top": 0,
