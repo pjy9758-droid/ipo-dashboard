@@ -225,3 +225,19 @@ describe('상장 당일 장중 가격', () => {
     expect(screen.getByText('첫날 종가')).toBeTruthy();
   });
 });
+
+describe('수요예측 막대', () => {
+  const bids = { above: 11, top: 1878, within: 2, bottom: 21, below: 7 };
+  it('shows how the institutions bid, with counts and shares, right under the key figures', () => {
+    render(<CompanyDetail record={{ ...full, results: { ...full.results, bids } }} today="2026-12-24" />);
+    const box = screen.getByTestId('bid-mix');
+    expect(screen.getByTestId('keyfacts').nextElementSibling).toBe(box);
+    expect([...box.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
+    expect([...box.querySelectorAll('dl > div')].map(e => e.textContent)).toEqual(['상단 초과1%11건', '상단98%1,878건', '밴드 내<1%2건', '하단1%21건', '하단 미만<1%7건']);
+    expect(box.textContent).toContain('기관 1,919곳');
+  });
+  it('is left out without bids, for a fixed price, and for a SPAC', () => {
+    const none = (x: Partial<typeof full>) => { render(<CompanyDetail record={{ ...full, results: { ...full.results, bids }, ...x }} today="2026-12-24" />); expect(screen.queryByTestId('bid-mix')).toBeNull(); cleanup(); };
+    none({ results: full.results }); none({ listingType: 'spac' }); none({ offer: { ...full.offer, priceBandHigh: undefined } });
+  });
+});

@@ -929,3 +929,11 @@ describe('상장 당일 가격이 아직 없을 때', () => {
     expect(screen.getAllByTestId('return').some(c => c.textContent!.includes('장 마감 후 반영'))).toBe(true);
   });
 });
+
+describe('홈 아래쪽 순서', () => {
+  it('the market thermometer comes before the quarterly final-price and first-day figures', () => {
+    const L = (id: string) => rec({ id, name: id, listingType: 'general', dates: { listing: '2026-11-02' }, offer: { finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000 }, prices: { firstDayClose: 12000 }, results: { institutionalCompetition: 900, lockupRatio: 0.1 } });
+    render(<Dashboard records={['a', 'b', 'c', 'd', 'e', 'f'].map(L)} meta={okMeta} today={TODAY} />);
+    expect(screen.getByTestId('allot').compareDocumentPosition(screen.getByTestId('home-pricing')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});

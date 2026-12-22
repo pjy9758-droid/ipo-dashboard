@@ -29,7 +29,7 @@ export function StackBar({ parts, scale = 1, caption = true, percent = false, br
 }
 
 /** 비율 한 줄 표시: 1% 미만은 <1% */
-function share(x: number) { const r = Math.round(x * 100); return r < 1 ? '<1%' : `${r}%`; }
+export function share(x: number) { const r = Math.round(x * 100); return r < 1 ? '<1%' : `${r}%`; }
 
 /** 막대 색 설명 */
 export function StackLegend({ items }: { items: { label: string; tone: Tone }[] }) {

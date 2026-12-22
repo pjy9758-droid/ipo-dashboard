@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { offeredShares } from '@/lib/clean';
 import { HomePricing } from './HomePricing';
 import { HomeExtras } from './HomeExtras';
+import { BID_PARTS, bidsOf } from './BidMix';
 import { StackBar } from './StackBar';
 import { FitLine } from './FitLine';
 import { MarketTag } from './MarketTag';
@@ -136,8 +137,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={s.main}>
           <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
-          <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           <HomeExtras records={records} today={today} />
+          <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           <HomeWatch rows={live} today={today} />
           <Trend rows={live} today={today} />
           <Facts rows={live} filter={filter} today={today} />
@@ -265,12 +266,11 @@ const TABS: { key: string; label: string; hint?: string; stages: Stage[]; period
   { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
 
-const BID_PARTS = [['above', '상단 초과', 'up2'], ['top', '상단', 'up1'], ['within', '밴드 내', 'mid'], ['bottom', '하단', 'down1'], ['below', '하단 미만', 'down2']] as const;
 /** 기관 신청가격 분포 (참여 건수): 통계 화면과 같은 누적 막대 + 건수 설명 */
 function BidCell({ r }: { r: IpoRecord }) {
-  const b = r.results.bids, n = b ? b.above + b.top + b.within + b.bottom + b.below : 0;
-  // 스팩처럼 밴드 없이 가격이 정해진 공모는 분포가 뜻이 없다
-  if (!b || !n || r.offer.priceBandHigh == null || r.listingType === 'spac') return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
+  const x = bidsOf(r);
+  if (!x) return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
+  const { b, n } = x;
   return (
     <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수), 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
       <StackBar percent breakAt="하단" parts={BID_PARTS.map(([k, label, tone]) => ({ label, value: b[k], tone }))} />

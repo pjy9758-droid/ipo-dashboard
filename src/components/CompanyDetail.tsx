@@ -1,5 +1,6 @@
 import { offeredShares } from '@/lib/clean';
 import { Fragment } from 'react';
+import { BidMix } from './BidMix';
 import { MetaLine } from './MetaLine';
 import Link from 'next/link';
 import { indexReturn, INDEX_LABEL, type IndexData } from '@/lib/benchmark';
@@ -91,6 +92,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
           <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>
         </dl>
+        <BidMix r={r} />
 
         {brief && <AiBriefBox b={brief} />}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
