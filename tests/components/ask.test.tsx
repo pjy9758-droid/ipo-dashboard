@@ -36,14 +36,14 @@ describe('AI에게 묻기', () => {
   it('says it is AI, uses public data only and is not investment advice', () => {
     stubFetch({});
     render(<AskBoard filings={837} years={[2016, 2026]} />);
-    expect(screen.getByTestId('ask-note').textContent).toContain('미리 수집한 2016~2026년 증권신고서 837건의 데이터를 확인해서 답변을 작성합니다');
-    expect(screen.getByTestId('ask-note').textContent).toMatch(/AI/);
-    expect(screen.getByTestId('ask-note').textContent).toContain('투자 권유 아님');
-    expect(screen.getByTestId('ask-note').textContent).toContain('하루 3번까지');
-    const lim = screen.getByTestId('ask-limits').textContent!;
-    expect(lim).toContain('사이트 전체 하루 30번');
-    expect(lim).toContain('자정');
-    expect(lim).toContain('다음 달 1일');
+    const note = screen.getByTestId('ask-note').textContent!;
+    expect(note).toContain('미리 수집한 2016~2026년 증권신고서 837건의 데이터를 확인해서 답변을 작성합니다');
+    expect(note).toMatch(/AI/); expect(note).toContain('투자 권유 아님'); expect(note).toContain('하루 3번까지');
+  });
+  it('has no separate paragraph about the limits (the note already says three a day)', () => {
+    render(<AskBoard filings={837} years={[2016, 2026]} />);
+    expect(screen.queryByTestId('ask-limits')).toBeNull();
+    expect(screen.getByTestId('ask-note').textContent).toContain('하루 3번');
   });
   it('the top menu has an AI에게 묻기 link', () => {
     render(<SiteNav current="ask" />);
