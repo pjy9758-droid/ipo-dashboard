@@ -14,7 +14,7 @@ jobs:
         with: { path: repo, sparse-checkout: .github }
       - name: How estimate tables are written in the 54 filings (추정 손익 표 표현 찾기)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-est.py repo/.github/est54.json || true
+        run: python3 repo/.github/probe-est.py repo/.github/val20.json || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
