@@ -33,21 +33,19 @@ const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merge
 /** 처음 켜 둘 유형: 사이트 전체가 같다 (전체) */
 const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
 const START = '2016-01-01';
-/** 기본 기간: 올해 1월 1일부터 */
+/** 홈은 올해 것만 보여 준다 (기간 고르기 없음, 지난 해는 상장기업 리스트에서) */
 const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
 
 // ---------- 필터 ↔ URL ----------
 function readFilter(today: string): Filter {
   const q = new URLSearchParams(window.location.search);
   const list = <T extends string>(k: string, all: T[], def: T[] = all) => { const v = q.get(k); return v === null ? def : (v.split(',').filter(x => (all as string[]).includes(x)) as T[]); };
-  return { markets: list('markets', MARKETS), types: list('types', TYPES, DEFAULT_TYPES), from: q.get('from') ?? yearStart(today), to: q.get('to') ?? today };
+  return { markets: list('markets', MARKETS), types: list('types', TYPES, DEFAULT_TYPES), from: yearStart(today), to: today };
 }
 function writeFilter(f: Filter, today: string) {
   const q = new URLSearchParams();
   if (f.markets.length !== MARKETS.length) q.set('markets', f.markets.join(','));
   if (f.types.length !== DEFAULT_TYPES.length || !DEFAULT_TYPES.every(t => f.types.includes(t))) q.set('types', f.types.join(','));
-  if (f.from !== yearStart(today)) q.set('from', f.from);
-  if (f.to !== today) q.set('to', f.to);
   const qs = q.toString();
   window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
 }
@@ -69,7 +67,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     const roll = () => {
       const now = toKstDate(new Date().toISOString());
       if (now <= today) return;
-      setFilter(f => (f.to === today ? { ...f, to: now } : f));
+      setFilter(f => ({ ...f, from: yearStart(now), to: now }));
       setToday(now);
     };
     const KST = 9 * 3600e3, DAY = 86400e3;
@@ -114,7 +112,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     <>
       <SiteNav current="home" />
       <div className={s.wrap}>
-        <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><FilterBar part="top" filter={filter} onChange={update} today={today} /></div>
+        <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><FilterBar filter={filter} onChange={update} /></div>
         <section className={s.hero}>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
@@ -138,7 +136,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar part="period" filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
@@ -203,22 +201,9 @@ function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, numbe
   );
 }
 
-/** 2016.01부터 이번 달까지, 최근 달이 위로 */
-function monthOptions(today: string) {
-  const out: React.ReactNode[] = [];
-  let y = Number(today.slice(0, 4)), m = Number(today.slice(5, 7));
-  while (y > 2016 || (y === 2016 && m >= 1)) {
-    const mm = String(m).padStart(2, '0');
-    out.push(<option key={`${y}-${mm}`} value={`${y}-${mm}`}>{`${y}.${mm}`}</option>);
-    if (--m === 0) { m = 12; y--; }
-  }
-  return out;
-}
-
-const ym = (d: string) => d.slice(0, 7).replace('-', '.');
-/** 드롭다운: 시장·유형은 화면 맨 위(모든 숫자가 따른다), 기간은 목록 탭 줄 오른쪽(목록만 따른다). 기본값에서 바꾼 칸은 빨갛게, 한 번에 하나만 열린다 */
-function FilterBar({ part, filter, onChange, today }: { part: 'top' | 'period'; filter: Filter; onChange: (f: Filter) => void; today: string }) {
-  const [open, setOpen] = useState<'' | 'market' | 'type' | 'period'>('');
+/** 드롭다운: 시장·유형, 화면 맨 위 (모든 숫자가 따른다). 기본값에서 바꾼 칸은 빨갛게, 한 번에 하나만 열린다 */
+function FilterBar({ filter, onChange }: { filter: Filter; onChange: (f: Filter) => void }) {
+  const [open, setOpen] = useState<'' | 'market' | 'type'>('');
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -233,32 +218,18 @@ function FilterBar({ part, filter, onChange, today }: { part: 'top' | 'period'; 
   const mkText = filter.markets.length === MARKETS.length ? '전체' : filter.markets.length === 0 ? '없음' : names(filter.markets.map(m => MARKET_LABEL[m]));
   const offTypes = TYPES.filter(t => !filter.types.includes(t));
   const tyText = offTypes.length === 0 ? '전체' : filter.types.length === 0 ? '없음' : filter.types.length <= 2 ? names(filter.types.map(t => TYPE_LABEL[t])) : `${names(offTypes.map(t => TYPE_LABEL[t]))} 제외`;
-  const defFrom = yearStart(today);
-  const drop = (key: 'market' | 'type' | 'period', label: string, text: string, changed: boolean, body: ReactNode) => (
+  const drop = (key: 'market' | 'type', label: string, text: string, changed: boolean, body: ReactNode) => (
     <div className={s.dd}>
       <button type="button" aria-expanded={open === key} data-changed={changed ? '' : undefined} onClick={() => setOpen(open === key ? '' : key)}><em>{label}</em>{text}</button>
-      {open === key && (key === 'period'
-        ? <div className={s.ddMenu} role="group" aria-label={label}>{body}</div>
-        : <div className={s.ddMenu} role="group" aria-label={label} data-list="">{body}<p className={s.ddFoot}>여러 개 고를 수 있습니다</p></div>)}
+      {open === key && <div className={s.ddMenu} role="group" aria-label={label} data-list="">{body}<p className={s.ddFoot}>여러 개 고를 수 있습니다</p></div>}
     </div>
   );
-  if (part === 'top') return (
+  return (
     <div className={`${s.drops} ${s.dropsTop}`} ref={box} data-testid="filter-top">
       {drop('market', '시장', mkText, filter.markets.length !== MARKETS.length,
         MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) }))))}
       {drop('type', '유형', tyText, filter.types.length !== DEFAULT_TYPES.length || DEFAULT_TYPES.some(t => !filter.types.includes(t)),
         TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) }))))}
-    </div>
-  );
-  return (
-    <div className={s.drops} ref={box} data-testid="filter-drops">
-      {drop('period', '기간', `${ym(filter.from)} ~ ${ym(filter.to)}`, filter.from !== defFrom || filter.to.slice(0, 7) !== today.slice(0, 7), <>
-        <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
-          onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
-        <span className={s.tilde}>~</span>
-        <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
-          onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
-      </>)}
     </div>
   );
 }
@@ -319,8 +290,8 @@ function ReturnCell({ r, today }: { r: IpoRecord; today?: string }) {
   );
 }
 
-function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
-  { filterBar?: ReactNode; rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
+function CompanyList({ note, rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
+  { note?: string; rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
@@ -360,7 +331,7 @@ function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, 
           </button>
         ))}
       </div>
-      {filterBar}
+      {note && <span className={s.yearNote}>{note}</span>}
       </div>
       <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}

@@ -28,8 +28,6 @@
 .chip { font: inherit; font-size: 14px; font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
 .chip.off { color: var(--g400); text-decoration: line-through; background: var(--g50); }
 .sep { width: 1px; height: 18px; background: var(--g200); margin: 0 8px; }
-.month { font: inherit; font-size: 14px; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; }
-.tilde { color: var(--g500); }
 
 .main { display: block; padding: 32px 0 96px; }
 .bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; margin-top: 56px; align-items: start; }
@@ -348,8 +346,6 @@
 
 .chip:hover { color: var(--accent); }
 .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.month { background: none; border-radius: 0; border-bottom: 1.5px solid var(--g300); padding: 4px 2px; cursor: pointer; font-weight: 600; }
-.month:hover { border-bottom-color: var(--g900); }
 
 /* 지금 수요예측·청약 중인 회사: 회색 알약 대신 밑줄 글자 */
 .heroNow a { background: none; border-radius: 0; padding: 2px 0; border-bottom: 2px solid var(--accent); }
@@ -445,3 +441,6 @@
   .heroTop { position: sticky; top: var(--stick); z-index: 4; height: 52px; box-sizing: border-box; margin-top: 24px; padding: 0; background: #fff; }
   .listhead { top: calc(var(--stick) + 52px); }
 }
+/* 목록 탭 줄 오른쪽: 올해 것만 보여 준다는 표시 */
+.yearNote { font-size: 14px; color: var(--g500); white-space: nowrap; padding-bottom: 12px; }
+@media (max-width: 640px) { .tabRow { flex-direction: column-reverse; align-items: stretch; gap: 0; } .yearNote { font-size: 13px; text-align: right; padding-bottom: 8px; } }

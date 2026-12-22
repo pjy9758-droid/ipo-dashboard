@@ -278,8 +278,6 @@ describe('Dashboard', () => {
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),
       rec({ id: 'e', name: '작년상장', dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-03-01', listing: '2025-05-01' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
-    expect(screen.getByLabelText('시작 월')).toHaveProperty('value', '2026-01');
     expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
     expect(within(screen.getByTestId('company-list')).queryByText('작년상장')).toBeNull();   // 관리 카드(최근 상장 10곳)는 기간과 상관없음
@@ -647,18 +645,18 @@ describe('목록 머리글 정렬', () => {
   });
 });
 
-describe('기간 선택은 한국식 연·월', () => {
-  it('uses selects whose options read 2026.01, never an English month', () => {
-    render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
-    const from = screen.getByLabelText('시작 월') as HTMLSelectElement;
-    expect(from.tagName).toBe('SELECT');
-    const texts = [...from.options].map(o => o.textContent);
-    expect(texts).toContain('2026.01');
-    expect(texts).toContain('2016.01');
-    expect(texts.join(' ')).not.toMatch(/[A-Za-z]/);
-    fireEvent.change(from, { target: { value: '2025-03' } });
-    expect(from.value).toBe('2025-03');
+describe('목록은 올해 것만', () => {
+  it('has no period picker; the tab row says which year it shows', () => {
+    const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    expect(screen.queryByRole('button', { name: /^기간/ })).toBeNull();
+    expect(container.querySelector('[role="tablist"]')!.parentElement!.textContent).toContain('2026년 기준');
+  });
+  it('ignores an old link that carried a period, so the 상장 tab always equals 올해 상장', () => {
+    window.history.replaceState(null, '', '/?from=2025-01-01&to=2025-12-31');
+    const l = (id: string, d: string) => rec({ id, name: id, dates: { listing: d } });
+    render(<Dashboard records={[l('올해사', '2026-06-10'), l('작년사', '2025-06-10')]} meta={okMeta} today={TODAY} />);
+    expect(screen.getByRole('tab', { name: /^상장/ }).querySelector('small')!.textContent).toBe('1');
+    expect(screen.getByTestId('stage-listed').querySelector('b')!.textContent).toBe('1곳');
   });
 });
 
@@ -889,13 +887,11 @@ describe('이번 주 일정: 시장 옆 트랙', () => {
 });
 
 describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
-  it('시장·유형 sit at the top, above the numbers they filter; 기간 stays on the tab row', () => {
-    const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+  it('시장·유형 sit at the top, above the numbers they filter', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const top = screen.getByTestId('filter-top');
     expect(within(top).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형전체']);
     expect(top.compareDocumentPosition(screen.getByRole('heading', { level: 1 })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    const row = container.querySelector('[role="tablist"]')!.parentElement!;
-    expect(within(within(row).getByTestId('filter-drops')).getAllByRole('button').map(b => b.textContent)).toEqual(['기간2026.01 ~ 2026.12']);
   });
   it('the top numbers and the 상장 tab move together when a type is turned off', () => {
     const l = (id: string, listingType: 'general' | 'spac') => rec({ id, name: id, listingType, dates: { listing: '2026-06-10' } });
@@ -923,8 +919,8 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코넥스' }));
     expect(mk.textContent).toBe('시장코스피, 코스닥');
     expect(mk.getAttribute('data-changed')).toBe('');
-    fireEvent.mouseDown(screen.getByRole('button', { name: /^기간/ })); fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
-    expect(screen.getByLabelText('시작 월')).toBeTruthy();
+    const ty = screen.getByRole('button', { name: /^유형/ }); fireEvent.mouseDown(ty); fireEvent.click(ty);
+    expect(screen.getByRole('group', { name: '유형' })).toBeTruthy();
     expect(screen.queryByRole('group', { name: '시장' })).toBeNull();   // 하나만 열린다
   });
 });
