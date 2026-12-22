@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { WeeklyBoard } from '@/components/WeeklyBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '주간 리포트 · ipoipoipo' };
+export const metadata = pageMeta('/weekly/');
 
 export default function WeeklyPage() {
   const meta = loadMeta();

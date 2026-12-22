@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { CalendarBoard } from '@/components/CalendarBoard';
 import { loadRecords } from '@/lib/data';
 import { todayKst } from '@/lib/dates';
 
-export const metadata = { title: '공모 캘린더 · ipoipoipo' };
+export const metadata = pageMeta('/calendar/');
 
 export default function CalendarPage() {
   return (

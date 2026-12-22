@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { DisclosureSearch } from '@/components/DisclosureSearch';
 import { historyCompanies } from '@/lib/disclosures';
 import { loadDisclosures, loadDisclosureIndex, loadRecords, loadMeta } from '@/lib/data';
 
-export const metadata = { title: '공시 검색 · ipoipoipo' };
+export const metadata = pageMeta('/disclosures/');
 
 export default function DisclosuresPage() {
   const byId = loadDisclosures();

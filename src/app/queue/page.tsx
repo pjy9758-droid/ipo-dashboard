@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { QueueBoard } from '@/components/QueueBoard';
 import { loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '심사 대기 현황 · ipoipoipo' };
+export const metadata = pageMeta('/queue/');
 
 export default function QueuePage() {
   const meta = loadMeta();

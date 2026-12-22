@@ -1,3 +1,4 @@
+import { companyMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { CompanyDetail } from '@/components/CompanyDetail';
 import { loadRecords, loadCompanyNews, loadDisclosures, loadIndex, loadLongPrices, loadAiBriefs, loadAiPeers, loadNowFin } from '@/lib/data';
@@ -14,8 +15,8 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = loadRecords().find(x => x.id === id);
-  return { title: r ? `${r.name} · ipoipoipo` : 'ipoipoipo' };
+  const all = loadRecords(), r = all.find(x => x.id === id);
+  return r ? companyMeta(r, all.some(x => x.name === r.name && x.id !== r.id)) : { title: 'ipoipoipo' };
 }
 
 export default async function CompanyPage({ params }: { params: Promise<{ id: string }> }) {

@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { OverhangBoard } from '@/components/OverhangBoard';
 import { loadHoldings, loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '오버행 · ipoipoipo' };
+export const metadata = pageMeta('/overhang/');
 
 export default function OverhangPage() {
   const meta = loadMeta();

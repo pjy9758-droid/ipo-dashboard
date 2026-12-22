@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { EstimatesBoard } from '@/components/EstimatesBoard';
 import { loadMeta, loadRecords, loadEstimates } from '@/lib/data';
 import { toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '추정 실적 검증 · ipoipoipo' };
+export const metadata = pageMeta('/deals/estimates/');
 
 export default function EstimatesPage() {
   const meta = loadMeta();

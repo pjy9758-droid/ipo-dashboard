@@ -1,0 +1,36 @@
+import { describe, it, expect } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { companyMeta, pageMeta, PAGES, sitemapEntries } from '@/lib/seo';
+import { rec } from '../helpers/record';
+
+const done = rec({ id: '00108612-20230906', name: 'DS단석', market: 'KOSPI', dates: { preReviewFiled: '2023-06-01', subscriptionStart: '2023-12-14', subscriptionEnd: '2023-12-15', listing: '2023-12-22' },
+  offer: { finalPrice: 100000, amountKrw: 122_000_000_000, underwriters: [] }, results: { institutionalCompetition: 984.1 } });
+
+describe('검색 결과에 보일 제목과 설명', () => {
+  it('a company page says its name with what people search for, and its own numbers', () => {
+    const m = companyMeta(done);
+    expect(m.title).toBe('DS단석 공모가, 수요예측, 상장일 | ipoipoipo');
+    expect(m.description).toContain('DS단석'); expect(m.description).toContain('공모가 100,000원'); expect(m.description).toContain('기관경쟁률 984.1:1'); expect(m.description).toContain('상장일 2023.12.22');
+    expect(m.description).not.toMatch(/undefined|NaN|·/);
+    expect(m.alternates.canonical).toBe('/company/00108612-20230906/');
+    expect(m.openGraph.title).toBe(m.title); expect(m.openGraph.images[0].url).toContain('/og.png');
+  });
+  it('a company still under review promises only what is there, and a repeated name gets its year', () => {
+    const m = companyMeta(rec({ id: 'x', name: '심사사', dates: { preReviewFiled: '2026-11-02' } }), true);
+    expect(m.title).toBe('심사사 상장예비심사 (2026년 청구) | ipoipoipo');
+    expect(m.description).toContain('2026.11.02 상장예비심사 청구'); expect(m.description).not.toContain('공모가');
+  });
+  it('every public page has its own title and description, used by the page file', () => {
+    expect(new Set(PAGES.map(p => p.title)).size).toBe(PAGES.length); expect(new Set(PAGES.map(p => p.description)).size).toBe(PAGES.length);
+    for (const p of PAGES) {
+      const f = `src/app${p.path}page.tsx`; expect(existsSync(f), f).toBe(true); expect(readFileSync(f, 'utf-8'), f).toContain(`pageMeta('${p.path}')`);
+      expect(p.description.length, p.path).toBeGreaterThan(30); expect(p.description.length, p.path).toBeLessThan(120);
+    }
+    expect(pageMeta('/listings/').alternates.canonical).toBe('/listings/');
+  });
+  it('the sitemap lists every page and company but not the admin page', () => {
+    const urls = sitemapEntries([done], '2026-12-22').map(x => x.url);
+    expect(urls).toContain('https://ipoipoipo.com/'); expect(urls).toContain('https://ipoipoipo.com/company/00108612-20230906/');
+    expect(urls).toHaveLength(PAGES.length + 1); expect(urls.join()).not.toContain('admin');
+  });
+});

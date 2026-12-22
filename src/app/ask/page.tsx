@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { AskBoard } from '@/components/AskBoard';
 import { loadRecords, loadRisks, loadEstimates, loadThemeInfo } from '@/lib/data';
 import { buildChatData } from '@/lib/chat-data';
 
-export const metadata = { title: 'AI에게 묻기 · ipoipoipo' };
+export const metadata = pageMeta('/ask/');
 
 export default function AskPage() {
   const filed = buildChatData(loadRecords(), loadRisks(), loadEstimates(), loadThemeInfo()).map(c => c.dt.filed).filter((d): d is string => !!d).sort();

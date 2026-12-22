@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { DealsBoard } from '@/components/DealsBoard';
 import { loadMeta, loadRecords, loadThemeInfo, loadAiPeers } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 
-export const metadata = { title: '유사 딜 찾기 · ipoipoipo' };
+export const metadata = pageMeta('/deals/');
 
 export default function DealsPage() {
   const meta = loadMeta();

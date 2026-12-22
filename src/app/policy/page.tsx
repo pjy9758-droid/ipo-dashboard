@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { PolicyBoard } from '@/components/PolicyBoard';
 import { POLICY_ISSUES } from '@/lib/policy-issues';
 import { loadPolicyNews, loadPress } from '@/lib/data';
 
-export const metadata = { title: '정책·규제 · ipoipoipo' };
+export const metadata = pageMeta('/policy/');
 
 export default function PolicyPage() {
   return (
