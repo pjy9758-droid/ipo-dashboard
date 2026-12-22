@@ -123,10 +123,10 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        {/* 제목은 오른쪽(나중) 연도만: 휴대폰에서도 한 줄에 큼직하게 */}
-        <FitLine>{head1} {(() => { const r = find(cur, head1); return (
-          <><span className={s.hl} data-testid="home-badge">{yy(year)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? ` (${rankText(r.approvedRank)})` : ''}</>
-        ); })()}</FitLine>
+        {/* 두 해를 '건수(순위)'로 나란히. 휴대폰에서 줄이 바뀌면 연도 단위로 */}
+        <FitLine>{head1} {[[yearA, prev], [year, cur]].map(([y, rows], i) => { const r = find(rows as BrokerRow[], head1); return (
+          <span key={i} className={s.yearPart} data-testid={i ? 'home-badge' : undefined}><span className={i ? s.hl : undefined}>{yy(y as number)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? `(${rankText(r.approvedRank)})` : ''}{i ? '' : ', '}</span>
+        ); })}</FitLine>
         <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, {sortText} (칸 이름을 누르면 정렬)</FitLine>
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>

@@ -37,7 +37,7 @@ describe('BrokerBoard', () => {
     fireEvent.change(screen.getByRole('combobox', { name: '강조할 증권사' }), { target: { value: '상상인' } });
     expect(h()).toMatch(/^상상인 /);
     expect(screen.getByTestId('row-상상인').className).toMatch(/home/);
-    expect(screen.getByTestId('home-badge').textContent).toBe('26년 승인 0건');
+    expect(h()).toBe('상상인 25년 승인 1건(공동 1위), 26년 승인 0건');
   });
   it('rate and no company names in the row', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
@@ -45,14 +45,12 @@ describe('BrokerBoard', () => {
     expect(within(row).getAllByTestId('rate')[0].textContent).toBe('50%');
     expect(within(row).queryByText(/^가$/)).toBeNull();   // 승인 회사 이름은 표시하지 않음 (사용자 요청)
   });
-  it('headline is short: only the right-hand (later) year, so it fits one line on a phone', () => {
+  it('headline gives both compared years with count and rank, earlier year first', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
     const h = () => screen.getByRole('heading', { level: 1 }).textContent ?? '';
-    expect(h()).toContain('26년 승인');
-    expect(h()).not.toContain('25년');
-    expect(h()).not.toContain(' · ');
+    expect(h()).toMatch(/^\S+ 25년 승인 1건\(공동 1위\), 26년 승인 0건$/);
     fireEvent.change(screen.getByLabelText('비교 연도 2'), { target: { value: '2019' } });
-    expect(h()).toContain('19년 승인');
+    expect(h()).toMatch(/^유진 25년 승인 1건\(공동 1위\), 19년 승인 2건\(1위\)$/);
   });
   it('clicking a 청구 or 승인 number lists those companies with links', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
