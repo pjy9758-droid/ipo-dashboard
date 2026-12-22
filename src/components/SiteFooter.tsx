@@ -17,7 +17,7 @@ export function SiteFooter({ updatedAt, visits }: { updatedAt?: string; visits?:
           <li>공시 표현이 회사마다 달라 일부 항목이 빠지거나 늦게 반영될 수 있습니다. 중요한 내용은 원문에서 확인하십시오:{' '}
             <a href="https://dart.fss.or.kr" target="_blank" rel="noreferrer">DART 전자공시</a>,{' '}
             <a href="https://kind.krx.co.kr" target="_blank" rel="noreferrer">KIND</a></li>
-          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'}, 하루 2번(오전 7시, 오후 7시) 갱신합니다. <AdminLink />{visits && <span className={s.admin} data-testid="visits">({visits.today.toLocaleString('ko-KR')}) ({visits.total.toLocaleString('ko-KR')})</span>}</li>
+          <li>데이터 기준 {updatedAt ? `${kst(updatedAt)} (KST)` : '수집 전'}, 평일 하루 4번(오전 7시, 낮 12시, 오후 4시, 오후 7시), 주말 2번(오전 7시, 오후 7시) 갱신합니다. <AdminLink />{visits && <span className={s.admin} data-testid="visits">({visits.today.toLocaleString('ko-KR')}) ({visits.total.toLocaleString('ko-KR')})</span>}</li>
         </ul>
         <ReportButton />
       </div>

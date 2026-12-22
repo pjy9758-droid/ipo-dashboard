@@ -57,7 +57,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
         <aside className={s.side} data-testid="policy-news">
           <h3>최근 관련 보도</h3>
           {news.length === 0
-            ? <p className={s.empty}>최근 30일 관련 보도 없음. 하루 두 번 수집할 때 새로 채움</p>
+            ? <p className={s.empty}>최근 30일 관련 보도 없음. 다음 수집 때 새로 채움</p>
             : <ul>{news.slice(0, 12).map(n => (
                 <li key={n.url}>
                   <a href={n.url} target="_blank" rel="noreferrer">{n.title}</a>

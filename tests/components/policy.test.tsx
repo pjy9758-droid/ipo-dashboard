@@ -83,3 +83,10 @@ describe('policy title is short', () => {
   });
 });
 
+
+describe('수집 횟수 문구', () => {
+  it('no page says the data is collected twice a day', () => {
+    for (const f of ['PolicyBoard', 'SiteFooter', 'Dashboard']) expect(readFileSync(`src/components/${f}.tsx`, 'utf8')).not.toMatch(/하루 (두 번|2번|2회)/);
+  });
+});
+import { readFileSync } from 'node:fs';

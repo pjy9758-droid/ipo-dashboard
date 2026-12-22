@@ -540,7 +540,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   );
 }
 
-/** IPO 관련 최신 뉴스 (Google 뉴스 검색, 하루 2회 수집) */
+/** IPO 관련 최신 뉴스 (Google 뉴스 검색, 수집할 때마다 새로) */
 /** IPO 뉴스: 정책 변동·대형 IPO 기사가 먼저 (순서는 rankNews). 처음 8개, 더보기마다 10개씩 */
 /** 홈 오른쪽 뉴스: 정책 기사는 '정책 뉴스' 칸에 따로, 나머지는 'IPO 뉴스' */
 function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {

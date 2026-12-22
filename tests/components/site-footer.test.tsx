@@ -14,7 +14,7 @@ describe('SiteFooter (유의사항)', () => {
     expect(t).toContain('투자 권유가 아닙니다');
     expect(t).toContain('추정');
     expect(t).toContain('2026-12-18 07:04');       // KST
-    expect(t).toContain('하루 2번');
+    expect(t).toContain('평일 하루 4번(오전 7시, 낮 12시, 오후 4시, 오후 7시), 주말 2번(오전 7시, 오후 7시) 갱신');
     expect(screen.getByRole('link', { name: 'DART 전자공시' }).getAttribute('href')).toBe('https://dart.fss.or.kr');
     expect(screen.getByRole('link', { name: 'KIND' }).getAttribute('href')).toBe('https://kind.krx.co.kr');
   });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
 import { ShibaWalker } from '@/components/ShibaWalker';
 
@@ -48,11 +48,26 @@ describe('Shiba click', () => {
   });
 });
 
-describe('Shiba jump room', () => {
-  it('the lane leaves room above the dog for the full jump (head is not cut off)', () => {
+describe('Shiba jumps to a random height, never above the notes box', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+  const jumpAt = (random: number, box = 300) => {
+    vi.spyOn(Math, 'random').mockReturnValue(random);
+    const { container } = render(<ShibaWalker />);
+    const lane = container.firstElementChild as HTMLElement, hop = container.querySelector('[data-testid="shiba-hop"]') as HTMLElement;
+    Object.defineProperty(lane, 'clientHeight', { value: box }); Object.defineProperty(hop, 'offsetHeight', { value: 70 });
+    fireEvent.click(hop); const h = parseFloat(hop.style.getPropertyValue('--jump')), t = parseFloat(hop.style.getPropertyValue('--jump-time')); cleanup();
+    return { h, t };
+  };
+  it('goes from a small hop up to the top edge of the box, higher jumps taking longer', () => {
+    const lo = jumpAt(0), hi = jumpAt(0.9999);
+    expect(lo.h).toBe(30);
+    expect(hi.h).toBeGreaterThan(220); expect(hi.h + 70 + 2).toBeLessThanOrEqual(300);   // 바닥 여백 2px + 키 70px + 높이가 박스를 넘지 않는다
+    expect(hi.t).toBeGreaterThan(lo.t);
+    expect(jumpAt(0.5).h).not.toBe(jumpAt(0.2).h);
+  });
+  it('the lane is exactly the notes box, so nothing shows outside it', () => {
     const css = readFileSync('src/components/shiba.module.css', 'utf-8');
-    const jump = Number(css.match(/translateY\(-(\d+)px\)/)![1]);
-    const room = Number(css.match(/\.track \{[^}]*height: calc\(var\(--size\) \+ (\d+)px\)/)![1]);
-    expect(room).toBeGreaterThanOrEqual(jump + 4);
+    expect(css).toMatch(/\.track \{[^}]*inset: 0;[^}]*overflow: hidden/);
+    expect(css).toMatch(/translateY\(calc\(var\(--jump[^)]*\) \* -1\)\)/);
   });
 });

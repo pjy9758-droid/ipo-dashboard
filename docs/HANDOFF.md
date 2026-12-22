@@ -5,7 +5,7 @@
 ## 프로젝트
 
 - 본부 관리용 국내 IPO 현황 공개 사이트. 공개 정보만 쓰고 누구나 본다.
-- Next.js 정적 사이트(GitHub Pages). GitHub Actions가 하루 두 번(KST 07시·19시) 데이터를 모아 `data/`에 커밋하고 배포한다.
+- Next.js 정적 사이트(GitHub Pages). GitHub Actions가 평일 네 번(KST 07시·12시·16시·19시), 주말 두 번(07시·19시) 데이터를 모아 `data/`에 커밋하고 배포한다.
 - 설계: `docs/superpowers/specs/2026-12-14-ipo-dashboard-design.md`, 계획: `docs/superpowers/plans/2026-12-14-ipo-dashboard.md`, 출처 정리: `docs/sources.md`.
 
 ## 데이터 출처
