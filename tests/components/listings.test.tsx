@@ -182,3 +182,15 @@ describe('주관사 고르기 순서', () => {
     expect(opts).toEqual(['전체', '대신', '한투', 'KB']);   // 한글 가나다 다음 영문
   });
 });
+
+describe('유형 처음 값', () => {
+  const on = () => screen.getAllByRole('button', { pressed: true }).map(b => b.textContent);
+  it('starts with 일반 and 스팩합병 on, and clearing the filters goes back to them', () => {
+    window.history.replaceState(null, '', '/listings/');
+    render(<ListingsBoard records={[]} today="2026-12-22" asOf="2026-12-22" />);
+    expect(on()).toEqual(expect.arrayContaining(['일반', '스팩합병'])); expect(on()).not.toContain('스팩'); expect(on()).not.toContain('이전상장');
+    expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).toContain('스팩');
+    fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(on()).not.toContain('스팩'); expect(on()).toContain('스팩합병');
+  });
+});

@@ -18,6 +18,7 @@ import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
+import { COUNTED } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
 import { toKstDate, daysBetween, addMonths, addDays } from '@/lib/dates';
 /** 상장예비심사 승인 효력: 결과 통지일부터 6개월 */
@@ -29,8 +30,8 @@ import x from './homeextras.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
-/** 처음 켜 둘 유형: 재상장(분할·합병, 공모 없음)은 IPO가 아니라 꺼 둔다 */
-const DEFAULT_TYPES = TYPES.filter(t => t !== 'relisting');
+/** 처음 켜 둘 유형: 사이트 전체가 같다 (일반, 스팩합병) */
+const DEFAULT_TYPES: ListingType[] = COUNTED;
 const START = '2016-01-01';
 /** 기본 기간: 올해 1월 1일부터 */
 const yearStart = (today: string) => `${today.slice(0, 4)}-01-01`;
