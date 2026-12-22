@@ -5,7 +5,7 @@
   "broker": "한투",
   "kind": "warrant",
   "shares": 170000,
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20221228000599"
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230210000475"
  },
  {
   "recordId": "00351427-20240425",
@@ -164,14 +164,14 @@
  },
  {
   "recordId": "01137860-20240626",
-  "company": "위너스",
-  "listing": "2025-02-24",
+  "company": "위너스일렉",
+  "listing": "2025-02-03",
   "broker": "미래",
   "kind": "obligation",
   "shares": 51000,
   "amountKrw": 433500000,
   "pricePerShare": 8500,
-  "sellableFrom": "2025-05-24",
+  "sellableFrom": "2025-05-03",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606"
  },
  {
@@ -2724,17 +2724,5 @@
   "sellableFrom": "2027-02-10",
   "until": "2028-05-10",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113"
- },
- {
-  "recordId": "n6267a2c9-20241213",
-  "company": "위너스일렉",
-  "listing": "2025-02-03",
-  "broker": "미래",
-  "kind": "obligation",
-  "shares": 51000,
-  "amountKrw": 433500000,
-  "pricePerShare": 8500,
-  "sellableFrom": "2025-05-03",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606"
  }
 ]
