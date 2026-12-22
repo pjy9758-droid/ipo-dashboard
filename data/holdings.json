@@ -165,13 +165,13 @@
  {
   "recordId": "01137860-20240626",
   "company": "위너스일렉",
-  "listing": "2025-02-03",
+  "listing": "2025-02-24",
   "broker": "미래",
   "kind": "obligation",
   "shares": 51000,
   "amountKrw": 433500000,
   "pricePerShare": 8500,
-  "sellableFrom": "2025-05-03",
+  "sellableFrom": "2025-05-24",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250212000606"
  },
  {

@@ -103507,7 +103507,9 @@
    "demandForecastEnd": "2025-04-28",
    "subscriptionStart": "2025-05-07",
    "subscriptionEnd": "2025-05-08",
-   "listing": "2025-05-19"
+   "listing": "2025-05-19",
+   "payment": "2025-05-12",
+   "allotmentNotice": "2025-05-12"
   },
   "offer": {
    "underwriters": [
@@ -103517,6 +103519,18 @@
    "amountKrw": 32906000000,
    "priceBandLow": 3000,
    "priceBandHigh": 3600,
+   "shares": 9140482,
+   "faceValue": 500,
+   "secondaryShares": 9140482,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 9140482,
+     "amount": 27421446000,
+     "fee": 1977086370
+    }
+   ],
    "valuation": {
     "model": "PER",
     "basis": "추정치",
@@ -126377,7 +126391,7 @@
    "sponsors": [
     "삼성증권(주)"
    ],
-   "result": "심사 승인",
+   "result": "상장 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -126657,7 +126671,9 @@
    },
    "retailCompetition": 41.37822
   },
-  "prices": {},
+  "prices": {
+   "firstDayClose": 8670
+  },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260330000617",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261028000434"
@@ -129511,6 +129527,53 @@
    "auditor": "서현회계법인",
    "listingShares": 35947500,
    "offerShares": 7200000
+  }
+ },
+ {
+  "id": "n4ee29a38-20261222",
+  "name": "제이더블유엠티",
+  "market": "KOSDAQ",
+  "listingType": "general",
+  "dates": {
+   "preReviewFiled": "2026-12-22"
+  },
+  "offer": {
+   "underwriters": [
+    "미래에셋증권 주식회사"
+   ]
+  },
+  "results": {},
+  "prices": {},
+  "links": {
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260929000137"
+  },
+  "preReview": {
+   "sponsors": [
+    "미래에셋증권 주식회사"
+   ],
+   "result": "청구서 접수",
+   "type": "신규상장"
+  },
+  "financials": {
+   "industry": "유리 및 유리제품 제조업",
+   "revenue": 8276,
+   "pretaxIncome": -7008,
+   "netIncome": -6185,
+   "equity": -676
+  },
+  "profile": {
+   "ceo": "박성수",
+   "companyType": "이노비즈&벤처",
+   "address": "경기도 안산시 단원구 해봉로273번길 10",
+   "mainProducts": "TGV,TP, PC Film·Sheet, LGF",
+   "founded": "2004-09-01",
+   "employees": 46,
+   "largestHolder": "제이더블유앤루브르 신기술투자조합제1호",
+   "largestHolderPct": 39,
+   "faceValue": 500,
+   "auditor": "삼덕회계법인",
+   "listingShares": 18511915,
+   "offerShares": 2250000
   }
  },
  {
