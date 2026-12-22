@@ -50,3 +50,21 @@ describe('정책 뉴스에 일반 IPO 기사가 끼지 않는다', () => {
       expect(isPolicyNews(t), t).toBe(true);
   });
 });
+
+import { onePerTopic } from '@/lib/policy-filter';
+describe('같은 제도를 다룬 비슷한 기사는 하나만', () => {
+  const n = (published: string, title: string) => ({ title, url: title, source: 's', published });
+  it('keeps one article per rule per week, preferring the one that states what happened', () => {
+    const got = onePerTopic([
+      n('2026-11-12', '코너스톤·사전수요예측 시행 임박…IPO 주관사, 기관 확보 경쟁 본격화'), n('2026-11-12', '장기투자 부담에 기관도 시큰둥...코너스톤 도입 앞두고 실효성 의문'),
+      n('2026-11-05', '금융위, 중복상장·유상증자 때 주주보호 공시 강화'), n('2026-11-05', "새내기주 '따상 찍고 급락' 사라질까…코너스톤 제도 13일 시행"),
+      n('2026-11-03', "'공모주 잔혹사' 막는 코너스톤 제도 오는 13일부터 시행"), n('2026-11-03', "'공모주 단타' 줄일 코너스톤 13일 도입…공모주 사전배정 허용"),
+      n('2026-11-03', '코너스톤·사전수요예측 본격 도입…자본시장법 시행령 의결'), n('2026-07-30', '금융위, 코너스톤투자자 제도 도입 위한 자본시장법 하위법규 개정예고')]);
+    expect(got.map(x => x.title)).toEqual(['코너스톤·사전수요예측 시행 임박…IPO 주관사, 기관 확보 경쟁 본격화', '금융위, 중복상장·유상증자 때 주주보호 공시 강화',
+      '코너스톤·사전수요예측 본격 도입…자본시장법 시행령 의결', '금융위, 코너스톤투자자 제도 도입 위한 자본시장법 하위법규 개정예고']);
+  });
+  it('different rules in the same week all stay', () => {
+    const xs = [n('2026-11-29', '거래소, 상장폐지 규정 손질'), n('2026-11-28', '거래소, 기술특례상장 평가 개편안 확정'), n('2026-11-27', '금융위, 중복상장 가이드라인 개정')];
+    expect(onePerTopic(xs)).toEqual(xs);
+  });
+});

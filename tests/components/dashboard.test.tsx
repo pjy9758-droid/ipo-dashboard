@@ -978,3 +978,12 @@ describe('위 숫자 줄과 아래 탭은 같은 항목 (PC 8개, 휴대폰 5개
     expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 진행');
   });
 });
+
+describe('홈 정책 뉴스: 비슷한 기사는 하나', () => {
+  it('shows one article for the same rule in the same week', () => {
+    const n = (published: string, title: string) => ({ title, url: title, source: 's', published, tag: '정책' as const });
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} news={[n('2026-12-10', "'공모주 단타' 줄일 코너스톤 13일 도입"), n('2026-12-09', '코너스톤 본격 도입…자본시장법 시행령 의결')]} />);
+    expect(within(screen.getByTestId('policy-news')).getAllByRole('link').map(a => a.textContent).join()).not.toContain('단타');
+    expect(screen.getByTestId('policy-news').textContent).toContain('시행령 의결');
+  });
+});

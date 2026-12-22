@@ -16,6 +16,7 @@ import type { RankedNews } from '@/lib/news-rank';
 import { mobileKey } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
+import { onePerTopic } from '@/lib/policy-filter';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -522,7 +523,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
 /** IPO 뉴스: 정책 변동·대형 IPO 기사가 먼저 (순서는 rankNews). 처음 8개, 더보기마다 10개씩 */
 /** 홈 오른쪽 뉴스: 정책 기사는 '정책 뉴스' 칸에 따로, 나머지는 'IPO 뉴스' */
 function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {
-  const policy = items.filter(n => n.tag === '정책'), ipo = items.filter(n => n.tag !== '정책');
+  const policy = onePerTopic(items.filter(n => n.tag === '정책')), ipo = items.filter(n => n.tag !== '정책');
   // 정책·규제 기사가 없으면 금융당국·거래소 최근 소식을 대신 보여 준다
   const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published));
   return <>

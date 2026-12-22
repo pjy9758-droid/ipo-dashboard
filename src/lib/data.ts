@@ -1,7 +1,7 @@
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
-import { isRegulationNews } from './policy-filter';
+import { isRegulationNews, onePerTopic } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import type { AiPeers } from './ai-peers';
@@ -40,7 +40,7 @@ export const loadPress = (): PressRelease[] =>
 export const loadPolicyFeed = (): NewsItem[] =>
   existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json') : [];
 export const loadPolicyNews = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? read<NewsItem[]>('policy-news.json').filter(x => isRegulationNews(x.title)) : [];
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? onePerTopic(read<NewsItem[]>('policy-news.json').filter(x => isRegulationNews(x.title))) : [];
 
 /** KRX 지수 종가 (지수 대비 성과). 아직 없으면 undefined */
 export function loadIndex(): import('./benchmark').IndexData | undefined {
