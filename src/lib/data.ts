@@ -1,3 +1,4 @@
+import { settleSimilar } from './similar-deals';
 import type { TrackBases } from './track-basis';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
@@ -112,8 +113,9 @@ export function loadRisks(): Record<string, RiskEntry> {
 }
 
 /** 회사 id → AI 유사기업 (data/ai-peers.json). 아직 없으면 빈 값 */
-export function loadAiPeers(): Record<string, AiPeers> {
-  return existsSync(join(process.cwd(), 'data', 'ai-peers.json')) ? (read('ai-peers.json') as { byId: Record<string, AiPeers> }).byId : {};
+export function loadAiPeers(records: IpoRecord[] = loadRecords()): Record<string, AiPeers> {
+  if (!existsSync(join(process.cwd(), 'data', 'ai-peers.json'))) return {};
+  return Object.fromEntries(Object.entries((read('ai-peers.json') as { byId: Record<string, AiPeers> }).byId).map(([id, p]) => [id, settleSimilar(id, p, records)]));
 }
 
 /** 회사 id → AI 한눈 요약 (data/ai-briefs.json). 아직 없으면 빈 값 */

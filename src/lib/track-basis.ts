@@ -41,7 +41,7 @@ export function trackBasis(text: string): TrackBasis | undefined {
     const start = before.filter(i => /^(당사|동사)[는가]/.test(raw.slice(i))).at(-1) ?? before[0]; if (start === undefined || near - start > 200) continue;
     const q = brief(raw.slice(start).trim(), near - start), t: ListingTrack = no ? 'general' : found[0];
     const o = seen.get(q); if (o) { o.n++; continue; }
-    seen.set(q, { t, q, n: 1, s: /의무\s?보유|보호\s?예수/.test(raw) ? 0 : DIRECT.test(raw) ? 2 : 1 });
+    seen.set(q, { t, q, n: 1, s: /의무\s?보유|보호\s?예수|아래와\s?같/.test(raw) ? 0 : DIRECT.test(raw) ? 2 : 1 });
   }
   const all = [...seen.values()];
   if (!all.length) {

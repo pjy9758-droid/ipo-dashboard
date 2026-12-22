@@ -2,7 +2,7 @@
 .logo { font-weight: 800; font-size: 19px; letter-spacing: -.03em; }
 .logo b { color: var(--accent); }
 .back { font-size: 15px; color: var(--g600); font-weight: 500; }
-.wrap { max-width: 1000px; margin: 0 auto; padding: 48px 48px 96px; }
+.wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
 .head h1 { font-size: var(--t-page); font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
 .head p { margin-top: 10px; font-size: 15px; color: var(--g600); }
 .pill { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; }
@@ -138,3 +138,8 @@
 .dl .noLine { border-bottom: 0; padding-bottom: 4px; }
 .dl .why { grid-column: 1 / -1; text-align: left; padding: 0 0 13px; font-size: 14px; line-height: 1.6; font-weight: 400; color: var(--g600); word-break: keep-all; overflow-wrap: anywhere; }
 .dl .why a { text-decoration: underline; text-underline-offset: 3px; }
+/* 넓은 PC: 정보 칸 여섯을 세 줄로 */
+@media (min-width: 1200px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+}
+.simTag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }

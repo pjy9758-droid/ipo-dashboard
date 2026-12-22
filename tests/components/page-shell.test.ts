@@ -422,3 +422,11 @@ describe('유사 딜 목록은 1280에서도 오른쪽이 잘리지 않는다', 
     expect(readFileSync('src/components/deals.module.css', 'utf-8')).toMatch(/@media \(min-width: 1200px\) and \(max-width: 1340px\) \{ \.dealT td\.biz \{ min-width: 2[01]\dpx/);
   });
 });
+
+describe('기업 상세 폭', () => {
+  it('is as wide as the other pages, with three info columns on a wide PC', () => {
+    const css = readFileSync('src/components/company.module.css', 'utf-8');
+    expect(css).toMatch(/\.wrap \{ max-width: 1440px;/);
+    expect(css).toMatch(/@media \(min-width: 1200px\) \{[^@]*\.grid \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  });
+});

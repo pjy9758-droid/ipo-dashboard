@@ -23,6 +23,8 @@ const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v)) ? undefin
 const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
+const dealWhy = (x: { name: string; reason: string; filing?: boolean }) => [x.filing && '신고서 비교회사', x.reason && reasonWithoutName(x.reason, x.name)].filter(Boolean).join(', ');
+
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
 export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {}, sectors = {} }: { sectors?: Record<string, string | undefined>; grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
@@ -46,8 +48,8 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
   const filter = useMemo(() => ({ ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }), [from, markets, minA, maxA, q, theme]);
   // 회사명을 검색하면 그 회사만이 아니라 비슷한 딜을 찾는다
   const named = useMemo(() => (anchor ? undefined : nameAnchor(records, q)), [anchor, records, q]);
-  const related = useMemo(() => (named ? relatedDeals(records, named, filter, today, themes, (peers[named.id]?.similar ?? []).map(x => ({ id: x.id, reason: reasonWithoutName(x.reason, x.name) })), sectors) : []), [named, records, filter, today, themes, peers, sectors]);
-  const why = useMemo(() => new Map(named ? related.map(x => [x.r.id, x.why] as const) : (anchor?.similar ?? []).map(x => [x.id, reasonWithoutName(x.reason, x.name)] as const)), [anchor, named, related]);
+  const related = useMemo(() => (named ? relatedDeals(records, named, filter, today, themes, (peers[named.id]?.similar ?? []).map(x => ({ id: x.id, reason: dealWhy(x) })), sectors) : []), [named, records, filter, today, themes, peers, sectors]);
+  const why = useMemo(() => new Map(named ? related.map(x => [x.r.id, x.why] as const) : (anchor?.similar ?? []).map(x => [x.id, dealWhy(x)] as const)), [anchor, named, related]);
   const found = useMemo(() => anchor
     ? anchor.similar.flatMap(x => { const r = byId.get(x.id); return r ? [r] : []; })
     : named ? related.map(x => x.r) : similarDeals(records, filter, today, themes),
@@ -181,7 +183,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
       )}
       {anchor && (
         <div className={d.likeHead} data-testid="like-head">
-          <p><b>{byId.get(like)?.name}</b>{gwaWa(byId.get(like)?.name ?? '')} 비슷한 IPO 딜 {rows.length}곳 (AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
+          <p><b>{byId.get(like)?.name}</b>{gwaWa(byId.get(like)?.name ?? '')} 비슷한 IPO 딜 {rows.length}곳 (신고서 비교회사 먼저, 나머지는 AI 추천). 기준 회사를 고르면 기간·금액·시장·테마 조건은 쓰지 않습니다. <button type="button" className={s.reset} onClick={() => setLike('')}>조건으로 찾기</button></p>
           {anchor.peers.length > 0 && <p><span>신고서 비교회사</span> {anchor.peers.join(', ')}</p>}
         </div>
       )}

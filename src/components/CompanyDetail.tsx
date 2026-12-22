@@ -159,7 +159,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <dl className={s.dl} data-testid="profile">
               <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
               {trackLabel(r) && <><dt className={trackWhy && s.noLine}>상장 트랙</dt><dd className={trackWhy && s.noLine} data-testid="track-row">{trackLabel(r)}</dd></>}
-              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why">{r.links.dart ? <a href={r.links.dart} target="_blank" rel="noopener noreferrer">{trackWhy.by}</a> : trackWhy.by}: {trackWhy.q}</dd>}
+              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why">{r.links.dart ? <a href={r.links.dart} target="_blank" rel="noopener noreferrer" title={trackWhy.by}>근거</a> : '근거'}: {trackWhy.q}</dd>}
               {grade?.a && <><dt>기술평가</dt><dd data-testid="tech-grade">{gradeLines(grade).map(t => <span key={t} className={s.gradeLine}>{t}</span>)}</dd></>}
               <dt>대표이사</dt><dd>{p?.ceo ?? DASH}</dd>
               <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>
@@ -244,7 +244,8 @@ function SimilarTable({ p, byId, nowFin }: { p: AiPeers; byId: Map<string, IpoRe
             <tr key={x.id} data-testid={`sim-${x.id}`}>
               <td className={s.simName}><Link href={`/company/${x.id}/`}>{x.name}</Link>
                 <span className={s.unit}>{MARKET_LABEL[r.market]}{r.dates.listing ? ` ${r.dates.listing.slice(0, 4)}년 상장` : ''}</span>
-                <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span></td>
+                {x.filing && <em className={s.simTag} data-testid="sim-filing">신고서 비교회사</em>}
+                {x.reason && <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span>}</td>
               <td data-testid="sim-val" className={v?.multiple == null ? s.simNa : undefined}>{val}</td>
               <td data-testid="sim-comp">{r.results.institutionalCompetition != null ? fmtComp(r.results.institutionalCompetition) : listed ? '' : '수요예측 전'}</td>
               <td data-testid="sim-comp2" className={s.simSub}>{r.results.retailCompetition != null ? fmtComp(r.results.retailCompetition) : ''}</td>
@@ -271,7 +272,7 @@ function PeersBox({ id, p, recs, nowFin }: { id: string; p: AiPeers; recs: IpoRe
       {p.peers.length > 0 && <ul className={s.peerList}>{p.peers.map(n => <li key={n} data-testid="filing-peer">{n}</li>)}</ul>}
       {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
-      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천, {dot(p.at)})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
+      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 ({p.similar.some(x => x.filing) ? '신고서 비교회사 먼저, ' : ''}{p.similar.some(x => !x.filing) ? `AI 추천 ${dot(p.at)}` : '상장 기록이 있는 곳'})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
         <SimilarTable p={p} byId={byId} nowFin={nowFin} /></div>}
     </section>
   );

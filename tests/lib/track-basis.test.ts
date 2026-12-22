@@ -33,6 +33,9 @@ describe('trackBasis: 신고서가 스스로 밝힌 트랙과 그 문장', () =>
     expect(trackBasis('특례상장 유형 특례상장 적용법규 해당사항 없음 기술성장기업의 코스닥시장 특례상장 적용.')!.q).toBe('특례상장 유형 칸에 ‘기술성장기업’으로 적음');
     expect(trackBasis('당사의 최대주주가 보유한 주식은 기술성장기업으로 상장일로부터 1년간 의무보유 설정됩니다. 당사는 상장 후 여러 해 동안 관리종목 지정이 유예되는 기술성장기업으로서 상장예비심사를 청구하였습니다.')!.q).toContain('관리종목 지정이 유예되는');
   });
+  it('a sentence that only points to the rules below loses to one that says why', () => {
+    expect(trackBasis('당사가 적용받는 이익미실현기업 상장요건 관련 규정은 아래와 같습니다. 당사는 최근 사업연도 당기순손실을 기록하여 상장규정의 경영성과 요건 중 이익미실현기업의 상장에 관한 나목의 요건을 충족하고 있어 금번 공모를 진행하게 되었습니다.')!.q).toContain('당기순손실');
+  });
   it('starts at the subject of the clause that names the track', () => {
     expect(trackBasis('당사의 수익성은 악화될 수 있으며, 또한 당사는 이익미실현기업으로서 유예기간이 적용됩니다.')!.q).toBe('당사는 이익미실현기업으로서 유예기간이 적용됩니다.');
     expect(trackBasis('동사의 지분율은 유지될 것으로 예상됨. 기술성장기업의 경우 수익실현 시점까지 유지 여부 동사는 기술성장기업에 해당되지 않음.')!.q).toBe('동사는 기술성장기업에 해당되지 않음.');
