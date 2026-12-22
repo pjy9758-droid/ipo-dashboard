@@ -146,3 +146,20 @@ describe('대표주관 고르기 순서', () => {
     for (const f of ['HoldingsBoard', 'ListingsBoard', 'BrokerBoard', 'LeagueBoard']) expect(require('node:fs').readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('sortBrokerNames(');
   });
 });
+
+describe('칸 이름 눌러 정렬', () => {
+  const order = () => screen.getAllByTestId(/^es-[ab]$/).map(r => r.getAttribute('data-testid'));
+  it('starts newest listing first and sorts by any column when its header is clicked, again to reverse', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    expect(order()).toEqual(['es-a', 'es-b']);
+    const rev = screen.getByRole('button', { name: '매출 달성률' });
+    fireEvent.click(rev);
+    expect(order()).toEqual(['es-b', 'es-a']);   // 120% → 45%
+    expect(rev.closest('th')!.getAttribute('aria-sort')).toBe('descending');
+    fireEvent.click(rev);
+    expect(order()).toEqual(['es-a', 'es-b']);
+    fireEvent.click(screen.getByRole('button', { name: '회사' }));
+    expect(order()).toEqual(['es-b', 'es-a']);   // 나회사 → 아이에스티이
+    for (const n of ['상장일', '대표주관', '트랙', '추정 매출', '실제 매출', '추정 순이익', '실제 순이익', '순이익 달성률']) expect(screen.getByRole('button', { name: n })).toBeTruthy();
+  });
+});

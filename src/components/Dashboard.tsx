@@ -228,7 +228,9 @@ function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: 
   const drop = (key: 'market' | 'type' | 'period', label: string, text: string, changed: boolean, body: ReactNode) => (
     <div className={s.dd}>
       <button type="button" aria-expanded={open === key} data-changed={changed ? '' : undefined} onClick={() => setOpen(open === key ? '' : key)}><em>{label}</em>{text}</button>
-      {open === key && <div className={s.ddMenu} role="group" aria-label={label}>{body}</div>}
+      {open === key && (key === 'period'
+        ? <div className={s.ddMenu} role="group" aria-label={label}>{body}</div>
+        : <div className={s.ddMenu} role="group" aria-label={label} data-list="">{body}<p className={s.ddFoot}>여러 개 고를 수 있습니다</p></div>)}
     </div>
   );
   return (

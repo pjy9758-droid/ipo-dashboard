@@ -103,3 +103,8 @@
 .chart li em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
 .chart li small { color: var(--g500, #8b95a1); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .chart li { grid-template-columns: 112px 1fr 40px; } .chart li small { display: none; } .chart li span { font-size: 14px; white-space: normal; word-break: keep-all; } }
+.sortBtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.sortBtn:hover { color: var(--g900); }
+.sortBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.sortOn { color: var(--g900); font-weight: 700; }
+.arrow { font-size: 10px; min-width: 10px; }

@@ -866,6 +866,16 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     expect(within(drops).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형재상장 제외', '기간2026.01 ~ 2026.12']);
     expect(drops.compareDocumentPosition(screen.getByTestId('list-head')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
+  it('market and type menus are a vertical list with a check on the right, saying several can be chosen (C안)', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('button', { name: /^시장/ }));
+    const g = screen.getByRole('group', { name: '시장' });
+    expect(g.getAttribute('data-list')).toBe('');
+    expect(g.textContent).toContain('여러 개 고를 수 있습니다');
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.ddMenu\[data-list\]\s*\{[^}]*flex-direction:\s*column/);
+    expect(css).toMatch(/\.ddMenu\[data-list\] button\[aria-pressed="true"\]::after/);
+  });
   it('opens a menu of choices, and a changed dropdown is marked', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const mk = screen.getByRole('button', { name: /^시장/ });

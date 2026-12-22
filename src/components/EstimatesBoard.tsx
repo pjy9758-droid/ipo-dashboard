@@ -3,7 +3,7 @@ import { trackLabel } from '@/lib/format';
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figures } from '@/lib/estimates';
+import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figures, type EstimateRow } from '@/lib/estimates';
 import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -21,6 +21,9 @@ function waitText(year: string, asOf: string): string {
   return due >= asOf ? `${Number(year) + 1}년 3월 사업보고서 뒤 확인` : '실적 미수집';
 }
 
+type SortKey = 'name' | 'listing' | 'broker' | 'track' | 'estRev' | 'actRev' | 'revRate' | 'estNet' | 'actNet' | 'netRate';
+const TEXT_KEYS: SortKey[] = ['name', 'broker', 'track'];   // 글자 칸은 처음 누르면 가나다순, 숫자 칸은 큰 값부터
+
 export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; data: EstimatesFile['byId']; asOf: string }) {
   const all = useMemo(() => estimateRows(records, data, r => leadBrokers(r).length ? leadBrokers(r) : r.offer.underwriters), [records, data]);
   const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort();
@@ -32,7 +35,28 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
   const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
   const recOf = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const trackOk = (id: string) => !track || (track === 'general' ? trackOf.get(id) === 'general' : !!trackOf.get(id) && trackOf.get(id) !== 'general');
-  const rows = all.filter(x => (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)) && trackOk(x.id));
+  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'listing', dir: 'desc' });
+  const trackText = (id: string) => (recOf.get(id) && trackLabel(recOf.get(id)!)) ?? '';
+  const val = (x: EstimateRow, key: SortKey): string | number | null => ({
+    name: x.name, listing: x.listing, broker: x.brokers.join(', '), track: trackText(x.id) || null,
+    estRev: x.est.rev, actRev: x.act.rev, revRate: x.revRate, estNet: x.est.net, actNet: x.act.net, netRate: x.netRate,
+  })[key] ?? null;
+  const rows = all.filter(x => (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)) && trackOk(x.id))
+    .sort((a, b) => {
+      const va = val(a, sort.key), vb = val(b, sort.key);
+      if (va == null || vb == null) return va == null && vb == null ? 0 : va == null ? 1 : -1;   // 빈 값은 늘 아래
+      const c = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'ko');
+      return sort.dir === 'asc' ? c : -c;
+    });
+  const sortBy = (key: SortKey) => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: TEXT_KEYS.includes(key) ? 'asc' : 'desc' }));
+  const th = (key: SortKey, label: string, aria = label, right = false) => {
+    const on = sort.key === key;
+    return (
+      <th className={right ? s.r : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}>
+        <button type="button" aria-label={aria} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => sortBy(key)}>{label}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>
+      </th>
+    );
+  };
   const net = rows.flatMap(x => (x.netRate == null ? [] : [x.netRate]));
   const rev = rows.flatMap(x => (x.revRate == null ? [] : [x.revRate]));
   const brokers = brokerAccuracy(all.filter(x => (!from || x.listing.slice(0, 4) >= from) && trackOk(x.id)));
@@ -78,7 +102,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>
           <table className={s.table}>
-            <thead><tr><th>회사</th><th>상장일</th><th>대표주관</th><th>트랙</th><th className={s.r}>추정 매출</th><th className={s.r}>실제 매출</th><th className={s.r}>달성률</th><th className={s.r}>추정 순이익</th><th className={s.r}>실제 순이익</th><th className={s.r}>달성률</th><th>원문</th></tr></thead>
+            <thead><tr>{th('name', '회사')}{th('listing', '상장일')}{th('broker', '대표주관')}{th('track', '트랙')}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
             <tbody>{rows.map(x => {
               // 접혀 있으면 대표 연도 한 줄, 펼치면 모든 추정 연도를 오래된 해부터 (첫 해는 회사 줄에)
               const me = { year: x.year, used: x.used, est: x.est, act: x.act as Figures | null, revRate: x.revRate, netRate: x.netRate };

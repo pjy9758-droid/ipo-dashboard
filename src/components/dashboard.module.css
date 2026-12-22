@@ -421,7 +421,11 @@
 .dd > button[data-changed] { border-color: var(--accent); color: var(--accent); }
 .dd > button:hover { border-color: var(--g500); }
 .ddMenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; width: max-content; max-width: 420px; padding: 12px 14px; background: #fff; border: 1px solid var(--g200); border-radius: 10px; box-shadow: 0 6px 20px rgba(25, 31, 40, .10); }
-/* 드롭다운 안 선택지는 빨간 밑줄 대신 기간 선택과 같은 회색 밑줄 */
-.ddMenu button[data-check][aria-pressed="true"] { border-bottom-color: var(--g300) !important; border-bottom-width: 1.5px !important; color: var(--g900) !important; font-weight: 600; }
-.ddMenu button[data-check]:hover { color: var(--g900) !important; }
-.ddMenu button[data-check][aria-pressed="true"]:hover { border-bottom-color: var(--g900) !important; }
+/* 시장·유형 드롭다운 (C안): 세로 목록, 고른 것은 굵게 + 오른쪽 체크, 안 고른 것은 회색 */
+.ddMenu[data-list] { flex-direction: column; align-items: stretch; gap: 0; min-width: 200px; padding: 6px; }
+.ddMenu[data-list] button[data-check] { display: flex; justify-content: space-between; align-items: center; gap: 40px; width: 100%; box-sizing: border-box; padding: 8px 10px !important; margin: 0 !important; border: 0 !important; border-radius: 6px; font-size: 15px; text-align: left; background: none; }
+.ddMenu[data-list] button[data-check]:hover { background: var(--g100); color: var(--g900) !important; }
+.ddMenu[data-list] button[aria-pressed="true"] { color: var(--g900) !important; font-weight: 600; }
+.ddMenu[data-list] button[aria-pressed="false"] { color: var(--g500) !important; font-weight: 500; }
+.ddMenu[data-list] button[aria-pressed="true"]::after { content: ''; flex-shrink: 0; width: 10px; height: 5px; border-left: 2px solid var(--g800); border-bottom: 2px solid var(--g800); transform: rotate(-45deg) translateY(-2px); }
+.ddFoot { border-top: 1px solid var(--g100); margin: 4px 0 0; padding: 8px 10px 2px; font-size: 13px; color: var(--g500); }
