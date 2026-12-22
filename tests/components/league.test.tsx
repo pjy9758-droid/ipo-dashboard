@@ -69,3 +69,13 @@ describe('league title on one line', () => {
     expect(h.style.whiteSpace).toBe('nowrap');
   });
 });
+
+describe('고른 기준의 칸 음영', () => {
+  it('shades the column of the chosen ranking key in every row, and moves with it', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />);
+    const cols = () => screen.getAllByTestId(/^league-/).map(r => [...r.children].flatMap((c, i) => (c.hasAttribute('data-hit') ? [i] : [])));
+    expect(cols()).toEqual(cols().map(() => [2]));
+    fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' })); expect(cols()).toEqual(cols().map(() => [3]));
+    fireEvent.click(screen.getByRole('button', { name: '인수수수료' })); expect(cols()).toEqual(cols().map(() => [5]));
+  });
+});

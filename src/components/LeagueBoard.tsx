@@ -36,6 +36,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const home = t.rows[homeIdx];
   const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
   const keyLabel = KEYS.find(k => k.key === key)!.label;
+  const hit = (k: LeagueKey) => (key === k ? '' : undefined);   // 순위 기준으로 고른 칸에 옅은 붉은 음영
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   return (
     <main className={s.wrap}>
@@ -92,11 +93,11 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                     { label: '인수', value: r.byRole.under, tone: 'light' },
                   ]} />
                 </span>
-                <span className={s.r}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
-                <span className={s.r}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
+                <span className={s.r} data-hit={hit('amount')}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
+                <span className={s.r} data-hit={hit('lead')}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
                   aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동 ${r.deals.co}`, r.deals.under && `인수 ${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
-                <span className={s.r}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
+                <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
                   {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {eok(r.recentLead.amount)}</small></> : <small>–</small>}
                 </span>

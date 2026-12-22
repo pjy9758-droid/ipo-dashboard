@@ -66,3 +66,7 @@
   .dealsBox { padding-left: 16px; }
 }
 @media (min-width: 961px) and (max-width: 1199px) { .listhead, .row { grid-template-columns: 28px minmax(130px, 1fr) 108px 88px 172px 100px minmax(200px, 1fr); gap: 12px; } }
+/* 순위 기준으로 고른 칸: 옅은 붉은 음영 (줄 여백까지 채워 세로로 이어진다) */
+.row [data-hit] { align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin: -16px -8px; padding: 16px 8px; background: #fdeef0; }
+.row [data-hit] .countBtn { align-self: flex-end; }
+@media (max-width: 640px) { .row [data-hit] { margin: -16px -3px; padding: 16px 3px; } }
