@@ -416,3 +416,9 @@ describe('관리자: 나란한 두 표', () => {
     expect(readFileSync('src/components/admin.module.css', 'utf-8')).toMatch(/\.two\s*\{[^}]*align-items:\s*start/);
   });
 });
+
+describe('유사 딜 목록은 1280에서도 오른쪽이 잘리지 않는다', () => {
+  it('lets the business column shrink on ordinary laptops', () => {
+    expect(readFileSync('src/components/deals.module.css', 'utf-8')).toMatch(/@media \(min-width: 1200px\) and \(max-width: 1340px\) \{ \.dealT td\.biz \{ min-width: 2[01]\dpx/);
+  });
+});

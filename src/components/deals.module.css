@@ -82,3 +82,10 @@
   .dealT th:nth-child(3), .dealT td.biz { width: auto; }
 }
 .vl { display: block; white-space: nowrap; }   /* 배수, 할인 줄은 각각 한 줄로 */
+/* 기술평가 등급별 비교 */
+.gradeSec { margin: 32px 0 0; }
+.gradeT { width: 100%; }
+.gradeBtn { padding: 4px 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--g900); white-space: nowrap; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 4px; }
+.gradeBtn[aria-pressed='true'] { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 600px) { .gradeT th:nth-child(4), .gradeT td:nth-child(4), .gradeT th:nth-child(7), .gradeT td:nth-child(7) { display: none; } }
+@media (min-width: 1200px) and (max-width: 1340px) { .dealT td.biz { min-width: 210px; } }   /* 1280 화면에서 대표주관 칸이 잘리지 않게 */

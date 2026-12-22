@@ -219,3 +219,16 @@ describe('휴대폰 딜 이름 칸', () => {
     expect(readFileSync('src/components/deals.module.css', 'utf-8')).not.toMatch(/\.uw\s*\{[^}]*nowrap/);
   });
 });
+
+describe('유사 딜: 기술평가 등급', () => {
+  const grades = { 가바이오: { g: ['A', 'BBB'] }, 나테크: { g: ['AA', 'A'] } };
+  it('shows the grade under the track, compares deals by grade, and a click keeps only that grade', () => {
+    render(<DealsBoard records={rs.map(r => ({ ...r, track: 'tech' as const }))} grades={grades} today={T} asOf={T} />);
+    expect(screen.getAllByTestId('deal-grade').map(e => e.textContent)).toEqual(['기술평가 A, BBB', '기술평가 AA, A']);
+    const t = screen.getByTestId('grades'); expect(within(t).getAllByRole('row').slice(1).map(x => x.children[0].textContent)).toEqual(['AA 포함', 'A, BBB']);
+    fireEvent.click(within(t).getByRole('button', { name: 'A, BBB' })); expect(names()).toEqual(['가바이오']);
+    expect((screen.getByLabelText('기술평가 등급') as HTMLSelectElement).value).toBe('A, BBB'); expect(within(screen.getByTestId('grades')).getAllByRole('row')).toHaveLength(3);   // 비교표는 그대로
+    fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(names()).toHaveLength(2);
+  });
+  it('has no grade table when no deal has a grade', () => { render(<DealsBoard records={rs} today={T} asOf={T} />); expect(screen.queryByTestId('grades')).toBeNull(); });
+});

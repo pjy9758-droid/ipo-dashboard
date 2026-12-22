@@ -241,3 +241,12 @@ describe('수요예측 막대', () => {
     none({ results: full.results }); none({ listingType: 'spac' }); none({ offer: { ...full.offer, priceBandHigh: undefined } });
   });
 });
+
+describe('기술평가 등급', () => {
+  it('shows the grade beside the track and the agencies in 회사 정보', () => {
+    const r = rec({ id: 'g', name: '등급회사', track: 'tech' });
+    const { unmount } = render(<CompanyDetail record={r} today="2026-12-22" grade={{ g: ['A', 'BBB'], a: ['나이스디앤비', '한국발명진흥회'], o: true }} />);
+    expect(screen.getByRole('banner').textContent).toContain('기술평가 A, BBB'); expect(screen.getByTestId('tech-grade').textContent).toBe('나이스디앤비 A한국발명진흥회 BBB'); unmount();
+    render(<CompanyDetail record={r} today="2026-12-22" />); expect(screen.queryByTestId('tech-grade')).toBeNull();
+  });
+});

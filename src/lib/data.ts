@@ -1,3 +1,4 @@
+import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
@@ -85,6 +86,12 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: s
 /** 회사 id → 신고서 추정 손익과 실제 실적 (data/estimates.json). 아직 없으면 빈 값 */
 export function loadEstimates(): EstimatesFile['byId'] {
   return existsSync(join(process.cwd(), 'data', 'estimates.json')) ? (read('estimates.json') as EstimatesFile).byId : {};
+}
+
+/** 회사 id → 기술특례 전문평가 등급 (data/tech-grades.json). 읽지 못한 회사는 뺀다 */
+export function loadTechGrades(): TechGrades {
+  if (!existsSync(join(process.cwd(), 'data', 'tech-grades.json'))) return {};
+  return Object.fromEntries(Object.entries((read('tech-grades.json') as { byId: Record<string, TechGrade | { none: true }> }).byId).filter((e): e is [string, TechGrade] => 'g' in e[1]));
 }
 
 /** 회사 id → 증권신고서 투자위험요소 제목 (data/risks.json). 아직 없으면 빈 값 */

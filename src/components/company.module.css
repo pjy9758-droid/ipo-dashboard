@@ -133,3 +133,4 @@
 .simTable thead tr:last-child th:nth-child(1), .simTable thead tr:last-child th:nth-child(3), .simTable thead tr:last-child th:nth-child(5) { border-left: 1px solid var(--g100, #f2f4f6); }
 .simNa { color: var(--g500, #8b95a1) !important; font-size: 13px; }
 @media (max-width: 640px) { .dl { grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); } }   /* 휴대폰에서 값 칸이 화면 밖으로 나가지 않게 */
+.gradeLine { display: block; }

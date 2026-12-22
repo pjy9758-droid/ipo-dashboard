@@ -7,6 +7,7 @@ import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName, bizLine } from '@/lib/format';
+import { GRADE_GROUPS, gradeGroup, gradeStats, gradeText, type TechGrades } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
 import s from './listings.module.css';
@@ -23,7 +24,7 @@ const pctPt = (x: number | null) => (x == null ? DASH : `${x.toFixed(1)}%`);
 const tone = (x?: number | null) => (x == null ? '' : x >= 0 ? s.up : s.down);
 
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
-export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
+export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {} }: { grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useState(thisYear - 2);
   const [markets, setMarkets] = useState<Market[]>([]);
@@ -31,6 +32,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
   const [maxA, setMaxA] = useState('');
   const [q, setQ] = useState('');
   const [theme, setTheme] = useState('');
+  const [grade, setGrade] = useState('');
   const [like, setLike] = useState('');
   // 회사 상세의 '유사 딜에서 비교'에서 넘어오면 주소의 like로 연다 (?like=회사id)
   useEffect(() => {
@@ -42,10 +44,12 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
   const anchor = like ? peers[like] : undefined;
   // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)
   const why = useMemo(() => new Map((anchor?.similar ?? []).map(x => [x.id, reasonWithoutName(x.reason, x.name)])), [anchor]);
-  const rows = useMemo(() => anchor
+  const found = useMemo(() => anchor
     ? anchor.similar.flatMap(x => { const r = byId.get(x.id); return r ? [r] : []; })
     : similarDeals(records, { ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }, today, themes),
     [anchor, byId, records, from, markets, minA, maxA, q, theme, today, themes]);
+  const rows = useMemo(() => (grade && !anchor ? found.filter(r => grades[r.id] && gradeGroup(grades[r.id]) === grade) : found), [found, grade, anchor, grades]);
+  const byGrade = useMemo(() => gradeStats(found, grades), [found, grades]);   // 등급을 골라도 비교표는 그대로 둔다
   const anchorList = useMemo(() => Object.keys(peers).flatMap(id => { const r = byId.get(id); return r ? [r] : []; }).sort((a, b) => a.name.localeCompare(b.name, 'ko')), [peers, byId]);
   const sum = dealSummary(rows);
   const models = modelStats(rows);
@@ -96,7 +100,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
             <option value="">전체</option>
             {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
           </select>
-          {(markets.length > 0 || minA || maxA || q || theme) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); }}>필터 지우기</button>}
+        </FilterGroup>
+        <FilterGroup label="기술평가" aria="기술평가 등급 고르기">
+          <select aria-label="기술평가 등급" className={`${s.sel} ${grade ? d.themeOn : ''}`} value={grade} onChange={e => setGrade(e.target.value)}>
+            <option value="">전체</option>
+            {GRADE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
+          </select>
+          {(markets.length > 0 || minA || maxA || q || theme || grade) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); setGrade(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 
@@ -142,6 +152,21 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
         </section>
       </div>
 
+      {byGrade.length > 0 && (
+        <section className={d.gradeSec} data-testid="grades">
+          <h2 className={d.h2}>기술평가 등급별 비교 <small>등급을 누르면 그 딜만 봄</small></h2>
+          <table className={`${s.table} ${d.gradeT}`}>
+            <thead><tr><th>등급</th><th className={s.r}>딜</th><th className={s.r}>할인율</th><th className={s.r}>기관경쟁률</th><th className={s.r}>상단 이상</th><th className={s.r}>첫날</th><th className={s.r}>공모가 미만</th></tr></thead>
+            <tbody>{byGrade.map(g => (
+              <tr key={g.group}>
+                <td><button type="button" className={d.gradeBtn} aria-pressed={grade === g.group} onClick={() => { setLike(''); setGrade(grade === g.group ? '' : g.group); }}>{g.group}</button></td>
+                <td className={s.r}>{g.count}건</td><td className={s.r}>{pctPt(g.medianDiscount)}</td><td className={s.r}>{fmtComp(g.medianComp)}</td><td className={s.r}>{fmtPct(g.aboveBand, 0)}</td>
+                <td className={`${s.r} ${tone(g.avgFirstDay)}`}>{fmtSignedPct(g.avgFirstDay)}</td><td className={s.r}>{fmtPct(g.belowOffer, 0)}</td>
+              </tr>))}
+            </tbody>
+          </table>
+        </section>)}
+
       <h2 className={d.h2}>딜 목록 <small>최근 상장 순</small></h2>
       {anchor && (
         <div className={d.likeHead} data-testid="like-head">
@@ -164,7 +189,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                 <tr key={r.id}>
                   <td className={s.name}><Link href={`/company/${r.id}/`} {...(r.name.length > 8 ? { 'data-long': '' } : {})}><span data-testid="deal-name">{r.name}</span></Link>
                     <span className={d.meta} data-testid="deal-meta"><MarketTag market={r.market} />{leadBrokers(r).length > 0 && <span className={d.uw} data-testid="deal-uw">{leadBrokers(r).join('·')}</span>}</span>
-                    {tr && <small className={d.tr}>{tr}</small>}</td>
+                    {tr && <small className={d.tr}>{tr}</small>}{grades[r.id] && <small className={d.tr} data-testid="deal-grade">기술평가 {gradeText(grades[r.id])}</small>}</td>
                   <td>{r.dates.listing}</td>
                   <td className={d.biz} data-testid="deal-biz">
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}

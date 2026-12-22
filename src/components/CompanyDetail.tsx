@@ -14,6 +14,7 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPc
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
+import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 
@@ -39,7 +40,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {} }: { nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade }: { grade?: TechGrade; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -55,7 +56,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
-  const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], r.offer.underwriters.join(', ')];
+  const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], ...(grade ? [`기술평가 ${gradeText(grade)}`] : []), r.offer.underwriters.join(', ')];
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
   const val = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
@@ -157,6 +158,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <h2>회사 정보</h2>
             <dl className={s.dl} data-testid="profile">
               <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
+              {grade?.a && <><dt>기술평가</dt><dd data-testid="tech-grade">{gradeLines(grade).map(t => <span key={t} className={s.gradeLine}>{t}</span>)}</dd></>}
               <dt>대표이사</dt><dd>{p?.ceo ?? DASH}</dd>
               <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>
               <dt>소속부</dt><dd>{p?.companyType ?? DASH}</dd>
