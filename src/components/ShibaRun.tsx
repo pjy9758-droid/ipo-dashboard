@@ -27,10 +27,10 @@ function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, c
   g.beginPath(); g.moveTo(-left, floor + 7); g.lineTo(FIELD.w, floor + 7); g.stroke(); g.setLineDash([]);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 2.5;
   for (const t of r.things) {
-    const cx = t.x + t.w / 2, cy = floor - t.y - t.h / 2, ok = t.kind === '승인';
+    const cx = t.x + t.w / 2, cy = floor - t.y - t.h / 2, ok = t.kind === '승인', up = t.y > 0;
     g.save(); g.translate(cx, cy); g.fillStyle = '#fff'; g.strokeStyle = ok ? RED : INK; g.beginPath();
-    if (ok) { g.rotate(-0.2); g.arc(0, 0, t.w / 2 - 1.5, 0, Math.PI * 2); } else g.roundRect(-t.w / 2 + 1.5, -t.h / 2 + 1.5, t.w - 3, t.h - 3, 5);
-    g.fill(); g.stroke(); g.fillStyle = ok ? RED : INK; g.font = `800 ${ok ? 15 : 16}px 'Pretendard Variable', system-ui, sans-serif`; g.fillText(t.kind, 0, 1); g.restore();
+    if (up) { g.rotate(-0.2); g.arc(0, 0, t.w / 2 - 1.5, 0, Math.PI * 2); } else g.roundRect(-t.w / 2 + 1.5, -t.h / 2 + 1.5, t.w - 3, t.h - 3, 5);
+    g.fill(); g.stroke(); g.fillStyle = ok ? RED : INK; g.font = `800 ${up ? (t.kind.length > 2 ? 12.5 : 15) : 16}px 'Pretendard Variable', system-ui, sans-serif`; g.fillText(t.kind, 0, 1); g.restore();
   }
   if (dog.complete && dog.naturalWidth) {
     const frame = r.y > 0 ? 2 : Math.floor((r.time || walk.steps) * 14) % 8;   // 공중에서는 발을 벌린 그림
@@ -44,7 +44,7 @@ function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, c
   }
 }
 
-/** 시바 장애물 넘기: 미승인·철회 도장은 뛰어넘고 승인 도장은 먹는다. 놓쳐도 끝난다. 시바는 바닥 띠에서 있던 자리(from, 화면 px)에서 출발점까지 걸어와 기다리고, 시작하기를 누르면 달린다 */
+/** 시바 장애물 넘기: 승인 도장은 바닥이든 위든 모두 먹고 미승인·철회 도장은 모두 피한다. 놓쳐도 끝난다. 시바는 바닥 띠에서 있던 자리(from, 화면 px)에서 출발점까지 걸어와 기다리고, 시작하기를 누르면 달린다 */
 export function ShibaRun({ from, crowns, onRank, onClose }: { from?: number; /** 높이뛰기, 장애물 넘기 순서로 왕관을 쓰는 순위 */ crowns?: number[]; onRank?: (rank: number) => void; onClose: () => void }) {
   const [phase, setPhase] = useState<'enter' | 'ready' | 'run' | 'over'>('enter');
   const [points, setPoints] = useState(0), [top, setTop] = useState(0);
@@ -80,7 +80,7 @@ export function ShibaRun({ from, crowns, onRank, onClose }: { from?: number; /**
       const r = run.current ?? newRun(), field = canvas.current?.getBoundingClientRect();
       const w = walk.current ??= { x: from === undefined || !field?.width ? FIELD.w : (from - field.left) / view(field.width).k - view(field.width).left - DOG.w / 2, steps: 0, pace: PACE };
       if (!w.steps) w.pace = Math.max(PACE, Math.abs(DOG.x - w.x) / 1.2);   // 멀리 있어도 1초 남짓이면 닿게
-      const dt = last === undefined ? 0 : Math.min(0.05, (now - last) / 1000); last = now;   // 다른 창에 다녀오면 그동안은 멈춘 것으로 친다
+      const dt = last === undefined ? 0 : Math.min(0.1, (now - last) / 1000); last = now;   // 다른 창에 다녀오면 그동안은 멈춘 것으로 친다
       if (phase === 'enter') {
         const gap = DOG.x - w.x, go = w.pace * dt; w.steps += dt;
         if (Math.abs(gap) <= go) { w.x = DOG.x; w.steps = 0; setPhase('ready'); } else w.x += Math.sign(gap) * go;
@@ -112,7 +112,7 @@ export function ShibaRun({ from, crowns, onRank, onClose }: { from?: number; /**
         <div className={s.view}>
           <header className={s.head}><b data-testid="run-score">{n(points)}점</b>{top > 0 && <span>오늘 1위 {n(top)}점</span>}
             <button type="button" className={s.close} aria-label="닫기" onClick={onClose}><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button></header>
-          {phase === 'ready' && <div className={s.panel}><span>회색 도장은 뛰어넘고 빨간 승인 도장은 놓치지 말고 먹기</span>
+          {phase === 'ready' && <div className={s.panel}><span>빨간 승인은 모두 먹고 회색 도장은 모두 피하기</span>
             <span className={s.pc}>화면이나 스페이스를 눌러 점프</span><span className={s.phone}>화면을 눌러 점프</span><button type="button" onClick={start}>시작하기</button></div>}
           {phase === 'over' && end && <div className={s.panel} data-testid="run-over">
             <span>{end.hit === '승인' ? '승인 도장을 놓쳤습니다' : `${end.hit} 도장에 걸렸습니다`}</span><b>{n(points)}점</b>

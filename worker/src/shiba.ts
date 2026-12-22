@@ -27,12 +27,13 @@ export function parseJump(b: unknown): { cid: string; cm: number } | null {
   return { cid: x.cid, cm: toCm(x.px) };
 }
 
-/** 장애물 넘기 점수. 1초에 10점, 승인 도장은 약 1초에 하나까지 나오므로 그보다 많은 점수는 받지 않는다 */
+/** 장애물 넘기 점수. 1초에 10점, 승인 도장은 처음에 약 1초에 하나까지, 오래 버틸수록 더 자주 나온다. 그보다 많은 점수는 받지 않는다 */
 export function parseRun(b: unknown): { cid: string; score: number } | null {
   const x = (b ?? {}) as { cid?: unknown; score?: unknown; ms?: unknown };
   if (typeof x.cid !== 'string' || !/^[a-z0-9-]{8,64}$/i.test(x.cid) || !Number.isInteger(x.score) || typeof x.ms !== 'number' || !(x.ms > 0 && x.ms < 3_600_000)) return null;
   const score = x.score as number;
-  return score >= 0 && score <= x.ms / 1000 * 23 + 20 ? { cid: x.cid, score } : null;
+  const t = x.ms / 1000;
+  return score >= 0 && score <= 25 * t + 0.24 * t * t + 20 ? { cid: x.cid, score } : null;
 }
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }
