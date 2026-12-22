@@ -126,3 +126,29 @@ describe('관리자: AI에게 묻기 사용 현황', () => {
     expect(box.textContent).toContain('투자 권유');
   });
 });
+
+import { pageRows } from '@/lib/page-names';
+describe('많이 본 페이지 표', () => {
+  it('shows menu names with views and share instead of raw paths', async () => {
+    await setup(); login('right');
+    const t = await screen.findByTestId('admin-pages', {}, { timeout: 5000 });
+    expect(t.textContent).toContain('홈');
+    expect(t.textContent).toContain('20');
+    expect(t.textContent).toContain('100%');
+  });
+});
+
+describe('많이 본 페이지 이름', () => {
+  it('names pages by menu, groups company pages, and gives each share of views', () => {
+    const rows = pageRows([
+      { path: '/', views: 50 }, { path: '/brokers/', views: 20 }, { path: '/company/a-1/', views: 15 },
+      { path: '/company/b-2/', views: 10 }, { path: '/deals/risks', views: 5 },
+    ]);
+    expect(rows.map(r => r.name)).toEqual(['홈', '회사 상세', '심사 청구 순위', '투자위험 비교']);
+    expect(rows[1]).toMatchObject({ views: 25, group: '', share: 0.25 });
+    expect(rows[2]).toMatchObject({ group: '주관사', path: '/brokers/' });
+  });
+  it('keeps an unknown path as it is', () => {
+    expect(pageRows([{ path: '/old-page/', views: 3 }])[0].name).toBe('/old-page/');
+  });
+});

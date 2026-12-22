@@ -1,4 +1,5 @@
 'use client';
+import { pageRows } from '@/lib/page-names';
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { decryptJson, type AdminPack } from '@/lib/admin-crypto';
@@ -100,8 +101,8 @@ export function AdminBoard() {
               <tbody>{[...v.daily].reverse().map(d => <tr key={d.date}><td>{md(d.date)}</td><td>{WEEK[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</td><td className={s.r}>{d.views.toLocaleString()}</td><td className={s.r}>{d.visits.toLocaleString()}</td></tr>)}</tbody></table>
           </div>
           <div className={s.two}>
-            <table className={s.table}><thead><tr><th>많이 본 페이지</th><th>조회</th></tr></thead>
-              <tbody>{v.pages.slice(0, 10).map(p => <tr key={p.path}><td>{p.path}</td><td>{p.views.toLocaleString()}</td></tr>)}</tbody></table>
+            <table className={s.table} data-testid="admin-pages"><thead><tr><th>많이 본 페이지</th><th>메뉴</th><th className={s.r}>조회</th><th className={s.r}>비율</th></tr></thead>
+              <tbody>{pageRows(v.pages).slice(0, 10).map(p => <tr key={p.path}><td title={p.path}>{p.name}</td><td className={s.muted}>{p.group}</td><td className={s.r}>{p.views.toLocaleString()}</td><td className={s.r}>{Math.round(p.share * 100)}%</td></tr>)}</tbody></table>
             <table className={s.table}><thead><tr><th>기기</th><th>조회</th></tr></thead>
               <tbody>{v.devices.map(d => <tr key={d.type}><td>{DEVICE[d.type] ?? d.type}</td><td>{d.views.toLocaleString()}</td></tr>)}</tbody></table>
           </div>
