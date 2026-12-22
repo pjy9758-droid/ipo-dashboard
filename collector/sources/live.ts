@@ -21,3 +21,11 @@ export function liveSnapshot(records: IpoRecord[], rows: { name: string; listing
   }
   return { date, at, final: at >= '15:30', byId };
 }
+
+/** 정기 수집용: 오늘 상장한 회사는 장 마감(15:30) 뒤 15:40 전까지 KIND 가격을 첫날 종가로 쓰지 않는다.
+ *  장중에는 KIND가 기준가(=공모가)나 그때 가격을 주어 첫날 수익률이 +0.0%처럼 틀리게 남는다 */
+export function dropUnclosed<T extends { listing: string; firstDayClose?: number; latest?: number }>(rows: T[], now: Date): T[] {
+  const t = kst(now), date = t.slice(0, 10), at = t.slice(11, 16);
+  if (at >= '15:40') return rows;
+  return rows.map(x => (x.listing === date ? { ...x, firstDayClose: undefined, latest: undefined } : x));
+}

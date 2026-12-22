@@ -26,3 +26,14 @@ describe('liveSnapshot', () => {
     expect(liveSnapshot([A, B, C], rows, new Date('2026-12-21T06:40:00Z')).final).toBe(true);
   });
 });
+
+import { dropUnclosed } from '../../collector/sources/live';
+describe('상장 당일 장 마감 전 가격은 첫날 종가로 쓰지 않는다', () => {
+  const rows = [{ name: '데스틴파워', listing: '2026-12-22', firstDayClose: 6000, latest: 6000 }, { name: '어제상장', listing: '2026-12-21', firstDayClose: 9000 }];
+  it('drops today\'s listing price before 15:40 KST, keeps it after', () => {
+    const noon = dropUnclosed(rows, new Date('2026-12-22T03:00:00Z'));           // KST 12:00
+    expect(noon[0].firstDayClose).toBeUndefined(); expect(noon[0].latest).toBeUndefined();
+    expect(noon[1].firstDayClose).toBe(9000);
+    expect(dropUnclosed(rows, new Date('2026-12-22T07:00:00Z'))[0].firstDayClose).toBe(6000);   // KST 16:00
+  });
+});

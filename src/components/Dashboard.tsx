@@ -291,10 +291,14 @@ function ValCell({ r }: { r: IpoRecord }) {
 }
 
 /** 공모가 대비 현재 등락률, 아래에 첫날 종가 기준 */
-function ReturnCell({ r }: { r: IpoRecord }) {
+function ReturnCell({ r, today }: { r: IpoRecord; today?: string }) {
   const now = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
   const first = returnOf(r, r.prices.firstDayClose);
   const tone = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
+  // 상장 당일 가격이 아직 없으면 언제 나오는지 적는다
+  if (now == null && today && r.dates.listing === today) return (
+    <div className={`${s.col} ${s.wide}`} data-testid="return"><span className={s.wait}>장 마감 후 반영</span></div>
+  );
   return (
     <div className={`${s.col} ${s.wide}`} data-testid="return">
       <b className={tone(now)}>{fmtSignedPct(now)}</b>
@@ -391,7 +395,7 @@ function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, 
                   : vt === 'now'
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
-                  : <ReturnCell r={r} />}
+                  : <ReturnCell r={r} today={today} />}
                 {(() => { const k = mobileKey(r, fs ? (STAGE_TAB[fs] ?? 'now') : tab, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span></div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>

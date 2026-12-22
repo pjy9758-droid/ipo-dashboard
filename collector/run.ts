@@ -110,7 +110,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     const [preReviews, offerings, prices] = [
       await inWindows(deps.from, today, deps.fetch.kindPreReviews),
       await inWindows(deps.from, today, deps.fetch.kindOfferings),
-      await inWindows(deps.from, today, deps.fetch.kindPrices),
+      await inWindows(deps.from, today, deps.fetch.kindPrices).then(p => dropUnclosed(p, now)),
     ];
     // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
     // KIND 공모기업 목록에 빠진 상장사(예: 2016년 녹십자랩셀)는 상장일 45일 전을 신고서 제출일로 보고 맞춰 본다
@@ -205,6 +205,7 @@ import { pathToFileURL } from 'node:url';
 import { fetchKindPreReviews, fetchKindOfferings, fetchKindPrices, fetchKindPreReviewDetail } from './sources/kind';
 import { fetchDartData, fetchDocument, fetchDartCorpCodes, fetchDartDisclosures } from './sources/dart';
 import { collectHoldings } from './holdings';
+import { dropUnclosed } from './sources/live';
 import { fetchNews, fetchPolicyNews, fetchCompanyNews, mergeNewsHistory } from './sources/news';
 import { fetchFscPress } from './sources/fsc';
 import { detectScheduleChanges, mergeScheduleChanges, type ScheduleChange } from '../src/lib/schedule-changes';

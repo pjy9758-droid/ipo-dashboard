@@ -890,3 +890,14 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     expect(screen.queryByRole('group', { name: '시장' })).toBeNull();   // 하나만 열린다
   });
 });
+
+describe('상장 당일 가격이 아직 없을 때', () => {
+  it('says the return comes after the close instead of a dash', () => {
+    const r = rec({ id: 'td', name: '오늘상장사', listingType: 'general', reviewOutcome: 'approved',
+      dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-11-25', subscriptionEnd: '2026-11-26', listing: TODAY },
+      offer: { finalPrice: 6000, underwriters: ['한국투자증권'] } });
+    render(<Dashboard records={[...records, r]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    expect(screen.getAllByTestId('return').some(c => c.textContent!.includes('장 마감 후 반영'))).toBe(true);
+  });
+});

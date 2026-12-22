@@ -429,3 +429,4 @@
 .ddMenu[data-list] button[aria-pressed="false"] { color: var(--g500) !important; font-weight: 500; }
 .ddMenu[data-list] button[aria-pressed="true"]::after { content: ''; flex-shrink: 0; width: 10px; height: 5px; border-left: 2px solid var(--g800); border-bottom: 2px solid var(--g800); transform: rotate(-45deg) translateY(-2px); }
 .ddFoot { border-top: 1px solid var(--g100); margin: 4px 0 0; padding: 8px 10px 2px; font-size: 13px; color: var(--g500); }
+.wait { font-size: 13px; color: var(--g500); white-space: nowrap; }
