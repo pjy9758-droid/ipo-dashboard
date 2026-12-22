@@ -35,11 +35,6 @@ function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk) {
   }
 }
 
-/** 점프시킨 사람에게만 화면 구석에 잠깐 뜨는 버튼 */
-export function ShibaDoor({ left, onOpen }: { left: boolean; onOpen: () => void }) {
-  return createPortal(<button type="button" className={`${s.door} ${left ? s.doorLeft : ''}`} onClick={onOpen}>시바 장애물 넘기</button>, document.body);
-}
-
 /** 시바 장애물 넘기: 미승인·철회 도장은 뛰어넘고 승인 도장은 먹는다. 시바는 바닥 띠에서 있던 자리(from, 화면 px)에서 출발점까지 걸어와 기다리고, 시작하기를 누르면 달린다 */
 export function ShibaRun({ from, onClose }: { from?: number; onClose: () => void }) {
   const [phase, setPhase] = useState<'enter' | 'ready' | 'run' | 'over'>('enter');
@@ -97,11 +92,12 @@ export function ShibaRun({ from, onClose }: { from?: number; onClose: () => void
   }, [phase, from]);
 
   return createPortal(
-    <div className={s.veil}>
+    // 놀이판 밖이나 길 아래를 눌러도 뛴다 (버튼은 빼고)
+    <div className={s.veil} data-run={phase === 'run' ? '1' : undefined} onPointerDown={e => { if (!(e.target as HTMLElement).closest('button')) tap(); }}>
       <div className={s.box} role="dialog" aria-modal="true" aria-label="시바 장애물 넘기" tabIndex={-1} ref={box}>
         <header className={s.head}><b data-testid="run-score">{points.toLocaleString('ko-KR')}점</b>{top > 0 && <span>오늘 1위 {top.toLocaleString('ko-KR')}점</span>}
           <button type="button" className={s.close} aria-label="닫기" onClick={onClose}><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button></header>
-        <div className={s.field} ref={board} data-testid="run-board" data-run={phase === 'run' ? '1' : undefined} onPointerDown={tap}>
+        <div className={s.field} ref={board} data-testid="run-board">
           <canvas ref={canvas} className={s.canvas} />
           {phase === 'ready' && <div className={s.ready}><span>회색 도장은 뛰어넘고 빨간 승인 도장은 먹으면 10점</span><button type="button" onClick={start}>시작하기</button></div>}
           {phase === 'over' && end && <div className={s.over} data-testid="run-over">

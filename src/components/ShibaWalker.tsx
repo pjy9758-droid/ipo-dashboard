@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { todayKst } from '@/lib/dates';
 import { sendJump, type Rank } from '@/lib/shiba-server';
-import { ShibaDoor, ShibaRun } from './ShibaRun';
+import { ShibaRun } from './ShibaRun';
 import s from './shiba.module.css';
 
 const MIN = 30;   // 가장 낮은 점프(px)
@@ -22,13 +22,12 @@ export function ShibaWalker() {
   const [jump, setJump] = useState<{ h: number; t: number } | null>(null);
   const [tip, setTip] = useState<{ cm: number; left: boolean; r?: Rank } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined), turn = useRef(0);
-  const [door, setDoor] = useState<{ left: boolean } | null>(null);   // 점프한 사람에게만 잠깐 보이는 장애물 넘기 버튼
   const [game, setGame] = useState<{ from: number } | null>(null);
-  const walker = useRef<HTMLDivElement>(null), doorTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const walker = useRef<HTMLDivElement>(null);
   const [king, setKing] = useState(0);   // 왕관을 쓰는 순위 (0이면 없음)
   useEffect(() => {
     try { const [day, rank] = (localStorage.getItem(CROWN_KEY) ?? '').split(' '); if (day === todayKst() && METAL[Number(rank)]) setKing(Number(rank)); } catch { /* 저장소를 막아 둔 브라우저 */ }
-    return () => { clearTimeout(timer.current); clearTimeout(doorTimer.current); };
+    return () => clearTimeout(timer.current);
   }, []);
   const close = useCallback(() => setGame(null), []);
   const crown = (rank: number) => {
@@ -43,19 +42,18 @@ export function ShibaWalker() {
     const h = Math.round(MIN + Math.random() * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
     const cm = Math.round(h / PX_PER_CM * 10) / 10, me = ++turn.current;
     setJump({ h, t });
-    const right = dog.left + dog.width / 2 > box.left + box.width / 2;
-    setTip({ cm, left: right }); setDoor({ left: right });   // 버튼은 시바와 반대쪽 구석에
-    clearTimeout(doorTimer.current); doorTimer.current = setTimeout(() => setDoor(null), t + 8000);   // 화면 오른쪽 반에 있으면 왼쪽에 띄워 잘리지 않게
-    clearTimeout(timer.current); timer.current = setTimeout(() => setTip(null), t + 4000);
+    setTip({ cm, left: dog.left + dog.width / 2 > box.left + box.width / 2 });   // 화면 오른쪽 반에 있으면 왼쪽에 띄워 잘리지 않게
+    clearTimeout(timer.current); timer.current = setTimeout(() => setTip(null), t + 6000);
     sendJump(h).then(r => { if (r && me === turn.current) { setTip(x => x && { ...x, r }); crown(r.rank); } });
   };
   return (
     <div className={s.track} aria-hidden="true">
       <div className={s.walker} ref={walker} data-testid="shiba-walker" data-away={game ? '1' : undefined}>
-        {tip && <div className={`${s.tip} ${tip.left ? s.tipLeft : ''}`} data-testid="shiba-tip">
-          <b>{tip.cm.toFixed(1)}cm</b>
+        {tip && <div className={`${s.tip} ${tip.left ? s.tipLeft : ''}`}>
+          <div data-testid="shiba-tip"><b>{tip.cm.toFixed(1)}cm</b>
           {tip.r && <span>오늘 내 최고 {tip.r.best.toFixed(1)}cm</span>}
-          {tip.r && <span>오늘 {tip.r.total.toLocaleString('ko-KR')}명 중 {tip.r.rank.toLocaleString('ko-KR')}위</span>}
+          {tip.r && <span>오늘 {tip.r.total.toLocaleString('ko-KR')}명 중 {tip.r.rank.toLocaleString('ko-KR')}위</span>}</div>
+          <button type="button" tabIndex={-1} onClick={() => { const b = walker.current!.getBoundingClientRect(); setTip(null); setGame({ from: b.left + b.width / 2 }); }}>시바 장애물 넘기</button>
         </div>}
         <div className={s.hop} data-testid="shiba-hop" data-jump={jump ? '1' : undefined}
           style={jump ? { '--jump': `${jump.h}px`, '--jump-time': `${jump.t}ms` } as CSSProperties : undefined}
@@ -68,7 +66,6 @@ export function ShibaWalker() {
           </div>
         </div>
       </div>
-      {door && !game && <ShibaDoor left={door.left} onOpen={() => { const b = walker.current!.getBoundingClientRect(); setTip(null); setDoor(null); setGame({ from: b.left + b.width / 2 }); }} />}
       {game && <ShibaRun from={game.from} onClose={close} />}
     </div>
   );

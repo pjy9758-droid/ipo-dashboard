@@ -9,7 +9,8 @@ export interface Run {
 }
 const AIR = 0.7, PEAK = 105;                          // 떠 있는 시간(초)과 가장 높은 곳
 const UP = 4 * PEAK / AIR, FALL = 2 * UP / AIR;
-const TICK = 1 / 240, SLOW = 250, FAST = 620, HOLD = 0.12;
+const TICK = 1 / 240, SLOW = 260, FAST = 780, GAIN = 12,   // 빠르기: 1초마다 GAIN씩, 약 43초 뒤 가장 빠르다
+   HOLD = 0.12;
 
 export const newRun = (rand: () => number = Math.random): Run => ({ time: 0, speed: SLOW, y: 0, vy: 0, things: [], caught: 0, next: 0.6, want: 0, rest: 0, rand });
 export const score = (r: Run) => Math.floor(r.time * 10) + r.caught * 10;
@@ -19,7 +20,7 @@ function spawn(r: Run) {
   const kind = r.rand() < 0.5 ? '미승인' : '철회', w = kind === '미승인' ? 64 : 48;
   r.things.push({ kind, x: FIELD.w, y: 0, w, h: 32 });
   // 뛰고 내려온 뒤 다시 뛸 틈은 늘 남긴다. 빨라질수록 틈이 좁아진다
-  const hard = (r.speed - SLOW) / (FAST - SLOW), gap = 1.05 - 0.1 * hard + r.rand() * (0.9 - 0.4 * hard);
+  const hard = (r.speed - SLOW) / (FAST - SLOW), gap = 1.05 - 0.15 * hard + r.rand() * (0.9 - 0.5 * hard);
   r.next = gap;
   if (r.rand() < 0.4) r.things.push({ kind: '승인', x: FIELD.w + (gap > 1.6 ? gap / 2 * r.speed : w / 2 - 22), y: 88, w: 44, h: 44 });
 }
@@ -31,7 +32,7 @@ const touches = (r: Run, t: Thing) => {
 };
 
 function tick(r: Run) {
-  r.time += TICK; r.speed = Math.min(FAST, SLOW + r.time * 4);
+  r.time += TICK; r.speed = Math.min(FAST, SLOW + r.time * GAIN);
   if (r.want > 0) { if (r.y === 0) { r.vy = UP; r.want = 0; } else r.want -= TICK; }
   if (r.vy || r.y) { r.y += r.vy * TICK; r.vy -= FALL * TICK; if (r.y <= 0) { r.y = 0; r.vy = 0; } }
   r.next -= TICK; if (r.next <= 0) spawn(r);

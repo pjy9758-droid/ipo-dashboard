@@ -42,6 +42,7 @@ import { parseRun } from '../../worker/src/shiba';
 describe('장애물 넘기 순위', () => {
   it('takes a score only when that many points fit in the time played', () => {
     expect(parseRun({ cid: 'abcd-1234', score: 184, ms: 14000 })).toEqual({ cid: 'abcd-1234', score: 184 });
+    expect(parseRun({ cid: 'abcd-1234', score: 1380, ms: 60000 })).toBeTruthy();   // 도장이 가장 촘촘할 때 다 먹은 점수
     for (const bad of [{ cid: 'abcd-1234', score: 9000, ms: 5000 }, { cid: 'abcd-1234', score: -1, ms: 5000 }, { cid: 'abcd-1234', score: 1.5, ms: 5000 }, { cid: 'abcd-1234', score: 20, ms: '9' }, { cid: '<x>', score: 10, ms: 5000 }, {}, null]) expect(parseRun(bad)).toBeNull();
   });
   it('ranks scores on their own board, not cut by the jump limit, and tells today\'s top score', async () => {

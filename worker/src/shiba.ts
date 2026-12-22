@@ -32,7 +32,7 @@ export function parseRun(b: unknown): { cid: string; score: number } | null {
   const x = (b ?? {}) as { cid?: unknown; score?: unknown; ms?: unknown };
   if (typeof x.cid !== 'string' || !/^[a-z0-9-]{8,64}$/i.test(x.cid) || !Number.isInteger(x.score) || typeof x.ms !== 'number' || !(x.ms > 0 && x.ms < 3_600_000)) return null;
   const score = x.score as number;
-  return score >= 0 && score <= x.ms / 1000 * 21 + 20 ? { cid: x.cid, score } : null;
+  return score >= 0 && score <= x.ms / 1000 * 23 + 20 ? { cid: x.cid, score } : null;
 }
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }

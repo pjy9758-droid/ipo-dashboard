@@ -1,11 +1,5 @@
-/* 점프시키면 화면 구석에 잠깐 뜨는 작은 버튼 */
-.door { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 7px 12px; border: 1px solid var(--g300); border-radius: 9px; background: #fff; color: var(--g800); font: inherit; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-.door:hover { border-color: var(--g500); }
-.doorLeft { right: auto; left: 14px; }
-@media (max-width: 960px) { .door { bottom: 92px; } }   /* 좁은 화면에서는 시바와 말풍선이 바닥을 다 쓰므로 그 위에 */
-
 /* 시바 장애물 넘기: 화면 아래쪽, 시바가 걷던 자리 위에 뜨는 놀이판. 폰과 PC가 같은 비율(480:230)이라 보이는 거리도 같다 */
-.veil { position: fixed; inset: 0; z-index: 100; display: grid; justify-items: center; align-items: end; padding: 12px; background: rgba(25, 31, 40, .5); }
+.veil { position: fixed; inset: 0; z-index: 100; display: grid; justify-items: center; align-items: end; padding: 12px; background: rgba(25, 31, 40, .5); touch-action: none; -webkit-tap-highlight-color: transparent; }
 .box { width: min(760px, 100%, calc((100dvh - 130px) * 480 / 230));   /* 눕힌 폰에서도 화면 안에 */ background: #fff; border-radius: 14px; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .head { display: flex; align-items: center; gap: 14px; padding: 12px 12px 8px 20px; font-variant-numeric: tabular-nums; }
 .head b { font-size: 24px; font-weight: 800; white-space: nowrap; }
@@ -13,8 +7,8 @@
 .close { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--g600); cursor: pointer; }
 .head b + .close { margin-left: auto; }
 .close:hover { background: var(--g100); }
-.field { position: relative; aspect-ratio: 480 / 230; touch-action: none; -webkit-tap-highlight-color: transparent; }
-.field[data-run] { cursor: pointer; }
+.field { position: relative; aspect-ratio: 480 / 230; -webkit-tap-highlight-color: transparent; }
+.veil[data-run] { cursor: pointer; }
 .canvas { display: block; width: 100%; height: 100%; }
 .ready { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 0 16px 8%; text-align: center; font-size: 15px; color: var(--g700); word-break: keep-all; cursor: default; }
 .over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3px; background: rgba(255, 255, 255, .92); font-size: 15px; line-height: 1.35; color: var(--g700); white-space: nowrap; cursor: default; font-variant-numeric: tabular-nums; }
@@ -25,4 +19,4 @@
 .phone { display: none; }
 @media (hover: none) { .pc { display: none; } .phone { display: inline; } }
 @media (max-width: 480px) { .over { gap: 1px; font-size: 14px; } .over b { font-size: 26px; } .over button { margin-top: 5px; padding: 6px 18px; } .ready { font-size: 14px; } }
-@media print { .door, .veil { display: none; } }
+@media print { .veil { display: none; } }

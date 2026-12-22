@@ -26,8 +26,8 @@ describe('시바 장애물 넘기 규칙', () => {
     for (let seed = 1; seed <= 40; seed++) expect(play(seed, 120).hit, `seed ${seed}`).toBeUndefined();
   });
   it('gets faster up to a limit', () => {
-    const a = play(3, 5), b = play(3, 60), c = play(3, 119);
-    expect(b.speed).toBeGreaterThan(a.speed * 1.4); expect(c.speed).toBeLessThanOrEqual(620);
+    const a = play(3, 1), b = play(3, 15), c = play(3, 119);
+    expect(b.speed).toBeGreaterThan(a.speed * 1.6); expect(c.speed).toBeGreaterThan(700); expect(c.speed).toBeLessThanOrEqual(780);
   });
   it('gives 10 points a second and 10 for each 승인 stamp caught in the air', () => {
     const r = newRun(() => 0.5); r.things = [{ kind: '승인', x: DOG.x, y: 80, w: 44, h: 44 }]; r.next = 99;
