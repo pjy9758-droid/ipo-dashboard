@@ -92,7 +92,7 @@ export function sizeShare(records: IpoRecord[], range: YearRange) {
   });
 }
 
-/** 상장주선인별 예비심사 결과 (결과 나온 날 기준). 승인율 = 승인 ÷ (승인 + 미승인), 철회율 = 철회 ÷ 전체 */
+/** 상장주선인별 예비심사 결과 (결과 나온 날 기준). 승인율 = 승인 ÷ (승인 + 미승인 + 철회), 심사 청구 순위와 같은 기준. 철회율 = 철회 ÷ 전체 */
 export function approvalRates(records: IpoRecord[], range: YearRange) {
   const m = new Map<string, { approved: number; rejected: number; withdrawn: number }>();
   for (const r of records) {
@@ -105,7 +105,7 @@ export function approvalRates(records: IpoRecord[], range: YearRange) {
   }
   return [...m].map(([broker, c]) => {
     const total = c.approved + c.rejected + c.withdrawn;
-    return { broker, total, ...c, approvalRate: c.approved + c.rejected ? c.approved / (c.approved + c.rejected) : null, withdrawalRate: c.withdrawn / total };
+    return { broker, total, ...c, approvalRate: c.approved / total, withdrawalRate: c.withdrawn / total };
   }).sort((a, b) => b.total - a.total || a.broker.localeCompare(b.broker))
     .slice(0, 20);
 }

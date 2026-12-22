@@ -246,3 +246,12 @@ describe('아직 상장하지 않은 회사', () => {
     expect(one([L('c', 'NH투자증권', '2026-12-29')])).toBe(one([]));
   });
 });
+
+describe('예비심사 승인율 설명', () => {
+  it('says withdrawals count like rejections, with no leftover note about leaving them out', () => {
+    render(<CompeteBoard records={[]} codes={{}} today="2026-12-22" asOf="2026-12-22" />);
+    fireEvent.click(screen.getByRole('button', { name: '예비심사 승인율' }));
+    const t = screen.getByTestId('approval').textContent!;
+    expect(t).toContain('승인 ÷ (승인 + 미승인 + 철회)'); expect(t).not.toMatch(/철회를 뺀|승인율에서 뺍니다/);
+  });
+});

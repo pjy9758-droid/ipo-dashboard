@@ -35,14 +35,15 @@ describe('sizeShare', () => {
 });
 
 describe('approvalRates', () => {
-  it('per listing sponsor: approved, rejected and withdrawn by result date; approval rate leaves withdrawals out', () => {
+  it('per listing sponsor: approved, rejected and withdrawn by result date; withdrawals count against the approval rate', () => {
     const P = (id: string, sp: string[], out: 'approved' | 'rejected' | 'withdrawn', d = '2025-06-01') =>
       rec({ id, dates: { preReviewFiled: '2025-01-01', reviewResult: d }, reviewOutcome: out, preReview: { sponsors: sp } });
     const rs = [P('a', ['엔에이치투자증권(주)'], 'approved'), P('b', ['엔에이치투자증권(주)'], 'approved'), P('c', ['엔에이치투자증권(주)'], 'rejected'),
       P('d', ['엔에이치투자증권(주)'], 'withdrawn'), P('old', ['엔에이치투자증권(주)'], 'rejected', '2020-01-01')];
     const nh = approvalRates(rs, R).find(x => x.broker === 'NH')!;
     expect(nh).toMatchObject({ total: 4, approved: 2, rejected: 1, withdrawn: 1 });
-    expect(nh.approvalRate).toBeCloseTo(2 / 3);
+    expect(nh.approvalRate).toBeCloseTo(nh.approved / nh.total);   // 철회도 미승인처럼 분모에 (심사 청구 순위와 같은 기준)
+    expect(nh.withdrawn).toBeGreaterThan(0);
     expect(nh.withdrawalRate).toBeCloseTo(1 / 4);
   });
 });

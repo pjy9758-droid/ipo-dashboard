@@ -149,7 +149,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       )}
       {view === 'approval' && (
         <div data-testid="approval">
-          <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 철회를 뺀 승인 ÷ (승인 + 미승인)</p>
+          <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 승인 ÷ (승인 + 미승인 + 철회)</p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.rateT} ${s.rateNarrow}`}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.mixTh}>구성 <small className={s.mixKey}><i className={s.mixOk} />승인 <i className={s.mixNo} />미승인 <i className={s.mixOut} />철회</small></th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
@@ -164,7 +164,6 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
             ))}</tbody>
           </table>
         </div>
-        <p className={s.secNote}>철회는 회사 사정(시장 상황, 실적 변화)인 경우가 많아 승인율에서 뺍니다.</p>
         </div>
       )}
       {view === 'durations' && (
