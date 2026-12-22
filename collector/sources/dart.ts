@@ -289,8 +289,8 @@ import type { DartOffering, DartDemandResult } from './types';
 import { parseOfferingTerms, parseSummaryFinancials, fillValuation } from './dart-terms';
 
 /** 밸류에이션 빈칸(배수·주당 평가가액) 보충 버전과, 한 번 수집에서 다시 읽을 최대 건수 */
-const VAL_FIX = 1;
-const VAL_FIX_BUDGET = 120;
+const VAL_FIX = 2;   // 2026-12: 평 균·거래배수·문장 속 배수 규칙 추가, 빈칸 260곳 다시 읽기
+const VAL_FIX_BUDGET = 300;
 const valGap = (v?: import('../../src/lib/types').Valuation) => !v || v.multiple == null || v.perShare == null;
 
 const DART = 'https://opendart.fss.or.kr/api';

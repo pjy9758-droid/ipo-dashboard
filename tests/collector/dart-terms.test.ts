@@ -141,3 +141,19 @@ describe('fillValuation (정정 문서에 요약표가 없을 때 처음 신고�
     expect(fillValuation({ model: 'EV/EBITDA', perShare: 1 }, { model: 'PER', multiple: 20 })).toEqual({ model: 'EV/EBITDA', perShare: 1 });
   });
 });
+
+describe('배수 빈칸 원문 대조 (2026-12)', () => {
+  const v = (t: string) => parseOfferingTerms(`<P>${t}</P>`).valuation;
+  it('summary table with 평균 split by a space (엠앤씨솔루션)', () => {
+    const t = '공모가 산정 요약표 】 평가방법 상대가치법 평가모형 EV/EBITDA 적용 재무수치 추정치 (2024년 3분기 누적 EBITDA) 적용산식 {EBITDA(①) × 비교기업 평균 EV/EBITDA(②) - 순차입금(③)} ÷ 주식수(④) 적용근거 구분 단위 수치 참고사항 ① EBITDA 백만원 39,811 ② 비교기업 평 균 EV/EBITDA 배 24.0 IV. 인수인의 의견 ③ 순차입금 백만원 -135,118 주당 평가가액((① × ② + ③) ÷④) 원 115,412 ⑤ 주당 평가가액에 대한 할인율 % 19.16% ~ 30.68%';
+    expect(v(t)?.multiple).toBe(24);
+  });
+  it('old format with 거래배수 and x (일진하이솔루스)', () => {
+    const t = '적용여부 O X O 적용 EV/EBITDA 거래배수 42.0x (자료) Quantiwise 상기 EV/EBITDA Valuation 결과를 적용한 일진하이솔루스㈜의 희망 공모가액은 아래와 같습니다. 주당 평가가액 48,404원 평가액 대비 할인율 37.40% ~ 22.94%';
+    expect(v(t)).toMatchObject({ model: 'EV/EBITDA', multiple: 42, perShare: 48404 });
+  });
+  it('old format written as a sentence (이노시뮬레이션)', () => {
+    const t = '현가 6,226백만원에 유사회사의 2022년 당기순이익 평균 PER 27.54배, 적용 주식수 8,015,826주를 적용하여 주당 21,390원으로 산정하였습니다. 대표주관회사인 하나증권㈜는 주당 평가가액은 21,390원으로 산정하였으며, 평가가액 대비 39.22% ~ 29.87% 할인한 13,000원 ~ 15,000원을 공모희망가액으로 제시하였으며';
+    expect(v(t)).toMatchObject({ model: 'PER', multiple: 27.54, perShare: 21390, discount: [29.87, 39.22] });   // 할인율은 낮은 값부터 저장
+  });
+});

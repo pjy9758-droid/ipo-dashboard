@@ -42,7 +42,7 @@ function parseSummaryTable(seg: string): Valuation | undefined {
   // 배수: '유사기업 EV/EBITDA 배 17.89'(단위 칸이 앞), '비교회사 PER 37.17배', '유사기업 PER 27.39'(단위 없음), '유사기업 PBR 1.31x'.
   // 적용산식의 'PER(②) ÷'는 숫자가 없어 걸리지 않는다
   // '유사기업의 PER 25.98배'처럼 '의'가 붙거나, '배 19.87.'처럼 숫자 뒤에 마침표가 붙기도 한다
-  const mm = seg.match(new RegExp(PEER + '\\s*(?:의\\s*)?(?:평균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\(배\\)\\s*)?(?:\\([①-⑩]\\))?\\s*(?:배\\s+([\\d,]*\\d(?:\\.\\d+)?)|([\\d.,]*\\d)\\s*(?:배|x|X)?)'));
+  const mm = seg.match(new RegExp(PEER + '\\s*(?:의\\s*)?(?:평\\s*균\\s*)?(?:적용\\s*)?[A-Za-z/]+\\s*(?:\\(배\\)\\s*)?(?:\\([①-⑩]\\))?\\s*(?:배\\s+([\\d,]*\\d(?:\\.\\d+)?)|([\\d.,]*\\d)\\s*(?:배|x|X)?)'));
   // 주당 평가가액: '…[(①×②-③+④)÷⑤] 원 6,950' 또는 '주당 평가 가액 23,076원'. 참고사항 칸의 '주당 평가가액 산출'은 숫자가 바로 오지 않아 건너뛴다
   const pm = seg.match(/주당\s*평가\s*가액\s*(?:\[[^\]]*\])?\s*(?:원\s+([\d,]+)|([\d,]+)\s*원)/);
   // 할인율: '할인율 % 17.99% ~ 32.37%', '주당 평가가액에 대한 할인율 31.96% ~ 23.73%', '할인율* 40.65%~24.28%'
@@ -54,12 +54,15 @@ function parseSummaryTable(seg: string): Valuation | undefined {
  *  '주당 평가가액 19,379원 평가액 대비 할인율 32.9% ~ 43.2%'. 방법 이름이 없으면 읽지 않는다 */
 function parseOldValuation(t: string): Valuation | undefined {
   const named = lastOf(t, new RegExp('상기\\s*' + METHOD + '\\s*(?:Valuation|상대가치|방식|평가)', 'g'))?.[1];
-  const mm = lastOf(t, new RegExp('(?:적용|' + PEER + '\\s*평균)\\s*' + METHOD + '\\s*(?:배수\\s*)?(?:\\(배\\)\\s*)?(?:\\([A-Z]\\)\\s*)?(\\d+(?:\\.\\d+)?)\\s*배?', 'g'));
+  // '적용 EV/EBITDA 거래배수 42.0x'(일진하이솔루스), '당기순이익 평균 PER 27.54배'(문장 속, 이노시뮬레이션)
+  const mm = lastOf(t, new RegExp('(?:적용|' + PEER + '\\s*평균)\\s*' + METHOD + '\\s*(?:(?:거래\\s*)?배수\\s*)?(?:\\(배\\)\\s*)?(?:\\([A-Z]\\)\\s*)?(\\d+(?:\\.\\d+)?)\\s*(?:배|x)?', 'g'))
+    ?? lastOf(t, new RegExp('평균\\s*' + METHOD + '\\s*(\\d+(?:\\.\\d+)?)\\s*배', 'g'));
   const model = named ?? mm?.[1];
   if (!model) return undefined;
   const perShare = lastOf(t, /주당\s*평가\s*가액\s*([\d,]+)\s*원\s*평가액\s*대비\s*할인율/g)?.[1]
-    ?? lastOf(t, /주당\s*평가\s*가액\s*(?:\([A-Z]\)\s*(?:=[^원\d]{0,30})?)?\s*([\d,]+)\s*원/g)?.[1];
-  const d = lastOf(t, /평가액\s*대비\s*할인율\s*(?:주\s*\d\)\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/g);
+    ?? lastOf(t, /주당\s*평가\s*가액\s*(?:은|는)?\s*(?:\([A-Z]\)\s*(?:=[^원\d]{0,30})?)?\s*([\d,]+)\s*원/g)?.[1];
+  const d = lastOf(t, /평가액\s*대비\s*할인율\s*(?:주\s*\d\)\s*)?([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/g)
+    ?? lastOf(t, /평가\s*가?액\s*대비\s*([\d.]+)\s*%\s*~\s*([\d.]+)\s*%\s*할인/g);
   return build(model, { multiple: mm?.[1] === model ? mm[2] : undefined, perShare, d });
 }
 
