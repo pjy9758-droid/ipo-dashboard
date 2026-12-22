@@ -1,6 +1,7 @@
 'use client';
 import { pageRows } from '@/lib/page-names';
-import { useState, type FormEvent } from 'react';
+import { chatEndpoint } from '@/lib/chat-endpoint';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { decryptJson, type AdminPack } from '@/lib/admin-crypto';
 import type { AdminStats } from '@/lib/admin-stats';
@@ -22,6 +23,45 @@ const kst = (iso: string) => new Date(iso).toLocaleString('ko-KR', { timeZone: '
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 const md = (d: string) => `${Number(d.slice(5, 7))}.${d.slice(8, 10)}`;
 const result = (r: Run) => r.status !== 'completed' ? '진행 중' : r.conclusion === 'success' ? '성공' : r.conclusion === 'cancelled' ? '취소' : '실패';
+
+const hex = async (t: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+interface Report { at: string; page: string; text: string; contact?: string }
+
+/** 사이트 바닥글 '오류 제보'로 들어온 글. 채팅 서버에서 관리자 키(비밀번호로 만든 값)로만 받는다 */
+function ReportsBox({ pw }: { pw: string }) {
+  const [list, setList] = useState<{ items: Report[]; unread: number } | null | 'err'>(null);
+  const [base, setBase] = useState<{ url: string; key: string }>();
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      const url = await chatEndpoint();
+      if (!url) { if (live) setList('err'); return; }
+      const key = await hex(`${pw}:chat-stats`);
+      setBase({ url, key });
+      const r = await fetch(`${url}/reports`, { headers: { 'x-stats-key': key }, cache: 'no-store' });
+      if (live) setList(r.ok ? await r.json() : 'err');
+    })().catch(() => live && setList('err'));
+    return () => { live = false; };
+  }, [pw]);
+  const readAll = async () => {
+    if (!base || !list || list === 'err') return;
+    const r = await fetch(`${base.url}/reports/read`, { method: 'POST', headers: { 'x-stats-key': base.key } });
+    if (r.ok) setList({ ...list, unread: 0 });
+  };
+  return (
+    <section className={s.sec} data-testid="admin-reports">
+      <h2>오류 제보 {list && list !== 'err' && <small>{list.items.length}건, 안 읽음 {list.unread}건</small>}
+        {list && list !== 'err' && list.unread > 0 && <button type="button" className={s.readAll} onClick={readAll}>모두 읽음</button>}</h2>
+      {list === null ? <p className={s.muted}>불러오는 중</p> : list === 'err' ? <p className={s.muted}>제보를 불러오지 못했습니다. 채팅 서버 배포와 ADMIN_PASSWORD를 확인하십시오.</p>
+        : list.items.length === 0 ? <p className={s.muted}>아직 없음</p> : (
+        <table className={s.table}><thead><tr><th>받은 때</th><th>페이지</th><th>내용</th><th>연락처</th></tr></thead>
+          <tbody>{list.items.slice(0, 100).map((x, i) => (
+            <tr key={x.at + i} data-testid={i < list.unread ? 'report-new' : undefined} className={i < list.unread ? s.newRow : undefined}>
+              <td>{kst(x.at)}</td><td><Link href={x.page || '/'}>{x.page || '/'}</Link></td><td className={s.reportText}>{x.text}</td><td>{x.contact ?? ''}</td>
+            </tr>))}</tbody></table>)}
+    </section>
+  );
+}
 
 export function AdminBoard() {
   const [pw, setPw] = useState('');
@@ -62,6 +102,8 @@ export function AdminBoard() {
   return (
     <main className={s.wrap}>
       <FitLine>관리자 <small>{kst(data.builtAt)} 기준</small></FitLine>
+
+      <ReportsBox pw={pw} />
 
       <section className={s.sec} data-testid="chat-usage">
         <h2>AI에게 묻기 {c && <small>{c.month}</small>}</h2>

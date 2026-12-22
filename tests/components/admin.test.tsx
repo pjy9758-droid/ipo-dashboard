@@ -55,7 +55,7 @@ describe('숨은 입구', () => {
   it('the way in is the small 관리 link in the footer, not the Shiba', () => {
     const { container } = render(<ShibaWalker />);
     expect(container.querySelector('a')).toBeNull();
-    expect(readFileSync('src/components/SiteFooter.tsx', 'utf-8')).toContain('href="/admin/"');
+    expect(readFileSync('src/components/FooterTools.tsx', 'utf-8')).toContain('href="/admin/"');
   });
   it('admin page is hidden from search engines and the menu', () => {
     expect(readFileSync('src/app/admin/page.tsx', 'utf-8')).toMatch(/robots:\s*\{\s*index:\s*false/);
@@ -150,5 +150,35 @@ describe('많이 본 페이지 이름', () => {
   });
   it('keeps an unknown path as it is', () => {
     expect(pageRows([{ path: '/old-page/', views: 3 }])[0].name).toBe('/old-page/');
+  });
+});
+
+import { resetChatEndpoint } from '@/lib/chat-endpoint';
+describe('관리 화면의 오류 제보', () => {
+  it('lists reports with the admin key, marks the unread ones, and clears them on request', async () => {
+    resetChatEndpoint();
+    const pack = await encryptJson(payload, 'right');
+    const calls: { u: string; key?: string; m?: string }[] = [];
+    const enc = new TextEncoder().encode('right:chat-stats');
+    const want = [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc))].map(b => b.toString(16).padStart(2, '0')).join('');
+    vi.stubGlobal('fetch', vi.fn(async (u: string, o?: RequestInit) => {
+      const key = (o?.headers as Record<string, string> | undefined)?.['x-stats-key'];
+      calls.push({ u, key, m: o?.method });
+      if (u.endsWith('admin.enc.json')) return new Response(JSON.stringify(pack));
+      if (u.endsWith('chat-endpoint.json')) return new Response(JSON.stringify({ url: 'https://w.example' }));
+      if (u === 'https://w.example/reports') return new Response(JSON.stringify({ unread: 1, items: [
+        { at: '2026-12-22T03:00:00Z', page: '/company/x/', text: '상장일이 틀립니다', contact: 'a@b.c' },
+        { at: '2026-12-21T03:00:00Z', page: '/', text: '예전 제보' }] }));
+      if (u === 'https://w.example/reports/read') return new Response(JSON.stringify({ ok: true }));
+      return new Response('{}', { status: 404 });
+    }));
+    render(<AdminBoard />); login('right');
+    const box = await screen.findByTestId('admin-reports', {}, { timeout: 5000 });
+    await waitFor(() => expect(box.textContent).toContain('상장일이 틀립니다'));
+    expect(calls.find(c => c.u === 'https://w.example/reports')!.key).toBe(want);
+    expect(within(box).getAllByTestId('report-new')).toHaveLength(1);
+    fireEvent.click(within(box).getByRole('button', { name: '모두 읽음' }));
+    await waitFor(() => expect(within(box).queryAllByTestId('report-new')).toHaveLength(0));
+    expect(calls.some(c => c.u === 'https://w.example/reports/read' && c.m === 'POST' && c.key === want)).toBe(true);
   });
 });

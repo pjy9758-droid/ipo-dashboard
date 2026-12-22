@@ -1,7 +1,7 @@
 /** 신고서 Q&A: 사이트의 공개 데이터(chat-data.json)에서 Claude가 찾아 답한다. 키는 Worker 비밀값에만 있다 */
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
-import { takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
+import { addReport, listReports, markReportsRead, unreadReports, takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
 
 interface Env { ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
 
@@ -40,7 +40,7 @@ async function loadData(env: Env): Promise<ChatCompany[]> {
 function cors(env: Env, origin: string | null): Record<string, string> {
   const allow = (env.ALLOW_ORIGIN ?? 'https://ipoipoipo.com').split(',');
   const ok = origin && (allow.includes(origin) || origin.startsWith('http://localhost'));
-  return { 'Access-Control-Allow-Origin': ok ? origin : allow[0], 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type', Vary: 'Origin' };
+  return { 'Access-Control-Allow-Origin': ok ? origin : allow[0], 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type, x-stats-key', Vary: 'Origin' };
 }
 const json = (body: unknown, status: number, h: Record<string, string>) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
 
@@ -52,6 +52,17 @@ export default {
     if (req.method === 'GET' && new URL(req.url).pathname === '/stats') {
       if (!env.STATS_KEY || req.headers.get('x-stats-key') !== env.STATS_KEY) return json({ error: 'forbidden' }, 403, {});
       return json(await monthStats(env.CHAT_KV, new Date()), 200, {});
+    }
+    // 오류 제보: 누구나 보내고(주소당 하루 5건), 안 읽은 수만 공개, 내용은 관리자 키로만
+    const path = new URL(req.url).pathname;
+    const admin = !!env.STATS_KEY && req.headers.get('x-stats-key') === env.STATS_KEY;
+    if (path === '/reports/unread' && req.method === 'GET') return json({ n: await unreadReports(env.CHAT_KV) }, 200, { ...h, 'cache-control': 'no-store' });
+    if (path === '/reports' && req.method === 'GET') return admin ? json(await listReports(env.CHAT_KV), 200, h) : json({ error: 'forbidden' }, 403, h);
+    if (path === '/reports/read' && req.method === 'POST') { if (!admin) return json({ error: 'forbidden' }, 403, h); await markReportsRead(env.CHAT_KV); return json({ ok: true }, 200, h); }
+    if (path === '/report' && req.method === 'POST') {
+      const b = await req.json().catch(() => ({})) as { text?: string; page?: string; contact?: string };
+      const r = await addReport(env.CHAT_KV, b, req.headers.get('cf-connecting-ip') ?? 'unknown', new Date());
+      return json(r, 'error' in r ? 400 : 200, h);
     }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);
     const body = await req.json().catch(() => ({})) as { question?: string; cid?: string; token?: string };

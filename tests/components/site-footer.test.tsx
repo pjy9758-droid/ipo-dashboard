@@ -43,3 +43,38 @@ describe('visit count next to 관리', () => {
     expect(container.querySelector('[data-testid="visits"]')).toBeNull();
   });
 });
+
+import { fireEvent, waitFor } from '@testing-library/react';
+import { vi } from 'vitest';
+import { resetChatEndpoint } from '@/lib/chat-endpoint';
+describe('오류 제보와 관리 표시', () => {
+  afterEach(() => { vi.unstubAllGlobals(); resetChatEndpoint(); });
+  const stub = (unread: number, sent: unknown[] = []) => { resetChatEndpoint(); return vi.stubGlobal('fetch', vi.fn(async (u: string, o?: RequestInit) => {
+    if (u.endsWith('chat-endpoint.json')) return new Response(JSON.stringify({ url: 'https://w.example' }));
+    if (u === 'https://w.example/reports/unread') return new Response(JSON.stringify({ n: unread }));
+    if (u === 'https://w.example/report') { sent.push(JSON.parse(String(o?.body))); return new Response(JSON.stringify({ ok: true })); }
+    return new Response('{}', { status: 404 });
+  })); };
+  it('sends a report with the page it came from', async () => {
+    const sent: { text: string; page: string }[] = [];
+    stub(0, sent);
+    render(<SiteFooter />);
+    fireEvent.click(screen.getByRole('button', { name: '오류 제보' }));
+    fireEvent.change(screen.getByLabelText('제보 내용'), { target: { value: '상장일이 틀립니다' } });
+    fireEvent.click(screen.getByRole('button', { name: '보내기' }));
+    await waitFor(() => expect(screen.getByRole('status').textContent).toContain('제보를 보냈습니다'));
+    expect(sent[0]).toMatchObject({ text: '상장일이 틀립니다', page: '/' });
+  });
+  it('the 관리 link turns dark and bold when an unread report waits', async () => {
+    stub(2);
+    render(<SiteFooter />);
+    const a = screen.getByRole('link', { name: '관리' });
+    await waitFor(() => expect(a.getAttribute('data-new')).toBe(''));
+  });
+  it('stays quiet when nothing is unread', async () => {
+    stub(0);
+    render(<SiteFooter />);
+    await new Promise(r => setTimeout(r, 20));
+    expect(screen.getByRole('link', { name: '관리' }).getAttribute('data-new')).toBeNull();
+  });
+});

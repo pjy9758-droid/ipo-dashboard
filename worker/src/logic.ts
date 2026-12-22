@@ -141,3 +141,26 @@ export async function verifyTurnstile(f: typeof fetch, secret: string, token: st
     return ((await res.json()) as { success?: boolean }).success === true;
   } catch { return false; }
 }
+
+/** 오류 제보: 한 키(reports)에 최근 300건을 최신순으로 두고, 안 읽은 수는 reports:unread 에 센다. 주소 하나에 하루 5건까지 */
+export interface Report { at: string; page: string; text: string; contact?: string }
+const REPORT_MAX = 300, REPORT_PER_IP = 5;
+export async function addReport(kv: Kv, input: { text?: string; page?: string; contact?: string }, ip: string, now: Date): Promise<{ ok: true } | { error: string }> {
+  const text = (input.text ?? '').trim().slice(0, 2000);
+  if (!text) return { error: '내용을 적어 주세요.' };
+  const day = now.toISOString().slice(0, 10);
+  const ipKey = `rep:ip:${day}:${ip}`;
+  const used = Number(await kv.get(ipKey) ?? 0);
+  if (used >= REPORT_PER_IP) return { error: '오늘은 제보를 더 받을 수 없습니다. 내일 다시 보내 주세요.' };
+  await kv.put(ipKey, String(used + 1), { expirationTtl: 2 * 86400 });
+  const r: Report = { at: now.toISOString(), page: (input.page ?? '').slice(0, 300), text, ...(input.contact?.trim() ? { contact: input.contact.trim().slice(0, 200) } : {}) };
+  const list = JSON.parse(await kv.get('reports') ?? '[]') as Report[];
+  await kv.put('reports', JSON.stringify([r, ...list].slice(0, REPORT_MAX)));
+  await kv.put('reports:unread', String(Number(await kv.get('reports:unread') ?? 0) + 1));
+  return { ok: true };
+}
+export async function unreadReports(kv: Kv): Promise<number> { return Number(await kv.get('reports:unread') ?? 0); }
+export async function listReports(kv: Kv): Promise<{ items: Report[]; unread: number }> {
+  return { items: JSON.parse(await kv.get('reports') ?? '[]') as Report[], unread: await unreadReports(kv) };
+}
+export async function markReportsRead(kv: Kv): Promise<void> { await kv.put('reports:unread', '0'); }

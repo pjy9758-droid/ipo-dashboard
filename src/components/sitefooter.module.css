@@ -7,3 +7,17 @@
 @media (max-width: 960px) { .inner { padding: 24px 20px 32px; } }
 .inner .admin { color: var(--g300); font-size: 11px; text-decoration: none; margin-left: 6px; } .inner a.admin:hover { color: var(--g500); }
 .inner span.admin { margin-left: 4px; }
+/* 안 읽은 오류 제보가 있으면 관리 링크를 진하게 */
+.inner a.admin[data-new] { color: var(--g900, #191f28); font-weight: 800; font-size: 13px; }
+/* 오류 제보 */
+.report { margin-top: 14px; }
+.reportBtn { font: inherit; font-size: 14px; color: var(--g700, #333d4b); background: #fff; border: 1px solid var(--g300, #d1d6db); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.reportBtn:hover { border-color: var(--accent, #c8283e); color: var(--accent, #c8283e); }
+.reportForm { margin-top: 10px; display: grid; gap: 8px; max-width: 640px; }
+.reportForm textarea, .reportForm input { font: inherit; font-size: 15px; border: 1px solid var(--g300, #d1d6db); border-radius: 6px; padding: 8px 10px; background: #fff; }
+.reportForm div { display: flex; gap: 8px; }
+.reportForm input { flex: 1; min-width: 0; }
+.reportForm button { font: inherit; font-size: 15px; color: #fff; background: var(--accent, #c8283e); border: 0; border-radius: 6px; padding: 0 18px; cursor: pointer; }
+.reportForm button:disabled { opacity: .5; }
+.ok { color: #1a8f4c; font-size: 14px; margin: 8px 0 0; }
+.err { color: var(--accent, #c8283e); font-size: 14px; margin: 8px 0 0; }
