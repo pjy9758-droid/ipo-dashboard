@@ -26,6 +26,7 @@ describe('Dashboard', () => {
     const flow = screen.getByTestId('pipeline');
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('2');
     expect(screen.getAllByText('엔에이치스팩1호').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: /^유형/ }));
     fireEvent.click(screen.getByRole('button', { name: '스팩' }));
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('1');
     expect(screen.queryByText('엔에이치스팩1호')).toBeNull();
@@ -276,6 +277,7 @@ describe('Dashboard', () => {
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),
       rec({ id: 'e', name: '작년상장', dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-03-01', listing: '2025-05-01' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
     expect(screen.getByLabelText('시작 월')).toHaveProperty('value', '2026-01');
     expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
     fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
@@ -507,6 +509,7 @@ describe('재상장 유형', () => {
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     const pre = () => within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent;
     expect(pre()).toContain('1');
+    fireEvent.click(screen.getByRole('button', { name: /^유형/ }));
     const chip = screen.getByRole('button', { name: '재상장' });
     expect(chip.getAttribute('aria-pressed')).toBe('false');
     fireEvent.click(chip);
@@ -618,6 +621,7 @@ describe('목록 머리글 정렬', () => {
 describe('기간 선택은 한국식 연·월', () => {
   it('uses selects whose options read 2026.01, never an English month', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
+    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
     const from = screen.getByLabelText('시작 월') as HTMLSelectElement;
     expect(from.tagName).toBe('SELECT');
     const texts = [...from.options].map(o => o.textContent);
@@ -854,13 +858,25 @@ describe('이번 주 일정: 시장 옆 트랙', () => {
   });
 });
 
-describe('필터 줄 위치', () => {
-  it('sits between the stage tabs and the list header', () => {
+describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
+  it('puts market, type and period dropdowns on the tab row, before the list header', () => {
     const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    const tabs = container.querySelector('[role="tablist"]')!;
-    const filter = screen.getByRole('button', { name: '코스피' }).closest('div')!;
-    const head = screen.getByTestId('list-head');
-    expect(tabs.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(filter.compareDocumentPosition(head) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const row = container.querySelector('[role="tablist"]')!.parentElement!;
+    const drops = within(row).getByTestId('filter-drops');
+    expect(within(drops).getAllByRole('button').map(b => b.textContent)).toEqual(['시장전체', '유형재상장 제외', '기간2026.01 ~ 2026.12']);
+    expect(drops.compareDocumentPosition(screen.getByTestId('list-head')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('opens a menu of choices, and a changed dropdown is marked', () => {
+    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    const mk = screen.getByRole('button', { name: /^시장/ });
+    expect(mk.getAttribute('data-changed')).toBeNull();
+    fireEvent.click(mk);
+    expect(mk.getAttribute('aria-expanded')).toBe('true');
+    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코넥스' }));
+    expect(mk.textContent).toBe('시장코스피, 코스닥');
+    expect(mk.getAttribute('data-changed')).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: /^기간/ }));
+    expect(screen.getByLabelText('시작 월')).toBeTruthy();
+    expect(screen.queryByRole('group', { name: '시장' })).toBeNull();   // 하나만 열린다
   });
 });

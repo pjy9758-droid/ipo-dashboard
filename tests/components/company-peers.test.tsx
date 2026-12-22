@@ -24,7 +24,7 @@ describe('유사기업 on the company page', () => {
     expect(box.textContent).toContain('열교환기 매출 비중 50% 이상');
     expect(box.textContent).not.toContain('두산에너빌리티');          // 기준에서 빠진 후보는 보이지 않음
     expect(box.textContent).not.toContain('빠진 후보');
-    const deal = within(box).getByTestId('similar-deal');
+    const deal = within(box).getByTestId('sim-a');
     expect(within(deal).getByRole('link', { name: '가열교' }).getAttribute('href')).toMatch(/\/company\/a\/?$/);
     expect(deal.textContent).toContain('같은 열교환기 수주형');
     expect(deal.textContent).toContain('+50.0%');
@@ -49,5 +49,31 @@ describe('옛 이름 표시', () => {
   it('shows the former name under the company name', () => {
     render(<CompanyDetail record={rec({ id: 'h', name: '하이브', formerNames: ['빅히트'], dates: { listing: '2020-10-15' } } as never)} today="2026-12-22" />);
     expect(screen.getByTestId('former-names').textContent).toBe('옛 이름 빅히트');
+  });
+});
+
+describe('비슷한 IPO 딜 비교 표', () => {
+  const peerA = rec({ id: 'a', name: '가열교', market: 'KOSDAQ', dates: { listing: '2024-05-02' },
+    offer: { finalPrice: 10000, valuation: { model: 'PER', multiple: 24.13 } }, prices: { firstDayClose: 15000, latest: 8000, latestDate: '2026-12-15' },
+    results: { institutionalCompetition: 812.3, retailCompetition: 1200.5 } });
+  const peerB = rec({ id: 'b', name: '나적자', dates: { listing: '2023-01-02' }, offer: { finalPrice: 5000, valuation: { model: 'EV/EBITDA' } }, prices: { firstDayClose: 6000, latest: 5000 } });
+  const p: AiPeers = { rcept: '1', at: '2026-12-20', model: 'm', method: '', multiple: '', criteria: '', peers: [], excluded: [], similar: [
+    { id: 'a', name: '가열교', reason: '같은 열교환기' }, { id: 'b', name: '나적자', reason: '같은 소재' }] } as unknown as AiPeers;
+  const nowFin = { a: { year: 2025, revenue: 40000, netIncome: 2000, operatingIncome: 3000, da: 1000, netDebt: 1000, shares: 10_000_000 },
+    b: { year: 2025, revenue: 10000, netIncome: -500, operatingIncome: -200, shares: 4_000_000 } };
+  it('puts the offer multiple, subscription rates, returns and current multiples in separate columns', () => {
+    render(<CompanyDetail record={rec({ id: 't', name: '대상' })} today="2026-12-22" peers={p} similarRecords={[peerA, peerB]} nowFin={nowFin} />);
+    const t = screen.getByTestId('similar-table');
+    const row = within(t).getByTestId('sim-a');
+    const cell = (k: string) => within(row).getByTestId(k).textContent;
+    expect(cell('sim-val')).toBe('PER 24.1배');
+    expect(cell('sim-comp')).toBe('812.3:1'); expect(cell('sim-comp2')).toBe('1,200.5:1');
+    expect(cell('sim-ret')).toBe('+50.0%'); expect(cell('sim-ret2')).toBe('-20.0%');
+    // 시가총액 800억: PSR 2.0, PER 40.0, EV/EBITDA (800+10)/40 = 20.3
+    expect(cell('sim-psr')).toBe('2.0배'); expect(cell('sim-per')).toBe('40.0배'); expect(cell('sim-ev')).toBe('20.3배');
+    const rowB = within(t).getByTestId('sim-b');
+    expect(within(rowB).getByTestId('sim-val').textContent).toBe('EV/EBITDA 배수 미확인');
+    expect(within(rowB).getByTestId('sim-per').textContent).toBe('적자');
+    expect(t.textContent).toContain('2025년 사업보고서');
   });
 });

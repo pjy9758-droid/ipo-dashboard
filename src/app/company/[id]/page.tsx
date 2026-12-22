@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { CompanyDetail } from '@/components/CompanyDetail';
-import { loadRecords, loadCompanyNews, loadDisclosures, loadIndex, loadLongPrices, loadAiBriefs, loadAiPeers } from '@/lib/data';
+import { loadRecords, loadCompanyNews, loadDisclosures, loadIndex, loadLongPrices, loadAiBriefs, loadAiPeers, loadNowFin } from '@/lib/data';
 import { todayKst } from '@/lib/dates';
 
 // 정적 내보내기는 빈 목록을 허용하지 않으므로, 데이터가 없을 때는 자리표시 페이지 하나를 만든다
@@ -25,5 +25,5 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
   const peers = loadAiPeers()[r.id];
   const all = loadRecords();
   const similarRecords = (peers?.similar ?? []).flatMap(x => all.filter(y => y.id === x.id));
-  return <CompanyDetail record={r} today={todayKst()} news={loadCompanyNews()[r.id] ?? []} disclosures={loadDisclosures()[r.id] ?? []} index={loadIndex()} long={loadLongPrices()} brief={loadAiBriefs()[r.id]} peers={peers} similarRecords={similarRecords} />;
+  return <CompanyDetail record={r} today={todayKst()} news={loadCompanyNews()[r.id] ?? []} disclosures={loadDisclosures()[r.id] ?? []} index={loadIndex()} long={loadLongPrices()} brief={loadAiBriefs()[r.id]} peers={peers} similarRecords={similarRecords} nowFin={Object.fromEntries(similarRecords.flatMap(x => { const f = loadNowFin()[x.id]; return f ? [[x.id, f]] : []; }))} />;
 }

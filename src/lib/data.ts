@@ -57,6 +57,16 @@ export function loadIndustry(): Record<string, string> {
 }
 
 /** KRX 종가로 본 상장 2·3년 뒤 주가 (data/long-prices.json). 아직 없으면 undefined */
+/** 회사 id → 최근 사업보고서 실적과 발행주식수 (data/now-fin.json). 현재가 기준 배수 계산용 */
+let nowFinCache: Record<string, import('./now-multiples').NowFin> | undefined;
+export function loadNowFin(): Record<string, import('./now-multiples').NowFin> {
+  if (nowFinCache) return nowFinCache;
+  const f = join(process.cwd(), 'data', 'now-fin.json');
+  if (!existsSync(f)) return {};
+  const d = JSON.parse(readFileSync(f, 'utf-8')) as { byId: Record<string, import('./now-multiples').NowFin & { none?: true }> };
+  return (nowFinCache = Object.fromEntries(Object.entries(d.byId).filter(([, v]) => !v.none && v.year)));
+}
+
 export function loadLongPrices(): import('./yearly').LongPrices | undefined {
   return existsSync(join(process.cwd(), 'data', 'long-prices.json')) ? read('long-prices.json') : undefined;
 }

@@ -116,3 +116,19 @@
 .peerList { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 4px 0 14px; padding: 0; font-size: 16px; font-weight: 700; }
 .liveAt { display: block; margin-top: 2px; font-size: 12px; color: var(--g500); font-weight: 500; }
 .former { margin: 2px 0 6px; font-size: 14px; color: var(--g500, #8b95a1); }
+/* 비슷한 IPO 딜 비교 표 */
+.simScroll { overflow-x: auto; margin-top: 8px; }
+.simTable { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.simTable caption { caption-side: bottom; text-align: left; padding-top: 8px; }
+.simCap { font-size: 13px; color: var(--g500, #8b95a1); line-height: 1.5; }
+.simTable th { font-size: 13px; font-weight: 600; color: var(--g500, #8b95a1); text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--g200, #e5e8eb); white-space: nowrap; }
+.simTable th:first-child { text-align: left; }
+.simTable th.simGrp { text-align: center; color: var(--g700, #333d4b); border-bottom: 1px solid var(--g300, #d1d6db); }
+.simTable td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--g100, #f2f4f6); white-space: nowrap; vertical-align: top; color: var(--g900, #191f28); }
+.simTable td.simName { text-align: left; white-space: normal; min-width: 180px; }
+.simTable td.simName a { font-weight: 700; margin-right: 6px; }
+.simTable td.simName .simWhy { display: block; margin-top: 2px; }
+/* 묶음 사이 세로선: 경쟁률·수익률·현재가 기준 */
+.simTable tbody td:nth-child(3), .simTable tbody td:nth-child(5), .simTable tbody td:nth-child(7),
+.simTable thead tr:last-child th:nth-child(1), .simTable thead tr:last-child th:nth-child(3), .simTable thead tr:last-child th:nth-child(5) { border-left: 1px solid var(--g100, #f2f4f6); }
+.simNa { color: var(--g500, #8b95a1) !important; font-size: 13px; }

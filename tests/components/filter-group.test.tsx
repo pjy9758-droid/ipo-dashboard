@@ -32,10 +32,10 @@ describe('pages use the shared filter groups', () => {
 });
 
 describe('home filters and 업종 alignment', () => {
-  it('home keeps its own one-line filter row (user asked to keep the earlier look) and 업종 reads from the left', () => {
+  it('home uses its own dropdowns on the tab row (user chose this look) and 업종 reads from the left', () => {
     const src = readFileSync('src/components/Dashboard.tsx', 'utf-8');
     expect(src).not.toContain('<FilterGroup');
-    expect(src).toContain('s.chipLabel');
+    expect(src).toContain('data-testid="filter-drops"');
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.col\.indCol\s*\{\s*text-align:\s*left/);
   });
 });

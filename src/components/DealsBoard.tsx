@@ -154,7 +154,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
           <table className={`${s.table} ${d.dealT}`}>
             <thead><tr>
               <th>회사</th><th>상장일</th><th>사업·테마</th><th className={s.r}>공모금액</th><th className={s.r}>확정공모가</th><th>밸류에이션</th><th>밴드</th>
-              <th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
+              <th className={s.r}>기관경쟁률</th><th className={s.r}>일반경쟁률</th><th className={s.r}>첫날</th><th className={s.r}>현재</th><th>대표주관</th>
             </tr></thead>
             <tbody>{rows.map(r => {
               const v = valuationText(r.offer.valuation, r.offer.finalPrice);
@@ -178,6 +178,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {} }: { 
                   <td title={v?.title}>{v ? <>{v.main}{v.sub && <small className={d.tr}>{v.sub.split('\n').map(t => <span key={t} className={d.vl} data-testid="val-line">{t}</span>)}</small>}</> : DASH}</td>
                   <td>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</td>
                   <td className={s.r}>{fmtComp(r.results.institutionalCompetition)}</td>
+                  <td className={s.r}>{fmtComp(r.results.retailCompetition)}</td>
                   <td className={`${s.r} ${tone(first)}`}>{fmtSignedPct(first)}</td>
                   <td className={`${s.r} ${tone(cur)}`}>{fmtSignedPct(cur)}</td>
                   <td className={d.brk}>{leadBrokers(r).join(', ') || DASH}</td>

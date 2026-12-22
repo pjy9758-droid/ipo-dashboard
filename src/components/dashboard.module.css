@@ -241,7 +241,7 @@
 /* 휴대폰 간소화: 제목 · 이번 주 일정 · 회사 목록만 (숫자판·필터·그래프·뉴스·시장 숫자는 PC에서) */
 .pcOnlyNote { display: none; }
 @media (max-width: 960px) {
-  .flow, .chips, .trend, .bottom { display: none !important; }
+  .flow, .chips, .drops, .trend, .bottom { display: none !important; }
   .pcOnlyNote { display: block; margin: 20px 0 0; font-size: 12.5px; color: var(--g500); text-align: center; }
 }
 
@@ -409,5 +409,15 @@
 @media (max-width: 960px) { .trackInline { display: inline; } }
 .trackWait { font-size: 12px; font-weight: 500; color: var(--g500, #8b95a1); }
 /* 이번 주 일정 표와 필터 줄이 붙어 보이지 않게 */
-/* 필터 줄은 단계 탭 아래, 표 머리 위 */
-.tabs + .chips { margin: 12px 0 2px; }
+/* 단계 탭 줄 오른쪽 필터 드롭다운 셋 */
+.tabRow { display: flex; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--g200); }
+.tabRow .tabs { border-bottom: 0; flex: 1; min-width: 0; }
+.drops { display: flex; gap: 8px; padding-bottom: 8px; flex-shrink: 0; }
+.dd { position: relative; }
+.dd > button { font: inherit; font-size: 15px; color: var(--g800); background: #fff; border: 1px solid var(--g300); border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+.dd > button em { font-style: normal; font-size: 14px; color: var(--g500); margin-right: 6px; }
+.dd > button::after { content: ''; display: inline-block; width: 5px; height: 5px; border-right: 1.5px solid var(--g600); border-bottom: 1.5px solid var(--g600); transform: rotate(45deg); margin-left: 8px; vertical-align: 3px; }
+.dd > button[aria-expanded="true"]::after { transform: rotate(-135deg); vertical-align: 0; }
+.dd > button[data-changed] { border-color: var(--accent); color: var(--accent); }
+.dd > button:hover { border-color: var(--g500); }
+.ddMenu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; width: max-content; max-width: 420px; padding: 12px 14px; background: #fff; border: 1px solid var(--g200); border-radius: 10px; box-shadow: 0 6px 20px rgba(25, 31, 40, .10); }

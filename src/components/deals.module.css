@@ -37,7 +37,7 @@
   .dealT th:nth-child(2), .dealT td:nth-child(2), .dealT th:nth-child(4), .dealT td:nth-child(4),
   .dealT th:nth-child(5), .dealT td:nth-child(5), .dealT th:nth-child(7), .dealT td:nth-child(7), .dealT th:nth-child(8), .dealT td:nth-child(8),
   .dealT th:nth-child(9), .dealT td:nth-child(9), .dealT th:nth-child(10), .dealT td:nth-child(10),
-  .dealT th:nth-child(11), .dealT td:nth-child(11) { display: none; }
+  .dealT th:nth-child(11), .dealT td:nth-child(11), .dealT th:nth-child(12), .dealT td:nth-child(12) { display: none; }
   .dealT td.biz { min-width: 0; max-width: none; }
   .dealT td.biz .sum { display: none; }
   .dealT td.biz .tags em { font-size: 11px; padding: 1px 5px; }
@@ -77,7 +77,7 @@
 /* 휴대폰 딜 목록: 회사 칸이 남는 폭을 다 먹지 않게 칸 폭을 정해 둔다 (회사 34%, 밸류에이션 108px, 나머지는 사업·테마) */
 @media (max-width: 640px) {
   .dealT { table-layout: fixed; width: 100%; }
-  .dealT th:nth-child(1), .dealT td:nth-child(1) { width: 34%; white-space: normal; word-break: keep-all; }
+  .dealT th:nth-child(1), .dealT td:nth-child(1) { width: 34%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
   .dealT th:nth-child(6), .dealT td:nth-child(6) { width: 108px; }
   .dealT th:nth-child(3), .dealT td.biz { width: auto; }
 }

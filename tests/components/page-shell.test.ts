@@ -304,9 +304,11 @@ describe('주관사 표 머리 글자와 숫자 정렬', () => {
   });
 });
 
-describe('홈: 단계 탭 아래 필터 줄', () => {
-  it('gives the filter row its own room between the tabs and the list header', () => {
+describe('홈: 탭 줄 오른쪽 필터 드롭다운', () => {
+  it('sits on the tab row, marks a changed dropdown red, and hides on phones like before', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/\.tabs\s*\+\s*\.chips\s*\{[^}]*margin:\s*12px 0 2px/);
+    expect(css).toMatch(/\.tabRow\s*\{[^}]*display:\s*flex/);
+    expect(css).toMatch(/\.dd > button\[data-changed\]\s*\{[^}]*var\(--accent\)/);
+    expect(css).toMatch(/\.drops,[^{]*\{ display: none !important; \}/);
   });
 });

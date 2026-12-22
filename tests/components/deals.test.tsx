@@ -198,3 +198,15 @@ describe('밸류에이션 칸 줄바꿈', () => {
     expect(lines.some(t => /^할인 /.test(t ?? ''))).toBe(true);
   });
 });
+
+describe('딜 목록 일반경쟁률', () => {
+  it('shows the retail subscription rate next to the institutional one', () => {
+    const r = rec({ id: 'g1', name: '일반사', dates: { listing: '2026-11-01' }, offer: { finalPrice: 10000 }, results: { institutionalCompetition: 217, retailCompetition: 1795.6 } });
+    const { container } = render(<DealsBoard records={[r]} today="2026-12-21" asOf="2026-12-21" />);
+    const t = container.querySelector('table[class*="dealT"]')!;
+    const heads = [...t.querySelectorAll('thead th')].map(x => x.textContent);
+    expect(heads.indexOf('일반경쟁률')).toBe(heads.indexOf('기관경쟁률') + 1);
+    const cells = [...t.querySelectorAll('tbody tr')[0].children].map(x => x.textContent);
+    expect(cells[heads.indexOf('일반경쟁률')]).toBe('1,795.6:1');
+  });
+});

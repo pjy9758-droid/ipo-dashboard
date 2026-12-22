@@ -11,6 +11,7 @@ import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import s from './company.module.css';
+import { nowMultiples, type NowFin } from '@/lib/now-multiples';
 import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 
@@ -36,7 +37,7 @@ const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [] }: { record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {} }: { nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -90,7 +91,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </dl>
 
         {brief && <AiBriefBox b={brief} />}
-        {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} />}
+        {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
 
         <div className={s.grid}>
           <section>
@@ -208,8 +209,51 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   );
 }
 
+const x1 = (v?: number) => (v == null ? undefined : `${v.toFixed(1)}배`);
+/** 비슷한 IPO 딜 비교 표: 공모가 배수, 경쟁률, 수익률, 현재가 기준 배수를 칸마다 나눠 보인다. 못 구한 값은 까닭을 적는다 */
+function SimilarTable({ p, byId, nowFin }: { p: AiPeers; byId: Map<string, IpoRecord>; nowFin: Record<string, NowFin> }) {
+  const years = [...new Set(p.similar.map(x => nowFin[x.id]?.year).filter((y): y is number => !!y))].sort();
+  const dates = [...new Set(p.similar.map(x => byId.get(x.id)?.prices.latestDate).filter((d): d is string => !!d))].sort();
+  return (
+    <div className={s.simScroll}>
+      <table className={s.simTable} data-testid="similar-table">
+        <caption className={s.simCap}>현재가는 {dates.length ? `${dates.at(-1)!.slice(5).replace('-', '.')} 종가` : '최근 종가'}, 실적은 {years.length ? `${years.join('·')}년 사업보고서` : '최근 사업보고서'}(연결, 없으면 별도) 기준. PER은 지배주주 순이익, EV/EBITDA는 (시가총액+순차입금)÷(영업이익+감가상각비)로 이 사이트가 계산한 값</caption>
+        <thead>
+          <tr><th rowSpan={2}>회사</th><th rowSpan={2}>공모가 배수</th><th colSpan={2} className={s.simGrp}>청약 경쟁률</th><th colSpan={2} className={s.simGrp}>공모가 대비 수익률</th><th colSpan={3} className={s.simGrp}>현재가 기준</th></tr>
+          <tr><th>기관</th><th>일반</th><th>첫날</th><th>현재</th><th>PSR</th><th>PER</th><th>EV/EBITDA</th></tr>
+        </thead>
+        <tbody>{p.similar.map(x => {
+          const r = byId.get(x.id);
+          if (!r) return null;
+          const v = r.offer.valuation;
+          const val = !v ? '평가 방법 미확인' : v.multiple != null ? `${v.model} ${v.multiple.toFixed(1)}배` : `${v.model} 배수 미확인`;
+          const listed = !!r.dates.listing;
+          const f = nowFin[x.id];
+          const m = f ? nowMultiples(f, r.prices.latest) : undefined;
+          const now = (k: 'psr' | 'per' | 'evEbitda') => !listed ? '상장 전' : !m ? '실적 미수집' : x1(m[k]) ?? m.why[k] ?? '';
+          const ret = (px?: number) => { const q = returnOf(r, px); return q == null ? (listed ? '' : '상장 전') : fmtSignedPct(q); };
+          return (
+            <tr key={x.id} data-testid={`sim-${x.id}`}>
+              <td className={s.simName}><Link href={`/company/${x.id}/`}>{x.name}</Link>
+                <span className={s.unit}>{MARKET_LABEL[r.market]}{r.dates.listing ? ` ${r.dates.listing.slice(0, 4)}년 상장` : ''}</span>
+                <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span></td>
+              <td data-testid="sim-val" className={v?.multiple == null ? s.simNa : undefined}>{val}</td>
+              <td data-testid="sim-comp">{r.results.institutionalCompetition != null ? fmtComp(r.results.institutionalCompetition) : listed ? '' : '수요예측 전'}</td>
+              <td data-testid="sim-comp2" className={s.simSub}>{r.results.retailCompetition != null ? fmtComp(r.results.retailCompetition) : ''}</td>
+              <td data-testid="sim-ret">{ret(r.prices.firstDayClose)}</td>
+              <td data-testid="sim-ret2" className={s.simSub}>{ret(r.prices.latest)}</td>
+              <td data-testid="sim-psr" className={m?.psr == null ? s.simNa : undefined}>{now('psr')}</td>
+              <td data-testid="sim-per" className={m?.per == null ? s.simNa : undefined}>{now('per')}</td>
+              <td data-testid="sim-ev" className={m?.evEbitda == null ? s.simNa : undefined}>{now('evEbitda')}</td>
+            </tr>);
+        })}</tbody>
+      </table>
+    </div>
+  );
+}
+
 /** 유사기업: 신고서의 비교회사(원문에서 확인된 것만)와 AI가 고른 비슷한 IPO 딜 */
-function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }) {
+function PeersBox({ id, p, recs, nowFin }: { id: string; p: AiPeers; recs: IpoRecord[]; nowFin: Record<string, NowFin> }) {
   const byId = new Map(recs.map(r => [r.id, r]));
   return (
     <section className={s.ai} data-testid="ai-peers">
@@ -220,15 +264,7 @@ function PeersBox({ id, p, recs }: { id: string; p: AiPeers; recs: IpoRecord[] }
       {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
       {p.similar.length > 0 && <div><b>비슷한 IPO 딜 (AI 추천, {dot(p.at)})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
-        <ul className={s.similar}>{p.similar.map(x => { const r = byId.get(x.id); return (
-          <li key={x.id} data-testid="similar-deal">
-            <Link href={`/company/${x.id}/`}>{x.name}</Link>
-            {r && <MetaLine className={s.unit} parts={[MARKET_LABEL[r.market], r.dates.listing?.slice(0, 4) && `${r.dates.listing.slice(0, 4)}년 상장`,
-              r.offer.valuation?.model && `${r.offer.valuation.model}${r.offer.valuation.multiple != null ? ` ${r.offer.valuation.multiple.toFixed(1)}배` : ''}`,
-              r.results.institutionalCompetition != null && `기관 ${fmtComp(r.results.institutionalCompetition)}`,
-              returnOf(r, r.prices.firstDayClose) != null && `첫날 ${fmtSignedPct(returnOf(r, r.prices.firstDayClose))}`]} />}
-            <span className={s.simWhy}>{reasonWithoutName(x.reason, x.name)}</span>
-          </li>); })}</ul></div>}
+        <SimilarTable p={p} byId={byId} nowFin={nowFin} /></div>}
     </section>
   );
 }

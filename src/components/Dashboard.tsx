@@ -206,24 +206,44 @@ function monthOptions(today: string) {
   return out;
 }
 
+const ym = (d: string) => d.slice(0, 7).replace('-', '.');
+/** 탭 줄 오른쪽 드롭다운 셋 (시장·유형·기간). 기본값에서 바꾼 칸은 빨갛게, 한 번에 하나만 열린다 */
 function FilterBar({ filter, onChange, today }: { filter: Filter; onChange: (f: Filter) => void; today: string }) {
+  const [open, setOpen] = useState<'' | 'market' | 'type' | 'period'>('');
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(''); };
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); };
+  }, [open]);
   const chip = (on: boolean, label: string, click: () => void) => (
     <button key={label} type="button" data-check="" aria-pressed={on} className={`${s.chip} ${on ? '' : s.off}`} onClick={click}>{label}</button>
   );
+  const names = (xs: string[]) => xs.join(', ');
+  const mkText = filter.markets.length === MARKETS.length ? '전체' : filter.markets.length === 0 ? '없음' : names(filter.markets.map(m => MARKET_LABEL[m]));
+  const offTypes = TYPES.filter(t => !filter.types.includes(t));
+  const tyText = offTypes.length === 0 ? '전체' : filter.types.length === 0 ? '없음' : filter.types.length <= 2 ? names(filter.types.map(t => TYPE_LABEL[t])) : `${names(offTypes.map(t => TYPE_LABEL[t]))} 제외`;
+  const defFrom = yearStart(today);
+  const drop = (key: 'market' | 'type' | 'period', label: string, text: string, changed: boolean, body: ReactNode) => (
+    <div className={s.dd}>
+      <button type="button" aria-expanded={open === key} data-changed={changed ? '' : undefined} onClick={() => setOpen(open === key ? '' : key)}><em>{label}</em>{text}</button>
+      {open === key && <div className={s.ddMenu} role="group" aria-label={label}>{body}</div>}
+    </div>
+  );
   return (
-    <div className={s.chips}>
-      <span className={s.chipLabel}>시장</span>
-      {MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) })))}
-      <span className={s.sep} />
-      <span className={s.chipLabel}>유형</span>
-      {TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) })))}
-      <span className={s.sep} />
-      <span className={s.chipLabel}>기간</span>
-      <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
-        onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
-      <span className={s.tilde}>~</span>
-      <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
-        onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
+    <div className={s.drops} ref={box} data-testid="filter-drops">
+      {drop('market', '시장', mkText, filter.markets.length !== MARKETS.length,
+        MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(filter.markets, m) }))))}
+      {drop('type', '유형', tyText, filter.types.length !== DEFAULT_TYPES.length || DEFAULT_TYPES.some(t => !filter.types.includes(t)),
+        TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(filter.types, t) }))))}
+      {drop('period', '기간', `${ym(filter.from)} ~ ${ym(filter.to)}`, filter.from !== defFrom || filter.to.slice(0, 7) !== today.slice(0, 7), <>
+        <select aria-label="시작 월" className={s.month} value={filter.from.slice(0, 7)}
+          onChange={e => onChange({ ...filter, from: `${e.target.value}-01` })}>{monthOptions(today)}</select>
+        <span className={s.tilde}>~</span>
+        <select aria-label="끝 월" className={s.month} value={filter.to.slice(0, 7)}
+          onChange={e => onChange({ ...filter, to: e.target.value === today.slice(0, 7) ? today : `${e.target.value}-31` })}>{monthOptions(today)}</select>
+      </>)}
     </div>
   );
 }
@@ -314,6 +334,7 @@ function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, 
           <button type="button" onClick={() => setFocus(null)}>전체 보기</button>
         </div>
       )}
+      <div className={s.tabRow}>
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
           <button key={x.key} role="tab" title={x.hint} aria-selected={!fs && !pk && x.key === tab} className={!fs && !pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
@@ -322,6 +343,7 @@ function CompanyList({ filterBar, rows: periodRows, live, period, today, focus, 
         ))}
       </div>
       {filterBar}
+      </div>
       <div data-testid="list-head" className={`${s.listhead} ${rv ? s.rvList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span><span className={rv ? s.indCol : `${s.r} ${s.wide}`}>{rv ? '업종' : '공모금액'}</span><span className={s.r}>{rv ? '공모 예정' : '기관경쟁률'}</span>{!rv && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!rv && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!rv && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : s.wide}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : '공모가 대비'}</span><span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${rv ? s.rvList : ''}`} data-testid="company-list">
