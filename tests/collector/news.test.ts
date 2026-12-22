@@ -24,7 +24,7 @@ describe('parseNewsRss', () => {
 describe('policy news filter', () => {
   it('keeps regulator headlines about IPO and listing', () => {
     expect(isPolicyNews('금융위, 사전수요예측·코너스톤투자자 13일 시행')).toBe(true);
-    expect(isPolicyNews('금감원, 부실 증권신고서 정정요구 공개')).toBe(true);
+    expect(isPolicyNews('금감원, 증권신고서 심사 기준 강화')).toBe(true);
     expect(isPolicyNews('거래소, 코스닥 상장폐지 요건 강화')).toBe(true);
   });
   it('drops regulator news unrelated to IPO, and IPO news without a regulator', () => {
@@ -40,11 +40,11 @@ describe('policy news: IPO only, not coin or ETF listings', () => {
       '이미 상장된 코인도 보고서 내야…거래소에 닥친 \'공시 숙제\'', '금감원 "상장 코인 상당수 문제…2단계 입법으로 걸러질 것"'])
       expect(isPolicyNews(t), t).toBe(false);
   });
-  it('keeps IPO stories', () => {
-    expect(isPolicyNews("거래소, 파두 상장 전 '두 달 매출 1600만원' 자료 받았다")).toBe(true);
+  it('keeps rule changes and drops single-company stories and ceremonies', () => {
+    expect(isPolicyNews("거래소, 파두 상장 전 '두 달 매출 1600만원' 자료 받았다")).toBe(false);
     expect(isPolicyNews('거래소, 기술특례 상장 심사 기준 손본다')).toBe(true);
     expect(isPolicyNews('금융위, 공모주 의무보유확약 확대')).toBe(true);
-    expect(isPolicyNews('한국거래소,미라셀(주) 코넥스시장 상장기념식 개최')).toBe(true);
+    expect(isPolicyNews('한국거래소,미라셀(주) 코넥스시장 상장기념식 개최')).toBe(false);
   });
   it('drops stories that only mention listed companies', () =>
     expect(isPolicyNews('거래소 상장공시시스템 해킹… 상장사 직원 138명 정보 유출')).toBe(false));
