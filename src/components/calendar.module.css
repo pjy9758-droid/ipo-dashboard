@@ -1,5 +1,5 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
-.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
+.head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .sub { margin-top: 14px; display: flex; gap: 20px; font-size: 15px; color: var(--g600); }
 .sub b { color: var(--g900); margin-left: 4px; }
 .now::before, .next::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
@@ -45,7 +45,7 @@
 .expiry { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; }
 @media (max-width: 960px) {
-  .wrap { padding: 40px 12px 80px; } .head h1 { font-size: 28px; }
+  .wrap { padding: 40px 12px 80px; }
   .bar { font-size: 11px; padding: 0 4px; margin: 0 1px; } .bar span { display: none; } .day { padding: 4px; }
 }
 

@@ -1,5 +1,5 @@
 .wrap { max-width: 1100px; margin: 0 auto; padding: 56px 32px 120px; }
-.wrap h1 { font-size: 28px; font-weight: 800; margin: 0 0 24px; }
+.wrap h1 { font-size: var(--t-page); font-weight: 800; margin: 0 0 24px; }
 .wrap h1 small, .sec h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 .lock { max-width: 360px; margin: 10vh auto 0; display: flex; flex-direction: column; gap: 10px; }
 .lock label { font-size: 13px; color: var(--g600); }
@@ -10,7 +10,7 @@
 .err { color: #d22; font-size: 14px; margin: 4px 0 0; }
 .back { font-size: 13px; color: var(--g500); margin-top: 8px; }
 .sec { margin-top: 40px; }
-.sec h2 { font-size: 18px; font-weight: 700; margin: 0 0 14px; }
+.sec h2 { font-size: var(--t-sec); font-weight: 700; margin: 0 0 14px; }
 .muted { color: var(--g500); font-size: 14px; }
 .kpis { display: flex; gap: 40px; margin-bottom: 16px; }
 .kpis b { display: block; font-size: 26px; font-weight: 800; }

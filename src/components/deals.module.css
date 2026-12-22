@@ -1,6 +1,6 @@
 .six { grid-template-columns: repeat(6, 1fr); }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; margin-top: 48px; }
-.h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
+.h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
 .two .h2 { margin-top: 0; }
 .h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 .amt { width: 96px; }
@@ -59,7 +59,7 @@
 
 /* 기준 회사: AI가 고른 비슷한 상장사 */
 .likeListed { margin-top: 40px; }
-.likeListed h2 { font-size: 20px; font-weight: 700; }
+.likeListed h2 { font-size: var(--t-sec); font-weight: 700; }
 .likeListed h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 .likeListed ul { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--g200); }
 .likeListed li { display: grid; grid-template-columns: 180px 260px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--g100); font-size: 15px; }

@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 // 메뉴를 옮겨 다녀도 제목 위치·크기가 같게: 모든 목록 페이지가 같은 틀을 쓴다
 const PAGES = ['brokers', 'calendar', 'disclosures', 'holdings', 'league', 'listings', 'overhang', 'policy', 'queue', 'stats', 'weekly'];
 describe('same page frame on every menu page', () => {
   for (const p of PAGES) {
-    it(`${p}: width 1440, top 48px, title 40px`, () => {
+    it(`${p}: width 1440, top 48px, title in the shared page size`, () => {
       const css = readFileSync(`src/components/${p}.module.css`, 'utf-8');
       expect(css).toMatch(/^\.wrap \{ max-width: 1440px; margin: 0 auto; padding: 48px 48px /m);
-      expect(css).toMatch(/^\.head h1 \{ font-size: 40px; line-height: 1\.32;/m);
+      expect(css).toMatch(/^\.head h1 \{ font-size: var\(--t-page\); line-height: 1\.32;/m);
     });
   }
   it('listings puts its view switch under the title, not above it', () => {
@@ -272,11 +272,10 @@ describe('리그테이블 최근 대표주관 칸', () => {
 });
 
 describe('통계 머리글은 짧게', () => {
-  it('title and subtitle share one row, the title is smaller and the page starts higher', () => {
+  it('title and subtitle share one row and the page starts higher', () => {
     const css = readFileSync('src/components/stats.module.css', 'utf8');
     const tail = css.slice(css.lastIndexOf('/* 통계 머리글 줄이기'));
     expect(tail).toMatch(/\.head\s*\{[^}]*display:\s*flex/);
-    expect(tail).toMatch(/\.head h1\s*\{[^}]*font-size:\s*2[0-8]px/);
     expect(tail).toMatch(/\.wrap\s*\{[^}]*padding-top:\s*(2\d|3[0-2])px/);
   });
 });
@@ -318,7 +317,7 @@ describe('휴대폰 메타 줄과 메뉴', () => {
     const meta = readFileSync('src/components/metaline.module.css', 'utf-8');
     expect(meta).toMatch(/@media \(max-width: 640px\)[^@]*\.meta > span\s*\{[^}]*white-space:\s*normal/);
     const nav = readFileSync('src/components/sitenav.module.css', 'utf-8');
-    expect(nav).toMatch(/@media \(max-width: 640px\)[^@]*\.links\s*\{[^}]*gap:\s*13px/);
+    expect(nav).toMatch(/@media \(max-width: 640px\)[^@]*\.links\s*\{[^}]*gap:\s*10px/);
     const co = readFileSync('src/components/company.module.css', 'utf-8');
     expect(co).toMatch(/@media \(max-width: 640px\)[^@]*\.dl\s*\{[^}]*grid-template-columns:\s*minmax\(96px, max-content\) minmax\(0, 1fr\)/);
   });
@@ -354,12 +353,26 @@ describe('홈 드롭다운 안 선택지 (C안)', () => {
   });
 });
 
-describe('홈 제목 크기 통일', () => {
-  it('every home section and card heading is 20px', () => {
-    const d = readFileSync('src/components/dashboard.module.css', 'utf-8'), h = readFileSync('src/components/homeextras.module.css', 'utf-8');
-    for (const [css, sel] of [[d, '.trend h3'], [d, '.asideTitle'], [d, '.pricing h3'], [d, '.wCard h3'], [d, '.focus b'], [h, '.card h3']] as const) {
-      const m = css.match(new RegExp(sel.replace('.', '\\.') + '\\s*\\{[^}]*font-size:\\s*(\\d+)px'));
-      expect([sel, m?.[1]]).toEqual([sel, '20']);
+describe('메뉴·제목 글씨 크기는 한곳에서 정한다', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}`, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const files = readdirSync('src/components').filter(f => f.endsWith('.module.css'));
+  const rules = (f: string) => [...css(f).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim(), size: m[2].match(/font-size:\s*([^;]+)/)?.[1].trim() })).filter(r => r.size);
+  it('globals.css holds the four steps, smaller on phones', () => {
+    const g = readFileSync('src/app/globals.css', 'utf-8');
+    expect(g).toMatch(/:root \{ --t-menu: 16px; --t-page: 28px; --t-sec: 20px; --t-item: 17px; \}/);
+    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --t-menu: 15px; --t-page: 22px; --t-sec: 18px; --t-item: 16px; \} \}/);
+  });
+  it('no page sets its own size for a heading', () => {
+    const own: string[] = [];
+    for (const f of files) for (const r of rules(f)) {
+      if (f === 'sitefooter.module.css' || /\.grp h3/.test(r.sel)) continue;      // 유의사항, 위험 분류 꼬리표는 제목이 아니라 라벨
+      const last = r.sel.split(',').map(x => x.trim()).filter(x => /(\bh[123]|\.h2|\.asideTitle|\.focus b)$/.test(x));
+      if (last.length && !/^var\(--t-(page|sec|item)\)$/.test(r.size!)) own.push(`${f} ${r.sel} ${r.size}`);
     }
+    expect(own).toEqual([]);
+  });
+  it('the top menu and the tab row under it share one size', () => {
+    const nav = rules('sitenav.module.css');
+    for (const sel of ['.nav a', '.tabs a']) expect(nav.filter(r => r.sel === sel).map(r => r.size)).toEqual(['var(--t-menu)']);
   });
 });

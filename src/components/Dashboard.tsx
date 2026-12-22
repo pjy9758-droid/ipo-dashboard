@@ -136,7 +136,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <HomeExtras records={records} today={today} />
           <HomeWatch rows={live} today={today} />
-          <Trend rows={rows} today={today} />
+          <Trend rows={live} today={today} />
           <Facts rows={rows} filter={filter} today={today} />
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
@@ -419,21 +419,27 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
     const d = new Date(`${today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - i);
     months.push(d.toISOString().slice(0, 7));
   }
-  const filed = months.map(m => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length);
-  const approved = months.map(m => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length);
-  const max = Math.max(1, ...filed, ...approved);
+  const nFiled = (m: string) => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length;
+  const nApproved = (m: string) => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length;
+  const filed = months.map(nFiled), approved = months.map(nApproved);
+  // 그전 3년 같은 달의 평균
+  const avg3 = (count: (m: string) => number) => months.map(m => [1, 2, 3].reduce((t, k) => t + count(`${Number(m.slice(0, 4)) - k}${m.slice(4)}`), 0) / 3);
+  const avgFiled = avg3(nFiled), avgApproved = avg3(nApproved);
+  const max = Math.max(1, ...filed, ...approved, ...avgFiled, ...avgApproved);
+  const line = (v: number[]) => v.map((n, i) => `${((i + 0.5) / 12) * 100},${100 - (n / max) * 100}`).join(' ');
   return (
     <div className={s.trend} data-testid="trend">
       <h3>월별 예비심사 청구·승인</h3>
       <p>최근 12개월</p>
-      <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span></p>
+      <p className={s.pairLegend}><span><i className={s.pFiled} />청구</span><span><i className={s.pApproved} />승인</span><span><i className={s.lFiled} />청구 3년 평균</span><span><i className={s.lApproved} />승인 3년 평균</span></p>
       <div className={s.pairs}>
         {months.map((m, i) => (
-          <div key={m} data-testid={`m-${m}`} className={i === 11 ? s.now : ''}>
+          <div key={m} data-testid={`m-${m}`} className={i === 11 ? s.now : ''} data-avg={`${avgFiled[i].toFixed(1)} ${avgApproved[i].toFixed(1)}`}
+            title={`${Number(m.slice(5))}월 3년 평균: 청구 ${avgFiled[i].toFixed(1)}건, 승인 ${avgApproved[i].toFixed(1)}건`}>
             <div className={s.pairBars}>
               {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
                 <div key={k} className={s.pairCol}>
-                  <em>{n || ''}</em>
+                  <em style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}>{n || ''}</em>
                   <i data-kind={k} data-n={n} className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
                 </div>
               ))}
@@ -441,6 +447,11 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <span>{Number(m.slice(5))}월</span>
           </div>
         ))}
+        <svg className={s.avgLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {([['filed', avgFiled, s.avFiled], ['approved', avgApproved, s.avApproved]] as const).map(([k, v, cls]) => (
+            <g key={k}><polyline points={line(v)} className={s.avHalo} /><polyline points={line(v)} className={cls} data-avg-line={k} /></g>
+          ))}
+        </svg>
       </div>
     </div>
   );

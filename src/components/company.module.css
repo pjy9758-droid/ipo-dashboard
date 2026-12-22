@@ -3,8 +3,8 @@
 .logo b { color: var(--accent); }
 .back { font-size: 15px; color: var(--g600); font-weight: 500; }
 .wrap { max-width: 1000px; margin: 0 auto; padding: 48px 48px 96px; }
-.head h1 { font-size: 40px; font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
-.head p { margin-top: 10px; font-size: 16px; color: var(--g600); }
+.head h1 { font-size: var(--t-page); font-weight: 700; letter-spacing: -.035em; margin-top: 14px; }
+.head p { margin-top: 10px; font-size: 15px; color: var(--g600); }
 .pill { display: inline-block; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 8px; }
 .pAccent { background: var(--accent-weak); color: var(--accent); }
 .pGreen { background: var(--ok-weak); color: var(--ok); }
@@ -20,7 +20,7 @@
 .timeline > div.cur span { color: var(--accent); font-weight: 700; }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; }
-.grid h2, .links h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+.grid h2, .links h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
 .h2gap { margin-top: 36px; }
 .dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; column-gap: 16px; }
 .dl dt, .dl dd { padding: 13px 0; border-bottom: 1px solid var(--g100); font-size: 15px; }
@@ -44,7 +44,7 @@
 
 .line { display: block; }
 .full { margin-top: 56px; }
-.full h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+.full h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
 .tbl { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
 .tbl th, .tbl td { padding: 11px 10px; border-bottom: 1px solid var(--g100); text-align: right; }
 .tbl thead th { color: var(--g600); font-weight: 600; font-size: 13.5px; border-bottom: 1px solid var(--g200); }
@@ -79,7 +79,7 @@
 
 /* AI 한눈 요약 */
 .ai { margin-top: 40px; padding: 22px 24px; border: 1px solid var(--g200); border-radius: 14px; background: var(--g50, #fafafa); }
-.ai h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; }
+.ai h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin-bottom: 12px; }
 .ai h2 small a { color: inherit; text-decoration: underline; }
 .ai p, .ai > div { font-size: 15px; line-height: 1.65; margin-top: 8px; }
 .ai .aiLead { font-size: 16px; font-weight: 500; margin-top: 0; }

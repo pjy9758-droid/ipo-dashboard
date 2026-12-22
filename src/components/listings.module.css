@@ -1,6 +1,6 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
-.head h1 { font-size: 40px; line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.sub { margin-top: 14px; font-size: 16px; color: var(--g600); }
+.head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
+.sub { margin-top: 14px; font-size: 15px; color: var(--g600); }
 .filters { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
 .line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .lab { font-size: 13px; font-weight: 600; color: var(--g500); min-width: 44px; }
@@ -34,7 +34,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .down { color: var(--down) !important; }
 .empty { margin-top: 40px; font-size: 16px; color: var(--g500); }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; }
-@media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } .head h1 { font-size: 30px; } .avgs { grid-template-columns: 1fr 1fr; } .avgs > div:nth-child(3) { padding-left: 0; border-left: 0; } }
+@media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } .avgs { grid-template-columns: 1fr 1fr; } .avgs > div:nth-child(3) { padding-left: 0; border-left: 0; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
 @media (min-width: 1440px) { .scroll { overflow-x: visible; } }

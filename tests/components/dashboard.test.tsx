@@ -449,6 +449,23 @@ describe('예비심사 월별 그래프', () => {
   });
 });
 
+describe('예비심사 월별 그래프: 3년 평균 점선', () => {
+  const f = (id: string, filed: string, result?: string) => rec({ id, name: id, dates: { preReviewFiled: filed, ...(result ? { reviewResult: result } : {}) }, ...(result ? { reviewOutcome: 'approved' as const } : {}) });
+  const rs = [f('a', '2023-12-01'), f('b', '2024-12-01'), f('c', '2025-12-01'), f('d', '2025-12-02'), f('e', '2025-12-03'), f('e2', '2025-12-04'), f('old', '2022-12-01'),
+    f('g', '2025-10-01', '2026-01-10'), f('h', '2023-01-02', '2023-12-20')];
+  it('averages the same month of the three years before, not older ones', () => {
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    const t = screen.getByTestId('trend');
+    expect(within(t).getByTestId('m-2026-12').getAttribute('data-avg')).toBe('2.0 0.3');      // 청구 (1+1+4)/3, 승인 1/3
+    expect(t.querySelectorAll('svg [data-avg-line]').length).toBe(2);
+    expect(within(t).getByText('청구 3년 평균')).toBeTruthy(); expect(within(t).getByText('승인 3년 평균')).toBeTruthy();
+  });
+  it('counts an approval this year even when the company filed before the chosen period', () => {
+    render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(within(screen.getByTestId('trend')).getByTestId('m-2026-01').querySelector('[data-kind="approved"]')!.getAttribute('data-n')).toBe('1');
+  });
+});
+
 describe('밸류에이션 칸', () => {
   it('공모 진행 and 상장 rows show the valuation method, peer multiple and discount', () => {
     const v = rec({ id: 'v1', name: '밸류회사', listingType: 'general', market: 'KOSDAQ',

@@ -7,7 +7,7 @@
 .ex span { display: block; }
 .ex a { font-weight: 600; color: var(--g900); margin-right: 4px; }
 .gap { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--g200); border-radius: 10px; }
-.gap h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.gap h2 { font-size: var(--t-sec); font-weight: 700; margin-bottom: 10px; }
 .gap h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 .gap ul { list-style: none; display: grid; gap: 8px; }
 .gap li { font-size: 14px; line-height: 1.5; }
@@ -19,7 +19,7 @@
 .sum > div + div { border-left: 1px solid var(--g100); }
 .sum span { display: block; font-size: 13px; color: var(--g500); }
 .sum b { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
-.h2 { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
+.h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
 .h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
 @media (max-width: 600px) { .sum > div { padding: 10px 8px; } .sum b { font-size: 18px; } }
 .t th { white-space: nowrap; }   /* 머리 칸 이름은 한 줄로 (쓴 회사) */
@@ -77,7 +77,7 @@
 /* 첫 화면 안내 */
 .start { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 32px; }
 .start > div { border: 1px solid var(--g200, #e5e8eb); border-radius: 10px; padding: 18px 20px; }
-.start h2 { font-size: 17px; margin: 0 0 6px; color: var(--g900, #191f28); }
+.start h2 { font-size: var(--t-item); margin: 0 0 6px; color: var(--g900, #191f28); }
 .start p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--g700, #333d4b); }
 .themeBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .themeBtns button { font: inherit; font-size: 15px; color: var(--g800, #333d4b); background: var(--g100, #f2f4f6); border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
