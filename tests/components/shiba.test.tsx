@@ -84,19 +84,19 @@ describe('시바가 뛴 높이와 오늘 순위', () => {
   it('shows the height really jumped on screen in cm, then the rank among today\'s visitors', async () => {
     const calls = server({ rank: 5, total: 37, best: 0.8 });
     const c = jump(0.5), tip = () => c.querySelector('[data-testid="shiba-tip"]')!.textContent;
-    expect(tip()).toBe('0.8cm');
-    await waitFor(() => expect(tip()).toBe('0.8cm오늘 내 최고 0.8cm오늘 37명 중 5위'));
+    expect(tip()).toBe('0.8cm🚧');
+    await waitFor(() => expect(tip()).toBe('0.8cm🚧오늘 내 최고 0.8cm오늘 37명 중 5위'));
     expect(JSON.parse(calls[0])).toMatchObject({ px: 30 }); expect(JSON.parse(calls[0]).cid).toMatch(/^[a-z0-9-]{8,64}$/);
   });
   it('always shows this jump, my best today and my rank today', async () => {
     server({ rank: 2, total: 9, best: 7.4 });
     const c = jump(0.5);
-    await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm오늘 내 최고 7.4cm오늘 9명 중 2위'));
+    await waitFor(() => expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm🚧오늘 내 최고 7.4cm오늘 9명 중 2위'));
   });
   it('still shows the height when the server cannot be reached', async () => {
     vi.stubGlobal('fetch', async () => { throw new Error('offline'); });
     const c = jump(0); await new Promise(r => setTimeout(r, 20));
-    expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm');
+    expect(c.querySelector('[data-testid="shiba-tip"]')!.textContent).toBe('0.8cm🚧');
   });
 });
 
