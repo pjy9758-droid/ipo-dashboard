@@ -693,12 +693,12 @@ describe('심사 승인 list from the summary uses the 심사 결과 columns', (
   });
 });
 
-describe('상장 예정 card includes today\'s listing', () => {
-  it('first listing date is today when a company lists today', () => {
-    const more = [...records, rec({ id: 'td', name: '오늘상장사', dates: { subscriptionStart: '2026-12-08', subscriptionEnd: '2026-12-09', listing: TODAY } })];
-    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    const card = within(screen.getByTestId('pipeline')).getByTestId('stage-listing_scheduled');
-    expect(card.textContent).toContain(`${Number(TODAY.slice(5, 7))}.${Number(TODAY.slice(8))} 첫 상장`);
+describe('상장 예정은 내일부터', () => {
+  it('today’s listing is not in 상장 예정; the first date shown is the next one', () => {
+    const l = (id: string, listing: string) => rec({ id, name: id, dates: { preReviewFiled: '2026-05-01', subscriptionStart: '2026-12-08', subscriptionEnd: '2026-12-09', listing } });
+    render(<Dashboard records={[l('오늘사', '2026-12-15'), l('내일사', '2026-12-16')]} meta={okMeta} today="2026-12-15" />);
+    const card = screen.getByTestId('stage-listing_scheduled');
+    expect(card.textContent).toContain('1곳'); expect(card.textContent).toContain('12.16 첫 상장');
   });
 });
 

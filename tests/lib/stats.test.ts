@@ -80,13 +80,11 @@ describe('withoutRelisting', () => {
   });
 });
 
-describe('pipelineCounts: a company listing today still counts as 상장 예정', () => {
-  it('keeps today\'s listing in 상장 예정 so it matches the week schedule', () => {
-    const counts = pipelineCounts([
-      rec({ dates: { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-21' } }),
-      rec({ dates: { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11', listing: '2026-12-22' } }),
-      rec({ dates: { listing: '2026-12-01' } })], '2026-12-21');
-    expect(counts.listing_scheduled).toBe(2);
-    expect(counts.listed).toBe(1);
+
+describe('상장 당일은 상장 예정이 아니다', () => {
+  it('a company listing today is listed, one listing tomorrow is still scheduled', () => {
+    const l = (id: string, d: string) => rec({ id, reviewOutcome: 'approved', dates: { listing: d } });
+    const c = pipelineCounts([l('a', '2026-12-22'), l('b', '2026-12-23')], '2026-12-22');
+    expect([c.listed, c.listing_scheduled]).toEqual([1, 1]);
   });
 });

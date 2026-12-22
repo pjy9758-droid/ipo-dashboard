@@ -2,7 +2,7 @@ import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
 import { isRegulationNews } from './policy-filter';
-import { themesOf, removeThemes, mainThemeOnly, withBasis } from './themes';
+import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import type { AiPeers } from './ai-peers';
 import { readFileSync, existsSync } from 'node:fs';
@@ -81,7 +81,7 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: s
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
   const briefs = loadAiBriefs();
   const ai = Object.fromEntries(Object.entries(briefs).map(([id, b]) => [id, b.themes]));
-  return withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai);
+  return fillFromProducts(withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai), loadRecords().filter(r => r.listingType !== 'spac'));
 }
 
 /** 회사 id → 신고서 추정 손익과 실제 실적 (data/estimates.json). 아직 없으면 빈 값 */

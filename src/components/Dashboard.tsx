@@ -167,7 +167,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
 }
 
 const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
-/** 단계 줄의 '올해 상장'은 오늘 상장분까지 (통계의 상장 수와 같다). 오늘 상장은 하루 동안 '상장 예정'에도 보인다 */
+/** 단계 줄의 '올해 상장'은 오늘 상장분까지 (통계의 상장 수와 같다) */
 const inFlow = (r: IpoRecord, today: string, st: Stage) => (st === 'listed'
   ? !!r.dates.listing && r.dates.listing <= today && r.dates.listing.startsWith(today.slice(0, 4)) : pipelineStage(r, today) === st);
 

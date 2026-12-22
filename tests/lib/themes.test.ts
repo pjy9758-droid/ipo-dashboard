@@ -2,11 +2,11 @@ import { describe, it, expect } from 'vitest';
 import { THEME_GROUPS, keywordHits, themesOf, KEYWORDS, groupOf } from '@/lib/themes';
 
 describe('theme rules', () => {
-  it('every theme has keywords and belongs to one group', () => {
+  it('every theme has keywords or is set from products, and belongs to one group', () => {
     const names = THEME_GROUPS.flatMap(g => g.themes.map(t => t.name));
     expect(new Set(names).size).toBe(names.length);
     expect(names.length).toBeGreaterThanOrEqual(35);
-    for (const g of THEME_GROUPS) for (const t of g.themes) expect(t.keywords.length).toBeGreaterThan(0);
+    for (const g of THEME_GROUPS) for (const t of g.themes) if (!['의료기기', '제약', '전기차 충전', '발전 기자재', '자동차 부품', '패션'].includes(t.name)) expect(t.keywords.length).toBeGreaterThan(0);
   });
 
   it('English acronyms match only as whole words', () => {
@@ -152,5 +152,22 @@ describe('withBasis', () => {
     expect(out.a.b).toBe("신고서 사업 개요에 '휴머노이드' 3회 (앞부분 1회)");
     expect(out.b.b).toBe("AI가 증권신고서 사업 내용을 읽고 정함, 신고서 사업 개요에 '휴머노이드' 3회 (앞부분 1회)");
     expect(out.c.b).toBeUndefined();
+  });
+});
+
+import { productTheme, fillFromProducts, groupOf as groupName } from '@/lib/themes';
+describe('신고서가 아직 없는 회사는 주요 제품으로 테마를 정한다', () => {
+  it.each([
+    ['화장품 ODM 및 브랜드', 'K-뷰티'], ['자율주행 AI 소프트웨어 솔루션', '자율주행·전장'], ['밀리미터파 레이더 센서(BSR, RTS 등)', '자율주행·전장'],
+    ['산업용 자율주행로봇, 자율주행플랫폼(TCS)', '로봇'], ['산업자동화 솔루션(SCADA, PLC, HMI 등)', '로봇'], ['반도체 플라즈마 발생 장비', '반도체 장비'], ['반도체 테스트 핸들러', '후공정·패키징'],
+    ['플랫폼 기반 주문형 시스템반도체', '팹리스·설계'], ['고압산소치료챔버(HBOT)', '의료기기'], ['웨어러블 패치형 환자 감시장치(HiCardi)', '의료기기'],
+    ['전기차 충전 서비스, 전기차 충전기', '전기차 충전'], ['전문의약품', '제약'], ['흑연펠트전극(GFE), 탄소기재(CS), 기체확산층(GDL)', '수소·연료전지'], ['선글라스, 안경 등', '패션'], ['온디바이스 AI 바디캠', 'AI 비전·영상 분석'], ['펩타이드 기반 면역매개 염증질환 치료제(PEPTIROID)', '신약 개발'], ['CD19 표적 CAR-T 치료제', '세포·유전자 치료'],
+    ['디지털송금서비스, 편의서비스, 선불카드서비스', '핀테크·블록체인'], ['해킹방지 솔루션, 피싱방지 솔루션', '사이버 보안'], ['Hybrid Cloud, Public Cloud', '클라우드·데이터센터'],
+    ['패션 플랫폼(무신사, 29CM), 패션 브랜드', '패션'], ['자동차 부품(HPCU 부품 및 하우징 등)', '자동차 부품'], ['군용 임베디드 컴퓨터', '방산'], ['자가면역질환 치료를 위한 이뮨펩타이드', '신약 개발'], ['에너지 기자재, 발전 기자재, 친환경 발전 기자재', '발전 기자재'],
+  ])('%s → %s', (p, th) => { expect(productTheme(p)).toBe(th); expect(groupName(th)).toBeTruthy(); });
+  it.each(['카지노 모니터', '골프 론치모니터', '초음파 검사장비, 표면 검사장비', '호탤앤리조트 운영업', '경비 및 경호 서비스업', '비금융지주회사', '패션 임대업 및 호텔업', '카지노 모니터, 자동차 전장 모니터', '', undefined])('%s stays blank', p => expect(productTheme(p)).toBeUndefined());
+  it('fills only companies without a theme and says where it came from', () => {
+    const out = fillFromProducts({ a: { t: ['로봇'] }, b: { t: [], s: '요약' } }, [{ id: 'a', profile: { mainProducts: '화장품' } }, { id: 'b', profile: { mainProducts: '화장품' } }, { id: 'c', profile: { mainProducts: '전해액' } }, { id: 'd' }] as never);
+    expect(out).toEqual({ a: { t: ['로봇'] }, b: { t: ['K-뷰티'], s: '요약', b: "KIND 회사 개요의 주요 제품 '화장품'" }, c: { t: ['2차전지'], b: "KIND 회사 개요의 주요 제품 '전해액'" } });
   });
 });
