@@ -20,7 +20,7 @@ describe('market colors', () => {
     expect(document.querySelectorAll('table [data-market="KOSDAQ"]').length).toBe(1);
     cleanup();
     render(<Dashboard records={r} meta={{ updatedAt: '2026-12-15T00:00:00Z', sources: {} } as never} today="2026-12-15" />);
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(document.querySelectorAll('[data-testid="company-list"] [data-market]').length).toBe(2);
   });
 });

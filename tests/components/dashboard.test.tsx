@@ -7,7 +7,9 @@ import type { BidMix, Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
 
 // 브라우저의 실제 날짜가 지나도 결과가 같도록 시계를 TODAY(KST 정오)에 고정
-beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); });
+/** 화면 너비: 기본은 휴대폰(탭 5개), wide(true)면 PC(탭 8개) */
+const wide = (on: boolean) => { window.matchMedia = ((q: string) => ({ matches: on, media: q, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia; };
+beforeEach(() => { wide(false); vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); });
 afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); vi.useRealTimers(); });
 
 const okMeta: Meta = { updatedAt: '2026-12-14T22:00:00.000Z', sources: { kind: { ok: true, count: 3 }, dart: { ok: true, count: 1 } } };
@@ -52,7 +54,7 @@ describe('Dashboard', () => {
     const more = [...records, rec({ id: 'f', name: '상장완료', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
       offer: { finalPrice: 10000, amountKrw: 28_000_000_000, shares: 2_800_000 }, prices: { firstDayClose: 23000, latest: 15000 } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     const row = within(screen.getByTestId('company-list')).getByText('상장완료').closest('a')!;
     expect(row.querySelector('[data-testid="amount"]')!.textContent).toContain('280억');
     const ret = row.querySelector('[data-testid="return"]')!;
@@ -72,14 +74,14 @@ describe('Dashboard', () => {
     expect(band.querySelector('span')!.textContent).toBe('~11,500원');
     expect(row.querySelector('[data-testid="return"]')).toBeNull();
     expect(row.textContent).not.toContain('밴드 9,500');   // 공모가 칸 아래에 같은 밴드를 다시 쓰지 않는다
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(document.querySelector('[class*=listhead]')!.textContent).toContain('공모가 대비');
   });
   it('home list shows retail competition next to institutional', () => {
     const r = rec({ id: 'x', name: '청약사', dates: { preReviewFiled: '2026-03-01', listing: '2026-12-01' }, offer: { finalPrice: 10000 },
       results: { institutionalCompetition: 800, retailCompetition: 1234.5 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(screen.getByText('일반경쟁률')).toBeTruthy();
     expect(screen.getByTestId('retail').textContent).toContain('1,234.5:1');
   });
@@ -123,7 +125,7 @@ describe('Dashboard', () => {
       rec({ id: 'l3', name: '작년상장', dates: { preReviewFiled: '2025-01-01', listing: '2025-06-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     expect(screen.queryByRole('tab', { name: /최근 상장/ })).toBeNull();
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     const list = screen.getByTestId('company-list');
     expect(within(list).getByText('해넘이상장')).toBeTruthy();
     expect(within(list).getByText('올해상장')).toBeTruthy();
@@ -149,7 +151,7 @@ describe('Dashboard', () => {
   });
   it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
-    const tabs = screen.getAllByRole('tab');
+    const tabs = screen.getAllByRole('tab').filter(t => t.getAttribute('data-only') !== 'pc');
     expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
     expect(tabs[3].getAttribute('aria-selected')).toBe('true');
   });
@@ -202,7 +204,6 @@ describe('Dashboard', () => {
       offer: { priceBandLow: 9500, priceBandHigh: 11500, finalPrice: 11500, underwriters: ['미래에셋증권'] },
       results: { institutionalCompetition: 879.92, ...(b ? { bids: b } : {}) } });
     render(<Dashboard records={[d('상장분포', '2026-11-20', bids), d('상장없음', '2026-11-21'), d('예정분포', '2026-12-23', bids)]} meta={okMeta} today={TODAY} />);
-    expect(screen.getAllByRole('tab').map(t => t.textContent)).not.toContain('수요예측');
     const row = (n: string) => screen.getAllByTestId('company-row').find(r => r.textContent?.includes(n))!;
     const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭 (처음 열림)
     // 통계 화면과 같은 누적 막대 + 아래에 건수 설명
@@ -211,7 +212,7 @@ describe('Dashboard', () => {
     expect([...within(bar).getByTestId('stack-caption').querySelectorAll('[data-line]')].map(e => e.textContent))
       .toEqual(['상단 초과 1%, 상단 95%, 밴드 내 <1%', '하단 3%, 하단 미만 1%']);
     expect(bar.getAttribute('title')).toBe('기관 신청가격 (참여 건수), 상단 이상 97%');
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();
     expect(within(row('상장없음')).queryByTestId('bid-bar')).toBeNull();
     expect(screen.getByText('기관 신청가격')).toBeTruthy();                       // 머리글
@@ -278,8 +279,8 @@ describe('Dashboard', () => {
       rec({ id: 'd', name: '작년청구', dates: { preReviewFiled: '2025-10-01' } }),
       rec({ id: 'e', name: '작년상장', dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-03-01', listing: '2025-05-01' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    expect(within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent).toContain('2');
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    expect(within(screen.getByTestId('pipeline')).getByTestId('stage-review').textContent).toContain('2');
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(within(screen.getByTestId('company-list')).queryByText('작년상장')).toBeNull();   // 관리 카드(최근 상장 10곳)는 기간과 상관없음
   });
   it('clicking a pipeline number lists the companies in that stage', () => {
@@ -287,14 +288,12 @@ describe('Dashboard', () => {
       rec({ id: 'f', name: '올해승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-09-01' } }),
       rec({ id: 'g', name: '작년승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-06-01' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-waiting'));
     const list = screen.getByTestId('company-list');
     expect(within(list).getByText('올해승인')).toBeTruthy();
     expect(within(list).queryByText('작년승인')).toBeNull();
     expect(within(list).queryByText('일반바이오')).toBeNull();
-    expect(screen.getByTestId('focus-chip').textContent).toContain('심사 승인 1곳');
-    fireEvent.click(screen.getByRole('button', { name: '전체 보기' }));
-    expect(screen.queryByTestId('focus-chip')).toBeNull();
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 대기 1');
   });
   it('the 이번 주 신규 청구 number in the summary line opens a list of just those filings', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
@@ -415,7 +414,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
       rec({ id: 'h', name: '지난승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-11-02' } }),
     ];
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
-    fireEvent.click(screen.getByRole('button', { name: /승인 1곳/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^승인 1곳/ }));
     const list = screen.getByTestId('company-list');
     expect(within(list).getByText('새승인')).toBeTruthy();
     expect(within(list).queryByText('지난승인')).toBeNull();
@@ -425,7 +424,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
     const T = '2026-12-16';
     const rs = [rec({ id: 'f', name: '새승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-14' } })];
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
-    fireEvent.click(screen.getByRole('button', { name: /승인 1곳/ }));
+    fireEvent.click(screen.getAllByRole('button', { name: /승인 1곳/ }).find(b => !b.dataset.testid)!);
     const cell = within(screen.getByTestId('company-list')).getByTestId('filed');
     expect(cell.textContent).toContain('9.1');
     expect(cell.textContent).toContain('심사 104일');
@@ -534,7 +533,7 @@ describe('재상장 유형', () => {
     const rs = [rec({ id: 'k', name: '분할재상장', listingType: 'relisting', dates: { preReviewFiled: '2026-08-21' } }),
       rec({ id: 'n', name: '신규청구', dates: { preReviewFiled: '2026-09-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    const pre = () => within(screen.getByTestId('pipeline')).getByTestId('stage-pre_review').textContent;
+    const pre = () => within(screen.getByTestId('pipeline')).getByTestId('stage-review').textContent;
     expect(pre()).toContain('2');
     fireEvent.click(screen.getByRole('button', { name: /^유형/ }));
     const chip = screen.getByRole('button', { name: '재상장' });
@@ -655,7 +654,7 @@ describe('목록은 올해 것만', () => {
     window.history.replaceState(null, '', '/?from=2025-01-01&to=2025-12-31');
     const l = (id: string, d: string) => rec({ id, name: id, dates: { listing: d } });
     render(<Dashboard records={[l('올해사', '2026-06-10'), l('작년사', '2025-06-10')]} meta={okMeta} today={TODAY} />);
-    expect(screen.getByRole('tab', { name: /^상장/ }).querySelector('small')!.textContent).toBe('1');
+    expect(screen.getByRole('tab', { name: /^상장 \d/ }).querySelector('small')!.textContent).toBe('1');
     expect(screen.getByTestId('stage-listed').querySelector('b')!.textContent).toBe('1곳');
   });
 });
@@ -674,24 +673,12 @@ describe('stage list from the summary numbers is newest first', () => {
       rec({ id: 'x2', name: '십이월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-01', reviewResult: '2026-12-10' } }),
       rec({ id: 'x3', name: '칠월승인', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-09-29' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
+    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-waiting'));
     const names = within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(li => li.querySelector('b')!.textContent);
     expect(names.slice(0, 3)).toEqual(['십이월승인', '칠월승인', '일월승인']);
   });
 });
 
-describe('심사 승인 list from the summary uses the 심사 결과 columns', () => {
-  it('shows 업종, 공모 예정 and 청구일 like the 심사 결과 tab', () => {
-    const more = [...records, rec({ id: 'x1', name: '올해승인사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-06-01' } })];
-    render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(within(screen.getByTestId('pipeline')).getByTestId('stage-approved'));
-    const head = screen.getByTestId('list-head').textContent!;
-    expect(head).toContain('업종');
-    expect(head).toContain('청구일');
-    expect(head).not.toContain('기관경쟁률');
-    expect(head).not.toContain('효력 만료');
-  });
-});
 
 describe('상장 예정은 내일부터', () => {
   it('today’s listing is not in 상장 예정; the first date shown is the next one', () => {
@@ -720,7 +707,7 @@ describe('상장 당일 장중 수익률 표시', () => {
     const more = [...records, rec({ id: 'g', name: '오늘상장', dates: { preReviewFiled: '2026-03-01', registrationFiled: '2026-08-01', listing: '2026-11-02' },
       offer: { finalPrice: 10000 }, prices: { firstDayClose: 23000, liveAt: '14:20' } })];
     render(<Dashboard records={more} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     const ret = within(screen.getByTestId('company-list')).getByText('오늘상장').closest('a')!.querySelector('[data-testid="return"]')!;
     expect(ret.textContent).toContain('장중 14:20 +130.0%');
     expect(ret.textContent).not.toContain('첫날');
@@ -736,7 +723,7 @@ describe('단계 줄의 상장 칸', () => {
   it('counts this year’s listings including today’s, the same number as 통계, with this month underneath', () => {
     render(<Dashboard records={more()} meta={okMeta} today={TODAY} />);
     const card = within(screen.getByTestId('pipeline')).getByTestId('stage-listed');
-    expect(card.textContent).toContain('올해 상장');
+    expect(card.textContent).toContain('상장');
     expect(card.textContent).toContain('3곳');
     expect(card.textContent).toContain('12월 2곳');
   });
@@ -896,7 +883,7 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
   it('the top numbers and the 상장 tab move together when a type is turned off', () => {
     const l = (id: string, listingType: 'general' | 'spac') => rec({ id, name: id, listingType, dates: { listing: '2026-06-10' } });
     render(<Dashboard records={[l('일반사', 'general'), l('스팩사', 'spac')]} meta={okMeta} today={TODAY} />);
-    const nums = () => [screen.getByTestId('stage-listed').querySelector('b')!.textContent, screen.getByRole('tab', { name: /^상장/ }).querySelector('small')!.textContent];
+    const nums = () => [screen.getByTestId('stage-listed').querySelector('b')!.textContent, screen.getByRole('tab', { name: /^상장 \d/ }).querySelector('small')!.textContent];
     expect(nums()).toEqual(['2곳', '2']);
     spacOff(); expect(nums()).toEqual(['1곳', '1']);
   });
@@ -931,7 +918,7 @@ describe('상장 당일 가격이 아직 없을 때', () => {
       dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-11-25', subscriptionEnd: '2026-11-26', listing: TODAY },
       offer: { finalPrice: 6000, underwriters: ['한국투자증권'] } });
     render(<Dashboard records={[...records, r]} meta={okMeta} today={TODAY} />);
-    fireEvent.click(screen.getByRole('tab', { name: /^상장/ }));
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(screen.getAllByTestId('return').some(c => c.textContent!.includes('장 마감 후 반영'))).toBe(true);
   });
 });
@@ -956,8 +943,38 @@ describe('승인 효력을 연장한 회사', () => {
   it('stays in 심사 승인 and 공모 대기, labelled 효력 연장', () => {
     const r = rec({ id: 'ext', name: '연장사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-05', reviewResult: '2026-05-20' }, preReview: { sponsors: [], result: '심사 승인' } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
-    expect(screen.getByTestId('stage-approved').querySelector('b')!.textContent).toBe('1곳');
+    expect(screen.getByTestId('stage-waiting').querySelector('b')!.textContent).toBe('1곳');
     fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
     expect(screen.getByTestId('approved-at').textContent).toBe('승인 5.20효력 연장');
+  });
+});
+
+describe('위 숫자 줄과 아래 탭은 같은 항목 (PC 8개, 휴대폰 5개)', () => {
+  const PC = ['예비심사 중', '심사 결과', '공모 대기', '신고서 제출', '수요예측', '청약', '상장 예정', '상장'];
+  const rs = [
+    rec({ id: 'p', name: '청구사', dates: { preReviewFiled: '2026-11-01' } }),
+    rec({ id: 'w', name: '대기사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-10-01' } }),
+    rec({ id: 'x', name: '미승인사', reviewOutcome: 'rejected', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-10-02' } }),
+    rec({ id: 'f', name: '신고서사', dates: { preReviewFiled: '2026-05-01', registrationFiled: '2026-12-01' } }),
+    rec({ id: 's', name: '예정사', dates: { preReviewFiled: '2026-05-01', registrationFiled: '2026-11-01', subscriptionStart: '2026-12-08', subscriptionEnd: '2026-12-09', listing: '2026-12-18' } }),
+    rec({ id: 'l', name: '상장사', dates: { preReviewFiled: '2026-01-01', listing: '2026-06-10' } })];
+  const top = () => within(screen.getByTestId('pipeline')).getAllByRole('button');
+  const tabs = (hide: string) => screen.getAllByRole('tab').filter(t => t.getAttribute('data-only') !== hide);
+  it('PC: the same 8 names and numbers above and below; clicking above selects the tab below', () => {
+    wide(true); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(top().map(b => b.querySelector('span')!.textContent)).toEqual(PC);
+    expect(tabs('phone').map(t => t.firstChild!.textContent!.trim())).toEqual(PC);
+    expect(tabs('phone').map(t => t.querySelector('small')!.textContent)).toEqual(top().map(b => b.querySelector('b')!.firstChild!.textContent));
+    fireEvent.click(top()[3]);
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('신고서 제출');
+    expect(screen.getAllByTestId('company-row').map(r => r.textContent)).toHaveLength(1);
+    expect(screen.queryByTestId('focus-chip')).toBeNull();
+  });
+  it('PC opens on the nearest stage that has companies; phones keep 5 tabs and open on 공모 진행', () => {
+    wide(true); const a = render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('상장 예정'); a.unmount();
+    wide(false); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+    expect(tabs('pc').map(t => t.firstChild!.textContent!.trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 진행');
   });
 });

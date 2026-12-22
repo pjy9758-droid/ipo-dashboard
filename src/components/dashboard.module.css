@@ -12,7 +12,7 @@
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p { margin-top: 10px; font-size: 15px; color: var(--g600); letter-spacing: -.01em; }
 
-.flow { display: grid; grid-template-columns: repeat(7, 1fr); border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.flow { display: grid; grid-template-columns: repeat(8, 1fr); border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
 .flow > div { padding: 28px 0 26px; position: relative; }
 .flow > div + div { padding-left: 24px; }
 .flow > div + div::before { content: ''; position: absolute; left: 0; top: 30px; width: 12px; height: 12px;
@@ -444,3 +444,7 @@
 /* 목록 탭 줄 오른쪽: 올해 것만 보여 준다는 표시 */
 .yearNote { font-size: 14px; color: var(--g500); white-space: nowrap; padding-bottom: 12px; }
 @media (max-width: 640px) { .tabRow { flex-direction: column-reverse; align-items: stretch; gap: 0; } .yearNote { font-size: 13px; text-align: right; padding-bottom: 8px; } }
+/* 탭: PC는 8개(공모 진행을 네 단계로), 휴대폰은 5개 */
+@media (min-width: 961px) { .tabs button[data-only="phone"] { display: none; } }
+@media (max-width: 960px) { .tabs button[data-only="pc"] { display: none; } }
+@media (min-width: 961px) and (max-width: 1199px) { .tabs { gap: 14px; } .tabs button { font-size: 15px; white-space: nowrap; } .flow > div + div { padding-left: 18px; } .flow b { font-size: 34px; } }

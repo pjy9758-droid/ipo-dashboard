@@ -14,7 +14,7 @@ import { leadBrokers } from '@/lib/brokers';
 import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import type { RankedNews } from '@/lib/news-rank';
 import { mobileKey } from '@/lib/mobile-key';
-import { applyFilter, pipelineCounts, pipelineStage, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
+import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
@@ -93,10 +93,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     if (typeof window.scrollTo === 'function') window.scrollTo({ top, behavior: 'smooth' });
   };
 
-  const rows = useMemo(() => applyFilter(records, filter), [records, filter]);
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
   const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
-  const counts = useMemo(() => pipelineCounts(live, today), [live, today]);
   // 맨 위 문구는 오늘이 실제 일정(시작~끝) 안에 드는 회사만 센다 (수요예측 끝나고 청약 기다리는 회사는 빼기)
   const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
@@ -136,10 +134,10 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: '이번 주 미승인·철회', ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
           </p>
         </section>
-        <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
+        <Pipeline rows={live} today={today} onPick={tab => open({ tab })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
@@ -169,37 +167,31 @@ function LastUpdated({ meta }: { meta: Meta }) {
   );
 }
 
-const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
-/** 단계 줄의 '올해 상장'은 오늘 상장분까지 (통계의 상장 수와 같다) */
-const inFlow = (r: IpoRecord, today: string, st: Stage) => (st === 'listed'
-  ? !!r.dates.listing && r.dates.listing <= today && r.dates.listing.startsWith(today.slice(0, 4)) : pipelineStage(r, today) === st);
+/** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
+type Focus = { tab?: string; pick?: { label: string; ids: string[] } };
 
-/** 목록 좁히기: 단계 하나(stage), 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
-type Focus = { stage?: Stage; tab?: string; pick?: { label: string; ids: string[] } };
-/** 단계로 좁힌 목록의 휴대폰 요약 값은 그 단계에 맞는 탭 모양을 따른다 */
-const STAGE_TAB: Partial<Record<Stage, string>> = { pre_review: 'review', approved: 'waiting', rejected: 'result', withdrawn: 'result', listed: 'listed' };
-
-function Pipeline({ counts, rows, today, onPick }: { counts: Record<Stage, number>; rows: IpoRecord[]; today: string; onPick: (st: Stage) => void }) {
-  const sub = (st: Stage): string => {
-    const inStage = rows.filter(r => inFlow(r, today, st));
-    const first = (dates: (string | undefined)[]) => dates.filter((d): d is string => !!d && d >= today).sort()[0];
-    switch (st) {
-      case 'demand_forecast': { const e = inStage.map(r => r.dates.demandForecastEnd).filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; }
-      case 'subscription': { const e = inStage.map(r => r.dates.subscriptionEnd).filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; }
-      case 'listing_scheduled': { const d = first(inStage.map(r => r.dates.listing)); return d ? `${fmtMD(d)} 첫 상장` : ''; }
-      case 'listed': { const m = inStage.filter(r => r.dates.listing!.slice(0, 7) === today.slice(0, 7)).length; return `${Number(today.slice(5, 7))}월 ${m}곳`; }
+/** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다 */
+function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; onPick: (tab: string) => void }) {
+  const sub = (key: string, xs: IpoRecord[]): string => {
+    const last = (ds: (string | undefined)[]) => { const e = ds.filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; };
+    switch (key) {
+      case 'result': { const n = xs.filter(r => r.reviewOutcome === 'approved').length; return xs.length ? `승인 ${n}곳` : ''; }
+      case 'demand_forecast': return last(xs.map(r => r.dates.demandForecastEnd));
+      case 'subscription': return last(xs.map(r => r.dates.subscriptionEnd));
+      case 'listing_scheduled': { const d = xs.map(r => r.dates.listing).filter((x): x is string => !!x && x >= today).sort()[0]; return d ? `${fmtMD(d)} 첫 상장` : ''; }
+      case 'listed': return `${Number(today.slice(5, 7))}월 ${xs.filter(r => r.dates.listing!.slice(0, 7) === today.slice(0, 7)).length}곳`;
       default: return '';
     }
   };
   return (
     <section className={s.flow} data-testid="pipeline">
-      {FLOW.map(st => (
-        <div key={st} className={(st === 'demand_forecast' || st === 'subscription') && counts[st] ? s.hot : undefined}>
-          <button type="button" data-testid={`stage-${st}`} className={s.stageBtn} onClick={() => onPick(st)} title={`${STAGE_LABEL[st]} 목록 보기`}>
-            <span>{st === 'listed' ? '올해 상장' : STAGE_LABEL[st]}</span><b>{st === 'listed' ? rows.filter(r => inFlow(r, today, 'listed')).length : counts[st]}<small>곳</small></b><i>{sub(st) || ' '}</i>
+      {TABS.filter(t => t.only !== 'phone').map(t => { const xs = tabRows(t, rows, today); return (
+        <div key={t.key} className={(t.key === 'demand_forecast' || t.key === 'subscription') && xs.length ? s.hot : undefined}>
+          <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick(t.key)} title={`${t.label} 목록 보기`}>
+            <span>{t.label}</span><b>{xs.length}<small>곳</small></b><i>{sub(t.key, xs) || ' '}</i>
           </button>
         </div>
-      ))}
+      ); })}
     </section>
   );
 }
@@ -237,17 +229,24 @@ function FilterBar({ filter, onChange }: { filter: Filter; onChange: (f: Filter)
   );
 }
 
-/** periodStages: periodDate(결과일·상장일)가 기간 필터 안인 것만 보이는 단계 */
-const TABS: { key: string; label: string; hint?: string; stages: Stage[]; periodStages?: Stage[]; periodDate?: (r: IpoRecord) => string | undefined; sort: (r: IpoRecord) => string; asc?: boolean; live?: boolean; keep?: (r: IpoRecord, today: string) => boolean }[] = [
-  { key: 'review', label: '예비심사 중', live: true, stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
-  { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: [], periodStages: ['approved', 'rejected', 'withdrawn'], periodDate: r => r.dates.reviewResult,
-    sort: r => r.dates.reviewResult ?? r.dates.preReviewFiled ?? '' },
-  { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월, 연장 포함)', live: true, stages: ['approved'],
-    keep: (r, today) => !!approvalOf(r, today), sort: r => r.dates.reviewResult ?? '' },
-  { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', live: true, stages: ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'],
-    sort: r => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '', asc: true },
-  { key: 'listed', label: '상장', stages: [], periodStages: ['listed'], periodDate: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
+/** 홈의 단계 항목. PC는 8개, 휴대폰은 신고서 제출~상장 예정을 '공모 진행' 하나로 묶어 5개. inYear: 그 날짜가 올해인 것만 */
+interface Tab { key: string; label: string; hint?: string; stages: Stage[]; only?: 'pc' | 'phone'; inYear?: (r: IpoRecord) => string | undefined; keep?: (r: IpoRecord, today: string) => boolean; sort: (r: IpoRecord) => string; asc?: boolean }
+const nextDay = (r: IpoRecord) => r.dates.subscriptionStart ?? r.dates.demandForecastStart ?? r.dates.listing ?? r.dates.registrationFiled ?? '';
+const NOW: Stage[] = ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'];
+const TABS: Tab[] = [
+  { key: 'review', label: '예비심사 중', stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
+  { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: ['approved', 'rejected', 'withdrawn'], inYear: r => r.dates.reviewResult, sort: r => r.dates.reviewResult ?? '' },
+  { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월, 연장 포함)', stages: ['approved'], keep: (r, today) => !!approvalOf(r, today), sort: r => r.dates.reviewResult ?? '' },
+  { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', only: 'phone', stages: NOW, sort: nextDay, asc: true },
+  ...NOW.map((st): Tab => ({ key: st, label: STAGE_LABEL[st], only: 'pc', stages: [st], sort: st === 'listing_scheduled' ? r => r.dates.listing ?? '' : nextDay, asc: true })),
+  { key: 'listed', label: '상장', stages: ['listed'], inYear: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
+/** 한 항목에 드는 회사. 심사 결과·상장은 그 일이 올해 일어난 것만 (작년 청구·올해 승인/상장은 올해에) */
+const tabRows = (t: Tab, rows: IpoRecord[], today: string) => rows.filter(r => {
+  if (!t.stages.includes(currentStage(r, today)) || (t.keep && !t.keep(r, today))) return false;
+  const d = t.inYear?.(r);
+  return !t.inYear || (!!d && d >= yearStart(today) && d <= today);
+});
 
 /** 기관 신청가격 분포 (참여 건수): 통계 화면과 같은 누적 막대 + 건수 설명 */
 function BidCell({ r }: { r: IpoRecord }) {
@@ -293,44 +292,43 @@ function ReturnCell({ r, today }: { r: IpoRecord; today?: string }) {
   );
 }
 
-function CompanyList({ note, rows: periodRows, live, period, today, focus, setFocus, themes, changes }:
-  { note?: string; rows: IpoRecord[]; live: IpoRecord[]; period: { from: string; to: string }; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
+function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
+  { note?: string; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
   const [tab, setTab] = useState('now');
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
+  // PC에는 '공모 진행'이 없으니 회사가 있는 가장 가까운 단계를 연다. 휴대폰 너비로 바뀌면 다시 '공모 진행'으로
+  const liveRef = useRef(live);
+  useEffect(() => { liveRef.current = live; });
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 961px)');
+    const fit = () => setTab(k => {
+      if (mq.matches && k === 'now') return ([...NOW].reverse().find(st => tabRows(TABS.find(x => x.key === st)!, liveRef.current, today).length) ?? 'filed');
+      return !mq.matches && (NOW as string[]).includes(k) ? 'now' : k;
+    });
+    fit(); mq.addEventListener('change', fit);
+    return () => mq.removeEventListener('change', fit);
+  }, [today]);
   const [limit, setLimit] = useState(20);
   const t = TABS.find(x => x.key === tab)!;
-  const src = (x: typeof t) => (x.live ? live : periodRows);
-  const rowsOf = (x: typeof t) => [
-    ...src(x).filter(r => x.stages.includes(currentStage(r, today)) && (!x.keep || x.keep(r, today))),
-    // 심사 결과·상장은 그 일이 일어난 날로 기간을 거른다 (작년 청구·올해 승인/상장은 올해에)
-    ...(x.periodStages ? live.filter(r => { const d = x.periodDate?.(r);
-      return x.periodStages!.includes(currentStage(r, today)) && !!d && d >= period.from && d <= period.to; }) : []),
-  ];
-  const fs = focus?.stage;
   const pk = focus?.pick;
-  // 요약 숫자로 연 심사 단계 목록은 해당 탭과 같은 칸으로 (승인·미승인·철회 → 심사 결과, 예비심사 중 → 예비심사 중)
-  const asTab = fs === 'approved' || fs === 'rejected' || fs === 'withdrawn' ? 'result' : fs === 'pre_review' ? 'review' : undefined;
-  const vt = asTab ?? tab;
-  const rv = (!fs || !!asTab) && (vt === 'review' || vt === 'result' || vt === 'waiting');
-  // 요약 숫자로 연 단계 목록은 그 단계가 일어난 날 최근순 (승인·미승인·철회는 결과일, 상장은 상장일, 그 밖엔 청구일)
-  const stageDay = (r: IpoRecord) => r.dates.reviewResult ?? r.dates.listing ?? r.dates.registrationFiled ?? r.dates.preReviewFiled ?? '';
-  const focusDay = (r: IpoRecord) => (fs === 'listed' || fs === 'listing_scheduled' ? r.dates.listing ?? '' : fs === 'approved' || fs === 'rejected' || fs === 'withdrawn' ? r.dates.reviewResult ?? '' : stageDay(r));
-  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : fs ? live.filter(r => inFlow(r, today, fs)) : rowsOf(t))
-    .sort(fs ? (a, b) => focusDay(b).localeCompare(focusDay(a)) : (a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
+  const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
+  const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
+  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
-      {(fs || pk) && (
+      {pk && (
         <div className={s.focus} data-testid="focus-chip">
-          <b>{pk ? pk.label : STAGE_LABEL[fs!]} {list.length}곳</b>
+          <b>{pk.label} {list.length}곳</b>
           <button type="button" onClick={() => setFocus(null)}>전체 보기</button>
         </div>
       )}
       <div className={s.tabRow}>
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
-          <button key={x.key} role="tab" title={x.hint} aria-selected={!fs && !pk && x.key === tab} className={!fs && !pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
-            {x.label} <small>{rowsOf(x).length}</small>
+          <button key={x.key} role="tab" title={x.hint} data-only={x.only} aria-selected={!pk && x.key === tab} className={!pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
+            {x.label} <small>{tabRows(x, live, today).length}</small>
           </button>
         ))}
       </div>
@@ -382,7 +380,7 @@ function CompanyList({ note, rows: periodRows, live, period, today, focus, setFo
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} today={today} />}
-                {(() => { const k = mobileKey(r, fs ? (STAGE_TAB[fs] ?? 'now') : tab, today); return (
+                {(() => { const k = mobileKey(r, vt, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span></div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
