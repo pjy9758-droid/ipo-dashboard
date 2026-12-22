@@ -12,11 +12,11 @@ const sub = () => screen.queryByTestId('nav-sub');
 describe('묶음 메뉴', () => {
   it('the top row has seven groups (no 홈: the logo goes home), AI에게 묻기 last', () => {
     render(<SiteNav current="home" />);
-    expect(top().map(a => a.textContent)).toEqual(['일정', 'IPO 기업', '딜 분석', '주관사', '통계', '공시·정책', 'AI에게 묻기']);
+    expect(top().map(a => a.textContent!.replace(/실무$/, ''))).toEqual(['일정', 'IPO 기업', '딜 분석', '주관사', '통계', '공시·정책', 'AI에게 묻기']);
   });
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
-    const href = (n: string) => top().find(a => a.textContent === n)!.getAttribute('href');
+    const href = (n: string) => top().find(a => a.textContent!.replace(/실무$/, '') === n)!.getAttribute('href');
     expect(href('일정')).toMatch(/^\/calendar\/?$/);
     expect(href('IPO 기업')).toMatch(/^\/listings\/?$/);
     expect(href('통계')).toMatch(/^\/stats\/?$/);
@@ -155,3 +155,11 @@ describe('위 메뉴에 마우스를 올리면 하위 메뉴 미리보기', () =
   });
 });
 
+
+describe('실무 표시', () => {
+  it('marks only the practitioner groups (딜 분석, 주관사) with a small 실무 tag', () => {
+    render(<SiteNav current="home" />);
+    const tags = screen.getAllByTestId('work-tag');
+    expect(tags.map(t => t.closest('a')!.textContent!.replace('실무', ''))).toEqual(['딜 분석', '주관사']);
+  });
+});

@@ -58,3 +58,5 @@
   .drop { display: none !important; }
   .item { height: auto; }
 }
+/* 실무자용 묶음 표시 */
+.work { margin-left: 3px; font-size: 10px; font-weight: 700; color: var(--accent, #c8283e); vertical-align: 6px; letter-spacing: 0; }

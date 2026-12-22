@@ -56,6 +56,8 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
     return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
   }, [withRisks, themes]);
   const recent = useMemo(() => [...withRisks].sort((a, b) => (b.dates.registrationFiled ?? b.dates.listing ?? '').localeCompare(a.dates.registrationFiled ?? a.dates.listing ?? '')).slice(0, 10), [withRisks]);
+  const allBench = useMemo(() => riskBenchmark(withRisks, risks), [withRisks, risks]);
+  const chartRows = allBench.rows.filter(x => x.category !== '그 밖의 위험').slice(0, 12);
   const tableRows = bench.rows.filter(x => x.category !== '그 밖의 위험');   // 분류 못 한 제목 묶음은 뜻이 없어 뺀다
 
   return (
@@ -97,6 +99,19 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
             <div className={k.themeBtns}>{topThemes.map(([t, n]) => <button key={t} type="button" onClick={() => { setQ(t); setShown(10); }}>{t} <small>{n}곳</small></button>)}</div>
             <button type="button" className={k.allBtn} onClick={() => setAll(true)}>전체 회사로 보기</button>
           </div>
+        </section>
+      )}
+      {!started && chartRows.length > 0 && (
+        <section className={k.chart} data-testid="risk-chart">
+          <h2 className={k.h2}>많이 쓴 위험 유형 <small>신고서를 읽은 {allBench.companies.toLocaleString()}곳 중 그 유형 제목을 하나라도 쓴 회사 비율</small></h2>
+          <ol>{chartRows.map(x => (
+            <li key={x.category} data-testid="risk-bar">
+              <span>{x.category}</span>
+              <i><b style={{ width: `${Math.round(x.share * 100)}%` }} /></i>
+              <em>{Math.round(x.share * 100)}%</em>
+              <small>{x.count.toLocaleString()}곳</small>
+            </li>
+          ))}</ol>
         </section>
       )}
 

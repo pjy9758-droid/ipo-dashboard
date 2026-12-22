@@ -64,6 +64,17 @@ describe('첫 화면', () => {
     expect((screen.getByLabelText('기준 회사') as HTMLInputElement).value).toBe('다바이오');
     expect(screen.getByTestId('risk-gap')).toBeTruthy();
   });
+  it('the first screen has a bar chart of the most used risk types across all filings', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    const chart = screen.getByTestId('risk-chart');
+    const rows = within(chart).getAllByTestId('risk-bar');
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows[0].textContent).toMatch(/\d+%/);
+    expect(rows[0].textContent).toMatch(/\d+곳/);
+    expect(chart.textContent).not.toContain('그 밖의 위험');
+    fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
+    expect(screen.queryByTestId('risk-chart')).toBeNull();   // 고른 뒤엔 아래 표가 같은 일을 한다
+  });
   it('leaves the unclassified type out of the table', () => {
     render(<RisksBoard records={rs} risks={{ ...risks, a: { ...risks.a, c: ['주주간계약 관련 위험'] } }} themes={themes} asOf="2026-12-21" />);
     fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });

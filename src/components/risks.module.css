@@ -93,3 +93,13 @@
 .fold::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
 .fold[aria-expanded="true"]::after { transform: translateY(0) rotate(-135deg); }
 .fold:hover { border-color: var(--accent, #c8283e); color: var(--accent, #c8283e); }
+/* 첫 화면 막대그래프: 많이 쓴 위험 유형 */
+.chart { margin: 8px 0 32px; }
+.chart ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.chart li { display: grid; grid-template-columns: 150px 1fr 48px 64px; align-items: center; gap: 12px; font-size: 15px; }
+.chart li span { color: var(--g800, #333d4b); white-space: nowrap; }
+.chart li i { display: block; height: 12px; background: var(--g100, #f2f4f6); border-radius: 2px; overflow: hidden; }
+.chart li i b { display: block; height: 100%; background: var(--accent, #c8283e); }
+.chart li em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.chart li small { color: var(--g500, #8b95a1); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .chart li { grid-template-columns: 112px 1fr 40px; } .chart li small { display: none; } .chart li span { font-size: 14px; white-space: normal; word-break: keep-all; } }
