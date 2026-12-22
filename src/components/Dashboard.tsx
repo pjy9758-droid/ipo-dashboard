@@ -142,8 +142,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           </div>
-          <HomeWatch rows={live} today={today} />
           <Trend rows={live} today={today} />
+          <HomeWatch rows={live} today={today} />
           <Facts rows={live} filter={filter} today={today} />
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
@@ -475,7 +475,7 @@ function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const sign = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
   const name = (r: IpoRecord) => <Link href={`/company/${r.id}/`} className={s.wName}>{r.name}</Link>;
   return (
-    <div className={s.watch}>
+    <div className={s.watch} data-testid="watch">
       <section data-testid="watch-listed" className={s.wCard}>
         <h3>최근 상장 성적 <small>일반 상장 최근 10곳, 수익률은 확정공모가 대비</small></h3>
         <div data-testid="watch-head" className={s.wHead}><span>회사</span><span>상장일</span><span>밴드</span><span>기관경쟁률</span><span>첫날</span><span>현재</span></div>

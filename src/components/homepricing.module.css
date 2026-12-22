@@ -19,6 +19,7 @@
 .num small { font-size: 13px; color: var(--g500); white-space: nowrap; }
 .num:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .comp { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 16px; font-size: 13.5px; color: var(--g600); }
+.comp + .comp { margin-top: 6px; }
 .comp b { font-size: 15px; font-weight: 700; color: var(--g900); white-space: nowrap; }
 .legends { display: flex; flex-wrap: wrap; gap: 6px 36px; margin-top: 12px; }
 .legends div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }

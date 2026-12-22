@@ -22,6 +22,13 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     expect(within(q4).getByTestId('hp-first').textContent).toContain('67%');      // 종가가 나온 3곳 중 2곳
     expect(within(q4).getByTestId('hp-first').textContent).toContain('3곳 중 2곳');
   });
+  it('shows the median retail subscription rate under the institutional one', () => {
+    const r = (id: string, x?: number) => L(id, '2026-11-02', 10000, 11000, { results: { institutionalCompetition: 100, ...(x ? { retailCompetition: x } : {}) } });
+    render(<HomePricing rows={[r('x', 500), r('y', 1500), r('z', 900), r('none')]} today="2026-12-22" onPick={() => {}} />);
+    const q = screen.getByTestId('hp-q');
+    expect(within(q).getByTestId('hp-inst').textContent).toBe('기관경쟁률 중간값100.0:1');
+    expect(within(q).getByTestId('hp-retail').textContent).toBe('일반경쟁률 중간값900.0:1');
+  });
   it('each number opens the companies behind it', () => {
     const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
     const q4 = screen.getAllByTestId('hp-q')[3];

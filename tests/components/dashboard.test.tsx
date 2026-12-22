@@ -379,7 +379,7 @@ describe('맨 위 진행 중 문구', () => {
 });
 
 describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () => {
-  it('h1 counts today, the rest of the week and 공모 대기; the line below counts this week\'s filings and results', () => {
+  it('h1 counts today, the whole week and 공모 대기; the line below counts this week\'s filings and results', () => {
     const T = '2026-12-16';   // 수요일, 이번 주 월요일 12.14
     const rs = [
       rec({ id: 'a', name: '오늘상장', dates: { preReviewFiled: '2026-06-01', listing: T } }),
@@ -391,7 +391,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
       rec({ id: 'g', name: '지난주청구', dates: { preReviewFiled: '2026-12-11' } }),
     ];
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 1곳 상장, 이번 주 1곳 청약과 1곳 상장, 2곳은 공모를 기다리는 중');
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('오늘 1곳 상장, 이번 주 1곳 청약과 2곳 상장, 2곳은 공모를 기다리는 중');
     expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳, 승인 1곳, 미승인·철회 0곳');
   });
   it('clicking 이번 주 신규 청구 lists only this week\'s filings, each with its filing date', () => {
@@ -812,10 +812,11 @@ describe('뉴스 순서와 정책 기사 대신 보여주기', () => {
 });
 
 describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
-  it('sits right after the monthly chart, outside the news row, with 12 numbers', () => {
+  it('comes after the monthly chart and the watch boxes, outside the news row, with 12 numbers', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const trend = screen.getByTestId('trend'), facts = screen.getByTestId('facts');
-    expect(trend.nextElementSibling).toBe(facts);
+    expect(trend.nextElementSibling).toBe(screen.getByTestId('watch'));   // 월별 그래프, 세 칸, 시장 숫자 순
+    expect(screen.getByTestId('watch').nextElementSibling).toBe(facts);
     expect(facts.querySelectorAll('[data-testid="fact"]').length).toBe(12);
     for (const t of ['예비심사 청구', '일반청약 경쟁률 중간값', '확약 비율 평균', '첫날 공모가 아래 마감']) expect(facts.textContent).toContain(t);
   });

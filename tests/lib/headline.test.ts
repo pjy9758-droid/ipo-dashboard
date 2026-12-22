@@ -33,7 +33,7 @@ describe('todayHeadline: 줄 맨 앞에 쉼표가 오지 않게', () => {
       rec({ id: 'c', name: 'c', dates: { listing: '2026-12-23' } }), rec({ id: 'd', name: 'd', dates: { listing: '2026-12-24' } })];
     const parts = todayHeadline(rs, '2026-12-21', 14);
     expect(parts.every(p => !p.text.startsWith(','))).toBe(true);
-    expect(parts.map(p => p.text + (p.after ?? '')).join('')).toBe('오늘 1곳 상장, 이번 주 3곳 상장, 14곳은 공모를 기다리는 중');
+    expect(parts.map(p => p.text + (p.after ?? '')).join('')).toBe('오늘 1곳 상장, 이번 주 4곳 상장, 14곳은 공모를 기다리는 중');
   });
 });
 
@@ -43,7 +43,21 @@ describe('todayHeadline: 숫자 조각은 눌러서 회사를 볼 수 있게', (
       rec({ id: 'c', name: 'c', dates: { listing: '2026-12-23' } })];
     const parts = todayHeadline(rs, '2026-12-21', 14);
     expect(parts.find(p => p.text === '1곳 상장')!.ids).toEqual(['a']);
-    expect(parts.find(p => p.text === '2곳 상장')!.ids).toEqual(['b', 'c']);
+    expect(parts.find(p => p.text === '3곳 상장')!.ids).toEqual(['a', 'b', 'c']);   // 이번 주 전체, 오늘 포함
     expect(parts.find(p => p.text.startsWith('14곳'))!.waiting).toBe(true);
+  });
+});
+
+describe('머리 문장: 이번 주는 월~금 전체', () => {
+  const l = (id: string, listing: string) => rec({ id, name: id, dates: { listing } });
+  const say = (rs: ReturnType<typeof l>[]) => todayHeadline(rs, '2026-12-22', 0).map(p => p.text + (p.after ?? '')).join('');
+  const week = [l('월', '2026-12-21'), l('화', '2026-12-22'), l('수', '2026-12-23'), l('목', '2026-12-24')];
+  it('counts days already past and today, and links to all of them', () => {
+    expect(say(week)).toBe('오늘 1곳 상장, 이번 주 4곳 상장, 공모를 기다리는 곳은 없음');
+    expect(todayHeadline(week, '2026-12-22', 0).filter(p => p.ids).at(-1)!.ids).toEqual(['월', '화', '수', '목']);
+  });
+  it('does not repeat the week when today is all there is, and keeps a week whose events are over', () => {
+    expect(say([week[1]])).toBe('오늘 1곳 상장, 공모를 기다리는 곳은 없음');
+    expect(say([week[0]])).toBe('이번 주 1곳 상장, 공모를 기다리는 곳은 없음');
   });
 });

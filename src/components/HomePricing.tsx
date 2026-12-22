@@ -36,7 +36,8 @@ export function HomePricing({ rows, today, onPick }: { rows: IpoRecord[]; today:
               <button type="button" className={s.num} data-testid="hp-first" onClick={() => onPick(`${name} 첫날 공모가 위 마감`, up.map(r => r.id))}>
                 <span>첫날 공모가 위 마감</span><b>{pct(up.length, firstN)}</b><small>{firstN}곳 중 {up.length}곳</small></button>
               <StackBar caption={false} parts={[{ label: '100% 이상', value: f.over100, tone: 'up2' }, { label: '50~100%', value: f.to100, tone: 'up1' }, { label: '0~50%', value: f.to50, tone: 'up0' }, { label: '공모가 하회', value: f.down, tone: 'down2' }]} />
-              <p className={s.comp}><span>기관경쟁률 중간값</span><b>{fmtComp(q.medianComp)}</b></p>
+              <p className={s.comp} data-testid="hp-inst"><span>기관경쟁률 중간값</span><b>{fmtComp(q.medianComp)}</b></p>
+              <p className={s.comp} data-testid="hp-retail"><span>일반경쟁률 중간값</span><b>{fmtComp(q.medianRetail)}</b></p>
             </div>
           );
         })}

@@ -35,7 +35,7 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
 
 export interface HeadPart { text: string; em?: boolean; after?: string; ids?: string[]; waiting?: boolean }   // after: 앞 조각 끝에 붙는 쉼표 (줄 맨 앞에 쉼표가 오지 않게)
 
-/** 맨 위 제목: 오늘 진행 중인 일정(강조) · 이번 주 남은 일정 · 공모 대기 회사 수 */
+/** 맨 위 제목: 오늘 진행 중인 일정(강조) · 이번 주 전체 일정 · 공모 대기 회사 수 */
 export function todayHeadline(records: IpoRecord[], today: string, waiting: number): HeadPart[] {
   const within = (a?: string, b?: string) => !!a && a <= today && today <= (b ?? a);
   const ids = (f: (r: IpoRecord) => boolean) => records.filter(f).map(r => r.id);
@@ -44,16 +44,19 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
     ['청약', ids(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd))],
     ['상장', ids(r => r.dates.listing === today)],
   ];
-  const rest = weekSchedule(records, today).filter(d => d.date > today).flatMap(d => d.events);
-  const later: [EventKind, string[]][] = (['수요예측', '청약', '상장'] as EventKind[])
-    .map(k => [k, [...new Set(rest.filter(e => e.kind === k).map(e => e.id))]]);
+  // 이번 주는 월~금 전체(지난 날과 오늘 포함). 오늘 것뿐인 종류는 되풀이하지 않는다
+  const all = weekSchedule(records, today).flatMap(d => d.events);
+  const week: [EventKind, string[]][] = now.map(([k, cur]) => {
+    const v = [...new Set(all.filter(e => e.kind === k).map(e => e.id))];
+    return [k, v.every(id => cur.includes(id)) ? [] : v];
+  });
   // 'N곳 청약' 꼴로, 둘 이상이면 마지막은 '과'로 잇는다 (수요예측·청약·상장 모두 받침으로 끝남)
   const list = (xs: [EventKind, string[]][], em: boolean): HeadPart[] => {
     const ys = xs.filter(([, v]) => v.length > 0);
     return ys.flatMap(([k, v], i) => [...(i === 0 ? [] : [{ text: i === ys.length - 1 ? '과 ' : ', ' }]), { text: `${v.length}곳 ${k}`, em, ids: v }]);
   };
   const out: HeadPart[] = [];
-  const a = list(now, true), b = list(later, false);
+  const a = list(now, true), b = list(week, false);
   if (a.length) out.push({ text: '오늘 ' }, ...a);
   if (b.length) out.push({ text: `${a.length ? ', ' : ''}이번 주 ` }, ...b);
   if (!a.length && !b.length) out.push({ text: waiting ? `이번 주 공모 일정은 없고, ${waiting}곳이 공모를 기다리는 중` : '이번 주 공모 일정은 없고, 공모를 기다리는 곳도 없음' });
