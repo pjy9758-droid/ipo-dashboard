@@ -216,7 +216,8 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
       rec({ id: 'rt', listingType: 'reit', dates: { preReviewFiled: '2026-03-02' } }),
       rec({ id: 'tr', listingType: 'transfer', dates: { preReviewFiled: '2026-03-03', listing: '2026-06-01' } })];
     render(<StatsBoard records={more} today={T} asOf={T} />);
-    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩·리츠·이전상장 제외');
+    const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) expect(within(g).getByRole('button', { name: t }).getAttribute('aria-pressed')).toBe('false');
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
     expect(within(screen.getAllByTestId('y-2026')[0]).getByText('2곳')).toBeTruthy();
@@ -229,7 +230,7 @@ describe('스팩합병 포함', () => {
     render(<StatsBoard records={more} today={T} asOf={T} />);
     expect(within(screen.getAllByTestId('y-2026')[0]).getByText('3곳')).toBeTruthy();
     expect(screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent).toBe('2');
-    expect(screen.getByTestId('stats-scope').textContent).toContain('스팩합병 포함');
+    expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩합병' }).getAttribute('aria-pressed')).toBe('true');
   });
 });
 
@@ -299,20 +300,35 @@ describe('통계 탭별 페이지', () => {
   });
 });
 
-describe('연도별 상장: 유형 고르기', () => {
+describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
   const more = [...rs,
-    L('sp', '2026-06-01', { listingType: 'spac' }), L('rt', '2026-06-02', { listingType: 'reit' }),
+    L('sp', '2026-06-01', { listingType: 'spac', dates: { preReviewFiled: '2026-03-01', listing: '2026-06-01' } }), L('rt', '2026-06-02', { listingType: 'reit' }),
     L('tr', '2026-06-03', { listingType: 'transfer' }), L('rl', '2026-06-04', { listingType: 'relisting' })];
-  const count = () => within(screen.getByTestId('y-2026')).getByText(/곳$/).textContent;
-  it('starts with 일반·스팩합병 only, and each other type can be added or taken out again', () => {
-    render(<StatsBoard records={more.filter(r => r.listingType !== 'relisting')} allRecords={more} today={T} asOf={T} view="overview" />);
-    const g = screen.getByRole('group', { name: '상장 유형' });
+  const count = () => within(screen.getAllByTestId('y-2026')[0]).getByText(/곳$/).textContent;
+  afterEach(() => sessionStorage.clear());
+  it('one picker at the top starts with 일반·스팩합병; adding or removing a type changes every section, 예비심사 included', () => {
+    render(<StatsBoard records={more.filter(r => r.listingType !== 'relisting')} allRecords={more} today={T} asOf={T} />);
+    const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
+    expect(g.closest('header')).toBeTruthy();
     expect(within(g).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('true');
-    expect(within(g).getByRole('button', { name: '스팩' }).getAttribute('aria-pressed')).toBe('false');
     expect(count()).toBe('2곳');
+    const pre = () => screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent;
+    expect(pre()).toBe('1');
     for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));
     expect(count()).toBe('6곳');
+    expect(pre()).toBe('2');      // 스팩 청구가 더해진다
     fireEvent.click(within(g).getByRole('button', { name: '리츠' }));
     expect(count()).toBe('5곳');
+  });
+  it('says that offer pricing and share returns count only general listings among the chosen types', () => {
+    render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="pricing" />);
+    expect(screen.getByTestId('stats-types-note').textContent).toContain('수요예측·주가 성과는 고른 유형 중 일반 상장만');
+  });
+  it('keeps the choice when moving to another stats tab', () => {
+    const { unmount } = render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="overview" />);
+    fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }));
+    unmount();
+    render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="review" />);
+    expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }).getAttribute('aria-pressed')).toBe('true');
   });
 });

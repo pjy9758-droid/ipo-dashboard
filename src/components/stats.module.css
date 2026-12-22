@@ -227,3 +227,4 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .head .scope { flex-basis: 100%; margin-top: 2px; font-size: 12.5px; }
 .head + .sec, .head + [data-testid='pc-note'] + .sec, .head + [data-testid='pc-note'] + section { margin-top: 28px; }
 @media (max-width: 960px) { .wrap { padding-top: 20px; } .head h1 { font-size: 22px; } .head .sub { flex-basis: 100%; } }
+.typeLab { font-size: 14px; color: var(--g600); margin-right: 8px; }

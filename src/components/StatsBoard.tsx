@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { sectorStats, themeStats } from '@/lib/sector';
 import { THEME_GROUPS } from '@/lib/themes';
 import Link from 'next/link';
@@ -9,6 +9,7 @@ import { COUNTED, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type Y
 import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL } from '@/lib/format';
 
 const ALL_TYPES: IpoRecord['listingType'][] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
+const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
@@ -25,12 +26,16 @@ export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
 /** view를 주면 그 탭의 섹션만 (통계 탭마다 따로 페이지), 없으면 전부 */
 export function StatsBoard({ records: all, allRecords, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; allRecords?: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
   const show = (v: StatsView) => !view || view === v;
-  // 통계는 일반 상장과 스팩합병 상장만 (스팩·리츠·이전상장·재상장 제외)
-  const records = useMemo(() => all.filter(r => COUNTED.includes(r.listingType)), [all]);
-  const [types, setTypes] = useState<IpoRecord['listingType'][]>(COUNTED);
+  // 통계에 넣을 상장 유형: 기본은 일반·스팩합병. 사용자가 고르며, 통계 탭을 옮겨도 고른 것이 남는다
+  const [types, setTypesState] = useState<IpoRecord['listingType'][]>(COUNTED);
+  useEffect(() => {
+    try { const v = JSON.parse(sessionStorage.getItem(TYPES_KEY) ?? 'null'); if (Array.isArray(v)) setTypesState(v.filter(t => ALL_TYPES.includes(t))); } catch { /* 저장된 값이 없으면 기본값 */ }
+  }, []);
+  const setTypes = (v: IpoRecord['listingType'][]) => { setTypesState(v); try { sessionStorage.setItem(TYPES_KEY, JSON.stringify(v)); } catch { /* 저장 못 해도 화면은 바뀐다 */ } };
   const typeSrc = allRecords ?? all;
-  const years = useMemo(() => yearlyStats(records, today), [records, today]);
-  const listedYears = useMemo(() => yearlyStats(typeSrc, today, types), [typeSrc, today, types]);
+  const records = useMemo(() => typeSrc.filter(r => types.includes(r.listingType)), [typeSrc, types]);
+  const years = useMemo(() => yearlyStats(records, today, types), [records, today, types]);
+  const listedYears = years;
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
@@ -45,7 +50,12 @@ export function StatsBoard({ records: all, allRecords, today, asOf, index, indus
       <header className={s.head}>
         <FitLine>통계</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
-        <p className={s.scope} data-testid="stats-scope">스팩·리츠·이전상장 제외, 스팩합병 포함 (수요예측·주가 성과는 일반 상장만)</p>
+        <div className={s.typePick} role="group" aria-label="통계에 넣을 상장 유형" data-testid="stats-types">
+          <span className={s.typeLab}>상장 유형</span>
+          {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}
+        </div>
+        {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
       </header>
       <PcNote />
 
@@ -54,10 +64,6 @@ export function StatsBoard({ records: all, allRecords, today, asOf, index, indus
 
       <section className={s.sec} data-testid="listed">
         <h2>연도별 상장 <small>오늘까지 상장한 회사</small></h2>
-        <div className={s.typePick} role="group" aria-label="상장 유형">
-          {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}
-        </div>
         <StackLegend items={[{ label: '코스피', tone: 'strong' }, { label: '코스닥', tone: 'mid' }, { label: '코넥스 등', tone: 'light' }]} />
         <ul className={s.bars}>
           {listedYears.map(y => (
