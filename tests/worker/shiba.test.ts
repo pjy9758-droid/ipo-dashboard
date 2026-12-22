@@ -11,9 +11,14 @@ describe('시바 점프 순위', () => {
     expect(b.add('c', 150)).toMatchObject({ rank: 2, total: 3 });                        // 같은 높이는 같은 순위
   });
   it('takes the pixels really jumped on screen and turns them into cm (96px = 2.54cm)', () => {
-    expect(parseJump({ cid: 'abcd-1234-efgh', px: 339 })).toEqual({ cid: 'abcd-1234-efgh', cm: 9 });
+    expect(parseJump({ cid: 'abcd-1234-efgh', px: 227 })).toEqual({ cid: 'abcd-1234-efgh', cm: 6 });
     expect(parseJump({ cid: 'abcd-1234-efgh', px: 30 })).toEqual({ cid: 'abcd-1234-efgh', cm: 0.8 });
     for (const bad of [{ cid: 'abcd-1234-efgh', px: 601 }, { cid: 'abcd-1234-efgh', px: 29 }, { cid: 'abcd-1234-efgh', px: '100' }, { cid: 'abcd-1234-efgh', cm: 100 }, { cid: '<x>', px: 100 }, {}, null]) expect(parseJump(bad)).toBeNull();
+  });
+  it('no record goes above the common limit (270px, 7.1cm), including ones saved before the limit', () => {
+    expect(parseJump({ cid: 'abcd-1234-efgh', px: 500 })!.cm).toBe(7.1);
+    const b = new JumpBoard('2026-12-22', [{ cid: 'a', cm: 13.1 }]);
+    expect(b.add('b', 7.1)).toMatchObject({ rank: 1, total: 2 });
   });
   it('keeps today only: a new day (Korean time) starts from zero, and a restart reloads today', async () => {
     const rows: { day: string; cid: string; cm: number }[] = [];

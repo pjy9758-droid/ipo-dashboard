@@ -66,6 +66,9 @@ describe('Shiba jumps to a random height, never above the notes box', () => {
     expect(hi.t).toBeGreaterThan(lo.t);
     expect(jumpAt(0.5).h).not.toBe(jumpAt(0.2).h);
   });
+  it('the highest jump is the same on a phone (tall box) and a PC (short box)', () => {
+    expect(jumpAt(0.9999, 571).h).toBe(270); expect(jumpAt(0.9999, 375).h).toBe(270);
+  });
   it('the lane is exactly the notes box, so nothing shows outside it', () => {
     const css = readFileSync('src/components/shiba.module.css', 'utf-8');
     expect(css).toMatch(/\.track \{[^}]*inset: 0;[^}]*overflow: hidden/);

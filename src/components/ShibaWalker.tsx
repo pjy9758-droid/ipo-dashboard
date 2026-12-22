@@ -5,6 +5,7 @@ import { todayKst } from '@/lib/dates';
 import s from './shiba.module.css';
 
 const MIN = 30;   // 가장 낮은 점프(px)
+const TOP = 270;   // 가장 높은 점프(px). 폰은 유의사항 박스가 더 높아서, PC와 똑같게 여기서 막는다 (서버도 같은 값)
 const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm. 화면에서 실제로 뛴 높이를 cm로 적는다
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 interface Rank { rank: number; total: number; best: number }
@@ -49,7 +50,7 @@ export function ShibaWalker() {
   const hop = (e: MouseEvent<HTMLDivElement>) => {
     if (jump) return;   // 뛰는 중에는 높이를 바꾸지 않는다
     const lane = e.currentTarget.parentElement!.parentElement!, dog = e.currentTarget.getBoundingClientRect(), box = lane.getBoundingClientRect();
-    const max = Math.max(MIN, Math.floor(lane.clientHeight - e.currentTarget.offsetHeight * 1.32 - 6));   // 머리 위에 뜬 왕관 자리와 여백까지 뺀다
+    const max = Math.max(MIN, Math.min(TOP, Math.floor(lane.clientHeight - e.currentTarget.offsetHeight * 1.32 - 6)));   // 머리 위에 뜬 왕관 자리와 여백까지 뺀다
     const h = Math.round(MIN + Math.random() * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
     const cm = Math.round(h / PX_PER_CM * 10) / 10, me = ++turn.current;
     setJump({ h, t });

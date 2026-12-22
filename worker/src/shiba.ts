@@ -1,9 +1,13 @@
 import { kstStamp } from './logic';
 
+const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm
+const TOP = 270;   // 가장 높은 점프(px): 폰과 PC가 같다
+const toCm = (px: number) => Math.round(Math.min(px, TOP) / PX_PER_CM * 10) / 10;
+
 /** 하루 기록판: 사람(브라우저의 무작위 값)마다 그날 최고 높이 하나만 남긴다 */
 export class JumpBoard {
   private best = new Map<string, number>();
-  constructor(readonly day: string, rows: { cid: string; cm: number }[] = []) { for (const r of rows) this.best.set(r.cid, r.cm); }
+  constructor(readonly day: string, rows: { cid: string; cm: number }[] = []) { for (const r of rows) this.best.set(r.cid, Math.min(r.cm, toCm(TOP))); }
   get size() { return this.best.size; }
   has(cid: string) { return this.best.has(cid); }
   add(cid: string, cm: number) {
@@ -15,13 +19,11 @@ export class JumpBoard {
   }
 }
 
-const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm
-
 /** 화면에서 실제로 뛴 픽셀을 cm로 */
 export function parseJump(b: unknown): { cid: string; cm: number } | null {
   const x = (b ?? {}) as { cid?: unknown; px?: unknown };
   if (typeof x.cid !== 'string' || !/^[a-z0-9-]{8,64}$/i.test(x.cid) || typeof x.px !== 'number' || !(x.px >= 30 && x.px <= 600)) return null;
-  return { cid: x.cid, cm: Math.round(x.px / PX_PER_CM * 10) / 10 };
+  return { cid: x.cid, cm: toCm(x.px) };
 }
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }
