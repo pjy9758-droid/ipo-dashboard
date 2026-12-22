@@ -34,3 +34,9 @@ describe('검색 결과에 보일 제목과 설명', () => {
     expect(urls).toHaveLength(PAGES.length + 1); expect(urls.join()).not.toContain('admin');
   });
 });
+
+describe('검색엔진 소유 확인', () => {
+  it('every page carries the Naver ownership tag (removing it cancels the registration)', () => {
+    expect(readFileSync('src/app/layout.tsx', 'utf-8')).toContain("'naver-site-verification': '28026b48313bc380347c1205d6b65c4ca476dbd0'");
+  });
+});

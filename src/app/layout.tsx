@@ -13,6 +13,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 /** 주소를 공유하면 보이는 미리보기 (카카오톡·문자·SNS): 로고 이미지와 설명 */
 export const metadata = {
   metadataBase: new URL('https://ipoipoipo.com'),
+  // 네이버 서치어드바이저 소유 확인. 지우면 등록이 풀린다
+  verification: { other: { 'naver-site-verification': '28026b48313bc380347c1205d6b65c4ca476dbd0' } },
   title: 'ipoipoipo',
   description: DESC,
   openGraph: {
