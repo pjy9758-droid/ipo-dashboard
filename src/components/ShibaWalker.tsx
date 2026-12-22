@@ -1,29 +1,14 @@
 'use client';
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { chatEndpoint } from '@/lib/chat-endpoint';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
 import { todayKst } from '@/lib/dates';
+import { sendJump, type Rank } from '@/lib/shiba-server';
+import { ShibaDoor, ShibaRun } from './ShibaRun';
 import s from './shiba.module.css';
 
 const MIN = 30;   // 가장 낮은 점프(px)
 const TOP = 270;   // 가장 높은 점프(px). 폰은 유의사항 박스가 더 높아서, PC와 똑같게 여기서 막는다 (서버도 같은 값)
 const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm. 화면에서 실제로 뛴 높이를 cm로 적는다
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-interface Rank { rank: number; total: number; best: number }
-
-/** 순위를 셀 때 쓰는 무작위 값. 이 브라우저에만 두고 이름이나 주소는 보내지 않는다 */
-function myId(): string {
-  const make = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
-  try { const k = 'shiba-id'; const v = localStorage.getItem(k) ?? make(); localStorage.setItem(k, v); return v; } catch { return make(); }
-}
-async function sendJump(px: number): Promise<Rank | null> {
-  try {
-    const u = await chatEndpoint();
-    if (!u) return null;
-    const r = await fetch(`${u}/shiba`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ cid: myId(), px }) });
-    const x = r.ok ? await r.json() as Rank : null;
-    return x && typeof x.rank === 'number' ? x : null;
-  } catch { return null; }
-}
 
 /** 도트 왕관 (K 테두리, G 몸통, R 보석) */
 const CROWN = ['.K...K...K.', 'KGK.KGK.KGK', 'KGGKGGGKGGK', 'KGGGGGGGGGK', 'KGGRGGGRGGK', 'KGGGGGGGGGK', 'KKKKKKKKKKK'];
@@ -37,11 +22,15 @@ export function ShibaWalker() {
   const [jump, setJump] = useState<{ h: number; t: number } | null>(null);
   const [tip, setTip] = useState<{ cm: number; left: boolean; r?: Rank } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined), turn = useRef(0);
+  const [door, setDoor] = useState<{ left: boolean } | null>(null);   // 점프한 사람에게만 잠깐 보이는 장애물 넘기 버튼
+  const [game, setGame] = useState<{ from: number } | null>(null);
+  const walker = useRef<HTMLDivElement>(null), doorTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [king, setKing] = useState(0);   // 왕관을 쓰는 순위 (0이면 없음)
   useEffect(() => {
     try { const [day, rank] = (localStorage.getItem(CROWN_KEY) ?? '').split(' '); if (day === todayKst() && METAL[Number(rank)]) setKing(Number(rank)); } catch { /* 저장소를 막아 둔 브라우저 */ }
-    return () => clearTimeout(timer.current);
+    return () => { clearTimeout(timer.current); clearTimeout(doorTimer.current); };
   }, []);
+  const close = useCallback(() => setGame(null), []);
   const crown = (rank: number) => {
     const on = rank <= 3;
     setKing(on ? rank : 0);
@@ -54,13 +43,15 @@ export function ShibaWalker() {
     const h = Math.round(MIN + Math.random() * (max - MIN)), t = Math.round(550 * Math.sqrt(h / MIN));   // 높이 뛸수록 오래 떠 있다
     const cm = Math.round(h / PX_PER_CM * 10) / 10, me = ++turn.current;
     setJump({ h, t });
-    setTip({ cm, left: dog.left + dog.width / 2 > box.left + box.width / 2 });   // 화면 오른쪽 반에 있으면 왼쪽에 띄워 잘리지 않게
+    const right = dog.left + dog.width / 2 > box.left + box.width / 2;
+    setTip({ cm, left: right }); setDoor({ left: right });   // 버튼은 시바와 반대쪽 구석에
+    clearTimeout(doorTimer.current); doorTimer.current = setTimeout(() => setDoor(null), t + 8000);   // 화면 오른쪽 반에 있으면 왼쪽에 띄워 잘리지 않게
     clearTimeout(timer.current); timer.current = setTimeout(() => setTip(null), t + 4000);
     sendJump(h).then(r => { if (r && me === turn.current) { setTip(x => x && { ...x, r }); crown(r.rank); } });
   };
   return (
     <div className={s.track} aria-hidden="true">
-      <div className={s.walker}>
+      <div className={s.walker} ref={walker} data-testid="shiba-walker" data-away={game ? '1' : undefined}>
         {tip && <div className={`${s.tip} ${tip.left ? s.tipLeft : ''}`} data-testid="shiba-tip">
           <b>{tip.cm.toFixed(1)}cm</b>
           {tip.r && <span>오늘 내 최고 {tip.r.best.toFixed(1)}cm</span>}
@@ -77,6 +68,8 @@ export function ShibaWalker() {
           </div>
         </div>
       </div>
+      {door && !game && <ShibaDoor left={door.left} onOpen={() => { const b = walker.current!.getBoundingClientRect(); setTip(null); setDoor(null); setGame({ from: b.left + b.width / 2 }); }} />}
+      {game && <ShibaRun from={game.from} onClose={close} />}
     </div>
   );
 }

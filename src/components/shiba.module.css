@@ -2,6 +2,8 @@
    누르면 아무 높이로 한 번 점프: 유의사항 박스 전체가 뛸 수 있는 자리이고 그 밖은 가려진다. 시트 한 칸 94px을 0.75배(약 70px)로, 왕복 40초, 오른쪽 끝에서 뒤돈다 */
 .track { --size: 70.5px; --trip: 40s; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .walker { position: absolute; bottom: 2px; left: 0; width: var(--size); height: var(--size); animation: move var(--trip) linear infinite; }
+/* 장애물 넘기를 하는 동안 바닥의 시바는 자리를 비운다 */
+.walker[data-away] { visibility: hidden; }
 .hop { width: 100%; height: 100%; pointer-events: auto; cursor: pointer; }
 .hop[data-jump] { animation: jump var(--jump-time, .55s); }
 /* 뛴 높이와 오늘 순위: 시바 옆 바닥 띠에 띄워 유의사항 글을 가리지 않는다 */

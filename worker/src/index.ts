@@ -94,6 +94,14 @@ export default {
       const r = await env.SHIBA.get(env.SHIBA.idFromName('screen-cm')).fetch(new Request('https://shiba/jump', { method: 'POST', body: text }));
       return json(await r.json(), r.status, h);
     }
+    // 시바 장애물 넘기: GET은 오늘 1위 점수, POST는 점수를 보내고 오늘 순위를 받는다
+    if (path === '/shiba/run' && (req.method === 'POST' || req.method === 'GET')) {
+      if (!env.SHIBA) return json({ error: 'off' }, 503, h);
+      const text = req.method === 'POST' ? await req.text() : undefined;
+      if (text && text.length > 200) return json({ error: 'bad run' }, 400, h);
+      const r = await env.SHIBA.get(env.SHIBA.idFromName('run-score')).fetch(new Request('https://shiba/run', { method: req.method, body: text }));
+      return json(await r.json(), r.status, h);
+    }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);
     const body = await req.json().catch(() => ({})) as { question?: string; cid?: string; token?: string };
     const cid = /^[a-z0-9-]{8,64}$/i.test(body.cid ?? '') ? body.cid : undefined;   // 브라우저 기록 (localStorage의 무작위 값)

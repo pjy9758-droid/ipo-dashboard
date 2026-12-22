@@ -37,3 +37,21 @@ describe('시바 점프 순위', () => {
     expect(rows).toHaveLength(1);
   });
 });
+
+import { parseRun } from '../../worker/src/shiba';
+describe('장애물 넘기 순위', () => {
+  it('takes a score only when that many points fit in the time played', () => {
+    expect(parseRun({ cid: 'abcd-1234', score: 184, ms: 14000 })).toEqual({ cid: 'abcd-1234', score: 184 });
+    for (const bad of [{ cid: 'abcd-1234', score: 9000, ms: 5000 }, { cid: 'abcd-1234', score: -1, ms: 5000 }, { cid: 'abcd-1234', score: 1.5, ms: 5000 }, { cid: 'abcd-1234', score: 20, ms: '9' }, { cid: '<x>', score: 10, ms: 5000 }, {}, null]) expect(parseRun(bad)).toBeNull();
+  });
+  it('ranks scores on their own board, not cut by the jump limit, and tells today\'s top score', async () => {
+    const rows: { day: string; cid: string; cm: number }[] = [];
+    const sql = { exec: (q: string, ...a: unknown[]) => { if (q.startsWith('INSERT')) rows.push({ day: a[0] as string, cid: a[1] as string, cm: a[2] as number }); return { toArray: () => (q.startsWith('SELECT') ? rows : []) }; } };
+    const make = () => new ShibaJumps({ storage: { sql } }, undefined, () => new Date('2026-12-22T03:00:00Z'));
+    const post = async (o: ShibaJumps, cid: string, score: number) => (await o.fetch(new Request('https://x/run', { method: 'POST', body: JSON.stringify({ cid, score, ms: 60000 }) }))).json();
+    const o = make(); expect(await (await o.fetch(new Request('https://x/run'))).json()).toEqual({ top: 0, total: 0 });
+    await post(o, 'aaaa-1111', 412);
+    expect(await post(make(), 'bbbb-2222', 184)).toEqual({ rank: 2, total: 2, best: 184, top: 412 });   // 다시 켜져도 점수 그대로
+    expect(await (await make().fetch(new Request('https://x/run'))).json()).toEqual({ top: 412, total: 2 });
+  });
+});
