@@ -11,4 +11,4 @@ for arg in sys.argv[1:]:
         try: t = raw.decode(enc); break
         except UnicodeDecodeError: pass
     i = next((x for x in ((t.rfind if os.environ.get('LAST') else t.find)(k) for k in kw.split('|')) if x >= 0), -1)   # 앞에서부터 처음 나오는 키워드
-    open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - 2000): i + int(os.environ.get("SPAN", "30000"))] if i >= 0 else 'not found')
+    open(f'out/raw/{name}.xml', 'w').write(t[max(0, i - int(os.environ.get("BEFORE", "2000"))): i + int(os.environ.get("SPAN", "30000"))] if i >= 0 else 'not found')
