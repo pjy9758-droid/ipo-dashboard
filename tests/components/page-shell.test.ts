@@ -353,3 +353,13 @@ describe('홈 드롭다운 안 선택지 (C안)', () => {
     expect(css).toMatch(/\.ddMenu\[data-list\] button\[data-check\]\s*\{[^}]*border:\s*0\s*!important/);
   });
 });
+
+describe('홈 제목 크기 통일', () => {
+  it('every home section and card heading is 20px', () => {
+    const d = readFileSync('src/components/dashboard.module.css', 'utf-8'), h = readFileSync('src/components/homeextras.module.css', 'utf-8');
+    for (const [css, sel] of [[d, '.trend h3'], [d, '.asideTitle'], [d, '.pricing h3'], [d, '.wCard h3'], [d, '.focus b'], [h, '.card h3']] as const) {
+      const m = css.match(new RegExp(sel.replace('.', '\\.') + '\\s*\\{[^}]*font-size:\\s*(\\d+)px'));
+      expect([sel, m?.[1]]).toEqual([sel, '20']);
+    }
+  });
+});

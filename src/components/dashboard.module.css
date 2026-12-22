@@ -80,7 +80,7 @@
 .more { font: inherit; margin: 12px 8px; background: var(--g100); border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 600; color: var(--g700); cursor: pointer; }
 
 .trend { margin-top: 56px; }
-.trend h3 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.trend h3 { font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
 .trend p { font-size: 15px; color: var(--g600); margin-top: 6px; }
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 200px; margin-top: 28px; }
 .bars > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
@@ -91,7 +91,7 @@
 .bars span b { display: block; font-weight: 600; color: var(--g700); }
 .bars > div.now span { color: var(--g900); font-weight: 700; }
 
-.asideTitle { font-size: 19px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 14px; }
+.asideTitle { font-size: 20px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 14px; }
 .asideTitle small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
 .sched { background: var(--g50); border-radius: 20px; padding: 22px 22px 10px; }
 .day { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--g200); }
@@ -130,7 +130,7 @@
 .link { all: unset; cursor: pointer; }
 .link:hover, .link:focus-visible { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 .focus { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.focus b { font-size: 17px; font-weight: 700; }
+.focus b { font-size: 20px; font-weight: 700; }
 .focus button { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; background: var(--g100); color: var(--g700); padding: 6px 10px; cursor: pointer; }
 
 .evLink { color: inherit; }
@@ -148,7 +148,7 @@
 .bars > div { min-width: 0; }
 @media (max-width: 960px) { .bars { gap: 4px; } .bars em, .bars span { font-size: 10px; } .bars em { display: none; } }
 .pricing { margin-top: 56px; }
-.pricing h3 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; }
+.pricing h3 { font-size: 20px; font-weight: 700; letter-spacing: -.03em; }
 .pricing > p { font-size: 15px; color: var(--g600); margin-top: 6px; }
 .pLegend { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 20px; }
 .pHead, .pRow { display: grid; grid-template-columns: 80px 56px minmax(160px, 1fr) 120px minmax(160px, 1fr); gap: 20px; align-items: center; }
@@ -269,7 +269,7 @@
 /* 홈 관리 카드 3개 */
 .watch { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 48px; }
 .wCard { background: var(--g50); border-radius: 18px; padding: 20px 22px; min-width: 0; }
-.wCard h3 { font-size: 16px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px; }
+.wCard h3 { font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px; }
 .wCard h3 small { display: block; font-size: 12px; font-weight: 500; color: var(--g500); margin-top: 3px; }
 .wCard ul { list-style: none; margin: 0; padding: 0; }
 .wCard li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--g200); font-size: 13.5px; font-variant-numeric: tabular-nums; }
