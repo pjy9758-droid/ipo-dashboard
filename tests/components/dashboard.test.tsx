@@ -149,7 +149,7 @@ describe('Dashboard', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
   });
-  it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and 공모 진행 opens first', () => {
+  it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and with no listing yet 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
     const tabs = screen.getAllByRole('tab').filter(t => t.getAttribute('data-only') !== 'pc');
     expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
@@ -205,7 +205,8 @@ describe('Dashboard', () => {
       results: { institutionalCompetition: 879.92, ...(b ? { bids: b } : {}) } });
     render(<Dashboard records={[d('상장분포', '2026-11-20', bids), d('상장없음', '2026-11-21'), d('예정분포', '2026-12-23', bids)]} meta={okMeta} today={TODAY} />);
     const row = (n: string) => screen.getAllByTestId('company-row').find(r => r.textContent?.includes(n))!;
-    const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭 (처음 열림)
+    fireEvent.click(screen.getByRole('tab', { name: /^공모 진행/ }));
+    const bar = within(row('예정분포')).getByTestId('bid-bar');                   // 공모 진행 탭
     // 통계 화면과 같은 누적 막대 + 아래에 건수 설명
     expect([...bar.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '밴드 내', '하단', '하단 미만']);
     // 건수 대신 비율, 하단·하단 미만은 둘째 줄
@@ -970,12 +971,16 @@ describe('위 숫자 줄과 아래 탭은 같은 항목 (PC 8개, 휴대폰 5개
     expect(screen.getAllByTestId('company-row').map(r => r.textContent)).toHaveLength(1);
     expect(screen.queryByTestId('focus-chip')).toBeNull();
   });
-  it('PC opens on the nearest stage that has companies; phones keep 5 tabs and open on 공모 진행', () => {
-    wide(true); const a = render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('상장 예정'); a.unmount();
-    wide(false); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
+  const open = () => screen.getByRole('tab', { selected: true }).textContent;
+  it('opens on 상장 (this year) on PC and phones alike; phones keep 5 tabs', () => {
+    wide(true); const a = render(<Dashboard records={rs} meta={okMeta} today={TODAY} />); expect(open()).toMatch(/^상장\s*\d/); a.unmount();
+    wide(false); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />); expect(open()).toMatch(/^상장\s*\d/);
     expect(tabs('pc').map(t => t.firstChild!.textContent!.trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
-    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 진행');
+  });
+  it('early in the year, with no listing yet, it opens on the stage in progress', () => {
+    const none = rs.filter(r => !(r.dates.listing && r.dates.listing <= TODAY));
+    wide(true); const a = render(<Dashboard records={none} meta={okMeta} today={TODAY} />); expect(open()).toContain('상장 예정'); a.unmount();
+    wide(false); render(<Dashboard records={none} meta={okMeta} today={TODAY} />); expect(open()).toContain('공모 진행');
   });
 });
 

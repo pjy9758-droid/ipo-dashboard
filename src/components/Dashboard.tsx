@@ -295,7 +295,8 @@ function ReturnCell({ r, today }: { r: IpoRecord; today?: string }) {
 
 function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
   { note?: string; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
-  const [tab, setTab] = useState('now');
+  // 처음에는 올해 상장. 연초라 아직 한 곳도 없으면 진행 중인 단계를 연다
+  const [tab, setTab] = useState(() => (tabRows(TABS.find(x => x.key === 'listed')!, live, today).length ? 'listed' : 'now'));
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
   // PC에는 '공모 진행'이 없으니 회사가 있는 가장 가까운 단계를 연다. 휴대폰 너비로 바뀌면 다시 '공모 진행'으로
