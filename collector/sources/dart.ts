@@ -120,10 +120,15 @@ export function parseDartDemandResult(xml: string): DemandResult {
     const prev = $(t as never).prevAll('p').slice(0, 3).text();
     return prev.replace(/\s+/g, '');
   };
-  const label = (r: string[]) => (r[0] ?? '').replace(/\s/g, '');
+  // 줄 이름: 빈칸, 앞 번호('1. 미확약'), 각주('경쟁률(주2)', '경쟁률주2)', '경쟁률*2')를 떼고, '계'는 '합계'로
+  const label = (r: string[]) => {
+    const l = (r[0] ?? '').replace(/\s/g, '').replace(/^\d\.(?=\D|\d+(?:일|개월|주))/, '').replace(/(?:\(?주?\d\)|\*\d?)$/, '');
+    return l === '계' ? '합계' : l;
+  };
+  const isLock = (l: string) => /^\d+(?:개월|일|주)(?:확약)?$/.test(l);
   const lockTables: string[][][] = [];
   let lastLock = -1;   // 바로 앞 표가 확약 표였는지
-  const isLockLabel = (l: string) => l.endsWith('확약') || l === '합계';
+  const isLockLabel = (l: string) => isLock(l) || l === '미확약' || l === '합계';
   for (const [ti, t] of tables.entries()) {
     const before = precedingText(t);
     let rows = $(t).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td)));
@@ -139,7 +144,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
       }
     }
     if (before.includes('수요예측참여내역')) {
-      const comp = rows.find(r => /^경쟁률(\*?\d|주\d\)|\(\d\))?$/.test(r[0]?.replace(/\s/g, '') ?? ''));  // 각주 표시가 붙기도 한다: 경쟁률*2, 경쟁률주2)
+      const comp = rows.find(r => /^경쟁률\d?$/.test(label(r)));
       const nums = comp?.slice(1).map(parseNumber).filter((n): n is number => n !== undefined);
       if (nums?.length) out.institutionalCompetition = nums[nums.length - 1];
       // 2016년 무렵: 머리줄의 '단순경쟁률'(또는 '경쟁률') 열 아래에 "531.1 : 1"
@@ -158,7 +163,14 @@ export function parseDartDemandResult(xml: string): DemandResult {
       const pct = col >= 0 ? parseNumber(rows.find(r => label(r) === '총건수대비율')?.[col]) : undefined;
       if (pct !== undefined) out.lockupRatio = pct / 100;
     }
-    if (before.includes('의무보유확약기간별') && rows.some(r => label(r) === '합계')) { lockTables.push(rows); lastLock = ti; }
+    if (/의무보유확약(?:기간별|신청|기관수|내역)/.test(before) && rows.some(r => isLock(label(r)))) {
+      if (rows.some(r => label(r) === '미확약')) { lockTables.push(rows); lastLock = ti; }
+      else if (rows.some(r => label(r) === '합계') && rows.some(r => /대비비율/.test(label(r)))) {
+        // 확약한 물량만 적은 표: '총 수량 대비 비율' 줄의 마지막 숫자(수량 기준)가 확약 비율
+        const p = rows.find(r => /대비비율/.test(label(r)))!.slice(1).map(c => parseNumber(c.replace('%', ''))).filter((n): n is number => n !== undefined).at(-1);
+        if (p !== undefined) out.lockupRatio = p / 100;
+      } else if (rows.some(r => r.some(c => /외국|해외|기관투자자/.test(c))) && rows.some(r => label(r) === '합계')) { lockTables.push(rows); lastLock = ti; }
+    }
     // 신청가격 분포: 각 줄의 마지막 두 칸이 합계 건수·수량. 정정 문서면 마지막 표가 남는다
     if (before.includes('신청가격분포')) {
       const bids: BidMix = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
@@ -179,14 +191,17 @@ export function parseDartDemandResult(xml: string): DemandResult {
   // 머리줄에 '합계' 열이 있는 표가 있으면 그 열(행의 마지막 건수·수량·가격 묶음)만 쓰고, 없으면 모든 열의 수량을 더한다
   if (lockTables.length) {
     const grand = lockTables.findLast(rows => rows.slice(0, 2).some(r => r.slice(1).some(c => c.replace(/\s/g, '') === '합계')));
-    const qtyOf = grand
-      ? (r: string[]) => parseNumber(r[r.length - 2]) ?? 0
-      : (r: string[]) => r.slice(1).filter((_, i) => i % 3 === 1).reduce((a, v) => a + (parseNumber(v) ?? 0), 0);
     const use = grand ? [grand] : lockTables;
+    // 한 묶음이 (건수, 수량, 가격) 셋인 표와 (건수, 수량) 둘인 표가 있다: 합계 줄의 칸 수로 가린다
+    const width = (use[0].find(r => label(r) === '합계')?.length ?? 1) - 1;
+    const step = use.flat().some(r => r.some(c => c.replace(/\s/g, '').startsWith('신청가격'))) || (width % 3 === 0 && width % 2 !== 0) ? 3 : 2;
+    const qtyOf = grand
+      ? (r: string[]) => parseNumber(r[r.length - (step - 1)]) ?? 0
+      : (r: string[]) => r.slice(1).filter((_, i) => i % step === 1).reduce((a, v) => a + (parseNumber(v) ?? 0), 0);
     const sum = (pred: (l: string) => boolean) =>
       use.flat().filter(r => pred(label(r))).reduce((a, r) => a + qtyOf(r), 0);
     const total = sum(l => l === '합계');
-    if (total > 0) out.lockupRatio = sum(l => l.endsWith('확약') && l !== '미확약') / total;
+    if (total > 0 && use.flat().some(r => label(r) === '미확약')) out.lockupRatio = sum(isLock) / total;
   }
   return out;
 }
@@ -291,6 +306,10 @@ import { parseOfferingTerms, parseSummaryFinancials, fillValuation } from './dar
 /** 밸류에이션 빈칸(배수·주당 평가가액) 보충 버전과, 한 번 수집에서 다시 읽을 최대 건수 */
 const VAL_FIX = 2;   // 2026-12: 평 균·거래배수·문장 속 배수 규칙 추가, 빈칸 260곳 다시 읽기
 const VAL_FIX_BUDGET = 300;
+/** 수요예측 결과 읽기 규칙 판. 신청가격 분포는 있는데 경쟁률이나 확약 비율이 빈 회사(또는 확약 100%)만 한 번 다시 읽는다 */
+const RES_FIX = 1;   // 2026-12: 각주 붙은 경쟁률, '계' 줄, 신청내역 표, 확약분만 적은 표
+const RES_FIX_BUDGET = 700;
+const resGap = (r: DartDemandResult) => !!r.bids && r.resFix !== RES_FIX && (r.institutionalCompetition === undefined || r.lockupRatio === undefined || r.lockupRatio === 1);
 const valGap = (v?: import('../../src/lib/types').Valuation) => !v || v.multiple == null || v.perShare == null;
 
 const DART = 'https://opendart.fss.or.kr/api';
@@ -353,7 +372,7 @@ export async function fetchDartData(from: string, to: string, key: string,
   const groups = groupDartFilings(await fetchDartList(from, to, key), kindOfferings);
   const offerings: DartOffering[] = [];
   const results: DartDemandResult[] = [];
-  let fixBudget = VAL_FIX_BUDGET;
+  let fixBudget = VAL_FIX_BUDGET, resBudget = RES_FIX_BUDGET;
   const prevResult = (rceptNo: string) => prev.results.find(r => r.rceptNo === rceptNo);
   for (const g of groups) {
     if (!g.initial) continue;
@@ -376,7 +395,18 @@ export async function fetchDartData(from: string, to: string, key: string,
         o = { ...o, ...(val ? { valuation: val } : {}), valFix: VAL_FIX };
       }
       offerings.push(g.withdrawn ? { ...o, withdrawn: true } : o);
-      const r = fin && prevResult(fin.rceptNo);
+      let r = fin && prevResult(fin.rceptNo);
+      if (r && resGap(r) && resBudget > 0) {
+        resBudget--;
+        const doc = await fetchDocument(bandRceptNo, key)
+          ?? (g.prospectus && g.prospectus.filed >= termsDocument(g)!.filed ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
+        if (doc) {
+          const { institutionalCompetition: ic, lockupRatio: lr } = parseDartDemandResult(correctedBody(doc));
+          const { lockupRatio: was, ...rest } = r;
+          const lock = was === undefined || was === 1 ? lr : was;
+          r = { ...rest, ...(rest.institutionalCompetition === undefined && ic !== undefined ? { institutionalCompetition: ic } : {}), ...(lock !== undefined ? { lockupRatio: lock } : {}), resFix: RES_FIX };
+        }
+      }
       if (r) results.push(r);
     } else {
       const estk = parseDartEstk(JSON.parse(await fetchText(
@@ -412,7 +442,7 @@ export async function fetchDartData(from: string, to: string, key: string,
         ...(demand.start ? { demandForecastStart: demand.start, demandForecastEnd: demand.end } : {}),
         ...(postponed ? { postponed } : {}), valFix: VAL_FIX,
         ...estkMore, ...terms, ...(statements?.length ? { statements } : {}), ...(bandDoc ? {} : { docMissing: true }), ...(g.withdrawn ? { withdrawn: true } : {}) });
-      if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc) });
+      if (fin && bandDoc) results.push({ corpCode: g.corpCode, name: g.name, rceptNo: fin.rceptNo, filed: fin.filed, ...parseDartDemandResult(bandDoc), resFix: RES_FIX });
     }
     if (g.issuance) {
       const cachedIssuance = prevResult(g.issuance.rceptNo);

@@ -56,6 +56,7 @@ export interface DartDemandResult {
   institutionalCompetition?: number; lockupRatio?: number; retailCompetition?: number;
   bids?: import('../../src/lib/types').BidMix;
   finalPrice?: number;
+  resFix?: number;                // 이 결과를 읽은 규칙의 판
 }
 
 /** KIND 예비심사 상세의 최근 사업연도 실적. 금액 단위는 백만원 */

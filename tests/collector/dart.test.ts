@@ -293,3 +293,28 @@ describe('확약 표가 국내·외국으로 나뉘고 외국 표에 줄 이름�
     expect(parseDartDemandResult(xml).lockupRatio).toBeCloseTo(71_000 / 203_394_000, 9);
   });
 });
+
+describe('수요예측 표의 여러 모양', () => {
+  const tbl = (title: string, rows: string[]) => `<DOCUMENT><P>${title}</P><TABLE>${rows.map(r => `<TR>${r.split('|').map(c => `<TD>${c}</TD>`).join('')}</TR>`).join('')}</TABLE></DOCUMENT>`;
+  const lock = (title: string, ...rows: string[]) => parseDartDemandResult(tbl(title, rows)).lockupRatio;
+  it('reads the competition rate when the row name carries a footnote', () => {
+    for (const n of ['경쟁률(주2)', '경쟁률 (주2)', '경쟁률주2)', '경쟁률*2', '경쟁률'])
+      expect(parseDartDemandResult(tbl('(가) 수요예측 참여 내역', ['구분|운용사|합계', '건수|10|2,252', '수량|1|1,502,187,765', `${n}|37.69|1,294.99`])).institutionalCompetition).toBe(1294.99);
+  });
+  it('reads 계 as the total row, numbered row names, and bare periods', () => {
+    expect(lock('(다) 의무보유확약기간별 수요예측 참여내역', '구분|외국 기관투자자|합계', '건수|수량|신청가격|건수|수량|신청가격', '3개월 확약|1|100|8,000|2|200|8,000', '미확약|1|100|8,000|8|800|8,000', '계|2|200|8,000|10|1,000|8,000')).toBeCloseTo(0.2);
+    expect(lock('(다) 의무보유확약기간별 수요예측 참여내역', '구분|외국 기관투자자|합계', '건수|수량|신청가격|건수|수량|신청가격', '1. 미확약|1|100|8,000|7|700|8,000', '2. 15일 확약|1|100|8,000|3|300|8,000', '합계|2|200|8,000|10|1,000|8,000')).toBeCloseTo(0.3);
+    expect(lock('(다) 의무보유 확약기간별 수요예측 참여 내역', '확약기간|운용사|합계', '6개월|3|100|43|150', '2주|3|50|14|50', '미확약|304|400|10|800', '합 계|310|550|67|1,000')).toBeCloseTo(0.2);
+  });
+  it('reads count and quantity pairs, also when the section is titled 신청내역 or 기관수 및 신청수량', () => {
+    expect(lock('(다) 의무보유확약 신청내역', '구 분|운용사|합 계', '6개월 확약|29|65|42|100', '미확약|484|800|50|900', '합 계|513|865|92|1,000')).toBeCloseTo(0.1);
+    expect(lock('(다) 의무보유 확약 기관수 및 신청수량', '구 분|운용사|합 계', '15일확약|-|-|-|-', '미확약|484|800|50|900', '계|484|800|50|900')).toBe(0);
+  });
+  it('uses the printed share of quantity when the table lists only committed bids', () => {
+    expect(lock('(다) 의무보유확약 신청내역', '구분|신청수량(주)', '6개월 확약|100,000', '15일 확약|32,487,000', '합계|68,359,000', '총 수량 대비 비율|6.82%')).toBeCloseTo(0.0682);
+    expect(lock('(다) 의무보유 확약 기관수 및 신청수량', '구분|참여건수(주)|신청수량(주)|비고', '6개월 확약|28|107|-', '1개월 확약|156|548|-', '합계|259|932|-', '총 신청수량 대비 비율(%)|20.41%|20.79%|-')).toBeCloseTo(0.2079);
+  });
+  it('leaves the ratio blank when nothing says how much was not committed', () => {
+    expect(lock('(다) 의무보유확약 신청내역', '구분|신청수량(주)', '6개월 확약|100', '3개월 확약|100', '합계|200')).toBeUndefined();
+  });
+});

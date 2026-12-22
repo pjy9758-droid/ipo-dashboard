@@ -134,3 +134,29 @@ describe('밸류에이션 빈칸 보충', () => {
     expect(urls.some(u => u.includes('document.xml'))).toBe(false);
   });
 });
+
+describe('수요예측 결과 빈칸 보충', () => {
+  const list = JSON.stringify({ status: '000', total_page: 1, list: [
+    { corp_code: '00000001', corp_name: '가나다', rcept_no: '20250930000546', report_nm: '증권신고서(지분증권)', rcept_dt: '20250930', corp_cls: 'E' },
+    { corp_code: '00000001', corp_name: '가나다', rcept_no: '20251117000056', report_nm: '[발행조건확정]증권신고서(지분증권)', rcept_dt: '20251117', corp_cls: 'E' },
+  ] });
+  it('a result collected without the rate is read again once, keeping what was already there', async () => {
+    const urls: string[] = [];
+    const body = '<P>(가) 수요예측 참여 내역</P><TABLE><TR><TD>구분</TD><TD>합계</TD></TR><TR><TD>경쟁률(주2)</TD><TD>743.49</TD></TR></TABLE>';
+    vi.stubGlobal('fetch', async (url: string) => {
+      urls.push(url);
+      if (url.includes('list.json')) return new Response(list);
+      if (url.includes('estkRs.json')) return new Response(estk);
+      if (url.includes('rcept_no=20251117000056')) return new Response(zipSync({ '20251117000056.xml': strToU8(`<DOCUMENT>${body}</DOCUMENT>`) }));
+      return new Response('not a zip');
+    });
+    const base = await fetchDartData('2025-09-01', '2025-12-01', 'k');
+    const old = base.results.map(r => { const o = { ...r, bids: { above: 1, top: 2, within: 0, bottom: 0, below: 0 }, finalPrice: 8000 }; delete o.resFix; delete o.institutionalCompetition; return o; });
+    urls.length = 0;
+    const again = await fetchDartData('2025-09-01', '2025-12-01', 'k', { dart: base.offerings, results: old });
+    expect(again.results[0]).toMatchObject({ institutionalCompetition: 743.49, finalPrice: 8000, bids: { top: 2 } });
+    urls.length = 0;
+    await fetchDartData('2025-09-01', '2025-12-01', 'k', { dart: again.offerings, results: again.results });
+    expect(urls.some(u => u.includes('document.xml'))).toBe(false);
+  });
+});
