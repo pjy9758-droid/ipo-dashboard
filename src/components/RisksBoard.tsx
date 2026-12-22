@@ -16,6 +16,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   const [q, setQ] = useState('');
   const [likeName, setLikeName] = useState('');   // 기준 회사 칸에 쓴 이름
   const [shown, setShown] = useState(10);
+  const [all, setAll] = useState(false);   // 테마 없이 전체 회사 표
   const withRisks = useMemo(() => records.filter(r => risks[r.id] && !('none' in risks[r.id])), [records, risks]);
   const anchor = withRisks.find(r => r.name === likeName.trim());
   const anchorTerms = anchor ? [...(themes[anchor.id]?.t ?? []), ...(anchor.financials?.industry ? [anchor.financials.industry] : [])] : [];
@@ -47,6 +48,15 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
     return [...h.b, ...h.c].filter(t => { const c = riskCategory(t); return c === '그 밖의 위험' || (share.get(c) ?? 0) < 0.1; });
   }, [anchor, risks, peerBench]);
   const pct = (x: number) => `${Math.round(x * 100)}%`;
+  const started = !!(useTheme || anchor || all);
+  // 첫 화면 버튼: 위험요소를 읽은 회사가 많은 테마
+  const topThemes = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const r of withRisks) for (const t of themes[r.id]?.t ?? []) n.set(t, (n.get(t) ?? 0) + 1);
+    return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
+  }, [withRisks, themes]);
+  const recent = useMemo(() => [...withRisks].sort((a, b) => (b.dates.registrationFiled ?? b.dates.listing ?? '').localeCompare(a.dates.registrationFiled ?? a.dates.listing ?? '')).slice(0, 10), [withRisks]);
+  const tableRows = bench.rows.filter(x => x.category !== '그 밖의 위험');   // 분류 못 한 제목 묶음은 뜻이 없어 뺀다
 
   return (
     <main className={s.wrap}>
@@ -74,6 +84,22 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         <p className={k.terms}>{anchor.name}의 테마·업종으로 비교: {anchorTerms.map(t => <button key={t} type="button" aria-pressed={t === useTheme} onClick={() => { setQ(t); setShown(10); }}>{t}</button>)}</p>
       )}
       {mismatch && <p className={k.warn} data-testid="risk-mismatch">{anchor!.name}은 {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
+      {!started && (
+        <section className={k.start} data-testid="risk-start">
+          <div>
+            <h2>우리 회사 신고서 점검</h2>
+            <p>위 기준 회사 칸에 회사 이름을 넣으면, 같은 테마 회사들이 흔히 쓴 위험 중 그 회사 신고서에 빠진 것과 그 회사만 쓴 위험을 보여 줍니다.</p>
+            <p className={k.recentLabel}>최근 신고서를 낸 회사</p>
+            <div className={k.themeBtns}>{recent.map(r => <button key={r.id} type="button" onClick={() => pickAnchor(r.name)}>{r.name}</button>)}</div>
+          </div>
+          <div>
+            <h2>테마별 위험 사례 보기</h2>
+            <p>테마를 고르면 그 테마 회사들의 위험 제목과 요약, 많이 쓴 위험 유형을 보여 줍니다.</p>
+            <div className={k.themeBtns}>{topThemes.map(([t, n]) => <button key={t} type="button" onClick={() => { setQ(t); setShown(10); }}>{t} <small>{n}곳</small></button>)}</div>
+            <button type="button" className={k.allBtn} onClick={() => setAll(true)}>전체 회사로 보기</button>
+          </div>
+        </section>
+      )}
 
       {anchor && (
         <section className={k.gap} data-testid="risk-gap">
@@ -99,12 +125,12 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
 
-      <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>
-      {bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
+      {started && <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>}
+      {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>
           <table className={`${s.table} ${k.t}`}>
             <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>2025년 이후 상장</small></th></tr></thead>
-            <tbody>{bench.rows.map(x => (
+            <tbody>{tableRows.map(x => (
               <tr key={x.category} data-testid={`rk-${x.category}`}>
                 <td><b>{x.category}</b></td>
                 <td className={s.r}>{x.count}곳</td>

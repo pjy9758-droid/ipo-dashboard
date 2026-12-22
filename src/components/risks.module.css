@@ -74,3 +74,15 @@
 .terms button[aria-pressed="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); background: #fff; }
 .warn { margin: 8px 0 0; font-size: 14px; color: var(--accent, #c8283e); }
 .cat { font-size: 13px; color: var(--g500, #8b95a1); margin-left: 6px; }
+/* 첫 화면 안내 */
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 32px; }
+.start > div { border: 1px solid var(--g200, #e5e8eb); border-radius: 10px; padding: 18px 20px; }
+.start h2 { font-size: 17px; margin: 0 0 6px; color: var(--g900, #191f28); }
+.start p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--g700, #333d4b); }
+.themeBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.themeBtns button { font: inherit; font-size: 15px; color: var(--g800, #333d4b); background: var(--g100, #f2f4f6); border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.themeBtns button:hover { border-color: var(--accent, #c8283e); color: var(--accent, #c8283e); }
+.themeBtns small { color: var(--g500, #8b95a1); font-size: 13px; margin-left: 2px; }
+.allBtn { font: inherit; font-size: 14px; color: var(--g600, #4e5968); background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
+@media (max-width: 960px) { .start { grid-template-columns: 1fr; } }
+.recentLabel { font-size: 14px !important; color: var(--g500, #8b95a1) !important; margin: 4px 0 8px !important; }

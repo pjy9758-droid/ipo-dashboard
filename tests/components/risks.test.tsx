@@ -22,6 +22,7 @@ const themes = { a: { t: ['로봇'] }, b: { t: ['로봇'] }, c: { t: ['ADC·항�
 describe('위험요소 벤치마크', () => {
   it('ranks risk types by the share of companies, with example titles linking to the company', () => {
     render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
     const row = screen.getByTestId('rk-경쟁 심화');
     expect(row.textContent).toContain('2곳');
     expect(row.textContent).toContain('67%');
@@ -43,6 +44,30 @@ describe('위험요소 벤치마크', () => {
   it('the 딜 분석 menu has a 위험요소 tab', () => {
     render(<SiteNav current="risks" />);
     expect(screen.getAllByRole('link', { name: '투자위험 비교' })[0].getAttribute('href')).toMatch(/^\/deals\/risks\/?$/);
+  });
+});
+
+describe('첫 화면', () => {
+  it('explains the two ways to use it and offers theme buttons instead of a table of every filing', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    const start = screen.getByTestId('risk-start');
+    expect(start.textContent).toContain('기준 회사');
+    expect(start.textContent).toContain('테마');
+    expect(screen.queryByTestId('rk-경쟁 심화')).toBeNull();
+    fireEvent.click(within(start).getByRole('button', { name: '로봇 2곳' }));
+    expect((screen.getByLabelText('테마·업종 검색') as HTMLInputElement).value).toBe('로봇');
+    expect(screen.queryByTestId('risk-start')).toBeNull();
+  });
+  it('offers recent companies as quick picks for the base company', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    fireEvent.click(within(screen.getByTestId('risk-start')).getByRole('button', { name: '다바이오' }));
+    expect((screen.getByLabelText('기준 회사') as HTMLInputElement).value).toBe('다바이오');
+    expect(screen.getByTestId('risk-gap')).toBeTruthy();
+  });
+  it('leaves the unclassified type out of the table', () => {
+    render(<RisksBoard records={rs} risks={{ ...risks, a: { ...risks.a, c: ['주주간계약 관련 위험'] } }} themes={themes} asOf="2026-12-21" />);
+    fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
+    expect(screen.queryByTestId('rk-그 밖의 위험')).toBeNull();
   });
 });
 
@@ -88,6 +113,7 @@ describe('테마 회사들이 많이 쓴 제목', () => {
   });
   it('the example column says it shows recent filings only', () => {
     render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
+    fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
     expect(screen.getByRole('columnheader', { name: /예시 제목/ }).textContent).toContain('2025년 이후 상장');
   });
 });
@@ -96,6 +122,7 @@ describe('예시가 없는 유형', () => {
   it('says there is no recent example instead of leaving the cell blank', () => {
     const old = [rec({ id: 'x', name: '옛회사', dates: { listing: '2022-01-01' } })];
     render(<RisksBoard records={old} risks={{ x: { b: ['환율 변동 위험'], c: [], e: [] } }} themes={{}} asOf="2026-12-21" />);
+    fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
     expect(screen.getByTestId('rk-환율').textContent).toContain('2025년 이후 상장사 예시 없음');
   });
 });
