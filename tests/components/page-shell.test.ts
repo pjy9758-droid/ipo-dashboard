@@ -386,13 +386,13 @@ describe('통계 상장 유형 고르기: 휴대폰에서도 한 줄', () => {
   });
 });
 
-describe('홈 아래쪽: 휴대폰 순서는 온도계, 확정공모가와 첫날 수익률, 계산기', () => {
-  it('on a phone the calculator drops below the quarterly pricing block', () => {
+describe('홈: 휴대폰에서는 계산기가 맨 아래', () => {
+  it('on a phone the calculator is ordered after everything else on the home page', () => {
     const css = readFileSync('src/components/homeextras.module.css', 'utf8');
     const phone = css.slice(css.indexOf('/* 휴대폰 순서'));
-    expect(phone).toMatch(/\.stack\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/);
-    expect(phone).toMatch(/\.stack \.row\s*\{[^}]*display:\s*contents/);
+    expect(phone).toMatch(/\.page\[class\]\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/);
+    expect(phone).toMatch(/\.stack,\s*\.stack \.row\s*\{[^}]*display:\s*contents/);
     expect(phone).toMatch(/\.stack \[data-testid='allot'\]\s*\{[^}]*order:\s*1/);
-    expect(readFileSync('src/components/Dashboard.tsx', 'utf8')).toMatch(/className=\{x\.stack\}>\s*<HomeExtras[\s\S]*?<HomePricing/);
+    expect(readFileSync('src/components/Dashboard.tsx', 'utf8')).toContain('className={`${s.main} ${x.page}`}');
   });
 });

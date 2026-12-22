@@ -136,7 +136,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         </section>
         <Pipeline counts={counts} rows={live} today={today} onPick={st => open({ stage: st })} />
         <WeekSchedule rows={live} today={today} changes={changes} />
-        <section className={s.main}>
+        <section className={`${s.main} ${x.page}`}>
           <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
