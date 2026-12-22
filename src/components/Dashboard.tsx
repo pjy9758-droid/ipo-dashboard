@@ -169,8 +169,9 @@ function LastUpdated({ meta }: { meta: Meta }) {
 }
 
 const FLOW: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
-/** 단계 줄의 '상장' 칸은 올해 상장한 곳만 (오늘 상장은 하루 동안 '상장 예정') */
-const inFlow = (r: IpoRecord, today: string, st: Stage) => pipelineStage(r, today) === st && (st !== 'listed' || (r.dates.listing ?? '').slice(0, 4) === today.slice(0, 4));
+/** 단계 줄의 '올해 상장'은 오늘 상장분까지 (통계의 상장 수와 같다). 오늘 상장은 하루 동안 '상장 예정'에도 보인다 */
+const inFlow = (r: IpoRecord, today: string, st: Stage) => (st === 'listed'
+  ? !!r.dates.listing && r.dates.listing <= today && r.dates.listing.startsWith(today.slice(0, 4)) : pipelineStage(r, today) === st);
 
 /** 목록 좁히기: 단계 하나(stage), 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { stage?: Stage; tab?: string; pick?: { label: string; ids: string[] } };

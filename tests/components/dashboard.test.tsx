@@ -741,12 +741,12 @@ describe('단계 줄의 상장 칸', () => {
     rec({ id: 'L2', name: '올해상장B', dates: { preReviewFiled: '2026-01-01', listing: '2026-06-10' } }),
     rec({ id: 'L3', name: '작년상장', dates: { preReviewFiled: '2025-01-01', listing: '2025-08-10' } }),
     rec({ id: 'L4', name: '오늘상장', dates: { preReviewFiled: '2026-05-01', listing: TODAY } })];
-  it('counts this year’s listings (today’s listing stays in 상장 예정), with this month underneath', () => {
+  it('counts this year’s listings including today’s, the same number as 통계, with this month underneath', () => {
     render(<Dashboard records={more()} meta={okMeta} today={TODAY} />);
     const card = within(screen.getByTestId('pipeline')).getByTestId('stage-listed');
     expect(card.textContent).toContain('올해 상장');
-    expect(card.textContent).toContain('2곳');
-    expect(card.textContent).toContain('12월 1곳');
+    expect(card.textContent).toContain('3곳');
+    expect(card.textContent).toContain('12월 2곳');
   });
   it('clicking it lists only this year’s listings', () => {
     render(<Dashboard records={more()} meta={okMeta} today={TODAY} />);
@@ -755,7 +755,7 @@ describe('단계 줄의 상장 칸', () => {
     expect(within(list).getByText('올해상장A')).toBeTruthy();
     expect(within(list).getByText('올해상장B')).toBeTruthy();
     expect(within(list).queryByText('작년상장')).toBeNull();
-    expect(within(list).queryByText('오늘상장')).toBeNull();
+    expect(within(list).getByText('오늘상장')).toBeTruthy();
   });
 });
 

@@ -120,3 +120,4 @@ tr.home .rate.now b { color: var(--accent); }
 .table tr:hover .gap, .home .gap { background: #fff !important; }
 @media (min-width: 961px) and (max-width: 1199px) { .table { min-width: 0; } .cols th:not(.resultH), td.num { padding-left: 14px; } }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
+@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13.5px; } }
