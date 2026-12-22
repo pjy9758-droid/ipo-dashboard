@@ -6,7 +6,7 @@ import { AdminBoard } from '@/components/AdminBoard';
 import { encryptJson } from '@/lib/admin-crypto';
 import { ShibaWalker } from '@/components/ShibaWalker';
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); resetChatEndpoint(); });
 
 const payload = {
   builtAt: '2026-12-18T07:00:00Z',
@@ -206,5 +206,15 @@ describe('방문자: 서버에서 바로 읽은 실제 숫자', () => {
     const box = screen.getByTestId('visitors').textContent!;
     expect(box).not.toContain('530'); expect(box).not.toContain('약 '); expect(box).toContain('12.22부터 한 건씩 센 값');
     expect(screen.getByTestId('admin-pages').textContent).toContain('25'); expect(screen.getByTestId('admin-devices').textContent).toContain('13');
+  }, 15000);
+});
+
+describe('서버가 엉뚱한 답을 줄 때', () => {
+  it('the rest of the admin page stays up when the report server replies with something else', async () => {
+    const pack = await encryptJson(payload, 'right');
+    vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(/admin\.enc/.test(u) ? pack : /chat-endpoint/.test(u) ? { url: 'https://w' } : { odd: 1 }))));
+    resetChatEndpoint(); render(<AdminBoard />); login('right');
+    await waitFor(() => expect(screen.getByTestId('admin-reports').textContent).toContain('제보를 불러오지 못했습니다'), { timeout: 5000 });
+    expect(screen.getByTestId('daily')).toBeTruthy();
   }, 15000);
 });

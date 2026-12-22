@@ -40,7 +40,8 @@ function ReportsBox({ pw }: { pw: string }) {
       const key = await hex(`${pw}:chat-stats`);
       setBase({ url, key });
       const r = await fetch(`${url}/reports`, { headers: { 'x-stats-key': key }, cache: 'no-store' });
-      if (live) setList(r.ok ? await r.json() : 'err');
+      const x = r.ok ? await r.json() as { items: Report[]; unread: number } : null;
+      if (live) setList(Array.isArray(x?.items) ? x : 'err');
     })().catch(() => live && setList('err'));
     return () => { live = false; };
   }, [pw]);
