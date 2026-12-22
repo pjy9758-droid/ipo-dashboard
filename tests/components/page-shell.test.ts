@@ -376,3 +376,12 @@ describe('메뉴·제목 글씨 크기는 한곳에서 정한다', () => {
     for (const sel of ['.nav a', '.tabs a']) expect(nav.filter(r => r.sel === sel).map(r => r.size)).toEqual(['var(--t-menu)']);
   });
 });
+
+describe('통계 상장 유형 고르기: 휴대폰에서도 한 줄', () => {
+  it('does not wrap on a phone, and drops the visible label to make room', () => {
+    const css = readFileSync('src/components/stats.module.css', 'utf8');
+    const phone = css.slice(css.indexOf('/* 상장 유형 고르기: 휴대폰'));
+    expect(phone).toMatch(/\.typePick\s*\{[^}]*flex-wrap:\s*nowrap/);
+    expect(phone).toMatch(/\.typeLab\s*\{[^}]*display:\s*none/);
+  });
+});

@@ -226,3 +226,9 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .head + .sec, .head + [data-testid='pc-note'] + .sec, .head + [data-testid='pc-note'] + section { margin-top: 28px; }
 @media (max-width: 960px) { .wrap { padding-top: 20px; } .head .sub { flex-basis: 100%; } }
 .typeLab { font-size: 14px; color: var(--g600); margin-right: 8px; }
+/* 상장 유형 고르기: 휴대폰에서는 이름표를 빼고 여섯 개를 한 줄에 고르게 편다 */
+@media (max-width: 640px) {
+  .typePick { flex-wrap: nowrap; justify-content: space-between; gap: 0; width: 100%; }
+  .typePick button { margin-right: 0; white-space: nowrap; }
+  .typeLab { display: none; }
+}
