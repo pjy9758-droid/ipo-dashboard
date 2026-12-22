@@ -25,6 +25,7 @@ const approvalExpiry = (d: string) => addMonths(d, 6);
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import s from './dashboard.module.css';
+import x from './homeextras.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
@@ -137,8 +138,10 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={s.main}>
           <div ref={listRef} className={s.listAnchor}><CompanyList filterBar={<FilterBar filter={filter} onChange={update} today={today} />} rows={rows} live={live} period={{ from: filter.from, to: filter.to }} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} /></div>
-          <HomeExtras records={records} today={today} />
-          <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
+          <div className={x.stack}>
+            <HomeExtras records={records} today={today} />
+            <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
+          </div>
           <HomeWatch rows={live} today={today} />
           <Trend rows={live} today={today} />
           <Facts rows={live} filter={filter} today={today} />

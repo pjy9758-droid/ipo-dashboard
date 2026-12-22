@@ -385,3 +385,14 @@ describe('통계 상장 유형 고르기: 휴대폰에서도 한 줄', () => {
     expect(phone).toMatch(/\.typeLab\s*\{[^}]*display:\s*none/);
   });
 });
+
+describe('홈 아래쪽: 휴대폰 순서는 온도계, 확정공모가와 첫날 수익률, 계산기', () => {
+  it('on a phone the calculator drops below the quarterly pricing block', () => {
+    const css = readFileSync('src/components/homeextras.module.css', 'utf8');
+    const phone = css.slice(css.indexOf('/* 휴대폰 순서'));
+    expect(phone).toMatch(/\.stack\s*\{[^}]*display:\s*flex[^}]*flex-direction:\s*column/);
+    expect(phone).toMatch(/\.stack \.row\s*\{[^}]*display:\s*contents/);
+    expect(phone).toMatch(/\.stack \[data-testid='allot'\]\s*\{[^}]*order:\s*1/);
+    expect(readFileSync('src/components/Dashboard.tsx', 'utf8')).toMatch(/className=\{x\.stack\}>\s*<HomeExtras[\s\S]*?<HomePricing/);
+  });
+});

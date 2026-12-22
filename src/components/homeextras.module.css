@@ -37,3 +37,9 @@
 .cos th:first-child, .cos td:first-child { text-align: left; }
 .cos td:first-child, .cos th:first-child { padding-left: 0; } .cos td:first-child { white-space: normal; word-break: keep-all; padding-right: 8px; }
 .cos a { color: var(--g900); text-decoration: none; } .cos a:hover { text-decoration: underline; }
+/* 휴대폰 순서: 온도계, 확정공모가와 첫날 수익률, 계산기 (PC는 온도계와 계산기가 나란히) */
+@media (max-width: 960px) {
+  .stack { display: flex; flex-direction: column; margin-top: 20px; }
+  .stack .row { display: contents; }
+  .stack [data-testid='allot'] { order: 1; margin-top: 32px; }
+}
