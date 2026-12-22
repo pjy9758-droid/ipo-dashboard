@@ -60,12 +60,31 @@ export async function fetchNews(limit = 80): Promise<NewsItem[]> {
 export { isPolicyNews } from '../../src/lib/policy-filter';
 import { isPolicyNews } from '../../src/lib/policy-filter';
 
-const POLICY_QUERY = '(금융위원회 OR 금융감독원 OR 금감원 OR 거래소) (IPO OR 공모주 OR 상장 OR 증권신고서) when:365d';
+/** 검색 하나가 최대 100건이라 여러 갈래로 나눠 찾는다 (기관별, 제도 주제별) */
+export const POLICY_QUERIES = [
+  '(금융위원회 OR 금융위) (IPO OR 공모주 OR 상장 OR 증권신고서) when:365d',
+  '(금융감독원 OR 금감원) (IPO OR 공모주 OR 증권신고서 OR 주관사) when:365d',
+  '(한국거래소 OR 거래소 OR 코스닥시장본부) (상장 심사 OR 상장 요건 OR 상장폐지 OR 기술특례) when:365d',
+  '(공모주 OR IPO) (제도 OR 개편 OR 개선 OR 규제 OR 가이드라인) when:365d',
+  '(수요예측 OR 의무보유확약 OR 코너스톤 OR 공모가) (제도 OR 개편 OR 개선 OR 도입) when:365d',
+  '(중복상장 OR 분할상장 OR 기술특례상장 OR 상장폐지) (규제 OR 요건 OR 개정 OR 방안) when:365d',
+  '(자본시장법 OR 금융투자협회 OR 금투협) (IPO OR 공모주 OR 상장 OR 주관사) when:365d',
+];
 
-export async function fetchPolicyNews(limit = 100): Promise<NewsItem[]> {
-  const q = new URLSearchParams({ q: POLICY_QUERY, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
-  const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 3, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
-  return parseNewsRss(xml, isPolicyNews).slice(0, limit);
+export async function fetchPolicyNews(limit = 300): Promise<NewsItem[]> {
+  const all: NewsItem[] = [];
+  let ok = 0;
+  for (const query of POLICY_QUERIES) {
+    const q = new URLSearchParams({ q: query, hl: 'ko', gl: 'KR', ceid: 'KR:ko' });
+    try {
+      const xml = await fetchText(`https://news.google.com/rss/search?${q}`, { retries: 3, init: { headers: { 'User-Agent': 'Mozilla/5.0' } } });
+      all.push(...parseNewsRss(xml, isPolicyNews)); ok++;
+    } catch { /* 한 갈래가 실패해도 나머지는 쓴다 */ }
+  }
+  if (!ok) throw new Error('정책 뉴스 검색이 모두 실패했습니다');
+  const by = new Map<string, NewsItem>();
+  for (const x of all) if (![...by.values()].some(k => k.url === x.url || sameStory(k.title, x.title))) by.set(x.url, x);
+  return [...by.values()].sort((a, b) => b.published.localeCompare(a.published)).slice(0, limit);
 }
 
 /** 지난 기사에 새 기사를 더한다 (같은 주소는 한 번, 최신순, 최대 max건) */

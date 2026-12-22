@@ -14,3 +14,23 @@ describe('isRegulationNews (정책·규제 메뉴)', () => {
       expect(isRegulationNews(t), t).toBe(false);
   });
 });
+
+import { isPolicyNews } from '@/lib/policy-filter';
+import { POLICY_QUERIES } from '../../collector/sources/news';
+describe('정책 뉴스 범위 넓히기', () => {
+  it('keeps rule changes even when the headline names no regulator, or names the government, the National Assembly or KOFIA', () => {
+    for (const t of ['공모주 의무보유확약 제도 개편 추진', 'IPO 수요예측 제도 손본다', '기술특례상장 요건 완화 방안 나온다', '정부, 중복상장 규제 로드맵 발표',
+      '국회, 상장폐지 요건 강화 법안 발의', '금투협, IPO 주관사 가이드라인 개정', '코스닥시장본부, 기술특례 상장 심사 기준 개선', '자본시장법 개정안, 공모주 배정 방식 바꾼다'])
+      expect(isPolicyNews(t), t).toBe(true);
+    for (const t of ['공모주 의무보유확약 제도 개편 추진', '정부, 중복상장 규제 로드맵 발표', '국회, 상장폐지 요건 강화 법안 발의'])
+      expect(isRegulationNews(t), t).toBe(true);
+  });
+  it('still drops single deals and non-IPO listings', () => {
+    for (const t of ['엔키화이트햇 공모가 상단 확정', '데스틴파워 수요예측 흥행', '비트코인 ETF 상장 규정 개정', '공모펀드 제도 개선 추진', '회사채 수요예측 제도 개편'])
+      expect(isPolicyNews(t), t).toBe(false);
+  });
+  it('searches with several queries, each limited to the past year', () => {
+    expect(POLICY_QUERIES.length).toBeGreaterThanOrEqual(5);
+    for (const q of POLICY_QUERIES) expect(q).toContain('when:365d');
+  });
+});
