@@ -1,6 +1,9 @@
 'use client';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
+import { COUNTED } from '@/lib/yearly';
+import { TYPE_LABEL } from '@/lib/format';
+import type { ListingType } from '@/lib/types';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -57,16 +60,18 @@ function YearCells({ row, home, now, label, open, onPick }: {
 }
 
 const FIRST_YEAR = 2016;
+const ALL_TYPES: ListingType[] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
 
 /** 증권사별 예비심사 청구·결과. 기본은 전년 / 올해, 두 해를 골라 비교할 수 있다 */
 type Sort = { side: 0 | 1; key: 'filed' | 'approved' | 'rate' | 'name'; dir: 'desc' | 'asc' };
 
 export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
+  const [types, setTypes] = useState<ListingType[]>(COUNTED);
   const [yearA, setYearA] = useState(thisYear - 1);
   const [year, setYear] = useState(thisYear);
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
-  const prev = brokerTable(records, yearA).rows, cur = brokerTable(records, year).rows;
+  const prev = brokerTable(records, yearA, types).rows, cur = brokerTable(records, year, types).rows;
   const picker = (label: string, value: number, set: (y: number) => void) => (
     <select aria-label={label} className={s.year} value={value} onChange={e => set(Number(e.target.value))}>
       {years.map(y => <option key={y} value={y}>{y}년</option>)}
@@ -136,6 +141,10 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             {sortBrokerNames(brokers).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
         </FilterGroup>
+        <FilterGroup label="유형" aria="셀 상장 유형">
+          <span className={s.types} data-testid="broker-types">{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}</span>
+        </FilterGroup>
       </FilterBar>
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
@@ -195,7 +204,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         )}
       </div>
       <p className={s.note}>
-        KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계, 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 ·
+        KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·
         공동주관은 각 증권사에 하나씩, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
       </p>
     </main>

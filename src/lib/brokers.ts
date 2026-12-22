@@ -1,4 +1,5 @@
-import type { IpoRecord } from './types';
+import type { IpoRecord, ListingType } from './types';
+import { COUNTED } from './yearly';
 import { MARKET_LABEL, trackLabel } from './format';
 
 /** 증권사 정식 이름 → 짧은 이름. 옛 이름(신한금융투자, 하나금융투자, KB투자증권, 동부증권 등)도 같은 회사로 묶는다 */
@@ -46,12 +47,10 @@ function bucket(r: IpoRecord): Bucket {
   return r.reviewOutcome ?? 'pending';
 }
 
-/** 스팩 신규상장·재상장·이전상장 제외, 스팩합병(존속·소멸) 포함 */
-function included(r: IpoRecord): boolean {
+/** 예비심사 청구 유형이 재상장·이전상장이면 그것으로, 아니면 기록의 상장 유형 */
+function typeOf(r: IpoRecord): ListingType {
   const type = (r.preReview?.type ?? '').replace(/\s/g, '');
-  if (type === '재상장' || type === '이전상장' || r.listingType === 'transfer') return false;
-  if (r.listingType === 'spac') return false;
-  return true;
+  return type === '재상장' ? 'relisting' : type === '이전상장' ? 'transfer' : r.listingType;
 }
 
 export interface Rank { rank: number; tied: boolean }
@@ -70,11 +69,11 @@ function ranks(values: Map<string, number>): Map<string, Rank> {
   return out;
 }
 
-/** 예비심사 청구일이 그 해인 건을 증권사별로 센다. 공동주관은 각 증권사에 하나씩 */
-export function brokerTable(records: IpoRecord[], year: number): { rows: BrokerRow[] } {
+/** 예비심사 청구일이 그 해인 건을 증권사별로 센다. 공동주관은 각 증권사에 하나씩. types: 셀 상장 유형 */
+export function brokerTable(records: IpoRecord[], year: number, types: ListingType[] = COUNTED): { rows: BrokerRow[] } {
   const by = new Map<string, BrokerRow>();
   for (const r of records) {
-    if (!r.preReview || !r.dates.preReviewFiled?.startsWith(String(year)) || !included(r)) continue;
+    if (!r.preReview || !r.dates.preReviewFiled?.startsWith(String(year)) || !types.includes(typeOf(r))) continue;
     const b = bucket(r);
     for (const sp of new Set(r.preReview.sponsors.map(brokerShort))) {
       const row = by.get(sp) ?? { broker: sp, filed: 0, approved: 0, rejected: 0, withdrawn: 0, pending: 0, approvalRate: null,
