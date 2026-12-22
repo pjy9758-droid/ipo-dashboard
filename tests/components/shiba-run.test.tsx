@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resetChatEndpoint } from '@/lib/chat-endpoint';
 import { ShibaWalker } from '@/components/ShibaWalker';
 import { todayKst } from '@/lib/dates';
-import { ShibaRun } from '@/components/ShibaRun';
+import { ShibaRun, view } from '@/components/ShibaRun';
 
 let frames: FrameRequestCallback[] = [], clock = 0, calls: { u: string; body?: string }[] = [];
 const tick = (seconds: number) => { for (let i = 0; i < seconds * 30; i++) { clock += 1000 / 30; const f = frames; frames = []; act(() => f.forEach(x => x(clock))); } };
@@ -26,7 +26,8 @@ describe('시바 장애물 넘기 화면', () => {
     expect(container.querySelector('[data-testid="shiba-tip"]')!.parentElement!.contains(go)).toBe(true);
     fireEvent.click(go);
     const box = screen.getByRole('dialog', { name: '시바 장애물 넘기' });
-    expect(container.contains(box)).toBe(false); expect(container.querySelector('[data-testid="shiba-walker"]')!.getAttribute('data-away')).toBe('1');   // 바닥의 시바는 놀이판으로 갔다
+    expect(container.contains(box)).toBe(true); expect(box.closest('[aria-hidden]')).toBeNull();   // 따로 창을 띄우지 않고 바닥 띠에서 그대로 한다
+    expect(container.querySelector('[data-testid="shiba-walker"]')!.getAttribute('data-away')).toBe('1');   // 바닥의 시바는 놀이판으로 갔다
     fireEvent.click(screen.getByRole('button', { name: '닫기' })); expect(screen.queryByRole('dialog')).toBeNull();
     expect(container.querySelector('[data-testid="shiba-walker"]')!.getAttribute('data-away')).toBeNull();
   });
@@ -45,15 +46,19 @@ describe('시바 장애물 넘기 화면', () => {
     fireEvent.click(screen.getByRole('button', { name: '시작하기' })); expect(screen.queryByRole('button', { name: '시작하기' })).toBeNull();
     tick(0.5); expect(board.getAttribute('data-air')).toBeNull(); fireEvent.pointerDown(board); tick(0.2); expect(board.getAttribute('data-air')).toBe('1');
     tick(8);
-    await waitFor(() => expect(screen.getByTestId('run-over').textContent).toMatch(/(미승인|철회) 도장에 걸렸습니다\d+점오늘 내 최고 230점오늘 37명 중 5위다시 하기/));
+    await waitFor(() => expect(screen.getByTestId('run-over').textContent).toMatch(/((미승인|철회) 도장에 걸렸습니다|승인 도장을 놓쳤습니다)\d+점오늘 내 최고 230점오늘 37명 중 5위다시 하기/));
     const sent = calls.filter(c => c.body); expect(sent).toHaveLength(1); expect(sent[0].u).toBe('https://w/shiba/run'); expect(JSON.parse(sent[0].body!).ms).toBeGreaterThan(1000);
     fireEvent.click(screen.getByText('다시 하기')); expect(screen.queryByTestId('run-over')).toBeNull();
   });
-  it('a tap below the road jumps too, but the close button does not', () => {
+  it('a tap anywhere on the page jumps, but the close button does not', () => {
     render(<ShibaRun onClose={() => {}} />); tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); tick(0.2);
     const board = screen.getByTestId('run-board'), air = () => { tick(0.15); return board.getAttribute('data-air'); };
     fireEvent.pointerDown(screen.getByRole('button', { name: '닫기' })); expect(air()).toBeNull();
-    fireEvent.pointerDown(screen.getByText('화면을 눌러 점프')); expect(air()).toBe('1');
+    fireEvent.pointerDown(screen.getByTestId('run-page')); expect(air()).toBe('1');
+  });
+  it('shows the same distance ahead on every screen: the Shiba runs that far from the right edge', () => {
+    expect(view(390)).toMatchObject({ left: 0 }); expect(view(390).k * 480).toBeCloseTo(390);
+    const pc = view(1280); expect((pc.left + 480) * pc.k).toBeCloseTo(1280); expect(pc.k * 62).toBeCloseTo(70.5, 0);   // 시바 크기는 걷던 때와 같다
   });
   it('closes with Escape', () => { const close = vi.fn(); render(<ShibaRun onClose={close} />); fireEvent.keyDown(window, { code: 'Escape' }); expect(close).toHaveBeenCalled(); });
   it('the worker has the address the page calls', () => { expect(readFileSync('worker/src/index.ts', 'utf-8')).toContain("path === '/shiba/run'"); });

@@ -1,22 +1,24 @@
-/* 시바 장애물 넘기: 화면 아래쪽, 시바가 걷던 자리 위에 뜨는 놀이판. 폰과 PC가 같은 비율(480:230)이라 보이는 거리도 같다 */
-.veil { position: fixed; inset: 0; z-index: 100; display: grid; justify-items: center; align-items: end; padding: 12px; background: rgba(25, 31, 40, .5); touch-action: none; -webkit-tap-highlight-color: transparent; }
-.box { width: min(760px, 100%, calc((100dvh - 130px) * 480 / 230));   /* 눕힌 폰에서도 화면 안에 */ background: #fff; border-radius: 14px; overflow: hidden; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.head { display: flex; align-items: center; gap: 14px; padding: 12px 12px 8px 20px; font-variant-numeric: tabular-nums; }
+/* 시바 장애물 넘기: 따로 창을 띄우지 않고 시바가 걷던 바닥 띠에서 그대로 한다. 유의사항은 흐리게 비친다 */
+.all { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.all[data-run] { cursor: pointer; }
+/* 놀이 중 화면 전체를 덮는 투명한 판: 어디를 눌러도 점프 */
+.page { position: fixed; inset: 0; z-index: 60; touch-action: none; }
+.stage { position: absolute; inset: 0; z-index: 61; background: rgba(249, 250, 251, .93); outline: none; touch-action: none; }
+.canvas { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: 210px; }
+.canvas[data-over] { opacity: .15; }
+/* 점수와 안내: 시바가 달리는 쪽(오른쪽 480칸)에만 */
+.view { position: absolute; right: 0; bottom: 0; width: min(546px, 100%); height: min(286px, 100%); display: flex; flex-direction: column; }
+.head { display: flex; align-items: center; gap: 14px; padding: 6px 12px 0 20px; font-variant-numeric: tabular-nums; }
 .head b { font-size: 24px; font-weight: 800; white-space: nowrap; }
 .head span { margin-left: auto; font-size: 14px; color: var(--g600); white-space: nowrap; }
 .close { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: var(--g600); cursor: pointer; }
 .head b + .close { margin-left: auto; }
 .close:hover { background: var(--g100); }
-.field { position: relative; aspect-ratio: 480 / 230; -webkit-tap-highlight-color: transparent; }
-.veil[data-run] { cursor: pointer; }
-.canvas { display: block; width: 100%; height: 100%; }
-.ready { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 0 16px 8%; text-align: center; font-size: 15px; color: var(--g700); word-break: keep-all; cursor: default; }
-.over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3px; background: rgba(255, 255, 255, .92); font-size: 15px; line-height: 1.35; color: var(--g700); white-space: nowrap; cursor: default; font-variant-numeric: tabular-nums; }
-.over b { font-size: 34px; line-height: 1.15; font-weight: 800; color: var(--g900); }
-.over button { margin-top: 8px; }
-.over button, .ready button { padding: 8px 20px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.hint { margin: 0; padding: 8px 16px 14px; text-align: center; font-size: 14px; color: var(--g500); }
+.panel { flex: 1; min-height: 0; display: grid; place-content: center; justify-items: center; gap: 3px; padding: 0 16px 56px; text-align: center; font-size: 15px; line-height: 1.4; color: var(--g700); word-break: keep-all; font-variant-numeric: tabular-nums; }
+.panel[data-testid="run-over"] { padding-bottom: 20px; }
+.panel b { font-size: 34px; line-height: 1.15; font-weight: 800; color: var(--g900); }
+.panel button { margin-top: 8px; padding: 8px 20px; border: 0; border-radius: 9px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 .phone { display: none; }
 @media (hover: none) { .pc { display: none; } .phone { display: inline; } }
-@media (max-width: 480px) { .over { gap: 1px; font-size: 14px; } .over b { font-size: 26px; } .over button { margin-top: 5px; padding: 6px 18px; } .ready { font-size: 14px; } }
-@media print { .veil { display: none; } }
+@media (max-width: 480px) { .view { height: 250px; } .panel { font-size: 14px; } .panel b { font-size: 28px; } }
+@media print { .all { display: none; } }

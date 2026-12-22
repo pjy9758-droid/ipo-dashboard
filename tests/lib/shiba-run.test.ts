@@ -8,7 +8,7 @@ const DT = 1 / 60;
 function play(seed: number, seconds: number, clever = true): Run {
   const r = newRun(seeded(seed));
   for (let t = 0; t < seconds && !r.hit; t += DT) {
-    const next = r.things.filter(x => x.kind !== '승인' && x.x + x.w > DOG.x + 10).sort((a, b) => a.x - b.x)[0];
+    const next = r.things.filter(x => x.x + x.w > DOG.x + 10).sort((a, b) => a.x - b.x)[0];
     // 장애물 한가운데를 지날 때 꼭대기에 있도록
     if (clever && next && (next.x + next.w / 2 - (DOG.x + DOG.w / 2)) / r.speed <= 0.35) jump(r);
     step(r, DT);
@@ -19,15 +19,25 @@ function play(seed: number, seconds: number, clever = true): Run {
 describe('시바 장애물 넘기 규칙', () => {
   it('standing still ends at the first stamp and says which one it was', () => {
     const r = play(1, 20, false);
-    expect(['미승인', '철회']).toContain(r.hit); expect(r.time).toBeGreaterThan(1.5); expect(r.time).toBeLessThan(5);
+    expect(['미승인', '철회', '승인']).toContain(r.hit); expect(r.time).toBeGreaterThan(1.5); expect(r.time).toBeLessThan(5);
     const was = score(r); step(r, 1); expect(score(r)).toBe(was);   // 끝난 뒤에는 움직이지 않는다
   });
   it('is always possible: well-timed jumps clear two minutes whatever comes', () => {
     for (let seed = 1; seed <= 40; seed++) expect(play(seed, 120).hit, `seed ${seed}`).toBeUndefined();
   });
-  it('gets faster up to a limit', () => {
-    const a = play(3, 1), b = play(3, 15), c = play(3, 119);
-    expect(b.speed).toBeGreaterThan(a.speed * 1.6); expect(c.speed).toBeGreaterThan(700); expect(c.speed).toBeLessThanOrEqual(780);
+  it('keeps getting faster, with no top speed', () => {
+    const at = [1, 20, 40, 60, 90].map(t => play(3, t).speed);
+    expect(at[1]).toBeGreaterThan(740); for (let i = 2; i < at.length; i++) expect(at[i]).toBeGreaterThan(at[i - 1] + 400);
+  });
+  it('승인 stamps also come alone, and missing one ends the run', () => {
+    let alone = 0, above = 0;
+    for (let seed = 1; seed <= 20; seed++) {
+      const r = newRun(seeded(seed)), seen = new Set<object>();
+      for (let i = 0; i < 60 * 30; i++) { r.hit = undefined; r.things = r.things.filter(t => t.x > DOG.x + 60); step(r, DT); for (const t of r.things) if (t.kind === '승인' && !seen.has(t)) { seen.add(t); if (r.things.some(o => o.kind !== '승인' && o.x < t.x + t.w && o.x + o.w > t.x)) above++; else alone++; } }
+    }
+    expect(alone).toBeGreaterThan(50); expect(above).toBeGreaterThan(50);
+    const r = newRun(() => 0.5); r.things = [{ kind: '승인', x: DOG.x + 60, y: 88, w: 44, h: 44 }]; r.next = 99;
+    for (let i = 0; i < 60 && !r.hit; i++) step(r, DT); expect(r.hit).toBe('승인');
   });
   it('gives 10 points a second and 10 for each 승인 stamp caught in the air', () => {
     const r = newRun(() => 0.5); r.things = [{ kind: '승인', x: DOG.x, y: 80, w: 44, h: 44 }]; r.next = 99;

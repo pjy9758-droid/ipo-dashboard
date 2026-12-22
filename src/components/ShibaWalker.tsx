@@ -44,7 +44,7 @@ export function ShibaWalker() {
     clearTimeout(timer.current); timer.current = setTimeout(() => setTip(null), t + 6000);
     sendJump(h).then(r => { if (r && me === turn.current) { setTip(x => x && { ...x, r }); setKing(saveCrown(JUMP_CROWN, r.rank)); } });
   };
-  return (
+  return (<>
     <div className={s.track} aria-hidden="true">
       <div className={s.walker} ref={walker} data-testid="shiba-walker" data-away={game ? '1' : undefined}>
         {tip && <div className={`${s.tip} ${tip.left ? s.tipLeft : ''}`}>
@@ -63,7 +63,7 @@ export function ShibaWalker() {
           </div>
         </div>
       </div>
-      {game && <ShibaRun from={game.from} crowns={[king, runner]} onRank={ranked} onClose={close} />}
     </div>
-  );
+    {game && <ShibaRun from={game.from} crowns={[king, runner]} onRank={ranked} onClose={close} />}
+  </>);
 }
