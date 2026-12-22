@@ -48,10 +48,10 @@ export function ShibaWalker() {
     <div className={s.track} aria-hidden="true">
       <div className={s.walker} ref={walker} data-testid="shiba-walker" data-away={game ? '1' : undefined}>
         {tip && <div className={`${s.tip} ${tip.left ? s.tipLeft : ''}`}>
+          <button type="button" aria-label="시바 장애물 넘기" title="시바 장애물 넘기" tabIndex={-1} onClick={() => { const b = walker.current!.getBoundingClientRect(); setTip(null); setGame({ from: b.left + b.width / 2 }); }}>🚧</button>
           <div data-testid="shiba-tip"><b>{tip.cm.toFixed(1)}cm</b>
           {tip.r && <span>오늘 내 최고 {tip.r.best.toFixed(1)}cm</span>}
           {tip.r && <span>오늘 {tip.r.total.toLocaleString('ko-KR')}명 중 {tip.r.rank.toLocaleString('ko-KR')}위</span>}</div>
-          <button type="button" tabIndex={-1} onClick={() => { const b = walker.current!.getBoundingClientRect(); setTip(null); setGame({ from: b.left + b.width / 2 }); }}>시바 장애물 넘기</button>
         </div>}
         <div className={s.hop} data-testid="shiba-hop" data-jump={jump ? '1' : undefined}
           style={jump ? { '--jump': `${jump.h}px`, '--jump-time': `${jump.t}ms` } as CSSProperties : undefined}

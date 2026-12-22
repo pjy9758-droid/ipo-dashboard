@@ -23,6 +23,7 @@ describe('시바 장애물 넘기 화면', () => {
     expect(screen.queryByRole('button', { name: '시바 장애물 넘기', hidden: true })).toBeNull();   // 아는 사람만: 눌러야 나온다
     fireEvent.click(container.querySelector('[data-testid="shiba-hop"]')!);
     const go = screen.getByRole('button', { name: '시바 장애물 넘기', hidden: true });
+    expect(go.textContent).toBe('🚧'); expect(go.parentElement!.firstElementChild).toBe(go);   // 말풍선 맨 위에 장애물 모양만
     expect(container.querySelector('[data-testid="shiba-tip"]')!.parentElement!.contains(go)).toBe(true);
     fireEvent.click(go);
     const box = screen.getByRole('dialog', { name: '시바 장애물 넘기' });

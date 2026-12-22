@@ -9,7 +9,7 @@
 /* 뛴 높이와 오늘 순위: 시바 옆 바닥 띠에 띄워 유의사항 글을 가리지 않는다 */
 .tip { position: absolute; left: calc(100% + 6px); bottom: 6px; padding: 6px 11px; border: 1px solid var(--g200); border-radius: 10px; background: #fff; white-space: nowrap; font-size: 12.5px; line-height: 1.35; color: var(--g600); font-variant-numeric: tabular-nums; }
 .tipLeft { left: auto; right: calc(100% + 6px); }
-.tip button { display: block; margin-top: 3px; padding: 3px 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; pointer-events: auto; }
+.tip button { display: block; margin: -4px 0 0 -8px; padding: 4px 8px; border: 0; background: none; font-size: 22px; line-height: 1.2; cursor: pointer; pointer-events: auto; }
 .tip b { display: block; font-size: 15px; color: var(--accent); }
 .tip span { display: block; }
 @keyframes jump { 0% { transform: none; animation-timing-function: cubic-bezier(.2, .6, .35, 1); } 50% { transform: translateY(calc(var(--jump, 30px) * -1)); animation-timing-function: cubic-bezier(.65, 0, .8, .4); } 100% { transform: none; } }
