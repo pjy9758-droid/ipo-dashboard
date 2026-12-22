@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { DOG, FIELD, jump, newRun, score, step, type Run, type Stamp } from '@/lib/shiba-run';
 import { runTop, sendRun, type Rank } from '@/lib/shiba-server';
+import { CROWN, crownInk } from '@/lib/shiba-crown';
 import s from './shibarun.module.css';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -12,7 +13,7 @@ const RED = '#c8283e', INK = '#4e5968';
 interface Walk { x: number; steps: number }
 const PACE = 330;   // 출발점까지 걷는 빠르기
 
-function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk) {
+function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, crowns: number[]) {
   const g = c.getContext('2d'); if (!g) return;
   const k = c.clientWidth / FIELD.w * (window.devicePixelRatio || 1), W = Math.round(FIELD.w * k), H = Math.round(FIELD.h * k);
   if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
@@ -31,16 +32,22 @@ function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk) {
   if (dog.complete && dog.naturalWidth) {
     const frame = r.y > 0 ? 2 : Math.floor((r.time || walk.steps) * 14) % 8;   // 공중에서는 발을 벌린 그림
     g.save(); g.imageSmoothingEnabled = false; g.translate(walk.x + DOG.w / 2, floor - r.y - DOG.h + 2); if (walk.x > DOG.x) g.scale(-1, 1);   // 오른쪽에서 올 때는 왼쪽을 본다
-    g.drawImage(dog, frame * 94, 0, 94, 94, -DOG.w / 2, 0, DOG.w, DOG.h); g.restore();
+    g.drawImage(dog, frame * 94, 0, 94, 94, -DOG.w / 2, 0, DOG.w, DOG.h);
+    const px = DOG.w * 0.234 / 11, lift = Math.sin((r.time || walk.steps) * 12) * 1.5;   // 바닥의 시바와 같은 크기와 자리
+    crowns.filter(Boolean).forEach((rank, i) => CROWN.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== '.') { g.fillStyle = crownInk(c, rank); g.fillRect(DOG.w * (0.442 - 0.5) + x * px, DOG.h * (-0.275 - 0.165 * i) + y * px + lift, px + 0.1, px + 0.1); }
+    })));
+    g.restore();
   }
 }
 
 /** 시바 장애물 넘기: 미승인·철회 도장은 뛰어넘고 승인 도장은 먹는다. 시바는 바닥 띠에서 있던 자리(from, 화면 px)에서 출발점까지 걸어와 기다리고, 시작하기를 누르면 달린다 */
-export function ShibaRun({ from, onClose }: { from?: number; onClose: () => void }) {
+export function ShibaRun({ from, crowns, onRank, onClose }: { from?: number; /** 높이뛰기, 장애물 넘기 순서로 왕관을 쓰는 순위 */ crowns?: number[]; onRank?: (rank: number) => void; onClose: () => void }) {
   const [phase, setPhase] = useState<'enter' | 'ready' | 'run' | 'over'>('enter');
   const [points, setPoints] = useState(0), [top, setTop] = useState(0);
   const [end, setEnd] = useState<{ hit: Stamp; r?: Rank } | null>(null);
-  const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), run = useRef<Run>(null), walk = useRef<Walk>(null), endedAt = useRef(0);
+  const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), board = useRef<HTMLDivElement>(null), run = useRef<Run>(null), walk = useRef<Walk>(null), endedAt = useRef(0), worn = useRef<number[]>([]);
+  useEffect(() => { worn.current = crowns ?? []; }, [crowns]);
 
   const start = useCallback(() => { run.current = newRun(); setPoints(0); setEnd(null); setPhase('run'); }, []);
   const tap = useCallback(() => { if (phase === 'run' && run.current) jump(run.current); }, [phase]);
@@ -80,16 +87,16 @@ export function ShibaRun({ from, onClose }: { from?: number; onClose: () => void
         if (r.hit) {
           done = true;   // 한 판의 점수는 한 번만 보낸다
           setEnd({ hit: r.hit }); setPhase('over'); endedAt.current = Date.now();
-          sendRun(p, Math.round(r.time * 1000)).then(x => { if (x && box.current && run.current === r) { setEnd(e => e && { ...e, r: x }); setTop(x.top ?? 0); } });
+          sendRun(p, Math.round(r.time * 1000)).then(x => { if (x && box.current && run.current === r) { setEnd(e => e && { ...e, r: x }); setTop(x.top ?? 0); onRank?.(x.rank); } });
         }
       }
       if (r.y > 0) board.current?.setAttribute('data-air', '1'); else board.current?.removeAttribute('data-air');
-      if (canvas.current) draw(canvas.current, r, dog, w);
+      if (canvas.current) draw(canvas.current, r, dog, w, worn.current);
       id = requestAnimationFrame(paint);
     };
     id = requestAnimationFrame(paint);
     return () => cancelAnimationFrame(id);
-  }, [phase, from]);
+  }, [phase, from, onRank]);
 
   return createPortal(
     // 놀이판 밖이나 길 아래를 눌러도 뛴다 (버튼은 빼고)

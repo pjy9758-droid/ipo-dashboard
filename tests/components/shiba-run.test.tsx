@@ -4,6 +4,7 @@ import { act, render, cleanup, fireEvent, screen, waitFor } from '@testing-libra
 import { readFileSync } from 'node:fs';
 import { resetChatEndpoint } from '@/lib/chat-endpoint';
 import { ShibaWalker } from '@/components/ShibaWalker';
+import { todayKst } from '@/lib/dates';
 import { ShibaRun } from '@/components/ShibaRun';
 
 let frames: FrameRequestCallback[] = [], clock = 0, calls: { u: string; body?: string }[] = [];
@@ -56,4 +57,30 @@ describe('시바 장애물 넘기 화면', () => {
   });
   it('closes with Escape', () => { const close = vi.fn(); render(<ShibaRun onClose={close} />); fireEvent.keyDown(window, { code: 'Escape' }); expect(close).toHaveBeenCalled(); });
   it('the worker has the address the page calls', () => { expect(readFileSync('worker/src/index.ts', 'utf-8')).toContain("path === '/shiba/run'"); });
+});
+
+describe('장애물 넘기 1~3위 왕관', () => {
+  const crowns = (c: HTMLElement) => ['shiba-crown', 'shiba-crown-run'].map(k => c.querySelector(`[data-testid="${k}"]`)!.getAttribute('data-on'));
+  const reply = (rank: number) => vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : o?.body ? { rank, total: 9, best: 230, top: 412 } : { top: 412, total: 8 })));
+  const playOnce = async (c: HTMLElement) => {
+    fireEvent.click(c.querySelector('[data-testid="shiba-hop"]')!); fireEvent.click(screen.getByRole('button', { name: '시바 장애물 넘기', hidden: true }));
+    tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); tick(8); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('위'));
+    fireEvent.click(screen.getByRole('button', { name: '닫기' }));
+  };
+  it('adds a second crown above the height-jump one, and keeps it on the next page', async () => {
+    localStorage.setItem('shiba-crown', `${todayKst()} 1`); reply(2);
+    const a = render(<ShibaWalker />).container; expect(crowns(a)).toEqual(['1', null]);
+    await playOnce(a); expect(crowns(a)[1]).toBe('2'); cleanup();
+    expect(crowns(render(<ShibaWalker />).container)[1]).toBe('2');
+  });
+  it('none from 4th place, and yesterday\'s is gone', async () => {
+    localStorage.setItem('shiba-crown-run', '2020-01-01 1'); reply(4);
+    const c = render(<ShibaWalker />).container; expect(crowns(c)[1]).toBeNull(); await playOnce(c); expect(crowns(c)[1]).toBeNull();
+  });
+  it('sits higher only when there is a crown below it', () => {
+    localStorage.setItem('shiba-crown-run', `${todayKst()} 3`);
+    const one = render(<ShibaWalker />).container; expect(one.querySelector('[data-testid="shiba-crown-run"]')!.getAttribute('data-up')).toBeNull(); cleanup();
+    localStorage.setItem('shiba-crown', `${todayKst()} 1`);
+    const two = render(<ShibaWalker />).container; expect(two.querySelector('[data-testid="shiba-crown-run"]')!.getAttribute('data-up')).toBe('1');
+  });
 });
