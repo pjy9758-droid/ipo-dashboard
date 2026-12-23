@@ -127754,7 +127754,8 @@
   "market": "KOSPI",
   "listingType": "general",
   "dates": {
-   "preReviewFiled": "2026-06-26"
+   "preReviewFiled": "2026-06-26",
+   "reviewResult": "2026-12-23"
   },
   "offer": {
    "underwriters": [
@@ -127767,12 +127768,13 @@
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000216"
   },
+  "reviewOutcome": "approved",
   "preReview": {
    "sponsors": [
     "대신증권(주)",
     "미래에셋증권 주식회사"
    ],
-   "result": "청구서 접수",
+   "result": "심사 승인",
    "type": "신규상장"
   },
   "financials": {
@@ -127982,7 +127984,9 @@
    },
    "retailCompetition": 1795.5660266666666
   },
-  "prices": {},
+  "prices": {
+   "firstDayClose": 14700
+  },
   "links": {
    "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260127000763",
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000221"

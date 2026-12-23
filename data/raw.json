@@ -22797,7 +22797,9 @@
    "name": "소노인터내셔널",
    "market": "KOSPI",
    "preReviewFiled": "2026-06-26",
-   "resultRaw": "청구서 접수",
+   "reviewResult": "2026-12-23",
+   "outcome": "approved",
+   "resultRaw": "심사 승인",
    "typeHint": "신규상장",
    "underwriters": [
     "대신증권(주)",
@@ -52951,6 +52953,7 @@
   {
    "name": "엠디에스코리아",
    "listing": "2026-12-23",
+   "firstDayClose": 14700,
    "stockCode": "0159M0"
   },
   {
