@@ -5,6 +5,11 @@ export interface Kv { get(key: string): Promise<string | null>; put(key: string,
 
 export interface Limits { perIp: number; perDay: number; monthCapUsd: number }
 export const DEFAULT_LIMITS: Limits = { perIp: 3, perDay: 30, monthCapUsd: 20 };
+/** 질문 하나를 받을 때 미리 잡아 두는 돈: 다섯 번 부르고 매번 길게 답했을 때를 넉넉히 본 값. 끝나면 풀고 실제 쓴 돈만 남긴다 */
+export const RESERVE_USD = 1;
+const HOLD_MS = 15 * 60_000;   // 답하다 끊겨 풀리지 않은 것은 15분 뒤 없는 것으로 본다
+type Hold = { id: string; until: number };
+const holdsOf = async (kv: Kv, now: Date) => (JSON.parse(await kv.get('holds') ?? '[]') as Hold[]).filter(h => h.until > now.getTime());
 
 /** 한국 시간 기준 날짜·달 */
 export function kstStamp(now: Date): { day: string; month: string } {
@@ -13,10 +18,12 @@ export function kstStamp(now: Date): { day: string; month: string } {
 }
 
 /** 질문 하나를 받아도 되는지 보고, 되면 횟수를 센다 */
-export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEFAULT_LIMITS, cid?: string): Promise<{ ok: true; left: number } | { ok: false; reason: string }> {
+export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEFAULT_LIMITS, cid?: string): Promise<{ ok: true; left: number; hold: string } | { ok: false; reason: string }> {
   const { day, month } = kstStamp(now);
   const spent = Number(await kv.get(`cost:${month}`) ?? 0) / 1e6;
-  if (spent >= lim.monthCapUsd) return { ok: false, reason: '이번 달 사용 한도에 닿아 다음 달 1일에 다시 열립니다.' };
+  if (spent + RESERVE_USD > lim.monthCapUsd) return { ok: false, reason: '이번 달 사용 한도에 닿아 다음 달 1일에 다시 열립니다.' };
+  const holds = await holdsOf(kv, now);
+  if (spent + (holds.length + 1) * RESERVE_USD > lim.monthCapUsd) return { ok: false, reason: '지금 답하는 질문이 많습니다. 잠시 뒤 다시 시도해 주세요.' };
   const total = Number(await kv.get(`day:${day}`) ?? 0);
   if (total >= lim.perDay) return { ok: false, reason: '오늘 전체 질문 수가 다 찼습니다. 내일 다시 이용해 주세요.' };
   // IP와 브라우저 기록을 둘 다 센다: IP만 바꾸거나 브라우저만 바꿔서는 다시 묻지 못한다
@@ -27,7 +34,9 @@ export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEF
   if (mine >= lim.perIp) return { ok: false, reason: `질문은 하루 ${lim.perIp}번까지입니다. 내일 다시 이용해 주세요.` };
   await kv.put(`day:${day}`, String(total + 1), { expirationTtl: 3 * 86400 });
   for (let i = 0; i < who.length; i++) await kv.put(`ip:${who[i]}`, String(counts[i] + 1), { expirationTtl: 2 * 86400 });
-  return { ok: true, left: lim.perIp - mine - 1 };
+  const hold = crypto.randomUUID();
+  await kv.put('holds', JSON.stringify([...holds, { id: hold, until: now.getTime() + HOLD_MS }]));
+  return { ok: true, left: lim.perIp - mine - 1, hold };
 }
 
 /** 쓴 비용을 이달 합계에 더한다 (백만분의 1달러 단위) */
@@ -114,11 +123,12 @@ export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: Refusal
   await kv.put(ck, String(Number(await kv.get(ck) ?? 0) + 1), { expirationTtl: 62 * 86400 });
 }
 
-/** API를 부른 질문 하나: 이달 질문 수 +1, 비용 더하기 */
-export async function recordQuestion(kv: Kv, now: Date, usd: number): Promise<void> {
+/** 끝난 질문 하나: 이달 질문 수 +1, 비용 더하기, 잡아 둔 돈 풀기 */
+export async function recordQuestion(kv: Kv, now: Date, usd: number, hold?: string): Promise<void> {
   const { month } = kstStamp(now);
   await kv.put(`q:${month}`, String(Number(await kv.get(`q:${month}`) ?? 0) + 1), { expirationTtl: 62 * 86400 });
   await addCost(kv, now, usd);
+  if (hold) await kv.put('holds', JSON.stringify((await holdsOf(kv, now)).filter(h => h.id !== hold)));
 }
 
 /** 관리자 페이지용 이달 통계 */
