@@ -1,13 +1,15 @@
 /** 기록을 합쳐 없어진 id에 묶인 자료(테마, 위험요소, 추정 실적 등)를 남은 id로 옮긴다 */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 
 const empty = (v: unknown) => v == null || (typeof v === 'object' && v !== null && 'none' in v);
 
 export const ID_FILES = ['ai-briefs', 'ai-peers', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes']
   .map(f => `data/${f}.json`);
+/** 회사마다 파일 하나(<id>.json)로 둔 자료 */
+export const ID_DIRS = ['data/risk-text'];
 
 /** 옮긴 항목 수를 돌려준다. 남은 id에 이미 제대로 된 값이 있으면 그것을 두고, 빈 값('none')이면 옮겨 온 값으로 바꾼다 */
-export function moveIds(moves: Record<string, string>, files: string[] = ID_FILES): number {
+export function moveIds(moves: Record<string, string>, files: string[] = ID_FILES, dirs: string[] = ID_DIRS): number {
   let n = 0;
   if (!Object.keys(moves).length) return 0;
   for (const f of files) {
@@ -25,6 +27,13 @@ export function moveIds(moves: Record<string, string>, files: string[] = ID_FILE
       delete map[from]; changed = true; n++;
     }
     if (changed) writeFileSync(f, JSON.stringify(d, null, indent || undefined) + (text.endsWith('\n') ? '\n' : ''));
+  }
+  for (const dir of dirs) for (const [from, to] of Object.entries(moves)) {
+    const a = `${dir}/${from}.json`, b = `${dir}/${to}.json`;
+    if (!existsSync(a)) continue;
+    if (!existsSync(b) || empty(JSON.parse(readFileSync(b, 'utf-8')))) renameSync(a, b);
+    else rmSync(a);
+    n++;
   }
   return n;
 }
