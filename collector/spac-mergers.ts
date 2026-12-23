@@ -6,7 +6,7 @@ import type { IpoRecord } from '../src/lib/types';
 import { addDays, todayKst } from '../src/lib/dates';
 import { fetchText } from './http';
 import { fetchDartCorpCodes } from './sources/dart';
-import { listingDay, parseKindMerger, parseMergers, type MgRs } from './sources/spac-mergers';
+import { listingDay, parseDecision, parseKindMerger, parseMergers, READ_BY_HAND, type MgRs } from './sources/spac-mergers';
 import { parseStockRows } from './sources/krx';
 import { expectedYear, parseAccounts } from './sources/now-fin';
 import type { NowFin } from '../src/lib/now-multiples';
@@ -39,6 +39,15 @@ for (const [corp, days] of filed) {
     const f = [first && `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`, old?.filed].filter((x): x is string => !!x).sort()[0];
     list.set(k, { ...m, ...(old?.info ? { info: old.info } : {}), ...(old?.fin ? { fin: old.fin } : {}), ...(listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
   }
+}
+// 증권신고서 주요정보가 비어 있는 곳: 회사합병 결정에서 읽는다 [결정을 낸 회사, 지금 상장사, 합병 전 회사의 주식 수(신고서 20240902000436)]
+const DECIDED: [string, string, number?][] = [['01166109', '01166109'], ['01620713', '01286476', 10623655]];
+for (const m of READ_BY_HAND) if (!list.has(`${m.corpCode} ${m.co}`)) list.set(`${m.corpCode} ${m.co}`, m);
+for (const [filer, corp, shares] of DECIDED) {
+  if ([...list.values()].some(m => m.corpCode === corp)) continue;
+  const x = ((await api('cmpMgDecsn', `corp_code=${filer}&bgn_de=20150701&end_de=${d8(today)}`)).list ?? []).sort((a: Record<string, string>, b: Record<string, string>) => b.rcept_no.localeCompare(a.rcept_no))[0], m = x && parseDecision(corp, x);
+  const first = (await api('list', `corp_code=${corp}&bgn_de=20150701&end_de=${d8(today)}&pblntf_detail_ty=C004&page_count=100`)).list?.filter((y: Record<string, string>) => /증권신고서/.test(y.report_nm)).map((y: Record<string, string>) => y.rcept_dt).sort()[0] as string | undefined;
+  if (m) list.set(`${corp} ${m.co}`, { ...m, ...(shares && m.coPrice ? { value: shares * m.coPrice } : {}), ...(first ? { filed: `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}` } : {}) });
 }
 // 최근 거래일 종가와 상장주식수
 let rows = new Map<string, { close: number; shares: number }>(), day = today;

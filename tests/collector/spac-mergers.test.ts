@@ -38,3 +38,24 @@ describe('parseKindMerger: KIND 스팩합병 상세', () => {
     expect(parseMergers('1', g)[0].spac).toBe('엔에이치기업인수목적5호');
   });
 });
+
+import { parseDecision } from '../../collector/sources/spac-mergers';
+describe('parseDecision: 증권신고서 주요정보가 없는 곳은 회사합병 결정에서', () => {
+  const D = JSON.parse(readFileSync('tests/fixtures/dart/spac-merger-decisions.json', 'utf-8'));
+  it('SPAC survives', () => {
+    expect(parseDecision('01166109', D['예선테크'][0])).toEqual({ co: '예선테크', spac: '케이비제10호기업인수목적', keep: 'spac', corpCode: '01166109', rcept: '20190626000392', coPrice: 8100, spacPrice: 2000, ratio: 4.05,
+      newShares: 26000440, board: '2019-04-03', meeting: '2019-07-25', merged: '2019-09-03', listing: '2019-09-11', auditor: '한미회계법인' });
+  });
+  it('the company survives, though the SPAC filed it', () => {
+    expect(parseDecision('01286476', D['알에프시스템즈'][0])).toMatchObject({ co: '알에프시스템즈', spac: '교보12호기업인수목적', keep: 'co', corpCode: '01286476', coPrice: 6107, spacPrice: 2000, ratio: 0.327493, merged: '2024-10-29' });
+  });
+  it('a merger without a SPAC is left out', () => { expect(parseDecision('1', { ...D['예선테크'][0], mg_mth: '갑㈜가 을㈜를 흡수합병' })).toBeUndefined(); });
+});
+
+import { READ_BY_HAND } from '../../collector/sources/spac-mergers';
+describe('원문에서 옮긴 유니맥스정보시스템', () => {
+  it('price, ratio, new shares and value agree with each other', () => {
+    const m = READ_BY_HAND[0]; expect(m.co).toBe('유니맥스정보시스템');
+    expect(m.coPrice! / m.spacPrice!).toBeCloseTo(m.ratio!, 6); expect(Math.floor((m.value! / m.coPrice!) * m.ratio!)).toBe(m.newShares);
+  });
+});
