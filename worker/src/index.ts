@@ -1,13 +1,15 @@
 /** 신고서 Q&A: 사이트의 공개 데이터(chat-data.json)에서 Claude가 찾아 답한다. 키는 Worker 비밀값에만 있다 */
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
-import { addReport, listReports, markReportsRead, unreadReports, takeQuota, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, recordRefusal, recordQuestion, monthStats, verifyTurnstile, REFUSAL_TEXT, DEFAULT_LIMITS, type Kv, type SearchArgs } from './logic';
+import { addReport, listReports, markReportsRead, unreadReports, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, verifyTurnstile, REFUSAL_TEXT, type Kv, type SearchArgs } from './logic';
+import { meterOf, type MeterNs } from './meter';
 
+export { ChatMeter } from './meter';
 export { VisitCounter } from './visits';
 export { ShibaJumps } from './shiba';   // Durable Object 클래스는 진입 파일에서 내보내야 한다
 
 interface ShibaNs { idFromName(n: string): unknown; get(id: unknown): { fetch(r: Request): Promise<Response> } }
-interface Env { SHIBA?: ShibaNs; VISITS?: ShibaNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
+interface Env { SHIBA?: ShibaNs; VISITS?: ShibaNs; METER?: MeterNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ROUNDS = 5;
@@ -49,13 +51,14 @@ function cors(env: Env, origin: string | null): Record<string, string> {
 const json = (body: unknown, status: number, h: Record<string, string>) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...h } });
 
 export default {
-  async fetch(req: Request, env: Env): Promise<Response> {
+  async fetch(req: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const h = cors(env, req.headers.get('origin'));
     if (req.method === 'OPTIONS') return new Response(null, { headers: h });
     // 관리자 페이지 배포 때만 쓰는 이달 통계 (비밀 키가 맞을 때만)
     if (req.method === 'GET' && new URL(req.url).pathname === '/stats') {
       if (!env.STATS_KEY || req.headers.get('x-stats-key') !== env.STATS_KEY) return json({ error: 'forbidden' }, 403, {});
-      return json(await monthStats(env.CHAT_KV, new Date()), 200, {});
+      if (!env.METER) return json({ error: 'off' }, 503, {});
+      return json(await meterOf(env.METER, new Date()).stats(), 200, {});
     }
     // 오류 제보: 누구나 보내고(주소당 하루 5건), 안 읽은 수만 공개, 내용은 관리자 키로만
     const path = new URL(req.url).pathname;
@@ -107,53 +110,58 @@ export default {
     const cid = /^[a-z0-9-]{8,64}$/i.test(body.cid ?? '') ? body.cid : undefined;   // 브라우저 기록 (localStorage의 무작위 값)
     const question = (body.question ?? '').trim().slice(0, 500);
     if (question.length < 2) return json({ error: '질문을 입력해 주세요.' }, 400, h);
-    const now = new Date();
+    if (!env.METER) return json({ error: '아직 준비 중입니다.' }, 503, h);   // 한도를 셀 수 없으면 묻지 않는다
+    const meter = meterOf(env.METER, new Date());
     const ip = req.headers.get('cf-connecting-ip') ?? 'unknown';
     // 봇 확인 (Turnstile 비밀값이 있을 때만)
     if (env.TURNSTILE_SECRET && !(await verifyTurnstile(fetch, env.TURNSTILE_SECRET, body.token ?? '', ip))) return json({ error: '봇 확인을 다시 해 주세요.' }, 403, h);
     // 개발·사이트 변경·지시 우회, 투자 권유 요청은 횟수도 쓰지 않고 바로 거절한다 (거절이 쌓이면 그날은 차단)
-    if (isDevRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'dev', question, cid); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
-    if (isAdviceRequest(question)) { await recordRefusal(env.CHAT_KV, ip, now, 'advice', question, cid); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
+    if (isDevRequest(question)) { await meter.refuse(ip, 'dev', question, cid); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
+    if (isAdviceRequest(question)) { await meter.refuse(ip, 'advice', question, cid); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
 
-    const quota = await takeQuota(env.CHAT_KV, ip, now, DEFAULT_LIMITS, cid);
+    const quota = await meter.take(ip, cid);
     if (!quota.ok) return json({ error: quota.reason }, 429, h);
 
-    const data = await loadData(env);
-    const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-    const messages: Anthropic.MessageParam[] = [{ role: 'user', content: question }];
-    const used = new Set<string>();
-    let cost = 0;
-    try {
-      for (let round = 0; round < MAX_ROUNDS; round++) {
-        const res = await client.beta.messages.create({
-          model: MODEL, max_tokens: 4000, system: SYSTEM, tools: TOOLS, messages,
-          output_config: { effort: 'low' }, cache_control: { type: 'ephemeral' },
-          betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-        } as never) as unknown as Anthropic.Message;
-        cost += costUsd(res.usage);
-        if (res.stop_reason === 'refusal') return json({ error: '이 질문에는 답할 수 없습니다.' }, 200, h);
-        if (res.stop_reason !== 'tool_use') {
-          const answer = sanitizeAnswer(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('\n').trim());
-          if (isRefusalAnswer(answer)) { await recordRefusal(env.CHAT_KV, ip, now, 'offtopic', question, cid); return json({ error: answer, left: quota.left }, 200, h); }
-          return json({ answer, sources: [...used].map(id => ({ id, name: data.find(c => c.id === id)?.n ?? id })), left: quota.left }, 200, h);
+    const answer = async (): Promise<Response> => {
+      const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+      const messages: Anthropic.MessageParam[] = [{ role: 'user', content: question }];
+      const used = new Set<string>();
+      try {
+        const data = await loadData(env);
+        for (let round = 0; round < MAX_ROUNDS; round++) {
+          const res = await client.beta.messages.create({
+            model: MODEL, max_tokens: 4000, system: SYSTEM, tools: TOOLS, messages,
+            output_config: { effort: 'low' }, cache_control: { type: 'ephemeral' },
+            betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
+          } as never) as unknown as Anthropic.Message;
+          await meter.cost(costUsd(res.usage));   // 부를 때마다 적는다: 중간에 끊겨도 쓴 돈은 남는다
+          if (res.stop_reason === 'refusal') return json({ error: '이 질문에는 답할 수 없습니다.' }, 200, h);
+          if (res.stop_reason !== 'tool_use') {
+            const answer = sanitizeAnswer(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('\n').trim());
+            if (isRefusalAnswer(answer)) { await meter.refuse(ip, 'offtopic', question, cid); return json({ error: answer, left: quota.left }, 200, h); }
+            return json({ answer, sources: [...used].map(id => ({ id, name: data.find(c => c.id === id)?.n ?? id })), left: quota.left }, 200, h);
+          }
+          messages.push({ role: 'assistant', content: res.content });
+          const results: Anthropic.ToolResultBlockParam[] = [];
+          for (const b of res.content) {
+            if (b.type !== 'tool_use') continue;
+            let out: unknown;
+            if (b.name === 'search_deals') out = searchDeals(data, b.input as SearchArgs);
+            else if (b.name === 'get_company') { out = companyDetail(data, String((b.input as { name_or_id?: string }).name_or_id ?? '')); if (out && 'id' in (out as object)) used.add((out as ChatCompany).id); }
+            else out = { error: '없는 도구' };
+            results.push({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify(out) });
+          }
+          messages.push({ role: 'user', content: results });
         }
-        messages.push({ role: 'assistant', content: res.content });
-        const results: Anthropic.ToolResultBlockParam[] = [];
-        for (const b of res.content) {
-          if (b.type !== 'tool_use') continue;
-          let out: unknown;
-          if (b.name === 'search_deals') out = searchDeals(data, b.input as SearchArgs);
-          else if (b.name === 'get_company') { out = companyDetail(data, String((b.input as { name_or_id?: string }).name_or_id ?? '')); if (out && 'id' in (out as object)) used.add((out as ChatCompany).id); }
-          else out = { error: '없는 도구' };
-          results.push({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify(out) });
-        }
-        messages.push({ role: 'user', content: results });
+        return json({ error: '답을 만들지 못했습니다. 질문을 더 좁혀 주세요.' }, 200, h);
+      } catch (e) {
+        return json({ error: e instanceof Anthropic.APIError && e.status === 429 ? '잠시 뒤 다시 시도해 주세요.' : '답을 만드는 중 문제가 생겼습니다.' }, 502, h);
+      } finally {
+        await meter.done(quota.hold).catch(e => console.error(`meter: ${(e as Error).message}`));
       }
-      return json({ error: '답을 만들지 못했습니다. 질문을 더 좁혀 주세요.' }, 200, h);
-    } catch (e) {
-      return json({ error: e instanceof Anthropic.APIError && e.status === 429 ? '잠시 뒤 다시 시도해 주세요.' : '답을 만드는 중 문제가 생겼습니다.' }, 502, h);
-    } finally {
-      await recordQuestion(env.CHAT_KV, now, cost);
-    }
+    };
+    const work = answer();
+    ctx.waitUntil(work);   // 답을 기다리지 않고 나가도 비용을 끝까지 적는다
+    return work;
   },
 };

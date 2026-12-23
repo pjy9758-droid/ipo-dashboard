@@ -30,3 +30,12 @@ class_name = "VisitCounter"
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["VisitCounter"]
+
+# AI 질문 계수기 (하루 질문 수, 이달 비용, 거절)
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "ChatMeter"
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["ChatMeter"]

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { takeQuota, addCost, searchDeals, companyDetail, kstStamp, DEFAULT_LIMITS, type Kv } from '../../worker/src/logic';
+import { takeQuota, addCost, searchDeals, companyDetail, kstStamp, DEFAULT_LIMITS, RESERVE_USD, type Kv } from '../../worker/src/logic';
 import type { ChatCompany } from '@/lib/chat-data';
 
 function memKv(): Kv & { m: Map<string, string> } {
@@ -12,8 +12,8 @@ describe('quota', () => {
   it('counts per visitor per day and stops at the limit', async () => {
     const kv = memKv();
     const lim = { perIp: 2, perDay: 10, monthCapUsd: 20 };
-    expect(await takeQuota(kv, '1.1.1.1', now, lim)).toEqual({ ok: true, left: 1 });
-    expect(await takeQuota(kv, '1.1.1.1', now, lim)).toEqual({ ok: true, left: 0 });
+    expect(await takeQuota(kv, '1.1.1.1', now, lim)).toMatchObject({ ok: true, left: 1 });
+    expect(await takeQuota(kv, '1.1.1.1', now, lim)).toMatchObject({ ok: true, left: 0 });
     const third = await takeQuota(kv, '1.1.1.1', now, lim);
     expect(third.ok).toBe(false);
     expect((await takeQuota(kv, '2.2.2.2', now, lim)).ok).toBe(true);   // 다른 사람은 됨
@@ -25,12 +25,20 @@ describe('quota', () => {
   });
   it('stops for the month once the cost cap is spent', async () => {
     const kv = memKv();
-    await addCost(kv, now, 19.95);
-    expect((await takeQuota(kv, 'a', now)).ok).toBe(true);
-    await addCost(kv, now, 0.1);
+    await addCost(kv, now, 20 - RESERVE_USD);   // 질문 하나 값은 남아 있다
+    const a = await takeQuota(kv, 'a', now);
+    expect(a.ok).toBe(true);
+    await recordQuestion(kv, now, 0.05, a.ok ? a.hold : undefined);   // 이제 하나 값이 안 된다
     const r = await takeQuota(kv, 'b', now);
     expect(r).toMatchObject({ ok: false });
-    expect(kv.m.get('cost:2026-12')).toBe('20050000');
+    expect(kv.m.get('cost:2026-12')).toBe(String((20 - RESERVE_USD + 0.05) * 1e6));
+  });
+  it('a hold left behind by a cut-off question stops counting after 15 minutes', async () => {
+    const kv = memKv(), later = new Date(now.getTime() + 16 * 60_000);
+    await addCost(kv, now, 20 - RESERVE_USD);
+    expect((await takeQuota(kv, 'a', now)).ok).toBe(true);
+    expect((await takeQuota(kv, 'b', now)).ok).toBe(false);
+    expect((await takeQuota(kv, 'b', later)).ok).toBe(true);
   });
   it('uses Korean dates', () => {
     expect(kstStamp(new Date('2026-12-31T16:00:00Z'))).toEqual({ day: '2027-01-01', month: '2027-01' });
