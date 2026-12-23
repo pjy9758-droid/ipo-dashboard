@@ -68,6 +68,11 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run tracks
+      - name: Major events in company history from prospectuses (회사 연혁)
+        timeout-minutes: 15
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run history
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
         timeout-minutes: 15
         continue-on-error: true
