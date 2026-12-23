@@ -5,17 +5,18 @@ export const DISCLOSURE_KINDS = ['정기공시', '주요사항보고', '발행�
 export type DisclosureKind = typeof DISCLOSURE_KINDS[number];
 
 /**
- * 보고서명·제출인·비고로 공시 종류를 정한다. DART 목록에는 종류가 따로 오지 않아 이름으로 나눈다.
- * 거래소공시는 제출인이 거래소(시장본부)인 것, 공정위공시는 비고에 '공'이 있는 것.
+ * 보고서명·제출인·비고로 공시 종류를 정한다. DART 목록에는 종류가 따로 오지 않는다.
+ * 비고는 DART 공시검색 API의 표시: 유·코·넥·채는 한국거래소 소관, 공은 공정거래위원회 소관.
+ * 이름만으로 종류가 정해지는 정기·주요사항·지분 공시를 먼저 가린다 (거래소가 주주로서 낸 지분 공시도 있다).
  */
 export function classifyDisclosure(d: { title: string; filer?: string; rm?: string }): DisclosureKind {
-  const t = d.title.replace(/^\[[^\]]*\]/, '').replace(/\s/g, '');
+  const t = d.title.replace(/^(\[[^\]]*\])+/, '').replace(/\s/g, '');
   if (d.rm?.includes('공')) return '공정위공시';
-  if (d.filer && /거래소|시장본부/.test(d.filer)) return '거래소공시';
   if (/^(사업|반기|분기)보고서/.test(t)) return '정기공시';
   if (t.startsWith('주요사항보고서')) return '주요사항보고';
-  if (/증권신고서|투자설명서|증권발행실적보고서|일괄신고|소액공모|철회신고서/.test(t)) return '발행공시';
   if (/대량보유|소유상황보고서|공개매수|의결권대리행사/.test(t)) return '지분공시';
+  if (/[유코넥채]/.test(d.rm ?? '') || /거래소|시장본부/.test(d.filer ?? '')) return '거래소공시';
+  if (/증권신고서|투자설명서|증권발행실적보고서|일괄신고|소액공모|철회신고서/.test(t)) return '발행공시';
   if (/감사보고서|감사인/.test(t)) return '외부감사관련';
   return '기타공시';
 }

@@ -15,6 +15,16 @@ describe('classifyDisclosure', () => {
     expect(classifyDisclosure({ title: '대규모기업집단현황공시', rm: '공' })).toBe('공정위공시');
     expect(classifyDisclosure({ title: '주주명부폐쇄기간또는기준일설정' })).toBe('기타공시');
   });
+  it('a filing DART marks as the exchange’s own (비고 유·코·넥·채) is 거래소공시, whatever its name', () => {
+    for (const [title, rm] of [['단일판매ㆍ공급계약체결', '코'], ['주주명부폐쇄기간또는기준일설정', '유'], ['감사보고서제출', '코정'], ['증권발행결과(자율공시)', '넥']]) expect(classifyDisclosure({ title, filer: '다비오', rm })).toBe('거래소공시');
+    expect(classifyDisclosure({ title: '주주총회소집공고', filer: '다비오' })).toBe('기타공시');
+    expect(classifyDisclosure({ title: '감사보고서 (2025.12)', rm: '연' })).toBe('외부감사관련');
+  });
+  it('report names that belong to one kind win over the mark and over the exchange as a shareholder', () => {
+    expect(classifyDisclosure({ title: '주요사항보고서(유상증자결정)', rm: '코' })).toBe('주요사항보고');
+    expect(classifyDisclosure({ title: '[첨부정정][기재정정]주요사항보고서(전환사채권발행결정)' })).toBe('주요사항보고');
+    expect(classifyDisclosure({ title: '주식등의대량보유상황보고서(일반)', filer: '한국거래소' })).toBe('지분공시');
+  });
   it('kinds follow DART order', () => {
     expect(DISCLOSURE_KINDS).toEqual(['정기공시', '주요사항보고', '발행공시', '지분공시', '기타공시', '외부감사관련', '거래소공시', '공정위공시']);
   });

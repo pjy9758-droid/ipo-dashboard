@@ -12,6 +12,7 @@ import { longReturn, type LongPrices } from '@/lib/yearly';
 import { currentStage } from '@/lib/stage';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName } from '@/lib/format';
 import { SiteNav } from './SiteNav';
+import { classifyDisclosure } from '@/lib/disclosures';
 import s from './company.module.css';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
 import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
@@ -239,9 +240,10 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         {disclosures.length > 0 && (
           <section className={s.full} data-testid="disclosures">
             <h2>DART 공시 <small className={s.unit}>최근 1년, 최신 30건</small></h2>
-            <ul className={s.news}>
+            <ul className={`${s.news} ${s.filings}`}>
               {disclosures.map(d => (
                 <li key={d.rceptNo}>
+                  <span>{classifyDisclosure(d)}</span>
                   <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`} target="_blank" rel="noopener noreferrer">{d.title}</a>
                   <span>{d.date.slice(5).replace('-', '.')}</span>
                 </li>

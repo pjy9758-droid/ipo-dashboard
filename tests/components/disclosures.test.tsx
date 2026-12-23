@@ -73,3 +73,10 @@ describe('공시 검색 범위 안내', () => {
     expect(screen.getByText(/상장사 2곳은 검색하면 과거 공시\(IPO 회사 10년, 그 밖 5년\)/)).toBeTruthy();
   });
 });
+
+describe('공시 구분은 앞에', () => {
+  it('each row reads date, kind, company, title', () => {
+    render(<DisclosureSearch rows={[{ recordId: 'a', company: '갑', rceptNo: '20261201000001', date: '2026-12-01', title: '분기보고서 (2026.09)' }]} asOf="2026-12-23" companies={1} />);
+    expect([...screen.getByTestId('disclosure-row').children].map(x => x.textContent)).toEqual(['2026.12.01', '정기공시', '갑', '분기보고서 (2026.09)']);
+  });
+});

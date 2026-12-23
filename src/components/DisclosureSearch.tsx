@@ -80,9 +80,9 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
           {list.slice(0, limit).map(d => (
             <li key={d.rceptNo} data-testid="disclosure-row">
               <time dateTime={d.date}>{d.date.replaceAll('-', '.')}</time>
+              <span className={s.kind}>{classifyDisclosure(d)}</span>
               <Link href={`/company/${d.recordId}/`} className={s.co}>{d.company}</Link>
               <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`} target="_blank" rel="noopener noreferrer" className={s.title}>{d.title}</a>
-              <span className={s.kind}>{classifyDisclosure(d)}</span>
             </li>
           ))}
         </ul>

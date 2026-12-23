@@ -154,3 +154,7 @@
 .history button { margin-top: 12px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--g700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 @media (max-width: 1199px) { .history ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .history ol { grid-template-columns: 1fr; } .history { margin-top: 32px; } }
+/* DART 공시: 구분, 제목, 날짜. 휴대폰은 구분과 날짜가 한 줄, 제목이 그 아래 */
+.filings li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+.filings li span:first-child { font-size: 14px; color: var(--g600); }
+@media (max-width: 960px) { .filings li { grid-template-columns: 1fr auto; gap: 4px 10px; } .filings a { grid-column: 1 / -1; grid-row: 2; overflow-wrap: anywhere; } }

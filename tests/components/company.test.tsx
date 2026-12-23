@@ -301,3 +301,11 @@ describe('회사 연혁: 주요 사건', () => {
     expect(screen.queryByTestId('history')).toBeNull();
   });
 });
+
+describe('DART 공시 구분', () => {
+  it('puts the kind before each title', () => {
+    render(<CompanyDetail record={rec({})} today="2026-12-15" disclosures={[{ rceptNo: '20261127000001', date: '2026-11-27', title: '임원ㆍ주요주주특정증권등소유상황보고서' }, { rceptNo: '20261215000001', date: '2026-12-15', title: '주주명부폐쇄기간또는기준일설정', rm: '코' }]} />);
+    expect([...screen.getByTestId('disclosures').querySelectorAll('li')].map(li => [...li.children].map(x => x.textContent))).toEqual([
+      ['지분공시', '임원ㆍ주요주주특정증권등소유상황보고서', '11.27'], ['거래소공시', '주주명부폐쇄기간또는기준일설정', '12.15']]);
+  });
+});
