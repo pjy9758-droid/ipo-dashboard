@@ -5,12 +5,12 @@ import type { Merger } from '../src/lib/spac-merger';
 import { addDays, todayKst } from '../src/lib/dates';
 import { fetchText } from './http';
 import { fetchDartCorpCodes } from './sources/dart';
-import { listingDay, parseMergers, type MgRs } from './sources/spac-mergers';
+import { firstDayWith, listingDay, parseMergers, type MgRs } from './sources/spac-mergers';
 import { parseStockRows } from './sources/krx';
 
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 스팩합병 건너뜀'); process.exit(0); }
-const V = 1, file = 'data/spac-mergers.json', today = todayKst(), d8 = (d: string) => d.replace(/-/g, '');
+const V = 2, file = 'data/spac-mergers.json', today = todayKst(), d8 = (d: string) => d.replace(/-/g, '');
 const prev: { v: number; until: string; list: Merger[] } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: 0, until: '', list: [] };
 const fresh = prev.v !== V;
 const api = async (p: string, q: string) => JSON.parse(await fetchText(`https://opendart.fss.or.kr/api/${p}.json?crtfc_key=${KEY}&${q}`, { minIntervalMs: 120 }));
@@ -34,7 +34,7 @@ for (const [corp, days] of filed) {
     const k = `${corp} ${m.co}`, old = list.get(k), first = days.filter(d => d <= m.rcept.slice(0, 8) && d >= d8(addDays(`${m.rcept.slice(0, 4)}-${m.rcept.slice(4, 6)}-${m.rcept.slice(6, 8)}`, -300))).sort()[0];
     const listing = m.keep === 'spac' ? listingDay(m.co, (await api('cmpMgDecsn', `corp_code=${corp}&bgn_de=20150701&end_de=${d8(today)}`)).list ?? []) : undefined;
     const f = [first && `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`, old?.filed].filter((x): x is string => !!x).sort()[0];
-    list.set(k, { ...m, ...(listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
+    list.set(k, { ...m, ...(old?.real ? { listing: old.listing, real: true } : listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
   }
 }
 // 최근 거래일 종가와 상장주식수
@@ -45,6 +45,25 @@ if (process.env.KRX_API_KEY) for (let i = 0; i < 10 && !rows.size; i++) {
     try { rows = new Map([...rows, ...parseStockRows(JSON.parse(await fetchText(`https://data-dbg.krx.co.kr/svc/apis/sto/${ep}?basDd=${d8(day)}`, { minIntervalMs: 200, init: { headers: { AUTH_KEY: process.env.KRX_API_KEY } } })))]); } catch (e) { console.log(`KRX ${day}: ${String(e).slice(0, 80)}`); }
   }
 }
+// 합병 신주가 실제로 상장된 날: 상장주식수가 신주만큼 늘어난 첫 거래일. 한 번 찾으면 다시 묻지 않는다
+const memo = new Map<string, ReturnType<typeof parseStockRows> | undefined>();
+const table = async (d: string) => {
+  if (d > today) return undefined;
+  if (!memo.has(d)) memo.set(d, await (async () => { for (let i = 0; i < 2; i++) try { return parseStockRows(JSON.parse(await fetchText(`https://data-dbg.krx.co.kr/svc/apis/sto/ksq_bydd_trd?basDd=${d8(d)}`, { minIntervalMs: 200, init: { headers: { AUTH_KEY: process.env.KRX_API_KEY! } } }))); } catch { /* 다시 */ } return undefined; })());
+  return memo.get(d);
+};
+const moved: string[] = [];
+if (process.env.KRX_API_KEY) for (const [k, m] of list) {
+  const code = stock.get(m.corpCode);
+  if (!code || !m.merged || !m.newShares || m.real || m.merged > today) continue;
+  const to = addDays(m.merged, 90) < today ? addDays(m.merged, 90) : today;
+  const d = m.keep === 'co' ? await firstDayWith(code, addDays(m.merged, -30), to, 1, table)
+    : await firstDayWith(code, addDays(m.merged, -10), to, m.newShares, table);
+  if (!d) continue;
+  if (m.listing && m.listing !== d) moved.push(`${m.co} ${m.listing}→${d}`);
+  list.set(k, { ...m, listing: d, real: true });
+}
+console.log(`실제 상장일 ${[...list.values()].filter(m => m.real).length}건 확인, 예정일과 다름 ${moved.length}: ${moved.join(', ')}`);
 const out = [...list.values()].map(m => {
   const code = stock.get(m.corpCode), p = code ? rows.get(code) : undefined;
   return { ...m, ...(code ? { stockCode: code } : {}), ...(p ? { close: p.close, closeDate: day, shares: p.shares } : {}) };

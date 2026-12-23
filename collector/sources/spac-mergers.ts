@@ -1,8 +1,9 @@
 import type { Merger } from '../../src/lib/spac-merger';
+import { addDays, daysBetween } from '../../src/lib/dates';
 
 type Row = Record<string, string>;
 export type MgRs = { status: string; group?: { title: string; list: Row[] }[] };
-const clean = (s = '') => s.replace(/㈜|\(주\)|주식회사|\((?:[A-Za-z][^)]*)\)/g, '').replace(/\s+/g, '').trim();
+const clean = (s = '') => s.replace(/㈜|\(주\)|주식회사|\((?:[A-Za-z][^)]*)\)|주\d\)|농업회사법인/g, '').replace(/\s+/g, '').trim();
 const isSpac = (s: string) => /기업인수목적|스팩/.test(s.replace(/\s/g, ''));
 const num = (s = '') => { const n = Number(s.replace(/[,\s원주]/g, '')); return Number.isFinite(n) && n > 0 ? n : undefined; };
 const day = (s = '') => { const m = s.match(/(\d{4})\s*[년.-]\s*(\d{1,2})\s*[월.-]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : undefined; };
@@ -25,7 +26,7 @@ export function parseMergers(corpCode: string, j: MgRs): Merger[] {
     const lost = other ?? (own && rate ? Math.round(own * rate) : undefined);
     const coPrice = keep === 'spac' ? lost : own, spacPrice = keep === 'spac' ? own : lost;
     const coShares = sides.filter(x => x.cmpnm === co.cmpnm).reduce((a, x) => a + (num(x.isstk_cnt) ?? 0), 0), newShares = issues.reduce((a, x) => a + (num(x.cnt) ?? 0), 0);
-    const set: Merger = { co: clean(co.cmpnm), spac: clean(spac.cmpnm), keep, corpCode, rcept: m.rcept_no, coPrice, spacPrice, ratio: rate,
+    const set: Merger = { co: clean(co.cmpnm), spac: clean(spac.cmpnm), keep, corpCode, rcept: m.rcept_no, coPrice, spacPrice, ratio: rate ?? (own && lost ? Math.round(lost / own * 1e4) / 1e4 : undefined),
       value: coPrice && coShares ? coPrice * coShares : undefined, newShares: newShares || undefined,
       board: day(m.bddd), meeting: day(m.ap_gmtsck), merged: day(m.mgdt_etc), auditor: m.exevl_int && m.exevl_int !== '-' ? m.exevl_int.replace(/\s+/g, ' ').trim() : undefined };
     out.push(Object.fromEntries(Object.entries(set).filter(([, v]) => v !== undefined)) as unknown as Merger);
@@ -36,4 +37,22 @@ export function parseMergers(corpCode: string, j: MgRs): Merger[] {
 /** 회사합병 결정(cmpMgDecsn)에서 그 회사와의 합병 신주 상장(예정)일. 정정본이 최신 */
 export function listingDay(co: string, decisions: Row[]): string | undefined {
   return decisions.filter(x => clean(x.mgptncmp_cmpnm) === co).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)).map(x => day(x.mgsc_nstklstprd)).find(Boolean);
+}
+
+/** KRX 일별 표에서 상장주식수가 atLeast 이상이 된 첫 거래일 (from 에는 아직 아니어야 한다). 날짜를 반씩 좁혀 몇 번만 부른다 */
+export async function firstDayWith(code: string, from: string, to: string, atLeast: number, table: (d: string) => Promise<Map<string, { shares: number }> | undefined>): Promise<string | undefined> {
+  // 휴장일이면 그 앞 거래일의 표를 본다
+  const has = async (d: string): Promise<{ d: string; yes: boolean } | undefined> => {
+    for (let i = 0; i < 12; i++) { const x = addDays(d, -i), t = await table(x); if (t?.size) return { d: x, yes: (t.get(code)?.shares ?? 0) >= atLeast }; }
+    return undefined;
+  };
+  const a = await has(from), b = await has(to);
+  if (!a || !b || a.yes || !b.yes) return undefined;
+  let lo = a.d, hi = b.d;
+  while (daysBetween(lo, hi) > 1) {
+    const mid = addDays(lo, Math.floor(daysBetween(lo, hi) / 2)), m = await has(mid);
+    if (!m) return undefined;
+    if (m.yes) hi = m.d; else lo = mid;   // mid 까지는 아직 아니다
+  }
+  return hi;
 }

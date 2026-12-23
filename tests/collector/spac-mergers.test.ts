@@ -24,3 +24,17 @@ describe('parseMergers: 스팩합병 증권신고서', () => {
     expect(listingDay('휴럼', F['휴럼'].dec)).toBe('2021-07-27'); expect(listingDay('다른회사', F['휴럼'].dec)).toBeUndefined();
   });
 });
+
+import { firstDayWith } from '../../collector/sources/spac-mergers';
+describe('firstDayWith: 신주가 실제로 상장된 날', () => {
+  const shares = (d: string) => (['2021-07-24', '2021-07-25'].includes(d) ? undefined : new Map([['353190', { close: 1, shares: d >= '2021-07-27' ? 31642536 : 4310000 }]]));   // 주말은 빈 표
+  it('finds the first trading day on which the share count includes the new shares, in few calls', async () => {
+    let n = 0; const t = async (d: string) => { n++; return shares(d); };
+    expect(await firstDayWith('353190', '2021-07-13', '2021-09-13', 20000000, t)).toBe('2021-07-27'); expect(n).toBeLessThan(14);
+  });
+  it('a company that first appears on the board counts from its first day; none if it never happens or had already happened', async () => {
+    expect(await firstDayWith('999', '2021-07-13', '2021-09-13', 1, async d => new Map(d >= '2021-08-02' ? [['999', { close: 1, shares: 5 }]] : [['1', { close: 1, shares: 5 }]]))).toBe('2021-08-02');
+    expect(await firstDayWith('353190', '2021-07-13', '2021-09-13', 99999999, async d => shares(d))).toBeUndefined();
+    expect(await firstDayWith('353190', '2021-07-28', '2021-09-13', 20000000, async d => shares(d))).toBeUndefined();
+  });
+});
