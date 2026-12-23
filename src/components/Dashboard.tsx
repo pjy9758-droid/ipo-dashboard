@@ -22,7 +22,7 @@ import { onePerTopic } from '@/lib/policy-filter';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, holderName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
 import { toKstDate, daysBetween, addDays } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
@@ -360,6 +360,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
   const fl = tab === 'filed' && !pk;   // 신고서 제출: 경쟁률·신청가격·확정가는 아직 있을 수 없어 공모 예정과 두 일정을 보인다
   const pl = rv || fl;
+  const hd = vt === 'review' || vt === 'result';   // 심사 단계: 트랙을 아직 알 수 없어 트랙 칸에 최대주주
   const df = tab === 'demand_forecast' && !pk;   // 수요예측: 일반경쟁률은 청약 뒤에, 신청가격은 끝난 뒤에나 나오니 희망공모가와 두 일정을 보인다
   const sb = tab === 'subscription' && !pk;
   const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계
@@ -384,9 +385,9 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
       {note && <span className={s.yearNote}>{note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
-      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}<span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>{hd ? '최대주주' : '트랙'}</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
-      <ul className={`${s.list} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list">
+      <ul className={`${s.list} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
@@ -397,12 +398,14 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
           const fin = latestFinancials(r);
           const when = st === 'listing_scheduled' && r.dates.listing ? ` ${fmtMD(r.dates.listing)}, D-${daysBetween(today, r.dates.listing)}` : st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}`
             : (st === 'approved' || st === 'rejected' || st === 'withdrawn') && r.dates.reviewResult ? ` ${fmtMD(r.dates.reviewResult)}` : '';
+          const holder = r.profile?.largestHolder, holderPct = r.profile?.largestHolderPct;
           return (
             <li key={r.id} data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b title={r.name}>{r.name}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span></div>
-                <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>
+                <div className={s.nm}><b title={r.name}>{r.name}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}</div>
+                {hd ? <div className={`${s.col} ${s.trackCol} ${s.holder}`} data-testid="holder"><b>{holder ? holderName(holder) : <small className={s.trackWait}>미확인</small>}</b><span>{holderPct != null ? `${holderPct}%` : ' '}</span></div>
+                  : <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {pl ? <>

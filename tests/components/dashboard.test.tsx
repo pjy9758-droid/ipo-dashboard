@@ -131,19 +131,19 @@ describe('Dashboard', () => {
     expect(within(list).getByText('올해상장')).toBeTruthy();
     expect(within(list).queryByText('작년상장')).toBeNull();
   });
-  it('review tabs show 업종 and 공모 예정, without 최대주주 or 공모가', () => {
+  it('review tabs show 최대주주, 업종 and 공모 예정, without 공모가', () => {
     const r = rec({ id: 'pv', name: '심사사', dates: { preReviewFiled: '2026-12-01' },
       financials: { industry: '소프트웨어 개발 및 공급업', revenue: 27015 },
       profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000 } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     const head = screen.getByTestId('list-head').textContent!;
-    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).not.toContain('최대주주'); expect(head).not.toContain('공모가');
+    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).toContain('최대주주'); expect(head).not.toContain('공모가');
     expect(head).not.toContain('기관경쟁률');
     const row = listRow('심사사');
     expect(row.querySelector('[data-testid="industry"]')!.textContent).toContain('소프트웨어 개발 및 공급업');
     expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('공모주수 880만주공모금액 미정상장예정의 25.0%');
-    expect(row.querySelector('[data-testid="holder"]')).toBeNull();
+    expect(row.querySelector('[data-testid="holder"]')!.textContent).toBe('전화성42%');
   });
   it('the results tab is called 심사 결과', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
@@ -176,7 +176,7 @@ describe('Dashboard', () => {
     expect(within(list).getByTestId('review-days').textContent).toContain('103일');   // 8.1 청구 → 11.12 승인
     expect(screen.getByText('승인, 효력 만료')).toBeTruthy();
   });
-  it('home list has a 트랙 column in every tab', () => {
+  it('home list has a 트랙 column from the filing on, 최대주주 before it', () => {
     const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
       rec({ id: 't2', name: '스팩사', listingType: 'spac', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } }),
       rec({ id: 't3', name: '모름사', dates: { preReviewFiled: '2026-12-01' } })];
@@ -185,7 +185,7 @@ describe('Dashboard', () => {
     expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
     expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
-    expect(listRow('모름사').querySelector('[data-testid="track"]')!.textContent).toBe('미확인');   // 아직 신고서가 없음
+    expect(listRow('모름사').querySelector('[data-testid="track"]')).toBeNull(); expect(listRow('모름사').querySelector('[data-testid="holder"]')!.textContent!.trim()).toBe('미확인');
   });
   it('other tabs keep 공모가', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);

@@ -187,3 +187,6 @@ export function josa(name: string, pair: '을/를' | '은/는' | '이/가' | '�
   if (!(c >= 0xac00 && c <= 0xd7a3)) return `${name}${withB}(${without})`;
   return name + ((c - 0xac00) % 28 ? withB : without);
 }
+
+/** 최대주주 이름: 주식회사·(주)·유한회사 표시는 뺀다 */
+export const holderName = (n: string) => n.replace(/\(주\)|㈜|\(유\)|주식회사|유한회사/g, '').replace(/\s+/g, ' ').trim();
