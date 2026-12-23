@@ -1,14 +1,7 @@
-import io, json, os, re, urllib.request, zipfile
-import xml.etree.ElementTree as ET
-K = os.environ['DART_API_KEY']; U = 'https://opendart.fss.or.kr/api/'
-get = lambda p, q: urllib.request.urlopen(f'{U}{p}?crtfc_key={K}&{q}', timeout=60).read()
-api = lambda p, q: json.loads(get(p + '.json', q))
-x = ET.fromstring(zipfile.ZipFile(io.BytesIO(get('corpCode.xml', ''))).read('CORPCODE.xml'))
-out = {}
-for c in x.iter('list'):
-    code, name, st = (c.findtext(t).strip() for t in ('corp_code', 'corp_name', 'stock_code'))
-    if re.search('유니맥스|휴센텍|유진에이씨피씨|RF시스템즈|알에프시스템즈', name) or st in ('474610', '215090', '250930') or code == '01620713':
-        q = f'corp_code={code}&bgn_de=20150701&end_de=20261223'
-        docs = [[d['rcept_dt'], d['report_nm'].strip(), d['rcept_no'], d['flr_nm']] for t in 'BC' for d in (api('list', q + f'&pblntf_ty={t}&page_count=100').get('list') or [])]
-        out[f'{name} {code} {st}'] = {'docs': docs, 'mg': api('mgRs', q), 'dec': api('cmpMgDecsn', q)}
-os.makedirs('out', exist_ok=True); json.dump(out, open('out/last3.json', 'w'), ensure_ascii=False, indent=1)
+import html, io, os, re, urllib.request, zipfile
+K = os.environ['DART_API_KEY']; os.makedirs('out', exist_ok=True)
+for name, no in (('unimax', '20171227000184'), ('unimax-result', '20180309000103'), ('rf', '20240902000436'), ('rf-result', '20241127000445')):
+    b = urllib.request.urlopen(f'https://opendart.fss.or.kr/api/document.xml?crtfc_key={K}&rcept_no={no}', timeout=90).read()
+    z = zipfile.ZipFile(io.BytesIO(b)); t = '\n'.join(z.read(n).decode('utf-8', 'replace') for n in z.namelist())
+    t = html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'</(TR|P|TITLE)>', '\n', t))); t = re.sub(r'[ \t]+', ' ', re.sub(r'\s*\n\s*', '\n', t))
+    open(f'out/{name}.txt', 'w').write(t[:400000])
