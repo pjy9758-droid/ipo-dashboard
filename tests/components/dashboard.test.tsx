@@ -1019,6 +1019,11 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
   });
+  it('phones show it too, as a third line of the summary, for approvals only', () => {
+    const key = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('m-key');
+    expect([...key.children].map(x => x.textContent)).toEqual(['승인 12.17', '청구 26.5.21', '만료 27.6.17, D-176']); cleanup();
+    expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('m-key').children).toHaveLength(2);
+  });
   it('shows the amount wherever the price is known: a filed band, or the 2,000 won of a SPAC; never a guess', () => {
     const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
     const profile = { listingShares: 11_010_000, offerShares: 10_000_000 };

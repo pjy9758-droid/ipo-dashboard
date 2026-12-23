@@ -455,3 +455,5 @@
 /* 이번 주 일정의 오늘: PC는 요일 옆, 휴대폰은 날짜 밑 */
 .weekTop .todayMark { margin-left: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
 @media (max-width: 960px) { .weekTop .todayMark { display: block; margin: 2px 0 0; line-height: 1.3; } }
+/* 태블릿: 이름 칸의 남는 폭을 만료일과 주식수에 준다 */
+@media (min-width: 641px) and (max-width: 960px) { .listhead.rvList, .rvList .row { grid-template-columns: 24px minmax(0, 1fr) 112px 124px 88px; } }

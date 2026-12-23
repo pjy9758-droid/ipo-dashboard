@@ -438,3 +438,10 @@ describe('청약 배정 계산기: 잘리거나 쪼개지지 않게', () => {
     expect(css).toMatch(/@media \(min-width: 641px\) and \(max-width: 1200px\) \{ \.form label:first-child \{ grid-column: 1 \/ -1; \} \}/);
   });
 });
+
+describe('태블릿 너비의 심사 표', () => {
+  it('gives the date column room for the approval expiry, so it is neither cut off nor split', () => {
+    const m = readFileSync('src/components/dashboard.module.css', 'utf-8').match(/@media \(min-width: 641px\) and \(max-width: 960px\) \{ \.listhead\.rvList, \.rvList \.row \{ grid-template-columns: 24px minmax\(0, 1fr\) \d+px (\d+)px/);
+    expect(Number(m![1])).toBeGreaterThanOrEqual(120);
+  });
+});
