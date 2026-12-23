@@ -23,6 +23,14 @@ const SAME: Record<string, string> = { 레이크머터리얼즈: '레이크머�
 const iso = (rcept: string) => `${rcept.slice(0, 4)}-${rcept.slice(4, 6)}-${rcept.slice(6, 8)}`;
 
 /** 스팩합병 회사에 합병 신고서 내용을 붙인다. 그 심사 청구 뒤 1년 반 안에 낸 신고서만 그 합병의 것으로 본다 */
+/** 상장사 정보에 남은 스팩의 업종과 빈 홈페이지는 버리고, 회사 가치가 비면 스팩 존속일 때 신주 × 스팩 합병가액(합병가액 × 회사 주식 수와 같은 값)으로 채운다 */
+function tidy(m: Merger): Merger {
+  const info = m.info && { ...m.info }, value = m.value ?? (m.keep === 'spac' && m.newShares && m.spacPrice ? m.newShares * m.spacPrice : undefined);
+  if (info?.products && /^기업\s*인수|SPAC|스팩/.test(info.products)) delete info.products;
+  if (info?.homepage && !info.homepage.includes('.')) delete info.homepage;
+  return { ...m, ...(info ? { info } : {}), ...(value ? { value } : {}) };
+}
+
 export function applyMergers(records: IpoRecord[], mergers: Merger[], today: string, kind: Record<string, KindMerger> = {}): IpoRecord[] {
   const by = new Map<string, Merger[]>();
   for (const m of mergers) by.set(key(m.co), [...(by.get(key(m.co)) ?? []), m]);
@@ -34,7 +42,7 @@ export function applyMergers(records: IpoRecord[], mergers: Merger[], today: str
     const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept))[0];
     if (!m) return r;
     const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? r.dates.listing ?? ok;
-    return { ...r, merger: m, corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
+    return { ...r, merger: tidy(m), corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
       dates: { ...r.dates, ...(listing ? { listing } : {}), registrationFiled: r.dates.registrationFiled ?? m.filed },
       ...(m.close && r.prices.latest == null && listing && listing <= today ? { prices: { ...r.prices, latest: m.close, latestDate: m.closeDate } } : {}) };
   });
