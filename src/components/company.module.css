@@ -11,6 +11,7 @@
 .pRed { background: #fdeef0; color: var(--up); }
 
 .timeline { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 40px; border-top: 1px solid var(--g200); border-bottom: 1px solid var(--g200); }
+.timeline[data-n="7"] { grid-template-columns: repeat(7, auto); justify-content: space-between; }
 .timeline > div { padding: 22px 12px 20px 0; position: relative; }
 .timeline > div::before { content: ''; display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--g200); margin-bottom: 12px; }
 .timeline > div.done::before { background: var(--g500); }
@@ -36,7 +37,7 @@
 .note { width: 100%; font-size: 12.5px; color: var(--g400); margin-top: 8px; }
 @media (max-width: 860px) {
   .wrap { padding: 32px 20px 80px; } .nav { padding: 0 20px; }
-  .timeline { grid-template-columns: repeat(3, 1fr); }
+  .timeline, .timeline[data-n="7"] { grid-template-columns: repeat(3, 1fr); }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 
@@ -64,7 +65,7 @@
 /* 날짜·금액은 한 줄로 */
 .timeline b { white-space: nowrap; letter-spacing: -.02em; }
 .dl dd b, .dl dd span { white-space: nowrap; }
-@media (max-width: 960px) { .timeline { grid-template-columns: repeat(2, 1fr); } .timeline b { font-size: 14px; } }
+@media (max-width: 960px) { .timeline, .timeline[data-n="7"] { grid-template-columns: repeat(2, 1fr); } .timeline b { font-size: 14px; } }
 .postponedNote { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; background: #fff4e5; color: #6b3a00; font-size: 14px; }
 .postponedNote b { color: #b85c00; margin-right: 8px; }
 
@@ -98,7 +99,7 @@
 
 /* 휴대폰: 일정은 세로 목록 (점, 단계, 날짜를 한 줄에) */
 @media (max-width: 640px) {
-  .timeline { grid-template-columns: 1fr; margin-top: 28px; }
+  .timeline, .timeline[data-n="7"] { grid-template-columns: 1fr; margin-top: 28px; }
   .timeline > div { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; column-gap: 8px; padding: 11px 0; border-top: 1px solid var(--g100); }
   .timeline > div:first-child { border-top: 0; }
   .timeline > div::before { margin: 0; }

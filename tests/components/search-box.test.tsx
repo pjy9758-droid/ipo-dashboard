@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { SearchBox } from '@/components/SearchBox';
 
@@ -46,11 +47,25 @@ describe('SearchBox', () => {
   });
 });
 
-describe('phone placeholder fits', () => {
-  it('uses a short placeholder on narrow screens so it is not cut off', async () => {
-    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('960'), media: q, addEventListener() {}, removeEventListener() {} }));
-    render(<SearchBox />);
-    await waitFor(() => expect(screen.getByRole('combobox', { name: '회사·주관사 검색' }).getAttribute('placeholder')).toBe('검색'));
-    vi.unstubAllGlobals();
+describe('휴대폰 돋보기', () => {
+  it('opens the search over the whole first row with the cursor in it, and closes again', () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => index })));
+    const { container } = render(<SearchBox />); const wrap = container.firstElementChild!;
+    expect(wrap.getAttribute('data-wide')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '검색 열기' }));
+    const box = screen.getByRole('combobox', { name: '회사·주관사 검색' });
+    expect(wrap.getAttribute('data-wide')).toBe('1'); expect(document.activeElement).toBe(box);
+    fireEvent.change(box, { target: { value: '엘리' } }); fireEvent.click(screen.getByRole('button', { name: '검색 닫기' }));
+    expect(wrap.getAttribute('data-wide')).toBeNull(); expect((box as HTMLInputElement).value).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: '검색 열기' })); fireEvent.keyDown(box, { key: 'Escape' }); expect(wrap.getAttribute('data-wide')).toBeNull();
+  });
+  it('has one X only, keeps the bar height, and shows each result on two lines', () => {
+    const css = readFileSync('src/components/searchbox.module.css', 'utf8');
+    expect(css).toMatch(/::-webkit-search-cancel-button \{ display: none; \}/); expect(css).toMatch(/\.list a > span \{ display: flex;/); expect(css).not.toMatch(/\.list span \{ display: block/);
+    expect(readFileSync('src/components/sitenav.module.css', 'utf8')).toMatch(/\.searchDesk \{ order: 2;[^}]*min-height: 38px/);
+  });
+  it('the magnifier and the close button are for phones only', () => {
+    const css = readFileSync('src/components/searchbox.module.css', 'utf8');
+    expect(css).toMatch(/^\.icon \{ display: none; \}/m); expect(css).toMatch(/@media \(max-width: 960px\) \{[^@]*\.wrap:not\(\[data-wide\]\) \.input \{ display: none; \}/);
   });
 });

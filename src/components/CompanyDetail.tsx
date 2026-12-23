@@ -81,6 +81,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const isMerger = r.listingType === 'spac_merger', m = r.merger;
+  const pay = r.dates.payment;
   const all: { label: string; when: string; done: boolean; stage: Stage }[] = [
     { stage: 'pre_review', label: '예비심사 청구', when: dot(r.dates.preReviewFiled), done: !!r.dates.preReviewFiled },
     { stage: 'approved', label: r.reviewOutcome === 'rejected' ? '심사 미승인' : r.reviewOutcome === 'withdrawn' ? '철회' : '심사 결과',
@@ -92,7 +93,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
     { stage: 'demand_forecast' as Stage, label: '수요예측', when: range(r.dates.demandForecastStart, r.dates.demandForecastEnd),
       done: !!r.dates.demandForecastEnd && r.dates.demandForecastEnd < today },
     { stage: 'subscription' as Stage, label: '청약', when: range(r.dates.subscriptionStart, r.dates.subscriptionEnd),
-      done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today }]),
+      done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
+    // 배정 공고·납입·환불은 거의 같은 날이라 그날 하는 일만 한 칸에 적는다. 날짜를 모르면 칸을 두지 않는다
+    ...(pay ? [{ stage: 'listing_scheduled' as Stage, label: [r.dates.allotmentNotice === pay && '배정', '납입', r.dates.refund === pay && '환불'].filter(Boolean).join('·'), when: dot(pay), done: pay <= today }] : [])]),
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
   const steps = isMerger ? all.filter(x => x.when !== DASH) : all;   // 스팩합병은 아는 날짜만
@@ -118,7 +121,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </header>
 
         {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}
-        <section className={s.timeline} data-testid="timeline">
+        <section className={s.timeline} data-testid="timeline" data-n={steps.length}>
           {steps.map(x => (
             <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && ORDER.indexOf(x.stage) === ORDER.indexOf(st === 'listing_scheduled' ? 'listed' : st) ? s.cur : ''}`}>
               <span>{x.label}</span><b>{x.when}</b>

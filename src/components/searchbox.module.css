@@ -7,7 +7,19 @@
 .list li a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; }
 .list li.on a { background: var(--g100); }
 .list b { display: block; font-size: 15px; color: var(--g900); font-weight: 600; white-space: normal; word-break: keep-all; }
-.list span { display: block; margin-top: 2px; font-size: 12.5px; color: var(--g500); white-space: normal; }
+.list a > span { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; font-size: 12.5px; color: var(--g500); white-space: normal; }
 .empty { padding: 10px; font-size: 14px; color: var(--g500); }
-@media (max-width: 960px) { .wrap { width: auto; flex: 1; margin-left: 12px; } }
+.icon { display: none; }
+/* 휴대폰: 돋보기만 두고, 누르면 로고 줄 전체를 덮어 펼친다 */
+@media (max-width: 960px) {
+  .wrap { width: auto; margin: 0; position: static; }
+  .icon { place-items: center; width: 40px; height: 38px; padding: 0; border: 0; background: none; color: var(--g800, #333d4b); cursor: pointer; }
+  .wrap:not([data-wide]) .input { display: none; }
+  .wrap:not([data-wide]) .glass { display: grid; }
+  .wrap[data-wide] { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; align-items: center; gap: 4px; padding: 9px 10px 7px 20px; background: #fff; }
+  .wrap[data-wide] .input { flex: 1; min-width: 0; font-size: 16px; }   /* 16px: 아이폰이 화면을 키우지 않게 */
+  .wrap[data-wide] .close { display: grid; }
+  .input::-webkit-search-cancel-button { display: none; }
+  .list { left: 20px; right: 20px; width: auto; top: 100%; }
+}
 @media (min-width: 961px) and (max-width: 1199px) { .wrap { flex-shrink: 1; min-width: 0; } }

@@ -309,3 +309,13 @@ describe('DART 공시 구분', () => {
       ['지분공시', '임원ㆍ주요주주특정증권등소유상황보고서', '11.27'], ['거래소공시', '주주명부폐쇄기간또는기준일설정', '12.15']]);
   });
 });
+
+describe('일정의 배정·납입', () => {
+  const at = (d: object, today = '2026-12-23') => { render(<CompanyDetail record={rec({ id: 'pay', name: '납입사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-05-19', reviewResult: '2026-08-20', registrationFiled: '2026-08-21', demandForecastStart: '2026-09-23', demandForecastEnd: '2026-10-01', subscriptionStart: '2026-10-07', subscriptionEnd: '2026-10-08', listing: '2026-10-20', ...d } })} today={today} />); return [...screen.getByTestId('timeline').children].map(x => x.textContent); };
+  it('sits between 청약 and 상장, naming what happens that day', () => {
+    expect(at({ payment: '2026-10-13', refund: '2026-10-13', allotmentNotice: '2026-10-13' }).slice(-3)).toEqual(['청약2026.10.07 – 10.08', '배정·납입·환불2026.10.13', '상장2026.10.20']); cleanup();
+    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-13' }).at(-2)).toBe('배정·납입2026.10.13'); cleanup();
+    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-12' }).at(-2)).toBe('납입2026.10.13');
+  });
+  it('is left out when the date is not known', () => { const t = at({}); expect(t).toHaveLength(6); expect(t.join('')).not.toContain('납입'); });
+});

@@ -131,9 +131,9 @@ describe('AI mark inside the name', () => {
 });
 
 describe('phone search stays on the first row', () => {
-  it('the phone search box has a zero base width so it shrinks instead of wrapping', () => {
+  it('the phone search is only a magnifier wide, so it never wraps', () => {
     const css = readFileSync('src/components/sitenav.module.css', 'utf8');
-    expect(css).toMatch(/\.searchDesk \{ order: 2; min-width: 0; flex: 1 1 0;/);
+    expect(css).toMatch(/\.searchDesk \{ order: 2; min-width: 0; flex: 0 0 auto;/);
   });
 });
 
