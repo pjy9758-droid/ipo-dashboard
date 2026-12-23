@@ -12,12 +12,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Probe track box, KIND detail and SPAC mergers
+      - name: Probe missing SPAC mergers
+        timeout-minutes: 8
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: |
-          mkdir -p out
-          python3 repo/.github/probe-kind.py
-          python3 repo/.github/probe-box.py & python3 repo/.github/probe-mg.py & wait
+        run: mkdir -p out && python3 repo/.github/probe-miss.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
