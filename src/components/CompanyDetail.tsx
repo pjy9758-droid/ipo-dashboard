@@ -39,7 +39,7 @@ function PriceRow({ id, label, price, offer }: { id: string; label: string; pric
 /** 스팩합병 회사의 개요(DART 기업개황)와 최근 사업보고서 실적. 아는 값만 */
 function MergerCompany({ r }: { r: IpoRecord }) {
   const i = r.merger?.info, f = r.merger?.fin, p = r.profile;
-  const info: [string, string | undefined][] = [['업종', r.financials?.industry ?? i?.industry], ['대표이사', i?.ceo ?? p?.ceo], ['주요 제품', i?.products ?? p?.mainProducts], ['종목코드', r.stockCode], ['소재지', i?.address ?? p?.address], ['홈페이지', i?.homepage ?? p?.homepage], ['전화', i?.phone ?? p?.phone]];
+  const info: [string, string | undefined][] = [['업종', r.financials?.industry ?? i?.industry], ['대표이사', i?.ceo ?? p?.ceo], ['주요 제품', i?.products ?? p?.mainProducts], ['최대주주', p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''} (심사 청구 때)` : undefined], ['종목코드', r.stockCode], ['소재지', i?.address ?? p?.address], ['홈페이지', i?.homepage ?? p?.homepage], ['전화', i?.phone ?? p?.phone]];
   const fin: [string, number | undefined][] = [['매출액', f?.revenue], ['영업이익', f?.operatingIncome], ['순이익', f?.netIncome]];
   const known = info.filter(([, v]) => v), nums = fin.filter(([, v]) => v != null);
   return (

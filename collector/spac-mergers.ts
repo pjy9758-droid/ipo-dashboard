@@ -1,11 +1,12 @@
 /** 스팩합병 회사의 합병 증권신고서(상대 스팩, 합병가액, 비율, 일정)와 최근 종가를 data/spac-mergers.json 에 쌓는다. DART·KRX 무료 API, AI 없음.
  *  처음에는 2015년 7월부터 훑고, 그 뒤에는 마지막으로 본 날의 넉 달 전부터 다시 본다 (정정 신고서와 일정 변경 반영) */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import type { Merger } from '../src/lib/spac-merger';
+import type { KindMerger, Merger } from '../src/lib/spac-merger';
+import type { IpoRecord } from '../src/lib/types';
 import { addDays, todayKst } from '../src/lib/dates';
 import { fetchText } from './http';
 import { fetchDartCorpCodes } from './sources/dart';
-import { firstDayWith, listingDay, parseMergers, type MgRs } from './sources/spac-mergers';
+import { firstDayWith, listingDay, parseKindMerger, parseMergers, type MgRs } from './sources/spac-mergers';
 import { parseStockRows } from './sources/krx';
 import { expectedYear, parseAccounts } from './sources/now-fin';
 import type { NowFin } from '../src/lib/now-multiples';
@@ -13,7 +14,7 @@ import type { NowFin } from '../src/lib/now-multiples';
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 스팩합병 건너뜀'); process.exit(0); }
 const V = 2, file = 'data/spac-mergers.json', today = todayKst(), d8 = (d: string) => d.replace(/-/g, '');
-const prev: { v: number; until: string; list: Merger[] } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: 0, until: '', list: [] };
+const prev: { v: number; until: string; list: Merger[]; kind?: Record<string, KindMerger> } = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: 0, until: '', list: [] };
 const fresh = prev.v !== V;
 const api = async (p: string, q: string) => JSON.parse(await fetchText(`https://opendart.fss.or.kr/api/${p}.json?crtfc_key=${KEY}&${q}`, { minIntervalMs: 120 }));
 const from = fresh ? '2015-07-01' : addDays(prev.until, -120);
@@ -87,5 +88,16 @@ const out = [...list.values()].map(m => {
   const code = stock.get(m.corpCode), p = code ? rows.get(code) : undefined;
   return { ...m, ...(code ? { stockCode: code } : {}), ...(p ? { close: p.close, closeDate: day, shares: p.shares } : {}) };
 }).sort((a, b) => a.rcept.localeCompare(b.rcept) || a.co.localeCompare(b.co));
-writeFileSync(file, JSON.stringify({ v: V, until: today, list: out }, null, 1) + '\n');
+// KIND 예비심사 상세: 합병 신주 상장일과 회사 개요. 한 번 읽으면 끝, 승인 뒤 아직 상장 전인 곳만 다시 본다
+const kind: Record<string, KindMerger> = { ...prev.kind };
+const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+let bad = 0;
+for (const r of JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[]) {
+  const u = r.links.kind;
+  if (r.listingType !== 'spac_merger' || !u || bad > 5) continue;
+  if (kind[u] && (kind[u].listing || r.reviewOutcome === 'withdrawn' || r.reviewOutcome === 'rejected' || (r.dates.reviewResult && r.dates.reviewResult < addDays(today, -400)))) continue;
+  try { kind[u] = parseKindMerger(await fetchText(u, { minIntervalMs: 1500, init: { headers: { 'User-Agent': UA, Referer: u } } })); } catch (e) { bad++; console.log(`KIND ${r.name}: ${String(e).slice(0, 90)}`); }
+}
+console.log(`KIND 상세 ${Object.keys(kind).length}곳, 상장일 ${Object.values(kind).filter(x => x.listing).length}`);
+writeFileSync(file, JSON.stringify({ v: V, until: today, list: out, kind: Object.fromEntries(Object.entries(kind).sort(([a], [b]) => a.localeCompare(b))) }, null, 1) + '\n');
 console.log(`스팩합병: ${out.length}건 (신고서 낸 회사 ${filed.size}곳 확인), 상장일 ${out.filter(m => m.listing).length}, 종목코드 ${out.filter(m => m.stockCode).length}, 종가 ${out.filter(m => m.close).length}, 개요 ${out.filter(m => m.info).length}, 실적 ${out.filter(m => m.fin).length}`);

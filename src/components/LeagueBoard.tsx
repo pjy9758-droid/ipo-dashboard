@@ -4,7 +4,9 @@ import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import Link from 'next/link';
-import type { IpoRecord } from '@/lib/types';
+import type { IpoRecord, ListingType } from '@/lib/types';
+import { ALL_TYPES } from '@/lib/yearly';
+import { TYPE_LABEL } from '@/lib/format';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
@@ -28,7 +30,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const [year, setYear] = useState<number | null>(thisYear);
   const [key, setKey] = useState<LeagueKey>('amount');
   const [open, setOpen] = useState<string | null>(null);
-  const t = leagueTable(records, year, key, today);
+  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
+  const t = leagueTable(records, year, key, today, types);
   const top = t.rows[0];
   const maxV = Math.max(...t.rows.map(r => r.amount), 1);
   const [focus, setFocus] = useState(DEFAULT_FOCUS);
@@ -67,6 +70,10 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <button key={k.key} type="button" className={`${s.chip} ${key === k.key ? s.on : ''}`} aria-pressed={key === k.key} onClick={() => setKey(k.key)}>{k.label}</button>
         ))}
         </FilterGroup>
+        <FilterGroup label="유형" aria="셀 상장 유형">
+          <span className={s.types} data-testid="types-pick">{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}
+            onClick={() => setTypes(types.includes(x) ? types.filter(y => y !== x) : [...types, x])}>{TYPE_LABEL[x]}</button>)}</span>
+        </FilterGroup>
       </FilterBar>
 
       <div className={s.legendRow}>
@@ -74,7 +81,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <span className={s.legendNote}>막대 길이는 1위 대비 인수금액</span>
       </div>
 
-      {t.rows.length === 0 ? <p className={s.empty}>이 해에 인수 정보가 있는 상장 없음</p> : (
+      {t.rows.length === 0 ? <p className={s.empty}>{types.length ? '이 해에 인수 정보가 있는 상장 없음' : '상장 유형을 하나 이상 고르면 순위가 나옵니다'}</p> : (
         <div className={s.scroll}>
           <div className={s.list}>
             <div className={s.listhead}>
@@ -99,7 +106,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
-                  {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {eok(r.recentLead.amount)}</small></> : <small>–</small>}
+                  {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {r.recentLead.amount ? eok(r.recentLead.amount) : '스팩합병'}</small></> : <small>–</small>}
                 </span>
               </div>
               {open === r.broker && (
@@ -109,7 +116,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                     {r.dealList.map(d => (
                       <li key={d.id}>
                         <Link href={`/company/${d.id}/`}>{d.name}</Link>
-                        <MetaLine parts={[dot(d.date), ROLE_LABEL[d.role], d.track, `인수 ${eok(d.amount)}`]} />
+                        <MetaLine parts={[dot(d.date), ROLE_LABEL[d.role], d.track, d.amount > 0 && `인수 ${eok(d.amount)}`]} />
                       </li>
                     ))}
                   </ul>
@@ -121,7 +128,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         </div>
       )}
       <p className={s.note}>
-        DART 증권신고서 인수인정보 기준({asOf}), 상장일이 속한 해로 집계, 스팩 제외, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
+        DART 증권신고서 인수인정보 기준({asOf}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
         대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? `, 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}
       </p>
     </main>

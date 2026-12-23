@@ -1,10 +1,12 @@
-import type { Merger } from '../../src/lib/spac-merger';
+import type { KindMerger, Merger } from '../../src/lib/spac-merger';
+import * as cheerio from 'cheerio';
 import { addDays, daysBetween } from '../../src/lib/dates';
 
 type Row = Record<string, string>;
 export type MgRs = { status: string; group?: { title: string; list: Row[] }[] };
-const clean = (s = '') => s.replace(/㈜|\(주\)|주식회사|\((?:[A-Za-z][^)]*)\)|주\d\)|농업회사법인/g, '').replace(/\s+/g, '').trim();
-const isSpac = (s: string) => /기업인수목적|스팩/.test(s.replace(/\s/g, ''));
+const clean = (s = '') => s.replace(/㈜|\(주\)|주식회사|\((?:[A-Za-z][^)]*)\)|주\d\)|농업회사법인/g, '').replace(/\s+/g, '').replace('기업인주목적', '기업인수목적').trim();
+/** 원문의 오타(기업인주목적)를 바로잡는다 */
+const isSpac = (s: string) => /기업인[수주]목적|스팩/.test(s.replace(/\s/g, ''));
 const num = (s = '') => { const n = Number(s.replace(/[,\s원주]/g, '')); return Number.isFinite(n) && n > 0 ? n : undefined; };
 const day = (s = '') => { const m = s.match(/(\d{4})\s*[년.-]\s*(\d{1,2})\s*[월.-]\s*(\d{1,2})/); return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : undefined; };
 const near = (a: number, b: number) => Math.abs(a / b - 1) < 0.005;
@@ -55,4 +57,16 @@ export async function firstDayWith(code: string, from: string, to: string, atLea
     if (m.yes) hi = m.d; else lo = mid;   // mid 까지는 아직 아니다
   }
   return hi;
+}
+
+/** KIND 예비심사 상세(스팩합병): 합병 신주 상장일과 합병 대상 회사 개요. 화면 앞쪽은 스팩, 뒤쪽이 회사라 뒤의 값을 쓴다 */
+export function parseKindMerger(html: string): KindMerger {
+  const $ = cheerio.load(html), f = new Map<string, string>();
+  $('dt').each((_, x) => { f.set($(x).text().replace(/\s/g, ''), $(x).next('dd').text().trim()); });
+  $('th').each((_, x) => { f.set($(x).text().replace(/\s/g, ''), $(x).next('td').text().replace(/\s+/g, ' ').trim()); });
+  if (!f.has('스팩합병대상법인')) throw new Error('KIND: SPAC merger page has no 스팩합병대상법인');
+  const t = (k: string) => f.get(k) || undefined, n = (k: string) => { const v = Number(f.get(k)?.replace(/[^\d.]/g, '')); return f.get(k) && Number.isFinite(v) && v > 0 ? v : undefined; };
+  const drop = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+  return drop({ listing: day(f.get('합병신주상장') || f.get('신규상장')), industry: t('업종'), profile: drop({ ceo: t('대표이사'), phone: t('대표전화'), homepage: t('홈페이지'), address: t('본점소재지'), companyType: t('기업구분'),
+    founded: day(f.get('설립일')), employees: n('종업원수'), largestHolder: t('최대주주'), largestHolderPct: n('최대주주지분율'), faceValue: n('주당액면가'), auditor: t('감사인') }) }) as KindMerger;
 }

@@ -38,3 +38,17 @@ describe('firstDayWith: 신주가 실제로 상장된 날', () => {
     expect(await firstDayWith('353190', '2021-07-28', '2021-09-13', 20000000, async d => shares(d))).toBeUndefined();
   });
 });
+
+import { parseKindMerger } from '../../collector/sources/spac-mergers';
+describe('parseKindMerger: KIND 스팩합병 상세', () => {
+  const k = (n: string) => parseKindMerger(readFileSync(`tests/fixtures/kind/spac-merger-${n}.html`, 'utf-8'));
+  it('SPAC survives: the day the merger shares were listed, and the overview of the company, not of the SPAC', () => {
+    expect(k('20161104000026')).toEqual({ listing: '2017-05-08', profile: { ceo: '진쑨', address: '인천광역시 연수구 송도미래로 30 송도스마트밸리 E동 2206호', companyType: '이노비즈', founded: '2007-02-14', employees: 59, largestHolder: '조봉일', largestHolderPct: 65, faceValue: 500, auditor: '삼일회계법인' }, industry: '통신 및 방송 장비 제조업' });
+  });
+  it('the company survives', () => { expect(k('20251112001225')).toMatchObject({ listing: '2026-06-10', profile: { ceo: '민남홍', homepage: 'www.semi-ts.com', largestHolder: '민남홍' }, industry: '특수 목적용 기계 제조업' }); });
+  it('a page of another shape is an error, not an empty result', () => { expect(() => parseKindMerger('<html></html>')).toThrow(); });
+  it('reads a filing that misspells 기업인수목적', () => {
+    const g = structuredClone(F['이노인스트루먼트'].mg); for (const x of g.group[2].list) x.cmpnm = x.cmpnm.replace('기업인수목적', '기업인주목적');
+    expect(parseMergers('1', g)[0].spac).toBe('엔에이치기업인수목적5호');
+  });
+});

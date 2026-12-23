@@ -17,6 +17,13 @@ describe('applyMergers', () => {
     expect(applyMergers([R({ dates: { preReviewFiled: '2021-01-29', listing: '2021-07-30' } })], [M({ real: true })], '2026-12-23')[0].dates.listing).toBe('2021-07-27');
     expect(applyMergers([R({ name: '알트', dates: { preReviewFiled: '2021-01-29' } })], [M({ co: '에이엘티' })], '2026-12-23')[0].merger).toBeDefined();
   });
+  it('KIND page: its listing day is final, its overview is added even when no filing was found', () => {
+    const kind = { 'https://k/1': { listing: '2021-07-29', profile: { ceo: '김대표' }, industry: '식품' } };
+    const [a, b] = applyMergers([R({ links: { kind: 'https://k/1' } }), R({ links: { kind: 'https://k/1' } })], [M({ real: true })], '2026-12-23', kind);
+    expect(a.dates.listing).toBe('2021-07-29'); expect(b.profile?.ceo).toBe('김대표'); expect(a.financials?.industry).toBe('식품');
+    expect(applyMergers([R({ name: '없는곳', links: { kind: 'https://k/1' } })], [], '2026-12-23', kind)[0].dates.listing).toBe('2021-07-29');
+    expect(applyMergers([R({ reviewOutcome: 'withdrawn', links: { kind: 'https://k/1' } })], [], '2026-12-23', kind)[0].dates.listing).toBeUndefined();
+  });
   it('uses the filing that followed this review, not an earlier or later attempt; other listing types are untouched', () => {
     expect(applyMergers([R()], [M({ rcept: '20180101000001' }), M({ rcept: '20240101000001' })], '2026-12-23')[0].merger).toBeUndefined();
     const g = R({ listingType: 'general' }); expect(applyMergers([g], [M({})], '2026-12-23')[0]).toBe(g);

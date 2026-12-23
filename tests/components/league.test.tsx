@@ -91,3 +91,15 @@ describe('휴대폰 리그테이블', () => {
     expect(phone).not.toContain("data-key='fee'");
   });
 });
+
+describe('상장 유형 고르기', () => {
+  it('starts on every type; turning types off changes the ranking, and none chosen says so', () => {
+    render(<LeagueBoard records={[...records, { ...deal('스팩1', '2026-05-01', [{ name: '키움증권', role: '대표', amount: 900 * E }]), listingType: 'spac' }, rec({ id: 'mg', name: '합병사', listingType: 'spac_merger', dates: { listing: '2026-03-01' }, offer: { underwriters: ['NH투자증권'] } })]} today={T} asOf={T} />);
+    const pick = screen.getByTestId('types-pick'), order = () => screen.getAllByTestId(/^league-/).map(r => r.dataset.testid!.slice(7));
+    expect(within(pick).getAllByRole('button').map(b => b.textContent)).toEqual(['일반', '스팩합병', '스팩', '리츠', '이전상장', '재상장']); expect(order()[0]).toBe('키움');
+    fireEvent.click(within(pick).getByRole('button', { name: '스팩' })); expect(order()).toEqual(['삼성', '유진', 'NH']);
+    fireEvent.click(screen.getByRole('button', { name: 'NH 상장 1건 보기' })); expect(screen.getByTestId('deals-NH').textContent).toContain('스팩합병'); expect(screen.getByTestId('deals-NH').textContent).not.toContain('0억');
+    for (const n of ['일반', '스팩합병', '리츠', '이전상장', '재상장']) fireEvent.click(within(pick).getByRole('button', { name: n }));
+    expect(screen.getByText('상장 유형을 하나 이상 고르면 순위가 나옵니다')).toBeTruthy();
+  });
+});

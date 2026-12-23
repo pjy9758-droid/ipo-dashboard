@@ -1,4 +1,4 @@
-import type { IpoRecord } from './types';
+import type { IpoRecord, Profile } from './types';
 import type { NowFin } from './now-multiples';
 import { daysBetween } from './dates';
 
@@ -14,21 +14,26 @@ export interface Merger {
   /** 최근 사업보고서 실적, 백만원 */ fin?: NowFin;
 }
 
+/** KIND 예비심사 상세에서 읽은 상장일과 회사 개요 (청구 때 기준) */
+export interface KindMerger { listing?: string; industry?: string; profile: Profile }
+
 const key = (s: string) => s.normalize('NFKC').replace(/\(주\)|㈜|주식회사|\([A-Za-z][^)]*\)/g, '').replace(/[\s.·,&]/g, '').toLowerCase();
 /** KIND와 신고서의 회사 이름이 다른 곳 (이사회 결의일 = 심사 청구일, 같은 주관사로 확인): KIND 이름 → 신고서 이름 */
 const SAME: Record<string, string> = { 레이크머터리얼즈: '레이크머티리얼즈', 에스에이티이엔지: '에스에이티', 바이오포트: '바이오포트코리아', 알트: '에이엘티' };
 const iso = (rcept: string) => `${rcept.slice(0, 4)}-${rcept.slice(4, 6)}-${rcept.slice(6, 8)}`;
 
 /** 스팩합병 회사에 합병 신고서 내용을 붙인다. 그 심사 청구 뒤 1년 반 안에 낸 신고서만 그 합병의 것으로 본다 */
-export function applyMergers(records: IpoRecord[], mergers: Merger[], today: string): IpoRecord[] {
+export function applyMergers(records: IpoRecord[], mergers: Merger[], today: string, kind: Record<string, KindMerger> = {}): IpoRecord[] {
   const by = new Map<string, Merger[]>();
   for (const m of mergers) by.set(key(m.co), [...(by.get(key(m.co)) ?? []), m]);
-  return records.map(r => {
-    if (r.listingType !== 'spac_merger') return r;
+  return records.map(src => {
+    if (src.listingType !== 'spac_merger') return src;
+    const k = kind[src.links.kind ?? ''], day = src.reviewOutcome === 'approved' ? k?.listing : undefined;
+    const r: IpoRecord = !k ? src : { ...src, dates: { ...src.dates, ...(day ? { listing: day } : {}) }, profile: { ...k.profile, ...src.profile }, financials: { ...(k.industry ? { industry: k.industry } : {}), ...src.financials } };
     const from = r.dates.preReviewFiled;
     const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept))[0];
     if (!m) return r;
-    const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = m.real && ok ? ok : r.dates.listing ?? ok;
+    const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? (m.real && ok ? ok : r.dates.listing ?? ok);
     return { ...r, merger: m, corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
       dates: { ...r.dates, ...(listing ? { listing } : {}), registrationFiled: r.dates.registrationFiled ?? m.filed },
       ...(m.close && r.prices.latest == null && listing && listing <= today ? { prices: { ...r.prices, latest: m.close, latestDate: m.closeDate } } : {}) };
