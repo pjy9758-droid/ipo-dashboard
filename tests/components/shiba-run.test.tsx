@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { act, render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, render, cleanup, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { readFileSync } from 'node:fs';
 import { resetChatEndpoint } from '@/lib/chat-endpoint';
 import { ShibaWalker } from '@/components/ShibaWalker';
@@ -90,4 +90,29 @@ describe('장애물 넘기 1~3위 왕관', () => {
     localStorage.setItem('shiba-crown', `${todayKst()} 1`);
     const two = render(<ShibaWalker />).container; expect(two.querySelector('[data-testid="shiba-crown-run"]')!.getAttribute('data-up')).toBe('1');
   });
+});
+
+describe('1위 한마디', () => {
+  const server = (rank: number, say?: string, reply: [number, object] = [200, { say: '덤벼라' }]) => { calls = []; resetChatEndpoint(); vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => { calls.push({ u, body: o?.body });
+    return u.endsWith('/say') ? new Response(JSON.stringify(reply[1]), { status: reply[0] }) : new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : o?.body ? { rank, total: 9, best: 230, top: 230, say } : { top: 412, say })); }); };
+  const over = async () => { tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); tick(9); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('9명 중')); };
+  it('is shown to everyone before the start and after a run', async () => {
+    server(5, '시바는 내가 지킨다'); render(<ShibaRun onClose={() => {}} />); tick(3);
+    await waitFor(() => expect(screen.getByTestId('run-say').textContent).toBe('1위 한마디 “시바는 내가 지킨다”'));
+    await over(); expect(within(screen.getByTestId('run-over')).getByTestId('run-say')).toBeTruthy(); expect(screen.queryByLabelText('1위 한마디')).toBeNull();
+  });
+  it('only 1st gets the box; what they write is sent and shown, and typing a space does not start a new run', async () => {
+    server(1); render(<ShibaRun onClose={() => {}} />); await over();
+    const box = screen.getByLabelText('1위 한마디') as HTMLInputElement; expect(box.maxLength).toBe(30);
+    await new Promise(r => setTimeout(r, 750)); fireEvent.keyDown(box, { code: 'Space' }); expect(screen.getByTestId('run-over')).toBeTruthy();
+    fireEvent.change(box, { target: { value: '덤벼라' } }); fireEvent.click(screen.getByRole('button', { name: '남기기' }));
+    await waitFor(() => expect(screen.getByTestId('run-say').textContent).toBe('1위 한마디 “덤벼라”')); expect(screen.queryByLabelText('1위 한마디')).toBeNull();
+    const sent = calls.find(c => c.u === 'https://w/shiba/run/say')!; expect(JSON.parse(sent.body!)).toMatchObject({ text: '덤벼라' });
+  });
+  it('says why when the server refuses it', async () => {
+    server(1, undefined, [400, { error: '욕설이나 비방은 쓸 수 없습니다.' }]); render(<ShibaRun onClose={() => {}} />); await over();
+    fireEvent.change(screen.getByLabelText('1위 한마디'), { target: { value: 'x' } }); fireEvent.click(screen.getByRole('button', { name: '남기기' }));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('욕설이나 비방은 쓸 수 없습니다.')); expect(screen.getByLabelText('1위 한마디')).toBeTruthy();
+  });
+  it('the worker lets only the site write, and only the owner take it down', () => { const w = readFileSync('worker/src/index.ts', 'utf-8'); expect(w).toContain("path === '/shiba/run/say'"); expect(w).toMatch(/path === '\/shiba\/run\/say\/clear'[^\n]*\n?[^\n]*!admin/); });
 });

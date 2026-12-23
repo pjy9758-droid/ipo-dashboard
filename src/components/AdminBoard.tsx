@@ -66,6 +66,27 @@ function ReportsBox({ pw }: { pw: string }) {
   );
 }
 
+/** 시바 장애물 넘기 1위의 한마디. 누구나 보는 글이라 여기서 내릴 수 있다 */
+function SayBox({ pw }: { pw: string }) {
+  const [say, setSay] = useState(''), [note, setNote] = useState('');
+  useEffect(() => {
+    let live = true;
+    (async () => { const url = await chatEndpoint(); if (!url) return; const r = await fetch(`${url}/shiba/run`, { cache: 'no-store' }); const x = r.ok ? await r.json() as { say?: string } : {}; if (live) setSay(x.say ?? ''); })().catch(() => {});
+    return () => { live = false; };
+  }, []);
+  const clear = async () => {
+    try { const r = await fetch(`${await chatEndpoint()}/shiba/run/say/clear`, { method: 'POST', headers: { 'x-stats-key': await hex(`${pw}:chat-stats`) } }); if (!r.ok) throw 0; setSay(''); setNote('내렸습니다. 이 글을 쓴 사람은 오늘 다시 쓸 수 없습니다.'); }
+    catch { setNote('내리지 못했습니다. 잠시 뒤 다시 눌러 주십시오.'); }
+  };
+  return (
+    <section className={s.sec} data-testid="admin-say">
+      <h2>시바 게임 1위 한마디</h2>
+      {say && <p>“{say}”<button type="button" className={s.readAll} onClick={clear}>내리기</button></p>}
+      {(note || !say) && <p className={s.muted}>{note || '오늘은 아직 없음'}</p>}
+    </section>
+  );
+}
+
 export function AdminBoard() {
   const [pw, setPw] = useState('');
   const [busy, setBusy] = useState(false);
@@ -122,6 +143,7 @@ export function AdminBoard() {
       <FitLine>관리자 <small>{kst(data.builtAt)} 기준</small></FitLine>
 
       <ReportsBox pw={pw} />
+      <SayBox pw={pw} />
 
       <section className={s.sec} data-testid="chat-usage">
         <h2>AI에게 묻기 {c && <small>{c.month}</small>}</h2>

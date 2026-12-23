@@ -184,6 +184,32 @@ describe('관리 화면의 오류 제보', () => {
 });
 
 describe('추정치 표시', () => {
+  it('shows today\'s 1st-place line of the Shiba run and takes it down with the admin key', async () => {
+    resetChatEndpoint();
+    const pack = await encryptJson(payload, 'right');
+    const calls: { u: string; key?: string; m?: string }[] = [];
+    const enc = new TextEncoder().encode('right:chat-stats');
+    const want = [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc))].map(b => b.toString(16).padStart(2, '0')).join('');
+    vi.stubGlobal('fetch', vi.fn(async (u: string, o?: RequestInit) => {
+      const key = (o?.headers as Record<string, string> | undefined)?.['x-stats-key'];
+      calls.push({ u, key, m: o?.method });
+      if (u.endsWith('admin.enc.json')) return new Response(JSON.stringify(pack));
+      if (u.endsWith('chat-endpoint.json')) return new Response(JSON.stringify({ url: 'https://w.example' }));
+      if (u === 'https://w.example/reports') return new Response(JSON.stringify({ unread: 1, items: [
+        { at: '2026-12-22T03:00:00Z', page: '/company/x/', text: '상장일이 틀립니다', contact: 'a@b.c' },
+        { at: '2026-12-21T03:00:00Z', page: '/', text: '예전 제보' }] }));
+      if (u === 'https://w.example/shiba/run') return new Response(JSON.stringify({ top: 400, total: 3, say: '덤벼라' }));
+      if (u === 'https://w.example/shiba/run/say/clear') return new Response(JSON.stringify({ ok: true }));
+      if (u === 'https://w.example/reports/read') return new Response(JSON.stringify({ ok: true }));
+      return new Response('{}', { status: 404 });
+    }));
+    render(<AdminBoard />); login('right');
+    const box = await screen.findByTestId('admin-say', {}, { timeout: 5000 });
+    await waitFor(() => expect(box.textContent).toContain('덤벼라'));
+    fireEvent.click(within(box).getByRole('button', { name: '내리기' }));
+    await waitFor(() => expect(screen.getByTestId('admin-say').textContent).toContain('내렸습니다'));
+    expect(calls.some(c => c.u === 'https://w.example/shiba/run/say/clear' && c.m === 'POST' && !!c.key)).toBe(true);
+  });
   it('says which days are Cloudflare estimates in tens, and marks them in the table', async () => {
     const daily = [{ date: '2026-12-22', views: 530, visits: 50 }, { date: '2026-12-23', views: 413, visits: 37, exact: true }];
     const pack = await encryptJson({ ...payload, visitors: { ...payload.visitors, daily } }, 'right');

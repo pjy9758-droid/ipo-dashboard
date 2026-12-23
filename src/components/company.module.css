@@ -37,7 +37,7 @@
 @media (max-width: 860px) {
   .wrap { padding: 32px 20px 80px; } .nav { padding: 0 20px; }
   .timeline { grid-template-columns: repeat(3, 1fr); }
-  .grid { grid-template-columns: 1fr; gap: 32px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 
 .unit { font-size: 12px; font-weight: 400; color: var(--g500, #8b95a1); margin-left: 6px; }
@@ -51,6 +51,7 @@
 .tbl th:first-child, .tbl td:first-child, .tbl tbody th { text-align: left; }
 .tbl tbody th { color: var(--g600); font-weight: 600; vertical-align: middle; width: 80px; }
 .tbl td { font-weight: 600; }
+@media (max-width: 640px) { .tbl th, .tbl td { padding: 11px 5px; overflow-wrap: anywhere; } }   /* 긴 증권사 이름이 화면 밖으로 밀지 않게 */
 .tbl td.lbl { text-align: left; color: var(--g700); font-weight: 500; }
 
 .news { list-style: none; border-top: 1px solid var(--g200); }
@@ -123,6 +124,11 @@
 .simCap { font-size: 13px; color: var(--g500, #8b95a1); line-height: 1.5; }
 .simTable th { font-size: 13px; font-weight: 600; color: var(--g500, #8b95a1); text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--g200, #e5e8eb); white-space: nowrap; }
 .simTable th:first-child { text-align: left; }
+/* 제목은 회사와 공모가 배수 위 빈자리에 */
+.simTable th.simTitle { padding: 6px 10px 6px 0; border-bottom: 0; white-space: normal; word-break: keep-all; line-height: 1.45; color: var(--g900, #191f28); vertical-align: bottom; }
+.simTitle b { font-size: 16px; }
+.simTitle a { white-space: nowrap; }
+.simTable thead tr:last-child th:first-child { padding-left: 8px; }
 .simTable th.simGrp { text-align: center; color: var(--g700, #333d4b); border-bottom: 1px solid var(--g300, #d1d6db); }
 .simTable td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--g100, #f2f4f6); white-space: nowrap; vertical-align: top; color: var(--g900, #191f28); }
 .simTable td.simName { text-align: left; white-space: normal; min-width: 180px; }
@@ -130,7 +136,7 @@
 .simTable td.simName .simWhy { display: block; margin-top: 2px; }
 /* 묶음 사이 세로선: 경쟁률·수익률·현재가 기준 */
 .simTable tbody td:nth-child(3), .simTable tbody td:nth-child(5), .simTable tbody td:nth-child(7),
-.simTable thead tr:last-child th:nth-child(1), .simTable thead tr:last-child th:nth-child(3), .simTable thead tr:last-child th:nth-child(5) { border-left: 1px solid var(--g100, #f2f4f6); }
+.simTable thead tr:last-child th:nth-child(3), .simTable thead tr:last-child th:nth-child(5), .simTable thead tr:last-child th:nth-child(7) { border-left: 1px solid var(--g100, #f2f4f6); }
 .simNa { color: var(--g500, #8b95a1) !important; font-size: 13px; }
 @media (max-width: 640px) { .dl { grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); } }   /* 휴대폰에서 값 칸이 화면 밖으로 나가지 않게 */
 .gradeLine { display: block; }
@@ -142,7 +148,7 @@
 @media (min-width: 1200px) {
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
 }
-.simTag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.simTag { display: inline-block; margin-left: 6px; font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .keyfacts dd.spacName { font-size: 17px; line-height: 1.35; white-space: normal; word-break: keep-all; }
 /* 회사 연혁: 세 칸으로 나눠 한 줄에 연월과 사건 */
 .history { margin-top: 48px; }

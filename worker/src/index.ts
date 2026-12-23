@@ -105,6 +105,20 @@ export default {
       const r = await env.SHIBA.get(env.SHIBA.idFromName('run-score')).fetch(new Request('https://shiba/run', { method: req.method, body: text }));
       return json(await r.json(), r.status, h);
     }
+    // 1위 한마디: 오늘 1위만 쓰고, 내리는 것은 관리자만
+    if (path === '/shiba/run/say' && req.method === 'POST') {
+      if (!env.SHIBA) return json({ error: 'off' }, 503, h);
+      const text = await req.text();
+      if (text.length > 600) return json({ error: '30자까지 쓸 수 있습니다.' }, 400, h);
+      const r = await env.SHIBA.get(env.SHIBA.idFromName('run-score')).fetch(new Request('https://shiba/run/say', { method: 'POST', body: text }));
+      return json(await r.json(), r.status, h);
+    }
+    if (path === '/shiba/run/say/clear' && req.method === 'POST') {
+      if (!admin) return json({ error: 'forbidden' }, 403, h);
+      if (!env.SHIBA) return json({ error: 'off' }, 503, h);
+      const r = await env.SHIBA.get(env.SHIBA.idFromName('run-score')).fetch(new Request('https://shiba/run/say/clear', { method: 'POST', body: '{}' }));
+      return json(await r.json(), r.status, h);
+    }
     if (req.method !== 'POST') return json({ error: 'POST만 받습니다.' }, 405, h);
     const body = await req.json().catch(() => ({})) as { question?: string; cid?: string; token?: string };
     const cid = /^[a-z0-9-]{8,64}$/i.test(body.cid ?? '') ? body.cid : undefined;   // 브라우저 기록 (localStorage의 무작위 값)

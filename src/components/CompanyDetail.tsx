@@ -271,7 +271,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
 
 const x1 = (v?: number) => (v == null ? undefined : `${v.toFixed(1)}배`);
 /** 비슷한 IPO 딜 비교 표: 공모가 배수, 경쟁률, 수익률, 현재가 기준 배수를 칸마다 나눠 보인다. 못 구한 값은 까닭을 적는다 */
-function SimilarTable({ p, byId, nowFin }: { p: AiPeers; byId: Map<string, IpoRecord>; nowFin: Record<string, NowFin> }) {
+function SimilarTable({ id, p, byId, nowFin }: { id: string; p: AiPeers; byId: Map<string, IpoRecord>; nowFin: Record<string, NowFin> }) {
   const years = [...new Set(p.similar.map(x => nowFin[x.id]?.year).filter((y): y is number => !!y))].sort();
   const dates = [...new Set(p.similar.map(x => byId.get(x.id)?.prices.latestDate).filter((d): d is string => !!d))].sort();
   return (
@@ -279,8 +279,8 @@ function SimilarTable({ p, byId, nowFin }: { p: AiPeers; byId: Map<string, IpoRe
       <table className={s.simTable} data-testid="similar-table">
         <caption className={s.simCap}>현재가는 {dates.length ? `${dates.at(-1)!.slice(5).replace('-', '.')} 종가` : '최근 종가'}, 실적은 {years.length ? `${years.join('·')}년 사업보고서` : '최근 사업보고서'}(연결, 없으면 별도) 기준. PER은 지배주주 순이익, EV/EBITDA는 (시가총액+순차입금)÷(영업이익+감가상각비)로 이 사이트가 계산한 값</caption>
         <thead>
-          <tr><th rowSpan={2}>회사</th><th rowSpan={2}>공모가 배수</th><th colSpan={2} className={s.simGrp}>청약 경쟁률</th><th colSpan={2} className={s.simGrp}>공모가 대비 수익률</th><th colSpan={3} className={s.simGrp}>현재가 기준</th></tr>
-          <tr><th>기관</th><th>일반</th><th>첫날</th><th>현재</th><th>PSR</th><th>PER</th><th>EV/EBITDA</th></tr>
+          <tr><th colSpan={2} className={s.simTitle}><b>비슷한 IPO 딜 ({p.similar.some(x => x.filing) ? '신고서 비교회사 먼저, ' : ''}{p.similar.some(x => !x.filing) ? `AI 추천 ${dot(p.at)}` : '상장 기록이 있는 곳'})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link></th><th colSpan={2} className={s.simGrp}>청약 경쟁률</th><th colSpan={2} className={s.simGrp}>공모가 대비 수익률</th><th colSpan={3} className={s.simGrp}>현재가 기준</th></tr>
+          <tr><th>회사</th><th>공모가 배수</th><th>기관</th><th>일반</th><th>첫날</th><th>현재</th><th>PSR</th><th>PER</th><th>EV/EBITDA</th></tr>
         </thead>
         <tbody>{p.similar.map(x => {
           const r = byId.get(x.id);
@@ -324,8 +324,7 @@ function PeersBox({ id, p, recs, nowFin }: { id: string; p: AiPeers; recs: IpoRe
       {p.peers.length > 0 && <ul className={s.peerList}>{p.peers.map(n => <li key={n} data-testid="filing-peer">{n}</li>)}</ul>}
       {(p.method || p.multiple) && <p><b>평가 방법</b> {p.multiple && !p.method.includes(p.multiple) ? `${p.method.split(/[.(]/)[0].trim()} ${p.multiple}`.trim() : p.method}</p>}
       {p.criteria && <p><b>선정 기준</b> {p.criteria}</p>}
-      {p.similar.length > 0 && <div><b>비슷한 IPO 딜 ({p.similar.some(x => x.filing) ? '신고서 비교회사 먼저, ' : ''}{p.similar.some(x => !x.filing) ? `AI 추천 ${dot(p.at)}` : '상장 기록이 있는 곳'})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link>
-        <SimilarTable p={p} byId={byId} nowFin={nowFin} /></div>}
+      {p.similar.length > 0 && <SimilarTable id={id} p={p} byId={byId} nowFin={nowFin} />}
     </section>
   );
 }
