@@ -11,7 +11,7 @@ export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
       <div className={s.inner}>
         <h2>유의사항</h2>
         <ul>
-          <li><b>자동으로 모은 자료라 틀린 값이 있을 수 있습니다. 투자 전에 원문에서 직접 확인하십시오</b>:{' '}
+          <li><b>AI로 자동으로 모은 자료라 틀린 값이 있을 수 있습니다. 투자 전에 원문에서 직접 확인하십시오</b>:{' '}
             <a href="https://dart.fss.or.kr" target="_blank" rel="noreferrer">DART 전자공시</a>,{' '}
             <a href="https://kind.krx.co.kr" target="_blank" rel="noreferrer">KIND</a></li>
           <li>DART(금융감독원 전자공시), KIND(한국거래소 기업공시), KRX(한국거래소 정보데이터) 등 공개된 자료를 자동으로 모아 정리한 화면입니다.</li>
