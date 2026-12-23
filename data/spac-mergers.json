@@ -1,5 +1,5 @@
 {
- "v": 1,
+ "v": 3,
  "until": "2026-12-23",
  "list": [
   {
@@ -18,6 +18,19 @@
    "merged": "2015-09-15",
    "auditor": "안세회계법인",
    "filed": "2015-07-01",
+   "info": {
+    "ceo": "김성수",
+    "address": "서울특별시 성동구 광나루로8길 10 에이스성수타워1 704호, 803호",
+    "homepage": "www.spherepower.co.kr",
+    "phone": "02-545-2818"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 16079,
+    "netIncome": -11795,
+    "operatingIncome": -7437,
+    "netDebt": 2197
+   },
    "stockCode": "203690"
   },
   {
@@ -36,6 +49,21 @@
    "merged": "2015-09-16",
    "auditor": "삼화회계법인",
    "filed": "2015-07-03",
+   "info": {
+    "ceo": "장현국",
+    "address": "경기도 성남시 분당구 대왕판교로606번길 10 5층(알파리움 제타워 1동)",
+    "homepage": "www.onecorp.kr",
+    "phone": "02-3679-7161",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "소프트웨어 개발 및 공급"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 36722,
+    "netIncome": -3326,
+    "operatingIncome": 1393,
+    "netDebt": -3028
+   },
    "stockCode": "205500",
    "close": 1372,
    "closeDate": "2026-12-22",
@@ -57,6 +85,21 @@
    "merged": "2015-11-06",
    "auditor": "세림회계법인",
    "filed": "2015-08-20",
+   "info": {
+    "ceo": "조승진",
+    "address": "서울특별시 강서구 양천로 570 17~19 층",
+    "homepage": "www.mrbluecorp.com/",
+    "phone": "02-337-0610",
+    "industry": "기타 정보 서비스업",
+    "products": "온라인 만화 콘텐츠 서비스 및 제공, 만화 출판"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 67463,
+    "netIncome": -18556,
+    "operatingIncome": -2457,
+    "netDebt": -9199
+   },
    "stockCode": "207760",
    "close": 1735,
    "closeDate": "2026-12-22",
@@ -78,6 +121,21 @@
    "merged": "2015-11-24",
    "auditor": "인덕회계법인",
    "filed": "2015-09-03",
+   "info": {
+    "ceo": "김정욱",
+    "address": "경기도 용인시 기흥구 기흥로 58-1 제A동 1805호 (구갈동, 기흥ICT밸리SKV1)",
+    "homepage": "www.biologdevice.com",
+    "phone": "031-831-3696",
+    "industry": "전자부품 제조업",
+    "products": "모바일용 카메라모듈 부품외"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 128735,
+    "netIncome": -6360,
+    "operatingIncome": -46,
+    "netDebt": 11083
+   },
    "stockCode": "208710",
    "close": 2095,
    "closeDate": "2026-12-22",
@@ -99,6 +157,19 @@
    "merged": "2015-12-18",
    "auditor": "이촌회계법인",
    "filed": "2015-09-22",
+   "info": {
+    "ceo": "신동범, 김정민(각자 대표)",
+    "address": "서울특별시 강남구 논현로 322 크리스역삼빌딩 5층",
+    "homepage": "www.benotnr.com",
+    "phone": "02-3461-2150"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 4775,
+    "netIncome": -23818,
+    "operatingIncome": -5361,
+    "netDebt": -5208
+   },
    "stockCode": "206400",
    "close": 820,
    "closeDate": "2026-12-22",
@@ -120,6 +191,22 @@
    "merged": "2016-02-01",
    "auditor": "회계법인 원지",
    "filed": "2015-11-23",
+   "info": {
+    "ceo": "오태석",
+    "address": "서울특별시 중구 퇴계로 131 9층(충무로2가, 신일빌딩)",
+    "homepage": "global-taxfree.com",
+    "phone": "02-518-0837",
+    "industry": "금융 지원 서비스업",
+    "products": "환급창구운영사업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 154057,
+    "netIncome": 34722,
+    "operatingIncome": 28985,
+    "da": 2844,
+    "netDebt": -105934
+   },
    "stockCode": "204620",
    "close": 6300,
    "closeDate": "2026-12-22",
@@ -141,6 +228,19 @@
    "merged": "2016-03-25",
    "auditor": "인덕회계법인",
    "filed": "2015-12-09",
+   "info": {
+    "ceo": "서상철",
+    "address": "서울특별시 강남구 삼성로81길 35 3층",
+    "homepage": "www.se-topia.com",
+    "phone": "02-3497-8900"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 12072,
+    "netIncome": -8593,
+    "operatingIncome": -5587,
+    "netDebt": 6535
+   },
    "stockCode": "222810"
   },
   {
@@ -159,6 +259,21 @@
    "merged": "2016-04-26",
    "auditor": "삼덕회계법인",
    "filed": "2016-01-22",
+   "info": {
+    "ceo": "정기홍",
+    "address": "경기도 성남시 분당구 황새울로 246 B동 6층(수내동, 도담빌딩)",
+    "homepage": "www.thumbage.co.kr",
+    "phone": "031-714-1381",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "소프트웨어 개발 및 공급업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 6019,
+    "netIncome": -9267,
+    "operatingIncome": -7876,
+    "netDebt": -394
+   },
    "stockCode": "208640",
    "close": 3220,
    "closeDate": "2026-12-22",
@@ -180,6 +295,21 @@
    "merged": "2016-06-15",
    "auditor": "이촌회계법인",
    "filed": "2016-03-31",
+   "info": {
+    "ceo": "이지훈",
+    "address": "전라남도 나주시 동수농공단지길 137-17 (주)정다운",
+    "homepage": "jungdawn.co.kr",
+    "phone": "061-334-5289",
+    "industry": "도축, 육류 가공 및 저장 처리업",
+    "products": "통오리,정육,오리털,훈연육"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 160876,
+    "netIncome": 6074,
+    "operatingIncome": 6752,
+    "netDebt": 23685
+   },
    "stockCode": "208140",
    "close": 2095,
    "closeDate": "2026-12-22",
@@ -202,6 +332,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2016-07-25",
    "filed": "2016-03-22",
+   "info": {
+    "ceo": "이승호, 이주성(각자)",
+    "address": "경상남도 함안군 가야읍 함마대로 1256-40 사내리 1257, 1256",
+    "homepage": "www.cenotec.com",
+    "phone": "055-584-9181",
+    "industry": "기타 비금속 광물제품 제조업",
+    "products": "세라믹비드,이차전지 첨가제, 플럭스, 분체"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35638,
+    "netIncome": 1349,
+    "operatingIncome": 3170,
+    "netDebt": 25951
+   },
    "stockCode": "222420",
    "close": 943,
    "closeDate": "2026-12-22",
@@ -224,6 +369,22 @@
    "auditor": "삼화회계법인",
    "listing": "2016-09-09",
    "filed": "2016-05-24",
+   "info": {
+    "ceo": "조원희(단독대표)",
+    "address": "경기도 성남시 수정구 금토로80번길 37 인피니티타워 W동 4층",
+    "homepage": "www.jiransecurity.com",
+    "phone": "02-569-6110",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "보안 소프트웨어"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 38928,
+    "netIncome": 1837,
+    "operatingIncome": 2483,
+    "da": 1327,
+    "netDebt": -3943
+   },
    "stockCode": "208350",
    "close": 4000,
    "closeDate": "2026-12-22",
@@ -246,6 +407,21 @@
    "auditor": "한울회계법인",
    "listing": "2016-09-13",
    "filed": "2016-06-08",
+   "info": {
+    "ceo": "유병탁",
+    "address": "대전광역시 유성구 신성로 155 (신성동)",
+    "homepage": "www.selvashealthcare.com",
+    "phone": "042-864-4460",
+    "industry": "의료용 기기 제조업",
+    "products": "체성분측정기, 혈압계, 점자정보단말기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 30825,
+    "netIncome": 3889,
+    "operatingIncome": -162,
+    "netDebt": -8331
+   },
    "stockCode": "208370",
    "close": 2240,
    "closeDate": "2026-12-22",
@@ -268,6 +444,12 @@
    "auditor": "삼정회계법인",
    "listing": "2016-10-06",
    "filed": "2016-06-17",
+   "info": {
+    "ceo": "김동전",
+    "address": "서울특별시 중구 삼일대로6길 5 (충무로2가, 조양빌딩신관) 5~8층",
+    "homepage": "www.momstouchandco.com",
+    "phone": "02-418-8884"
+   },
    "stockCode": "220630"
   },
   {
@@ -287,6 +469,21 @@
    "auditor": "신아회계법인",
    "listing": "2016-10-05",
    "filed": "2016-06-16",
+   "info": {
+    "ceo": "김용일, 진성필",
+    "address": "경기도 성남시 수정구 달래내로 46 성남글로벌융합센터 210호",
+    "homepage": "www.glpt.co.kr",
+    "phone": "031-739-5220",
+    "industry": "생활용품 도매업",
+    "products": "의약품 연구개발업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35268,
+    "netIncome": 12,
+    "operatingIncome": 268,
+    "netDebt": 15386
+   },
    "stockCode": "204840",
    "close": 2940,
    "closeDate": "2026-12-22",
@@ -309,6 +506,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2016-10-05",
    "filed": "2016-06-28",
+   "info": {
+    "ceo": "서정교, 김경호(공동대표이사)",
+    "address": "서울특별시 강남구 학동로 231 백영논현센터 9층",
+    "homepage": "fsn.co.kr",
+    "phone": "02-541-3126",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "카울리"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 272290,
+    "netIncome": -18891,
+    "operatingIncome": 30518,
+    "netDebt": -26559
+   },
    "stockCode": "214270",
    "close": 1170,
    "closeDate": "2026-12-22",
@@ -330,6 +542,19 @@
    "merged": "2016-11-09",
    "auditor": "한성회계법인",
    "filed": "2016-08-29",
+   "info": {
+    "ceo": "위용현",
+    "address": "부산광역시 강서구 명지국제2로28번길 34 에코팰리스 318호",
+    "homepage": "www.aiitone.com",
+    "phone": "02-852-1007"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 9708,
+    "netIncome": -1085,
+    "operatingIncome": -308,
+    "netDebt": 2888
+   },
    "stockCode": "230980"
   },
   {
@@ -348,6 +573,21 @@
    "merged": "2016-11-15",
    "auditor": "이촌회계법인",
    "filed": "2016-09-02",
+   "info": {
+    "ceo": "안성현",
+    "address": "경기도 성남시 중원구 둔촌대로541번길 29 상대원동 3층",
+    "homepage": "www.drtech.com",
+    "phone": "031-779-7400",
+    "industry": "의료용 기기 제조업",
+    "products": "X-ray Detector, X-ray System"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 116304,
+    "netIncome": -24027,
+    "operatingIncome": -13894,
+    "netDebt": -1568
+   },
    "stockCode": "214680",
    "close": 3370,
    "closeDate": "2026-12-22",
@@ -369,6 +609,21 @@
    "merged": "2016-11-29",
    "auditor": "원지회계법인",
    "filed": "2016-08-23",
+   "info": {
+    "ceo": "강율빈",
+    "address": "서울특별시 강남구 언주로 428 9층~15층",
+    "homepage": "neptunecompany.kr/",
+    "phone": "02-562-4100",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "모바일게임"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 122531,
+    "netIncome": -40174,
+    "operatingIncome": 2492,
+    "netDebt": -29396
+   },
    "stockCode": "217270",
    "close": 1980,
    "closeDate": "2026-12-22",
@@ -391,6 +646,22 @@
    "auditor": "회계법인 길인",
    "listing": "2017-01-20",
    "filed": "2016-10-06",
+   "info": {
+    "ceo": "김성현",
+    "address": "대구광역시 동구 팔공로47길 37 -",
+    "homepage": "sfanexel.co.kr",
+    "phone": "053-593-1552",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "이차전지 전극공정 장비, 증착·검사·측정 장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 407181,
+    "netIncome": 28732,
+    "operatingIncome": 33510,
+    "da": 6361,
+    "netDebt": -209198
+   },
    "stockCode": "222080",
    "close": 7200,
    "closeDate": "2026-12-22",
@@ -413,6 +684,21 @@
    "auditor": "다산회계법인",
    "listing": "2017-01-20",
    "filed": "2016-10-20",
+   "info": {
+    "ceo": "배웅식",
+    "address": "서울특별시 성동구 아차산로 126 10층 (성수동2가, 더리브세종타워)",
+    "homepage": "www.dreamsecurity.com",
+    "phone": "02-2233-5533",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "정보보안솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 318851,
+    "netIncome": 8281,
+    "operatingIncome": 22485,
+    "netDebt": 139001
+   },
    "stockCode": "203650",
    "close": 3805,
    "closeDate": "2026-12-22",
@@ -434,6 +720,21 @@
    "merged": "2017-01-25",
    "auditor": "신영회계법인",
    "filed": "2016-11-04",
+   "info": {
+    "ceo": "정화청",
+    "address": "경기도 고양시 덕양구 동송로 30 18층(동산동, 삼송더샵미디어시티 제엠비엔스튜디오동)",
+    "homepage": "dydbio.com",
+    "phone": "070-4047-5284",
+    "industry": "생활용품 도매업",
+    "products": "화장품 유통"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 44903,
+    "netIncome": -13722,
+    "operatingIncome": -490,
+    "netDebt": -281
+   },
    "stockCode": "219550",
    "close": 962,
    "closeDate": "2026-12-22",
@@ -456,6 +757,21 @@
    "auditor": "진일회계법인",
    "listing": "2017-03-21",
    "filed": "2016-12-16",
+   "info": {
+    "ceo": "김지헌",
+    "address": "경기도 성남시 분당구 판교로 253 이노밸리C동 2층 203호",
+    "homepage": "www.mobiis.com/",
+    "phone": "031-8018-8484",
+    "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+    "products": "핵융합 제어솔루션 및 스마트팩토리 통합솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 5098,
+    "netIncome": -1053,
+    "operatingIncome": -2935,
+    "netDebt": -32192
+   },
    "stockCode": "250060",
    "close": 3145,
    "closeDate": "2026-12-22",
@@ -477,6 +793,12 @@
    "merged": "2017-03-28",
    "auditor": "태성회계법인",
    "filed": "2016-12-26",
+   "info": {
+    "ceo": "송시환",
+    "address": "경기도 용인시 처인구 양지면 남평로 240 (주)켐온",
+    "homepage": "www.chemon.co.kr",
+    "phone": "031-888-6634"
+   },
    "stockCode": "217600"
   },
   {
@@ -487,6 +809,7 @@
    "rcept": "20170206000148",
    "coPrice": 125596,
    "spacPrice": 2010,
+   "ratio": 62.4856,
    "value": 100476800000,
    "newShares": 49988456,
    "board": "2016-09-29",
@@ -494,6 +817,21 @@
    "auditor": "도원회계법인",
    "listing": "2017-04-05",
    "filed": "2016-12-23",
+   "info": {
+    "ceo": "최명배, 장성진 (각자대표)",
+    "address": "경기도 성남시 분당구 판교로255번길 28 (삼평동, 디에이치케이솔루션빌딩 7층)",
+    "homepage": "yikcorp.com",
+    "phone": "031-639-9180",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "메모리 웨이퍼 테스터"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 272630,
+    "netIncome": 19288,
+    "operatingIncome": 16990,
+    "netDebt": -1664
+   },
    "stockCode": "232140",
    "close": 16060,
    "closeDate": "2026-12-22",
@@ -516,6 +854,21 @@
    "auditor": "이촌회계법인",
    "listing": "2017-04-28",
    "filed": "2017-01-16",
+   "info": {
+    "ceo": "최진희",
+    "address": "서울특별시 금천구 디지털로 178 가산퍼블릭 A동 609호",
+    "homepage": "toebox.com",
+    "phone": "02-6101-3639",
+    "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+    "products": "유아동 신발"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 39700,
+    "netIncome": -1248,
+    "operatingIncome": 4,
+    "netDebt": 2134
+   },
    "stockCode": "215480",
    "close": 1777,
    "closeDate": "2026-12-22",
@@ -538,6 +891,20 @@
    "auditor": "인덕회계법인",
    "listing": "2017-05-08",
    "filed": "2017-01-16",
+   "info": {
+    "ceo": "GAO FEI",
+    "address": "인천광역시 연수구 송도미래로 30 송도스마트밸리 이동 1507호",
+    "phone": "02-750-5644",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "기업 인수 합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 43687,
+    "netIncome": -11123,
+    "operatingIncome": -9189,
+    "netDebt": 9773
+   },
    "stockCode": "215790",
    "close": 1820,
    "closeDate": "2026-12-22",
@@ -560,6 +927,21 @@
    "auditor": "정진회계법인",
    "listing": "2017-04-28",
    "filed": "2017-01-17",
+   "info": {
+    "ceo": "문병석",
+    "address": "경기도 화성시 동탄기흥로 593-8 콜마 바이오클러스터",
+    "homepage": "kolmarbiotech.com",
+    "phone": "031-280-5200",
+    "industry": "자연과학 및 공학 연구개발업",
+    "products": "동물실험,CRO서비스,사육장비,세척장비등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 37587,
+    "netIncome": -5547,
+    "operatingIncome": -3904,
+    "netDebt": 12676
+   },
    "stockCode": "215380",
    "close": 1698,
    "closeDate": "2026-12-22",
@@ -581,6 +963,21 @@
    "merged": "2017-04-30",
    "auditor": "한빛회계법인",
    "filed": "2017-02-09",
+   "info": {
+    "ceo": "박을성, 이훈창",
+    "address": "전라남도 장성군 장성읍 영천로 35 고려시멘트",
+    "homepage": "koreacement.co.kr",
+    "phone": "061-390-6575",
+    "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+    "products": "시멘트, 레미콘"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 71843,
+    "netIncome": 656,
+    "operatingIncome": 7402,
+    "netDebt": -2218
+   },
    "stockCode": "198440",
    "close": 1196,
    "closeDate": "2026-12-22",
@@ -603,6 +1000,21 @@
    "auditor": "이촌회계법인",
    "listing": "2017-06-12",
    "filed": "2017-03-15",
+   "info": {
+    "ceo": "박용현",
+    "address": "서울특별시 강남구 남부순환로 2621 5층(도곡동, 에스앤아이강남빌딩)",
+    "homepage": "nexongames.co.kr",
+    "phone": "02-6421-7777",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "온라인 및 모바일 게임"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 179317,
+    "netIncome": -61820,
+    "operatingIncome": -60240,
+    "netDebt": -56164
+   },
    "stockCode": "225570",
    "close": 7410,
    "closeDate": "2026-12-22",
@@ -625,6 +1037,21 @@
    "auditor": "이촌회계법인",
    "listing": "2017-09-01",
    "filed": "2017-05-26",
+   "info": {
+    "ceo": "조덕수",
+    "address": "경기도 과천시 과천대로12길 110 (문원동)",
+    "homepage": "www.rfhic.com",
+    "phone": "031-8069-3016",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "GaN 트랜지스터"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 185804,
+    "netIncome": 28657,
+    "operatingIncome": 30889,
+    "netDebt": -76967
+   },
    "stockCode": "218410",
    "close": 81100,
    "closeDate": "2026-12-22",
@@ -647,6 +1074,19 @@
    "auditor": "정진회계법인",
    "listing": "2017-08-31",
    "filed": "2017-06-01",
+   "info": {
+    "ceo": "김대은",
+    "address": "인천광역시 남동구 호구포로 194 제11층 제1117호(고잔동)",
+    "homepage": "www.sunshinefood.co.kr",
+    "phone": "032-819-6870"
+   },
+   "fin": {
+    "year": 2024,
+    "revenue": 35163,
+    "netIncome": -7350,
+    "operatingIncome": -6747,
+    "netDebt": -286
+   },
    "stockCode": "217620"
   },
   {
@@ -666,6 +1106,21 @@
    "auditor": "신아회계법인",
    "listing": "2017-09-19",
    "filed": "2017-06-19",
+   "info": {
+    "ceo": "이훈구",
+    "address": "충청북도 진천군 초평면 은암길 36 -",
+    "homepage": "www.sewha.co.kr",
+    "phone": "02-555-4019",
+    "industry": "기타 화학제품 제조업",
+    "products": "염모제 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 37645,
+    "netIncome": 1175,
+    "operatingIncome": 627,
+    "netDebt": -2249
+   },
    "stockCode": "252500",
    "close": 1711,
    "closeDate": "2026-12-22",
@@ -688,6 +1143,22 @@
    "auditor": "회계법인 원지",
    "listing": "2017-09-19",
    "filed": "2017-06-16",
+   "info": {
+    "ceo": "오태석",
+    "address": "서울특별시 중구 퇴계로 131 9층(충무로2가, 신일빌딩)",
+    "homepage": "global-taxfree.com",
+    "phone": "02-518-0837",
+    "industry": "금융 지원 서비스업",
+    "products": "환급창구운영사업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 154057,
+    "netIncome": 34722,
+    "operatingIncome": 28985,
+    "da": 2844,
+    "netDebt": -105934
+   },
    "stockCode": "204620",
    "close": 6300,
    "closeDate": "2026-12-22",
@@ -709,10 +1180,62 @@
    "merged": "2017-09-19",
    "auditor": "삼덕회계법인",
    "filed": "2017-06-27",
+   "info": {
+    "ceo": "이동훈",
+    "address": "경기도 안산시 단원구 능안로 7 -",
+    "homepage": "chemtros.com",
+    "phone": "031-491-0653",
+    "industry": "기타 화학제품 제조업",
+    "products": "기타화학제품 제조업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 56810,
+    "netIncome": -11841,
+    "operatingIncome": 1048,
+    "netDebt": -2941
+   },
    "stockCode": "220260",
    "close": 4040,
    "closeDate": "2026-12-22",
    "shares": 32072055
+  },
+  {
+   "co": "휴마시스",
+   "spac": "하이제2호기업인수목적",
+   "keep": "spac",
+   "corpCode": "01042979",
+   "rcept": "20170803000168",
+   "coPrice": 8480,
+   "spacPrice": 2000,
+   "ratio": 4.24,
+   "value": 41363218240,
+   "newShares": 20681609,
+   "board": "2017-05-08",
+   "meeting": "2017-08-25",
+   "merged": "2017-09-26",
+   "auditor": "한울회계법인",
+   "filed": "2017-07-13",
+   "info": {
+    "ceo": "박우람",
+    "address": "경기도 군포시 군포첨단산업2로 37 (부곡동) 휴마시스㈜",
+    "homepage": "www.humasis.com",
+    "phone": "031-8085-6200",
+    "industry": "의료용품 및 기타 의약 관련제품 제조업",
+    "products": "체외진단키트"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 30113,
+    "netIncome": -15621,
+    "operatingIncome": -10553,
+    "da": 3000,
+    "netDebt": -15717
+   },
+   "stockCode": "205470",
+   "close": 2350,
+   "closeDate": "2026-12-22",
+   "shares": 22618920
   },
   {
    "co": "이엑스티",
@@ -731,6 +1254,18 @@
    "auditor": "한미회계법인",
    "listing": "2017-12-18",
    "filed": "2017-09-06",
+   "info": {
+    "ceo": "권혁범(권한대행)",
+    "address": "서울특별시 금천구 가산디지털1로 165 1401호, 1402호 (가산동)",
+    "phone": "02-6114-0920"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 17155,
+    "netIncome": -45918,
+    "operatingIncome": -8603,
+    "netDebt": -2267
+   },
    "stockCode": "226360"
   },
   {
@@ -749,6 +1284,21 @@
    "merged": "2017-12-01",
    "auditor": "참회계법인",
    "filed": "2017-09-11",
+   "info": {
+    "ceo": "최영석",
+    "address": "서울특별시 강북구 도봉로54길 6 로보로보빌딩(미아동)",
+    "homepage": "www.roborobo.co.kr",
+    "phone": "02-909-5050",
+    "industry": "기타 전기장비 제조업",
+    "products": "교육용로봇"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 13362,
+    "netIncome": -1361,
+    "operatingIncome": -1959,
+    "netDebt": -1616
+   },
    "stockCode": "215100",
    "close": 3625,
    "closeDate": "2026-12-22",
@@ -771,6 +1321,22 @@
    "auditor": "한미회계법인",
    "listing": "2017-12-28",
    "filed": "2017-09-13",
+   "info": {
+    "ceo": "이재환",
+    "address": "서울특별시 송파구 법원로9길 26 D동 506 ~ 512호(문정동, H business PARK)",
+    "homepage": "www.milaebio.com",
+    "phone": "02-2203-7397",
+    "industry": "동물용 사료 및 조제식품 제조업",
+    "products": "동물용 사료 및 조제식품 제조업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 67555,
+    "netIncome": -3259,
+    "operatingIncome": -1443,
+    "da": 2238,
+    "netDebt": 2876
+   },
    "stockCode": "218150",
    "close": 1506,
    "closeDate": "2026-12-22",
@@ -793,6 +1359,11 @@
    "auditor": "이촌회계법인",
    "listing": "2018-01-04",
    "filed": "2017-09-05",
+   "info": {
+    "ceo": "전세훈",
+    "address": "서울특별시 영등포구 국제금융로 56",
+    "phone": "02-768-3488"
+   },
    "stockCode": "215580"
   },
   {
@@ -811,6 +1382,22 @@
    "merged": "2017-12-12",
    "auditor": "한영회계법인",
    "filed": "2017-09-21",
+   "info": {
+    "ceo": "Jun-oh Yoon",
+    "address": "서울특별시 강남구 테헤란로 208 클래시스",
+    "homepage": "classys.co.kr",
+    "phone": "02-1544-3481",
+    "industry": "의료용 기기 제조업",
+    "products": "미용의료기기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 336820,
+    "netIncome": 131936,
+    "operatingIncome": 170601,
+    "da": 14468,
+    "netDebt": 46579
+   },
    "stockCode": "214150",
    "close": 25550,
    "closeDate": "2026-12-22",
@@ -833,6 +1420,21 @@
    "auditor": "이촌회계법인",
    "listing": "2018-02-13",
    "filed": "2017-11-03",
+   "info": {
+    "ceo": "박원희",
+    "address": "서울특별시 강남구 논현로28길 9 유진빌딩 3층",
+    "homepage": "fashion-platform.co.kr",
+    "phone": "02-573-1292",
+    "industry": "봉제의복 제조업",
+    "products": "여성복"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 106301,
+    "netIncome": 2738,
+    "operatingIncome": 8363,
+    "netDebt": 1178
+   },
    "stockCode": "225590",
    "close": 3210,
    "closeDate": "2026-12-22",
@@ -854,10 +1456,62 @@
    "merged": "2018-03-13",
    "auditor": "한울회계법인",
    "filed": "2017-12-20",
+   "info": {
+    "ceo": "김종식",
+    "address": "경상북도 포항시 남구 철강로 290 (주)유에스티",
+    "homepage": "www.u-st.co.kr",
+    "phone": "02-6121-6778",
+    "industry": "1차 철강 제조업",
+    "products": "스테인레스강관"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 57967,
+    "netIncome": 2444,
+    "operatingIncome": 2332,
+    "netDebt": -25250
+   },
    "stockCode": "263770",
    "close": 1575,
    "closeDate": "2026-12-22",
    "shares": 23700172
+  },
+  {
+   "co": "러셀",
+   "spac": "하이제3호기업인수목적",
+   "keep": "spac",
+   "corpCode": "01068348",
+   "rcept": "20180320000294",
+   "coPrice": 26062,
+   "spacPrice": 2000,
+   "ratio": 13.031,
+   "value": 52124000000,
+   "newShares": 26062000,
+   "board": "2017-11-16",
+   "meeting": "2018-03-30",
+   "merged": "2018-05-02",
+   "auditor": "한울회계법인",
+   "filed": "2018-02-22",
+   "info": {
+    "ceo": "권순욱",
+    "address": "충청북도 청주시 흥덕구 옥산면 옥산산단로 36 (호죽리)",
+    "homepage": "www.erussell.co.kr/",
+    "phone": "043-532-8818",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "반도체장비 리퍼비시"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 27070,
+    "netIncome": -5081,
+    "operatingIncome": -5173,
+    "da": 758,
+    "netDebt": -23458
+   },
+   "stockCode": "217500",
+   "close": 1245,
+   "closeDate": "2026-12-22",
+   "shares": 31812000
   },
   {
    "co": "한송네오텍",
@@ -875,6 +1529,19 @@
    "merged": "2018-06-28",
    "auditor": "이촌회계법인",
    "filed": "2018-04-17",
+   "info": {
+    "ceo": "최진규",
+    "address": "경상북도 구미시 1공단로7길 36-1 -",
+    "homepage": "sysneotech.com",
+    "phone": "054-462-9930"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 25405,
+    "netIncome": 531,
+    "operatingIncome": 2226,
+    "netDebt": 4319
+   },
    "stockCode": "226440"
   },
   {
@@ -893,6 +1560,21 @@
    "merged": "2018-08-24",
    "auditor": "안세회계법인",
    "filed": "2018-06-12",
+   "info": {
+    "ceo": "김윤세",
+    "address": "경상남도 함양군 수동면 수동농공길 23-26 -",
+    "homepage": "www.insanga.co.kr",
+    "phone": "055-963-9991",
+    "industry": "기타 식품 제조업",
+    "products": "죽염 및 죽염응용식품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35804,
+    "netIncome": 652,
+    "operatingIncome": 2306,
+    "netDebt": 26445
+   },
    "stockCode": "277410",
    "close": 7690,
    "closeDate": "2026-12-22",
@@ -915,6 +1597,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2018-10-29",
    "filed": "2018-07-31",
+   "info": {
+    "ceo": "여민주",
+    "address": "서울특별시 강남구 선릉로90길 14 프레티늄 빌딩",
+    "phone": "02-3787-2429",
+    "industry": "기타 화학제품 제조업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 46013,
+    "netIncome": -14826,
+    "operatingIncome": -8330,
+    "da": 1500,
+    "netDebt": 7666
+   },
    "stockCode": "226340",
    "close": 2610,
    "closeDate": "2026-12-22",
@@ -936,6 +1633,21 @@
    "merged": "2018-10-24",
    "auditor": "대주회계법인",
    "filed": "2018-08-10",
+   "info": {
+    "ceo": "김재섭, 이욱재 (각자대표)",
+    "address": "경기도 안성시 원곡면 원당로 157 -",
+    "homepage": "www.n2tech.kr",
+    "phone": "031-651-6004",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "반도체장비 부품 제조업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 28764,
+    "netIncome": 18963,
+    "operatingIncome": 9439,
+    "netDebt": -15068
+   },
    "stockCode": "227950",
    "close": 1365,
    "closeDate": "2026-12-22",
@@ -958,6 +1670,21 @@
    "auditor": "신승회계법인",
    "listing": "2018-11-15",
    "filed": "2018-08-13",
+   "info": {
+    "ceo": "정종민",
+    "address": "경기도 성남시 수정구 금토로80번길 40 C동",
+    "homepage": "www.hfrnet.com",
+    "phone": "031-712-7768",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "유선 및 무선통신장비 제조 및 제조서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 141983,
+    "netIncome": -309,
+    "operatingIncome": -1582,
+    "netDebt": 25708
+   },
    "stockCode": "230240",
    "close": 14910,
    "closeDate": "2026-12-22",
@@ -979,6 +1706,22 @@
    "merged": "2018-09-05",
    "auditor": "한울회계법인",
    "filed": "2018-06-19",
+   "info": {
+    "ceo": "백승원(BAIK BRIAN SEUNG WON)",
+    "address": "경기도 평택시 포승읍 평택항로268번길 121 -",
+    "homepage": "kmkmp.com",
+    "phone": "02-3477-8422",
+    "industry": "기타 화학제품 제조업",
+    "products": "구강제품, 화장품,기타 생활용품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 15990,
+    "netIncome": -3968,
+    "operatingIncome": -2923,
+    "da": 929,
+    "netDebt": -351
+   },
    "stockCode": "225430",
    "close": 698,
    "closeDate": "2026-12-22",
@@ -1000,6 +1743,21 @@
    "merged": "2018-11-21",
    "auditor": "지율회계법인",
    "filed": "2018-08-29",
+   "info": {
+    "ceo": "정철, 김화중(공동대표이사)",
+    "address": "서울특별시 강서구 마곡중앙8로3길 41 (마곡동, 나무기술 마곡R&D센터)",
+    "homepage": "namutech.co.kr",
+    "phone": "031-8017-3900",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "응용소프트웨어 개발 및 공급업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 102273,
+    "netIncome": -2810,
+    "operatingIncome": 2251,
+    "netDebt": -7309
+   },
    "stockCode": "242040",
    "close": 2650,
    "closeDate": "2026-12-22",
@@ -1022,6 +1780,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2019-01-31",
    "filed": "2018-11-08",
+   "info": {
+    "ceo": "염동현",
+    "address": "경기도 안양시 동안구 시민대로327번길 12-26 주식회사 네오셈",
+    "homepage": "www.neosem.com",
+    "phone": "031-8091-0853",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "반도체 검사장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 63937,
+    "netIncome": 5342,
+    "operatingIncome": 4055,
+    "netDebt": -16151
+   },
    "stockCode": "253590",
    "close": 12610,
    "closeDate": "2026-12-22",
@@ -1044,6 +1817,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2019-06-10",
    "filed": "2019-03-04",
+   "info": {
+    "ceo": "김남현",
+    "address": "서울특별시 서초구 반포대로 3 이스트빌딩 -",
+    "homepage": "www.zuminternet.com",
+    "phone": "02-583-4640",
+    "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+    "products": "줌닷컴, 뉴썸 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 15584,
+    "netIncome": -6390,
+    "operatingIncome": -5578,
+    "netDebt": -11414
+   },
    "stockCode": "239340",
    "close": 2810,
    "closeDate": "2026-12-22",
@@ -1066,6 +1854,21 @@
    "auditor": "신승회계법인",
    "listing": "2019-07-16",
    "filed": "2019-04-15",
+   "info": {
+    "ceo": "안범모, 강대현",
+    "address": "충청남도 아산시 둔포면 아산밸리로 89 -",
+    "homepage": "www.pointeng.co.kr",
+    "phone": "070-4465-7318",
+    "industry": "기타 금속 가공제품 제조업",
+    "products": "디스플레이 및 반도체 장비 부품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35965,
+    "netIncome": -5922,
+    "operatingIncome": 832,
+    "netDebt": 4246
+   },
    "stockCode": "256630",
    "close": 3025,
    "closeDate": "2026-12-22",
@@ -1088,6 +1891,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2019-07-26",
    "filed": "2019-05-02",
+   "info": {
+    "ceo": "홍근의",
+    "address": "경기도 용인시 기흥구 흥덕1로 13 흥덕아이티밸리 1901호, (주)지니틱스",
+    "homepage": "www.zinitix.com",
+    "phone": "031-8065-6000",
+    "industry": "반도체 제조업",
+    "products": "반도체 IC"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 36380,
+    "netIncome": -9578,
+    "operatingIncome": -8553,
+    "netDebt": 1518
+   },
    "stockCode": "303030",
    "close": 1203,
    "closeDate": "2026-12-22",
@@ -1109,6 +1927,21 @@
    "merged": "2019-09-09",
    "auditor": "삼화회계법인",
    "filed": "2019-06-24",
+   "info": {
+    "ceo": "신정관",
+    "address": "경기도 성남시 분당구 황새울로258번길 31 11층",
+    "homepage": "www.aloys.co.kr",
+    "phone": "070-8680-5501",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "안드로이드 OTT 멀티미디어 디바이스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 42913,
+    "netIncome": 4965,
+    "operatingIncome": 6539,
+    "netDebt": 31046
+   },
    "stockCode": "297570",
    "close": 3655,
    "closeDate": "2026-12-22",
@@ -1131,6 +1964,21 @@
    "auditor": "한울회계법인",
    "listing": "2019-11-15",
    "filed": "2019-08-09",
+   "info": {
+    "ceo": "김형철",
+    "address": "경기도 성남시 중원구 사기막골로 177 금강하이테크밸리 619호",
+    "homepage": "www.xavis.co.kr",
+    "phone": "031-740-3820",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "자동엑스레이검사장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 27895,
+    "netIncome": -3967,
+    "operatingIncome": -3920,
+    "netDebt": -3416
+   },
    "stockCode": "254120",
    "close": 3115,
    "closeDate": "2026-12-22",
@@ -1153,6 +2001,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2019-12-03",
    "filed": "2019-08-22",
+   "info": {
+    "ceo": "최완규",
+    "address": "대구광역시 달서구 성서공단로11길 62 대구테크노파크 벤처공장 1호관 405호(사무실),502호, 503호, 206호,",
+    "homepage": "www.bnckorea.co.kr",
+    "phone": "070-7116-0059",
+    "industry": "기초 의약물질 제조업",
+    "products": "필러 등 생체재료의료물질 개발"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 95899,
+    "netIncome": 2837,
+    "operatingIncome": 1630,
+    "netDebt": -74238
+   },
    "stockCode": "256840",
    "close": 2595,
    "closeDate": "2026-12-22",
@@ -1174,6 +2037,21 @@
    "merged": "2019-12-02",
    "auditor": "이정지율회계법인",
    "filed": "2019-09-17",
+   "info": {
+    "ceo": "심재귀",
+    "address": "인천광역시 서구 파랑로466번길 30 (청라동) -",
+    "homepage": "www.elensys.co.kr",
+    "phone": "032-573-7542",
+    "industry": "전자부품 제조업",
+    "products": "비데도어락부품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 69575,
+    "netIncome": 4241,
+    "operatingIncome": 3886,
+    "netDebt": -3549
+   },
    "stockCode": "264850",
    "close": 6370,
    "closeDate": "2026-12-22",
@@ -1196,6 +2074,21 @@
    "auditor": "가율회계법인",
    "listing": "2019-12-27",
    "filed": "2019-09-30",
+   "info": {
+    "ceo": "송성근",
+    "address": "충청남도 천안시 동남구 수신면 장산동길 32 아이엘사이언스 천안공장",
+    "homepage": "il.co.kr",
+    "phone": "031-757-5100",
+    "industry": "전구 및 조명장치 제조업",
+    "products": "LED용 실리콘렌즈 외"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 102864,
+    "netIncome": -11106,
+    "operatingIncome": -8502,
+    "netDebt": -1309
+   },
    "stockCode": "307180",
    "close": 3835,
    "closeDate": "2026-12-22",
@@ -1218,6 +2111,21 @@
    "auditor": "이촌회계법인",
    "listing": "2019-12-30",
    "filed": "2019-10-08",
+   "info": {
+    "ceo": "배환국",
+    "address": "경기도 과천시 과천대로7나길 9 5층(갈현동,디엑스타워)",
+    "homepage": "www.softcamp.co.kr",
+    "phone": "02-2219-2416",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "통합보안솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 25722,
+    "netIncome": 3781,
+    "operatingIncome": 2982,
+    "netDebt": -439
+   },
    "stockCode": "258790",
    "close": 6880,
    "closeDate": "2026-12-22",
@@ -1239,6 +2147,20 @@
    "merged": "2020-01-28",
    "auditor": "이촌회계법인",
    "filed": "2019-11-14",
+   "info": {
+    "ceo": "허준영(각자 대표이사), 이광노(각자 대표이사)",
+    "address": "경기도 안양시 동안구 부림로 146 네온테크 -",
+    "phone": "02-369-3972",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 75811,
+    "netIncome": -4034,
+    "operatingIncome": 1632,
+    "netDebt": 29271
+   },
    "stockCode": "306620",
    "close": 1362,
    "closeDate": "2026-12-22",
@@ -1261,6 +2183,21 @@
    "auditor": "삼덕회계법인",
    "listing": "2020-02-07",
    "filed": "2019-10-17",
+   "info": {
+    "ceo": "전승택",
+    "address": "서울특별시 영등포구 국제금융로 10 28층(여의도동, Three IFC)",
+    "homepage": "www.aniplustv.com",
+    "phone": "070-7162-3715",
+    "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+    "products": "방송통신사업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 150300,
+    "netIncome": 12071,
+    "operatingIncome": 22684,
+    "netDebt": -32053
+   },
    "stockCode": "310200",
    "close": 2440,
    "closeDate": "2026-12-22",
@@ -1282,6 +2219,21 @@
    "merged": "2020-02-18",
    "auditor": "삼도회계법인",
    "filed": "2019-12-06",
+   "info": {
+    "ceo": "김재섭",
+    "address": "경기도 성남시 수정구 창업로 43 4층 제비-402호(시흥동,판교글로벌비즈센터)",
+    "homepage": "www.aptn-inc.com",
+    "phone": "031-757-2023",
+    "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+    "products": "지열냉난방시스템"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 16895,
+    "netIncome": -23431,
+    "operatingIncome": -11157,
+    "netDebt": -9763
+   },
    "stockCode": "270520",
    "close": 254,
    "closeDate": "2026-12-22",
@@ -1304,6 +2256,21 @@
    "auditor": "이촌회계법인",
    "listing": "2020-03-23",
    "filed": "2019-12-13",
+   "info": {
+    "ceo": "김진동",
+    "address": "세종특별자치시 전의면 산단길 22-144 -",
+    "homepage": "www.lake-led.com",
+    "phone": "044-414-9400",
+    "industry": "기타 화학제품 제조업",
+    "products": "LED, 반도체 소재 및 석유화학촉매"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 141234,
+    "netIncome": 7688,
+    "operatingIncome": 13271,
+    "netDebt": 179443
+   },
    "stockCode": "281740",
    "close": 13060,
    "closeDate": "2026-12-22",
@@ -1325,6 +2292,21 @@
    "merged": "2020-03-31",
    "auditor": "이정지율회계법인",
    "filed": "2019-12-20",
+   "info": {
+    "ceo": "박근노",
+    "address": "경기도 평택시 진위면 마산6로 6 -",
+    "homepage": "www.naintec.co.kr",
+    "phone": "031-476-0305",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "이차전지 제조 장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 82369,
+    "netIncome": -17699,
+    "operatingIncome": -8924,
+    "netDebt": 13381
+   },
    "stockCode": "267320",
    "close": 2055,
    "closeDate": "2026-12-22",
@@ -1347,6 +2329,21 @@
    "auditor": "한미회계법인",
    "listing": "2020-06-08",
    "filed": "2020-02-21",
+   "info": {
+    "ceo": "이기섭",
+    "address": "경기도 성남시 분당구 대왕판교로 660 유스페이스1 A동 1210호 일부",
+    "homepage": "www.kainosmedicine.com",
+    "phone": "02-567-7417",
+    "industry": "자연과학 및 공학 연구개발업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 1172,
+    "netIncome": -7785,
+    "operatingIncome": -6439,
+    "netDebt": -2866
+   },
    "stockCode": "284620",
    "close": 1087,
    "closeDate": "2026-12-22",
@@ -1369,6 +2366,21 @@
    "auditor": "삼도회계법인",
    "listing": "2020-07-03",
    "filed": "2020-03-27",
+   "info": {
+    "ceo": "심기봉",
+    "address": "대구광역시 달서구 성서서로 99 덴티스",
+    "homepage": "www.dentis.co.kr",
+    "phone": "053-589-3560",
+    "industry": "의료용 기기 제조업",
+    "products": "임플란트외"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 114245,
+    "netIncome": -14197,
+    "operatingIncome": -10414,
+    "netDebt": 85259
+   },
    "stockCode": "261200",
    "close": 2320,
    "closeDate": "2026-12-22",
@@ -1391,6 +2403,21 @@
    "auditor": "회계법인 동행",
    "listing": "2020-08-06",
    "filed": "2020-04-29",
+   "info": {
+    "ceo": "김백산",
+    "address": "경기도 군포시 고산로 166 104동 1001호",
+    "homepage": "www.wintec.co.kr",
+    "phone": "031-429-2401",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "비전검사장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 11463,
+    "netIncome": -21924,
+    "operatingIncome": -5048,
+    "netDebt": -4715
+   },
    "stockCode": "320000",
    "close": 4565,
    "closeDate": "2026-12-22",
@@ -1413,6 +2440,21 @@
    "auditor": "이촌회계법인",
    "listing": "2020-08-05",
    "filed": "2020-04-22",
+   "info": {
+    "ceo": "김종원, 최호준(각자 대표이사)",
+    "address": "경기도 성남시 수정구 금토로 69 다우디지털스퀘어 5층",
+    "homepage": "www.wisebirds.co",
+    "phone": "02-538-8897",
+    "industry": "광고업",
+    "products": "광고대행"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 45521,
+    "netIncome": 1881,
+    "operatingIncome": 7575,
+    "netDebt": 13220
+   },
    "stockCode": "273060",
    "close": 9760,
    "closeDate": "2026-12-22",
@@ -1435,6 +2477,21 @@
    "auditor": "정진세림회계법인",
    "listing": "2020-10-13",
    "filed": "2020-06-30",
+   "info": {
+    "ceo": "김석철",
+    "address": "서울특별시 서초구 강남대로 279 4,5층(서초동, 백향빌딩)",
+    "homepage": "www.kimyoung.co.kr",
+    "phone": "02-3456-8013",
+    "industry": "일반 교습 학원",
+    "products": "오프라인 학원, 온라인강의"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 119488,
+    "netIncome": 20720,
+    "operatingIncome": 19067,
+    "netDebt": -10350
+   },
    "stockCode": "339950",
    "close": 2275,
    "closeDate": "2026-12-22",
@@ -1457,6 +2514,19 @@
    "auditor": "한울회계법인",
    "listing": "2020-11-26",
    "filed": "2020-08-13",
+   "info": {
+    "ceo": "이은천",
+    "address": "경기도 성남시 분당구 판교로 744 분당테크노파크 C동 808호,809호",
+    "homepage": "www.viol.co.kr",
+    "phone": "031-8017-7893"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 60142,
+    "netIncome": 23834,
+    "operatingIncome": 28611,
+    "netDebt": -74572
+   },
    "stockCode": "335890"
   },
   {
@@ -1476,6 +2546,21 @@
    "auditor": "이정지율회계법인",
    "listing": "2020-12-01",
    "filed": "2020-08-28",
+   "info": {
+    "ceo": "이윤석",
+    "address": "서울특별시 송파구 삼학사로 47(삼전동) -",
+    "homepage": "wsi-healthcare.com/",
+    "phone": "02-6952-2839",
+    "industry": "생활용품 도매업",
+    "products": "의약품, 의료기기 도소매"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 51706,
+    "netIncome": -3630,
+    "operatingIncome": 3916,
+    "netDebt": -6965
+   },
    "stockCode": "299170",
    "close": 1256,
    "closeDate": "2026-12-22",
@@ -1498,6 +2583,20 @@
    "auditor": "참회계법인",
    "listing": "2020-12-24",
    "filed": "2020-08-26",
+   "info": {
+    "ceo": "송윤섭 (단독대표이사)",
+    "address": "서울특별시 서초구 매헌로 16 하이브랜드 패션관 5층(양재동, 라시따델라모다)",
+    "phone": "070-4077-3221",
+    "industry": "기타 생활용품 소매업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 45981,
+    "netIncome": -18941,
+    "operatingIncome": -8769,
+    "netDebt": -1783
+   },
    "stockCode": "309930",
    "close": 795,
    "closeDate": "2026-12-22",
@@ -1520,6 +2619,21 @@
    "auditor": "이촌회계법인",
    "listing": "2020-12-28",
    "filed": "2020-08-31",
+   "info": {
+    "ceo": "안형조, 이태성",
+    "address": "서울특별시 영등포구 의사당대로1길 25 하남빌딩 901호",
+    "homepage": "-",
+    "phone": "02-568-1317",
+    "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+    "products": "콘텐츠 배급 및 제작"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 32900,
+    "netIncome": -13372,
+    "operatingIncome": -7094,
+    "netDebt": 7384
+   },
    "stockCode": "322780",
    "close": 1370,
    "closeDate": "2026-12-22",
@@ -1542,6 +2656,12 @@
    "auditor": "현대회계법인",
    "listing": "2020-12-30",
    "filed": "2020-08-24",
+   "info": {
+    "ceo": "-",
+    "address": "서울특별시 강남구 도곡로 204 동신빌딩 4층,5층",
+    "homepage": "www.mfmkorea.com",
+    "phone": "02-558-7828"
+   },
    "stockCode": "323230"
   },
   {
@@ -1560,6 +2680,22 @@
    "merged": "2020-12-15",
    "auditor": "한미회계법인",
    "filed": "2020-09-28",
+   "info": {
+    "ceo": "김용채",
+    "address": "서울특별시 영등포구 양평로 96 1층,6층,8층(양평동4가,티에스빌딩)",
+    "homepage": "www.tstrillion.co.kr",
+    "phone": "02-785-8296",
+    "industry": "기타 화학제품 제조업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 25087,
+    "netIncome": -2009,
+    "operatingIncome": 26,
+    "da": 85,
+    "netDebt": 9008
+   },
    "stockCode": "317240",
    "close": 4785,
    "closeDate": "2026-12-22",
@@ -1582,6 +2718,22 @@
    "auditor": "회계법인원지",
    "listing": "2020-12-30",
    "filed": "2020-09-14",
+   "info": {
+    "ceo": "홍종호",
+    "address": "경기도 안양시 동안구 학의로 282 B동 1516호 (관양동,금강펜테리움)",
+    "homepage": "없음",
+    "phone": "070-4894-6318",
+    "industry": "의약품 제조업",
+    "products": "기업 인수 및 합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 131039,
+    "netIncome": -4299,
+    "operatingIncome": -2576,
+    "da": 4862,
+    "netDebt": 14049
+   },
    "stockCode": "307750",
    "close": 2060,
    "closeDate": "2026-12-22",
@@ -1604,6 +2756,21 @@
    "auditor": "한울회계법인",
    "listing": "2021-02-09",
    "filed": "2020-10-21",
+   "info": {
+    "ceo": "김원일",
+    "address": "경상북도 구미시 1공단로5길 56 ㈜원바이오젠",
+    "homepage": "wonbiogen.co.kr",
+    "phone": "054-462-7965",
+    "industry": "의료용품 및 기타 의약 관련제품 제조업",
+    "products": "창상피복제, 습윤드레싱제"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35244,
+    "netIncome": 6615,
+    "operatingIncome": 7926,
+    "netDebt": -7893
+   },
    "stockCode": "307280",
    "close": 6830,
    "closeDate": "2026-12-22",
@@ -1626,6 +2793,21 @@
    "auditor": "대현회계법인",
    "listing": "2021-03-12",
    "filed": "2020-12-04",
+   "info": {
+    "ceo": "도익한",
+    "address": "서울시 종로구 율곡로 194 현대그룹빌딩",
+    "homepage": "www.hyundaimovex.com/",
+    "phone": "02-2072-6000",
+    "industry": "일반 목적용 기계 제조업",
+    "products": "물류자동화, IT서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 393941,
+    "netIncome": 11294,
+    "operatingIncome": 18213,
+    "netDebt": -36119
+   },
    "stockCode": "319400",
    "close": 18930,
    "closeDate": "2026-12-22",
@@ -1647,6 +2829,20 @@
    "merged": "2021-03-16",
    "auditor": "원지회계법인",
    "filed": "2020-12-28",
+   "info": {
+    "ceo": "이라미",
+    "address": "서울특별시 금천구 가마산로 96 대륭테크노타운8차 307호, 308호, 401호, 808호, 1015호",
+    "homepage": "www.jeisys.com/",
+    "phone": "02-2603-6417"
+   },
+   "fin": {
+    "year": 2024,
+    "revenue": 192076,
+    "netIncome": 21472,
+    "operatingIncome": 39974,
+    "da": 3511,
+    "netDebt": -25555
+   },
    "stockCode": "287410"
   },
   {
@@ -1665,6 +2861,21 @@
    "merged": "2021-04-29",
    "auditor": "이촌회계법인",
    "filed": "2021-02-05",
+   "info": {
+    "ceo": "김성욱",
+    "address": "부산광역시 강서구 녹산산단165로14번길 31 주식회사 일승",
+    "homepage": "ilseung.co.kr",
+    "phone": "051-831-4110",
+    "industry": "선박 및 보트 건조업",
+    "products": "환경장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 50674,
+    "netIncome": 7453,
+    "operatingIncome": 10863,
+    "netDebt": -21424
+   },
    "stockCode": "333430",
    "close": 2795,
    "closeDate": "2026-12-22",
@@ -1687,6 +2898,21 @@
    "auditor": "회계법인 원지",
    "listing": "2021-08-13",
    "filed": "2021-03-26",
+   "info": {
+    "ceo": "김삼연",
+    "address": "경기도 안양시 동안구 벌말로 112 주식회사 다보링크",
+    "homepage": "www.davolink.co.kr",
+    "phone": "031-387-3240",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "AP, APController 외"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 63202,
+    "netIncome": -5010,
+    "operatingIncome": -1901,
+    "netDebt": -4547
+   },
    "stockCode": "340360",
    "close": 168,
    "closeDate": "2026-12-22",
@@ -1709,6 +2935,20 @@
    "auditor": "한미회계법인",
    "listing": "2021-07-27",
    "filed": "2021-04-22",
+   "info": {
+    "ceo": "김진석",
+    "address": "서울특별시 금천구 가산디지털2로 115 416호(가산동, 대륭테크노타운3차)",
+    "phone": "02-750-5519",
+    "industry": "기타 식품 제조업",
+    "products": "금융지원 서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 99011,
+    "netIncome": 1161,
+    "operatingIncome": 1875,
+    "netDebt": -986
+   },
    "stockCode": "353190",
    "close": 1141,
    "closeDate": "2026-12-22",
@@ -1731,6 +2971,21 @@
    "auditor": "신한회계법인",
    "listing": "2021-08-20",
    "filed": "2021-05-11",
+   "info": {
+    "ceo": "조재덕",
+    "address": "서울특별시 강남구 도산대로 128 8층",
+    "homepage": "www.npinc.co.kr/",
+    "phone": "02-555-9736",
+    "industry": "기타 사업지원 서비스업",
+    "products": "브랜드 익스피어리언스, XR 콘텐츠, 메타버스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 27231,
+    "netIncome": -3872,
+    "operatingIncome": -3048,
+    "netDebt": 9730
+   },
    "stockCode": "291230",
    "close": 2195,
    "closeDate": "2026-12-22",
@@ -1753,6 +3008,21 @@
    "auditor": "신한회계법인",
    "listing": "2021-10-27",
    "filed": "2021-07-09",
+   "info": {
+    "ceo": "구형모",
+    "address": "경기도 안양시 동안구 엘에스로91번길 16-17 포커스빌딩",
+    "homepage": "www.focusai.co.kr",
+    "phone": "031-689-3380",
+    "industry": "영상 및 음향기기 제조업",
+    "products": "영상저장장치 및 카메라"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 45308,
+    "netIncome": -10262,
+    "operatingIncome": -10203,
+    "netDebt": -5234
+   },
    "stockCode": "331380",
    "close": 2245,
    "closeDate": "2026-12-22",
@@ -1775,6 +3045,21 @@
    "auditor": "동현회계법인",
    "listing": "2021-10-27",
    "filed": "2021-07-21",
+   "info": {
+    "ceo": "김영선, 임이빈",
+    "address": "경기도 군포시 고산로148번길 17 군포IT밸리 411호",
+    "homepage": "pro-2000.co.kr",
+    "phone": "031-451-1171",
+    "industry": "반도체 제조업",
+    "products": "반도체검사장치 Probe Card"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 31534,
+    "netIncome": 3917,
+    "operatingIncome": 2772,
+    "netDebt": -15253
+   },
    "stockCode": "321260",
    "close": 1353,
    "closeDate": "2026-12-22",
@@ -1796,6 +3081,21 @@
    "merged": "2021-11-25",
    "auditor": "회계법인 현",
    "filed": "2021-08-19",
+   "info": {
+    "ceo": "이강칠",
+    "address": "경기도 시흥시 엠티브이26로58번길 25 (정왕동)",
+    "homepage": "nexadynamics.kr",
+    "phone": "031-433-4711",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "기업인수목적회사"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 13013,
+    "netIncome": -12072,
+    "operatingIncome": -9464,
+    "netDebt": 5663
+   },
    "stockCode": "351320",
    "close": 4080,
    "closeDate": "2026-12-22",
@@ -1817,6 +3117,21 @@
    "merged": "2021-11-02",
    "auditor": "이촌회계법인",
    "filed": "2021-08-17",
+   "info": {
+    "ceo": "문장민",
+    "address": "서울특별시 영등포구 선유로 146 2층 210호(양평동3가, 이앤씨드림타워)",
+    "homepage": "www.b2en.com",
+    "phone": "02-2636-0090",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "데이터컨설팅, 품질관리 솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 14625,
+    "netIncome": -12037,
+    "operatingIncome": -6746,
+    "netDebt": 2839
+   },
    "stockCode": "307870",
    "close": 946,
    "closeDate": "2026-12-22",
@@ -1839,6 +3154,21 @@
    "auditor": "이촌회계법인",
    "listing": "2021-12-14",
    "filed": "2021-09-02",
+   "info": {
+    "ceo": "이종훈, 임동하(각자대표이사)",
+    "address": "경상북도 경산시 진량읍 공단7로 42 대원리 498번지 디와이씨 주식회사",
+    "homepage": "dycauto.com",
+    "phone": "053-245-6200",
+    "industry": "자동차 신품 부품 제조업",
+    "products": "자동차 부품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 111039,
+    "netIncome": 3675,
+    "operatingIncome": 5123,
+    "netDebt": 18572
+   },
    "stockCode": "310870",
    "close": 1340,
    "closeDate": "2026-12-22",
@@ -1861,6 +3191,22 @@
    "auditor": "현대회계법인",
    "listing": "2021-12-09",
    "filed": "2021-08-18",
+   "info": {
+    "ceo": "나상수",
+    "address": "경기도 평택시 오성면 오성북로 154-51 (주)세림비앤지",
+    "homepage": "-",
+    "phone": "02 - 3772 - 7340",
+    "industry": "플라스틱제품 제조업",
+    "products": "기업인수"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 47990,
+    "netIncome": 1869,
+    "operatingIncome": 914,
+    "da": 1346,
+    "netDebt": -8436
+   },
    "stockCode": "340440",
    "close": 3100,
    "closeDate": "2026-12-22",
@@ -1882,6 +3228,21 @@
    "merged": "2021-12-07",
    "auditor": "한울회계법인",
    "filed": "2021-09-23",
+   "info": {
+    "ceo": "최승원, 홍민기(각자 대표이사)",
+    "address": "서울특별시 강남구 논현로131길 35 (논현동, 리손빌)",
+    "homepage": "blitzwayentertainment.com",
+    "phone": "02-512-7692",
+    "industry": "창작 및 예술관련 서비스업",
+    "products": "창작 및 예술관련 서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 30205,
+    "netIncome": -12946,
+    "operatingIncome": -9049,
+    "netDebt": -337
+   },
    "stockCode": "369370",
    "close": 2910,
    "closeDate": "2026-12-22",
@@ -1903,6 +3264,20 @@
    "merged": "2021-12-07",
    "auditor": "삼도회계법인",
    "filed": "2021-09-30",
+   "info": {
+    "ceo": "윤문태",
+    "address": "서울특별시 강남구 역삼로 412 (대치동, 씨엔알빌딩)",
+    "phone": "02-750-5519",
+    "industry": "그외 기타 전문, 과학 및 기술 서비스업",
+    "products": "금융 지원 서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 64982,
+    "netIncome": 2586,
+    "operatingIncome": 1385,
+    "netDebt": -2203
+   },
    "stockCode": "359090",
    "close": 3145,
    "closeDate": "2026-12-22",
@@ -1925,6 +3300,21 @@
    "auditor": "한울회계법인",
    "listing": "2022-01-20",
    "filed": "2021-10-08",
+   "info": {
+    "ceo": "윤상철",
+    "address": "서울특별시 송파구 송파대로 201 A동 13층",
+    "homepage": "xplusinc.com",
+    "phone": "02-3446-7421",
+    "industry": "그외 기타 제품 제조업",
+    "products": "모바일 IT응용제품 외"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 10077,
+    "netIncome": -2289,
+    "operatingIncome": -5156,
+    "netDebt": 1567
+   },
    "stockCode": "373200",
    "close": 1148,
    "closeDate": "2026-12-22",
@@ -1947,6 +3337,21 @@
    "auditor": "이촌회계법인",
    "listing": "2022-03-04",
    "filed": "2021-11-29",
+   "info": {
+    "ceo": "김창균, 이경원",
+    "address": "경기도 수원시 권선구 서호로 89 5동 106호",
+    "homepage": "www.nousbo.com",
+    "phone": "031-295-6189",
+    "industry": "비료, 농약 및 살균, 살충제 제조업",
+    "products": "기업 인수 및 합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 104183,
+    "netIncome": 1026,
+    "operatingIncome": 4118,
+    "netDebt": 21599
+   },
    "stockCode": "332290",
    "close": 4415,
    "closeDate": "2026-12-22",
@@ -1969,6 +3374,22 @@
    "auditor": "원지회계법인",
    "listing": "2022-03-25",
    "filed": "2021-11-16",
+   "info": {
+    "ceo": "고연완",
+    "address": "대전광역시 유성구 가정북로 26-55 주식회사 파이버프로",
+    "homepage": "www.fiberpro.com",
+    "phone": "042-360-0010",
+    "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+    "products": "광섬유 관성센서 및 관성 측정장치"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 43472,
+    "netIncome": 9309,
+    "operatingIncome": 10117,
+    "da": 1551,
+    "netDebt": -4051
+   },
    "stockCode": "368770",
    "close": 12620,
    "closeDate": "2026-12-22",
@@ -1991,6 +3412,20 @@
    "auditor": "다한회계법인",
    "listing": "2022-04-14",
    "filed": "2021-12-23",
+   "info": {
+    "ceo": "김학성, 박창훈",
+    "address": "서울특별시 구로구 디지털로26길 61 1001호(구로동, 에이스하이엔드타워2차)",
+    "phone": "02-3770-2000",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "금융 지원 서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 70203,
+    "netIncome": 2744,
+    "operatingIncome": 1992,
+    "netDebt": -10111
+   },
    "stockCode": "336060",
    "close": 3220,
    "closeDate": "2026-12-22",
@@ -2013,6 +3448,21 @@
    "auditor": "동현회계법인",
    "listing": "2022-05-12",
    "filed": "2021-12-23",
+   "info": {
+    "ceo": "고범규",
+    "address": "경기도 성남시 분당구 대왕판교로644번길 49 DTC타워 10층(삼평동)",
+    "homepage": "www.hideep.com",
+    "phone": "031-717-5775",
+    "industry": "반도체 제조업",
+    "products": "UIUX Solution"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 1767,
+    "netIncome": -14802,
+    "operatingIncome": -11734,
+    "netDebt": -287
+   },
    "stockCode": "365590",
    "close": 1336,
    "closeDate": "2026-12-22",
@@ -2035,6 +3485,20 @@
    "auditor": "한미회계법인",
    "listing": "2022-06-08",
    "filed": "2022-02-21",
+   "info": {
+    "ceo": "유범령",
+    "address": "서울시 강남구 역삼동 721-38 -",
+    "phone": "02-3771-3655",
+    "industry": "광고업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 44359,
+    "netIncome": 2669,
+    "operatingIncome": 4507,
+    "netDebt": -8687
+   },
    "stockCode": "363260",
    "close": 3865,
    "closeDate": "2026-12-22",
@@ -2057,6 +3521,22 @@
    "auditor": "한울회계법인",
    "listing": "2022-06-30",
    "filed": "2022-04-01",
+   "info": {
+    "ceo": "김종원, 김정현",
+    "address": "대전광역시 유성구 테크노8로 64 (용산동)",
+    "homepage": "없음",
+    "phone": "02-769-3635",
+    "industry": "의료용 기기 제조업",
+    "products": "기업 인수 및 합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 156838,
+    "netIncome": 35221,
+    "operatingIncome": 51685,
+    "da": 1509,
+    "netDebt": -32494
+   },
    "stockCode": "336570",
    "close": 3910,
    "closeDate": "2026-12-22",
@@ -2079,6 +3559,22 @@
    "auditor": "인덕회계법인",
    "listing": "2022-06-30",
    "filed": "2022-04-01",
+   "info": {
+    "ceo": "김종학",
+    "address": "충청남도 천안시 서북구 성환읍 비아이티산단로 235 -",
+    "homepage": "www.taesung2000.com",
+    "phone": "031-482-2240",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "PCB 자동화 설비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 37859,
+    "netIncome": -2537,
+    "operatingIncome": -2506,
+    "da": 1578,
+    "netDebt": -49119
+   },
    "stockCode": "323280",
    "close": 47300,
    "closeDate": "2026-12-22",
@@ -2101,6 +3597,20 @@
    "auditor": "정진세림회계법인",
    "listing": "2022-07-29",
    "filed": "2022-04-19",
+   "info": {
+    "ceo": "서종휘 김호정",
+    "address": "경기도 화성시 동탄산단9길 23-12 경기도 화성시 동탄산단9길 23-12 8층(방교동)",
+    "phone": "031-831-4400",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "금융 지원 서비스(SPAC)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 30100,
+    "netIncome": -2900,
+    "operatingIncome": -2742,
+    "netDebt": -7109
+   },
    "stockCode": "391710",
    "close": 1189,
    "closeDate": "2026-12-22",
@@ -2123,6 +3633,21 @@
    "auditor": "현대회계법인",
    "listing": "2022-08-22",
    "filed": "2022-05-04",
+   "info": {
+    "ceo": "이정근",
+    "address": "경기도 과천시 과천대로12길 117 지동 701호,702호,802호(문원동 과천지식정보타운공공주택지구지식10블록",
+    "homepage": "saltware.co.kr",
+    "phone": "02-2025-4666",
+    "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+    "products": "enView"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 63674,
+    "netIncome": 848,
+    "operatingIncome": 566,
+    "netDebt": -10738
+   },
    "stockCode": "328380",
    "close": 2800,
    "closeDate": "2026-12-22",
@@ -2144,6 +3669,22 @@
    "merged": "2022-09-28",
    "auditor": "한미회계법인",
    "filed": "2022-06-30",
+   "info": {
+    "ceo": "이선종",
+    "address": "경기도 성남시 중원구 갈마치로 302 우림라이온스빌딩5차 A동 7층",
+    "homepage": "www.bistos.co.kr/korean",
+    "phone": "031-750-0340",
+    "industry": "의료용 기기 제조업",
+    "products": "환자 및 태아감시장치"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 17100,
+    "netIncome": -699,
+    "operatingIncome": -1096,
+    "da": 460,
+    "netDebt": -401
+   },
    "stockCode": "419540",
    "close": 3080,
    "closeDate": "2026-12-22",
@@ -2166,6 +3707,21 @@
    "auditor": "우리회계법인",
    "listing": "2022-10-19",
    "filed": "2022-07-15",
+   "info": {
+    "ceo": "김인수, 윤영호 (각자 대표이사)",
+    "address": "서울특별시 마포구 상암산로 76 YTN 뉴스퀘어 14층",
+    "homepage": "www.innotena.com",
+    "phone": "02-2141-4100",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "연계솔루션, 보안솔루션, APM솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 29954,
+    "netIncome": 2148,
+    "operatingIncome": 1969,
+    "netDebt": -3628
+   },
    "stockCode": "333050",
    "close": 6210,
    "closeDate": "2026-12-22",
@@ -2188,6 +3744,21 @@
    "auditor": "이정회계법인",
    "listing": "2022-10-31",
    "filed": "2022-07-19",
+   "info": {
+    "ceo": "신재명",
+    "address": "서울특별시 금천구 남부순환로 1282 밸로프타워",
+    "homepage": "없음",
+    "phone": "02-3771-9284",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 37834,
+    "netIncome": 1810,
+    "operatingIncome": 2878,
+    "netDebt": -97
+   },
    "stockCode": "331520",
    "close": 1767,
    "closeDate": "2026-12-22",
@@ -2210,6 +3781,21 @@
    "auditor": "회계법인 현",
    "listing": "2022-10-27",
    "filed": "2022-07-29",
+   "info": {
+    "ceo": "임신영, 김동린(각자대표)",
+    "address": "서울특별시 강남구 테헤란로98길 15 11층 (대치동, 송강빌딩)",
+    "homepage": "www.wingsfoot.co.kr",
+    "phone": "02-539-6130",
+    "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+    "products": "신발 매입 및 공급"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 41956,
+    "netIncome": -1771,
+    "operatingIncome": -2796,
+    "netDebt": 654
+   },
    "stockCode": "335870",
    "close": 2930,
    "closeDate": "2026-12-22",
@@ -2231,6 +3817,21 @@
    "merged": "2022-11-23",
    "auditor": "회계법인 원지",
    "filed": "2022-08-29",
+   "info": {
+    "ceo": "라현성",
+    "address": "서울특별시 강남구 테헤란로 325, 15층 (역삼동, 어반벤치빌딩)",
+    "homepage": "www.mootoon.co.kr",
+    "phone": "02-6200-9535",
+    "industry": "기타 정보 서비스업",
+    "products": "웹툰, 디지털 만화, 웹소설"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 17300,
+    "netIncome": 3512,
+    "operatingIncome": 847,
+    "netDebt": -35795
+   },
    "stockCode": "417180",
    "close": 3240,
    "closeDate": "2026-12-22",
@@ -2252,6 +3853,21 @@
    "merged": "2022-12-06",
    "auditor": "신한회계법인",
    "filed": "2022-08-19",
+   "info": {
+    "ceo": "신승곤",
+    "address": "부산광역시 강서구 미음산단4로 174",
+    "homepage": "www.shin-steel.com",
+    "phone": "051-972-7215",
+    "industry": "1차 철강 제조업",
+    "products": "컬러강판, 아연도금강판 등 강판류"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 352172,
+    "netIncome": 1336,
+    "operatingIncome": 3047,
+    "netDebt": 45417
+   },
    "stockCode": "162300",
    "close": 1878,
    "closeDate": "2026-12-22",
@@ -2273,6 +3889,11 @@
    "merged": "2022-11-22",
    "auditor": "이정회계법인",
    "filed": "2022-08-17",
+   "info": {
+    "ceo": "김강민",
+    "address": "서울특별시 영등포구 국제금융로6길 11 (여의도동, 삼덕빌딩)",
+    "phone": "02-6915-5361"
+   },
    "stockCode": "351340"
   },
   {
@@ -2283,6 +3904,7 @@
    "rcept": "20221021000379",
    "coPrice": 3171,
    "spacPrice": 2000,
+   "ratio": 0.6307,
    "value": 70084173600,
    "newShares": 4099755,
    "board": "2022-05-31",
@@ -2290,6 +3912,22 @@
    "merged": "2022-12-20",
    "auditor": "이촌회계법인",
    "filed": "2022-09-27",
+   "info": {
+    "ceo": "문유석",
+    "address": "경기도 화성시 동탄기흥로 602 5층",
+    "homepage": "www.opticore.co.kr/",
+    "phone": "070-4492-5446",
+    "industry": "마그네틱 및 광학 매체 제조업",
+    "products": "광트랜시버, 광다중화장치 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 21512,
+    "netIncome": -22516,
+    "operatingIncome": -5927,
+    "da": 994,
+    "netDebt": 1347
+   },
    "stockCode": "380540",
    "close": 8450,
    "closeDate": "2026-12-22",
@@ -2312,6 +3950,21 @@
    "auditor": "회계법인 현",
    "listing": "2023-02-14",
    "filed": "2022-11-07",
+   "info": {
+    "ceo": "김성준",
+    "address": "경기도 용인시 처인구 이동읍 백자로 109 -",
+    "homepage": "www.licomm.com",
+    "phone": "031-323-1926",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "제조업(광증폭기, 광송수신기, 광섬유레이저 외)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 17688,
+    "netIncome": 261,
+    "operatingIncome": 582,
+    "netDebt": 1198
+   },
    "stockCode": "388790",
    "close": 3505,
    "closeDate": "2026-12-22",
@@ -2333,6 +3986,21 @@
    "merged": "2023-02-01",
    "auditor": "대성삼경회계법인",
    "filed": "2022-11-03",
+   "info": {
+    "ceo": "유수권",
+    "address": "인천광역시 남동구 남동대로79번길 71 &nbsp",
+    "homepage": "finecircuit.co.kr/",
+    "phone": "032-818-6930",
+    "industry": "전자부품 제조업",
+    "products": "인쇄회로기판(PCB)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 81790,
+    "netIncome": -3980,
+    "operatingIncome": -1485,
+    "netDebt": 16634
+   },
    "stockCode": "127980",
    "close": 2255,
    "closeDate": "2026-12-22",
@@ -2354,6 +4022,21 @@
    "merged": "2023-02-17",
    "auditor": "회계법인 창천",
    "filed": "2022-11-09",
+   "info": {
+    "ceo": "김보은",
+    "address": "경기도 성남시 수정구 창업로 43 판교글로벌비즈센터 6층 B동",
+    "homepage": "RAON.io",
+    "phone": "031-786-4633",
+    "industry": "전자부품 제조업",
+    "products": "마이크로디스플레이, 컨트롤러 IC"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 8746,
+    "netIncome": -6551,
+    "operatingIncome": -5810,
+    "netDebt": 5081
+   },
    "stockCode": "418420",
    "close": 3105,
    "closeDate": "2026-12-22",
@@ -2375,6 +4058,22 @@
    "merged": "2023-02-27",
    "auditor": "창천회계법인",
    "filed": "2022-11-30",
+   "info": {
+    "ceo": "주갑수",
+    "address": "경기도 과천시 과천대로7나길 34 3층(갈현동, 가비아@)",
+    "homepage": "www.axgate.com",
+    "phone": "070-4034-6410",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "통합 네트워크 보안 솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 48136,
+    "netIncome": 3874,
+    "operatingIncome": 3753,
+    "da": 1230,
+    "netDebt": -7139
+   },
    "stockCode": "356680",
    "close": 34000,
    "closeDate": "2026-12-22",
@@ -2397,6 +4096,22 @@
    "auditor": "이촌회계법인",
    "listing": "2023-03-03",
    "filed": "2022-11-24",
+   "info": {
+    "ceo": "조원표",
+    "address": "서울특별시 마포구 월드컵북로58길 9 ES타워",
+    "homepage": "messeesang.com",
+    "phone": "02-6121-6206",
+    "industry": "기타 사업지원 서비스업",
+    "products": "전시주최, 컨벤션 및 행사 대행업"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 72822,
+    "netIncome": 15505,
+    "operatingIncome": 18997,
+    "da": 1877,
+    "netDebt": -25027
+   },
    "stockCode": "408920",
    "close": 2855,
    "closeDate": "2026-12-22",
@@ -2419,6 +4134,21 @@
    "auditor": "이정회계법인",
    "listing": "2023-04-03",
    "filed": "2022-12-28",
+   "info": {
+    "ceo": "한규진",
+    "address": "인천광역시 남동구 남동서로 261 주식회사 코스텍시스",
+    "homepage": "www.kostec.net",
+    "phone": "032-821-0162",
+    "industry": "반도체 제조업",
+    "products": "RF PKG. Spacer"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 15220,
+    "netIncome": -563,
+    "operatingIncome": 184,
+    "netDebt": 22947
+   },
    "stockCode": "355150",
    "close": 10510,
    "closeDate": "2026-12-22",
@@ -2440,6 +4170,22 @@
    "merged": "2023-04-04",
    "auditor": "서우회계법인",
    "filed": "2023-01-05",
+   "info": {
+    "ceo": "이권선",
+    "address": "경기도 안양시 동안구 시민대로 401 대륭테크노타운15차 제2001호,제2101호",
+    "homepage": "cellbiohumantech.co.kr/",
+    "phone": "070-4786-9322",
+    "industry": "기타 섬유제품 제조업",
+    "products": "화장품, 화장품용 소재"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 51066,
+    "netIncome": 8721,
+    "operatingIncome": 9317,
+    "da": 2091,
+    "netDebt": -4122
+   },
    "stockCode": "318160",
    "close": 6240,
    "closeDate": "2026-12-22",
@@ -2461,6 +4207,21 @@
    "merged": "2023-04-11",
    "auditor": "이촌회계법인",
    "filed": "2023-01-13",
+   "info": {
+    "ceo": "배현섭, 오승욱",
+    "address": "경기도 성남시 수정구 금토로80번길 37 인피니티타워 E동",
+    "homepage": "www.suresofttech.com/",
+    "phone": "031-606-2000",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "소프트웨어 자동화 검증 플랫폼"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 93938,
+    "netIncome": 8583,
+    "operatingIncome": 12600,
+    "netDebt": -7351
+   },
    "stockCode": "298830",
    "close": 5110,
    "closeDate": "2026-12-22",
@@ -2483,6 +4244,21 @@
    "auditor": "선진회계법인",
    "listing": "2023-04-28",
    "filed": "2023-01-20",
+   "info": {
+    "ceo": "이정현",
+    "address": "울산광역시 중구 종가8길 45 (복산동)",
+    "homepage": "www.bellock.co.kr",
+    "phone": "052-248-7151",
+    "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+    "products": "보안솔루션,보안서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35382,
+    "netIncome": 2125,
+    "operatingIncome": 877,
+    "netDebt": -2029
+   },
    "stockCode": "424760",
    "close": 2300,
    "closeDate": "2026-12-22",
@@ -2504,6 +4280,22 @@
    "merged": "2023-05-02",
    "auditor": "이촌회계법인",
    "filed": "2023-02-03",
+   "info": {
+    "ceo": "김재웅",
+    "address": "경기도 화성시 동탄면 동탄산단9길 9-22",
+    "homepage": "www.pamtek.com/",
+    "phone": "031-371-3100",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "카메라모듈 검사장비, 반도체 검사장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 38742,
+    "netIncome": -6157,
+    "operatingIncome": -4127,
+    "da": 923,
+    "netDebt": -3834
+   },
    "stockCode": "271830",
    "close": 879,
    "closeDate": "2026-12-22",
@@ -2525,6 +4317,21 @@
    "merged": "2023-08-09",
    "auditor": "이촌회계법인",
    "filed": "2023-05-11",
+   "info": {
+    "ceo": "김광일",
+    "address": "서울특별시 강남구 테헤란로 309 삼성제일빌딩, 5층",
+    "homepage": "www.crowdworks.kr",
+    "phone": "02-6954-2960",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "인공지능 데이터 구축 서비스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 10484,
+    "netIncome": -21198,
+    "operatingIncome": -13366,
+    "netDebt": 6676
+   },
    "stockCode": "355390",
    "close": 760,
    "closeDate": "2026-12-22",
@@ -2546,13 +4353,28 @@
    "merged": "2023-08-22",
    "auditor": "회계법인 원지",
    "filed": "2023-05-31",
+   "info": {
+    "ceo": "이흥해(각자대표이사), 이인호(각자대표이사), 이지현(각자대표이사)",
+    "address": "경기도 시흥시 공단2대로 192",
+    "homepage": "www.ycpipe.com",
+    "phone": "031-499-4481",
+    "industry": "1차 철강 제조업",
+    "products": "냉간인발강관(파이프)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 79251,
+    "netIncome": 3266,
+    "operatingIncome": 5080,
+    "netDebt": 25833
+   },
    "stockCode": "146060",
    "close": 1005,
    "closeDate": "2026-12-22",
    "shares": 24015595
   },
   {
-   "co": "농업회사법인우듬지팜",
+   "co": "우듬지팜",
    "spac": "하나금융20호기업인수목적",
    "keep": "co",
    "corpCode": "01299106",
@@ -2567,6 +4389,21 @@
    "merged": "2023-08-23",
    "auditor": "삼도회계법인",
    "filed": "2023-05-31",
+   "info": {
+    "ceo": "김호연",
+    "address": "충청남도 부여군 규암면 흥수로 698",
+    "homepage": "www.wdgfarm.com",
+    "phone": "041-834-2958",
+    "industry": "과실, 채소 가공 및 저장 처리업",
+    "products": "스테비아 토마토, 대추방울 토마토, 완숙 토마토 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 63677,
+    "netIncome": -4101,
+    "operatingIncome": -884,
+    "netDebt": 23892
+   },
    "stockCode": "403490",
    "close": 2200,
    "closeDate": "2026-12-22",
@@ -2588,6 +4425,21 @@
    "merged": "2023-09-05",
    "auditor": "삼도회계법인",
    "filed": "2023-06-22",
+   "info": {
+    "ceo": "김진국",
+    "address": "서울특별시 마포구 동교로19길 12 -",
+    "homepage": "www.corelinesoft.com",
+    "phone": "02-336-7321",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "의료영상 진단보조 솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 4284,
+    "netIncome": -14496,
+    "operatingIncome": -13445,
+    "netDebt": -1863
+   },
    "stockCode": "384470",
    "close": 2345,
    "closeDate": "2026-12-22",
@@ -2609,6 +4461,21 @@
    "merged": "2023-10-12",
    "auditor": "한미회계법인",
    "filed": "2023-07-24",
+   "info": {
+    "ceo": "Myunghoon Lee",
+    "address": "서울특별시 송파구 법원로9길 26, 제4층 제디-405호(문정동, 에이치비지니스파크)",
+    "homepage": "www.sinsiway.com",
+    "phone": "02-6281-9604",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "DB보안솔루션 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 13997,
+    "netIncome": 3341,
+    "operatingIncome": 3631,
+    "netDebt": -14026
+   },
    "stockCode": "290560",
    "close": 1880,
    "closeDate": "2026-12-22",
@@ -2630,6 +4497,22 @@
    "merged": "2023-10-18",
    "auditor": "이촌회계법인",
    "filed": "2023-07-31",
+   "info": {
+    "ceo": "박정웅",
+    "address": "경기도 안양시 동안구 흥안대로427번길 16, 411호",
+    "homepage": "sanigen.kr",
+    "phone": "18338010",
+    "industry": "그외 기타 제품 제조업",
+    "products": "Genelix, Genext, Geneka 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 15354,
+    "netIncome": -5820,
+    "operatingIncome": -4374,
+    "da": 937,
+    "netDebt": -1183
+   },
    "stockCode": "188260",
    "close": 2400,
    "closeDate": "2026-12-22",
@@ -2651,6 +4534,21 @@
    "merged": "2023-11-08",
    "auditor": "이촌회계법인",
    "filed": "2023-08-24",
+   "info": {
+    "ceo": "이정범",
+    "address": "경기도 평택시 진위면 진위2산단로 31-21 &nbsp",
+    "homepage": "www.jnbeng.com/",
+    "phone": "031-8015-2001",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "진공 펌프용 유틸리티 장치(Stacker 등), 정밀가공 부품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 14902,
+    "netIncome": -348,
+    "operatingIncome": 175,
+    "netDebt": 12905
+   },
    "stockCode": "452160",
    "close": 3025,
    "closeDate": "2026-12-22",
@@ -2672,6 +4570,21 @@
    "merged": "2023-12-05",
    "auditor": "대주회계법인",
    "filed": "2023-09-12",
+   "info": {
+    "ceo": "여민주",
+    "address": "서울특별시 강남구 테헤란로 625 2층, 7층(삼성동, 덕명빌딩) &nbsp",
+    "homepage": "www.c-site.co.kr",
+    "phone": "02-2056-9178",
+    "industry": "봉제의복 제조업",
+    "products": "니트류 OEM"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 169722,
+    "netIncome": -1313,
+    "operatingIncome": 151,
+    "netDebt": -27563
+   },
    "stockCode": "109670",
    "close": 8540,
    "closeDate": "2026-12-22",
@@ -2693,6 +4606,21 @@
    "merged": "2023-12-12",
    "auditor": "이촌회계법인",
    "filed": "2023-09-26",
+   "info": {
+    "ceo": "김정묵",
+    "address": "대전광역시 유성구 유성대로1596번길 32-48 &nbsp",
+    "homepage": "www.hblaser.co.kr",
+    "phone": "042-879-3300",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "산업용 레이저 가공장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 24246,
+    "netIncome": 2436,
+    "operatingIncome": 1962,
+    "netDebt": 2547
+   },
    "stockCode": "452190",
    "close": 4790,
    "closeDate": "2026-12-22",
@@ -2714,6 +4642,21 @@
    "merged": "2024-01-09",
    "auditor": "삼덕회계법인",
    "filed": "2023-10-30",
+   "info": {
+    "ceo": "김기철",
+    "address": "서울특별시 구로구 디지털로33길 12 1410,1411,1412호",
+    "homepage": "bydream.co.kr/",
+    "phone": "02-523-7258",
+    "industry": "광고업",
+    "products": "광고대행"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 20018,
+    "netIncome": -409,
+    "operatingIncome": -1161,
+    "netDebt": 738
+   },
    "stockCode": "362990",
    "close": 1400,
    "closeDate": "2026-12-22",
@@ -2735,6 +4678,21 @@
    "merged": "2024-01-16",
    "auditor": "한미회계법인",
    "filed": "2023-10-30",
+   "info": {
+    "ceo": "주홍, 이창진",
+    "address": "경기도 성남시 중원구 갈마치로 245 성남아이파크디어반 14층",
+    "homepage": "www.laseroptek.com",
+    "phone": "031-8023-5150",
+    "industry": "의료용 기기 제조업",
+    "products": "레이저 기반 피부미용기기 및 질환치료기기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 25695,
+    "netIncome": -10744,
+    "operatingIncome": -12045,
+    "netDebt": 1311
+   },
    "stockCode": "199550",
    "close": 3850,
    "closeDate": "2026-12-22",
@@ -2756,6 +4714,22 @@
    "merged": "2024-01-23",
    "auditor": "한울회계법인",
    "filed": "2023-11-07",
+   "info": {
+    "ceo": "이은재",
+    "address": "경기도 과천시 과천대로7나길 34 3층(갈현동, 가비아@)",
+    "homepage": "www.spsoft.co.kr",
+    "phone": "02-6959-8712",
+    "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+    "products": "SPLA 라이센스 총판 사업,CLOUD, gDaaS 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 54483,
+    "netIncome": 3814,
+    "operatingIncome": 3617,
+    "da": 1983,
+    "netDebt": -6439
+   },
    "stockCode": "443670",
    "close": 7350,
    "closeDate": "2026-12-22",
@@ -2777,6 +4751,21 @@
    "merged": "2024-01-24",
    "auditor": "삼도회계법인",
    "filed": "2023-11-14",
+   "info": {
+    "ceo": "이명희",
+    "address": "경기도 성남시 수정구 창업로 43 판교글로벌비즈센터 A동 601~613호",
+    "homepage": "www.sapien-semicon.com",
+    "phone": "031-623-0380",
+    "industry": "반도체 제조업",
+    "products": "Micro/Mini-LED Display Driver IC"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 17312,
+    "netIncome": -4788,
+    "operatingIncome": -4565,
+    "netDebt": -1687
+   },
    "stockCode": "452430",
    "close": 33650,
    "closeDate": "2026-12-22",
@@ -2798,6 +4787,21 @@
    "merged": "2024-03-06",
    "auditor": "한울회계법인",
    "filed": "2023-12-07",
+   "info": {
+    "ceo": "이재섭",
+    "address": "충청북도 청주시 청원구 오창읍 두릉유리로 50-3",
+    "homepage": "www.j2kbio.com",
+    "phone": "043-280-9000",
+    "industry": "기타 화학제품 제조업",
+    "products": "화장품 원료(천연소재 바이오소재 등)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 32966,
+    "netIncome": 2673,
+    "operatingIncome": 2920,
+    "netDebt": -11865
+   },
    "stockCode": "420570",
    "close": 9190,
    "closeDate": "2026-12-22",
@@ -2819,6 +4823,14 @@
    "merged": "2024-03-28",
    "auditor": "회계법인동행",
    "filed": "2023-12-26",
+   "info": {
+    "ceo": "석재호",
+    "address": "경기도 수원시 영통구 덕영대로1556번길 16",
+    "homepage": "www.mycreatz.com",
+    "phone": "02-511-5550",
+    "industry": "그외 기타 제품 제조업",
+    "products": "골프 론치모니터"
+   },
    "stockCode": "439270",
    "close": 5110,
    "closeDate": "2026-12-22",
@@ -2840,6 +4852,21 @@
    "merged": "2024-04-09",
    "auditor": "한미회계법인",
    "filed": "2024-01-16",
+   "info": {
+    "ceo": "박광춘",
+    "address": "인천광역시 연수구 컨벤시아대로 165 32층",
+    "homepage": "www.bbiacosmetic.com/",
+    "phone": "070-5129-8082",
+    "industry": "기타 화학제품 제조업",
+    "products": "색조화장품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 67972,
+    "netIncome": 4756,
+    "operatingIncome": 4469,
+    "netDebt": -11987
+   },
    "stockCode": "451250",
    "close": 8050,
    "closeDate": "2026-12-22",
@@ -2861,14 +4888,29 @@
    "merged": "2024-04-18",
    "auditor": "이촌회계법인",
    "filed": "2024-01-17",
+   "info": {
+    "ceo": "김승수",
+    "address": "경기도 안양시 동안구 벌말로 114 경기도 안양시 동안구 벌말로 114",
+    "homepage": "CATIS.CO.KR",
+    "phone": "1644-8411",
+    "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+    "products": "산업인프라 보안플랫폼"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 27901,
+    "netIncome": -352,
+    "operatingIncome": -537,
+    "netDebt": 5629
+   },
    "stockCode": "140430",
    "close": 2575,
    "closeDate": "2026-12-22",
    "shares": 10689507
   },
   {
-   "co": "피아이이주1)",
-   "spac": "하나금융25호기업인수목적주1)",
+   "co": "피아이이",
+   "spac": "하나금융25호기업인수목적",
    "keep": "co",
    "corpCode": "01429220",
    "rcept": "20240315000646",
@@ -2882,6 +4924,21 @@
    "merged": "2024-05-17",
    "auditor": "이촌회계법인",
    "filed": "2024-02-15",
+   "info": {
+    "ceo": "최정일",
+    "address": "경기도 화성시 동탄기흥로 614 더퍼스트타워2차 19층",
+    "homepage": "piegroup.co.kr",
+    "phone": "031-375-9122",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "AI 비전 솔루션 및 스마트팩토리 솔루션"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 65088,
+    "netIncome": -22290,
+    "operatingIncome": -21217,
+    "netDebt": -13151
+   },
    "stockCode": "452450",
    "close": 5020,
    "closeDate": "2026-12-22",
@@ -2903,6 +4960,22 @@
    "merged": "2024-05-27",
    "auditor": "삼도회계법인",
    "filed": "2024-03-15",
+   "info": {
+    "ceo": "남기중",
+    "address": "경기도 안산시 단원구 목내동 390-1 -",
+    "homepage": "www.nexview.co.kr",
+    "phone": "031-8085-7881",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "LSMB(Laser Micro Bonding System)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 26937,
+    "netIncome": 3479,
+    "operatingIncome": 4030,
+    "da": 887,
+    "netDebt": -15939
+   },
    "stockCode": "323350",
    "close": 15550,
    "closeDate": "2026-12-22",
@@ -2925,6 +4998,21 @@
    "auditor": "회계법인 창천",
    "listing": "2024-06-27",
    "filed": "2024-03-26",
+   "info": {
+    "ceo": "김경민, 김혜정",
+    "address": "부산광역시 기장군 정관면 정관상곡1길 27-37 (정관읍 매학리)",
+    "homepage": "www.cpsystem.co.kr",
+    "phone": "051-868-4356",
+    "industry": "플라스틱제품 제조업",
+    "products": "전기재료연결부품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 19054,
+    "netIncome": 2002,
+    "operatingIncome": 2139,
+    "netDebt": -4469
+   },
    "stockCode": "413630",
    "close": 3020,
    "closeDate": "2026-12-22",
@@ -2946,6 +5034,21 @@
    "merged": "2024-08-14",
    "auditor": "한미회계법인",
    "filed": "2024-05-31",
+   "info": {
+    "ceo": "길기재",
+    "address": "대전광역시 유성구 국제과학21로 54 -",
+    "homepage": "www.ivw.co.kr",
+    "phone": "042-933-2490",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "이차전지 검사시스템 및 검사시스템 설치셋업용역"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 23001,
+    "netIncome": -392,
+    "operatingIncome": -391,
+    "netDebt": -13453
+   },
    "stockCode": "469750",
    "close": 3360,
    "closeDate": "2026-12-22",
@@ -2967,6 +5070,21 @@
    "merged": "2024-09-03",
    "auditor": "한울회계법인",
    "filed": "2024-06-13",
+   "info": {
+    "ceo": "최영섭",
+    "address": "서울특별시 강남구 영동대로 701 (청담동, HAUS 701) -",
+    "homepage": "www.artistchai.co.kr",
+    "phone": "0220178800",
+    "industry": "광고업",
+    "products": "광고대행, 광고물 작성"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 66475,
+    "netIncome": 1201,
+    "operatingIncome": 4435,
+    "netDebt": 44479
+   },
    "stockCode": "351870",
    "close": 1929,
    "closeDate": "2026-12-22",
@@ -2988,6 +5106,22 @@
    "merged": "2024-10-31",
    "auditor": "회계법인 창천",
    "filed": "2024-07-10",
+   "info": {
+    "ceo": "왕지남, 조상구 (공동대표이사)",
+    "address": "경기도 수원시 영통구 창룡대로256번길 91 에이스광교타워2 1405~1408호 &nbsp",
+    "homepage": "www.udmtek.com",
+    "phone": "1661-1888",
+    "industry": "소프트웨어 개발 및 공급업",
+    "products": "PLC eXpert, OPTRA Black-box, OPTRA Tracker"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 3213,
+    "netIncome": -3502,
+    "operatingIncome": -3647,
+    "da": 234,
+    "netDebt": 861
+   },
    "stockCode": "389680",
    "close": 2560,
    "closeDate": "2026-12-22",
@@ -3008,6 +5142,21 @@
    "meeting": "2024-10-23",
    "auditor": "한미회계법인",
    "filed": "2024-08-30",
+   "info": {
+    "ceo": "서정민",
+    "address": "경기도 용인시 기흥구 구성로 357 D동 710호 (청덕동, 용인테크노밸리)",
+    "homepage": "cellromax.kr/",
+    "phone": "031-662-1395",
+    "industry": "기타 식품 제조업",
+    "products": "건강기능식품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 22184,
+    "netIncome": 2966,
+    "operatingIncome": 2835,
+    "netDebt": -678
+   },
    "stockCode": "471820",
    "close": 3295,
    "closeDate": "2026-12-22",
@@ -3029,6 +5178,21 @@
    "merged": "2024-12-10",
    "auditor": "이촌회계법인",
    "filed": "2024-08-30",
+   "info": {
+    "ceo": "황성관, 서기형(각자 대표이사)",
+    "address": "경기도 화성시 마도면 청원산단7길 35(청원리 1453)",
+    "homepage": "www.mfcglobal.co.kr",
+    "phone": "031-8059-8293",
+    "industry": "기초 의약물질 제조업",
+    "products": "원료의약품(API) 및 핵심소재"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 20800,
+    "netIncome": 822,
+    "operatingIncome": 297,
+    "netDebt": -2912
+   },
    "stockCode": "432980",
    "close": 2575,
    "closeDate": "2026-12-22",
@@ -3050,6 +5214,21 @@
    "merged": "2024-12-04",
    "auditor": "삼도회계법인",
    "filed": "2024-09-13",
+   "info": {
+    "ceo": "김정수",
+    "address": "경기도 이천시 모가면 양녕로 10",
+    "homepage": "sghealthcare.com/",
+    "phone": "02-449-6908",
+    "industry": "의료용 기기 제조업",
+    "products": "의료용 영상진단기기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 24601,
+    "netIncome": 936,
+    "operatingIncome": 1467,
+    "netDebt": 5274
+   },
    "stockCode": "398120",
    "close": 1233,
    "closeDate": "2026-12-22",
@@ -3071,13 +5250,28 @@
    "merged": "2025-01-03",
    "auditor": "이촌회계법인",
    "filed": "2024-10-02",
+   "info": {
+    "ceo": "김태효",
+    "address": "서울특별시 서초구 바우뫼로 201 4층(양재동, 블랙야크 양재사옥)",
+    "homepage": "www.blackyakinc.com",
+    "phone": "02-2286-9354",
+    "industry": "신발 및 신발 부분품 제조업",
+    "products": "산업용 안전화, 안전복 및 안전용품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 57258,
+    "netIncome": 92,
+    "operatingIncome": 9280,
+    "netDebt": 15917
+   },
    "stockCode": "478560",
    "close": 3340,
    "closeDate": "2026-12-22",
    "shares": 25830298
   },
   {
-   "co": "에르코스농업회사법인",
+   "co": "에르코스",
    "spac": "키움제6호기업인수목적",
    "keep": "co",
    "corpCode": "01253636",
@@ -3092,6 +5286,21 @@
    "merged": "2025-02-10",
    "auditor": "진평회계법인",
    "filed": "2024-10-15",
+   "info": {
+    "ceo": "김슬기",
+    "address": "대전광역시 유성구 도안동로 329",
+    "homepage": "www.ercohs.com",
+    "phone": "070-7747-1701",
+    "industry": "도시락 및 식사용 조리식품 제조업",
+    "products": "영유아식, 고령친화식품, 식물기반 대체식품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 35628,
+    "netIncome": -6193,
+    "operatingIncome": 270,
+    "netDebt": 34627
+   },
    "stockCode": "435570",
    "close": 8700,
    "closeDate": "2026-12-22",
@@ -3113,6 +5322,21 @@
    "merged": "2025-02-18",
    "auditor": "삼덕회계법인",
    "filed": "2024-12-03",
+   "info": {
+    "ceo": "최승호",
+    "address": "경기도 안성시 양성면 양성로 134-13",
+    "homepage": "www.somangglass.co.kr",
+    "phone": "031-671-2600",
+    "industry": "유리 및 유리제품 제조업",
+    "products": "화장품 유리용기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 55788,
+    "netIncome": 1333,
+    "operatingIncome": 4943,
+    "netDebt": 7994
+   },
    "stockCode": "460870",
    "close": 2605,
    "closeDate": "2026-12-22",
@@ -3134,6 +5358,21 @@
    "merged": "2025-04-15",
    "auditor": "한울회계법인",
    "filed": "2025-01-10",
+   "info": {
+    "ceo": "안진호",
+    "address": "경기도 수원시 권선구 산업로 94 -",
+    "homepage": "www.aik.co.kr/",
+    "phone": "031-376-6360",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "2차전지 중앙 전해액 공급시스템(CESS), 프로세스파이핑, 건식세정장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 86950,
+    "netIncome": -777,
+    "operatingIncome": 2819,
+    "netDebt": 9776
+   },
    "stockCode": "364950",
    "close": 3895,
    "closeDate": "2026-12-22",
@@ -3155,6 +5394,21 @@
    "merged": "2025-03-11",
    "auditor": "이촌회계법인",
    "filed": "2024-12-19",
+   "info": {
+    "ceo": "김진태",
+    "address": "경기도 평택시 포승읍 포승공단로118번길 88",
+    "homepage": "www.wooyang.co.kr",
+    "phone": "031-680-9300",
+    "industry": "구조용 금속제품, 탱크 및 증기발생기 제조업",
+    "products": "화공 플랜트, 에너지 플랜트"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 100855,
+    "netIncome": -4314,
+    "operatingIncome": 706,
+    "netDebt": -12229
+   },
    "stockCode": "101970",
    "close": 10010,
    "closeDate": "2026-12-22",
@@ -3176,6 +5430,21 @@
    "merged": "2025-04-28",
    "auditor": "정인회계법인",
    "filed": "2025-02-05",
+   "info": {
+    "ceo": "김성구",
+    "address": "부산광역시 기장군 장안읍 반룡산단1로 36",
+    "homepage": "www.biopk.co.kr",
+    "phone": "051-722-5896",
+    "industry": "기타 식품 제조업",
+    "products": "후라이드오징어튀김, 유자생강차 등 스낵 및 음료"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 70880,
+    "netIncome": -1403,
+    "operatingIncome": 830,
+    "netDebt": -1460
+   },
    "stockCode": "188040",
    "close": 5110,
    "closeDate": "2026-12-22",
@@ -3197,6 +5466,21 @@
    "merged": "2025-04-28",
    "auditor": "한경회계법인",
    "filed": "2025-01-10",
+   "info": {
+    "ceo": "박혜린",
+    "address": "울산광역시 울주군 온산읍 산남길 64",
+    "homepage": "tcmaterials.co.kr",
+    "phone": "052-239-7002",
+    "industry": "절연선 및 케이블 제조업",
+    "products": "에나멜동선, 초고압케이블, 각동선, CTC 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 299119,
+    "netIncome": 1675,
+    "operatingIncome": 6799,
+    "netDebt": -6526
+   },
    "stockCode": "125020",
    "close": 3645,
    "closeDate": "2026-12-22",
@@ -3218,6 +5502,21 @@
    "merged": "2025-06-24",
    "auditor": "이정회계법인",
    "filed": "2025-03-28",
+   "info": {
+    "ceo": "주춘섭",
+    "address": "서울특별시 중구 다산로 210, 7층(신당동, 홍진빌딩)",
+    "homepage": "newkidson.com",
+    "phone": "02-2088-5022",
+    "industry": "봉제의복 제조업",
+    "products": "유아동용 의복"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 49035,
+    "netIncome": -4045,
+    "operatingIncome": 724,
+    "netDebt": -4162
+   },
    "stockCode": "462310",
    "close": 3270,
    "closeDate": "2026-12-22",
@@ -3239,6 +5538,21 @@
    "merged": "2025-05-28",
    "auditor": "회계법인더올",
    "filed": "2025-02-13",
+   "info": {
+    "ceo": "김옥태",
+    "address": "경기도 평택시 브레인산단4로 45 -",
+    "homepage": "www.kga-i.com",
+    "phone": "031-8043-5891",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "2차전지 전극장비 (코터, 프레스, 슬리터), 덕트자동화 장비"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 18123,
+    "netIncome": -9629,
+    "operatingIncome": -3688,
+    "netDebt": 9939
+   },
    "stockCode": "455180",
    "close": 682,
    "closeDate": "2026-12-22",
@@ -3261,6 +5575,21 @@
    "auditor": "한미회계법인",
    "listing": "2025-08-14",
    "filed": "2025-05-02",
+   "info": {
+    "ceo": "한동진",
+    "address": "서울특별시 강남구 개포로 208 형지빌딩 -",
+    "homepage": "www.gitsn.com",
+    "phone": "02-852-3560",
+    "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+    "products": "무선도청탐지기"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 11296,
+    "netIncome": -10729,
+    "operatingIncome": -6644,
+    "netDebt": 279
+   },
    "stockCode": "446840",
    "close": 3105,
    "closeDate": "2026-12-22",
@@ -3282,6 +5611,21 @@
    "merged": "2025-08-05",
    "auditor": "인덕회계법인",
    "filed": "2025-05-15",
+   "info": {
+    "ceo": "이은현",
+    "address": "서울특별시 강남구 강남대로 560 7층(삼익전자빌딩)",
+    "homepage": "www.adforus.co.kr",
+    "phone": "070-4247-0745",
+    "industry": "광고업",
+    "products": "모바일 광고 플랫폼"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 30599,
+    "netIncome": -2068,
+    "operatingIncome": 2421,
+    "netDebt": -21180
+   },
    "stockCode": "397810",
    "close": 6370,
    "closeDate": "2026-12-22",
@@ -3303,6 +5647,21 @@
    "merged": "2025-08-19",
    "auditor": "삼화회계법인",
    "filed": "2025-05-30",
+   "info": {
+    "ceo": "김상무",
+    "address": "서울특별시 서초구 동작대로 212 -",
+    "homepage": "www.oa-world.com",
+    "phone": "02-599-1271",
+    "industry": "가전제품 및 정보통신장비 소매업",
+    "products": "계절/생활/주방/건강가전 및 헬스/건강식품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 103261,
+    "netIncome": -3330,
+    "operatingIncome": 8170,
+    "netDebt": 16660
+   },
    "stockCode": "342870",
    "close": 3655,
    "closeDate": "2026-12-22",
@@ -3324,6 +5683,21 @@
    "merged": "2025-10-13",
    "auditor": "이정회계법인",
    "filed": "2025-07-21",
+   "info": {
+    "ceo": "이충환",
+    "address": "인천광역시 부평구 청안로 13",
+    "homepage": "www.samik.co.kr",
+    "phone": "02-928-0661",
+    "industry": "의약품 제조업",
+    "products": "완제의약품 제조 및 CMO"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 60020,
+    "netIncome": -789,
+    "operatingIncome": 3273,
+    "netDebt": -5220
+   },
    "stockCode": "014950",
    "close": 7330,
    "closeDate": "2026-12-22",
@@ -3345,6 +5719,21 @@
    "merged": "2025-10-27",
    "auditor": "회계법인 현",
    "filed": "2025-08-08",
+   "info": {
+    "ceo": "이상수",
+    "address": "경기도 성남시 분당구 정자일로213번길 5 302동 301호~305호(정자동, 아이파크분당3)",
+    "homepage": "www.altech.kr/",
+    "phone": "031-605-8400",
+    "industry": "통신 및 방송 장비 제조업",
+    "products": "시니어폰 및 키즈폰, 셋탑박스"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 112948,
+    "netIncome": 5078,
+    "operatingIncome": 8967,
+    "netDebt": -16324
+   },
    "stockCode": "459550",
    "close": 1265,
    "closeDate": "2026-12-22",
@@ -3366,6 +5755,21 @@
    "merged": "2025-12-22",
    "auditor": "현대회계법인",
    "filed": "2025-09-12",
+   "info": {
+    "ceo": "문두성",
+    "address": "경상남도 밀양시 부북면 사포산단1길 35",
+    "homepage": "www.nbr-motion.com",
+    "phone": "055-353-3380",
+    "industry": "기타 금속 가공제품 제조업",
+    "products": "강구 및 테이퍼롤러"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 63094,
+    "netIncome": -12249,
+    "operatingIncome": -3928,
+    "netDebt": 3885
+   },
    "stockCode": "0004V0",
    "close": 4735,
    "closeDate": "2026-12-22",
@@ -3387,6 +5791,21 @@
    "merged": "2025-12-24",
    "auditor": "회계법인더올",
    "filed": "2025-09-17",
+   "info": {
+    "ceo": "이상섭",
+    "address": "경기도 김포시 양촌읍 황금3로39번길 20-42",
+    "homepage": "www.gfi-aegis.com",
+    "phone": "02-577-8070",
+    "industry": "일반 목적용 기계 제조업",
+    "products": "2차전지소화안전제품, 일반소화안전제품"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 44956,
+    "netIncome": -3422,
+    "operatingIncome": 6755,
+    "netDebt": -7774
+   },
    "stockCode": "493330",
    "close": 9680,
    "closeDate": "2026-12-22",
@@ -3408,6 +5827,22 @@
    "merged": "2025-12-16",
    "auditor": "삼덕회계법인",
    "filed": "2025-09-29",
+   "info": {
+    "ceo": "이남영",
+    "address": "경상남도 창원시 성산구 공단로 589",
+    "homepage": "www.sammimetal.com",
+    "phone": "055-269-0800",
+    "industry": "기타 금속 가공제품 제조업",
+    "products": "자동차부품, 중장비부품, 선박부품, 방산부품 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 73797,
+    "netIncome": 1690,
+    "operatingIncome": 5812,
+    "da": 2367,
+    "netDebt": -11602
+   },
    "stockCode": "012210",
    "close": 10010,
    "closeDate": "2026-12-22",
@@ -3429,6 +5864,21 @@
    "merged": "2026-03-16",
    "auditor": "한미회계법인",
    "filed": "2025-12-22",
+   "info": {
+    "ceo": "허찬회",
+    "address": "충청북도 충주시 주덕읍 중원산업로 101(당우리, (주)보원케미칼)",
+    "homepage": "www.bowonchem.co.kr",
+    "phone": "043-853-8801",
+    "industry": "플라스틱제품 제조업",
+    "products": "차량 내장재용 표면소재, SPC바닥재 등"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 52194,
+    "netIncome": 218,
+    "operatingIncome": 5119,
+    "netDebt": 2216
+   },
    "stockCode": "0010F0",
    "close": 2340,
    "closeDate": "2026-12-22",
@@ -3450,6 +5900,21 @@
    "merged": "2026-04-25",
    "auditor": "한울회계법인",
    "filed": "2026-01-30",
+   "info": {
+    "ceo": "김종판, 윤승욱",
+    "address": "경상남도 김해시 진례면 테크노밸리로 12",
+    "homepage": "www.airkpc.com",
+    "phone": "055-342-5743",
+    "industry": "항공기,우주선 및 부품 제조업",
+    "products": "항공기 및 우주 방산 구조물 제작"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 53908,
+    "netIncome": 1555,
+    "operatingIncome": 2639,
+    "netDebt": -8283
+   },
    "stockCode": "288180",
    "close": 6980,
    "closeDate": "2026-12-22",
@@ -3471,6 +5936,14 @@
    "merged": "2026-05-20",
    "auditor": "이촌회계법인",
    "filed": "2026-03-03",
+   "info": {
+    "ceo": "민남홍",
+    "address": "경기도 용인시 기흥구 용구대로2211번길 7",
+    "homepage": "www.semi-ts.com",
+    "phone": "031-8005-7277",
+    "industry": "특수 목적용 기계 제조업",
+    "products": "클린컨베이어시스템, 질소퍼지시스템"
+   },
    "stockCode": "0017J0",
    "close": 2190,
    "closeDate": "2026-12-22",
@@ -3527,5 +6000,3478 @@
    "auditor": "삼도회계법인",
    "filed": "2026-10-06"
   }
- ]
+ ],
+ "kind": {
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20150909000043": {
+   "listing": "2016-10-05",
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "왕훈식",
+    "address": "경기도 성남시 중원구 사기막골로 137 중앙인더스피아5차 714호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-08-01",
+    "employees": 25,
+    "largestHolder": "케이씨텍",
+    "largestHolderPct": 13,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160309000088": {
+   "listing": "2016-09-09",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "윤두식",
+    "address": "서울특별시 강남구 역삼로 542, 5층 502호(대치동, 신사제2빌딩)",
+    "companyType": "벤처",
+    "founded": "2014-01-09",
+    "employees": 113,
+    "largestHolder": "(주)지란지교",
+    "largestHolderPct": 68.1,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160318000042": {
+   "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+   "profile": {
+    "ceo": "송병준",
+    "address": "서울특별시 용산구 이태원로36길 16, 4층(한남동, 대원빌딩)",
+    "companyType": "일반",
+    "founded": "2006-05-09",
+    "employees": 17,
+    "largestHolder": "송병준",
+    "largestHolderPct": 41,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160330000660": {
+   "listing": "2016-09-13",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "유병탁",
+    "address": "대전광역시 유성구 가정로 174",
+    "companyType": "벤처",
+    "founded": "1999-01-21",
+    "employees": 159,
+    "largestHolder": "(주)디오텍",
+    "largestHolderPct": 82.8,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160426000015": {
+   "listing": "2016-10-05",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "신창균",
+    "address": "서울특별시 강남구 역삼로8길 15, 7층",
+    "companyType": "벤처",
+    "founded": "2007-06-22",
+    "employees": 80,
+    "largestHolder": "㈜옐로디지털마케팅",
+    "largestHolderPct": 66.72,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160502000093": {
+   "listing": "2016-12-14",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "정욱",
+    "address": "경기도 성남시 분당구 성남대로331번길 8, 13층(정자동, 킨스타워)",
+    "companyType": "벤처",
+    "founded": "2012-01-31",
+    "employees": 71,
+    "largestHolder": "정욱",
+    "largestHolderPct": 15,
+    "faceValue": 500,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160601000047": {
+   "listing": "2016-12-05",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김기호",
+    "address": "서울특별시 구로구 디지털로33길 11, 405호1204호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2008-11-20",
+    "employees": 137,
+    "largestHolder": "케이씨인베스트먼트(주)",
+    "largestHolderPct": 33,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160608000036": {
+   "listing": "2016-12-05",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "안성현",
+    "address": "경기도 성남시 중원구 둔촌대로 541번길 29(상대원동)",
+    "companyType": "벤처",
+    "founded": "2000-03-29",
+    "employees": 137,
+    "largestHolder": "윤정기",
+    "largestHolderPct": 16,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160610000001": {
+   "industry": "그외 기타 전문, 과학 및 기술 서비스업",
+   "profile": {
+    "ceo": "이종석",
+    "address": "서울특별시 성동구 아차산로 67-16, 5층(성수동2가)",
+    "companyType": "일반",
+    "founded": "2009-07-28",
+    "employees": 13,
+    "largestHolder": "변종은",
+    "largestHolderPct": 37.65,
+    "faceValue": 200,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160628000010": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "조준희",
+    "address": "서울특별시 강남구 봉은사로 108길 33",
+    "companyType": "이노비즈&벤처",
+    "founded": "2001-01-19",
+    "largestHolder": "조준희",
+    "largestHolderPct": 17,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160727000051": {
+   "listing": "2017-01-20",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김수하",
+    "address": "대구광역시 동구 팔공로47길 37",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-09-26",
+    "employees": 66,
+    "largestHolder": "김수하",
+    "largestHolderPct": 28,
+    "faceValue": 500,
+    "auditor": "삼정"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160817000001": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김영환",
+    "address": "서울특별시 강남구 테헤란로14길 5, 9층(역삼동)",
+    "companyType": "벤처",
+    "founded": "2013-01-24",
+    "employees": 47,
+    "largestHolder": "김영환",
+    "largestHolderPct": 61.21,
+    "faceValue": 5000,
+    "auditor": "청남회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160825000054": {
+   "listing": "2017-01-20",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "범진규",
+    "address": "서울특별시 송파구 중대로8길 8 서경빌딩 3층, 5층, 6층, 7층",
+    "companyType": "이노비즈&벤처",
+    "founded": "1998-07-31",
+    "employees": 136,
+    "largestHolder": "범진규",
+    "largestHolderPct": 60,
+    "faceValue": 500,
+    "auditor": "세림회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160826000050": {
+   "listing": "2017-02-08",
+   "industry": "생활용품 도매업",
+   "profile": {
+    "ceo": "정동진",
+    "address": "서울특별시 구로구 디지털로 273, 1206호",
+    "companyType": "일반",
+    "founded": "2000-12-22",
+    "employees": 84,
+    "largestHolder": "(주)MPK 외",
+    "largestHolderPct": 80,
+    "faceValue": 5000,
+    "auditor": "삼경회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160906000104": {
+   "listing": "2017-05-15",
+   "industry": "시멘트, 석회, 플라스터 및 그 제품 제조업",
+   "profile": {
+    "ceo": "이국노",
+    "address": "전라남도 장성군 장성읍 영천로 35",
+    "companyType": "일반",
+    "founded": "2012-07-20",
+    "employees": 122,
+    "largestHolder": "강대완",
+    "largestHolderPct": 66,
+    "faceValue": 500,
+    "auditor": "신우회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160921000003": {
+   "listing": "2017-06-12",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "박용현",
+    "address": "서울특별시 강남구 강남대로 308 랜드마크타워 2층",
+    "companyType": "벤처",
+    "founded": "2013-05-06",
+    "employees": 156,
+    "largestHolder": "(주)바른손이엔에이",
+    "largestHolderPct": 38,
+    "faceValue": 1000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160929000009": {
+   "listing": "2017-04-05",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "최명배",
+    "address": "경기도 성남시 분당구 판교로255번길 28",
+    "companyType": "벤처",
+    "founded": "1992-04-12",
+    "employees": 108,
+    "largestHolder": "(주)샘텍",
+    "largestHolderPct": 80,
+    "faceValue": 5000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161004000011": {
+   "listing": "2017-03-21",
+   "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+   "profile": {
+    "ceo": "김지헌",
+    "address": "서울특별시 서초구 남부순환로356길 100 3층(양재동, 윤화빌딩)",
+    "companyType": "벤처",
+    "founded": "2000-04-11",
+    "employees": 23,
+    "largestHolder": "김지헌",
+    "largestHolderPct": 40,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161004000013": {
+   "listing": "2017-04-11",
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "송시환",
+    "address": "경기도 수원시 영통구 광교로 147, 10층, 15층 (이의동, 경기바이오센터)",
+    "companyType": "벤처",
+    "founded": "2000-01-11",
+    "employees": 130,
+    "largestHolder": "코아스템(주)",
+    "largestHolderPct": 61,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161005000010": {
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "신영기",
+    "address": "서울특별시 강남구 개포로34길 5",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-04-16",
+    "employees": 60,
+    "largestHolder": "신영기",
+    "largestHolderPct": 25,
+    "faceValue": 500,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161027000006": {
+   "listing": "2017-04-28",
+   "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+   "profile": {
+    "ceo": "이선근",
+    "address": "서울특별시 구로구 디지털로34길 43",
+    "companyType": "일반",
+    "founded": "2012-01-18",
+    "employees": 31,
+    "largestHolder": "이선근",
+    "largestHolderPct": 27.3,
+    "faceValue": 10000,
+    "auditor": "삼화회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161028000045": {
+   "listing": "2017-04-28",
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "천병년",
+    "address": "경기도 수원시 영통구 광교로 145 차세대융합기술연구원 B동 3층",
+    "companyType": "벤처",
+    "founded": "1994-09-30",
+    "employees": 78,
+    "largestHolder": "천병년",
+    "largestHolderPct": 79.4,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20161104000026": {
+   "listing": "2017-05-08",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "진쑨",
+    "address": "인천광역시 연수구 송도미래로 30 송도스마트밸리 E동 2206호",
+    "companyType": "이노비즈",
+    "founded": "2007-02-14",
+    "employees": 59,
+    "largestHolder": "조봉일",
+    "largestHolderPct": 65,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170227000018": {
+   "listing": "2017-09-19",
+   "industry": "그외 기타 개인 서비스업",
+   "profile": {
+    "ceo": "강진원",
+    "address": "서울특별시 중구 퇴계로 131 9층",
+    "founded": "2005-12-30",
+    "employees": 168,
+    "largestHolder": "(주)브레인콘텐츠",
+    "largestHolderPct": 35.66,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170326000001": {
+   "listing": "2017-09-01",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "조덕수",
+    "address": "경기도 안양시 동안구 부림로 170번길 41-14",
+    "companyType": "벤처",
+    "founded": "1999-08-20",
+    "employees": 215,
+    "largestHolder": "조덕수",
+    "largestHolderPct": 19,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170410000126": {
+   "listing": "2017-10-11",
+   "industry": "기초 의약물질 제조업",
+   "profile": {
+    "ceo": "이동훈",
+    "address": "경기도 안산시 단원구 능안로 7",
+    "founded": "2006-03-07",
+    "employees": 100,
+    "largestHolder": "이동훈",
+    "largestHolderPct": 30.1,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170412000003": {
+   "listing": "2017-08-31",
+   "industry": "음식점업",
+   "profile": {
+    "ceo": "이범택",
+    "address": "인천광역시 남동구 논현로46번길 39-24",
+    "companyType": "일반",
+    "founded": "2006-10-23",
+    "employees": 453,
+    "largestHolder": "이범택",
+    "largestHolderPct": 40,
+    "faceValue": 5000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170413000075": {
+   "industry": "생활용품 도매업",
+   "profile": {
+    "ceo": "김안모",
+    "address": "서울특별시 종로구 돈화문로5가길 1 피카디리플러스 9층",
+    "companyType": "일반",
+    "founded": "2005-01-10",
+    "employees": 39,
+    "largestHolder": "김안모",
+    "largestHolderPct": 46,
+    "faceValue": 10000,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170417000002": {
+   "listing": "2017-09-19",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "이훈구",
+    "address": "충청북도 진천군 초평면 은암길 36",
+    "founded": "1976-07-09",
+    "employees": 84,
+    "largestHolder": "이훈구",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170425000090": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김병천",
+    "address": "대구광역시 동구 첨단로8길 20, 403호(신서동)",
+    "companyType": "벤처",
+    "founded": "2005-12-22",
+    "employees": 62,
+    "largestHolder": "에스지에이(주)",
+    "largestHolderPct": 75,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170504000130": {
+   "listing": "2017-10-17",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "차정학",
+    "address": "경기도 안양시 동안구 전파로 88",
+    "founded": "2000-06-12",
+    "employees": 89,
+    "largestHolder": "차정학",
+    "largestHolderPct": 11,
+    "faceValue": 500,
+    "auditor": "정현회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170531000067": {
+   "listing": "2017-12-28",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "정성재",
+    "address": "서울특별시 강남구 삼성로 546, 2층(백영빌딩)",
+    "companyType": "벤처",
+    "founded": "2007-01-10",
+    "largestHolder": "정성재외",
+    "largestHolderPct": 100,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170531000072": {
+   "industry": "영상 및 음향기기 제조업",
+   "profile": {
+    "ceo": "오성희",
+    "address": "경기도 부천시 성오로 157-1",
+    "companyType": "일반",
+    "founded": "1994-05-10",
+    "employees": 52,
+    "largestHolder": "(주)아싸",
+    "largestHolderPct": 21,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170531000091": {
+   "listing": "2017-12-19",
+   "industry": "기타 전기장비 제조업",
+   "profile": {
+    "ceo": "장창남",
+    "address": "서울특별시 강북구 도봉로54길 6",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-05-29",
+    "employees": 42,
+    "largestHolder": "최영석",
+    "largestHolderPct": 51,
+    "faceValue": 5000,
+    "auditor": "신우회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170607000047": {
+   "industry": "사업시설 유지·관리 서비스업",
+   "profile": {
+    "ceo": "임한명",
+    "address": "서울특별시 강남구 테헤란로 423 현대타워",
+    "companyType": "벤처",
+    "founded": "2008-03-20",
+    "employees": 173,
+    "largestHolder": "임한명",
+    "largestHolderPct": 30,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170608000011": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "임성민",
+    "address": "경기도 안산시 단원구 지원로 107, 3층 302호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-03-30",
+    "employees": 56,
+    "largestHolder": "임성민",
+    "largestHolderPct": 19,
+    "faceValue": 500,
+    "auditor": "신성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170612000016": {
+   "listing": "2017-12-28",
+   "industry": "기타 식품 제조업",
+   "profile": {
+    "ceo": "김성진",
+    "address": "서울특별시 송파구 오금로11길 7, 7층(방이동)",
+    "companyType": "이노비즈&벤처",
+    "founded": "1998-02-28",
+    "employees": 37,
+    "largestHolder": "김성진",
+    "largestHolderPct": 78,
+    "faceValue": 100,
+    "auditor": "신성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170612000020": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "김태현",
+    "address": "경기도 용인시 수지구 신수로 767, 1701호 외",
+    "companyType": "이노비즈&벤처",
+    "founded": "1999-02-12",
+    "employees": 72,
+    "largestHolder": "김태현",
+    "largestHolderPct": 63.28,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170615000133": {
+   "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+   "profile": {
+    "ceo": "김우승",
+    "address": "서울특별시 서초구 반포대로 3, 7층(서초동, 이스트빌딩)",
+    "companyType": "벤처",
+    "founded": "2009-06-10",
+    "employees": 160,
+    "largestHolder": "(주)이스트소프트",
+    "largestHolderPct": 71,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170616000006": {
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "백남수",
+    "address": "서울특별시 마포구 상암산로1길 24, 412동 2201호(상암동, 상암월드컵파크4단지)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-06-17",
+    "employees": 55,
+    "largestHolder": "백남수",
+    "largestHolderPct": 24,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170619000063": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "정철",
+    "address": "경기도 성남시 분당구 판교로 242, 에이동 4층 403호",
+    "companyType": "이노비즈",
+    "founded": "2001-11-11",
+    "employees": 72,
+    "largestHolder": "이수병",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170621000077": {
+   "listing": "2017-12-18",
+   "industry": "기반조성 및 시설물 축조관련 전문공사업",
+   "profile": {
+    "ceo": "송기용",
+    "address": "서울특별시 금천구 가산디지털1로 165 GBC 1402",
+    "companyType": "벤처",
+    "founded": "2004-04-30",
+    "employees": 31,
+    "largestHolder": "송기용",
+    "largestHolderPct": 91.28,
+    "faceValue": 0.93,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170705000039": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "이승진",
+    "address": "서울특별시 서초구 반포대로 76, 2층, 3층",
+    "companyType": "벤처",
+    "founded": "2014-02-25",
+    "employees": 77,
+    "largestHolder": "이승진",
+    "largestHolderPct": 40,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170712000285": {
+   "industry": "기타 사업지원 서비스업",
+   "profile": {
+    "ceo": "김영철",
+    "address": "부산광역시 해운대구 센텀6로 21 (우동, 인텔리움센텀)901호",
+    "companyType": "벤처",
+    "founded": "2001-08-24",
+    "employees": 152,
+    "largestHolder": "액티브원",
+    "largestHolderPct": 22,
+    "faceValue": 500,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170712000354": {
+   "listing": "2018-07-16",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "최영묵",
+    "address": "경상북도 구미시 1공단로7길 36-1",
+    "companyType": "벤처",
+    "founded": "1996-12-21",
+    "employees": 112,
+    "largestHolder": "형남신",
+    "largestHolderPct": 29,
+    "faceValue": 5000,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170728000042": {
+   "listing": "2018-03-23",
+   "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+   "profile": {
+    "ceo": "김선태",
+    "address": "경기도 안양시 동안구 학의로 268, 410호",
+    "companyType": "이노비즈&벤처",
+    "founded": "1999-01-20",
+    "employees": 117,
+    "largestHolder": "MDS테크놀로지",
+    "largestHolderPct": 65,
+    "faceValue": 5000,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170801000012": {
+   "listing": "2018-02-13",
+   "industry": "봉제의복 제조업",
+   "profile": {
+    "ceo": "박원희",
+    "address": "서울특별시 강남구 논현로28길 9",
+    "companyType": "일반",
+    "founded": "2009-06-29",
+    "employees": 56,
+    "largestHolder": "㈜메이븐에프씨",
+    "largestHolderPct": 46,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20171011000050": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "라종주",
+    "address": "경기도 성남시 분당구 판교로 744, 분당테크노파크 C동 503-1, 503-2, 609, 808, 809호",
+    "companyType": "벤처",
+    "founded": "2009-10-22",
+    "employees": 41,
+    "largestHolder": "라종주",
+    "largestHolderPct": 45,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20171025000037": {
+   "listing": "2018-03-23",
+   "industry": "1차 철강 제조업",
+   "profile": {
+    "ceo": "김종식",
+    "address": "경상북도 포항시 남구 철강로 290",
+    "companyType": "일반",
+    "founded": "2009-04-02",
+    "employees": 69,
+    "largestHolder": "황금에스티",
+    "largestHolderPct": 82,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20171115000010": {
+   "listing": "2018-05-18",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이강직",
+    "address": "충청북도 진천군 문백면 문진로 320-80",
+    "companyType": "이노비즈&벤처",
+    "founded": "2006-03-07",
+    "employees": 47,
+    "largestHolder": "이강직",
+    "largestHolderPct": 32,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180227000004": {
+   "listing": "2018-09-28",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "강일모",
+    "address": "경기도 평택시 포승읍 평택항로268번길 121",
+    "companyType": "벤처",
+    "founded": "2001-03-26",
+    "employees": 62,
+    "largestHolder": "강일모",
+    "largestHolderPct": 62,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180323000084": {
+   "listing": "2018-09-11",
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "김윤세",
+    "address": "경상남도 함양군 수동면 수동농공길 23-26",
+    "companyType": "이노비즈&벤처",
+    "founded": "1992-03-02",
+    "employees": 165,
+    "largestHolder": "김윤세",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180410000148": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김학동",
+    "address": "경기도 수원시 권선구 산업로 174-29",
+    "companyType": "이노비즈&벤처",
+    "founded": "2011-05-27",
+    "employees": 70,
+    "largestHolder": "김학동",
+    "largestHolderPct": 47,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180523000011": {
+   "listing": "2018-11-15",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "정종민",
+    "address": "경기도 성남시 분당구 성남대로43번길 10, 5층(구미동, 하나이지타워)",
+    "companyType": "이노비즈",
+    "founded": "2000-01-05",
+    "employees": 163,
+    "largestHolder": "정종민",
+    "largestHolderPct": 40,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180524000165": {
+   "listing": "2018-10-29",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "임성기",
+    "address": "경기도 성남시 분당구 대왕판교로 670 A동 504호",
+    "companyType": "벤처",
+    "founded": "2009-03-09",
+    "employees": 45,
+    "largestHolder": "임성기",
+    "largestHolderPct": 40.89,
+    "faceValue": 500,
+    "auditor": "한서회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180530000052": {
+   "listing": "2019-01-31",
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "염동현",
+    "address": "경기도 안양시 동안구 시민대로327번길 12-26",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-04-04",
+    "largestHolder": "염동현",
+    "largestHolderPct": 66,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180604000087": {
+   "listing": "2018-12-11",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "정철",
+    "address": "경기도 성남시 분당구 판교로 255 에프동 5층",
+    "companyType": "이노비즈",
+    "founded": "2001-11-11",
+    "employees": 84,
+    "largestHolder": "이수병",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180612000019": {
+   "listing": "2018-11-08",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "송성태",
+    "address": "경기도 안성시 원곡면 원당로 157",
+    "companyType": "이노비즈",
+    "founded": "1999-12-23",
+    "largestHolder": "송성태",
+    "largestHolderPct": 75,
+    "faceValue": 5000,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180622000015": {
+   "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+   "profile": {
+    "ceo": "장원석",
+    "address": "서울특별시 마포구 월드컵로36길 50, 2층",
+    "companyType": "벤처",
+    "founded": "2013-01-09",
+    "employees": 12,
+    "largestHolder": "장원석",
+    "largestHolderPct": 36,
+    "faceValue": 5000,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20180914000278": {
+   "listing": "2019-06-10",
+   "industry": "자료처리, 호스팅, 포털 및 기타 인터넷 정보매개 서비스업",
+   "profile": {
+    "ceo": "김우승",
+    "address": "서울특별시 서초구 반포대로 3, (서초동, 이스트빌딩) 7층",
+    "companyType": "벤처",
+    "founded": "2009-06-10",
+    "employees": 202,
+    "largestHolder": "(주)이스트소프트",
+    "largestHolderPct": 79,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20181119000002": {
+   "listing": "2019-07-26",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "손종만",
+    "address": "경기도 용인시 기흥구 흥덕1로 13, 흥덕IT밸리 19층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-05-02",
+    "employees": 78,
+    "largestHolder": "김원우",
+    "largestHolderPct": 14,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20181122000008": {
+   "industry": "토목 건설업",
+   "profile": {
+    "ceo": "김동진",
+    "address": "경상북도 경주시 외동읍 구어2산단로 127",
+    "companyType": "일반",
+    "founded": "1994-10-20",
+    "employees": 202,
+    "largestHolder": "김동진",
+    "largestHolderPct": 39,
+    "faceValue": 500,
+    "auditor": "나우회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20181214000330": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "신우제, 임춘근",
+    "address": "서울특별시 금천구 가산디지털1로 165 가산비지니스센터 9층",
+    "companyType": "벤처",
+    "founded": "2001-04-04",
+    "employees": 89,
+    "largestHolder": "에스비아이성장전략M&A펀드",
+    "largestHolderPct": 23,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190129000010": {
+   "industry": "가정용 기기 제조업",
+   "profile": {
+    "ceo": "오재근",
+    "address": "경기도 화성시 팔탄면 시청로 940번길 47",
+    "companyType": "벤처",
+    "founded": "2007-08-24",
+    "employees": 62,
+    "largestHolder": "김강돈",
+    "largestHolderPct": 27,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190129000084": {
+   "listing": "2019-11-15",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김형철",
+    "address": "경기도 성남시 중원구 사기막골로 177 (금강하이테크밸리 619호)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-04-06",
+    "employees": 69,
+    "largestHolder": "김형철",
+    "largestHolderPct": 61,
+    "faceValue": 500,
+    "auditor": "진일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190226000064": {
+   "listing": "2019-07-16",
+   "industry": "기타 금속 가공제품 제조업",
+   "profile": {
+    "ceo": "안범모",
+    "address": "충청남도 아산시 둔포면 아산밸리로 89",
+    "companyType": "이노비즈&벤처",
+    "founded": "1998-05-21",
+    "employees": 242,
+    "largestHolder": "안범모",
+    "largestHolderPct": 35,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190330000001": {
+   "listing": "2019-09-11",
+   "industry": "플라스틱제품 제조업",
+   "profile": {
+    "ceo": "전춘섭",
+    "address": "경기도 군포시 벌새전리길 15",
+    "companyType": "벤처",
+    "founded": "2005-01-04",
+    "employees": 148,
+    "largestHolder": "전춘섭",
+    "largestHolderPct": 39,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190414000001": {
+   "listing": "2019-10-01",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "권충식",
+    "address": "경기도 성남시 중원구 양현로405번길 4-5, 3층 (여수동, 한화한화테크윈R&D지원시설)",
+    "companyType": "벤처",
+    "founded": "2015-09-21",
+    "employees": 29,
+    "largestHolder": "권충식",
+    "largestHolderPct": 21,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190423000107": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "박소영",
+    "address": "서울특별시 송파구 석촌호수로 258 잠실아르누보팰리스 2층",
+    "companyType": "벤처",
+    "founded": "1999-07-30",
+    "employees": 35,
+    "largestHolder": "이동산",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "신한회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190523000076": {
+   "listing": "2019-12-03",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "최완규",
+    "address": "대구광역시 달서구 성서공단로11길 62 대구테크노파크 벤처공장1호관 405호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-08-01",
+    "employees": 93,
+    "largestHolder": "최완규 외",
+    "largestHolderPct": 31,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190605000082": {
+   "listing": "2020-02-07",
+   "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+   "profile": {
+    "ceo": "전승택",
+    "address": "서울특별시 강남구 언주로 727 트리스빌딩 12층",
+    "companyType": "벤처",
+    "founded": "2004-07-31",
+    "largestHolder": "(주)제이제이미디어웍스",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190626000009": {
+   "listing": "2020-04-22",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "박근노",
+    "address": "경기도 화성시 양감면 정문회화로 81",
+    "companyType": "벤처",
+    "founded": "2007-06-18",
+    "employees": 75,
+    "largestHolder": "박근노",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190630000002": {
+   "listing": "2019-12-20",
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "심재귀",
+    "address": "인천광역시 미추홀구 방축로206번길 21 (도화동)",
+    "companyType": "일반",
+    "founded": "2002-09-09",
+    "employees": 163,
+    "largestHolder": "(주)이랜텍",
+    "largestHolderPct": 25,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190717000008": {
+   "listing": "2020-03-23",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "김진동",
+    "address": "세종특별자치시 전의면 산단길 22-144",
+    "companyType": "벤처",
+    "founded": "2010-05-13",
+    "employees": 145,
+    "largestHolder": "김진동",
+    "largestHolderPct": 31,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190722000199": {
+   "listing": "2019-12-27",
+   "industry": "전구 및 조명장치 제조업",
+   "profile": {
+    "ceo": "송성근",
+    "address": "경기도 성남시 중원구 마지로 123-1",
+    "companyType": "이노비즈&벤처",
+    "founded": "2008-11-26",
+    "employees": 34,
+    "largestHolder": "송성근",
+    "largestHolderPct": 32,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190816000074": {
+   "listing": "2019-12-30",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "배환국",
+    "address": "경기도 과천시 삼부골로 26",
+    "companyType": "이노비즈&벤처",
+    "founded": "1999-07-15",
+    "employees": 126,
+    "largestHolder": "배환국",
+    "largestHolderPct": 25,
+    "faceValue": 500,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190827000076": {
+   "listing": "2020-03-09",
+   "industry": "건축기술, 엔지니어링 및 관련 기술 서비스업",
+   "profile": {
+    "ceo": "장재우, 민경천",
+    "address": "경기도 안양시 동안구 학의로 268, 809호 (관양동, 안양메가벨리)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-01-08",
+    "employees": 49,
+    "largestHolder": "(주)지엔씨에너지",
+    "largestHolderPct": 46.67,
+    "faceValue": 500,
+    "auditor": "이지회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190829000062": {
+   "listing": "2020-02-11",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "황성일",
+    "address": "경기도 안양시 동안구 부림로 146",
+    "companyType": "벤처",
+    "founded": "2000-10-20",
+    "employees": 108,
+    "largestHolder": "황성일",
+    "largestHolderPct": 73,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191003000001": {
+   "listing": "2020-07-03",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "심기봉",
+    "address": "대구광역시 달서구 성서서로 99(월암동)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2005-03-16",
+    "largestHolder": "심기봉",
+    "largestHolderPct": 27,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191122000278": {
+   "listing": "2020-06-08",
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "이기섭",
+    "address": "경기도 성남시 분당구 대왕판교로712번길 16 4층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-06-15",
+    "employees": 33,
+    "largestHolder": "이기섭",
+    "largestHolderPct": 16,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20191210000085": {
+   "industry": "1차 철강 제조업",
+   "profile": {
+    "ceo": "신승곤",
+    "address": "부산광역시 강서구 미음산단4로 174",
+    "companyType": "일반",
+    "founded": "2008-09-08",
+    "employees": 31,
+    "largestHolder": "신승곤",
+    "largestHolderPct": 60,
+    "faceValue": 100,
+    "auditor": "삼영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200120000098": {
+   "listing": "2020-08-06",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "허민석",
+    "address": "경상북도 구미시 산동면 첨단기업1로 17 경북과학기술진흥센터 2층 210호",
+    "companyType": "일반",
+    "founded": "1999-03-11",
+    "employees": 57,
+    "largestHolder": "(주)이오테크닉스",
+    "largestHolderPct": 50,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200130000001": {
+   "listing": "2020-08-05",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "김종원",
+    "address": "서울특별시 강남구 테헤란로 317",
+    "companyType": "벤처",
+    "founded": "2013-05-16",
+    "employees": 95,
+    "largestHolder": "㈜미래테크놀로지",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200131000166": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김기혁",
+    "address": "경기도 안양시 동안구 부림로 13, 606동 1303호(평촌동, 꿈마을아파트)",
+    "companyType": "벤처",
+    "founded": "2005-04-29",
+    "employees": 152,
+    "largestHolder": "김기혁",
+    "largestHolderPct": 52,
+    "faceValue": 500,
+    "auditor": "한울회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200330000563": {
+   "listing": "2020-12-30",
+   "industry": "의약품 제조업",
+   "profile": {
+    "ceo": "홍종호",
+    "address": "경기도 안양시 동안구 학의로 282 B동 1516호",
+    "companyType": "일반",
+    "founded": "1995-07-26",
+    "employees": 110,
+    "largestHolder": "홍종호",
+    "largestHolderPct": 63,
+    "faceValue": 10000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200417000092": {
+   "industry": "수산물 가공 및 저장 처리업",
+   "profile": {
+    "ceo": "최관수",
+    "address": "전라남도 여수시 율촌면 두언길 21",
+    "companyType": "이노비즈&벤처",
+    "founded": "2011-06-15",
+    "employees": 40,
+    "largestHolder": "최관수",
+    "largestHolderPct": 20.32,
+    "faceValue": 5000,
+    "auditor": "예교지성"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200420000091": {
+   "listing": "2021-02-09",
+   "industry": "의료용품 및 기타 의약 관련제품 제조업",
+   "profile": {
+    "ceo": "김원일",
+    "address": "경상북도 구미시 1공단로5길 56",
+    "companyType": "이노비즈&벤처",
+    "founded": "2006-09-01",
+    "employees": 48,
+    "largestHolder": "김원일",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "정진세림회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200420000102": {
+   "listing": "2020-10-13",
+   "industry": "일반 교습 학원",
+   "profile": {
+    "ceo": "김석철",
+    "address": "서울특별시 서초구 강남대로 279",
+    "companyType": "일반",
+    "founded": "2005-05-20",
+    "employees": 192,
+    "largestHolder": "메가스터디교육(주)",
+    "largestHolderPct": 70.84,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200424000072": {
+   "listing": "2020-12-01",
+   "industry": "생활용품 도매업",
+   "profile": {
+    "ceo": "박정섭",
+    "address": "대구광역시 동구 화랑로 365",
+    "companyType": "벤처",
+    "founded": "2016-03-04",
+    "employees": 27,
+    "largestHolder": "박정섭",
+    "largestHolderPct": 60,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200424000073": {
+   "listing": "2020-11-26",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "이상진",
+    "address": "경기도 성남시 분당구 판교로 744 분당테크노파크C동 808,809호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-10-22",
+    "employees": 53,
+    "largestHolder": "(주)디엠에스",
+    "largestHolderPct": 41,
+    "faceValue": 500,
+    "auditor": "회계법인오현"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200427000085": {
+   "listing": "2020-12-24",
+   "industry": "가구 제조업",
+   "profile": {
+    "ceo": "서정일",
+    "address": "서울특별시 서초구 고무래로 6-6",
+    "companyType": "벤처",
+    "founded": "2010-03-26",
+    "employees": 74,
+    "largestHolder": "2015IMMDesign벤처펀드",
+    "largestHolderPct": 47,
+    "faceValue": 500,
+    "auditor": "중앙회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200528000078": {
+   "listing": "2020-12-28",
+   "industry": "영화, 비디오물, 방송프로그램 제작 및 배급업",
+   "profile": {
+    "ceo": "오영섭",
+    "address": "서울특별시 강남구 영동대로 708 1102호",
+    "companyType": "벤처",
+    "founded": "2005-07-12",
+    "employees": 21,
+    "largestHolder": "오영섭",
+    "largestHolderPct": 66,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200601000077": {
+   "listing": "2020-12-30",
+   "industry": "편조의복 제조업",
+   "profile": {
+    "ceo": "조장호",
+    "address": "서울특별시 강남구 도곡로 204 4층,5층(도곡동, 동신빌딩)",
+    "companyType": "일반",
+    "founded": "2002-10-29",
+    "employees": 46,
+    "largestHolder": "MFM HOLDINGS, LLC",
+    "largestHolderPct": 89,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200602000083": {
+   "listing": "2020-12-30",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "장기영",
+    "address": "서울특별시 영등포구 양평로 96 1층,6층,8층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2008-08-17",
+    "employees": 55,
+    "largestHolder": "장기영",
+    "largestHolderPct": 84,
+    "faceValue": 100,
+    "auditor": "신한회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200616000252": {
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "김민영",
+    "address": "대전광역시 유성구 테크노3로 65 122호, 159호",
+    "companyType": "벤처",
+    "founded": "1999-06-03",
+    "employees": 22,
+    "largestHolder": "김민영",
+    "largestHolderPct": 24,
+    "faceValue": 500,
+    "auditor": "삼정"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200630000086": {
+   "industry": "플라스틱제품 제조업",
+   "profile": {
+    "ceo": "장지상",
+    "address": "부산광역시 사하구 을숙도대로873번길 31",
+    "companyType": "이노비즈&벤처",
+    "founded": "2003-06-13",
+    "employees": 83,
+    "largestHolder": "장지상",
+    "largestHolderPct": 49.12,
+    "faceValue": 500,
+    "auditor": "한울회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200708000301": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "주갑수",
+    "address": "서울특별시 강남구 영동대로85길 13 5층(대치동, 대치동송석빌딩)",
+    "companyType": "벤처",
+    "founded": "2010-12-20",
+    "employees": 93,
+    "largestHolder": "(주)가비아",
+    "largestHolderPct": 45,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200712000001": {
+   "listing": "2021-12-09",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "소진석, 황성철",
+    "address": "경기도 시흥시 엠티브이26로58번길 25",
+    "companyType": "이노비즈&벤처",
+    "founded": "2004-07-01",
+    "largestHolder": "소진석",
+    "largestHolderPct": 41,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200723000033": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "주갑수",
+    "address": "서울특별시 강남구 영동대로85길 13 5층(대치동, 대치동송석빌딩)",
+    "companyType": "벤처",
+    "founded": "2010-12-20",
+    "employees": 93,
+    "largestHolder": "(주)가비아",
+    "largestHolderPct": 45,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200810000071": {
+   "listing": "2021-03-12",
+   "industry": "일반 목적용 기계 제조업",
+   "profile": {
+    "ceo": "현기봉",
+    "address": "서울특별시 종로구 율곡로 194",
+    "companyType": "일반",
+    "founded": "2011-08-01",
+    "employees": 355,
+    "largestHolder": "현대엘리베이터",
+    "largestHolderPct": 40,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200908000011": {
+   "listing": "2021-03-31",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "강동환",
+    "address": "서울특별시 금천구 가마산로 96 대륭테크노타운8차 307호",
+    "companyType": "벤처",
+    "founded": "2004-08-25",
+    "employees": 131,
+    "largestHolder": "강동환",
+    "largestHolderPct": 27,
+    "faceValue": 500,
+    "auditor": "한길회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200909000247": {
+   "listing": "2021-08-13",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "이용화",
+    "address": "경기도 안양시 동안구 벌말로 112",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-06-26",
+    "employees": 67,
+    "largestHolder": "이용화",
+    "largestHolderPct": 40,
+    "faceValue": 500,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200917000035": {
+   "listing": "2021-05-17",
+   "industry": "일반 목적용 기계 제조업",
+   "profile": {
+    "ceo": "손지익",
+    "address": "부산광역시 강서구 녹산산단165로14번길 31",
+    "companyType": "일반",
+    "founded": "1999-12-16",
+    "employees": 81,
+    "largestHolder": "세진중공업",
+    "largestHolderPct": 61,
+    "faceValue": 500,
+    "auditor": "성도이현회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200923000083": {
+   "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+   "profile": {
+    "ceo": "김영천",
+    "address": "서울특별시 중구 명동길 58, 7층(명동2가, 한송빌딩)",
+    "companyType": "일반",
+    "founded": "2007-03-15",
+    "employees": 79,
+    "largestHolder": "김영천",
+    "largestHolderPct": 48,
+    "faceValue": 5000,
+    "auditor": "안경회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20201106000083": {
+   "industry": "생활용품 도매업",
+   "profile": {
+    "ceo": "나원석",
+    "address": "경기도 고양시 일산동구 정발산로 24, 9층 티4-901호내지909호",
+    "companyType": "일반",
+    "founded": "2010-08-22",
+    "largestHolder": "나원석",
+    "largestHolderPct": 47,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210126000251": {
+   "listing": "2021-07-27",
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "김진석",
+    "address": "서울특별시 금천구 가산디지털2로 115, 416호",
+    "companyType": "벤처",
+    "founded": "2005-08-26",
+    "employees": 140,
+    "largestHolder": "김진석",
+    "largestHolderPct": 44,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210201000010": {
+   "listing": "2021-08-20",
+   "industry": "기타 사업지원 서비스업",
+   "profile": {
+    "ceo": "박상준",
+    "address": "서울특별시 강남구 언주로133길 27",
+    "companyType": "벤처",
+    "founded": "2006-07-10",
+    "employees": 36,
+    "largestHolder": "(주)위지윅스튜디오",
+    "largestHolderPct": 47,
+    "faceValue": 500,
+    "auditor": "삼화회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210331000556": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "배기혁",
+    "address": "서울특별시 성동구 성수일로8길 5 (성수동2가, 서울숲 SKV1TOWER) 410호",
+    "companyType": "벤처",
+    "founded": "2007-12-03",
+    "employees": 49,
+    "largestHolder": "배기혁",
+    "largestHolderPct": 58,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210420000237": {
+   "listing": "2021-10-27",
+   "industry": "영상 및 음향기기 제조업",
+   "profile": {
+    "ceo": "김대중",
+    "address": "경기도 안양시 동안구 엘에스로 91번길 16-17",
+    "companyType": "이노비즈&벤처",
+    "founded": "2012-07-09",
+    "largestHolder": "김대중",
+    "largestHolderPct": 39.1,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210420000246": {
+   "listing": "2021-10-27",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "임이빈",
+    "address": "경기도 군포시 고산로148번길 17 군포 IT 밸리 411호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2006-01-26",
+    "employees": 103,
+    "largestHolder": "임이빈",
+    "largestHolderPct": 74.78,
+    "faceValue": 5000,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210506000207": {
+   "listing": "2021-12-09",
+   "industry": "플라스틱제품 제조업",
+   "profile": {
+    "ceo": "나상수",
+    "address": "경기도 평택시 오성면 오성북로 154-51",
+    "companyType": "이노비즈&벤처",
+    "founded": "2003-10-24",
+    "employees": 74,
+    "largestHolder": "나상수",
+    "largestHolderPct": 43,
+    "faceValue": 5000,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210511000120": {
+   "listing": "2021-11-18",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "조광원",
+    "address": "서울특별시 영등포구 선유로 146",
+    "companyType": "벤처",
+    "founded": "2004-10-13",
+    "employees": 113,
+    "largestHolder": "조광원",
+    "largestHolderPct": 38.43,
+    "faceValue": 5000,
+    "auditor": "한미회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210525000085": {
+   "industry": "컴퓨터 및 주변장치 제조업",
+   "profile": {
+    "ceo": "노광호",
+    "address": "경기도 수원시 권선구 산업로156번길 197-50",
+    "companyType": "벤처",
+    "founded": "2005-10-27",
+    "employees": 160,
+    "largestHolder": "노광호",
+    "largestHolderPct": 14.28,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210525000087": {
+   "listing": "2022-05-12",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "고범규",
+    "address": "경기도 성남시 분당구 대왕판교로644번길 49",
+    "companyType": "이노비즈&벤처",
+    "founded": "2010-04-08",
+    "employees": 48,
+    "largestHolder": "고범규",
+    "largestHolderPct": 33,
+    "faceValue": 1000,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210531000079": {
+   "listing": "2022-06-30",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "김종원, 김정현",
+    "address": "대전광역시 유성구 테크노8로 64",
+    "companyType": "이노비즈&벤처",
+    "founded": "1999-06-19",
+    "employees": 150,
+    "largestHolder": "김종원",
+    "largestHolderPct": 35,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210607000707": {
+   "listing": "2021-12-14",
+   "industry": "자동차 신품 부품 제조업",
+   "profile": {
+    "ceo": "이종훈",
+    "address": "경상북도 경산시 진량읍 공단7로 42",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-10-02",
+    "employees": 186,
+    "largestHolder": "이종훈",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210620000001": {
+   "listing": "2021-12-15",
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "윤문태",
+    "address": "서울특별시 강남구 역삼로 412",
+    "companyType": "벤처",
+    "founded": "2000-03-03",
+    "employees": 390,
+    "largestHolder": "윤문태",
+    "largestHolderPct": 50,
+    "faceValue": 500,
+    "auditor": "정인회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210621000009": {
+   "listing": "2021-12-23",
+   "industry": "인형,장난감 및 오락용품 제조업",
+   "profile": {
+    "ceo": "배성웅",
+    "address": "서울특별시 영등포구 국회대로 638",
+    "companyType": "이노비즈&벤처",
+    "founded": "2010-10-11",
+    "largestHolder": "배성웅 외",
+    "largestHolderPct": 23,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210701000087": {
+   "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+   "profile": {
+    "ceo": "김현준",
+    "address": "경기도 성남시 중원구 둔촌대로 474, 선텍시티 113호",
+    "companyType": "이노비즈&벤처",
+    "founded": "1996-09-19",
+    "largestHolder": "김현준",
+    "largestHolderPct": 40,
+    "faceValue": 100,
+    "auditor": "현대회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210702000332": {
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "김정곤",
+    "address": "경기도 화성시 삼성1로5길 46",
+    "companyType": "이노비즈&벤처",
+    "founded": "2017-05-02",
+    "employees": 97,
+    "largestHolder": "김정곤",
+    "largestHolderPct": 37,
+    "faceValue": 500,
+    "auditor": "신우회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210713000048": {
+   "listing": "2022-01-20",
+   "industry": "그외 기타 제품 제조업",
+   "profile": {
+    "ceo": "길상필",
+    "address": "서울특별시 강남구 테헤란로52길 21, 3층 302호(역삼동, 벤처빌딩)",
+    "companyType": "벤처",
+    "founded": "2005-10-26",
+    "employees": 22,
+    "largestHolder": "길상필",
+    "largestHolderPct": 89,
+    "faceValue": 100,
+    "auditor": "한길회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210717000001": {
+   "listing": "2022-03-04",
+   "industry": "비료, 농약 및 살균, 살충제 제조업",
+   "profile": {
+    "ceo": "김창균,이경원",
+    "address": "경기도 수원시 권선구 서호로 89, 5동 102호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-05-23",
+    "largestHolder": "김창균, 이경원",
+    "largestHolderPct": 74
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210812000014": {
+   "listing": "2022-03-25",
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "고연완",
+    "address": "대전광역시 유성구 가정북로 26-55",
+    "companyType": "이노비즈&벤처",
+    "founded": "1997-05-19",
+    "largestHolder": "고연완",
+    "largestHolderPct": 38,
+    "faceValue": 1000,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210914000170": {
+   "listing": "2022-06-08",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "유범령",
+    "address": "서울특별시 강남구 역삼로8길 15 홍우빌딩 2층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-05-29",
+    "employees": 145,
+    "largestHolder": "유범령",
+    "largestHolderPct": 52,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20210916000127": {
+   "listing": "2022-04-14",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김학성",
+    "address": "서울특별시 구로구 디지털로26길 61, 1001호",
+    "companyType": "벤처",
+    "founded": "2004-10-18",
+    "largestHolder": "김학성",
+    "largestHolderPct": 32,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211112000096": {
+   "listing": "2022-06-30",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김종학",
+    "address": "경기도 안산시 단원구 해안로 228 (원시동, (주)태성)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2006-06-19",
+    "employees": 108,
+    "largestHolder": "김종학",
+    "largestHolderPct": 31,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211122000096": {
+   "listing": "2022-07-29",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김혁, 나화성",
+    "address": "경기도 화성시 동탄면 동탄산단9길 23-12",
+    "companyType": "일반",
+    "founded": "2003-10-23",
+    "largestHolder": "APS홀딩스(주)",
+    "largestHolderPct": 54,
+    "faceValue": 500,
+    "auditor": "대현회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211207000001": {
+   "industry": "광고업",
+   "profile": {
+    "ceo": "김기철",
+    "address": "서울특별시 구로구 디지털로33길 12, 1410, 1411, 1412호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2012-08-12",
+    "employees": 100,
+    "largestHolder": "김기철",
+    "largestHolderPct": 69,
+    "faceValue": 500,
+    "auditor": "예교지성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20211221000113": {
+   "listing": "2022-08-22",
+   "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+   "profile": {
+    "ceo": "이정근",
+    "address": "서울특별시 구로구 디지털로34길 55 코오롱싸이언스밸리2차",
+    "companyType": "벤처",
+    "founded": "2003-11-24",
+    "largestHolder": "이정근",
+    "largestHolderPct": 44.34,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220315000160": {
+   "listing": "2022-10-19",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "조천희",
+    "address": "서울특별시 마포구 상암산로 76 14층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-09-14",
+    "largestHolder": "김인수",
+    "largestHolderPct": 41,
+    "faceValue": 5000,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220401000124": {
+   "listing": "2022-10-18",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "이후정",
+    "phone": "031-750-0340",
+    "homepage": "www.bistos.co.kr/korean",
+    "address": "경기도 성남시 중원구 갈마치로 302 우림라이온스빌딩5차 A동 7층",
+    "companyType": "벤처",
+    "founded": "2001-08-27",
+    "employees": 66,
+    "largestHolder": "이후정",
+    "largestHolderPct": 27.47,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220411000089": {
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "김신영",
+    "address": "서울특별시 성동구 성수일로 10 305호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-08-27",
+    "largestHolder": "김신영",
+    "largestHolderPct": 30,
+    "faceValue": 500,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220411000748": {
+   "listing": "2022-10-31",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "신재명",
+    "address": "서울특별시 금천구 디지털로 130 남성프라자 601~603호",
+    "companyType": "벤처",
+    "founded": "2007-05-03",
+    "employees": 128,
+    "largestHolder": "신재명",
+    "largestHolderPct": 26,
+    "faceValue": 500,
+    "auditor": "한울회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220412000211": {
+   "listing": "2022-10-27",
+   "industry": "섬유, 의복, 신발 및 가죽제품 소매업",
+   "profile": {
+    "ceo": "김영천",
+    "address": "서울특별시 중구 명동길 58 7층, (한송빌딩)",
+    "companyType": "일반",
+    "founded": "2007-03-15",
+    "employees": 73,
+    "largestHolder": "김영천",
+    "largestHolderPct": 46,
+    "faceValue": 5000,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220412000213": {
+   "industry": "기타 생활용품 소매업",
+   "profile": {
+    "ceo": "최정석",
+    "address": "서울특별시 마포구 독막로 92, 4층(상수동, 공감빌딩)",
+    "companyType": "일반",
+    "founded": "2017-09-08",
+    "employees": 53,
+    "largestHolder": "최정석",
+    "largestHolderPct": 30,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220415000163": {
+   "listing": "2022-12-06",
+   "industry": "기타 정보 서비스업",
+   "profile": {
+    "ceo": "라현성",
+    "phone": "02-6200-9535",
+    "homepage": "www.mootoon.co.kr",
+    "address": "서울특별시 강남구 테헤란로 325, 15층 (역삼동, 어반벤치빌딩)",
+    "companyType": "벤처",
+    "founded": "2018-03-08",
+    "employees": 16,
+    "largestHolder": "스와니코코",
+    "largestHolderPct": 43.01,
+    "faceValue": 100,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220503000093": {
+   "listing": "2023-03-09",
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "김보은",
+    "phone": "031-786-4633",
+    "homepage": "RAON.io",
+    "address": "경기도 성남시 분당구 성남대로779번길 17",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-10-13",
+    "employees": 46,
+    "largestHolder": "김보은",
+    "largestHolderPct": 24,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220516000244": {
+   "listing": "2023-02-14",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "김성준",
+    "address": "경기도 용인시 처인구 이동읍 백자로 109",
+    "companyType": "이노비즈&벤처",
+    "founded": "1999-11-17",
+    "employees": 82,
+    "largestHolder": "김성준",
+    "largestHolderPct": 39,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220520000041": {
+   "listing": "2022-12-23",
+   "industry": "1차 철강 제조업",
+   "profile": {
+    "ceo": "신승곤",
+    "phone": "051-972-7215",
+    "homepage": "www.shin-steel.com",
+    "address": "부산광역시 강서구 미음산단4로 174",
+    "companyType": "일반",
+    "founded": "2008-09-08",
+    "largestHolder": "신승곤",
+    "largestHolderPct": 53
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220530000205": {
+   "listing": "2022-12-29",
+   "industry": "마그네틱 및 광학 매체 제조업",
+   "profile": {
+    "ceo": "진재현",
+    "phone": "070-4492-5446",
+    "homepage": "www.opticore.co.kr/",
+    "address": "경기도 화성시 동탄기흥로 602",
+    "companyType": "벤처",
+    "founded": "2016-02-17",
+    "employees": 51,
+    "largestHolder": "진재현",
+    "largestHolderPct": 44,
+    "faceValue": 100,
+    "auditor": "예일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220622000107": {
+   "listing": "2023-03-03",
+   "industry": "기타 사업지원 서비스업",
+   "profile": {
+    "ceo": "조원표",
+    "address": "서울특별시 마포구 월드컵북로58길 9",
+    "companyType": "일반",
+    "founded": "2008-01-31",
+    "employees": 97,
+    "largestHolder": "(주)이상네트웍스",
+    "largestHolderPct": 69.42,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220624000119": {
+   "listing": "2023-02-17",
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "유수권",
+    "phone": "032-818-6930",
+    "homepage": "finecircuit.co.kr/",
+    "address": "인천광역시 남동구 남동대로79번길 71",
+    "companyType": "일반",
+    "founded": "1991-01-10",
+    "largestHolder": "유수권",
+    "largestHolderPct": 51,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220704000031": {
+   "listing": "2023-09-08",
+   "industry": "1차 철강 제조업",
+   "profile": {
+    "ceo": "이흥해, 이인호",
+    "homepage": "www.ycpipe.com",
+    "address": "경기도 시흥시 공단2대로 192",
+    "companyType": "이노비즈",
+    "founded": "1986-04-23",
+    "largestHolder": "이흥해",
+    "largestHolderPct": 36,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220727000001": {
+   "listing": "2023-03-14",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "주갑수",
+    "homepage": "www.axgate.com",
+    "address": "서울특별시 강남구 영동대로85길 13, 5층(대치동, 송석빌딩)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2010-12-10",
+    "employees": 121,
+    "largestHolder": "(주)가비아",
+    "largestHolderPct": 45,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220728000313": {
+   "listing": "2023-05-23",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김재웅",
+    "phone": "031-371-3100",
+    "homepage": "www.pamtek.com/",
+    "address": "경기도 화성시 동탄면 동탄산단9길 9-22",
+    "companyType": "벤처",
+    "founded": "2005-08-05",
+    "employees": 164,
+    "largestHolder": "김재웅",
+    "largestHolderPct": 24,
+    "faceValue": 100,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220729000100": {
+   "industry": "기타 금융업",
+   "profile": {
+    "ceo": "박하진, 황유선",
+    "address": "서울특별시 강남구 언주로 819",
+    "companyType": "일반",
+    "founded": "1999-11-11",
+    "employees": 16,
+    "largestHolder": "㈜에이치비콥",
+    "largestHolderPct": 40,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220816000209": {
+   "listing": "2023-04-28",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "배현섭",
+    "phone": "031-606-2000",
+    "homepage": "www.suresofttech.com/",
+    "address": "경기도 성남시 수정구 금토로80번길 37",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-03-06",
+    "employees": 350,
+    "largestHolder": "배현섭",
+    "largestHolderPct": 36,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220817000225": {
+   "industry": "전기 통신업",
+   "profile": {
+    "ceo": "전동호",
+    "address": "서울특별시 강남구 도곡로 222 원포유빌딩",
+    "companyType": "벤처",
+    "founded": "1998-04-20",
+    "employees": 21,
+    "largestHolder": "전동호",
+    "largestHolderPct": 47.11,
+    "faceValue": 100,
+    "auditor": "선진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220825000047": {
+   "listing": "2023-04-03",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "한규진",
+    "address": "인천광역시 남동구 능허대로625번길 43",
+    "companyType": "이노비즈&벤처",
+    "founded": "1997-01-08",
+    "employees": 57,
+    "largestHolder": "한규진",
+    "largestHolderPct": 47,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20220930000340": {
+   "listing": "2023-04-20",
+   "industry": "기타 섬유제품 제조업",
+   "profile": {
+    "ceo": "이권선",
+    "phone": "070-4786-9322",
+    "homepage": "cellbiohumantech.co.kr/",
+    "address": "경기도 안산시 단원구 해안로 417",
+    "companyType": "이노비즈&벤처",
+    "founded": "2015-07-07",
+    "employees": 68,
+    "largestHolder": "이권선 외",
+    "largestHolderPct": 35,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221027000061": {
+   "listing": "2023-08-31",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "박민우",
+    "phone": "02-6954-2960",
+    "homepage": "www.crowdworks.kr",
+    "address": "서울특별시 강남구 테헤란로 309 삼성제일빌딩, 5층",
+    "companyType": "벤처",
+    "founded": "2017-04-25",
+    "largestHolder": "박민우",
+    "largestHolderPct": 20,
+    "faceValue": 1000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221108000695": {
+   "listing": "2023-04-28",
+   "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+   "profile": {
+    "ceo": "이정현",
+    "address": "울산광역시 중구 종가로 310, 701호, 702호(우정동, 엠타워)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-09-09",
+    "employees": 63,
+    "largestHolder": "이정현",
+    "largestHolderPct": 86,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20221214000126": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "신봉근",
+    "address": "경기도 성남시 중원구 둔촌대로 464",
+    "companyType": "벤처",
+    "founded": "2009-01-30",
+    "employees": 21,
+    "largestHolder": "신봉근",
+    "largestHolderPct": 73,
+    "faceValue": 100,
+    "auditor": "인덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230119000130": {
+   "listing": "2024-01-04",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김정묵",
+    "phone": "042-879-3300",
+    "homepage": "www.hblaser.co.kr",
+    "address": "대전광역시 유성구 유성대로1596번길 32-48",
+    "companyType": "벤처",
+    "founded": "1997-10-07",
+    "employees": 58,
+    "largestHolder": "김정묵",
+    "largestHolderPct": 41,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230120000094": {
+   "listing": "2023-11-24",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이정범",
+    "phone": "031-8015-2001",
+    "homepage": "www.jnbeng.com/",
+    "address": "경기도 평택시 진위면 진위2산단로 31-21",
+    "companyType": "벤처",
+    "founded": "2005-04-01",
+    "largestHolder": "이정범",
+    "largestHolderPct": 60,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230125000190": {
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "조윤기",
+    "address": "충청북도 청주시 청원구 오창읍 두릉유리로 46-5",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-01-08",
+    "largestHolder": "조윤기",
+    "largestHolderPct": 22,
+    "faceValue": 100,
+    "auditor": "현대회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230126000106": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "박철욱",
+    "address": "서울특별시 강남구 논현로85길 21(역삼동, 비에스지빌딩)",
+    "companyType": "벤처",
+    "founded": "1998-07-31",
+    "largestHolder": "박철욱",
+    "largestHolderPct": 28,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230130000064": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "이웅",
+    "address": "서울특별시 서초구 서초대로 396, 강남빌딩 19층",
+    "companyType": "일반",
+    "founded": "2014-06-24",
+    "employees": 234,
+    "largestHolder": "케이아이에스정보통신(주)",
+    "largestHolderPct": 51,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230130000080": {
+   "listing": "2023-11-03",
+   "industry": "그외 기타 제품 제조업",
+   "profile": {
+    "ceo": "박정웅",
+    "phone": "18338010",
+    "homepage": "sanigen.kr",
+    "address": "경기도 안양시 동안구 흥안대로427번길 16, 411호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2005-09-28",
+    "employees": 100,
+    "largestHolder": "박정웅",
+    "largestHolderPct": 38,
+    "faceValue": 500,
+    "auditor": "한길회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230130000124": {
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "노종섭",
+    "address": "서울특별시 강동구 고덕비즈밸리로6길 90",
+    "companyType": "일반",
+    "founded": "2005-01-14",
+    "employees": 54,
+    "largestHolder": "(주)케이엑스하이텍",
+    "largestHolderPct": 93,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230130000125": {
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "권순철",
+    "address": "경기도 안산시 단원구 신원로133번길 15",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-01-01",
+    "largestHolder": "권순철",
+    "largestHolderPct": 40.12,
+    "faceValue": 100,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230130000137": {
+   "listing": "2023-09-19",
+   "industry": "과실, 채소 가공 및 저장 처리업",
+   "profile": {
+    "ceo": "강성민",
+    "phone": "041-834-2958",
+    "homepage": "www.wdgfarm.com",
+    "address": "충청남도 부여군 규암면 흥수로 698",
+    "companyType": "이노비즈&벤처",
+    "founded": "2011-05-18",
+    "employees": 67,
+    "largestHolder": "김호연",
+    "largestHolderPct": 42,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230131000036": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "최정일",
+    "address": "경기도 화성시 동탄기흥로 614(영천동, 더퍼스트타워2차)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2018-07-10",
+    "largestHolder": "최정일",
+    "largestHolderPct": 42,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230131000189": {
+   "industry": "기타 운송관련 서비스업",
+   "profile": {
+    "ceo": "임한명",
+    "address": "경기도 성남시 수정구 성남대로 1540",
+    "companyType": "벤처",
+    "founded": "2008-03-20",
+    "largestHolder": "임한명",
+    "largestHolderPct": 22.5,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230131000194": {
+   "industry": "기타 금융업",
+   "profile": {
+    "ceo": "송은강",
+    "address": "서울특별시 강남구 역삼로 180",
+    "companyType": "일반",
+    "founded": "2008-01-03",
+    "employees": 16,
+    "largestHolder": "송은강",
+    "largestHolderPct": 30,
+    "faceValue": 200,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230217000131": {
+   "listing": "2023-11-03",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "정재훈",
+    "address": "서울특별시 송파구 법원로9길 26, 제4층 제디-405호(문정동, 에이치비지니스파크)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2005-01-21",
+    "employees": 76,
+    "largestHolder": "(주)엑셈",
+    "largestHolderPct": 48,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230227000150": {
+   "listing": "2024-02-15",
+   "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+   "profile": {
+    "ceo": "이은재",
+    "phone": "02-2187-7206",
+    "homepage": "www.spsoft.co.kr",
+    "address": "서울특별시 강남구 언주로30길 13, 3층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2013-01-28",
+    "employees": 46,
+    "largestHolder": "(주)케이아이엔엑스",
+    "largestHolderPct": 48.54,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230307000151": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "조부근",
+    "address": "인천광역시 계양구 서운산단로3길 4, 5층 504호(서운동, 에스비타워)",
+    "companyType": "벤처",
+    "founded": "2012-07-10",
+    "employees": 51,
+    "largestHolder": "(주)러셀",
+    "largestHolderPct": 41.22,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230308000333": {
+   "listing": "2023-09-18",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "김진국, 최정필",
+    "phone": "02-336-7321",
+    "homepage": "www.corelinesoft.com",
+    "address": "서울특별시 마포구 월드컵북로6길 49 4층, 5층",
+    "companyType": "벤처",
+    "founded": "2012-09-17",
+    "employees": 76,
+    "largestHolder": "김진국",
+    "largestHolderPct": 13,
+    "faceValue": 500,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230314000452": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "왕지남",
+    "address": "경기도 수원시 영통구 창룡대로256번길 91 에이스광교타워2 1405~1408호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-05-28",
+    "largestHolder": "왕지남",
+    "largestHolderPct": 35,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230327000127": {
+   "listing": "2024-05-03",
+   "industry": "컴퓨터 프로그래밍, 시스템 통합 및 관리업",
+   "profile": {
+    "ceo": "김승수",
+    "phone": "1644-8411",
+    "homepage": "CATIS.CO.KR",
+    "address": "경기도 안양시 만안구 덕천로48번길 28",
+    "companyType": "이노비즈&벤처",
+    "founded": "2006-01-25",
+    "largestHolder": "김승수",
+    "largestHolderPct": 62.36,
+    "faceValue": 100,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230327000414": {
+   "industry": "광고업",
+   "profile": {
+    "ceo": "함시원",
+    "address": "서울특별시 마포구 마포대로 89, 4층(도화동, 포스트타워)",
+    "companyType": "벤처",
+    "founded": "2007-02-20",
+    "employees": 89,
+    "largestHolder": "함시원",
+    "largestHolderPct": 87,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230331000125": {
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "조창희, 최종국",
+    "address": "서울특별시 금천구 가산디지털1로 171, 812호(가산동, 가산에스케이브이원센터)",
+    "companyType": "일반",
+    "founded": "2010-12-08",
+    "largestHolder": "㈜본느",
+    "largestHolderPct": 66,
+    "faceValue": 100,
+    "auditor": "다산회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230417000316": {
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "최봉근",
+    "address": "경기도 성남시 중원구 갈마치로 302(상대원동, 성남우림라이온스밸리5차)A동, 905, 907호",
+    "companyType": "벤처",
+    "founded": "2014-06-20",
+    "largestHolder": "김택만",
+    "largestHolderPct": 39,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230509000129": {
+   "listing": "2024-01-25",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "김기철",
+    "phone": "02-523-7258",
+    "homepage": "bydream.co.kr/",
+    "address": "서울특별시 구로구 디지털로33길 12 1410,1411,1412호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2012-08-20",
+    "employees": 126,
+    "largestHolder": "김기철",
+    "largestHolderPct": 69,
+    "faceValue": 500,
+    "auditor": "예교지성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230518000139": {
+   "listing": "2024-02-01",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "주홍",
+    "phone": "031-8023-5150",
+    "homepage": "www.laseroptek.com",
+    "address": "경기도 성남시 중원구 갈마치로244번길 31, 114호, 116호, 117호, 203호, 204호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-07-26",
+    "employees": 80,
+    "largestHolder": "주홍",
+    "largestHolderPct": 22,
+    "faceValue": 500,
+    "auditor": "서현회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230531000134": {
+   "industry": "그외 기타 제품 제조업",
+   "profile": {
+    "ceo": "석재호",
+    "address": "경기도 수원시 영통구 덕영대로1556번길 16 디지털엠파이어빌딩, 에이동 407호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-09-01",
+    "employees": 100,
+    "largestHolder": "석재호",
+    "largestHolderPct": 26,
+    "faceValue": 200,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230612000134": {
+   "listing": "2023-12-21",
+   "industry": "봉제의복 제조업",
+   "profile": {
+    "ceo": "김상기",
+    "phone": "02-2056-9178",
+    "homepage": "www.c-site.co.kr",
+    "address": "서울특별시 강남구 테헤란로 625 2층, 7층(삼성동, 덕명빌딩)",
+    "companyType": "일반",
+    "founded": "1999-03-09",
+    "employees": 74,
+    "largestHolder": "티에스 2018-12 M&A 투자조합",
+    "largestHolderPct": 75,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230626000143": {
+   "listing": "2024-02-19",
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "이명희",
+    "phone": "02-6405-8222",
+    "homepage": "www.sapien-semicon.com",
+    "address": "경기도 성남시 수정구 창업로 43 판교글로벌비즈센터 A동 601~613호",
+    "companyType": "벤처",
+    "founded": "2017-08-29",
+    "employees": 40,
+    "largestHolder": "이명희",
+    "largestHolderPct": 35,
+    "faceValue": 100,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230706000120": {
+   "industry": "기타 정보 서비스업",
+   "profile": {
+    "ceo": "김동환, 강준구",
+    "address": "서울특별시 영등포구 여의대로 108, 28층 (여의도동, 파크원타워1)",
+    "companyType": "벤처",
+    "founded": "2018-08-20",
+    "employees": 71,
+    "largestHolder": "김동환",
+    "largestHolderPct": 31,
+    "faceValue": 100,
+    "auditor": "안진회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230706000136": {
+   "listing": "2024-03-25",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "이재섭",
+    "phone": "043-280-9000",
+    "homepage": "www.j2kbio.com",
+    "address": "충청북도 청주시 청원구 오창읍 두릉유리로 50-3",
+    "companyType": "이노비즈&벤처",
+    "founded": "2016-12-27",
+    "employees": 43,
+    "largestHolder": "이재섭",
+    "largestHolderPct": 28.49,
+    "faceValue": 500,
+    "auditor": "서현회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230719000067": {
+   "industry": "자연과학 및 공학 연구개발업",
+   "profile": {
+    "ceo": "황선욱/정회윤",
+    "address": "서울특별시 강남구 언주로 727",
+    "companyType": "벤처",
+    "founded": "2010-11-04",
+    "largestHolder": "송문진",
+    "largestHolderPct": 7,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230726000053": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "전화성",
+    "address": "서울특별시 서대문구 증가로29길 35",
+    "companyType": "벤처",
+    "founded": "2003-07-07",
+    "largestHolder": "전화성",
+    "largestHolderPct": 42,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230907000160": {
+   "listing": "2024-04-25",
+   "industry": "기타 화학제품 제조업",
+   "profile": {
+    "ceo": "박광춘",
+    "phone": "070-5129-8082",
+    "homepage": "www.bbiacosmetic.com/",
+    "address": "인천광역시 연수구 컨벤시아대로 165 32층",
+    "companyType": "벤처",
+    "founded": "2004-03-11",
+    "employees": 104,
+    "largestHolder": "나우 M&A 투자펀드1호",
+    "largestHolderPct": 72,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230926000027": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이광순",
+    "address": "경기도 안양시 동안구 엘에스로91번길 16-46",
+    "companyType": "벤처",
+    "founded": "2012-09-19",
+    "employees": 67,
+    "largestHolder": "이광순",
+    "largestHolderPct": 41.02,
+    "faceValue": 100,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20230927000003": {
+   "listing": "2024-11-20",
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "왕지남",
+    "phone": "1661-1888",
+    "homepage": "www.udmtek.com",
+    "address": "경기도 수원시 영통구 창룡대로256번길 91 에이스광교타워2 1405~1408호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2007-05-28",
+    "largestHolder": "왕지남",
+    "largestHolderPct": 35,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231013000126": {
+   "listing": "2024-09-03",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "길기재",
+    "phone": "043-933-2490",
+    "homepage": "www.ivw.co.kr/kor/main/",
+    "address": "대전광역시 유성구 테크노2로 187 미건테크노월드 109호",
+    "companyType": "이노비즈&벤처",
+    "founded": "2015-04-20",
+    "employees": 152,
+    "largestHolder": "길기재",
+    "largestHolderPct": 36,
+    "faceValue": 100,
+    "auditor": "안경회게법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231018000312": {
+   "listing": "2024-06-27",
+   "industry": "플라스틱제품 제조업",
+   "profile": {
+    "ceo": "김경민, 김혜정",
+    "address": "부산광역시 기장군 정관읍 정관상곡1길 27-37",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-06-26",
+    "employees": 87,
+    "largestHolder": "김혜정",
+    "largestHolderPct": 40
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231109001190": {
+   "listing": "2024-06-11",
+   "industry": "사진장비 및 광학기기 제조업",
+   "profile": {
+    "ceo": "남기중",
+    "phone": "031-8085-7881",
+    "homepage": "www.nexview.co.kr",
+    "address": "경기도 안산시 단원구 시화호수로 485",
+    "companyType": "벤처",
+    "founded": "2009-11-20",
+    "largestHolder": "(주)다원시스",
+    "largestHolderPct": 29,
+    "faceValue": 100,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20231121000146": {
+   "listing": "2024-09-27",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "최영섭",
+    "phone": "0220178800",
+    "homepage": "www.artistchai.co.kr",
+    "address": "서울특별시 강남구 학동로43길 6",
+    "companyType": "일반",
+    "founded": "2004-06-22",
+    "largestHolder": "최영섭",
+    "largestHolderPct": 71.02,
+    "faceValue": 500,
+    "auditor": "우리회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240102000150": {
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "최일우",
+    "address": "충청북도 청주시 흥덕구 옥산면 과학산업1로 102",
+    "companyType": "일반",
+    "founded": "1998-01-24",
+    "largestHolder": "최진철",
+    "largestHolderPct": 41,
+    "faceValue": 500,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240108000183": {
+   "listing": "2024-12-19",
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "김정수",
+    "phone": "02-449-6908",
+    "homepage": "sghealthcare.com/",
+    "address": "경기도 이천시 모가면 양녕로 10",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-07-17",
+    "employees": 38,
+    "largestHolder": "김정수",
+    "largestHolderPct": 39,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240115000067": {
+   "industry": "구조용 금속제품, 탱크 및 증기발생기 제조업",
+   "profile": {
+    "ceo": "김진태",
+    "address": "경기도 평택시 포승읍 포승공단로118번길 88",
+    "companyType": "일반",
+    "founded": "1996-10-01",
+    "employees": 280,
+    "largestHolder": "솔브레인홀딩스 주식회사",
+    "largestHolderPct": 42,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240116000123": {
+   "listing": "2024-11-19",
+   "industry": "기타 금속 가공제품 제조업",
+   "profile": {
+    "ceo": "한기우",
+    "phone": "031-611-6166",
+    "homepage": "www.rf-systems.co.kr/",
+    "address": "경기도 오산시 가장산업서북로 40-48",
+    "companyType": "이노비즈&벤처",
+    "founded": "2000-11-03",
+    "largestHolder": "알에프머트리얼즈",
+    "largestHolderPct": 42,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240117000151": {
+   "listing": "2024-12-13",
+   "industry": "기타 식품 제조업",
+   "profile": {
+    "ceo": "서정민",
+    "phone": "031-662-1395",
+    "homepage": "cellromax.kr/",
+    "address": "경기도 용인시 기흥구 구성로 357 D동 710호 (청덕동, 용인테크노밸리)",
+    "companyType": "이노비즈",
+    "founded": "2014-10-22",
+    "largestHolder": "서정민",
+    "largestHolderPct": 40,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240206000162": {
+   "listing": "2024-12-26",
+   "industry": "기초 의약물질 제조업",
+   "profile": {
+    "ceo": "황성관",
+    "phone": "031-8059-8293",
+    "homepage": "www.mfcglobal.co.kr",
+    "address": "경기도 화성시 마도면 청원산단7길 35(청원리 1453)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2008-03-07",
+    "largestHolder": "황성관",
+    "largestHolderPct": 42,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240325000272": {
+   "listing": "2025-02-28",
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "김슬기",
+    "homepage": "www.ercohs.com",
+    "address": "대전광역시 유성구 도안동로 329",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-05-14",
+    "largestHolder": "김슬기",
+    "largestHolderPct": 57.33,
+    "faceValue": 500,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240326000460": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "최현길",
+    "address": "서울특별시 마포구 양화로 92",
+    "companyType": "이노비즈&벤처",
+    "founded": "2005-02-28",
+    "employees": 70,
+    "largestHolder": "최현길",
+    "largestHolderPct": 50,
+    "faceValue": 500,
+    "auditor": "인덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240327000580": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "신현순",
+    "address": "서울특별시 강남구 언주로 413 태현빌딩 3층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2009-10-12",
+    "employees": 72,
+    "largestHolder": "신현순",
+    "largestHolderPct": 53.62,
+    "faceValue": 500,
+    "auditor": "태성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240328000228": {
+   "listing": "2025-01-21",
+   "industry": "신발 및 신발 부분품 제조업",
+   "profile": {
+    "ceo": "김태효",
+    "phone": "02-2286-9354",
+    "homepage": "www.blackyakinc.com",
+    "address": "서울특별시 서초구 바우뫼로 201",
+    "companyType": "이노비즈&벤처",
+    "founded": "2013-08-08",
+    "employees": 17,
+    "largestHolder": "강준석",
+    "largestHolderPct": 65.15,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240328000308": {
+   "listing": "2025-03-07",
+   "industry": "유리 및 유리제품 제조업",
+   "profile": {
+    "ceo": "최승호",
+    "phone": "031-671-2600",
+    "homepage": "www.somangglass.co.kr",
+    "address": "경기도 안성시 양성면 양성로 134-13",
+    "companyType": "이노비즈&벤처",
+    "founded": "1998-12-30",
+    "largestHolder": "최승호",
+    "largestHolderPct": 35,
+    "auditor": "다산회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000137": {
+   "listing": "2025-07-09",
+   "industry": "봉제의복 제조업",
+   "profile": {
+    "ceo": "주춘섭",
+    "phone": "02-2088-5022",
+    "homepage": "newkidson.com",
+    "address": "서울특별시 중구 다산로 210, 7층(신당동, 홍진빌딩)",
+    "companyType": "벤처",
+    "founded": "2013-04-25",
+    "largestHolder": "주춘섭",
+    "largestHolderPct": 33,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240530000187": {
+   "listing": "2025-05-15",
+   "industry": "절연선 및 케이블 제조업",
+   "profile": {
+    "ceo": "심영섭",
+    "address": "울산광역시 울주군 온산읍 산남길 64",
+    "companyType": "일반",
+    "founded": "1995-04-01",
+    "largestHolder": "바이오스마트",
+    "largestHolderPct": 55
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240702000377": {
+   "industry": "전자부품 제조업",
+   "profile": {
+    "ceo": "엄종학",
+    "address": "인천광역시 계양구 서운산단로4길 6",
+    "companyType": "벤처",
+    "founded": "2001-07-12",
+    "largestHolder": "엄종학",
+    "largestHolderPct": 62,
+    "auditor": "신우회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240708000660": {
+   "listing": "2025-05-14",
+   "industry": "기타 식품 제조업",
+   "profile": {
+    "ceo": "김성구",
+    "homepage": "www.biopk.co.kr",
+    "address": "부산광역시 기장군 장안읍 반룡산단1로 36",
+    "companyType": "일반",
+    "founded": "2004-11-11",
+    "largestHolder": "김성구",
+    "largestHolderPct": 42,
+    "faceValue": 200,
+    "auditor": "예일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000127": {
+   "listing": "2025-09-09",
+   "industry": "가전제품 및 정보통신장비 소매업",
+   "profile": {
+    "ceo": "김상무",
+    "phone": "02-599-1271",
+    "homepage": "www.oa-world.com",
+    "address": "서울특별시 서초구 효령로46길 97",
+    "companyType": "벤처",
+    "founded": "2014-01-29",
+    "employees": 121,
+    "largestHolder": "김상무",
+    "largestHolderPct": 43,
+    "faceValue": 500,
+    "auditor": "인덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240819000163": {
+   "listing": "2025-06-17",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "김옥태",
+    "phone": "031-8043-5891",
+    "homepage": "www.kga-i.com",
+    "address": "경기도 화성시 향남읍 만년로 8-62",
+    "companyType": "이노비즈&벤처",
+    "founded": "2017-10-31",
+    "largestHolder": "김옥태",
+    "largestHolderPct": 27,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240828000355": {
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "이강윤",
+    "address": "경기도 수원시 권선구 효원로266번길 11 16,17층",
+    "companyType": "벤처",
+    "founded": "2019-04-19",
+    "largestHolder": "이강윤",
+    "largestHolderPct": 22.1,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240909000001": {
+   "listing": "2025-04-29",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "안진호",
+    "phone": "031-376-6360",
+    "homepage": "www.aik.co.kr/",
+    "address": "경기도 평택시 서탄면 서탄2로 206-24",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-08-22",
+    "employees": 64,
+    "largestHolder": "안진호",
+    "largestHolderPct": 36,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20241025000118": {
+   "industry": "의료용 기기 제조업",
+   "profile": {
+    "ceo": "황진수",
+    "address": "대구광역시 동구 매여로1길 37-38",
+    "companyType": "이노비즈&벤처",
+    "founded": "2004-04-10",
+    "largestHolder": "피오엠 유한회사",
+    "largestHolderPct": 30.64,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20241025000361": {
+   "listing": "2025-03-28",
+   "industry": "구조용 금속제품, 탱크 및 증기발생기 제조업",
+   "profile": {
+    "ceo": "김진태",
+    "phone": "031-680-9300",
+    "homepage": "www.wooyang.co.kr",
+    "address": "경기도 평택시 포승읍 포승공단로118번길 88",
+    "companyType": "일반",
+    "founded": "1996-10-01",
+    "employees": 278,
+    "largestHolder": "솔브레인홀딩스",
+    "largestHolderPct": 42,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20241126000214": {
+   "industry": "의약품 제조업",
+   "profile": {
+    "ceo": "손은주",
+    "address": "경상북도 포항시 남구 지곡로 394",
+    "companyType": "이노비즈&벤처",
+    "founded": "2011-08-16",
+    "largestHolder": "황인환",
+    "largestHolderPct": 11,
+    "faceValue": 500,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20241129000198": {
+   "listing": "2025-08-14",
+   "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+   "profile": {
+    "ceo": "한동진",
+    "address": "서울특별시 구로구 디지털로 288 대륭포스트타워1차 601, 602호",
+    "companyType": "벤처",
+    "founded": "2000-03-20",
+    "employees": 102,
+    "largestHolder": "한동진",
+    "largestHolderPct": 20,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250107000139": {
+   "listing": "2025-11-17",
+   "industry": "통신 및 방송 장비 제조업",
+   "profile": {
+    "ceo": "이상수",
+    "homepage": "www.altech.kr/",
+    "address": "경기도 성남시 분당구 성남대로331번길 8, 1201호(정자동, 킨스타워)",
+    "companyType": "벤처",
+    "founded": "2017-09-01",
+    "employees": 56,
+    "largestHolder": "이상수",
+    "largestHolderPct": 18,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250114000200": {
+   "listing": "2025-12-29",
+   "industry": "기타 금속 가공제품 제조업",
+   "profile": {
+    "ceo": "이남영",
+    "homepage": "www.sammimetal.com",
+    "address": "경상남도 창원시 성산구 공단로 589",
+    "companyType": "이노비즈",
+    "founded": "1977-09-22",
+    "largestHolder": "금강공업(주)",
+    "largestHolderPct": 82.47,
+    "faceValue": 1000,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250117000123": {
+   "industry": "의료용품 및 기타 의약 관련제품 제조업",
+   "profile": {
+    "ceo": "권한진",
+    "address": "인천광역시 계양구 계양문화로 54, 10층 171호(계산동, 대산월드프라자)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2012-01-25",
+    "employees": 85,
+    "largestHolder": "김지영",
+    "largestHolderPct": 13,
+    "faceValue": 500,
+    "auditor": "이정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250120000148": {
+   "listing": "2025-08-22",
+   "industry": "광고업",
+   "profile": {
+    "ceo": "이은현",
+    "phone": "070-4247-0745",
+    "homepage": "www.adforus.co.kr",
+    "address": "서울특별시 강남구 강남대로 560 7층(삼익전자빌딩)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-07-04",
+    "employees": 34,
+    "largestHolder": "이은현",
+    "largestHolderPct": 24,
+    "faceValue": 500,
+    "auditor": "동성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250123000558": {
+   "listing": "2026-01-14",
+   "industry": "일반 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이상섭",
+    "address": "경기도 김포시 양촌읍 황금3로39번길 20-42",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-11-20",
+    "largestHolder": "이상섭",
+    "largestHolderPct": 55.11,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250124000260": {
+   "listing": "2025-10-23",
+   "industry": "의약품 제조업",
+   "profile": {
+    "ceo": "이충환",
+    "phone": "02-928-0661",
+    "homepage": "www.samik.co.kr",
+    "address": "인천광역시 부평구 청안로 13",
+    "companyType": "이노비즈&벤처",
+    "founded": "1980-07-23",
+    "employees": 149,
+    "largestHolder": "이충환",
+    "largestHolderPct": 27.97,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250124000292": {
+   "industry": "상품 종합 도매업",
+   "profile": {
+    "ceo": "문철우",
+    "address": "서울특별시 송파구 법원로11길 7",
+    "companyType": "이노비즈",
+    "founded": "2009-09-01",
+    "largestHolder": "문철우",
+    "largestHolderPct": 77,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250307000392": {
+   "industry": "도시락 및 식사용 조리식품 제조업",
+   "profile": {
+    "ceo": "최일우",
+    "address": "충청북도 청주시 흥덕구 옥산면 과학산업1로 102",
+    "companyType": "일반",
+    "founded": "1998-01-24",
+    "largestHolder": "최진철",
+    "largestHolderPct": 41,
+    "faceValue": 500,
+    "auditor": "이촌회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250404000538": {
+   "listing": "2026-04-03",
+   "industry": "플라스틱제품 제조업",
+   "profile": {
+    "ceo": "허찬회",
+    "homepage": "www.bowonchem.co.kr",
+    "address": "충청북도 충주시 주덕읍 중원산업로 101(당우리, (주)보원케미칼)",
+    "companyType": "이노비즈&벤처",
+    "founded": "1994-12-27",
+    "employees": 210,
+    "largestHolder": "허찬회",
+    "largestHolderPct": 50,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250410000221": {
+   "industry": "음·식료품 및 담배 소매업",
+   "profile": {
+    "ceo": "천종태",
+    "address": "경기도 안성시 미양면 강덕1길 58-15",
+    "companyType": "일반",
+    "founded": "2004-12-30",
+    "employees": 95,
+    "largestHolder": "농업회사법인 영신 주식회사",
+    "largestHolderPct": 100,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250515000293": {
+   "listing": "2026-01-14",
+   "industry": "기타 금속 가공제품 제조업",
+   "profile": {
+    "ceo": "문두성",
+    "address": "경상남도 밀양시 부북면 사포산단1길 35",
+    "companyType": "벤처",
+    "founded": "2011-01-11",
+    "largestHolder": "(주)나노",
+    "largestHolderPct": 24,
+    "faceValue": 1000,
+    "auditor": "동성회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250522000138": {
+   "industry": "일반 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이익희",
+    "address": "경기도 광주시 초월읍 현산로361번길 13-8",
+    "companyType": "이노비즈&벤처",
+    "founded": "2015-12-02",
+    "employees": 56,
+    "largestHolder": "나무기술(주)",
+    "largestHolderPct": 53,
+    "faceValue": 500,
+    "auditor": "대주회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250630000170": {
+   "industry": "반도체 제조업",
+   "profile": {
+    "ceo": "현봉호",
+    "address": "인천광역시 서구 중봉대로 490 845호-850호 (청라동, 청라 더리브 티아모)",
+    "companyType": "이노비즈&벤처",
+    "founded": "2002-07-12",
+    "employees": 30,
+    "largestHolder": "현봉호",
+    "largestHolderPct": 16,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250710000370": {
+   "industry": "기초 화학물질 제조업",
+   "profile": {
+    "ceo": "이석종",
+    "address": "충청남도 천안시 동남구 성남면 5산단2로 107",
+    "companyType": "일반",
+    "founded": "2017-03-02",
+    "employees": 108,
+    "largestHolder": "나우아비14호펀드",
+    "largestHolderPct": 73,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250728000217": {
+   "listing": "2026-05-19",
+   "industry": "항공기,우주선 및 부품 제조업",
+   "profile": {
+    "ceo": "윤승욱",
+    "phone": "055-342-5743",
+    "homepage": "www.airkpc.com",
+    "address": "경상남도 김해시 진례면 테크노밸리로 12",
+    "companyType": "이노비즈&벤처",
+    "founded": "1990-06-01",
+    "employees": 436,
+    "largestHolder": "윤기형",
+    "largestHolderPct": 20.47,
+    "faceValue": 500,
+    "auditor": "신한회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20250930000497": {
+   "industry": "일차전지 및 이차전지 제조업",
+   "profile": {
+    "ceo": "홍진기",
+    "address": "충청남도 아산시 영인면 신봉길242번길 35-5",
+    "companyType": "벤처",
+    "founded": "2008-10-16",
+    "largestHolder": "홍진기",
+    "largestHolderPct": 64,
+    "faceValue": 100,
+    "auditor": "정신세림회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20251112001225": {
+   "listing": "2026-06-10",
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "민남홍",
+    "homepage": "www.semi-ts.com",
+    "address": "경기도 용인시 기흥구 용구대로2211번길 7",
+    "companyType": "이노비즈&벤처",
+    "founded": "2014-02-17",
+    "employees": 61,
+    "largestHolder": "민남홍",
+    "largestHolderPct": 67,
+    "faceValue": 100,
+    "auditor": "한영회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20251127000244": {
+   "industry": "자동차 판매업",
+   "profile": {
+    "ceo": "강귀호",
+    "address": "서울특별시 영등포구 양평로25길 8",
+    "companyType": "이노비즈&벤처",
+    "founded": "2013-08-28",
+    "employees": 193,
+    "largestHolder": "강귀호",
+    "largestHolderPct": 58,
+    "faceValue": 500,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260114000323": {
+   "industry": "전동기, 발전기 및 전기 변환 · 공급 · 제어 장치 제조업",
+   "profile": {
+    "ceo": "정용환",
+    "address": "울산광역시 북구 활밤로 24",
+    "companyType": "이노비즈&벤처",
+    "founded": "1998-08-11",
+    "employees": 127,
+    "largestHolder": "정용환",
+    "largestHolderPct": 70,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000277": {
+   "industry": "의료용품 및 기타 의약 관련제품 제조업",
+   "profile": {
+    "ceo": "김성훈",
+    "address": "경기도 성남시 중원구 사기막골로 124, SKn 테크노파크 비즈센터동 1014호",
+    "companyType": "벤처",
+    "founded": "2019-08-28",
+    "employees": 68,
+    "largestHolder": "김성훈",
+    "largestHolderPct": 25.08,
+    "faceValue": 100,
+    "auditor": "삼덕회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260326000288": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "이종필",
+    "address": "충청남도 천안시 서북구 직산읍 직산로 135-22",
+    "companyType": "이노비즈&벤처",
+    "founded": "2018-01-05",
+    "employees": 38,
+    "largestHolder": "이종필",
+    "largestHolderPct": 51,
+    "faceValue": 100,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260327000123": {
+   "industry": "소프트웨어 개발 및 공급업",
+   "profile": {
+    "ceo": "길호웅",
+    "address": "서울특별시 영등포구 국회대로70길 18 5층, 6층",
+    "companyType": "이노비즈&벤처",
+    "founded": "2015-01-13",
+    "largestHolder": "(주)네시삼십삼분",
+    "largestHolderPct": 59,
+    "faceValue": 500,
+    "auditor": "삼일회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260622000292": {
+   "industry": "기타 식품 제조업",
+   "profile": {
+    "ceo": "박성남",
+    "address": "서울특별시 강남구 논현로 520 3층(역삼동, 청송빌딩)",
+    "companyType": "벤처",
+    "founded": "2020-09-21",
+    "employees": 14,
+    "largestHolder": "박성남",
+    "largestHolderPct": 19,
+    "faceValue": 100,
+    "auditor": "삼정회계법인"
+   }
+  },
+  "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260724000414": {
+   "industry": "특수 목적용 기계 제조업",
+   "profile": {
+    "ceo": "윤진국",
+    "address": "충청남도 아산시 음봉면 스마트산단로 91",
+    "companyType": "벤처",
+    "founded": "2012-01-27",
+    "largestHolder": "윤진국",
+    "largestHolderPct": 33,
+    "faceValue": 500,
+    "auditor": "삼정회계법인"
+   }
+  }
+ }
 }
