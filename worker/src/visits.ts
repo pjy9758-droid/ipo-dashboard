@@ -3,11 +3,22 @@ import { kstStamp } from './logic';
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }
 const MAX_PATHS = 200;   // 하루에 따로 세는 페이지와 경로 수 상한 (장난으로 저장소가 불어나지 않게)
 
+/** 2026-12-23에 사이트를 확인하느라 자동 브라우저로 연 것: 방문 44번, 화면 118개. 확인 기록에서 하나씩 센 값 */
+const OWN = { day: '2026-12-23', visits: 44, views: 118, hits: [['page', '/company/', 76], ['page', '/', 22], ['page', '/league/', 17], ['page', '/listings/', 2], ['page', '/deals/', 1], ['device', 'desktop', 118], ['from', '직접 또는 알 수 없음', 44]] } as const;
+
 /** 방문 계수기 (Durable Object 하나): 날짜(한국 시간)별 조회·방문, 페이지별·기기별 조회 수, 들어온 경로별 횟수만 더한다. 누가 왔는지는 받지도 남기지도 않는다 */
 export class VisitCounter {
   constructor(private ctx: { storage: { sql: Sql } }, _env?: unknown, private now: () => Date = () => new Date()) {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS visits (date TEXT PRIMARY KEY, views INTEGER, visits INTEGER)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS hits (date TEXT, kind TEXT, name TEXT, n INTEGER, PRIMARY KEY (date, kind, name))');
+    // 위 숫자를 한 번만 뺀다 (뺐다는 표시를 남긴다)
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS fixes (id TEXT PRIMARY KEY)');
+    if (!ctx.storage.sql.exec('SELECT id FROM fixes WHERE id = ?', `own-${OWN.day}`).toArray().length) {
+      ctx.storage.sql.exec('INSERT INTO fixes (id) VALUES (?)', `own-${OWN.day}`);
+      ctx.storage.sql.exec('UPDATE visits SET visits = MAX(0, visits - ?), views = MAX(0, views - ?) WHERE date = ?', OWN.visits, OWN.views, OWN.day);
+      for (const [kind, name, n] of OWN.hits) ctx.storage.sql.exec('UPDATE hits SET n = MAX(0, n - ?) WHERE date = ? AND kind = ? AND name = ?', n, OWN.day, kind, name);
+      ctx.storage.sql.exec('DELETE FROM hits WHERE date = ? AND n = 0', OWN.day);
+    }
   }
   async fetch(req: Request): Promise<Response> {
     const sql = this.ctx.storage.sql;

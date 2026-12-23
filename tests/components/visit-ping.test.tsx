@@ -21,6 +21,10 @@ describe('방문 알림', () => {
     render(<VisitPing host="localhost" />); await waitFor(() => expect(f).toHaveBeenCalledTimes(2));   // 같은 탭에서 다시 연 화면
     expect(f.mock.calls.map(c => JSON.parse(c[1].body as string).from)).toEqual(['링크: 단톡방', undefined]);
   });
+  it('does not count a browser driven by a program, such as our own checks', async () => {
+    const f = vi.fn(async () => new Response('{}')); vi.stubGlobal('fetch', f); Object.defineProperty(navigator, 'webdriver', { value: true, configurable: true });
+    render(<VisitPing host="localhost" />); await new Promise(r => setTimeout(r, 30)); delete (navigator as { webdriver?: boolean }).webdriver; expect(f).not.toHaveBeenCalled();
+  });
   it('does not count the admin page or other hosts', async () => {
     const f = vi.fn(async () => new Response('{}')); vi.stubGlobal('fetch', f);
     path = '/admin/'; render(<VisitPing host="localhost" />); path = '/'; render(<VisitPing />);

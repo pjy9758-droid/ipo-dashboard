@@ -20,7 +20,7 @@ function entry(host: string): string | undefined {
 export function VisitPing({ host = 'ipoipoipo.com' }: { host?: string }) {
   const path = usePathname(), entered = useRef(false);
   useEffect(() => {
-    if (location.hostname.replace(/^www\./, '') !== host || /^\/admin\/?$/.test(path)) return;
+    if (location.hostname.replace(/^www\./, '') !== host || /^\/admin\/?$/.test(path) || navigator.webdriver) return;   // 프로그램이 모는 브라우저(저희가 화면을 확인할 때)는 세지 않는다
     let first = false;
     try { const d = todayKst(); first = localStorage.getItem('visit-day') !== d; if (first) localStorage.setItem('visit-day', d); } catch { /* 저장소를 막아 둔 브라우저는 조회만 센다 */ }
     const page = path.startsWith('/company/') ? '/company/' : path.endsWith('/') ? path : `${path}/`;   // 회사 상세는 하나로 묶는다
