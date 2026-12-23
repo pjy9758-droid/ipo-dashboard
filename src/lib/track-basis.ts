@@ -48,9 +48,9 @@ export function trackBasis(text: string): TrackBasis | undefined {
   }
   const all = [...seen.values()];
   if (!all.length) {
-    const box = text.replace(/\s+/g, ' ').match(/특례상장\s?(?:유형|등\s?여부)\s?특례상장\s?(?:등\s?)?적용법규\s?(?:해당\s?사항\s?없음\s?|-\s?){0,3}((?:이익\s?미실현|기술\s?성장|기술\s?특례|성장성\s?추천|사업\s?모델)[가-힣]*(?:\s(?:트랙|특례|기업))?)/)?.[1];
+    const box = text.replace(/\s+/g, ' ').match(/특례상장\s?(?:유형|등\s?여부)\s?(?:특례상장\s?(?:등\s?)?적용법규\s?)?(?:해당\s?사항\s?없음\s?|-\s?){0,3}((?:이익\s?미실현|기술\s?성장|기술\s?특례|성장성\s?추천|사업\s?모델)[가-힣]*(?:\s(?:트랙|특례|기업))?)/)?.[1];
     const t = box && TRACKS.find(([, re]) => re.test(box) || re.test(`${box} 특례`))?.[0];
-    return t ? { t, q: `특례상장 유형 칸에 ‘${box.replace(/(기업|특례)(의|에|을|를)$/, '$1')}’으로 적음` } : undefined;
+    return t ? { t, q: `특례상장 유형 칸에 ‘${box.replace(/(기업|특례)(?:의|에|을|를)?(?:코스닥.*)?$/, '$1')}’으로 적음` } : undefined;
   }
   const special = all.filter(x => x.t !== 'general'), pool = special.length ? special : all;
   const s = Math.max(...pool.map(x => x.s)), top = pool.filter(x => x.s === s);
