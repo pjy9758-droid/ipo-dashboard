@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
-import { CROWN, crownInk, JUMP_CROWN, RUN_CROWN, saveCrown, savedCrown } from '@/lib/shiba-crown';
+import { crownPic, JUMP_CROWN, RUN_CROWN, saveCrown, savedCrown } from '@/lib/shiba-crown';
 import { sendJump, type Rank } from '@/lib/shiba-server';
 import { ShibaRun } from './ShibaRun';
 import s from './shiba.module.css';
@@ -11,11 +11,7 @@ const PX_PER_CM = 96 / 2.54;   // CSS 규격의 1cm. 화면에서 실제로 뛴 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 function Crown({ rank, id, up }: { rank: number; id: string; up?: boolean }) {
-  return (
-    <svg className={s.crown} data-testid={id} data-on={rank || undefined} data-up={up ? '1' : undefined} viewBox="0 0 11 7" shapeRendering="crispEdges">
-      {CROWN.flatMap((row, y) => [...row].map((c, x) => c !== '.' && <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={crownInk(c, rank)} />))}
-    </svg>
-  );
+  return <div className={s.crown} data-testid={id} data-on={rank || undefined} data-up={up ? '1' : undefined} style={rank ? { backgroundImage: `url(${crownPic(rank)})` } : undefined} />;
 }
 
 /** 유의사항 아래 띠를 오가는 시바. 94px 칸 8장짜리 걷기 시트를 1초에 한 바퀴 넘긴다.

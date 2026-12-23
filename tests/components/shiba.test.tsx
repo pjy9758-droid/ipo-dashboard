@@ -113,11 +113,16 @@ describe('오늘 1~3위면 왕관', () => {
     server(4); hop(b); await waitFor(() => expect(crown(b)).toBeNull()); cleanup();
     expect(crown(render(<ShibaWalker />).container)).toBeNull();
   });
+  it('is drawn as finely as the Shiba (one dot of the 94-dot frame), not in blocks twice as coarse', () => {
+    for (const r of [1, 2, 3]) { const png = readFileSync(`public/shiba-crown-${r}.png`); expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([23, 17]); }
+    const css = readFileSync('src/components/shiba.module.css', 'utf-8').match(/\.crown \{[^}]*\}/)![0];
+    expect(Number(css.match(/width: ([\d.]+)%/)![1]) * 0.94).toBeCloseTo(23, 0); expect(css).toContain('aspect-ratio: 23 / 17');
+  });
   it('gold for 1st, silver for 2nd, bronze for 3rd', async () => {
     const fills: string[] = [];
     for (const rank of [1, 2, 3]) {
       server(rank); const c = render(<ShibaWalker />).container; hop(c); await waitFor(() => expect(crown(c)).toBe(String(rank)));
-      fills.push([...new Set([...c.querySelectorAll('[data-testid="shiba-crown"] rect')].map(r => r.getAttribute('fill')))].join()); cleanup(); localStorage.clear(); resetChatEndpoint();
+      const pic = c.querySelector<HTMLElement>('[data-testid="shiba-crown"]')!.style.backgroundImage.match(/\/(shiba-crown-\d\.png)/)![1]; fills.push(readFileSync(`public/${pic}`).toString('base64')); cleanup(); localStorage.clear(); resetChatEndpoint();
     }
     expect(new Set(fills).size).toBe(3);
   });
@@ -130,9 +135,10 @@ describe('오늘 1~3위면 왕관', () => {
     const css = readFileSync('src/components/shiba.module.css', 'utf-8');
     const left = Number(css.match(/\.crown \{[^}]*left: ([\d.]+)%/)![1]), width = Number(css.match(/\.crown \{[^}]*width: ([\d.]+)%/)![1]);
     expect(left + width / 2).toBeCloseTo((32 + 73) / 2 / 94 * 100, 0);   // 머리(32~73칸) 한가운데
+    const top = Number(css.match(/\.crown \{[^}]*top: (-?[\d.]+)%/)![1]) * 0.94;
     const bob = css.match(/@keyframes bob \{(.*?)\} \}/s)![1];
     const tops = [...bob.matchAll(/\* (-?[\d.]+)\)/g)].map(m => Number(m[1]) * 94), ears = [13, 8, 3, 9, 14, 8, 4, 8];
     expect(tops.length).toBeGreaterThanOrEqual(8);
-    ears.forEach((e, i) => { const gap = e - (tops[i] + 14); expect(gap).toBeGreaterThanOrEqual(15); expect(gap).toBeLessThanOrEqual(24); });   // 94칸 그림에서 왕관 아래와 귀 끝 사이
+    ears.forEach((e, i) => { const gap = e - (tops[i] + top + 17); expect(gap).toBeGreaterThanOrEqual(15); expect(gap).toBeLessThanOrEqual(24); });   // 94칸 그림에서 왕관 아래와 귀 끝 사이
   });
 });

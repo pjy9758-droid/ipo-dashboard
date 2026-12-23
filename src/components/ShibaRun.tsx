@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { DOG, FIELD, jump, newRun, score, step, type Run, type Stamp } from '@/lib/shiba-run';
 import { runTop, sendRun, type Rank } from '@/lib/shiba-server';
-import { CROWN, crownInk } from '@/lib/shiba-crown';
+import { CROWN, crownPic } from '@/lib/shiba-crown';
 import s from './shibarun.module.css';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -15,6 +15,9 @@ const PACE = 330;   // 출발점까지 걷는 빠르기 (적어도)
 const HIGH = 210, ROAD = 14;   // 그림의 높이와, 바닥에서 길까지
 /** 화면 폭에 맞춘 보기. 폰과 PC 모두 시바 앞으로 보이는 거리는 같고(480), 넓은 화면은 시바 뒤쪽(left)이 더 보인다. 시바는 바닥에서 걷던 크기 그대로 */
 export function view(width: number) { const k = Math.min(70.5 / DOG.w, width / FIELD.w) || 1; return { k, left: (width / k - FIELD.w) / 2 }; }
+
+const pics = new Map<number, HTMLImageElement>();
+const crown = (rank: number) => { let p = pics.get(rank); if (!p) { p = new Image(); p.src = crownPic(rank); pics.set(rank, p); } return p; };
 
 function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, crowns: number[]) {
   const g = c.getContext('2d'); if (!g) return;
@@ -37,10 +40,8 @@ function draw(c: HTMLCanvasElement, r: Run, dog: HTMLImageElement, walk: Walk, c
     const frame = r.y > 0 ? 2 : Math.floor((r.time || walk.steps) * 14) % 8;   // 공중에서는 발을 벌린 그림
     g.save(); g.imageSmoothingEnabled = false; g.translate(walk.x + DOG.w / 2, floor - r.y - DOG.h + 2); if (walk.x > DOG.x) g.scale(-1, 1);   // 오른쪽에서 올 때는 왼쪽을 본다
     g.drawImage(dog, frame * 94, 0, 94, 94, -DOG.w / 2, 0, DOG.w, DOG.h);
-    const px = DOG.w * 0.234 / 11, lift = Math.sin((r.time || walk.steps) * 12) * 1.5;   // 바닥의 시바와 같은 크기와 자리
-    crowns.filter(Boolean).forEach((rank, i) => CROWN.forEach((row, y) => [...row].forEach((c, x) => {
-      if (c !== '.') { g.fillStyle = crownInk(c, rank); g.fillRect(DOG.w * (0.442 - 0.5) + x * px, DOG.h * (-0.275 - 0.165 * i) + y * px + lift, px + 0.1, px + 0.1); }
-    })));
+    const lift = Math.sin((r.time || walk.steps) * 12) * 1.5; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';   // 바닥의 시바와 같은 크기와 자리
+    crowns.filter(Boolean).forEach((rank, i) => { const p = crown(rank); if (p.complete && p.naturalWidth) g.drawImage(p, DOG.w * (CROWN.x - 0.5), DOG.h * (CROWN.y - CROWN.up * i) + lift, DOG.w * CROWN.w, DOG.h * CROWN.h); });
     g.restore();
   }
 }
