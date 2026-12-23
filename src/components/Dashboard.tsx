@@ -352,7 +352,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
   const fl = tab === 'filed' && !pk;   // 신고서 제출: 경쟁률·신청가격·확정가는 아직 있을 수 없어 공모 예정과 두 일정을 보인다
   const pl = rv || fl;
-  const df = tab === 'demand_forecast' && !pk;   // 수요예측: 일반경쟁률은 청약 뒤에 나오니 두 일정을 대신 보인다
+  const df = tab === 'demand_forecast' && !pk;   // 수요예측: 일반경쟁률은 청약 뒤에, 신청가격은 끝난 뒤에나 나오니 희망공모가와 두 일정을 보인다
   const sb = tab === 'subscription' && !pk;
   const ls = !pk && ['demand_forecast', 'subscription', 'listing_scheduled'].includes(tab);   // 상장예정일을 보이는 단계
   const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
@@ -375,7 +375,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
       {note && <span className={s.yearNote}>{note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
-      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}<span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -407,10 +407,10 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
                   {!df && <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
                   <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>}
-                  <BidCell r={r} />
+                  {!df && <BidCell r={r} />}
                   <ValCell r={r} />
                 </>}
-                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}{df && r.offer.priceBandLow != null && r.offer.priceBandHigh != null && <span className={s.bandIn} data-testid="band-in">희망 {r.offer.priceBandLow.toLocaleString('ko-KR')}<wbr />~{fmtWon(r.offer.priceBandHigh)}</span>}</div>}
+                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}</div>}
                 {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {fmtYMD(r.dates.reviewResult)}</b>
                       <span>{approvalText(r, today)}</span></div>
@@ -418,7 +418,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                   ? <div className={s.col} data-testid="filed"><b>{fmtYMD(r.dates.preReviewFiled)}</b>
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
                   : vt === 'now'
-                  ? <div className={`${s.col} ${fl ? '' : s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
+                  ? <div className={`${s.col} ${fl || df ? '' : s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} today={today} />}
                 {(fl || df) && <><WhenCell r={r} kind="forecast" /><WhenCell r={r} kind="sub" /></>}

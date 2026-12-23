@@ -1083,7 +1083,7 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
   it('수요예측: the two schedules take the place of the retail rate, which cannot exist yet', () => {
     const row = open(/^수요예측/, { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-28', subscriptionStart: '2027-01-04', subscriptionEnd: '2027-01-05' });
     const head = screen.getByTestId('list-head').textContent!;
-    expect(head).not.toContain('일반경쟁률'); expect(head).toContain('기관경쟁률기관 신청가격'); expect(head).toContain('확정공모가');
+    expect(head).not.toContain('일반경쟁률'); expect(head).not.toContain('기관 신청가격'); expect(head).toContain('확정공모가희망공모가수요예측일'); expect(head).toContain('확정공모가');
     expect(row.getByTestId('when-forecast').textContent!.trim()).toBe('26.12.21~28');
     expect(head).toMatch(/확정공모가.*수요예측일청약일상장예정일단계$/); expect(row.getByTestId('when-listing').textContent!.trim()).toBe('미정');
     const cells = [...listRow('진행사').querySelectorAll('[data-testid]')].map(e => e.getAttribute('data-testid')).filter(t => /^when-|final-price/.test(t!));
@@ -1120,16 +1120,16 @@ describe('단계별 희망공모가와 환불일', () => {
     expect(band.textContent).toBe('5,000원~6,000원'); expect(band.className).not.toMatch(/wide/);
     const head = [...screen.getByTestId('list-head').children].find(e => e.textContent === '희망공모가')!; expect(head.className).not.toMatch(/wide/);
   });
-  it('수요예측: the band is written under the final price where the band column is hidden', () => {
+  it('수요예측: the band has its own column at every PC width, in place of the bid prices', () => {
     const row = open(/^수요예측/, { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-28' });
-    expect(row.getByTestId('final-price').textContent).toBe('미정희망 5,000~6,000원');   // 빈 줄 없이
-    expect(within(row.getByTestId('final-price')).getByTestId('band-in').textContent).toBe('희망 5,000~6,000원');
-    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/@media \(min-width: 1441px\) \{ \.bandIn \{ display: none !important; \} \}/);
+    expect(row.getByTestId('final-price').textContent).toBe('미정');
+    expect(row.getByTestId('band').textContent).toBe('5,000원~6,000원'); expect(row.getByTestId('band').className).not.toMatch(/wide/);
+    expect(row.queryByTestId('bid-bar')).toBeNull();
   });
   it('청약: the refund day under the subscription days; the payment day, named so, when the filing gives no refund day', () => {
     const d = { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', payment: '2026-12-28' };
     expect(open(/^청약/, { ...d, refund: '2026-12-28' }).getByTestId('when-sub').textContent).toBe('26.12.22~23환불 26.12.28');
-    expect(within(listRow('단계사') as HTMLElement).queryByTestId('band-in')).toBeNull(); cleanup();
+    cleanup();
     expect(open(/^청약/, d).getByTestId('when-sub').textContent).toBe('26.12.22~23납입 26.12.28'); cleanup();
     expect(open(/^청약/, { ...d, payment: undefined }).getByTestId('when-sub').textContent).toBe('26.12.22~23환불 미정');
   });
