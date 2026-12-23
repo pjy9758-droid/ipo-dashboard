@@ -23,6 +23,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
   const [markets, setMarkets] = useState<Market[]>([]);
   const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
   const [q, setQ] = useState('');
+  const [past, setPast] = useState(false);   // 휴대폰 목록: 이번 달의 지난 일정을 펼쳤는지
   const all = useMemo(() => calendarEvents(records), [records]);
   const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
@@ -32,6 +33,11 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
   const nowN = events.filter(e => e.start <= today && e.end >= today).length;
   const soon = addDays(today, 14);
   const nextN = events.filter(e => e.start > today && e.start <= soon).length;
+  // 휴대폰 목록 (시작일 기준). 이번 달은 오늘부터 보이고 끝난 일정은 접는다. 다른 달이거나 검색 중이면 모두
+  const listed = events.filter(e => e.start.slice(0, 7) === mm).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+  const fold = mm === today.slice(0, 7) && !q.trim();
+  const over = fold ? listed.filter(e => e.end < today).length : 0;
+  const phone = over && !past ? listed.filter(e => e.end >= today) : listed;
   const move = (d: number) => setYm(({ y, m }) => { const t = y * 12 + (m - 1) + d; return { y: Math.floor(t / 12), m: (t % 12) + 1 }; });
   const chip = (on: boolean) => `${s.chip} ${on ? s.on : ''}`;
 
@@ -96,7 +102,9 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
       </div>
       {/* 휴대폰: 달력 대신 날짜별 목록 (시작일 기준) */}
       <ol data-testid="cal-list" className={s.list}>
-        {events.filter(e => e.start.slice(0, 7) === mm).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)).map(e => {
+        {over > 0 && <li className={s.pastRow}><button type="button" aria-expanded={past} onClick={() => setPast(!past)}>{past ? '지난 일정 접기' : `지난 일정 ${over}건 보기`}</button></li>}
+        {over > 0 && !past && phone.length === 0 && <li className={s.pastRow}>이번 달 남은 일정 없음</li>}
+        {phone.map(e => {
           const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
           const on = e.start <= today && e.end >= today;
           return (

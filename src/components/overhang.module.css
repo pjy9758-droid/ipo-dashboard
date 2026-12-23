@@ -14,7 +14,7 @@
 .table td small { display: block; font-size: 12px; color: var(--g500); font-weight: 500; margin-top: 2px; }
 .r { text-align: right !important; font-variant-numeric: tabular-nums; }
 .when b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 8px; }
-.when span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 8px; }
+.when span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 8px; white-space: nowrap; display: inline-block; }
 .soon { color: #fff; background: var(--accent); }
 .wait { color: var(--g700); background: var(--g100); }
 .company a { font-weight: 700; color: var(--g900); }

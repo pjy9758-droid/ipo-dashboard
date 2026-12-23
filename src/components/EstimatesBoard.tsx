@@ -1,5 +1,5 @@
 'use client';
-import { trackLabel } from '@/lib/format';
+import { fmtYMD, trackLabel } from '@/lib/format';
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -49,11 +49,12 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       return sort.dir === 'asc' ? c : -c;
     });
   const sortBy = (key: SortKey) => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: TEXT_KEYS.includes(key) ? 'asc' : 'desc' }));
-  const th = (key: SortKey, label: string, aria = label, right = false) => {
+  const th = (key: SortKey, label: string, aria = label, right = false, cls = '') => {
     const on = sort.key === key;
     return (
-      <th className={right ? s.r : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}>
+      <th className={right ? s.r : cls || undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}>
         <button type="button" aria-label={aria} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => sortBy(key)}>{label}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>
+        {key === 'name' && <button type="button" aria-label="상장일로 정렬" className={`${k.sortBtn} ${k.phOnly} ${sort.key === 'listing' ? k.sortOn : ''}`} onClick={() => sortBy('listing')}>상장일<span aria-hidden="true" className={k.arrow}>{sort.key === 'listing' ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>}
       </th>
     );
   };
@@ -101,8 +102,8 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
 
       {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div className={s.scroll}>
-          <table className={s.table}>
-            <thead><tr>{th('name', '회사')}{th('listing', '상장일')}{th('broker', '대표주관')}{th('track', '트랙')}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
+          <table className={`${s.table} ${k.est}`}>
+            <thead><tr>{th('name', '회사')}{th('listing', '상장일', '상장일', false, k.phHide)}{th('broker', '대표주관', '대표주관', false, k.phHide)}{th('track', '트랙', '트랙', false, k.phHide)}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
             <tbody>{rows.map(x => {
               // 접혀 있으면 대표 연도 한 줄, 펼치면 모든 추정 연도를 오래된 해부터 (첫 해는 회사 줄에)
               const me = { year: x.year, used: x.used, est: x.est, act: x.act as Figures | null, revRate: x.revRate, netRate: x.netRate };
@@ -119,16 +120,16 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
               </>;
               return (<Fragment key={x.id}>
               <tr data-testid={`es-${x.id}`}>
-                <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link>{x.others.length > 0 && <button type="button" className={k.yrBtn} aria-expanded={open.has(x.id)} onClick={() => toggle(x.id)}>다른 연도 {x.others.length}개</button>}</td>
-                <td>{x.listing}</td>
-                <td>{x.brokers.join(', ')}</td>
-                <td data-testid="est-track" className={recOf.get(x.id) && trackLabel(recOf.get(x.id)!) ? undefined : s.unk}>{(recOf.get(x.id) && trackLabel(recOf.get(x.id)!)) ?? '미확인'}</td>
+                <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link><small className={k.phMeta} data-testid="es-meta"><span>{fmtYMD(x.listing)}</span><span>{x.brokers.join(', ')}</span><span>{trackText(x.id) || '트랙 미확인'}</span></small>{x.others.length > 0 && <button type="button" className={k.yrBtn} aria-expanded={open.has(x.id)} onClick={() => toggle(x.id)}>다른 연도 {x.others.length}개</button>}</td>
+                <td className={k.phHide}>{x.listing}</td>
+                <td className={k.phHide}>{x.brokers.join(', ')}</td>
+                <td data-testid="est-track" className={recOf.get(x.id) && trackLabel(recOf.get(x.id)!) ? k.phHide : `${s.unk} ${k.phHide}`}>{(recOf.get(x.id) && trackLabel(recOf.get(x.id)!)) ?? '미확인'}</td>
                 {cells(seq[0], true)}
                 <td><a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${rcept(x.id)}`} target="_blank" rel="noopener noreferrer">신고서</a>{x.ok ? '' : ' (확인 필요)'}</td>
               </tr>
               {seq.slice(1).map(o => (
                 <tr key={o.year} className={k.sub} data-testid={`es-${x.id}-${o.year}`}>
-                  <td colSpan={4} />
+                  <td /><td className={k.phHide} /><td className={k.phHide} /><td className={k.phHide} />
                   {cells(o, false)}
                   <td />
                 </tr>))}

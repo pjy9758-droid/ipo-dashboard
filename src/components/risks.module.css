@@ -108,3 +108,20 @@
 .sortBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .sortOn { color: var(--g900); font-weight: 700; }
 .arrow { font-size: 10px; min-width: 10px; }
+/* 추정 실적 표, 휴대폰: 상장일·대표주관·트랙은 회사 이름 아래로 옮겨 달성률이 바로 보이게 한다. 순이익은 옆으로 밀어서 */
+.phOnly, .phMeta { display: none; }
+@media (max-width: 960px) {
+  .phHide { display: none; }
+  .sortBtn.phOnly { display: inline-flex; margin-left: 10px; }
+  .phMeta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; font-size: 12px; color: var(--g500, #8b95a1); white-space: normal; }
+  .est tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .est .sub > :first-child { background: var(--g50, #f9fafb); }
+}
+@media (max-width: 640px) {
+  .est tr > * { padding-left: 4px; padding-right: 4px; }
+  .est tr > :first-child { padding-left: 0; width: 130px; min-width: 130px; max-width: 130px; white-space: normal; word-break: keep-all; }
+  .est tr > :first-child b { font-size: 13px; letter-spacing: -.05em; }
+  .est td small:not(.phMeta) { white-space: normal; word-break: keep-all; max-width: 56px; margin-left: auto; }
+  .est th + th .sortBtn { white-space: normal; word-break: keep-all; max-width: 42px; text-align: right; }
+}
+@media (max-width: 350px) { .est tr > :first-child { width: 104px; min-width: 104px; max-width: 104px; } }

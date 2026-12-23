@@ -455,3 +455,9 @@ describe('좁은 PC 화면(폰에서 PC 화면 보기 포함)의 상장 목록',
     const x = readFileSync('src/components/Dashboard.tsx', 'utf-8'); expect(x.match(/\$\{s\.col\} \$\{s\.retCol\}`\} data-testid="return"/g)).toHaveLength(2);
   });
 });
+
+describe('오버행 휴대폰의 남은 날', () => {
+  it('D-10 stays on one line', () => {
+    expect(readFileSync('src/components/overhang.module.css', 'utf-8')).toMatch(/\.when span \{[^}]*white-space: nowrap;[^}]*display: inline-block;/);
+  });
+});

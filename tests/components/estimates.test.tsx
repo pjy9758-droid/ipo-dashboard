@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import { EstimatesBoard } from '@/components/EstimatesBoard';
@@ -161,5 +162,21 @@ describe('칸 이름 눌러 정렬', () => {
     fireEvent.click(screen.getByRole('button', { name: '회사' }));
     expect(order()).toEqual(['es-b', 'es-a']);   // 나회사 → 아이에스티이
     for (const n of ['상장일', '대표주관', '트랙', '추정 매출', '실제 매출', '추정 순이익', '실제 순이익', '순이익 달성률']) expect(screen.getByRole('button', { name: n })).toBeTruthy();
+  });
+});
+
+describe('휴대폰에서 달성률이 바로 보인다', () => {
+  it('the company cell carries the listing day, brokers and track, and those columns fold on phones', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    const row = screen.getByTestId('es-a');
+    expect(within(row).getByTestId('es-meta').textContent).toMatch(/25\.2\.12.*KB/);
+    expect(row.querySelectorAll('td[class*="phHide"]')).toHaveLength(3);
+    const css = readFileSync('src/components/risks.module.css', 'utf-8');
+    expect(css).toMatch(/@media \(max-width: 960px\) \{[^@]*\.phHide \{ display: none; \}/);
+  });
+  it('the listing-day sort stays reachable on phones', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />);
+    const b = screen.getByRole('button', { name: '상장일로 정렬' }), first = () => screen.getAllByTestId(/^es-[ab]$/)[0].getAttribute('data-testid');
+    expect(first()).toBe('es-a'); fireEvent.click(b); expect(first()).toBe('es-b');
   });
 });

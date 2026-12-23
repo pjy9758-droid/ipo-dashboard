@@ -57,6 +57,7 @@ describe('휴대폰용 날짜별 목록', () => {
   it('lists this month\'s events by start date, today marked, linking to the company', () => {
     render(<CalendarBoard records={records} today={T} />);
     const list = screen.getByTestId('cal-list');
+    fireEvent.click(screen.getByRole('button', { name: /지난 일정 \d+건 보기/ }));
     const items = within(list).getAllByTestId('cal-item').map(li => li.textContent);
     expect(items).toEqual([
       '12.1 화수요예측가나 ~12.7코스닥 유진',
@@ -75,6 +76,7 @@ describe('새 일정 구분', () => {
     const x = rec({ id: 'x', name: '확약사', dates: { listing: '2026-11-18' }, results: { lockupRatio: 0.3 } });
     render(<CalendarBoard records={[x]} today="2026-12-10" />);
     fireEvent.click(screen.getByRole('button', { name: '확약 해제' }));
+    fireEvent.click(screen.getByRole('button', { name: /지난 일정 \d+건 보기/ }));
     const items = screen.getAllByTestId('cal-item').map(li => li.textContent);
     expect(items).toEqual([expect.stringContaining('확약 해제 15일'), expect.stringContaining('확약 해제 1개월')]);
     expect(screen.getByRole('button', { name: '승인 만료' })).toBeTruthy();
@@ -111,3 +113,28 @@ describe('달력 고르기 양식 (상장 리스트와 같은 체크 상자)', (
   });
 });
 
+
+describe('휴대폰 목록은 오늘부터', () => {
+  const T2 = '2026-12-23';
+  const c = (id: string, name: string, listing: string) => rec({ id, name, dates: { listing } });
+  const rs = [c('p', '지난사', '2026-12-04'), c('t', '오늘사', '2026-12-23'), c('n', '다음사', '2026-12-28')];
+  const names = () => within(screen.getByTestId('cal-list')).queryAllByTestId('cal-item').map(li => li.querySelector('a')!.textContent);
+  it('folds what is over this month behind a button that opens it', () => {
+    render(<CalendarBoard records={rs} today={T2} />);
+    expect(names()).not.toContain('지난사'); expect(names()).toEqual(expect.arrayContaining(['오늘사', '다음사']));
+    const b = within(screen.getByTestId('cal-list')).getByRole('button', { name: /지난 일정 \d+건 보기/ });
+    fireEvent.click(b); expect(names()[0]).toBe('지난사');
+    fireEvent.click(within(screen.getByTestId('cal-list')).getByRole('button', { name: '지난 일정 접기' })); expect(names()).not.toContain('지난사');
+  });
+  it('shows everything for another month and while searching', () => {
+    render(<CalendarBoard records={rs} today={T2} />);
+    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '지난사' } });
+    expect(names()).toContain('지난사');
+    cleanup(); render(<CalendarBoard records={[c('o', '지난달사', '2026-11-20')]} today={T2} />);
+    fireEvent.click(screen.getByRole('button', { name: '이전 달' })); expect(names()).toContain('지난달사');
+  });
+  it('says so when nothing is left this month', () => {
+    render(<CalendarBoard records={[c('p', '지난사', '2026-12-04')]} today="2026-12-31" />);
+    expect(screen.getByTestId('cal-list').textContent).toContain('이번 달 남은 일정 없음');
+  });
+});

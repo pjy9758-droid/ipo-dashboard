@@ -39,5 +39,7 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     return { main, sub: sub ?? (merged ? `합병 ${fmtYMD(merged)}` : ''), ...(more ? { more } : {}) };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
-  return { main: fmtSignedPct(ret), sub: '공모가 대비', more: `상장 ${fmtYMD(d.listing)}`, ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
+  const listed = `상장 ${fmtYMD(d.listing)}`;
+  if (r.offer.finalPrice == null) return { main: fmtSignedPct(ret), sub: listed };   // 공모 없이 상장한 곳
+  return { main: ret == null && d.listing === today ? '장 마감 후 반영' : fmtSignedPct(ret), sub: `공모가 ${r.offer.finalPrice.toLocaleString('ko-KR')}원`, more: listed, ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
 }
