@@ -1,7 +1,7 @@
 /** 신고서 Q&A: 사이트의 공개 데이터(chat-data.json)에서 Claude가 찾아 답한다. 키는 Worker 비밀값에만 있다 */
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
-import { addReport, listReports, markReportsRead, unreadReports, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, verifyTurnstile, REFUSAL_TEXT, type Kv, type SearchArgs } from './logic';
+import { costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, verifyTurnstile, REFUSAL_TEXT, type Kv, type SearchArgs } from './logic';
 import { meterOf, type MeterNs } from './meter';
 
 export { ChatMeter } from './meter';
@@ -63,13 +63,17 @@ export default {
     // 오류 제보: 누구나 보내고(주소당 하루 5건), 안 읽은 수만 공개, 내용은 관리자 키로만
     const path = new URL(req.url).pathname;
     const admin = !!env.STATS_KEY && req.headers.get('x-stats-key') === env.STATS_KEY;
-    if (path === '/reports/unread' && req.method === 'GET') return json({ n: await unreadReports(env.CHAT_KV) }, 200, { ...h, 'cache-control': 'no-store' });
-    if (path === '/reports' && req.method === 'GET') return admin ? json(await listReports(env.CHAT_KV), 200, h) : json({ error: 'forbidden' }, 403, h);
-    if (path === '/reports/read' && req.method === 'POST') { if (!admin) return json({ error: 'forbidden' }, 403, h); await markReportsRead(env.CHAT_KV); return json({ ok: true }, 200, h); }
-    if (path === '/report' && req.method === 'POST') {
-      const b = await req.json().catch(() => ({})) as { text?: string; page?: string; contact?: string };
-      const r = await addReport(env.CHAT_KV, b, req.headers.get('cf-connecting-ip') ?? 'unknown', new Date());
-      return json(r, 'error' in r ? 400 : 200, h);
+    if (path === '/report' || path.startsWith('/reports')) {
+      if (!env.METER) return json({ error: 'off' }, 503, h);
+      const box = meterOf(env.METER, new Date());
+      if (path === '/reports/unread' && req.method === 'GET') return json({ n: await box.unread() }, 200, { ...h, 'cache-control': 'no-store' });
+      if (path === '/reports' && req.method === 'GET') return admin ? json(await box.reports(), 200, h) : json({ error: 'forbidden' }, 403, h);
+      if (path === '/reports/read' && req.method === 'POST') { if (!admin) return json({ error: 'forbidden' }, 403, h); await box.read(); return json({ ok: true }, 200, h); }
+      if (path === '/report' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({})) as { text?: string; page?: string; contact?: string };
+        const r = await box.report({ text: b.text?.slice(0, 5000), page: b.page?.slice(0, 1000), contact: b.contact?.slice(0, 1000) }, req.headers.get('cf-connecting-ip') ?? 'unknown');
+        return json(r, 'error' in r ? 400 : 200, h);
+      }
     }
     // 방문 수: 사이트에서 연 화면만 한 건씩 더하고, 날짜별 합계는 관리자 키로만 보여 준다
     if (path === '/visit' && req.method === 'POST') {

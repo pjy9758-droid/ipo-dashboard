@@ -155,6 +155,8 @@ export async function verifyTurnstile(f: typeof fetch, secret: string, token: st
 /** 오류 제보: 한 키(reports)에 최근 300건을 최신순으로 두고, 안 읽은 수는 reports:unread 에 센다. 주소 하나에 하루 5건까지 */
 export interface Report { at: string; page: string; text: string; contact?: string }
 const REPORT_MAX = 300, REPORT_PER_IP = 5;
+const REPORT_BYTES = 1_800_000;   // 계수기 저장소는 한 칸에 2MB까지: 긴 제보가 쌓이면 오래된 것부터 뺀다
+const bytes = (s: string) => new TextEncoder().encode(s).length;
 export async function addReport(kv: Kv, input: { text?: string; page?: string; contact?: string }, ip: string, now: Date): Promise<{ ok: true } | { error: string }> {
   const text = (input.text ?? '').trim().slice(0, 2000);
   if (!text) return { error: '내용을 적어 주세요.' };
@@ -165,7 +167,10 @@ export async function addReport(kv: Kv, input: { text?: string; page?: string; c
   await kv.put(ipKey, String(used + 1), { expirationTtl: 2 * 86400 });
   const r: Report = { at: now.toISOString(), page: (input.page ?? '').slice(0, 300), text, ...(input.contact?.trim() ? { contact: input.contact.trim().slice(0, 200) } : {}) };
   const list = JSON.parse(await kv.get('reports') ?? '[]') as Report[];
-  await kv.put('reports', JSON.stringify([r, ...list].slice(0, REPORT_MAX)));
+  const keep: string[] = [];
+  let size = 0;
+  for (const x of [r, ...list].slice(0, REPORT_MAX)) { const t = JSON.stringify(x); size += bytes(t) + 1; if (size > REPORT_BYTES) break; keep.push(t); }
+  await kv.put('reports', `[${keep.join(',')}]`);
   await kv.put('reports:unread', String(Number(await kv.get('reports:unread') ?? 0) + 1));
   return { ok: true };
 }

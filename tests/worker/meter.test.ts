@@ -97,3 +97,40 @@ describe('AI 질문 거절과 설정', () => {
     expect(r.status).toBe(503); expect(n.calls).toBe(0);
   });
 });
+
+describe('오류 제보: 한꺼번에 들어와도 잃지 않는다', () => {
+  const setup = (kv: Record<string, string> = {}) => {
+    const s = site(kv);
+    const call = (path: string, o: { ip?: string; body?: unknown; admin?: boolean; post?: boolean } = {}) => worker.fetch(new Request(`https://w.test${path}`, {
+      method: o.body || o.post ? 'POST' : 'GET', headers: { 'cf-connecting-ip': o.ip ?? 'x', ...(o.admin ? { 'x-stats-key': 'k' } : {}) }, body: o.body ? JSON.stringify(o.body) : undefined }), s.env, s.ctx);
+    const list = async () => (await call('/reports', { admin: true })).json() as Promise<{ items: { text: string }[]; unread: number }>;
+    return { ...s, call, list };
+  };
+  it('20 people reporting at once: all 20 are kept and counted', async () => {
+    const s = setup();
+    await Promise.all(Array.from({ length: 20 }, (_, i) => s.call('/report', { ip: `r${i}`, body: { text: `제보 ${i}` } })));
+    const r = await s.list();
+    expect(new Set(r.items.map(x => x.text)).size).toBe(20); expect(r.unread).toBe(20);
+    expect(await (await s.call('/reports/unread')).json()).toEqual({ n: 20 });
+  });
+  it('one person sending 12 at once gets 5 in', async () => {
+    const s = setup();
+    const codes = (await Promise.all(Array.from({ length: 12 }, (_, i) => s.call('/report', { body: { text: `제보 ${i}` } })))).map(r => r.status);
+    expect(codes.filter(c => c === 200)).toHaveLength(5); expect((await s.list()).items).toHaveLength(5);
+  });
+  it('keeps reports received before the move, and reading them clears the unread count', async () => {
+    const s = setup({ reports: JSON.stringify([{ at: 'a', page: '/', text: '옛 제보' }]), 'reports:unread': '1' });
+    await s.call('/report', { body: { text: '새 제보' } });
+    expect(await s.list()).toMatchObject({ items: [{ text: '새 제보' }, { text: '옛 제보' }], unread: 2 });
+    expect((await s.call('/reports/read', { post: true })).status).toBe(403);
+    expect((await s.call('/reports/read', { post: true, admin: true })).status).toBe(200);
+    expect((await s.list()).unread).toBe(0);
+  });
+  it('300 of the longest reports still fit in one row of the store (2 MB)', async () => {
+    const long = { at: 'a', page: '가'.repeat(300), text: '가'.repeat(2000), contact: '가'.repeat(200) };
+    const s = setup({ reports: JSON.stringify(Array.from({ length: 300 }, () => long)), 'reports:unread': '0' });
+    expect((await s.call('/report', { body: { text: '마지막 제보' } })).status).toBe(200);
+    const r = await s.list();
+    expect(r.items[0].text).toBe('마지막 제보'); expect(new TextEncoder().encode(JSON.stringify(r.items)).length).toBeLessThan(2_000_000);
+  });
+});

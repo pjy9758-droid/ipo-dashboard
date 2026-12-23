@@ -31,7 +31,7 @@ class_name = "VisitCounter"
 tag = "v2"
 new_sqlite_classes = ["VisitCounter"]
 
-# AI 질문 계수기 (하루 질문 수, 이달 비용, 거절)
+# AI 질문과 오류 제보 계수기 (하루 질문 수, 이달 비용, 거절, 제보)
 [[durable_objects.bindings]]
 name = "METER"
 class_name = "ChatMeter"

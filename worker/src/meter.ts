@@ -1,19 +1,20 @@
-import { takeQuota, addCost, recordQuestion, recordRefusal, monthStats, type Kv, type RefusalKind } from './logic';
+import { addReport, listReports, markReportsRead, unreadReports, takeQuota, addCost, recordQuestion, recordRefusal, monthStats, type Kv, type RefusalKind } from './logic';
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }
 type Quota = Awaited<ReturnType<typeof takeQuota>>;
 type Op = { op: 'take'; ip: string; cid?: string } | { op: 'cost'; usd: number } | { op: 'done'; hold: string }
-  | { op: 'refuse'; ip: string; kind: RefusalKind; q: string; cid?: string } | { op: 'stats' };
+  | { op: 'refuse'; ip: string; kind: RefusalKind; q: string; cid?: string } | { op: 'stats' }
+  | { op: 'report'; input: Parameters<typeof addReport>[1]; ip: string } | { op: 'reports' } | { op: 'unread' } | { op: 'read' };
 
-/** AI 질문 계수기 (Durable Object 하나): 질문 수, 비용, 거절을 한 번에 하나씩 처리한다.
- *  KV는 읽고 쓰는 사이에 다른 요청이 끼어들어, 한꺼번에 물으면 한도를 넘길 수 있었다 */
+/** AI 질문과 오류 제보 계수기 (Durable Object 하나): 질문 수, 비용, 거절, 제보를 한 번에 하나씩 처리한다.
+ *  KV는 읽고 쓰는 사이에 다른 요청이 끼어들어, 한꺼번에 오면 한도를 넘기거나 제보가 사라질 수 있었다 */
 export class ChatMeter {
   private last: Promise<unknown> = Promise.resolve();
   constructor(private ctx: { storage: { sql: Sql } }, private env: { CHAT_KV: Kv }) {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, exp INTEGER)');
   }
   private kv: Kv = {
-    // 옮기기 전에 KV에 세어 둔 이달 값은 이어받는다
+    // 옮기기 전에 KV에 세어 둔 이달 값과 받은 제보는 이어받는다
     get: async k => {
       const [r] = this.ctx.storage.sql.exec('SELECT v FROM kv WHERE k = ?', k).toArray() as { v: string }[];
       return r ? r.v : this.env.CHAT_KV.get(k);
@@ -34,6 +35,10 @@ export class ChatMeter {
       case 'done': return recordQuestion(this.kv, now, 0, b.hold);
       case 'refuse': return recordRefusal(this.kv, b.ip, now, b.kind, b.q, b.cid);
       case 'stats': return monthStats(this.kv, now);
+      case 'report': return addReport(this.kv, b.input, b.ip, now);
+      case 'reports': return listReports(this.kv);
+      case 'unread': return unreadReports(this.kv);
+      case 'read': return markReportsRead(this.kv);
     }
   }
 }
@@ -52,5 +57,9 @@ export function meterOf(ns: MeterNs, now: Date) {
     done: (hold: string) => call<null>({ op: 'done', hold }),
     refuse: (ip: string, kind: RefusalKind, q: string, cid?: string) => call<null>({ op: 'refuse', ip, kind, q, cid }),
     stats: () => call<Awaited<ReturnType<typeof monthStats>>>({ op: 'stats' }),
+    report: (input: Parameters<typeof addReport>[1], ip: string) => call<Awaited<ReturnType<typeof addReport>>>({ op: 'report', input, ip }),
+    reports: () => call<Awaited<ReturnType<typeof listReports>>>({ op: 'reports' }),
+    unread: () => call<number>({ op: 'unread' }),
+    read: () => call<null>({ op: 'read' }),
   };
 }
