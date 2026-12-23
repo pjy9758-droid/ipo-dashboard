@@ -1441,6 +1441,43 @@
    "shares": 5121376
   },
   {
+   "co": "유니맥스정보시스템",
+   "spac": "유진에이씨피씨기업인수목적2호",
+   "keep": "spac",
+   "corpCode": "01063884",
+   "rcept": "20171218000106",
+   "coPrice": 137150,
+   "spacPrice": 2000,
+   "ratio": 68.575,
+   "value": 25304175000,
+   "newShares": 12652087,
+   "board": "2017-09-11",
+   "meeting": "2018-01-31",
+   "merged": "2018-03-06",
+   "listing": "2018-03-23",
+   "auditor": "지율회계법인",
+   "filed": "2017-12-18",
+   "info": {
+    "ceo": "이병경",
+    "address": "경기도 안양시 동안구 학의로 268 410호 (관양동)",
+    "homepage": "www.hucentech.com/",
+    "phone": "070-7826-0518",
+    "industry": "측정, 시험, 항해, 제어 및 기타 정밀기기 제조업; 광학기기 제외",
+    "products": "■ 회로카드조립체(프로세서보드용)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 26761,
+    "netIncome": 3103,
+    "operatingIncome": 1324,
+    "netDebt": -20268
+   },
+   "stockCode": "215090",
+   "close": 1323,
+   "closeDate": "2026-12-22",
+   "shares": 23155661
+  },
+  {
    "co": "유에스티",
    "spac": "신영해피투모로우제3호기업인수목적",
    "keep": "spac",
@@ -1910,6 +1947,42 @@
    "close": 1203,
    "closeDate": "2026-12-22",
    "shares": 9157476
+  },
+  {
+   "co": "예선테크",
+   "spac": "케이비제10호기업인수목적",
+   "keep": "spac",
+   "corpCode": "01166109",
+   "rcept": "20190626000392",
+   "coPrice": 8100,
+   "spacPrice": 2000,
+   "ratio": 4.05,
+   "newShares": 26000440,
+   "board": "2019-04-03",
+   "meeting": "2019-07-25",
+   "merged": "2019-09-03",
+   "listing": "2019-09-11",
+   "auditor": "한미회계법인",
+   "filed": "2019-06-11",
+   "info": {
+    "ceo": "전춘섭",
+    "address": "경기도 군포시 공단로 356-3 (지번 주소: 경기도 군포시 산본1동 1026-2)",
+    "homepage": "없음",
+    "phone": "02-783-1101",
+    "industry": "플라스틱제품 제조업",
+    "products": "기업인수합병"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 37876,
+    "netIncome": -755,
+    "operatingIncome": -813,
+    "netDebt": 25706
+   },
+   "stockCode": "250930",
+   "close": 1035,
+   "closeDate": "2026-12-22",
+   "shares": 6600088
   },
   {
    "co": "알로이스",
@@ -5197,6 +5270,43 @@
    "close": 2575,
    "closeDate": "2026-12-22",
    "shares": 8591742
+  },
+  {
+   "co": "알에프시스템즈",
+   "spac": "교보12호기업인수목적",
+   "keep": "co",
+   "corpCode": "01286476",
+   "rcept": "20241021000183",
+   "coPrice": 6107,
+   "spacPrice": 2000,
+   "ratio": 0.327493,
+   "newShares": 1958408,
+   "board": "2024-04-08",
+   "meeting": "2024-09-25",
+   "merged": "2024-10-29",
+   "listing": "2024-11-19",
+   "auditor": "이촌회계법인",
+   "value": 64878661085,
+   "filed": "2024-07-12",
+   "info": {
+    "ceo": "김시곤",
+    "address": "경기도 오산시 가장산업서북로 40-48",
+    "homepage": "www.rf-systems.co.kr/",
+    "phone": "031-611-6166",
+    "industry": "기타 금속 가공제품 제조업",
+    "products": "방산제품(레이더시스템, 안테나시스템, 환경제어시스템 등)"
+   },
+   "fin": {
+    "year": 2025,
+    "revenue": 38174,
+    "netIncome": 5157,
+    "operatingIncome": 4056,
+    "netDebt": -9500
+   },
+   "stockCode": "474610",
+   "close": 8000,
+   "closeDate": "2026-12-22",
+   "shares": 14415220
   },
   {
    "co": "에스지헬스케어",
