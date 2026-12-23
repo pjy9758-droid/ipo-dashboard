@@ -45,3 +45,5 @@
   .stack [data-testid='allot'] { order: 1; margin-top: 40px; }
   .page > p { order: 2; }   /* PC 안내 문구는 계산기 아래 */
 }
+.parts { display: inline-block; margin-left: 6px; font-size: 14px; }
+@media (max-width: 640px) { .parts { margin-left: 0; font-size: 13px; } }

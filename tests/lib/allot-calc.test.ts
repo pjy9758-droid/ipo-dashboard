@@ -22,4 +22,22 @@ describe('estimateAllotment (청약 배정 계산기)', () => {
     expect(e.total).toBe(0);
     expect(e.belowMin).toBe(true);
   });
+  it('matches a real result: 리센스메디컬 KB증권 (배정 175,000주, 청약 401,581,030주, 251,427건)', () => {
+    const e = estimateAllotment({ price: 11000, retailShares: 175_000, competition: 401_581_030 / 175_000, accounts: 251_427, deposit: 2_200 * 11000 * 0.5 });
+    expect(e.applied).toBe(2200);
+    expect(e.equal).toBeCloseTo(0.348, 3);     // 공시: 10주 청약 156,345건 중 53,269건(34%)이 추첨으로 1주
+    expect(e.proRata).toBeCloseTo(0.479, 3);   // 공시: 2,200주 청약은 132건 중 127건만 비례 1주 (반올림 경계)
+  });
+  it('uses the 100% deposit rate, and applies in units of 10 shares', () => {
+    expect(estimateAllotment({ ...base, depositRate: 1 }).applied).toBe(100);
+    expect(estimateAllotment({ ...base, deposit: 1_049_000 }).applied).toBe(200);
+  });
+  it('never gives more than applied: undersubscribed means every share applied for', () => {
+    expect(estimateAllotment({ ...base, competition: 0.5 })).toMatchObject({ applied: 200, total: 200, full: true });
+    expect(estimateAllotment({ ...base, competition: 2, accounts: 1000 }).total).toBe(200);
+  });
+  it('without a competition rate there is no pro-rata number', () => {
+    expect(estimateAllotment({ ...base, competition: 0 })).toMatchObject({ proRata: null, equal: 1, total: 1 });
+  });
+  it('without the retail shares there is no equal part', () => { expect(estimateAllotment({ ...base, retailShares: 0 }).equal).toBeNull(); });
 });

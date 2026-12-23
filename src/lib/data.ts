@@ -105,6 +105,11 @@ export function loadTrackBases(): TrackBases {
   return existsSync(join(process.cwd(), 'data', 'track-basis.json')) ? (read('track-basis.json') as { byId: TrackBases }).byId : {};
 }
 
+/** 회사 id → 증권신고서 연혁의 주요 사건 [연월, 내용], 오래된 순 (data/history.json) */
+export function loadHistory(): Record<string, [string, string][]> {
+  return existsSync(join(process.cwd(), 'data', 'history.json')) ? (read('history.json') as { byId: Record<string, [string, string][]> }).byId : {};
+}
+
 /** 회사 id → 기술특례 전문평가 등급 (data/tech-grades.json). 읽지 못한 회사는 뺀다 */
 export function loadTechGrades(): TechGrades {
   if (!existsSync(join(process.cwd(), 'data', 'tech-grades.json'))) return {};

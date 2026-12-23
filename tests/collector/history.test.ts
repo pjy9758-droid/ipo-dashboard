@@ -14,6 +14,9 @@ describe('readHistory: 신고서의 회사 연혁에서 주요 사건만', () =>
     const x = doc(`<P>가. 회사의 주요 연혁</P>${tr('2020.03', '군산공장 준공')}${tr('미국 법인 설립')}${tr('2021년', '3월', '㈜을 인수')}${tr('5월', '일본 자회사 설립')}${tr('2022.01', '<P>- 제2공장 가동</P><P>- ISO 9001 인증</P><P>- 신제품 갑 출시</P>')}`);
     expect(readHistory(x)).toEqual([['2020.03', '군산공장 준공'], ['2020.03', '미국 법인 설립'], ['2021.03', '㈜을 인수'], ['2021.05', '일본 자회사 설립'], ['2022.01', '제2공장 가동'], ['2022.01', '신제품 갑 출시']]);
   });
+  it('drops the listing review itself, and the numbering before an event', () => {
+    expect(readHistory(doc(`<P>가. 회사의 연혁</P>${tr('2020.03', '1) 갑 공장 준공')}${tr('2021.03', '② 을사 인수')}${tr('2021.05', '미국 법인 설립')}${tr('2024.11', '한국거래소 IPO 심사청구서 승인')}`)).map(e => e[1])).toEqual(['갑 공장 준공', '을사 인수', '미국 법인 설립']);
+  });
   it('fewer than three major events is not a history', () => { expect(readHistory(doc(`<P>가. 회사의 연혁</P>${tr('2020.03', '회사 설립')}${tr('2021.03', '공장 준공')}${tr('2021.05', '수상')}`))).toEqual([]); });
   it('does not read due-diligence notes that mention the history', () => {
     expect(readHistory(`회사의 연혁 등에 관한 질의, 응답 ${tr('2015.08', '공장 설립 현황 청취')}${tr('2015.09', '자회사 인수 질의')}${tr('2015.10', '제품 출시 질의')}`)).toEqual([]);

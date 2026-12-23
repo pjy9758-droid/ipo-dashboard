@@ -42,7 +42,28 @@ describe('청약 배정 계산기', () => {
   });
   it('each company choice says when its subscription is, so it is clear why only these are listed', () => {
     render(<AllotCalc records={[up]} today={TODAY} />);
-    expect(within(screen.getByTestId('allot')).getByRole('option').textContent).toBe('청약예정 (청약 12.28)');
+    expect(within(screen.getByTestId('allot')).getAllByRole('option').map(o => o.textContent)).toEqual(['청약예정 (청약 12.28)', '직접 입력']);
+  });
+  it('any stock can be typed in: price, retail shares and deposit rate', () => {
+    render(<AllotCalc records={[up]} today={TODAY} />);
+    const box = within(screen.getByTestId('allot')), set = (n: string, v: string) => fireEvent.change(box.getByLabelText(n), { target: { value: v } });
+    expect(box.queryByLabelText('공모가')).toBeNull();
+    set('회사', 'custom');
+    expect(box.getByTestId('allot-result').textContent).toBe('공모가를 넣으면 계산합니다.');
+    set('공모가', '20000'); set('일반 배정', '500000'); set('증거금', '1000000'); set('경쟁률', '500'); set('청약 건수', '1000000');
+    expect(box.getByTestId('allot-result').textContent).toContain('100주 청약');
+    expect(box.getByTestId('allot-result').textContent).toContain('균등 0.25주(25% 확률로 1주)');
+    expect(box.getByTestId('allot-result').textContent).toContain('약 0.35주(균등 0.25주(25% 확률로 1주) + 비례 0.1주)');
+    set('경쟁률', '1000'); expect(box.getByTestId('allot-result').textContent).toContain('약 0.3주(균등 0.25주(25% 확률로 1주) + 비례 0.05주)'); set('경쟁률', '500');
+    set('증거금률', '100'); expect(box.getByTestId('allot-result').textContent).toContain('50주 청약');
+  });
+  it('with nothing coming up it opens on direct input instead of being empty', () => {
+    render(<AllotCalc records={[]} today={TODAY} />);
+    expect(within(screen.getByTestId('allot')).getByLabelText('공모가')).toBeTruthy();
+  });
+  it('uses the deposit rate of the filing and the smaller end of the retail range', () => {
+    render(<AllotCalc records={[{ ...up, offer: { ...up.offer, depositRate: { retail: 100 }, allotment: { retail: { pct: [25, 30], shares: [500_000, 600_000] } } } }]} today={TODAY} />);
+    const t = screen.getByTestId('allot').textContent!; expect(t).toContain('100주 청약'); expect(t).toContain('증거금률 100%'); expect(t).toContain('일반 배정 500,000주');
   });
   it('a company without competition yet uses the expected competition you type', () => {
     const noComp = { ...up, results: {} };

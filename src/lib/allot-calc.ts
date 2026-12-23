@@ -1,13 +1,16 @@
 /** 일반 청약 배정 예상 (2021년부터: 일반 물량의 절반 이상 균등, 나머지 비례). 증권사마다 세부 방식이 달라 예상치일 뿐이다 */
 export interface AllotInput { price: number; retailShares: number; competition: number; accounts?: number; deposit: number; depositRate?: number; equalShare?: number; minShares?: number }
-export interface AllotEstimate { applied: number; equal: number | null; proRata: number; total: number; belowMin: boolean }
+/** equal, proRata의 null은 계산에 쓸 값(청약 건수·일반 배정 주수, 경쟁률)이 없다는 뜻. full은 미달이라 청약한 만큼 모두 배정 */
+export interface AllotEstimate { applied: number; equal: number | null; proRata: number | null; total: number; belowMin: boolean; full?: boolean }
 
 export function estimateAllotment(x: AllotInput): AllotEstimate {
   const rate = x.depositRate ?? 0.5, eq = x.equalShare ?? 0.5, min = x.minShares ?? 10;
-  const applied = Math.floor(x.deposit / (x.price * rate));
-  if (applied < min) return { applied, equal: 0, proRata: 0, total: 0, belowMin: true };
+  const raw = Math.floor(x.deposit / (x.price * rate) + 1e-9);
+  if (raw < min) return { applied: raw, equal: 0, proRata: 0, total: 0, belowMin: true };
+  const applied = Math.floor(raw / 10) * 10;   // 청약 단위는 적어도 10주
+  if (x.competition > 0 && x.competition <= 1) return { applied, equal: null, proRata: null, total: applied, belowMin: false, full: true };
   // 경쟁률 = 전체 청약 주수 / 일반 배정 주수 → 비례 몫 = 내 청약 주수 × 비례 비중 / 경쟁률
-  const proRata = x.competition > 0 ? (applied * (1 - eq)) / x.competition : 0;
-  const equal = x.accounts && x.accounts > 0 ? (x.retailShares * eq) / x.accounts : null;
-  return { applied, equal, proRata, total: (equal ?? 0) + proRata, belowMin: false };
+  const proRata = x.competition > 0 ? (applied * (1 - eq)) / x.competition : null;
+  const equal = x.accounts && x.retailShares > 0 ? Math.min(applied, (x.retailShares * eq) / x.accounts) : null;
+  return { applied, equal, proRata, total: Math.min(applied, (equal ?? 0) + (proRata ?? 0)), belowMin: false };
 }

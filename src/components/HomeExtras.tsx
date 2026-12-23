@@ -80,41 +80,58 @@ export function TempCard({ records, today }: { records: IpoRecord[]; today: stri
   );
 }
 
-const sh = (x: number) => { const v = Math.round(x * 10) / 10; return `${v.toLocaleString('ko-KR')}주`; };
-const retailOf = (r: IpoRecord) => r.offer.allotment?.retail?.shares[1] ?? (offeredShares(r) ? Math.round(offeredShares(r)! * 0.25) : undefined);
+/** 1주보다 적으면 소수 둘째 자리까지 */
+const sh = (x: number) => { const v = x < 1 ? Math.round(x * 100) / 100 : Math.round(x * 10) / 10; return `${v.toLocaleString('ko-KR')}주`; };
+/** 일반 배정 주수. 범위면 적은 쪽(우리사주가 다 팔렸을 때) */
+const retailOf = (r: IpoRecord) => r.offer.allotment?.retail?.shares[0] ?? (offeredShares(r) ? Math.round(offeredShares(r)! * 0.25) : undefined);
 const priceOf = (r: IpoRecord) => r.offer.finalPrice ?? r.offer.priceBandHigh;
+
+const CUSTOM = 'custom';
 
 /** 청약 배정 계산기: 증거금으로 균등·비례 배정 주수를 어림한다 */
 export function AllotCalc({ records, today }: { records: IpoRecord[]; today: string }) {
   const cands = useMemo(() => records
     .filter(r => r.dates.subscriptionStart && (r.dates.subscriptionEnd ?? r.dates.subscriptionStart) >= today && (!r.dates.listing || r.dates.listing >= today) && priceOf(r) && retailOf(r))
     .sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!)), [records, today]);
-  const [id, setId] = useState(cands[0]?.id ?? '');
+  const [id, setId] = useState(cands[0]?.id ?? CUSTOM);
   const co = cands.find(r => r.id === id);
   const [deposit, setDeposit] = useState('1000000');
   const [compIn, setCompIn] = useState<string>();
   const [accounts, setAccounts] = useState('');
-  const comp = compIn ?? String(co?.results.retailCompetition ?? 1000);
-  const price = co ? priceOf(co)! : 0, retail = co ? retailOf(co)! : 0;
-  const e = co ? estimateAllotment({ price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || undefined, deposit: Number(deposit) || 0 }) : null;
+  const [own, setOwn] = useState({ price: '', retail: '', rate: '50' });
+  const known = co?.results.retailCompetition, comp = compIn ?? String(known ?? 1000);
+  const price = co ? priceOf(co)! : Number(own.price), retail = co ? retailOf(co)! : Number(own.retail), rate = co ? co.offer.depositRate?.retail ?? 50 : Number(own.rate);
+  const e = price > 0 ? estimateAllotment({ price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || undefined, deposit: Number(deposit) || 0, depositRate: rate / 100 }) : null;
+  const num = (label: string, v: string, set: (v: string) => void, unit: string, hint?: string) =>
+    <label>{label}<input inputMode="numeric" aria-label={label} placeholder={hint} value={v ? Number(v).toLocaleString('ko-KR') : ''} onChange={ev => set(ev.target.value.replace(/\D/g, '').slice(0, 13))} /><em>{unit}</em></label>;
+  const eqText = (x: number) => (x < 1 ? `균등 ${sh(x)}(${Math.round(x * 100)}% 확률로 1주)` : `균등 ${sh(x)}`);
   return (
     <section className={s.card} data-testid="allot">
       <h3>청약 배정 계산기 <small>예상치</small></h3>
-      {!co ? <p className={s.note}>지금 청약을 앞둔 회사가 없습니다.</p> : <>
-        <div className={s.form}>
-          <label>회사<select value={id} onChange={ev => { setId(ev.target.value); setCompIn(undefined); }}>{cands.map(r => <option key={r.id} value={r.id}>{r.name} {`(청약 ${fmtMD(r.dates.subscriptionStart)}${r.dates.subscriptionEnd && r.dates.subscriptionEnd !== r.dates.subscriptionStart ? `~${fmtMD(r.dates.subscriptionEnd)}` : ''})`}</option>)}</select></label>
-          <label>증거금<input inputMode="numeric" aria-label="증거금" value={deposit ? Number(deposit).toLocaleString('ko-KR') : ''} onChange={ev => setDeposit(ev.target.value.replace(/\D/g, ''))} /><em>원</em></label>
-          <label>경쟁률<input inputMode="decimal" aria-label="경쟁률" value={comp} onChange={ev => setCompIn(ev.target.value.replace(/[^\d.]/g, ''))} /><em>:1</em></label>
-          <label>청약 건수<input inputMode="numeric" aria-label="청약 건수" placeholder="모르면 비움" value={accounts ? Number(accounts).toLocaleString('ko-KR') : ''} onChange={ev => setAccounts(ev.target.value.replace(/\D/g, ''))} /><em>건</em></label>
-        </div>
-        {e && <p className={s.result} data-testid="allot-result">
-          {e.belowMin ? `${e.applied}주 청약: 최소 10주보다 적어 배정이 없습니다.`
-            : <>{e.applied.toLocaleString('ko-KR')}주 청약 → <b>{e.equal == null ? `비례 ${sh(e.proRata)}` : `약 ${sh(e.total)}`}</b>{e.equal != null && ` (균등 ${sh(e.equal)} + 비례 ${sh(e.proRata)})`}</>}
-        </p>}
-        <p className={s.note}>
-          <Link href={`/company/${co.id}/`}>{co.name}</Link> 공모가 {price.toLocaleString('ko-KR')}원{co.offer.finalPrice ? '' : '(희망 상단)'}, 일반 배정 {retail.toLocaleString('ko-KR')}주 기준. 증거금률 50%, 일반 물량의 절반 균등·절반 비례로 가정한 예상치입니다. 증권사마다 방식이 달라 실제와 다를 수 있습니다. 균등은 청약 건수를 넣어야 계산됩니다.
-        </p>
-      </>}
+      <div className={s.form}>
+        <label>회사<select aria-label="회사" value={co ? id : CUSTOM} onChange={ev => { setId(ev.target.value); setCompIn(undefined); }}>
+          {cands.map(r => <option key={r.id} value={r.id}>{r.name} {`(청약 ${fmtMD(r.dates.subscriptionStart)}${r.dates.subscriptionEnd && r.dates.subscriptionEnd !== r.dates.subscriptionStart ? `~${fmtMD(r.dates.subscriptionEnd)}` : ''})`}</option>)}
+          <option value={CUSTOM}>직접 입력</option></select></label>
+        {!co && <>
+          {num('공모가', own.price, v => setOwn({ ...own, price: v }), '원')}
+          {num('일반 배정', own.retail, v => setOwn({ ...own, retail: v }), '주', '모르면 비움')}
+          <label>증거금률<select aria-label="증거금률" value={own.rate} onChange={ev => setOwn({ ...own, rate: ev.target.value })}><option value="50">50%</option><option value="100">100%</option></select></label>
+        </>}
+        {num('증거금', deposit, setDeposit, '원')}
+        <label>경쟁률<input inputMode="decimal" aria-label="경쟁률" value={comp} onChange={ev => setCompIn(ev.target.value.replace(/[^\d.]/g, ''))} /><em>:1</em></label>
+        {num('청약 건수', accounts, setAccounts, '건', '모르면 비움')}
+      </div>
+      <p className={s.result} data-testid="allot-result">
+        {!e ? '공모가를 넣으면 계산합니다.'
+          : e.belowMin ? `최소 청약은 10주입니다. 증거금이 ${Math.ceil(price * rate / 10).toLocaleString('ko-KR')}원 이상이어야 합니다.`
+            : e.full ? <>{e.applied.toLocaleString('ko-KR')}주 청약 → <b>{sh(e.total)}</b> (미달이면 청약한 만큼 모두 배정)</>
+              : e.equal == null && e.proRata == null ? '경쟁률을 넣으면 계산합니다.'
+                : <>{e.applied.toLocaleString('ko-KR')}주 청약 → <b>약 {sh(e.total)}</b><span className={s.parts}>({[e.equal != null && eqText(e.equal), e.proRata != null && `비례 ${sh(e.proRata)}`].filter(Boolean).join(' + ')})</span></>}
+      </p>
+      <p className={s.note}>
+        {co && <><Link href={`/company/${co.id}/`}>{co.name}</Link> 공모가 {price.toLocaleString('ko-KR')}원{co.offer.finalPrice ? '' : '(희망 상단)'}, 일반 배정 {retail.toLocaleString('ko-KR')}주, 증거금률 {rate}% 기준. </>}
+        일반 물량을 균등과 비례로 절반씩 나눈다고 본 예상치입니다. {compIn == null && known == null && '경쟁률 1,000:1은 예시 값입니다. '}균등은 {co ? '' : '일반 배정 주수와 '}청약 건수를 넣어야 계산됩니다. 증권사가 여러 곳이면 청약할 증권사의 값을 넣어야 정확합니다. 증권사별 청약 한도는 반영하지 않습니다.
+      </p>
     </section>
   );
 }

@@ -144,3 +144,13 @@
 }
 .simTag { font-style: normal; font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
 .keyfacts dd.spacName { font-size: 17px; line-height: 1.35; white-space: normal; word-break: keep-all; }
+/* 회사 연혁: 세 칸으로 나눠 한 줄에 연월과 사건 */
+.history { margin-top: 48px; }
+.history h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+.history ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; }
+.history li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-top: 1px solid var(--g100); font-size: 14px; line-height: 1.5; }
+.history time { color: var(--g500); font-variant-numeric: tabular-nums; }
+.history li span { color: var(--g900); word-break: keep-all; overflow-wrap: anywhere; }
+.history button { margin-top: 12px; padding: 6px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--g700); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 1199px) { .history ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .history ol { grid-template-columns: 1fr; } .history { margin-top: 32px; } }

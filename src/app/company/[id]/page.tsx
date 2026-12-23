@@ -1,7 +1,7 @@
 import { companyMeta } from '@/lib/seo';
 import { notFound } from 'next/navigation';
 import { CompanyDetail } from '@/components/CompanyDetail';
-import { loadRecords, loadCompanyNews, loadDisclosures, loadIndex, loadLongPrices, loadAiBriefs, loadAiPeers, loadNowFin, loadTechGrades, loadTrackBases, loadRisks } from '@/lib/data';
+import { loadRecords, loadCompanyNews, loadDisclosures, loadIndex, loadLongPrices, loadAiBriefs, loadAiPeers, loadNowFin, loadTechGrades, loadTrackBases, loadRisks, loadHistory } from '@/lib/data';
 import { trackReason } from '@/lib/risks';
 import { todayKst } from '@/lib/dates';
 
@@ -27,5 +27,5 @@ export default async function CompanyPage({ params }: { params: Promise<{ id: st
   const peers = loadAiPeers()[r.id];
   const all = loadRecords();
   const similarRecords = (peers?.similar ?? []).flatMap(x => all.filter(y => y.id === x.id));
-  return <CompanyDetail record={r} today={todayKst()} news={loadCompanyNews()[r.id] ?? []} disclosures={loadDisclosures()[r.id] ?? []} index={loadIndex()} long={loadLongPrices()} brief={loadAiBriefs()[r.id]} grade={loadTechGrades()[r.id]} trackWhy={trackReason(r.track, loadTrackBases()[r.id], loadRisks()[r.id])} peers={peers} similarRecords={similarRecords} nowFin={Object.fromEntries(similarRecords.flatMap(x => { const f = loadNowFin()[x.id]; return f ? [[x.id, f]] : []; }))} />;
+  return <CompanyDetail record={r} today={todayKst()} news={loadCompanyNews()[r.id] ?? []} disclosures={loadDisclosures()[r.id] ?? []} index={loadIndex()} long={loadLongPrices()} brief={loadAiBriefs()[r.id]} history={loadHistory()[r.id]} grade={loadTechGrades()[r.id]} trackWhy={trackReason(r.track, loadTrackBases()[r.id], loadRisks()[r.id])} peers={peers} similarRecords={similarRecords} nowFin={Object.fromEntries(similarRecords.flatMap(x => { const f = loadNowFin()[x.id]; return f ? [[x.id, f]] : []; }))} />;
 }

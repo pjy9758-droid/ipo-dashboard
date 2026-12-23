@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, cleanup, within } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
 import { CompanyDetail } from '@/components/CompanyDetail';
 import { rec } from '../helpers/record';
 
@@ -282,5 +282,22 @@ describe('스팩합병 상세', () => {
   it('without a merger filing only what is known is shown, not a row of dashes', () => {
     render(<CompanyDetail record={{ ...r, merger: undefined, reviewOutcome: 'withdrawn', preReview: { sponsors: ['키움증권(주)'], type: '스팩 소멸합병' } }} today="2026-12-23" />);
     expect(screen.queryByTestId('keyfacts')).toBeNull(); expect(screen.getByTestId('merger').textContent).toContain('소멸합병'); expect(screen.getByTestId('merger').textContent).not.toContain('—');
+  });
+});
+
+describe('회사 연혁: 주요 사건', () => {
+  const ev = Array.from({ length: 9 }, (_, i) => [`20${10 + i}.03`, `사건${i + 1}`] as [string, string]);
+  it('shows the latest six first, and the rest on request', () => {
+    render(<CompanyDetail record={rec({ id: 'h1', name: '연혁사', listingType: 'general' })} today="2026-12-23" history={ev} />);
+    const box = screen.getByTestId('history'), items = () => [...box.querySelectorAll('li')].map(x => x.textContent);
+    expect(items()).toEqual(['2018.03사건9', '2017.03사건8', '2016.03사건7', '2015.03사건6', '2014.03사건5', '2013.03사건4']);
+    fireEvent.click(within(box).getByRole('button', { name: '9건 모두 보기' }));
+    expect(items()).toHaveLength(9); expect(within(box).getByRole('button', { name: '접기' })).toBeTruthy();
+  });
+  it('six or fewer need no button, and no history means no box', () => {
+    const { rerender } = render(<CompanyDetail record={rec({ id: 'h1', name: '연혁사', listingType: 'general' })} today="2026-12-23" history={ev.slice(0, 4)} />);
+    expect(within(screen.getByTestId('history')).queryByRole('button')).toBeNull();
+    rerender(<CompanyDetail record={rec({ id: 'h1', name: '연혁사', listingType: 'general' })} today="2026-12-23" history={[]} />);
+    expect(screen.queryByTestId('history')).toBeNull();
   });
 });
