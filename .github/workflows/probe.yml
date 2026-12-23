@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Probe the last SPAC-merger filings
+      - name: Probe the last SPAC-merger filings (all versions)
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: python3 repo/.github/probe-last3.py
       - name: Save responses to probe-data branch
