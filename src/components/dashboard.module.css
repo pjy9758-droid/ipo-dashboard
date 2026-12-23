@@ -229,10 +229,10 @@
 .sched li + li { margin-top: 6px; }
 .hero h1 { word-break: keep-all; }
 
-/* 휴대폰 간소화: 제목 · 이번 주 일정 · 회사 목록만 (숫자판·필터·그래프·뉴스·시장 숫자는 PC에서) */
+/* 휴대폰 간소화: 제목 · 이번 주 일정 · 회사 목록만 (숫자판·필터·그래프는 PC에서, 뉴스는 3건부터) */
 .pcOnlyNote { display: none; }
 @media (max-width: 960px) {
-  .flow, .chips, .drops, .trend, .bottom { display: none !important; }
+  .flow, .chips, .drops, .trend { display: none !important; }
   .pcOnlyNote { display: block; margin: 20px 0 0; font-size: 12.5px; color: var(--g500); text-align: center; }
 }
 

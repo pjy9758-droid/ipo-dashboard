@@ -13,6 +13,7 @@ import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
 import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import type { RankedNews } from '@/lib/news-rank';
+import { useFold } from './useFold';
 import { offerMarketCap } from '@/lib/market-cap';
 import { mobileKey, spanYMD } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
@@ -150,7 +151,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
           </div>
-          <p className={s.pcOnlyNote}>단계별 숫자, 필터, 그래프, 뉴스는 PC 화면에서 볼 수 있습니다.</p>
+          <p className={s.pcOnlyNote}>단계별 숫자, 필터, 그래프는 PC 화면에서 볼 수 있습니다.</p>
         </section>
       </div>
     </>
@@ -352,7 +353,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
     fit(); mq.addEventListener('change', fit);
     return () => mq.removeEventListener('change', fit);
   }, [today]);
-  const [limit, setLimit] = useState(20);
+  const page = useFold(20, 10, 50), limit = page.shown;
   const t = TABS.find(x => x.key === tab)!;
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
@@ -375,7 +376,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
       <div className={s.tabRow}>
       <div className={s.tabs} role="tablist">
         {TABS.map(x => (
-          <button key={x.key} role="tab" title={x.hint} data-only={x.only} aria-selected={!pk && x.key === tab} className={!pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); setLimit(20); }}>
+          <button key={x.key} role="tab" title={x.hint} data-only={x.only} aria-selected={!pk && x.key === tab} className={!pk && x.key === tab ? s.on : ''} onClick={() => { setTab(x.key); setFocus(null); page.reset(); }}>
             {x.label} <small>{tabRows(x, live, today).length}</small>
           </button>
         ))}
@@ -385,7 +386,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
       <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
-      <ul className={`${s.list} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list">
+      <ul className={`${s.list} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list" data-fold={page.fold}>
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
@@ -444,7 +445,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
           );
         })}
       </ul>
-      {list.length > limit && <button className={s.more} onClick={() => setLimit(limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
+      <MoreButton className={s.more} left={page.left(list.length)} onClick={page.more} text={n => `더 보기 (${n}곳 남음)`} />
     </div>
   );
 }
@@ -586,12 +587,21 @@ function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {
   </>;
 }
 
+/** 더 보기: 남은 수가 PC와 폰에서 다르면 화면에 맞는 단추만 보인다 */
+function MoreButton({ left, text, className, onClick }: { left: { pc: number; phone: number }; text: (n: number) => string; className: string; onClick: () => void }) {
+  if (left.pc === left.phone) return left.pc > 0 ? <button type="button" className={className} onClick={onClick}>{text(left.pc)}</button> : null;
+  return <>
+    {left.pc > 0 && <button type="button" data-on="pc" className={className} onClick={onClick}>{text(left.pc)}</button>}
+    {left.phone > 0 && <button type="button" data-on="phone" className={className} onClick={onClick}>{text(left.phone)}</button>}
+  </>;
+}
+
 function NewsBox({ title, testId, items, first, showTag }: { title: string; testId: string; items: RankedNews[]; first: number; showTag: boolean }) {
-  const [shown, setShown] = useState(first);
+  const page = useFold(first, 3, 10), shown = page.shown;
   return (
     <div className={s.news} data-testid={testId}>
       <h3 className={s.asideTitle}>{title}</h3>
-      <ul>
+      <ul data-fold={page.fold}>
         {items.slice(0, shown).map(n => (
           <li key={n.url}>
             <a href={n.url} target="_blank" rel="noreferrer">{showTag && n.tag && <em className={s.newsTag} data-testid="news-tag">{n.tag}</em>}{n.title}</a>
@@ -599,7 +609,7 @@ function NewsBox({ title, testId, items, first, showTag }: { title: string; test
           </li>
         ))}
       </ul>
-      {shown < items.length && <button type="button" className={s.newsMore} onClick={() => setShown(shown + 10)}>더보기 ({items.length - shown}건 더)</button>}
+      <MoreButton className={s.newsMore} left={page.left(items.length)} onClick={page.more} text={n => `더보기 (${n}건 더)`} />
     </div>
   );
 }

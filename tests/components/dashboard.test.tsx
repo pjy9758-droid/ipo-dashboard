@@ -585,11 +585,11 @@ describe('IPO 뉴스 더보기', () => {
     const box = screen.getByTestId('news');
     const count = () => box.querySelectorAll('li').length;
     expect(count()).toBe(8);
-    fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
+    fireEvent.click([...box.querySelectorAll('button:not([data-on="phone"])')][0]);
     expect(count()).toBe(18);
-    fireEvent.click(within(box).getByRole('button', { name: /더보기/ }));
+    fireEvent.click([...box.querySelectorAll('button:not([data-on="phone"])')][0]);
     expect(count()).toBe(22);   // 정책 기사 1건은 정책 뉴스 칸으로
-    expect(within(box).queryByRole('button', { name: /더보기/ })).toBeNull();
+    expect([...box.querySelectorAll('button:not([data-on="phone"])')][0] ?? null).toBeNull();
   });
   it('marks big-IPO stories with a small tag', () => {
     const big = many.map((x, i) => (i === 1 ? { ...x, tag: '대형' as const } : x));

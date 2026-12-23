@@ -71,6 +71,8 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const toggle = (m: Market) => setMarkets(markets.includes(m) ? markets.filter(x => x !== m) : [...markets, m]);
 
+  // 폰에서 접힌 조건 가운데 지금 걸린 것의 수 (기간은 따로 적는다)
+  const applied = [minA || maxA, markets.length > 0, theme, grade].filter(Boolean).length;
   return (
     <main className={s.wrap}>
       <header className={s.head}>
@@ -80,19 +82,19 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
       <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
 
-      <FilterBar>
+      <FilterBar more={[`${from}년부터`, ...(applied ? [`${applied}개 적용`] : [])]}>
         {anchorList.length > 0 && <FilterGroup label="기준 회사" aria="기준 회사 고르기">
           <select aria-label="기준 회사" className={`${s.sel} ${like ? d.themeOn : ''}`} value={like} onChange={e => setLike(e.target.value)}>
             <option value="">고르지 않음 (조건으로 찾기)</option>
             {anchorList.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
         </FilterGroup>}
-        <FilterGroup label="기간" aria="기간 고르기">
+        <FilterGroup label="기간" aria="기간 고르기" more>
           <select aria-label="시작 연도" className={s.sel} value={from} onChange={e => setFrom(Number(e.target.value))}>
             {years.map(y => <option key={y} value={y}>{y}년부터</option>)}
           </select>
         </FilterGroup>
-        <FilterGroup label="공모금액">
+        <FilterGroup label="공모금액" more>
           <input aria-label="공모금액 최소 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최소 억" value={minA} onChange={e => setMinA(e.target.value)} />
           <span className={d.tilde}>~</span>
           <input aria-label="공모금액 최대 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최대 억" value={maxA} onChange={e => setMaxA(e.target.value)} />
@@ -100,16 +102,16 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
         <FilterGroup label="검색">
           <input aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
-        <FilterGroup label="시장">
+        <FilterGroup label="시장" more>
           {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
-        <FilterGroup label="테마" aria="테마 고르기">
+        <FilterGroup label="테마" aria="테마 고르기" more>
           <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>
             <option value="">전체</option>
             {THEME_GROUPS.map(g => <optgroup key={g.group} label={g.group}>{g.themes.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}</optgroup>)}
           </select>
         </FilterGroup>
-        <FilterGroup label="기술평가" aria="기술평가 등급 고르기">
+        <FilterGroup label="기술평가" aria="기술평가 등급 고르기" more>
           <select aria-label="기술평가 등급" className={`${s.sel} ${grade ? d.themeOn : ''}`} value={grade} onChange={e => setGrade(e.target.value)}>
             <option value="">전체</option>
             {GRADE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}

@@ -10,3 +10,12 @@
   .grp + .grp { border-top: 1px solid var(--g100); }
   .opts > input { width: 100% !important; }
 }
+.moreBtn { display: none; }
+@media (max-width: 640px) {
+  .bar:has(.moreBtn) .grp { grid-template-columns: 66px minmax(0, 1fr); }
+  .folded.folded .grp[data-more] { display: none; }
+  .moreBtn { display: block; font: inherit; font-size: 15px; font-weight: 600; color: var(--g800); background: none; border: 0; border-top: 1px solid var(--g100); padding: 13px 0; text-align: left; cursor: pointer; }
+  .moreBtn small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 6px; }
+  .moreBtn::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
+  .moreBtn[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+}
