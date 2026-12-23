@@ -28,17 +28,28 @@ def pick(t):
             out.append({'pre': strip(t[max(0, m.start() - 1500): m.start()])[-250:], 'xml': slim(m[0])[:90000]})
     p = strip(t)
     sent = [p[max(0, x.start() - 160): x.end() + 160] for x in re.finditer(r'유통\s*가능\s*(?:주식|물량)', p) if re.search(r'\d{1,3}(?:,\d{3})+\s*주', p[max(0, x.start() - 160): x.end() + 160])]
-    return {'tables': out[-14:], 'sent': sent[-6:]}
+    return {'tables': out[-40:], 'sent': sent[-6:]}
+ROWS = re.compile(r'<TR\b', re.I)
+good = lambda t: len(ROWS.findall(t['xml'])) >= 6 and re.search(r'유통\s*가능', strip(t['xml'])) and re.search(r'(제한|예수|보유|예탁)', strip(t['xml'])) and re.search(r'합\s*계|총\s*계', strip(t['xml']))
+def filings(d):
+    """이 공모의 신고서·투자설명서를 새 것부터"""
+    y = d['filed'].replace('-', ''); end = str(int(y[:4]) + 1) + y[4:]
+    for i in range(3):
+        try:
+            j = json.load(urllib.request.urlopen(f"{API}/list.json?crtfc_key={K}&corp_code={d['corp']}&bgn_de={y}&end_de={end}&pblntf_ty=C&page_count=100", timeout=60))
+            return [x['rcept_no'] for x in sorted(j.get('list', []), key=lambda x: x['rcept_no'], reverse=True) if re.search(r'증권신고서|투자설명서', x['report_nm']) and '합병' not in x['report_nm']]
+        except Exception: time.sleep(2 * (i + 1))
+    return []
 def one(d):
-    if time.time() - T0 > 1500: return
-    res = {'name': d['name'], 'id': d['corpCode'], 'filed': d['registrationFiled']}
-    for no in dict.fromkeys(x for x in (d.get('bandRceptNo'), d['rceptNo']) if x):
+    if time.time() - T0 > 1560: return
+    res = {'name': d['name'], 'filed': d['filed'], 'seen': []}
+    for no in (filings(d) or [d['key']])[:7]:
         t = doc(no)
         if not t: continue
-        r = pick(t); res.update(r, no=no)
-        if r['tables']: break
-    json.dump(res, open(f"out/float/{d['rceptNo']}.json", 'w', encoding='utf-8'), ensure_ascii=False)
+        r = pick(t); r['tables'] = [x for x in r['tables'] if good(x)]; res['seen'].append(no)
+        if r['tables']: res.update(r, no=no); break
+    json.dump(res, open(f"out/float/{d['key']}.json", 'w', encoding='utf-8'), ensure_ascii=False)
 os.makedirs('out/float', exist_ok=True)
-rows = sorted(json.load(open('repo/data/raw.json', encoding='utf-8'))['dart'], key=lambda d: d['registrationFiled'], reverse=True)
-with ThreadPoolExecutor(4) as ex: list(ex.map(one, rows))
+rows = json.load(open('repo/.github/float-miss.json', encoding='utf-8'))
+with ThreadPoolExecutor(6) as ex: list(ex.map(one, rows))
 print(len(rows), len(os.listdir('out/float')), round(time.time() - T0))

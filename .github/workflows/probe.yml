@@ -12,9 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: "/.github/\n/data/raw.json", sparse-checkout-cone-mode: false }
-      - name: 기관 확약 배정표 읽기
+      - name: 유통가능물량 표 읽기 (최신 공시부터)
         env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-lock.py
+        run: python3 repo/.github/probe-float.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
