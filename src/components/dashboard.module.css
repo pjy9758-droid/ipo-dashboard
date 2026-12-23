@@ -448,3 +448,7 @@
 @media (min-width: 961px) { .tabs button[data-only="phone"] { display: none; } }
 @media (max-width: 960px) { .tabs button[data-only="pc"] { display: none; } }
 @media (min-width: 961px) and (max-width: 1199px) { .tabs { gap: 14px; } .tabs button { font-size: 15px; white-space: nowrap; } .flow > div + div { padding-left: 18px; } .flow b { font-size: 34px; } }
+/* 공모가 대비에 쓴 종가의 날짜와 지연 */
+.basis { display: block; font-size: 11px; line-height: 1.35; color: var(--g500); letter-spacing: -.03em; }
+.basisPhone { display: none; margin: 8px 0 0; font-size: 12.5px; color: var(--g500); }
+@media (max-width: 640px) { .basisPhone { display: block; } }
