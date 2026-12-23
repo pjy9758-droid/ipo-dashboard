@@ -1,6 +1,5 @@
 import type { KindMerger, Merger } from '../../src/lib/spac-merger';
 import * as cheerio from 'cheerio';
-import { addDays, daysBetween } from '../../src/lib/dates';
 
 type Row = Record<string, string>;
 export type MgRs = { status: string; group?: { title: string; list: Row[] }[] };
@@ -39,24 +38,6 @@ export function parseMergers(corpCode: string, j: MgRs): Merger[] {
 /** 회사합병 결정(cmpMgDecsn)에서 그 회사와의 합병 신주 상장(예정)일. 정정본이 최신 */
 export function listingDay(co: string, decisions: Row[]): string | undefined {
   return decisions.filter(x => clean(x.mgptncmp_cmpnm) === co).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)).map(x => day(x.mgsc_nstklstprd)).find(Boolean);
-}
-
-/** KRX 일별 표에서 상장주식수가 atLeast 이상이 된 첫 거래일 (from 에는 아직 아니어야 한다). 날짜를 반씩 좁혀 몇 번만 부른다 */
-export async function firstDayWith(code: string, from: string, to: string, atLeast: number, table: (d: string) => Promise<Map<string, { shares: number }> | undefined>): Promise<string | undefined> {
-  // 휴장일이면 그 앞 거래일의 표를 본다
-  const has = async (d: string): Promise<{ d: string; yes: boolean } | undefined> => {
-    for (let i = 0; i < 12; i++) { const x = addDays(d, -i), t = await table(x); if (t?.size) return { d: x, yes: (t.get(code)?.shares ?? 0) >= atLeast }; }
-    return undefined;
-  };
-  const a = await has(from), b = await has(to);
-  if (!a || !b || a.yes || !b.yes) return undefined;
-  let lo = a.d, hi = b.d;
-  while (daysBetween(lo, hi) > 1) {
-    const mid = addDays(lo, Math.floor(daysBetween(lo, hi) / 2)), m = await has(mid);
-    if (!m) return undefined;
-    if (m.yes) hi = m.d; else lo = mid;   // mid 까지는 아직 아니다
-  }
-  return hi;
 }
 
 /** KIND 예비심사 상세(스팩합병): 합병 신주 상장일과 합병 대상 회사 개요. 화면 앞쪽은 스팩, 뒤쪽이 회사라 뒤의 값을 쓴다 */

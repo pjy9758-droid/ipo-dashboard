@@ -8,7 +8,7 @@ export interface Merger {
   corpCode: string; stockCode?: string; rcept: string;
   coPrice?: number; spacPrice?: number; /** 사라지는 회사 1주에 주는 남는 회사 주식 수 */ ratio?: number;
   /** 합병가액 × 회사 발행주식수 */ value?: number; newShares?: number;
-  board?: string; meeting?: string; merged?: string; /** 합병 신주 상장(예정)일 */ listing?: string; /** listing이 KRX 상장주식수로 확인한 실제 상장일 */ real?: boolean; auditor?: string; /** 첫 신고서 접수일 */ filed?: string;
+  board?: string; meeting?: string; merged?: string; /** 합병 신주 상장(예정)일 */ listing?: string; auditor?: string; /** 첫 신고서 접수일 */ filed?: string;
   /** 최근 종가와 상장주식수 (KRX) */ close?: number; closeDate?: string; shares?: number;
   /** 회사 개요 (DART 기업개황) */ info?: { ceo?: string; address?: string; homepage?: string; phone?: string; industry?: string; products?: string };
   /** 최근 사업보고서 실적, 백만원 */ fin?: NowFin;
@@ -33,7 +33,7 @@ export function applyMergers(records: IpoRecord[], mergers: Merger[], today: str
     const from = r.dates.preReviewFiled;
     const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept))[0];
     if (!m) return r;
-    const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? (m.real && ok ? ok : r.dates.listing ?? ok);
+    const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? r.dates.listing ?? ok;
     return { ...r, merger: m, corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
       dates: { ...r.dates, ...(listing ? { listing } : {}), registrationFiled: r.dates.registrationFiled ?? m.filed },
       ...(m.close && r.prices.latest == null && listing && listing <= today ? { prices: { ...r.prices, latest: m.close, latestDate: m.closeDate } } : {}) };

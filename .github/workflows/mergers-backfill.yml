@@ -1,5 +1,5 @@
 name: mergers-backfill
-# 스팩합병 조건·일정·실제 상장일·회사 개요를 처음부터 한 번에 받는다 (DART·KRX 무료 API와 KIND, AI 없음). 평소에는 update.yml이 이어서 갱신한다
+# 스팩합병 조건·일정·상장일(KIND)·회사 개요를 처음부터 한 번에 받는다 (DART·KRX 무료 API와 KIND, AI 없음). 평소에는 update.yml이 이어서 갱신한다
 on:
   workflow_dispatch:
   push:
