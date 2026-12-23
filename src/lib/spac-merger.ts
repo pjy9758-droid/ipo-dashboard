@@ -1,4 +1,5 @@
 import type { IpoRecord } from './types';
+import type { NowFin } from './now-multiples';
 import { daysBetween } from './dates';
 
 /** 스팩합병 1건 (DART 합병 증권신고서). 금액은 원 */
@@ -9,6 +10,8 @@ export interface Merger {
   /** 합병가액 × 회사 발행주식수 */ value?: number; newShares?: number;
   board?: string; meeting?: string; merged?: string; /** 합병 신주 상장(예정)일 */ listing?: string; /** listing이 KRX 상장주식수로 확인한 실제 상장일 */ real?: boolean; auditor?: string; /** 첫 신고서 접수일 */ filed?: string;
   /** 최근 종가와 상장주식수 (KRX) */ close?: number; closeDate?: string; shares?: number;
+  /** 회사 개요 (DART 기업개황) */ info?: { ceo?: string; address?: string; homepage?: string; phone?: string; industry?: string; products?: string };
+  /** 최근 사업보고서 실적, 백만원 */ fin?: NowFin;
 }
 
 const key = (s: string) => s.normalize('NFKC').replace(/\(주\)|㈜|주식회사|\([A-Za-z][^)]*\)/g, '').replace(/[\s.·,&]/g, '').toLowerCase();

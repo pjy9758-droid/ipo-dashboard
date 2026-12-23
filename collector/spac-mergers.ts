@@ -7,6 +7,8 @@ import { fetchText } from './http';
 import { fetchDartCorpCodes } from './sources/dart';
 import { firstDayWith, listingDay, parseMergers, type MgRs } from './sources/spac-mergers';
 import { parseStockRows } from './sources/krx';
+import { expectedYear, parseAccounts } from './sources/now-fin';
+import type { NowFin } from '../src/lib/now-multiples';
 
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 스팩합병 건너뜀'); process.exit(0); }
@@ -34,7 +36,7 @@ for (const [corp, days] of filed) {
     const k = `${corp} ${m.co}`, old = list.get(k), first = days.filter(d => d <= m.rcept.slice(0, 8) && d >= d8(addDays(`${m.rcept.slice(0, 4)}-${m.rcept.slice(4, 6)}-${m.rcept.slice(6, 8)}`, -300))).sort()[0];
     const listing = m.keep === 'spac' ? listingDay(m.co, (await api('cmpMgDecsn', `corp_code=${corp}&bgn_de=20150701&end_de=${d8(today)}`)).list ?? []) : undefined;
     const f = [first && `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`, old?.filed].filter((x): x is string => !!x).sort()[0];
-    list.set(k, { ...m, ...(old?.real ? { listing: old.listing, real: true } : listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
+    list.set(k, { ...m, ...(old?.info ? { info: old.info } : {}), ...(old?.fin ? { fin: old.fin } : {}), ...(old?.real ? { listing: old.listing, real: true } : listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
   }
 }
 // 최근 거래일 종가와 상장주식수
@@ -64,9 +66,26 @@ if (process.env.KRX_API_KEY) for (const [k, m] of list) {
   list.set(k, { ...m, listing: d, real: true });
 }
 console.log(`실제 상장일 ${[...list.values()].filter(m => m.real).length}건 확인, 예정일과 다름 ${moved.length}: ${moved.join(', ')}`);
+// 회사 개요와 최근 사업보고서 실적. 상장사만, 회사 개요는 한 번, 실적은 새 사업보고서가 나올 때
+const corps = JSON.parse(readFileSync('data/corp-list.json', 'utf-8')) as { code?: string; industry?: string; products?: string }[], want = expectedYear(today);
+for (const [k, m] of list) {
+  if (!stock.has(m.corpCode)) continue;
+  try {
+    let info = m.info, fin: NowFin | undefined = m.fin;
+    if (!info) {
+      const c = await api('company', `corp_code=${m.corpCode}`), listed = corps.find(x => x.code === stock.get(m.corpCode)), t = (s?: string) => s?.replace(/\s+/g, ' ').trim() || undefined;
+      if (c.status === '000') info = Object.fromEntries(Object.entries({ ceo: t(c.ceo_nm), address: t(c.adres), homepage: t(c.hm_url)?.replace(/^https?:\/\//, ''), phone: t(c.phn_no), industry: listed?.industry, products: listed?.products }).filter(([, v]) => v));
+    }
+    if (!fin || (fin.year < want && today.slice(8) === '01')) years: for (const y of [want, want - 1]) for (const fs of ['CFS', 'OFS']) {
+      const j = await api('fnlttSinglAcntAll', `corp_code=${m.corpCode}&bsns_year=${y}&reprt_code=11011&fs_div=${fs}`);
+      if (j.status === '000' && j.list?.length) { fin = { year: y, ...parseAccounts(j.list as never) }; break years; }
+    }
+    list.set(k, { ...m, ...(info ? { info } : {}), ...(fin ? { fin } : {}) });
+  } catch (e) { console.log(`개요 ${m.co}: ${String(e).slice(0, 80)}`); }
+}
 const out = [...list.values()].map(m => {
   const code = stock.get(m.corpCode), p = code ? rows.get(code) : undefined;
   return { ...m, ...(code ? { stockCode: code } : {}), ...(p ? { close: p.close, closeDate: day, shares: p.shares } : {}) };
 }).sort((a, b) => a.rcept.localeCompare(b.rcept) || a.co.localeCompare(b.co));
 writeFileSync(file, JSON.stringify({ v: V, until: today, list: out }, null, 1) + '\n');
-console.log(`스팩합병: ${out.length}건 (신고서 낸 회사 ${filed.size}곳 확인), 상장일 ${out.filter(m => m.listing).length}, 종목코드 ${out.filter(m => m.stockCode).length}, 종가 ${out.filter(m => m.close).length}`);
+console.log(`스팩합병: ${out.length}건 (신고서 낸 회사 ${filed.size}곳 확인), 상장일 ${out.filter(m => m.listing).length}, 종목코드 ${out.filter(m => m.stockCode).length}, 종가 ${out.filter(m => m.close).length}, 개요 ${out.filter(m => m.info).length}, 실적 ${out.filter(m => m.fin).length}`);

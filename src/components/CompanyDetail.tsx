@@ -36,6 +36,21 @@ function PriceRow({ id, label, price, offer }: { id: string; label: string; pric
   );
 }
 
+/** 스팩합병 회사의 개요(DART 기업개황)와 최근 사업보고서 실적. 아는 값만 */
+function MergerCompany({ r }: { r: IpoRecord }) {
+  const i = r.merger?.info, f = r.merger?.fin, p = r.profile;
+  const info: [string, string | undefined][] = [['업종', r.financials?.industry ?? i?.industry], ['대표이사', i?.ceo ?? p?.ceo], ['주요 제품', i?.products ?? p?.mainProducts], ['종목코드', r.stockCode], ['소재지', i?.address ?? p?.address], ['홈페이지', i?.homepage ?? p?.homepage], ['전화', i?.phone ?? p?.phone]];
+  const fin: [string, number | undefined][] = [['매출액', f?.revenue], ['영업이익', f?.operatingIncome], ['순이익', f?.netIncome]];
+  const known = info.filter(([, v]) => v), nums = fin.filter(([, v]) => v != null);
+  return (
+    <>
+      {known.length > 0 && <section><h2>회사 정보</h2><dl className={s.dl} data-testid="profile">{known.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl></section>}
+      {nums.length > 0 && <section><h2>재무 요약 ({f!.year}년) <small className={s.unit}>사업보고서, 연결 없으면 별도</small></h2>
+        <dl className={s.dl} data-testid="financials">{nums.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className={signCls(v)}>{fmtMil(v)}</dd></Fragment>)}</dl></section>}
+    </>
+  );
+}
+
 /** 스팩합병: 공모 대신 합병으로 상장하므로 합병 조건을 보인다. 아는 값만 */
 function MergerBox({ r }: { r: IpoRecord }) {
   const m = r.merger, gone = m ? m.keep === 'co' : /소멸/.test(r.preReview?.type ?? '');
@@ -64,7 +79,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const isMerger = r.listingType === 'spac_merger', m = r.merger;
-  const steps: { label: string; when: string; done: boolean; stage: Stage }[] = [
+  const all: { label: string; when: string; done: boolean; stage: Stage }[] = [
     { stage: 'pre_review', label: '예비심사 청구', when: dot(r.dates.preReviewFiled), done: !!r.dates.preReviewFiled },
     { stage: 'approved', label: r.reviewOutcome === 'rejected' ? '심사 미승인' : r.reviewOutcome === 'withdrawn' ? '철회' : '심사 결과',
       when: dot(r.dates.reviewResult), done: !!r.reviewOutcome },
@@ -78,6 +93,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today }]),
     { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
+  const steps = isMerger ? all.filter(x => x.when !== DASH) : all;   // 스팩합병은 아는 날짜만
   const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], ...(grade ? [`기술평가 ${gradeText(grade)}`] : []), r.offer.underwriters.join(', ')];
   const stopped = st === 'rejected' || st === 'withdrawn';
   const p = r.profile;
@@ -109,11 +125,10 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </section>
 
         {isMerger ? m && <dl className={s.keyfacts} data-testid="keyfacts">
-          <div><dt>합병 상대</dt><dd className={s.spacName}>{m.spac}</dd></div>
+          <div><dt>합병 상대</dt><dd className={s.spacName}>{m.spac.replace('기업인수목적', '스팩')}</dd></div>
           <div><dt>합병 때 기업가치</dt><dd title="합병가액 × 회사 발행주식수">{m.value ? fmtKrwBig(m.value) : DASH}</dd></div>
-          <div><dt>합병가액</dt><dd>{fmtWon(m.coPrice)}</dd></div>
-          <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}</dd></div>
-          <div><dt>시가총액</dt><dd>{m.close && m.shares ? fmtKrwBig(m.close * m.shares) : DASH}</dd></div>
+          {m.close && m.shares && <div><dt>지금 시가총액</dt><dd>{fmtKrwBig(m.close * m.shares)}</dd></div>}
+          {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate).slice(5)} 종가</small>}</dd></div>}
         </dl> : <>
         <dl className={s.keyfacts} data-testid="keyfacts">
           <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : DASH}</dd></div>
@@ -186,6 +201,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
 
           </>}
 
+          {isMerger ? <MergerCompany r={r} /> : <>
           <section>
             <h2>회사 정보</h2>
             <dl className={s.dl} data-testid="profile">
@@ -209,13 +225,13 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <dt>순이익</dt><dd className={signCls(r.financials?.netIncome)}>{fmtMil(r.financials?.netIncome)}</dd>
               <dt>자기자본</dt><dd className={signCls(r.financials?.equity)}>{fmtMil(r.financials?.equity)}</dd>
             </dl>
-          </section>
+          </section></>}
         </div>
 
         <section className={s.links}>
           <h2>원문</h2>
-          {r.links.dart ? <a href={r.links.dart} target="_blank" rel="noreferrer">DART 증권신고서 ↗</a> : <span>DART 증권신고서 {DASH}</span>}
-          {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : <span>KIND 예비심사 상세 {DASH}</span>}
+          {r.links.dart ? <a href={r.links.dart} target="_blank" rel="noreferrer">DART 증권신고서 ↗</a> : !isMerger && <span>DART 증권신고서 {DASH}</span>}
+          {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : !isMerger && <span>KIND 예비심사 상세 {DASH}</span>}
           <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
         </section>
         {disclosures.length > 0 && (

@@ -270,7 +270,14 @@ describe('스팩합병 상세', () => {
     for (const x of ['엔에이치기업인수목적16호', '존속합병', '12,300원', '2,000원', '6.15주', '27,332,536주', '한미회계법인']) expect(t).toContain(x);
     const steps = screen.getByTestId('timeline').textContent!; for (const x of ['주주총회', '2021.06.10', '합병기일', '2021.07.13', '2021.07.27']) expect(steps).toContain(x);
     for (const x of ['수요예측', '청약', '확정공모가', '기관경쟁률', '첫날 수익률', '공모가 산정']) expect(document.querySelector('main')!.textContent).not.toContain(x);
-    expect(screen.getByTestId('keyfacts').textContent).toContain('547억');
+    const k = screen.getByTestId('keyfacts').textContent!; expect(k).toContain('547억'); expect(k).toContain('엔에이치스팩16호');
+    expect(k).not.toContain('12,300원');   // 옛 주식 1주 값이라 현재가 옆에 두면 폭락한 것처럼 보인다
+    expect(document.querySelector('main')!.textContent).not.toContain('—');   // 모르는 칸은 줄표 대신 뺀다
+  });
+  it('company overview and the latest annual report fill the other two boxes', () => {
+    render(<CompanyDetail record={{ ...r, merger: { ...merger, info: { ceo: '김대표', address: '충북 청주시', homepage: 'www.hurum.co.kr', phone: '043-1', industry: '식품' }, fin: { year: 2025, revenue: 100000, operatingIncome: -500, netIncome: 1200 } } }} today="2026-12-23" />);
+    for (const x of ['김대표', '충북 청주시', '식품']) expect(screen.getByTestId('profile').textContent).toContain(x);
+    const f = screen.getByTestId('financials'); expect(f.textContent).toContain('1,000억'); expect(f.textContent).toContain('영업이익'); expect(f.parentElement!.textContent).toContain('2025년');
   });
   it('without a merger filing only what is known is shown, not a row of dashes', () => {
     render(<CompanyDetail record={{ ...r, merger: undefined, reviewOutcome: 'withdrawn', preReview: { sponsors: ['키움증권(주)'], type: '스팩 소멸합병' } }} today="2026-12-23" />);
