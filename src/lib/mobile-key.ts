@@ -1,6 +1,6 @@
 import type { IpoRecord } from './types';
 import { daysBetween, addMonths } from './dates';
-import { fmtComp, fmtMD, fmtSignedPct, returnOf } from './format';
+import { fmtComp, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
 
 export interface MobileKey { main: string; sub: string; tone?: 'green' | 'red' | 'gray' | 'up' | 'down' }
 
@@ -11,15 +11,15 @@ const span = (a?: string, b?: string) => (!a ? '—' : !b || b === a ? md(a) : a
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
 export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   const d = r.dates;
-  if (tab === 'review') return { main: d.preReviewFiled ? `${daysBetween(d.preReviewFiled, today)}일째` : '—', sub: `청구 ${md(d.preReviewFiled)}` };
+  if (tab === 'review') return { main: d.preReviewFiled ? `${daysBetween(d.preReviewFiled, today)}일째` : '—', sub: `청구 ${fmtYMD(d.preReviewFiled)}` };
   if (tab === 'result') {
     const o = r.reviewOutcome;
     const label = o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인';
-    return { main: d.reviewResult ? `${label} ${md(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${md(d.preReviewFiled)}` : '', tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
+    return { main: d.reviewResult ? `${label} ${md(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${fmtYMD(d.preReviewFiled)}` : '', tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
   }
   if (tab === 'waiting') {
     const exp = d.reviewResult ? addMonths(d.reviewResult, 6) : undefined;
-    return { main: exp ? `만료 D-${daysBetween(today, exp)}` : '—', sub: `승인 ${md(d.reviewResult)}` };
+    return { main: exp ? `만료 D-${daysBetween(today, exp)}` : '—', sub: `승인 ${fmtYMD(d.reviewResult)}` };
   }
   if (tab === 'now') {
     if (r.results.retailCompetition != null) return { main: fmtComp(r.results.retailCompetition), sub: `일반, 상장 ${md(d.listing)}` };

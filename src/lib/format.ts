@@ -24,6 +24,9 @@ export const fmtSignedPct = (x?: number | null) => (x == null ? DASH : `${x >= 0
 export const fmtWon = (x?: number | null) => (x == null ? DASH : `${n0.format(x)}원`);
 export const fmtMD = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}` : DASH);
 
+/** 해가 섞이는 자리의 짧은 날짜: 25.11.13 */
+export const fmtYMD = (d?: string) => (d ? `${d.slice(2, 4)}.${fmtMD(d)}` : DASH);
+
 /** 큰 금액: 1조 이상 '4.8조원', 아니면 '3,200억원' */
 export function fmtKrwBig(x: number): string {
   if (x >= 1e12) return `${(x / 1e12).toFixed(1)}조원`;

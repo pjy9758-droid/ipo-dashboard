@@ -171,8 +171,8 @@ describe('Dashboard', () => {
     expect(within(list).queryByTestId('band')).toBeNull();
     expect(within(list).getByTestId('industry')).toBeTruthy();
     const cell = within(list).getByTestId('approved-at');
-    expect(cell.textContent).toContain('승인 11.12');
-    expect(cell.textContent).toContain('만료 5.12, D-148');
+    expect(cell.textContent).toContain('승인 26.11.12');
+    expect(cell.textContent).toContain('만료 27.5.12, D-148');
     expect(within(list).getByTestId('review-days').textContent).toContain('103일');   // 8.1 청구 → 11.12 승인
     expect(screen.getByText('승인, 효력 만료')).toBeTruthy();
   });
@@ -405,7 +405,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
     expect(within(list).getByText('새청구')).toBeTruthy();
     expect(within(list).queryByText('지난주청구')).toBeNull();
     expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 신규 청구 1곳');
-    expect(within(list).getByTestId('m-key').textContent).toContain('청구 12.15');
+    expect(within(list).getByTestId('m-key').textContent).toContain('청구 26.12.15');
     expect(within(list).getByTestId('filed').textContent).toContain('12.15');
   });
   it('clicking 이번 주 승인 lists only this week\'s approvals', () => {
@@ -604,7 +604,7 @@ describe('휴대폰 목록 한 칸', () => {
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     const key = listRow('모바일사').querySelector('[data-testid="m-key"]')!;
-    expect(key.textContent).toContain('청구 10.2');
+    expect(key.textContent).toContain('청구 26.10.2');
     expect(key.textContent).toMatch(/\d+일째/);
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
@@ -946,7 +946,7 @@ describe('승인 효력을 연장한 회사', () => {
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     expect(screen.getByTestId('stage-waiting').querySelector('b')!.textContent).toBe('1곳');
     fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
-    expect(screen.getByTestId('approved-at').textContent).toBe('승인 5.20효력 연장');
+    expect(screen.getByTestId('approved-at').textContent).toBe('승인 26.5.20효력 연장');
   });
 });
 
@@ -1000,5 +1000,30 @@ describe('공모가 대비: 가격 기준일과 지연', () => {
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     expect(screen.getByTestId('list-head').textContent).toContain('공모가 대비12.11 종가최대 1거래일 지연');
     expect(screen.getByTestId('price-basis').textContent).toBe('공모가 대비는 12.11 종가 기준, 최대 1거래일 지연');   // 휴대폰에는 표 머리가 없다
+  });
+});
+
+describe('심사 탭: 해가 다른 날짜', () => {
+  it('writes the year, so a filing from last year is not taken for this year', () => {
+    render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-04-30' } })]} meta={okMeta} today="2026-12-23" />);
+    fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); const row = within(listRow('작년청구') as HTMLElement);
+    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 4.30청구 25.11.13');
+  });
+});
+
+describe('심사 탭: 승인 만료일과 공모금액', () => {
+  const T = '2026-12-23';
+  const one = (p: Parameters<typeof rec>[0]) => { render(<Dashboard records={[rec({ id: 'a', name: '한곳', ...p })]} meta={okMeta} today={T} />); fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); return within(listRow('한곳') as HTMLElement); };
+  it('the day the approval runs out sits under the review length; other results have none', () => {
+    const cell = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('filed');
+    expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
+    expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
+  });
+  it('shows the amount wherever the price is known: a filed band, or the 2,000 won of a SPAC; never a guess', () => {
+    const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
+    const profile = { listingShares: 11_010_000, offerShares: 10_000_000 };
+    expect(plan({ listingType: 'spac', profile })).toEqual(['약 200억', '1,000만주']);
+    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['440~528억', '220만주']);
+    expect(plan({ profile })).toEqual(['1,000만주', '상장예정의 90.8%']);
   });
 });

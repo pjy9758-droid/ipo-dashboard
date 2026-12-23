@@ -20,7 +20,7 @@ import { onePerTopic } from '@/lib/policy-filter';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
 import { toKstDate, daysBetween, addDays } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
@@ -34,7 +34,7 @@ const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
 /** 공모 대기 회사의 승인 효력: 남은 날, 6개월을 넘겼으면 연장 여부 */
 const approvalText = (r: IpoRecord, today: string) => {
   const a = approvalOf(r, today);
-  return !a ? ' ' : a.state === 'extended' ? '효력 연장' : a.state === 'checking' ? '6개월 지남, 확인 중' : `만료 ${fmtMD(a.until)}, D-${daysBetween(today, a.until)}`;
+  return !a ? ' ' : a.state === 'extended' ? '효력 연장' : a.state === 'checking' ? '6개월 지남, 확인 중' : `만료 ${fmtYMD(a.until)}, D-${daysBetween(today, a.until)}`;
 };
 const START = '2016-01-01';
 /** 홈은 올해 것만 보여 준다 (기간 고르기 없음, 지난 해는 상장기업 리스트에서) */
@@ -269,6 +269,15 @@ function expectedAmount(r: IpoRecord): string | undefined {
   return `${e(lo)}~${e(hi)}억`;
 }
 
+const SPAC_PRICE = 2000;   // 2024년 이후 상장한 스팩의 공모가는 모두 2,000원
+/** 심사 단계의 공모 예정: 가격을 아는 곳은 금액을 앞에. 일반 회사는 신고서에 희망공모가가 나오기 전에는 금액이 없어 주식수만 */
+function PlanCell({ r }: { r: IpoRecord }) {
+  const n = r.profile?.offerShares ?? r.offer.shares, all = r.profile?.listingShares;
+  const shares = n ? `${Math.round(n / 10000).toLocaleString('ko-KR')}만주` : undefined;
+  const amount = expectedAmount(r) ?? (r.listingType === 'spac' && n ? `약 ${Math.round(n * SPAC_PRICE / 1e8).toLocaleString('ko-KR')}억` : undefined);
+  return <div className={s.col} data-testid="offer-plan"><b>{amount ?? shares ?? DASH}</b><span>{amount ? shares : n && all ? `상장예정의 ${fmtPct(n / all, 1)}` : ' '}</span></div>;
+}
+
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
   const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
@@ -362,8 +371,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {rv ? <>
                   <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b>{themes[r.id]?.length ? <span className={s.themes} data-testid="themes">{themes[r.id].join(', ')}</span> : <span> </span>}</div>
-                  <div className={s.col} data-testid="offer-plan"><b>{r.profile?.offerShares ? `${Math.round(r.profile.offerShares / 10000).toLocaleString('ko-KR')}만주` : DASH}</b>
-                    <span>{r.profile?.offerShares && r.profile.listingShares ? `상장예정의 ${fmtPct(r.profile.offerShares / r.profile.listingShares, 1)}` : ' '}</span></div>
+                  <PlanCell r={r} />
                 </> : <>
                   <div className={`${s.col} ${s.wide}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : expectedAmount(r) ?? DASH}</b>
                   <span>{offeredShares(r) ? `${offeredShares(r)!.toLocaleString('ko-KR')}주` : ' '}</span></div>
@@ -376,11 +384,11 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                 </>}
                 {!rv && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : DASH}</b><span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span></div>}
                 {vt === 'waiting'
-                  ? <div className={s.col} data-testid="approved-at"><b>승인 {r.dates.reviewResult ? fmtMD(r.dates.reviewResult) : DASH}</b>
+                  ? <div className={s.col} data-testid="approved-at"><b>승인 {fmtYMD(r.dates.reviewResult)}</b>
                       <span>{approvalText(r, today)}</span></div>
                   : (vt === 'review' || vt === 'result')
-                  ? <div className={s.col} data-testid="filed"><b>{r.dates.preReviewFiled ? fmtMD(r.dates.preReviewFiled) : DASH}</b>
-                      <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span></div>
+                  ? <div className={s.col} data-testid="filed"><b>{fmtYMD(r.dates.preReviewFiled)}</b>
+                      <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
                   : vt === 'now'
                   ? <div className={`${s.col} ${s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
