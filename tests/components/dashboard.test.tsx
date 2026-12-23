@@ -1093,11 +1093,15 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
     expect(row.getByTestId('when-sub').textContent!.trim()).toBe('27.1.4~5');
     expect(row.queryByTestId('retail')).toBeNull();
   });
-  it('상장 예정: the listing day and the days left, beside the stage', () => {
-    const row = open(/^상장 예정/, { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-24' });
-    const head = screen.getByTestId('list-head').textContent!;
-    expect(head).toMatch(/상장예정일단계$/); expect(head).toContain('일반경쟁률');
-    expect(row.getByTestId('when-listing').textContent).toBe('26.12.24D-1');
+  it('상장 예정: the listing day and days left sit in the stage, and the market value takes the column', () => {
+    render(<Dashboard records={[rec({ id: 'z', name: '예정사', dates: { preReviewFiled: '2026-07-09', registrationFiled: '2026-10-19', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-24' },
+      offer: { underwriters: [], finalPrice: 8000, amountKrw: 14_080_000_000 }, profile: { listingShares: 14_332_500, offerShares: 2_200_000 } } as never)]} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
+    const row = within(listRow('예정사') as HTMLElement), head = screen.getByTestId('list-head').textContent!;
+    expect(head).toMatch(/시가총액단계$/); expect(head).not.toContain('상장예정일'); expect(head).toContain('일반경쟁률');
+    expect(row.queryByTestId('when-listing')).toBeNull();
+    expect(row.getByTestId('market-cap').textContent).toBe('약 1,111억공모가 기준');
+    expect(row.getByTestId('stage').textContent).toContain('12.24, D-1');
   });
   it('청약: the subscription days and the listing day', () => {
     const row = open(/^청약/, { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2027-01-05' });
@@ -1107,7 +1111,7 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
     expect(row.getByTestId('when-listing').textContent).toBe('27.1.5D-13');
   });
   it('the listing day is 미정 until it is set', () => {
-    expect(open(/^상장 예정/, { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' }).getByTestId('when-listing').textContent!.trim()).toBe('미정');
+    expect(open(/^청약/, { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23' }).getByTestId('when-listing').textContent!.trim()).toBe('미정');
   });
 });
 

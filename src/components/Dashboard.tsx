@@ -13,6 +13,7 @@ import { latestFinancials } from '@/lib/financials';
 import { leadBrokers } from '@/lib/brokers';
 import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/types';
 import type { RankedNews } from '@/lib/news-rank';
+import { offerMarketCap } from '@/lib/market-cap';
 import { mobileKey, spanYMD } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
@@ -300,6 +301,12 @@ function WhenCell({ r, kind, refund }: { r: IpoRecord; kind: 'forecast' | 'sub';
   return <div className={`${s.col} ${s.when}`} data-testid={`when-${kind}`}><b>{tilde(text) ?? (merger ? '없음' : '미정')}</b><span>{back || (!text && merger && kind === 'sub' && r.merger?.merged ? `합병 ${fmtYMD(r.merger.merged)}` : ' ')}</span></div>;
 }
 
+/** 공모가 기준 시가총액. 상장주식수가 상장 전 예정치라 '약'을 붙인다 */
+function CapCell({ r }: { r: IpoRecord }) {
+  const v = offerMarketCap(r);
+  return <div className={s.col} data-testid="market-cap"><b>{v ? `약 ${fmtKrwBig(v).replace(/원$/, '')}` : '미정'}</b><span>{v ? '공모가 기준' : '\u00a0'}</span></div>;
+}
+
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
   const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
@@ -354,7 +361,8 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
   const pl = rv || fl;
   const df = tab === 'demand_forecast' && !pk;   // 수요예측: 일반경쟁률은 청약 뒤에, 신청가격은 끝난 뒤에나 나오니 희망공모가와 두 일정을 보인다
   const sb = tab === 'subscription' && !pk;
-  const ls = !pk && ['demand_forecast', 'subscription', 'listing_scheduled'].includes(tab);   // 상장예정일을 보이는 단계
+  const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계
+  const mc = tab === 'listing_scheduled' && !pk;   // 상장 예정: 상장일은 단계 칸에 있으니 공모가 기준 시가총액을 보인다
   const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
@@ -375,7 +383,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
       {note && <span className={s.yearNote}>{note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
-      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}<span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>트랙</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -386,7 +394,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
             : st === 'subscription' || st === 'demand_forecast' ? 'accent' : 'gray';
           const pill = { green: s.pGreen, red: s.pRed, accent: s.pAccent, gray: s.pGray }[tone];
           const fin = latestFinancials(r);
-          const when = st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}`
+          const when = st === 'listing_scheduled' && r.dates.listing ? ` ${fmtMD(r.dates.listing)}, D-${daysBetween(today, r.dates.listing)}` : st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}`
             : (st === 'approved' || st === 'rejected' || st === 'withdrawn') && r.dates.reviewResult ? ` ${fmtMD(r.dates.reviewResult)}` : '';
           return (
             <li key={r.id} data-testid="company-row">
@@ -423,6 +431,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                   : <ReturnCell r={r} today={today} />}
                 {(fl || df) && <><WhenCell r={r} kind="forecast" /><WhenCell r={r} kind="sub" /></>}
                 {sb && <WhenCell r={r} kind="sub" refund />}
+                {mc && <CapCell r={r} />}
                 {ls && <div className={`${s.col} ${s.when}`} data-testid="when-listing"><b>{r.dates.listing ? fmtYMD(r.dates.listing) : '미정'}</b><span>{r.dates.listing ? `D-${daysBetween(today, r.dates.listing)}` : '\u00a0'}</span></div>}
                 {(() => { const k = mobileKey(r, vt, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}</span>}{k.more && <span>{k.more}</span>}{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}</div>); })()}
