@@ -18,6 +18,11 @@ describe('SiteFooter (유의사항)', () => {
     expect(screen.getByRole('link', { name: 'DART 전자공시' }).getAttribute('href')).toBe('https://dart.fss.or.kr');
     expect(screen.getByRole('link', { name: 'KIND' }).getAttribute('href')).toBe('https://kind.krx.co.kr');
   });
+  it('opens with a plain warning that values can be wrong, with the originals to check', () => {
+    render(<SiteFooter />); const li = screen.getByRole('contentinfo').querySelector('li')!;
+    expect(li.textContent).toBe('자동으로 모은 자료라 틀린 값이 있을 수 있습니다. 투자 전에 원문에서 직접 확인하십시오: DART 전자공시, KIND');
+    expect(li.querySelector('b')).toBeTruthy(); expect(screen.getAllByRole('link', { name: 'KIND' })).toHaveLength(1);
+  });
   it('says the data has not been collected yet when there is no update time', () => {
     render(<SiteFooter />);
     expect(screen.getByRole('contentinfo').textContent).toContain('수집 전');
@@ -32,13 +37,13 @@ describe('footer admin link', () => {
   });
 });
 
-describe('visit count next to 관리', () => {
+describe('visit count in the footer', () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); resetChatEndpoint(); });
   const server = (body: unknown) => { resetChatEndpoint(); vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(u.endsWith('chat-endpoint.json') ? { url: 'https://w' } : u === 'https://w/visits/count' ? body : { n: 0 })))); };
-  it('shows today and total visits, read live, as bare numbers in brackets after the 관리 link', async () => {
+  it('shows today and total visits, read live, in words anyone can read', async () => {
     server({ today: 12, total: 3456 });
     const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
-    await waitFor(() => expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('(12) (3,456)'));
+    await waitFor(() => expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('오늘 방문자 12명, 누적 방문 3,456회'));
   });
   it('shows nothing when the server gives no count', async () => {
     server({ error: 'off' });
