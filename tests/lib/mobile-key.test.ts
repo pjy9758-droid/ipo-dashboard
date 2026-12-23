@@ -19,8 +19,20 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
   });
   it('공모 진행: the next step still ahead', () => {
     const r = rec({ id: 'a', dates: { registrationFiled: '2026-12-01', demandForecastStart: '2026-12-15', demandForecastEnd: '2026-12-16', subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2026-12-31' } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '청약 26.12.22~23', sub: '다음 일정' });
-    expect(mobileKey(r, 'now', '2026-12-24')).toEqual({ main: '상장 26.12.31', sub: '다음 일정' });
+    expect(mobileKey(r, 'now', T)).toEqual({ main: '청약 26.12.22~23', sub: '상장 26.12.31' });
+    expect(mobileKey(r, 'now', '2026-12-24')).toEqual({ main: '상장 26.12.31', sub: '' });
+  });
+  it('공모 진행: the steps after the next one are written out, and the listing day is 미정 until set', () => {
+    const r = rec({ id: 'a', dates: { registrationFiled: '2026-10-19', demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' } });
+    expect(mobileKey(r, 'now', T)).toEqual({ main: '수요예측 27.1.11~15', sub: '청약 27.1.21~22', more: '상장 미정' });
+    expect(mobileKey(rec({ id: 'b', dates: { registrationFiled: '2026-10-19' } }), 'now', T)).toEqual({ main: '일정 미정', sub: '' });
+  });
+  it('공모 진행: a SPAC merger has no offering steps, so the merger day is written', () => {
+    const m = (merged?: string, listing?: string) => mobileKey(rec({ id: 'm', listingType: 'spac_merger', dates: { registrationFiled: '2026-09-29', listing }, merger: { merged } as never }), 'now', T);
+    expect(m('2026-12-29')).toEqual({ main: '합병 26.12.29', sub: '상장 미정' });
+    expect(m('2026-12-15')).toEqual({ main: '상장 미정', sub: '합병 26.12.15' });
+    expect(m('2026-12-15', '2026-12-30')).toEqual({ main: '상장 26.12.30', sub: '합병 26.12.15' });
+    expect(m()).toEqual({ main: '일정 미정', sub: '' });
   });
   it('공모 진행: once retail subscription is done, the listing day with both competition rates, each named', () => {
     const r = rec({ id: 'a', dates: { subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16', listing: '2026-12-21' },

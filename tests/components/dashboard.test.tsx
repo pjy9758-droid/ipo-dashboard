@@ -1051,13 +1051,13 @@ describe('신고서 제출 탭의 칸', () => {
     return within(listRow('제출사') as HTMLElement);
   };
   const base = { preReviewFiled: '2026-07-09', reviewResult: '2026-10-15', registrationFiled: '2026-10-19' };
-  it('leaves out results that cannot exist yet, and shows industry, plan and the two schedules', () => {
+  it('leaves out results that cannot exist yet, and shows the plan and the two schedules, without the industry', () => {
     const row = show({ dates: { ...base, demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' },
       offer: { underwriters: [], shares: 4_000_000, priceBandLow: 5000, priceBandHigh: 6000 }, financials: { industry: '기초 화학물질 제조업' } });
     const head = screen.getByTestId('list-head').textContent!;
     for (const t of ['기관경쟁률', '일반경쟁률', '기관 신청가격', '확정공모가']) expect(head).not.toContain(t);
-    expect(head).toMatch(/매출·순이익업종공모 예정.*수요예측일청약일단계$/);
-    expect(row.getByTestId('industry').textContent).toContain('기초 화학물질 제조업');
+    expect(head).toMatch(/매출·순이익공모 예정.*수요예측일청약일단계$/);
+    expect(row.queryByTestId('industry')).toBeNull();
     expect(row.getByTestId('offer-plan').textContent).toContain('400만주');
     expect(row.getByTestId('when-forecast').textContent!.trim()).toBe('27.1.11~15');
     expect(row.getByTestId('when-sub').textContent!.trim()).toBe('27.1.21~22');
@@ -1083,9 +1083,11 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
   it('수요예측: the two schedules take the place of the retail rate, which cannot exist yet', () => {
     const row = open(/^수요예측/, { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-28', subscriptionStart: '2027-01-04', subscriptionEnd: '2027-01-05' });
     const head = screen.getByTestId('list-head').textContent!;
-    expect(head).not.toContain('일반경쟁률'); expect(head).toContain('기관경쟁률수요예측일청약일기관 신청가격'); expect(head).toContain('확정공모가');
+    expect(head).not.toContain('일반경쟁률'); expect(head).toContain('기관경쟁률기관 신청가격'); expect(head).toContain('확정공모가');
     expect(row.getByTestId('when-forecast').textContent!.trim()).toBe('26.12.21~28');
-    expect(head).toMatch(/상장예정일단계$/); expect(row.getByTestId('when-listing').textContent!.trim()).toBe('미정');
+    expect(head).toMatch(/확정공모가.*수요예측일청약일상장예정일단계$/); expect(row.getByTestId('when-listing').textContent!.trim()).toBe('미정');
+    const cells = [...listRow('진행사').querySelectorAll('[data-testid]')].map(e => e.getAttribute('data-testid')).filter(t => /^when-|final-price/.test(t!));
+    expect(cells).toEqual(['final-price', 'when-forecast', 'when-sub', 'when-listing']);
     expect(row.getByTestId('when-sub').textContent!.trim()).toBe('27.1.4~5');
     expect(row.queryByTestId('retail')).toBeNull();
   });
@@ -1099,10 +1101,36 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
     const row = open(/^청약/, { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2027-01-05' });
     const head = screen.getByTestId('list-head').textContent!;
     expect(head).toMatch(/청약일상장예정일단계$/); expect(head).toContain('일반경쟁률');
-    expect(row.getByTestId('when-sub').textContent!.trim()).toBe('26.12.22~23');
+    expect(row.getByTestId('when-sub').textContent).toMatch(/^26\.12\.22~23/);
     expect(row.getByTestId('when-listing').textContent).toBe('27.1.5D-13');
   });
   it('the listing day is 미정 until it is set', () => {
     expect(open(/^상장 예정/, { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' }).getByTestId('when-listing').textContent!.trim()).toBe('미정');
+  });
+});
+
+describe('단계별 희망공모가와 환불일', () => {
+  const open = (tab: RegExp, dates: object, offer: object = {}) => {
+    render(<Dashboard records={[rec({ id: 'h', name: '단계사', dates: { preReviewFiled: '2026-07-09', registrationFiled: '2026-10-19', ...dates }, offer: { underwriters: [], priceBandLow: 5000, priceBandHigh: 6000, ...offer } } as never)]} meta={okMeta} today="2026-12-23" />);
+    fireEvent.click(screen.getByRole('tab', { name: tab }));
+    return within(listRow('단계사') as HTMLElement);
+  };
+  it('신고서 제출: the price band shows at every PC width', () => {
+    const band = open(/^신고서 제출/, {}).getByTestId('band');
+    expect(band.textContent).toBe('5,000원~6,000원'); expect(band.className).not.toMatch(/wide/);
+    const head = [...screen.getByTestId('list-head').children].find(e => e.textContent === '희망공모가')!; expect(head.className).not.toMatch(/wide/);
+  });
+  it('수요예측: the band is written under the final price where the band column is hidden', () => {
+    const row = open(/^수요예측/, { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-28' });
+    expect(row.getByTestId('final-price').textContent).toBe('미정희망 5,000~6,000원');   // 빈 줄 없이
+    expect(within(row.getByTestId('final-price')).getByTestId('band-in').textContent).toBe('희망 5,000~6,000원');
+    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/@media \(min-width: 1441px\) \{ \.bandIn \{ display: none !important; \} \}/);
+  });
+  it('청약: the refund day under the subscription days; the payment day, named so, when the filing gives no refund day', () => {
+    const d = { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', payment: '2026-12-28' };
+    expect(open(/^청약/, { ...d, refund: '2026-12-28' }).getByTestId('when-sub').textContent).toBe('26.12.22~23환불 26.12.28');
+    expect(within(listRow('단계사') as HTMLElement).queryByTestId('band-in')).toBeNull(); cleanup();
+    expect(open(/^청약/, d).getByTestId('when-sub').textContent).toBe('26.12.22~23납입 26.12.28'); cleanup();
+    expect(open(/^청약/, { ...d, payment: undefined }).getByTestId('when-sub').textContent).toBe('26.12.22~23환불 미정');
   });
 });

@@ -24,10 +24,13 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   if (tab === 'now') {
     // 청약이 끝난 곳: 상장일과 두 경쟁률. 숫자마다 이름을 붙인다
     if (r.results.retailCompetition != null) return { main: `상장 ${fmtYMD(d.listing)}`, sub: `기관경쟁률 ${fmtComp(r.results.institutionalCompetition)}`, more: `일반경쟁률 ${fmtComp(r.results.retailCompetition)}` };
+    const merged = r.listingType === 'spac_merger' ? r.merger?.merged : undefined;
     const steps: [string, string | undefined, string | undefined][] = [
-      ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]];
-    const next = steps.find(([, a, b]) => a && (b ?? a) >= today);
-    return { main: next ? `${next[0]} ${spanYMD(next[1], next[2])}` : '일정 미정', sub: '다음 일정' };
+      ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['합병', merged, undefined], ['상장', d.listing, undefined]];
+    if (!steps.some(([, a]) => a)) return { main: '일정 미정', sub: '' };
+    // 남은 일정을 차례로: 바로 다음 것은 굵게, 그다음은 아래 줄에. 상장일이 아직 없으면 미정이라고 적는다
+    const [main, sub, more] = steps.filter(([k, a, b]) => k === '상장' || (a && (b ?? a) >= today)).map(([k, a, b]) => `${k} ${spanYMD(a, b) || '미정'}`);
+    return { main, sub: sub ?? (merged ? `합병 ${fmtYMD(merged)}` : ''), ...(more ? { more } : {}) };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
   return { main: fmtSignedPct(ret), sub: '공모가 대비', more: `상장 ${fmtYMD(d.listing)}`, ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
