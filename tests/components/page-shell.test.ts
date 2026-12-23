@@ -430,3 +430,11 @@ describe('기업 상세 폭', () => {
     expect(css).toMatch(/@media \(min-width: 1200px\) \{[^@]*\.grid \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   });
 });
+
+describe('청약 배정 계산기: 잘리거나 쪼개지지 않게', () => {
+  it('keeps the share count on one line, and gives the company picker a full row on narrow PCs', () => {
+    const css = readFileSync('src/components/homeextras.module.css', 'utf8');
+    expect(css).toMatch(/\.result b \{[^}]*white-space: nowrap/);
+    expect(css).toMatch(/@media \(min-width: 641px\) and \(max-width: 1200px\) \{ \.form label:first-child \{ grid-column: 1 \/ -1; \} \}/);
+  });
+});

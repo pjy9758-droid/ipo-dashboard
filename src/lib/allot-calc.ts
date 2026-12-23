@@ -14,3 +14,10 @@ export function estimateAllotment(x: AllotInput): AllotEstimate {
   const equal = x.accounts && x.retailShares > 0 ? Math.min(applied, (x.retailShares * eq) / x.accounts) : null;
   return { applied, equal, proRata, total: Math.min(applied, (equal ?? 0) + (proRata ?? 0)), belowMin: false };
 }
+
+/** 경쟁률과 청약 건수가 서로 맞지 않는 값인지: 한 건당 평균 증거금이 1억원을 넘거나(few, 원), 평균 청약이 최소 10주보다 적으면(many, 주) 알린다 */
+export function oddAccounts(x: AllotInput): { few: number } | { many: number } | null {
+  if (!x.accounts || !(x.competition > 1) || !(x.retailShares > 0)) return null;
+  const each = (x.competition * x.retailShares) / x.accounts, won = each * x.price * (x.depositRate ?? 0.5);
+  return won > 100_000_000 ? { few: won } : each < 10 ? { many: each } : null;
+}

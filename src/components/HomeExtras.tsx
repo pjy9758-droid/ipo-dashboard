@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { marketTemperature } from '@/lib/temperature';
-import { estimateAllotment } from '@/lib/allot-calc';
+import { estimateAllotment, oddAccounts } from '@/lib/allot-calc';
 import { fmtMD, fmtSignedPct, fmtPct } from '@/lib/format';
 
 const comp0 = (x: number) => `${Math.round(x).toLocaleString('ko-KR')}:1`;
@@ -101,7 +101,8 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
   const [own, setOwn] = useState({ price: '', retail: '', rate: '50' });
   const known = co?.results.retailCompetition, comp = compIn ?? String(known ?? 1000);
   const price = co ? priceOf(co)! : Number(own.price), retail = co ? retailOf(co)! : Number(own.retail), rate = co ? co.offer.depositRate?.retail ?? 50 : Number(own.rate);
-  const e = price > 0 ? estimateAllotment({ price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || undefined, deposit: Number(deposit) || 0, depositRate: rate / 100 }) : null;
+  const input = { price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || undefined, deposit: Number(deposit) || 0, depositRate: rate / 100 };
+  const e = price > 0 ? estimateAllotment(input) : null, odd = price > 0 ? oddAccounts(input) : null;
   const num = (label: string, v: string, set: (v: string) => void, unit: string, hint?: string) =>
     <label>{label}<input inputMode="numeric" aria-label={label} placeholder={hint} value={v ? Number(v).toLocaleString('ko-KR') : ''} onChange={ev => set(ev.target.value.replace(/\D/g, '').slice(0, 13))} /><em>{unit}</em></label>;
   const eqText = (x: number) => (x < 1 ? `균등 ${sh(x)}(${Math.round(x * 100)}% 확률로 1주)` : `균등 ${sh(x)}`);
@@ -124,10 +125,15 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
       <p className={s.result} data-testid="allot-result">
         {!e ? '공모가를 넣으면 계산합니다.'
           : e.belowMin ? `최소 청약은 10주입니다. 증거금이 ${Math.ceil(price * rate / 10).toLocaleString('ko-KR')}원 이상이어야 합니다.`
-            : e.full ? <>{e.applied.toLocaleString('ko-KR')}주 청약 → <b>{sh(e.total)}</b> (미달이면 청약한 만큼 모두 배정)</>
+            : e.full ? <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b>{sh(e.total)}</b> (미달이면 청약한 만큼 모두 배정)</>
               : e.equal == null && e.proRata == null ? '경쟁률을 넣으면 계산합니다.'
-                : <>{e.applied.toLocaleString('ko-KR')}주 청약 → <b>약 {sh(e.total)}</b><span className={s.parts}>({[e.equal != null && eqText(e.equal), e.proRata != null && `비례 ${sh(e.proRata)}`].filter(Boolean).join(' + ')})</span></>}
+                : <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b>약 {sh(e.total)}</b><span className={s.parts}>({[e.equal != null && eqText(e.equal), e.proRata != null && `비례 ${sh(e.proRata)}`].filter(Boolean).join(' + ')})</span></>}
       </p>
+      {odd && <p className={s.odd} role="status">
+        두 값이 서로 맞지 않습니다. 경쟁률 {Number(comp).toLocaleString('ko-KR')}:1에 {Number(accounts).toLocaleString('ko-KR')}건이면 {'few' in odd
+          ? `한 건당 평균 ${(Math.round(odd.few / 1e7) / 10).toLocaleString('ko-KR')}억원을 낸 셈입니다. 청약 건수를 확인하십시오.`
+          : `한 건당 평균 ${Math.round(odd.many * 10) / 10}주로, 최소 청약인 10주보다 적습니다. 경쟁률이나 청약 건수를 확인하십시오.`}
+      </p>}
       <p className={s.note}>
         {co && <><Link href={`/company/${co.id}/`}>{co.name}</Link> 공모가 {price.toLocaleString('ko-KR')}원{co.offer.finalPrice ? '' : '(희망 상단)'}, 일반 배정 {retail.toLocaleString('ko-KR')}주, 증거금률 {rate}% 기준. </>}
         일반 물량을 균등과 비례로 절반씩 나눈다고 본 예상치입니다. {compIn == null && known == null && '경쟁률 1,000:1은 예시 값입니다. '}균등은 {co ? '' : '일반 배정 주수와 '}청약 건수를 넣어야 계산됩니다. 증권사가 여러 곳이면 청약할 증권사의 값을 넣어야 정확합니다. 증권사별 청약 한도는 반영하지 않습니다.

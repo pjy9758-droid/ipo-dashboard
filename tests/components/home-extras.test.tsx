@@ -35,7 +35,7 @@ describe('청약 배정 계산기', () => {
     fireEvent.change(within(box).getByLabelText('증거금'), { target: { value: '1000000' } });
     fireEvent.change(within(box).getByLabelText('청약 건수'), { target: { value: '500000' } });
     const out = within(box).getByTestId('allot-result').textContent!;
-    expect(out).toContain('200주');
+    expect(out).toContain('증거금 1,000,000원으로 200주 청약');   // 주수가 증거금에서 나온다는 것이 보이게
     expect(out).toContain('균등 1주');
     expect(out).toContain('비례 0.1주');
     expect(box.textContent).toContain('예상');
@@ -108,5 +108,16 @@ describe('온도계 아이콘', () => {
     const lv = screen.getByTestId('temp-level');
     expect(lv.textContent).not.toMatch(/🔥|🌤|🧊/u);
     expect(lv.querySelector('svg[data-testid="temp-icon"]')).toBeTruthy();
+  });
+});
+
+describe('서로 안 맞는 경쟁률과 청약 건수', () => {
+  it('says so under the result, and stays quiet when they fit', () => {
+    render(<AllotCalc records={[]} today="2026-12-23" />);
+    const set = (l: string, v: string) => fireEvent.change(screen.getByLabelText(l), { target: { value: v } });
+    set('공모가', '6000'); set('일반 배정', '1000000'); set('청약 건수', '10000');
+    expect(screen.getByRole('status').textContent).toBe('두 값이 서로 맞지 않습니다. 경쟁률 1,000:1에 10,000건이면 한 건당 평균 3억원을 낸 셈입니다. 청약 건수를 확인하십시오.');
+    set('청약 건수', '250000'); expect(screen.queryByRole('status')).toBeNull();
+    set('경쟁률', '2'); expect(screen.getByRole('status').textContent).toBe('두 값이 서로 맞지 않습니다. 경쟁률 2:1에 250,000건이면 한 건당 평균 8주로, 최소 청약인 10주보다 적습니다. 경쟁률이나 청약 건수를 확인하십시오.');
   });
 });

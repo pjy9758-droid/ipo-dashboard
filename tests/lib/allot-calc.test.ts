@@ -41,3 +41,14 @@ describe('estimateAllotment (청약 배정 계산기)', () => {
   });
   it('without the retail shares there is no equal part', () => { expect(estimateAllotment({ ...base, retailShares: 0 }).equal).toBeNull(); });
 });
+
+import { oddAccounts } from '@/lib/allot-calc';
+describe('경쟁률과 청약 건수가 서로 맞는지', () => {
+  const x = { price: 6000, retailShares: 1_000_000, competition: 1000, deposit: 1_000_000 };
+  it('too few applications for the competition: gives the average deposit each would have paid', () => { expect(oddAccounts({ ...x, accounts: 10_000 })).toEqual({ few: 300_000_000 }); });
+  it('too many: each would have applied for fewer than the 10-share minimum', () => { expect(oddAccounts({ ...x, competition: 2, accounts: 250_000 })).toEqual({ many: 8 }); });
+  it('a real result passes (리센스메디컬 KB증권), and so does a missing value', () => {
+    expect(oddAccounts({ price: 11000, retailShares: 175_000, competition: 401_581_030 / 175_000, accounts: 251_427, deposit: 1e6 })).toBeNull();
+    expect(oddAccounts(x)).toBeNull(); expect(oddAccounts({ ...x, competition: 0, accounts: 5 })).toBeNull();
+  });
+});

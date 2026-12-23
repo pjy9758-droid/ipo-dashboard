@@ -18,7 +18,9 @@
 .form label > select, .form label > input { flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--g900); padding: 6px 8px; border: 1px solid var(--g200); border-radius: 6px; background: #fff; }
 .form label em { font-style: normal; color: var(--g500); }
 .result { margin: 14px 0 0; font-size: 15px; }
-.result b { font-size: 20px; color: var(--accent); }
+.result b { font-size: 20px; color: var(--accent); white-space: nowrap; margin-right: 6px; }
+/* 좁은 PC: 회사 고르기 칸이 청약 날짜까지 보이게 한 줄을 다 쓴다 */
+@media (min-width: 641px) and (max-width: 1200px) { .form label:first-child { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .score { font-size: 26px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
@@ -45,5 +47,6 @@
   .stack [data-testid='allot'] { order: 1; margin-top: 40px; }
   .page > p { order: 2; }   /* PC 안내 문구는 계산기 아래 */
 }
-.parts { display: inline-block; margin-left: 6px; font-size: 14px; }
-@media (max-width: 640px) { .parts { margin-left: 0; font-size: 13px; } }
+.parts { display: inline-block; font-size: 14px; }
+@media (max-width: 640px) { .parts { font-size: 13px; } }
+.odd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--accent); word-break: keep-all; }
