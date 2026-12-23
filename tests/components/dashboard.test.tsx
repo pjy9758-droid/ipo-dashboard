@@ -316,7 +316,7 @@ describe('Dashboard', () => {
     const week = screen.getByTestId('week');
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
-    expect(today.firstElementChild!.textContent).toBe('15화');   // 날짜 옆 '오늘' 글씨 표 대신 배경색으로만 (줄이 밀리지 않게)
+    expect(today.firstElementChild!.textContent).toBe('15화오늘');   // 휴대폰은 날짜 밑, PC는 요일 옆 (일정 줄이 밀리지 않게)
     // 가운뎃점으로 잇지 않고 칸마다 따로, 한 줄에 (시장, 가격, 경쟁률, 주관사)
     const item = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!;
     const info = (n: string) => [...item(n).querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');

@@ -452,3 +452,6 @@
 .basis { display: block; font-size: 11px; line-height: 1.35; color: var(--g500); letter-spacing: -.03em; }
 .basisPhone { display: none; margin: 8px 0 0; font-size: 12.5px; color: var(--g500); }
 @media (max-width: 640px) { .basisPhone { display: block; } }
+/* 이번 주 일정의 오늘: PC는 요일 옆, 휴대폰은 날짜 밑 */
+.weekTop .todayMark { margin-left: 6px; font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); }
+@media (max-width: 960px) { .weekTop .todayMark { display: block; margin: 2px 0 0; line-height: 1.3; } }
