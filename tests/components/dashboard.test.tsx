@@ -142,7 +142,7 @@ describe('Dashboard', () => {
     expect(head).not.toContain('기관경쟁률');
     const row = listRow('심사사');
     expect(row.querySelector('[data-testid="industry"]')!.textContent).toContain('소프트웨어 개발 및 공급업');
-    expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('880만주상장예정의 25.0%');
+    expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('공모주수 880만주공모금액 미정상장예정의 25.0%');
     expect(row.querySelector('[data-testid="holder"]')).toBeNull();
   });
   it('the results tab is called 심사 결과', () => {
@@ -1024,11 +1024,11 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect([...key.children].map(x => x.textContent)).toEqual(['승인 12.17', '청구 26.5.21', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('m-key').children).toHaveLength(2);
   });
-  it('shows the amount wherever the price is known: a filed band, or the 2,000 won of a SPAC; never a guess', () => {
+  it('always writes three lines: shares, amount and the part of the listing; the amount is 미정 until a price is out, never a guess', () => {
     const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
     const profile = { listingShares: 11_010_000, offerShares: 10_000_000 };
-    expect(plan({ listingType: 'spac', profile })).toEqual(['약 200억', '1,000만주']);
-    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['440~528억', '220만주']);
-    expect(plan({ profile })).toEqual(['1,000만주', '상장예정의 90.8%']);
+    expect(plan({ listingType: 'spac', profile })).toEqual(['공모주수 1,000만주', '공모금액 약 200억', '상장예정의 90.8%']);
+    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['공모주수 220만주', '공모금액 440~528억', '상장예정의 20.0%']);
+    expect(plan({ profile })).toEqual(['공모주수 1,000만주', '공모금액 미정', '상장예정의 90.8%']);
   });
 });

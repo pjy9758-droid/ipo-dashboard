@@ -445,3 +445,13 @@ describe('태블릿 너비의 심사 표', () => {
     expect(Number(m![1])).toBeGreaterThanOrEqual(120);
   });
 });
+
+describe('좁은 PC 화면(폰에서 PC 화면 보기 포함)의 상장 목록', () => {
+  it('keeps the bid bar, the general subscription rate and the return since the offer beside the track; only the financials give way', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.bidCol, \.retCol \{ display: none !important; \} \}/); expect(css).not.toMatch(/max-width: 1240px\) \{ \.bidCol/);
+    const mid = css.match(/@media \(min-width: 961px\) and \(max-width: 1240px\) \{\n([\s\S]*?)\n\}/)![1];
+    expect(mid.match(/\.\w+Col/g)).toEqual(['.finCol']);
+    const x = readFileSync('src/components/Dashboard.tsx', 'utf-8'); expect(x.match(/\$\{s\.col\} \$\{s\.retCol\}`\} data-testid="return"/g)).toHaveLength(2);
+  });
+});
