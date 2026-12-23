@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
-import { holderName } from '@/lib/format';
+import { holderName, breakName } from '@/lib/format';
 import { rec } from '../helpers/record';
 afterEach(cleanup);
 const P = (h?: string, p?: number) => ({ profile: { largestHolder: h, largestHolderPct: p } }) as never;
@@ -20,6 +20,10 @@ describe('심사 단계의 최대주주 칸', () => {
   it('writes the company name without 주식회사 marks', () => {
     expect(['(주)진백글로벌', '한화에너지㈜', '인화인베스트먼트 주식회사', '주식회사에이씨피씨', '위벤처스(유)', '에스케이에스마이데이터 유한회사', 'Superior Essex Inc.'].map(holderName))
       .toEqual(['진백글로벌', '한화에너지', '인화인베스트먼트', '에이씨피씨', '위벤처스', '에스케이에스마이데이터', 'Superior Essex Inc.']);
+  });
+  it('a long company name breaks at a sensible place, not before its last letter', () => {
+    expect(breakName('비엔케이제4호기업인수목적')).toEqual(['비엔케이제4호', '기업인수목적']); expect(breakName('카카오페이증권제1호스팩')).toEqual(['카카오페이증권제1호', '스팩']);
+    expect(breakName('아이벡스메디칼시스템즈')).toEqual(['아이벡스메디칼', '시스템즈']); expect(breakName('덕산일렉테라')).toEqual(['덕산일렉테라']); expect(breakName('Superior Essex Inc.')).toEqual(['Superior Essex Inc.']);
   });
   it('review and result tabs show the largest holder and stake instead of the track', () => {
     open(/예비심사 중/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');

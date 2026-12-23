@@ -190,3 +190,9 @@ export function josa(name: string, pair: '을/를' | '은/는' | '이/가' | '�
 
 /** 최대주주 이름: 주식회사·(주)·유한회사 표시는 뺀다 */
 export const holderName = (n: string) => n.replace(/\(주\)|㈜|\(유\)|주식회사|유한회사/g, '').replace(/\s+/g, ' ').trim();
+
+/** 띄어쓰기 없는 긴 회사 이름을 두 줄로 나눌 자리: 기업인수목적·스팩 앞, 아니면 끝 네 글자 앞 (한 글자만 떨어지지 않게) */
+export function breakName(n: string): string[] {
+  const tail = n.endsWith('기업인수목적') ? 6 : n.endsWith('스팩') ? 2 : n.length > 9 && !/\s/.test(n) ? 4 : 0;
+  return tail ? [n.slice(0, -tail), n.slice(-tail)] : [n];
+}
