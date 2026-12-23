@@ -81,3 +81,11 @@ describe('비슷한 IPO 딜 비교 표', () => {
     expect(t.textContent).toContain('2025년 사업보고서');
   });
 });
+
+describe('비교회사 칸 여백', () => {
+  it('the similar-deal table stands clearly apart from the text above, and the peer names line up with it', async () => {
+    const css = (await import('node:fs')).readFileSync('src/components/company.module.css', 'utf-8');
+    expect(Number(css.match(/\.ai \.simScroll \{ margin-top: (\d+)px/)![1])).toBeGreaterThanOrEqual(32);
+    expect(css).toMatch(/\.ai ul\.peerList \{ margin: \d+px 0 \d+px;/);   // 왼쪽 들여쓰기 없음
+  });
+});

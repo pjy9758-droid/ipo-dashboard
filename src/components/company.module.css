@@ -119,6 +119,8 @@
 .former { margin: 2px 0 6px; font-size: 14px; color: var(--g500, #8b95a1); }
 /* 비슷한 IPO 딜 비교 표 */
 .simScroll { overflow-x: auto; margin-top: 8px; }
+.ai .simScroll { margin-top: 36px; }
+.ai ul.peerList { margin: 6px 0 18px; }   /* 아래 글과 왼쪽을 맞춘다 */
 .simTable { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .simTable caption { caption-side: bottom; text-align: left; padding-top: 8px; }
 .simCap { font-size: 13px; color: var(--g500, #8b95a1); line-height: 1.5; }
