@@ -320,7 +320,7 @@ describe('Dashboard', () => {
     // 가운뎃점으로 잇지 않고 칸마다 따로, 한 줄에 (시장, 가격, 경쟁률, 주관사)
     const item = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!;
     const info = (n: string) => [...item(n).querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
-    expect(info('오늘상장')).toBe('코스닥|12,000원|일반 1,234.5:1|미래');   // 확정 공모가는 '공모가' 글자 없이 (한 줄에 들어가게)   // 상장은 일반경쟁률, 청약은 기관경쟁률
+    expect(info('오늘상장')).toBe('코스닥|12,000원|일반경쟁률 1,234.5:1|미래');   // 확정 공모가는 '공모가' 글자 없이 (한 줄에 들어가게)   // 상장은 일반경쟁률, 청약은 기관경쟁률
     expect(info('내일청약')).toBe('코스피|희망 9,500~11,500원|한투');
     // 종류는 이름 앞 색 꼬리표, 이름은 굵게
     const link = within(week).getByRole('link', { name: /오늘상장/ });
@@ -606,6 +606,11 @@ describe('휴대폰 목록 한 칸', () => {
     const key = listRow('모바일사').querySelector('[data-testid="m-key"]')!;
     expect(key.textContent).toContain('청구 26.10.2');
     expect(key.textContent).toMatch(/\d+일째/);
+  });
+  it('shows the third line when there is one', () => {
+    const r = rec({ id: 'mk', name: '청약끝', dates: { registrationFiled: '2026-11-01', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-31' }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } });
+    render(<Dashboard records={[r]} meta={okMeta} today="2026-12-23" />); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
+    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1']);
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
@@ -1007,7 +1012,7 @@ describe('심사 탭: 해가 다른 날짜', () => {
   it('writes the year, so a filing from last year is not taken for this year', () => {
     render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-04-30' } })]} meta={okMeta} today="2026-12-23" />);
     fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); const row = within(listRow('작년청구') as HTMLElement);
-    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 4.30청구 25.11.13');
+    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13');
   });
 });
 
@@ -1019,9 +1024,14 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
   });
+  it('phones write a company the same way in 심사 결과 and 공모 대기', () => {
+    const r = { reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never;
+    const a = one(r).getByTestId('m-key').outerHTML; fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
+    expect(within(listRow('한곳') as HTMLElement).getByTestId('m-key').outerHTML).toBe(a);
+  });
   it('phones show it too, as a third line of the summary, for approvals only', () => {
     const key = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('m-key');
-    expect([...key.children].map(x => x.textContent)).toEqual(['승인 12.17', '청구 26.5.21', '만료 27.6.17, D-176']); cleanup();
+    expect([...key.children].map(x => x.textContent)).toEqual(['승인 26.12.17', '청구 26.5.21', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('m-key').children).toHaveLength(2);
   });
   it('always writes three lines: shares, amount and the part of the listing; the amount is 미정 until a price is out, never a guess', () => {

@@ -400,7 +400,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} today={today} />}
                 {(() => { const k = mobileKey(r, vt, today); return (
-                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span>{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}</div>); })()}
+                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b><span>{k.sub}</span>{k.more && <span>{k.more}</span>}{rv && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>
@@ -504,7 +504,7 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
   const o = r.offer, price = o.finalPrice != null ? won(o.finalPrice)
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
   const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
-  const comp = x != null ? `${kind === '상장' ? '일반' : '기관'} ${fmtComp(x)}` : '';
+  const comp = x != null ? `${kind === '상장' ? '일반경쟁률' : '기관경쟁률'} ${fmtComp(x)}` : '';
   return [MARKET_LABEL[r.market], trackLabel(r), price, comp, leadBrokers(r)[0]].filter((t): t is string => !!t);
 }
 
