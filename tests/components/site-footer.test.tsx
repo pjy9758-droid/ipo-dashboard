@@ -40,10 +40,10 @@ describe('footer admin link', () => {
 describe('visit count in the footer', () => {
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); resetChatEndpoint(); });
   const server = (body: unknown) => { resetChatEndpoint(); vi.stubGlobal('fetch', vi.fn(async (u: string) => new Response(JSON.stringify(u.endsWith('chat-endpoint.json') ? { url: 'https://w' } : u === 'https://w/visits/count' ? body : { n: 0 })))); };
-  it('shows today and total visits, read live, in words anyone can read', async () => {
+  it('shows today and total visits, read live, as bare numbers in brackets after the 관리 link', async () => {
     server({ today: 12, total: 3456 });
     const { container } = render(<SiteFooter updatedAt="2026-12-18T00:00:00Z" />);
-    await waitFor(() => expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('오늘 방문자 12명, 누적 방문 3,456회'));
+    await waitFor(() => expect(container.querySelector('[data-testid="visits"]')!.textContent).toBe('(12) (3,456)')); expect(container.querySelector('[data-testid="visits"]')!.previousElementSibling!.textContent).toBe('관리');
   });
   it('shows nothing when the server gives no count', async () => {
     server({ error: 'off' });

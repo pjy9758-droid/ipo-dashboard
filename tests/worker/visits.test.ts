@@ -42,16 +42,22 @@ describe('바닥글 숫자', () => {
   });
 });
 
-describe('도비가 확인하느라 연 방문 빼기 (2026-12-23)', () => {
+describe('도비가 확인하느라 연 방문 빼기', () => {
+  it('the day before is fixed too, without taking the already fixed day off again', async () => {
+    const db = new DatabaseSync(':memory:'), now = () => new Date('2026-12-23T04:00:00Z');
+    db.exec(`CREATE TABLE fixes (id TEXT PRIMARY KEY); INSERT INTO fixes VALUES ('own-2026-12-23'); CREATE TABLE visits (date TEXT PRIMARY KEY, views INTEGER, visits INTEGER); INSERT INTO visits VALUES ('2026-12-22', 90, 39), ('2026-12-23', 200, 33);`);
+    const o = new VisitCounter({ storage: { sql: { exec: (q, ...a) => { const rows = db.prepare(q).all(...(a as string[])); return { toArray: () => rows.map(r => ({ ...r })) }; } } } }, undefined, now);
+    expect(await (await o.fetch(new Request('https://x/count'))).json()).toEqual({ today: 33, total: 67 });
+  });
   it('takes them off that day once, however often the counter restarts, and never below zero', async () => {
     const db = new DatabaseSync(':memory:'), now = () => new Date('2026-12-23T04:00:00Z');
     const open = () => new VisitCounter({ storage: { sql: { exec: (q, ...a) => { const rows = db.prepare(q).all(...(a as string[])); return { toArray: () => rows.map(r => ({ ...r })) }; } } } }, undefined, now);
     db.exec(`CREATE TABLE visits (date TEXT PRIMARY KEY, views INTEGER, visits INTEGER); CREATE TABLE hits (date TEXT, kind TEXT, name TEXT, n INTEGER, PRIMARY KEY (date, kind, name));
       INSERT INTO visits VALUES ('2026-12-22', 90, 39), ('2026-12-23', 300, 80); INSERT INTO hits VALUES ('2026-12-22','page','/',50), ('2026-12-23','page','/',100), ('2026-12-23','page','/company/',80), ('2026-12-23','page','/deals/',1), ('2026-12-23','device','desktop',200), ('2026-12-23','device','mobile',100), ('2026-12-23','from','직접 또는 알 수 없음',60)`);
     open(); const o = open();
-    expect(await (await o.fetch(new Request('https://x/count'))).json()).toEqual({ today: 36, total: 75 });
-    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 90, visits: 39 }, { date: '2026-12-23', views: 182, visits: 36 }],
-      pages: [{ date: '2026-12-22', name: '/', views: 50 }, { date: '2026-12-23', name: '/', views: 78 }, { date: '2026-12-23', name: '/company/', views: 4 }],
+    expect(await (await o.fetch(new Request('https://x/count'))).json()).toEqual({ today: 36, total: 70 });
+    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 84, visits: 34 }, { date: '2026-12-23', views: 182, visits: 36 }],
+      pages: [{ date: '2026-12-22', name: '/', views: 47 }, { date: '2026-12-23', name: '/', views: 78 }, { date: '2026-12-23', name: '/company/', views: 4 }],
       devices: [{ date: '2026-12-23', name: 'mobile', views: 100 }, { date: '2026-12-23', name: 'desktop', views: 82 }], from: [{ date: '2026-12-23', name: '직접 또는 알 수 없음', views: 16 }] });
   });
 });

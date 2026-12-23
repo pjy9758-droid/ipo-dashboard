@@ -7,8 +7,7 @@
 @media (max-width: 960px) { .inner { padding: 24px 20px 32px; } }
 .inner .admin { color: var(--g300); font-size: 11px; text-decoration: none; margin-left: 6px; } .inner a.admin:hover { color: var(--g500); }
 .inner li b { font-weight: 700; color: var(--g700); }
-.visits { margin: 14px 0 0; font-size: 14px; color: var(--g600); }
-.visits b { font-weight: 700; color: var(--g900); }
+.inner span.admin { margin-left: 4px; }
 /* 안 읽은 오류 제보가 있으면 관리 링크를 진하게 */
 .inner a.admin[data-new] { color: var(--g900, #191f28); font-weight: 800; font-size: 13px; }
 /* 오류 제보 */
