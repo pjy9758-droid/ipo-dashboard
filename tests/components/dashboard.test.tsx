@@ -1042,3 +1042,67 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect(plan({ profile })).toEqual(['공모주수 1,000만주', '공모금액 미정', '상장예정의 90.8%']);
   });
 });
+
+describe('신고서 제출 탭의 칸', () => {
+  const T = '2026-12-23';
+  const show = (over: object) => {
+    render(<Dashboard records={[rec({ id: 'f', name: '제출사', ...over } as never)]} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('tab', { name: /^신고서 제출/ }));
+    return within(listRow('제출사') as HTMLElement);
+  };
+  const base = { preReviewFiled: '2026-07-09', reviewResult: '2026-10-15', registrationFiled: '2026-10-19' };
+  it('leaves out results that cannot exist yet, and shows industry, plan and the two schedules', () => {
+    const row = show({ dates: { ...base, demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' },
+      offer: { underwriters: [], shares: 4_000_000, priceBandLow: 5000, priceBandHigh: 6000 }, financials: { industry: '기초 화학물질 제조업' } });
+    const head = screen.getByTestId('list-head').textContent!;
+    for (const t of ['기관경쟁률', '일반경쟁률', '기관 신청가격', '확정공모가']) expect(head).not.toContain(t);
+    expect(head).toMatch(/매출·순이익업종공모 예정.*수요예측일청약일단계$/);
+    expect(row.getByTestId('industry').textContent).toContain('기초 화학물질 제조업');
+    expect(row.getByTestId('offer-plan').textContent).toContain('400만주');
+    expect(row.getByTestId('when-forecast').textContent!.trim()).toBe('27.1.11~15');
+    expect(row.getByTestId('when-sub').textContent!.trim()).toBe('27.1.21~22');
+    expect(row.queryByTestId('retail')).toBeNull(); expect(row.queryByTestId('final-price')).toBeNull();
+  });
+  it('writes 미정 when the dates are not set, and the merger day for a SPAC merger', () => {
+    expect(show({ dates: base }).getByTestId('when-sub').textContent!.trim()).toBe('미정');
+    cleanup();
+    const m = show({ listingType: 'spac_merger', dates: base, merger: { merged: '2026-12-22' } });
+    expect(m.getByTestId('offer-plan').textContent).toBe('공모 없음');
+    expect(m.getByTestId('when-forecast').textContent!.trim()).toBe('없음');
+    expect(m.getByTestId('when-sub').textContent).toBe('없음합병 26.12.22');
+  });
+});
+
+describe('수요예측·상장 예정 탭의 날짜 칸', () => {
+  const T = '2026-12-23';
+  const open = (tab: RegExp, dates: object) => {
+    render(<Dashboard records={[rec({ id: 'g', name: '진행사', dates: { preReviewFiled: '2026-07-09', registrationFiled: '2026-10-19', ...dates } } as never)]} meta={okMeta} today={T} />);
+    fireEvent.click(screen.getByRole('tab', { name: tab }));
+    return within(listRow('진행사') as HTMLElement);
+  };
+  it('수요예측: the two schedules take the place of the retail rate, which cannot exist yet', () => {
+    const row = open(/^수요예측/, { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-28', subscriptionStart: '2027-01-04', subscriptionEnd: '2027-01-05' });
+    const head = screen.getByTestId('list-head').textContent!;
+    expect(head).not.toContain('일반경쟁률'); expect(head).toContain('기관경쟁률수요예측일청약일기관 신청가격'); expect(head).toContain('확정공모가');
+    expect(row.getByTestId('when-forecast').textContent!.trim()).toBe('26.12.21~28');
+    expect(head).toMatch(/상장예정일단계$/); expect(row.getByTestId('when-listing').textContent!.trim()).toBe('미정');
+    expect(row.getByTestId('when-sub').textContent!.trim()).toBe('27.1.4~5');
+    expect(row.queryByTestId('retail')).toBeNull();
+  });
+  it('상장 예정: the listing day and the days left, beside the stage', () => {
+    const row = open(/^상장 예정/, { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-24' });
+    const head = screen.getByTestId('list-head').textContent!;
+    expect(head).toMatch(/상장예정일단계$/); expect(head).toContain('일반경쟁률');
+    expect(row.getByTestId('when-listing').textContent).toBe('26.12.24D-1');
+  });
+  it('청약: the subscription days and the listing day', () => {
+    const row = open(/^청약/, { subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2027-01-05' });
+    const head = screen.getByTestId('list-head').textContent!;
+    expect(head).toMatch(/청약일상장예정일단계$/); expect(head).toContain('일반경쟁률');
+    expect(row.getByTestId('when-sub').textContent!.trim()).toBe('26.12.22~23');
+    expect(row.getByTestId('when-listing').textContent).toBe('27.1.5D-13');
+  });
+  it('the listing day is 미정 until it is set', () => {
+    expect(open(/^상장 예정/, { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' }).getByTestId('when-listing').textContent!.trim()).toBe('미정');
+  });
+});

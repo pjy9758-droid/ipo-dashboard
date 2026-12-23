@@ -8,6 +8,9 @@ const md = (d?: string) => (d ? fmtMD(d) : '—');
 /** '12.22~23' (같은 달이면 끝은 날만) */
 const span = (a?: string, b?: string) => (!a ? '—' : !b || b === a ? md(a) : a.slice(0, 7) === b.slice(0, 7) ? `${md(a)}~${Number(b.slice(8))}` : `${md(a)}~${md(b)}`);
 
+/** '27.1.11~15' (연도까지) */
+export const spanYMD = (a?: string, b?: string) => (a ? `${a.slice(2, 4)}.${span(a, b)}` : '');
+
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
 export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   const d = r.dates;
@@ -24,7 +27,7 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     const steps: [string, string | undefined, string | undefined][] = [
       ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]];
     const next = steps.find(([, a, b]) => a && (b ?? a) >= today);
-    return { main: next ? `${next[0]} ${next[1]!.slice(2, 4)}.${span(next[1], next[2])}` : '일정 미정', sub: '다음 일정' };
+    return { main: next ? `${next[0]} ${spanYMD(next[1], next[2])}` : '일정 미정', sub: '다음 일정' };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
   return { main: fmtSignedPct(ret), sub: '공모가 대비', more: `상장 ${fmtYMD(d.listing)}`, ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
