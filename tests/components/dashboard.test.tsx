@@ -1024,10 +1024,12 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
   });
-  it('phones write a company the same way in 심사 결과 and 공모 대기', () => {
+  it('phones lead with the result in 심사 결과 and with the expiry in 공모 대기, in the same three-line frame', () => {
     const r = { reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never;
-    const a = one(r).getByTestId('m-key').outerHTML; fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
-    expect(within(listRow('한곳') as HTMLElement).getByTestId('m-key').outerHTML).toBe(a);
+    const lines = () => [...within(listRow('한곳') as HTMLElement).getByTestId('m-key').children].map(e => e.textContent);
+    one(r); expect(lines()[0]).toBe('승인 26.12.17'); expect(lines()).toHaveLength(3);
+    fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
+    expect(lines()[0]).toBe('만료 27.6.17'); expect(lines()[1]).toMatch(/^D-\d+$/); expect(lines()[2]).toBe('승인 26.12.17'); expect(lines()).toHaveLength(3);
   });
   it('phones show it too, as a third line of the summary, for approvals only', () => {
     const key = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('m-key');

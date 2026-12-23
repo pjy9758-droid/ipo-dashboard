@@ -13,9 +13,11 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-10' }, reviewOutcome: 'withdrawn' }), 'result', T))
       .toEqual({ main: '철회 26.12.10', sub: '청구 26.10.2', tone: 'gray' });
   });
-  it('공모 대기: written the same way as 심사 결과', () => {
-    expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-17' }, reviewOutcome: 'approved' }), 'waiting', T))
-      .toEqual({ main: '승인 26.12.17', sub: '청구 26.10.2', tone: 'green' });
+  it('공모 대기: the expiry of the approval leads, since every company here is already approved', () => {
+    const k = (reviewResult: string) => mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-01-02', reviewResult }, reviewOutcome: 'approved', preReview: { result: '심사 승인' } as never }), 'waiting', T);
+    expect(k('2026-12-17')).toEqual({ main: '만료 27.6.17', sub: 'D-181', more: '승인 26.12.17' });
+    expect(k('2026-06-10')).toEqual({ main: '만료 확인 중', sub: '승인 26.6.10' });
+    expect(k('2026-03-10')).toEqual({ main: '효력 연장', sub: '승인 26.3.10' });
   });
   it('공모 진행: the next step still ahead', () => {
     const r = rec({ id: 'a', dates: { registrationFiled: '2026-12-01', demandForecastStart: '2026-12-15', demandForecastEnd: '2026-12-16', subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2026-12-31' } });
