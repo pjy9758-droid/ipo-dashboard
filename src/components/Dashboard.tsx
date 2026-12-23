@@ -360,7 +360,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes }:
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
   const fl = tab === 'filed' && !pk;   // 신고서 제출: 경쟁률·신청가격·확정가는 아직 있을 수 없어 공모 예정과 두 일정을 보인다
   const pl = rv || fl;
-  const hd = vt === 'review' || vt === 'result';   // 심사 단계: 트랙을 아직 알 수 없어 트랙 칸에 최대주주
+  const hd = rv;   // 신고서를 내기 전 단계(공모 대기까지): 트랙을 아직 알 수 없어 트랙 칸에 최대주주
   const df = tab === 'demand_forecast' && !pk;   // 수요예측: 일반경쟁률은 청약 뒤에, 신청가격은 끝난 뒤에나 나오니 희망공모가와 두 일정을 보인다
   const sb = tab === 'subscription' && !pk;
   const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계

@@ -34,7 +34,8 @@ describe('심사 단계의 최대주주 칸', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
     expect(css).toMatch(/@media \(min-width: 1200px\) \{ \.listhead\.hdList, \.list\.hdList \.row \{ grid-template-columns: 22px minmax\(140px, 1\.3fr\) 128px;/);
   });
-  it('the waiting tab keeps the track column', () => {
-    open(/공모 대기/); expect(screen.getByTestId('list-head').textContent).toContain('트랙'); expect(row('대기사').queryByTestId('holder')).toBeNull(); expect(row('대기사').getByTestId('track')).toBeTruthy();
+  it('the waiting tab shows the largest holder too', () => {
+    open(/공모 대기/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
+    expect(row('대기사').getByTestId('holder').textContent).toBe('이제환30%'); expect(row('대기사').getByTestId('holder-phone').textContent).toBe('최대주주 이제환 30%');
   });
 });
