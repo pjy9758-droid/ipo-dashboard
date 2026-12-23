@@ -63,5 +63,5 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 @media (min-width: 641px) { button[data-on="phone"] { display: none; } }
 @media (max-width: 640px) {
   button[data-on="pc"] { display: none; }
-  [data-fold="10"] > li:nth-child(n + 11), [data-fold="3"] > li:nth-child(n + 4) { display: none; }
+  [data-fold="3"] > li:nth-child(n + 4) { display: none; }
 }

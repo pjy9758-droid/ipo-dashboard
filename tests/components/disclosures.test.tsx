@@ -21,7 +21,7 @@ describe('DisclosureSearch', () => {
     expect(items).toHaveLength(3);
     expect(within(items[0]).getByRole('link', { name: '주주명부폐쇄기간또는기준일설정' }).getAttribute('href')).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261214900462');
     expect(within(items[0]).getByRole('link', { name: '빅웨이브로보틱스' }).getAttribute('href')).toMatch(/^\/company\/a\/?$/);
-    expect(items[0].textContent).toContain('2026.12.14');
+    expect(items[0].textContent).toContain('26.12.14');
     expect(items[0].textContent).toContain('기타공시');
   });
   it('search and kind filters narrow the list', () => {
@@ -77,6 +77,6 @@ describe('공시 검색 범위 안내', () => {
 describe('공시 구분은 앞에', () => {
   it('each row reads date, kind, company, title', () => {
     render(<DisclosureSearch rows={[{ recordId: 'a', company: '갑', rceptNo: '20261201000001', date: '2026-12-01', title: '분기보고서 (2026.09)' }]} asOf="2026-12-23" companies={1} />);
-    expect([...screen.getByTestId('disclosure-row').children].map(x => x.textContent)).toEqual(['2026.12.01', '정기공시', '갑', '분기보고서 (2026.09)']);
+    expect([...screen.getByTestId('disclosure-row').children].map(x => x.textContent)).toEqual(['26.12.1', '정기공시', '갑', '분기보고서 (2026.09)']);
   });
 });

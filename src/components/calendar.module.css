@@ -45,7 +45,7 @@
 .expiry { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
 .note { font-size: 13px; color: var(--g500); margin-top: 20px; }
 @media (max-width: 960px) {
-  .wrap { padding: 40px 12px 80px; }
+  .wrap { padding: 40px 20px 80px; }
   .bar { font-size: 11px; padding: 0 4px; margin: 0 1px; } .bar span { display: none; } .day { padding: 4px; }
 }
 

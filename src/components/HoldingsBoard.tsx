@@ -1,4 +1,5 @@
 'use client';
+import { fmtYMD, shortDates } from '@/lib/format';
 import { useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
@@ -21,7 +22,7 @@ function When({ h, today }: { h: Holding; today: string }) {
   const d = daysBetween(today, h.sellableFrom);
   return (
     <td data-testid="when" className={s.when}>
-      <b>{h.sellableFrom}</b>
+      <b>{fmtYMD(h.sellableFrom)}</b>
       {d > 0 ? <span className={d <= 30 ? s.soon : s.wait}>D-{d}</span> : <span className={s.open}>{h.kind === 'warrant' ? '행사 가능' : '매도 가능'}</span>}
     </td>
   );
@@ -31,7 +32,7 @@ function When({ h, today }: { h: Holding; today: string }) {
 /** 비고: 부분마다, 긴 괄호 설명은 따로 한 줄씩 (짧은 꼬리표는 앞 줄에 붙임) */
 function memoLines(h: { until?: string; note?: string }): string[] {
   const parts = [h.until ? `${h.until}까지 행사` : '', ...(h.note ?? '').split(' · ')].filter(Boolean);
-  return parts.flatMap(p => p.split(/\s(?=\([^)]{7,}\))/));   // (추정)처럼 짧은 괄호는 같은 줄에
+  return parts.map(shortDates).flatMap(p => p.split(/\s(?=\([^)]{7,}\))/));   // (추정)처럼 짧은 괄호는 같은 줄에
 }
 
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
@@ -48,7 +49,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>주관사 보유 물량</FitLine>
-        <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${fmtYMD(asOf)} 기준`}</FitLine>
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
       </header>
       <PcNote>휴대폰에서는 매도 가능일·회사·구분·수익률만 보여 줍니다. 수량·취득가·평가손익은 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -76,11 +77,11 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
                   <td><span className={`${s.kind} ${s[h.kind]}`}>{HOLDING_LABEL[h.kind]}</span></td>
                   <td className={s.num}>{num(h.shares)}</td>
                   <td className={s.num} data-testid="cost">{v.cost ? `${num(v.cost)}원` : '–'}</td>
-                  <td className={s.num} data-testid="price">{v.price ? <>{num(v.price)}원{v.priceDate && <small className={s.asof}>{v.priceDate.slice(5).replace('-', '.')}</small>}</> : '–'}</td>
+                  <td className={s.num} data-testid="price">{v.price ? <>{num(v.price)}원{v.priceDate && <small className={s.asof}>{fmtYMD(v.priceDate)}</small>}</> : '–'}</td>
                   <td className={`${s.num} ${v.ret == null ? '' : v.ret >= 0 ? s.up : s.down}`} data-testid="ret">{v.belowStrike ? <span className={s.muted} title="행사 여부가 정해지지 않은 권리라 손실로 보지 않음">행사가 미달</span> : v.ret == null ? '–' : `${v.ret >= 0 ? '+' : ''}${(v.ret * 100).toFixed(1)}%`}</td>
                   <td className={s.num}>{won(h.amountKrw ?? (v.cost ? v.cost * h.shares : undefined))}</td>
                   <td className={`${s.num} ${v.gain == null ? '' : v.gain >= 0 ? s.up : s.down}`} data-testid="gain">{v.gain == null ? '–' : krwShort(v.gain)}</td>
-                  <td>{h.listing ?? '–'}</td>
+                  <td>{h.listing ? fmtYMD(h.listing) : '–'}</td>
                   <td className={s.memo} data-testid="memo">{memoLines(h).length ? memoLines(h).map((l, i) => <span key={i}>{l}</span>) : '–'}</td>
                   <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
                 </tr>

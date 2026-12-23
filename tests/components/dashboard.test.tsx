@@ -356,7 +356,7 @@ describe('Dashboard', () => {
 
   it('shows last update time in KST', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    expect(screen.getByText(/마지막 갱신 2026-12-15 07:00/)).toBeTruthy();
+    expect(screen.getByText(/마지막 갱신 26.12.15 07:00/)).toBeTruthy();
   });
 
   it('rows link to the company page', () => {
@@ -1003,8 +1003,8 @@ describe('공모가 대비: 가격 기준일과 지연', () => {
     const rs = [rec({ id: 'p1', name: '가격사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-02', listing: '2026-12-01' }, offer: { finalPrice: 1000 }, prices: { firstDayClose: 1100, latest: 1200, latestDate: '2026-12-11' } }),
       rec({ id: 'p2', name: '옛가격', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-01-02', listing: '2026-11-01' }, offer: { finalPrice: 1000 }, prices: { firstDayClose: 1100, latest: 1200, latestDate: '2026-12-10' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    expect(screen.getByTestId('list-head').textContent).toContain('공모가 대비12.11 종가최대 1거래일 지연');
-    expect(screen.getByTestId('price-basis').textContent).toBe('공모가 대비는 12.11 종가 기준, 최대 1거래일 지연');   // 휴대폰에는 표 머리가 없다
+    expect(screen.getByTestId('list-head').textContent).toContain('공모가 대비26.12.11 종가최대 1거래일 지연');
+    expect(screen.getByTestId('price-basis').textContent).toBe('공모가 대비는 26.12.11 종가 기준, 최대 1거래일 지연');   // 휴대폰에는 표 머리가 없다
   });
 });
 

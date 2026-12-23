@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type PickCo } from '@/lib/compete';
 import { MarketTag } from './MarketTag';
-import { DASH } from '@/lib/format';
+import { DASH, fmtYMD } from '@/lib/format';
 import s from './stats.module.css';
 import { HScroll } from './HScroll';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -46,7 +46,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>주관사 업종별 강점</FitLine>
-        <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장, 공동주관 딜은 각 증권사에 1건씩, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11} testId="compete-sub">{`일반 상장, 공동주관 딜은 각 증권사에 1건씩, ${fmtYMD(asOf)} 기준`}</FitLine>
       </header>
       <section className={s.sec}>
       <FilterBar>

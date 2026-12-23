@@ -38,7 +38,7 @@ describe('CompanyDetail', () => {
     render(<CompanyDetail record={full} today="2027-02-11" />);
     expect(screen.getByTestId('price-latest').textContent).toContain('5,750원');
     expect(screen.getByTestId('price-latest').textContent).toContain('-50.0%');
-    expect(screen.getByText(/2027-02-10 기준/)).toBeTruthy();
+    expect(screen.getByText(/27.2.10 기준/)).toBeTruthy();
     expect(screen.getByTestId('price-month1').textContent).toContain('+50.0%');
   });
   it('재무 요약 heading names the (estimated) fiscal year', () => {
@@ -78,7 +78,7 @@ describe('CompanyDetail', () => {
   it('청약 일정 shows dates, group allotment and deposit rates', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     const sc = screen.getByTestId('schedule');
-    expect(sc.textContent).toContain('2026.12.17');
+    expect(sc.textContent).toContain('26.12.17');
     expect(sc.textContent).toContain('1,687,500주 (75%)');
     expect(sc.textContent).toContain('562,500~675,000주 (25~30%)');
     expect(sc.textContent).toContain('기관 0%, 일반 50%');
@@ -173,7 +173,7 @@ describe('2년·3년 후 주가', () => {
     const r = rec({ id: 'a', dates: { listing: '2023-03-10' }, offer: { finalPrice: 10_000 } });
     render(<CompanyDetail record={r} today="2026-12-15"
       long={{ now: { a: 1 }, byId: { a: { year2: { date: '2025-03-10', close: 15_000, shares: 1 }, year3: { missing: true } } } }} />);
-    expect(screen.getByTestId('price-year2').textContent).toBe('15,000원 +50.0% (2025-03-10)');
+    expect(screen.getByTestId('price-year2').textContent).toBe('15,000원 +50.0% (25.3.10)');
     expect(screen.getByTestId('price-year3').textContent).toBe('—');
   });
   it('leaves the rows out before the company is 2 years listed', () => {
@@ -268,7 +268,7 @@ describe('스팩합병 상세', () => {
     render(<CompanyDetail record={r} today="2026-12-23" />);
     const t = screen.getByTestId('merger').textContent!;
     for (const x of ['엔에이치기업인수목적16호', '존속합병', '12,300원', '2,000원', '6.15주', '27,332,536주', '한미회계법인']) expect(t).toContain(x);
-    const steps = screen.getByTestId('timeline').textContent!; for (const x of ['주주총회', '2021.06.10', '합병기일', '2021.07.13', '2021.07.27']) expect(steps).toContain(x);
+    const steps = screen.getByTestId('timeline').textContent!; for (const x of ['주주총회', '21.6.10', '합병기일', '21.7.13', '21.7.27']) expect(steps).toContain(x);
     for (const x of ['수요예측', '청약', '확정공모가', '기관경쟁률', '첫날 수익률', '공모가 산정']) expect(document.querySelector('main')!.textContent).not.toContain(x);
     const k = screen.getByTestId('keyfacts').textContent!; expect(k).toContain('547억'); expect(k).toContain('엔에이치스팩16호');
     expect(k).not.toContain('12,300원');   // 옛 주식 1주 값이라 현재가 옆에 두면 폭락한 것처럼 보인다
@@ -306,16 +306,16 @@ describe('DART 공시 구분', () => {
   it('puts the kind before each title', () => {
     render(<CompanyDetail record={rec({})} today="2026-12-15" disclosures={[{ rceptNo: '20261127000001', date: '2026-11-27', title: '임원ㆍ주요주주특정증권등소유상황보고서' }, { rceptNo: '20261215000001', date: '2026-12-15', title: '주주명부폐쇄기간또는기준일설정', rm: '코' }]} />);
     expect([...screen.getByTestId('disclosures').querySelectorAll('li')].map(li => [...li.children].map(x => x.textContent))).toEqual([
-      ['지분공시', '임원ㆍ주요주주특정증권등소유상황보고서', '11.27'], ['거래소공시', '주주명부폐쇄기간또는기준일설정', '12.15']]);
+      ['지분공시', '임원ㆍ주요주주특정증권등소유상황보고서', '26.11.27'], ['거래소공시', '주주명부폐쇄기간또는기준일설정', '26.12.15']]);
   });
 });
 
 describe('일정의 배정·납입', () => {
   const at = (d: object, today = '2026-12-23') => { render(<CompanyDetail record={rec({ id: 'pay', name: '납입사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-05-19', reviewResult: '2026-08-20', registrationFiled: '2026-08-21', demandForecastStart: '2026-09-23', demandForecastEnd: '2026-10-01', subscriptionStart: '2026-10-07', subscriptionEnd: '2026-10-08', listing: '2026-10-20', ...d } })} today={today} />); return [...screen.getByTestId('timeline').children].map(x => x.textContent); };
   it('sits between 청약 and 상장, naming what happens that day', () => {
-    expect(at({ payment: '2026-10-13', refund: '2026-10-13', allotmentNotice: '2026-10-13' }).slice(-3)).toEqual(['청약2026.10.07 – 10.08', '배정·납입·환불2026.10.13', '상장2026.10.20']); cleanup();
-    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-13' }).at(-2)).toBe('배정·납입2026.10.13'); cleanup();
-    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-12' }).at(-2)).toBe('납입2026.10.13');
+    expect(at({ payment: '2026-10-13', refund: '2026-10-13', allotmentNotice: '2026-10-13' }).slice(-3)).toEqual(['청약26.10.7 – 10.8', '배정·납입·환불26.10.13', '상장26.10.20']); cleanup();
+    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-13' }).at(-2)).toBe('배정·납입26.10.13'); cleanup();
+    expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-12' }).at(-2)).toBe('납입26.10.13');
   });
   it('is left out when the date is not known', () => { const t = at({}); expect(t).toHaveLength(6); expect(t.join('')).not.toContain('납입'); });
 });

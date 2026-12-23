@@ -4,7 +4,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import type { Holding } from '@/lib/holdings';
 import { overhangRows } from '@/lib/overhang';
-import { DASH, MARKET_LABEL, fmtSignedPct } from '@/lib/format';
+import { DASH, MARKET_LABEL, fmtSignedPct, fmtYMD } from '@/lib/format';
 import { leadBrokers } from '@/lib/brokers';
 import s from './overhang.module.css';
 import { FitLine } from './FitLine';
@@ -26,7 +26,7 @@ export function OverhangBoard({ records, holdings, today, asOf }: { records: Ipo
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>앞으로 {days}일 물량 해제 {rows.length}건</FitLine>
-        <p>{companies}개 회사, 기준 {asOf}</p>
+        <p>{companies}개 회사, 기준 {fmtYMD(asOf)}</p>
       </header>
       <div className={s.bar}>
         <div className={s.seg} role="group" aria-label="기간">

@@ -66,7 +66,7 @@ describe('비슷한 IPO 딜 비교 표', () => {
     const t = screen.getByTestId('similar-table');
     // 제목은 표 머리의 빈자리(회사와 공모가 배수 위)에 들어간다
     expect([...t.querySelectorAll('thead tr')].map(r => [...r.children].map(c => c.textContent))).toEqual([
-      ['비슷한 IPO 딜 (AI 추천 2026.12.20) 유사 딜에서 비교', '청약 경쟁률', '공모가 대비 수익률', '현재가 기준'], ['회사', '공모가 배수', '기관', '일반', '첫날', '현재', 'PSR', 'PER', 'EV/EBITDA']]);
+      ['비슷한 IPO 딜 (AI 추천 26.12.20) 유사 딜에서 비교', '청약 경쟁률', '공모가 대비 수익률', '현재가 기준'], ['회사', '공모가 배수', '기관', '일반', '첫날', '현재', 'PSR', 'PER', 'EV/EBITDA']]);
     expect(within(t).getByRole('link', { name: '유사 딜에서 비교' }).getAttribute('href')).toMatch(/^\/deals\/?\?like=t$/);
     const row = within(t).getByTestId('sim-a');
     const cell = (k: string) => within(row).getByTestId(k).textContent;

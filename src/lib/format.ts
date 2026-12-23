@@ -24,8 +24,10 @@ export const fmtSignedPct = (x?: number | null) => (x == null ? DASH : `${x >= 0
 export const fmtWon = (x?: number | null) => (x == null ? DASH : `${n0.format(x)}원`);
 export const fmtMD = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8, 10))}` : DASH);
 
-/** 해가 섞이는 자리의 짧은 날짜: 25.11.13 */
-export const fmtYMD = (d?: string) => (d ? `${d.slice(2, 4)}.${fmtMD(d)}` : DASH);
+/** 사이트의 날짜 표기: 25.11.13 (2000년 전은 헷갈리지 않게 1997.3.2). 날짜가 아닌 글자('수집 전')는 그대로 */
+export const fmtYMD = (d?: string) => (!d ? DASH : /^\d{4}-\d\d-\d\d/.test(d) ? `${d < '2000' ? d.slice(0, 4) : d.slice(2, 4)}.${fmtMD(d)}` : d);
+/** 문장 안의 2026-12-23을 사이트 표기로 */
+export const shortDates = (text: string) => text.replace(/\b\d{4}-\d\d-\d\d(?!\d)/g, d => fmtYMD(d));
 
 /** 큰 금액: 1조 이상 '4.8조원', 아니면 '3,200억원' */
 export function fmtKrwBig(x: number): string {

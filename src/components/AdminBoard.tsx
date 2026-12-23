@@ -1,4 +1,5 @@
 'use client';
+import { fmtYMD } from '@/lib/format';
 import { pageRows } from '@/lib/page-names';
 import { chatEndpoint } from '@/lib/chat-endpoint';
 import { useEffect, useState, type FormEvent } from 'react';
@@ -220,7 +221,7 @@ export function AdminBoard() {
         <h2>빈칸이 많은 회사 <small>최근 2년 일반 상장 중 핵심 칸 2개 이상 빔, {stats.gaps.length}곳</small></h2>
         {stats.gaps.length === 0 ? <p className={s.muted}>없음</p> :
           <table className={s.table}><thead><tr><th>회사</th><th>상장일</th><th>빈 칸</th></tr></thead>
-            <tbody>{stats.gaps.slice(0, 40).map(g => <tr key={g.id}><td><Link href={`/company/${g.id}/`}>{g.name}</Link></td><td>{g.listing}</td><td>{g.missing.join(', ')}</td></tr>)}</tbody></table>}
+            <tbody>{stats.gaps.slice(0, 40).map(g => <tr key={g.id}><td><Link href={`/company/${g.id}/`}>{g.name}</Link></td><td>{fmtYMD(g.listing)}</td><td>{g.missing.join(', ')}</td></tr>)}</tbody></table>}
       </section>
     </main>
   );

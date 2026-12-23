@@ -21,13 +21,13 @@ describe('HoldingsBoard', () => {
     const body = screen.getAllByTestId('holding');
     expect(body.map(r => within(r).getByTestId('company').textContent)).toEqual(['유캐스트', '코스모로보틱스', '유캐스트', '상장전']);
     expect(within(body[0]).getByText('신주인수권')).toBeTruthy();
-    expect(within(body[0]).getByTestId('when').textContent).toBe('2027-02-28D-75');
-    expect(within(body[0]).getByText(/2028-05-30까지 행사/)).toBeTruthy();
+    expect(within(body[0]).getByTestId('when').textContent).toBe('27.2.28D-75');
+    expect(within(body[0]).getByText(/28\.5\.30까지 행사/)).toBeTruthy();
   });
   it('a holding already sellable says so; one not listed yet says 상장 전', () => {
     render(<HoldingsBoard holdings={[h({ sellableFrom: '2026-12-01' }), h({ listing: undefined })]} today="2026-12-15" asOf="2026-12-15" />);
     const body = screen.getAllByTestId('holding');
-    expect(within(body[0]).getByTestId('when').textContent).toBe('2026-12-01매도 가능');
+    expect(within(body[0]).getByTestId('when').textContent).toBe('26.12.1매도 가능');
     expect(within(body[1]).getByTestId('when').textContent).toBe('상장 전');
   });
   it('empty data explains why', () => {

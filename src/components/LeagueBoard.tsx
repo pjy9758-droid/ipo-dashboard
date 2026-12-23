@@ -6,7 +6,7 @@ import { FitLine } from './FitLine';
 import Link from 'next/link';
 import type { IpoRecord, ListingType } from '@/lib/types';
 import { ALL_TYPES } from '@/lib/yearly';
-import { TYPE_LABEL } from '@/lib/format';
+import { TYPE_LABEL, fmtYMD } from '@/lib/format';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
 import s from './league.module.css';
@@ -22,7 +22,7 @@ const KEYS: { key: LeagueKey; label: string }[] = [
 const n0 = new Intl.NumberFormat('ko-KR');
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(2)}조` : `${n0.format(Math.round(x / 1e8))}억`);
 const pct = (x: number) => `${(x * 100).toFixed(x >= 0.1 ? 1 : 2)}%`;
-const dot = (d: string) => d.replaceAll('-', '.');
+const dot = (d: string) => fmtYMD(d);
 
 /** 주관사 리그테이블: 상장 연도별 인수금액 순위 */
 export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
@@ -128,7 +128,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         </div>
       )}
       <p className={s.note}>
-        DART 증권신고서 인수인정보 기준({asOf}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
+        DART 증권신고서 인수인정보 기준({fmtYMD(asOf)}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
         대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? `, 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}
       </p>
     </main>

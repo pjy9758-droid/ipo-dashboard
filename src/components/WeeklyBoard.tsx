@@ -7,7 +7,7 @@ import { weekStartOf, weeklyReport } from '@/lib/weekly';
 import { addDays } from '@/lib/dates';
 import { CAL_KINDS } from '@/lib/calendar';
 import { leadBrokers } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, STAGE_LABEL, bandPosition, fmtComp, fmtSignedPct, returnOf } from '@/lib/format';
+import { DASH, MARKET_LABEL, STAGE_LABEL, bandPosition, fmtComp, fmtSignedPct, returnOf, fmtYMD } from '@/lib/format';
 import s from './weekly.module.css';
 import { FitLine } from './FitLine';
 
@@ -63,7 +63,7 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <button type="button" className={s.print} onClick={() => window.print()}>인쇄</button>
         </div>
         <p className={s.summary} data-testid="wk-summary">{parts.flatMap((x, i) => [...(i ? [' '] : []), <span key={x}>{x}{i < parts.length - 1 ? ',' : ''}</span>])}</p>
-        <FitLine as="p" className={s.asOf} min={10}>{`${asOf.slice(5).replace('-', '.')} 기준, 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
+        <FitLine as="p" className={s.asOf} min={10}>{`${fmtYMD(asOf)} 기준, 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
         {start > thisWeek && <p className={s.planned} data-testid="wk-planned">앞으로의 주: 지금까지 잡힌 일정 기준 예정이며, 결과(경쟁률·수익률)는 아직 없음</p>}
       </header>
 

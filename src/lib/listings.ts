@@ -1,3 +1,4 @@
+import { fmtYMD } from '@/lib/format';
 import { bandMix, type BandMix } from './pricing';
 import { latestFinancials } from './financials';
 import type { IpoRecord, ListingType, Market } from './types';
@@ -59,7 +60,7 @@ const txt = (key: string, label: string, value: (r: IpoRecord) => string | undef
 
 /** 고를 수 있는 항목. 회사명은 항상 보인다 */
 export const COLUMNS: Column[] = [
-  txt('listing', '상장일', r => r.dates.listing?.replaceAll('-', '.')),
+  { ...txt('listing', '상장일', r => r.dates.listing), format: r => fmtYMD(r.dates.listing) },   // 정렬은 원래 날짜로
   txt('market', '시장', r => MARKET_LABEL[r.market]),
   txt('track', '트랙', r => trackLabel(r) ?? DASH),
   txt('type', '유형', r => TYPE_LABEL[r.listingType]),

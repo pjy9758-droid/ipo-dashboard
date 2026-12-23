@@ -10,7 +10,7 @@ import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/l
 import { addMonths, toKstDate } from '@/lib/dates';
 import { longReturn, type LongPrices } from '@/lib/yearly';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName, fmtYMD, fmtMD } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import { classifyDisclosure } from '@/lib/disclosures';
 import s from './company.module.css';
@@ -71,8 +71,8 @@ function MergerBox({ r }: { r: IpoRecord }) {
   );
 }
 
-const dot = (d?: string) => (d ? d.replace(/-/g, '.') : DASH);
-const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${dot(b).slice(5)}` : dot(a)) : DASH);
+const dot = fmtYMD;
+const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
 export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [] }: { history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
@@ -133,7 +133,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <div><dt>합병 상대</dt><dd className={s.spacName}>{m.spac.replace('기업인수목적', '스팩')}</dd></div>
           <div><dt>합병 때 기업가치</dt><dd title="합병가액 × 회사 발행주식수">{m.value ? fmtKrwBig(m.value) : DASH}</dd></div>
           {m.close && m.shares && <div><dt>지금 시가총액</dt><dd>{fmtKrwBig(m.close * m.shares)}</dd></div>}
-          {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate).slice(5)} 종가</small>}</dd></div>}
+          {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate)} 종가</small>}</dd></div>}
         </dl> : <>
         <dl className={s.keyfacts} data-testid="keyfacts">
           <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : DASH}</dd></div>
@@ -196,9 +196,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
                 const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
                 return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
-                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({p.date})</small></> : DASH}</dd></Fragment>;
+                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)})</small></> : DASH}</dd></Fragment>;
               })}
-              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${r.prices.latestDate} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
+              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
               {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
                 <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
             </dl>
@@ -248,7 +248,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
                 <li key={d.rceptNo}>
                   <span>{classifyDisclosure(d)}</span>
                   <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`} target="_blank" rel="noopener noreferrer">{d.title}</a>
-                  <span>{d.date.slice(5).replace('-', '.')}</span>
+                  <span>{fmtYMD(d.date)}</span>
                 </li>
               ))}
             </ul>
@@ -261,7 +261,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               {news.map(n => (
                 <li key={n.url}>
                   <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
-                  <MetaLine parts={[n.source, toKstDate(n.published).slice(5).replace('-', '.')]} />
+                  <MetaLine parts={[n.source, fmtYMD(toKstDate(n.published))]} />
                 </li>
               ))}
             </ul>
@@ -280,7 +280,7 @@ function SimilarTable({ id, p, byId, nowFin }: { id: string; p: AiPeers; byId: M
   return (
     <div className={s.simScroll}>
       <table className={s.simTable} data-testid="similar-table">
-        <caption className={s.simCap}>현재가는 {dates.length ? `${dates.at(-1)!.slice(5).replace('-', '.')} 종가` : '최근 종가'}, 실적은 {years.length ? `${years.join('·')}년 사업보고서` : '최근 사업보고서'}(연결, 없으면 별도) 기준. PER은 지배주주 순이익, EV/EBITDA는 (시가총액+순차입금)÷(영업이익+감가상각비)로 이 사이트가 계산한 값</caption>
+        <caption className={s.simCap}>현재가는 {dates.length ? `${fmtYMD(dates.at(-1)!)} 종가` : '최근 종가'}, 실적은 {years.length ? `${years.join('·')}년 사업보고서` : '최근 사업보고서'}(연결, 없으면 별도) 기준. PER은 지배주주 순이익, EV/EBITDA는 (시가총액+순차입금)÷(영업이익+감가상각비)로 이 사이트가 계산한 값</caption>
         <thead>
           <tr><th colSpan={2} className={s.simTitle}><b>비슷한 IPO 딜 ({p.similar.some(x => x.filing) ? '신고서 비교회사 먼저, ' : ''}{p.similar.some(x => !x.filing) ? `AI 추천 ${dot(p.at)}` : '상장 기록이 있는 곳'})</b> <Link className={s.unit} href={`/deals/?like=${id}`}>유사 딜에서 비교</Link></th><th colSpan={2} className={s.simGrp}>청약 경쟁률</th><th colSpan={2} className={s.simGrp}>공모가 대비 수익률</th><th colSpan={3} className={s.simGrp}>현재가 기준</th></tr>
           <tr><th>회사</th><th>공모가 배수</th><th>기관</th><th>일반</th><th>첫날</th><th>현재</th><th>PSR</th><th>PER</th><th>EV/EBITDA</th></tr>

@@ -6,7 +6,7 @@ import { similarDeals, nameAnchor, relatedDeals, dealSummary, modelStats, broker
 import { THEME_GROUPS } from '@/lib/themes';
 import type { AiPeers } from '@/lib/ai-peers';
 import { leadBrokers, DEFAULT_FOCUS } from '@/lib/brokers';
-import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName, bizLine } from '@/lib/format';
+import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, bandPosition, returnOf, valuationText, gwaWa, reasonWithoutName, bizLine, fmtYMD } from '@/lib/format';
 import { GRADE_GROUPS, gradeGroup, gradeStats, gradeText, type TechGrades } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
@@ -77,7 +77,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>유사 딜 찾기</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${fmtYMD(asOf)} 수집`}</FitLine>
       </header>
       <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -205,7 +205,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
                   <td className={s.name}><Link href={`/company/${r.id}/`} {...(r.name.length > 8 ? { 'data-long': '' } : {})}><span data-testid="deal-name">{r.name}</span></Link>
                     <span className={d.meta} data-testid="deal-meta"><MarketTag market={r.market} />{leadBrokers(r).length > 0 && <span className={d.uw} data-testid="deal-uw">{leadBrokers(r).join('·')}</span>}</span>
                     {tr && <small className={d.tr}>{tr}</small>}{grades[r.id] && <small className={d.tr} data-testid="deal-grade">기술평가 {gradeText(grades[r.id])}</small>}</td>
-                  <td>{r.dates.listing}</td>
+                  <td>{fmtYMD(r.dates.listing)}</td>
                   <td className={d.biz} data-testid="deal-biz">
                     {themes[r.id]?.t.length ? <span className={d.tags}>{themes[r.id].t.slice(0, 3).map(t => <em key={t}>{t}</em>)}</span> : null}
                     {themes[r.id]?.b && <small className={d.basis} data-testid="theme-basis">테마 근거: {themes[r.id].b}</small>}

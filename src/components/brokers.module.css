@@ -122,3 +122,5 @@ tr.home .rate.now b { color: var(--accent); }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
 @media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13.5px; } }
 .yearPart { display: inline-block; white-space: pre; }
+/* 폰 표에는 막대가 없으니 색깔 설명도 뺀다 */
+@media (max-width: 640px) { .legendRow { display: none; } }

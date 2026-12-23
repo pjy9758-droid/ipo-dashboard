@@ -145,7 +145,7 @@ describe('경쟁력 subtitle', () => {
     const p = screen.getByTestId('compete-sub');
     expect(p.tagName).toBe('P');
     expect(p.getAttribute('data-fit')).toBe('line');
-    expect(p.textContent).toBe('일반 상장, 공동주관 딜은 각 증권사에 1건씩, 12.19 기준');
+    expect(p.textContent).toBe('일반 상장, 공동주관 딜은 각 증권사에 1건씩, 26.12.19 기준');
   });
 });
 

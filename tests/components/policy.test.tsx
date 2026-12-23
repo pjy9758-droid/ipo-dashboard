@@ -62,7 +62,7 @@ describe('보도자료 attached to each issue', () => {
     expect(att.getAttribute('href')).toMatch(/fileNo=2$/);
     expect(att.textContent).toContain('금융위 보도자료');
     expect(att.textContent).toContain('PDF');
-    expect(att.getAttribute('title')).toContain('2026.11.03');
+    expect(att.getAttribute('title')).toContain('26.11.3');
     expect(within(screen.getByTestId('issue-x')).getAllByTestId('press-file')).toHaveLength(1);
     expect(within(screen.getByTestId('issue-y')).queryByTestId('press-file')).toBeNull();
   });

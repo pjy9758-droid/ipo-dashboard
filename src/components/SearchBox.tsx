@@ -1,4 +1,5 @@
 'use client';
+import { fmtYMD } from '@/lib/format';
 import { MetaLine } from './MetaLine';
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -67,7 +68,7 @@ export function SearchBox() {
                 onMouseEnter={() => setActive(i)}>
                 <Link href={href(x.id)} onClick={() => { setOpen(false); setWide(false); }}>
                   <b>{x.n}</b>
-                  <MetaLine parts={[x.m, x.s, x.d && x.d.replaceAll('-', '.'), x.b.join(', ')]} />
+                  <MetaLine parts={[x.m, x.s, x.d && fmtYMD(x.d), x.b.join(', ')]} />
                 </Link>
               </li>
             )) : <li className={s.empty}>찾는 회사가 없습니다</li>}

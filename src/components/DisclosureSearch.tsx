@@ -1,4 +1,5 @@
 'use client';
+import { fmtYMD } from '@/lib/format';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { DISCLOSURE_KINDS, classifyDisclosure, decodeHistory, searchDisclosures, type DisclosureKind, type DisclosureRow, type HistoryFile } from '@/lib/disclosures';
@@ -79,7 +80,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
         <ul className={s.list}>
           {list.slice(0, limit).map(d => (
             <li key={d.rceptNo} data-testid="disclosure-row">
-              <time dateTime={d.date}>{d.date.replaceAll('-', '.')}</time>
+              <time dateTime={d.date}>{fmtYMD(d.date)}</time>
               <span className={s.kind}>{classifyDisclosure(d)}</span>
               <Link href={`/company/${d.recordId}/`} className={s.co}>{d.company}</Link>
               <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${d.rceptNo}`} target="_blank" rel="noopener noreferrer" className={s.title}>{d.title}</a>

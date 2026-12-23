@@ -6,7 +6,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
 import { ALL_TYPES, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
-import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL } from '@/lib/format';
+import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD } from '@/lib/format';
 
 const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
@@ -48,7 +48,7 @@ export function StatsBoard({ records: all, allRecords, today, asOf, index, indus
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>통계</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${fmtYMD(asOf)} 기준`}</FitLine>
         <div className={s.typePick} role="group" aria-label="통계에 넣을 상장 유형" data-testid="stats-types">
           <span className={s.typeLab}>상장 유형</span>
           {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
@@ -143,7 +143,7 @@ export function StatsBoard({ records: all, allRecords, today, asOf, index, indus
           </tbody>
         </table>
         </div>
-        <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${index.latest})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
+        <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${fmtYMD(index.latest)})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
       </section>
 
       <PerformanceSection records={records} today={today} long={long} />

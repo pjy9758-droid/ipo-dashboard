@@ -4,11 +4,11 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { reviewQueue } from '@/lib/queue';
-import { MARKET_LABEL } from '@/lib/format';
+import { MARKET_LABEL, fmtYMD } from '@/lib/format';
 import s from './queue.module.css';
 import { FitLine } from './FitLine';
 
-const ymd = (d: string) => d.replaceAll('-', '.');
+const ymd = (d: string) => fmtYMD(d);
 
 /** 예비심사 대기 순서판 */
 export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
@@ -20,7 +20,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>예비심사 대기 {rows.length}곳</FitLine>
-        <FitLine as="p" min={11}>{`오래 기다린 순, 중간값보다 긴 곳 ${late}곳, ${asOf.slice(5).replace('-', '.')} 기준`}</FitLine>
+        <FitLine as="p" min={11}>{`오래 기다린 순, 중간값보다 긴 곳 ${late}곳, ${fmtYMD(asOf)} 기준`}</FitLine>
         <p className={s.bench} data-testid="q-bench">최근 1년 승인까지 걸린 날 중간값: {q.benchmarks.map(b => `${b.key} ${b.median}일(${b.n}건)`).join(', ') || '기준 없음'}</p>
       </header>
       <label className={s.check}><input type="checkbox" checked={spac} onChange={e => setSpac(e.target.checked)} />스팩 포함</label>

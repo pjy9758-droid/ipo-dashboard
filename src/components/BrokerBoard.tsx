@@ -2,7 +2,7 @@
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { ALL_TYPES } from '@/lib/yearly';
-import { TYPE_LABEL } from '@/lib/format';
+import { TYPE_LABEL, fmtYMD } from '@/lib/format';
 import type { ListingType } from '@/lib/types';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import Link from 'next/link';
@@ -184,7 +184,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                           {picked.map(c => (
                             <li key={c.id}>
                               <Link href={`/company/${c.id}/`}>{c.name}</Link>
-                              <MetaLine parts={[c.market, `${c.filed.slice(5).replace('-', '.')} 청구`, c.track, <em key="b" className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em>]} />
+                              <MetaLine parts={[c.market, `${fmtYMD(c.filed)} 청구`, c.track, <em key="b" className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em>]} />
                             </li>
                           ))}
                         </ul>
@@ -203,7 +203,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         )}
       </div>
       <p className={s.note}>
-        KIND 상장예비심사기업 기준({asOf}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·
+        KIND 상장예비심사기업 기준({fmtYMD(asOf)}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·
         공동주관은 각 증권사에 하나씩, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
       </p>
     </main>

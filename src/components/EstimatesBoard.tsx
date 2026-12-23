@@ -67,7 +67,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>추정 실적 검증</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`증권신고서 추정 손익계산서(AI가 읽음)와 상장 뒤 사업보고서 실적(DART), 단위 억원, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`증권신고서 추정 손익계산서(AI가 읽음)와 상장 뒤 사업보고서 실적(DART), 단위 억원, ${fmtYMD(asOf)} 수집`}</FitLine>
       </header>
       <p className={k.count} data-testid="scope-note">대상은 기술특례 상장사가 대부분: 일반 상장은 지난 실적으로 공모가를 정해 신고서에 추정 실적이 없음</p>
 
@@ -121,7 +121,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
               return (<Fragment key={x.id}>
               <tr data-testid={`es-${x.id}`}>
                 <td><Link href={`/company/${x.id}/`}><b>{x.name}</b></Link><small className={k.phMeta} data-testid="es-meta"><span>{fmtYMD(x.listing)}</span><span>{x.brokers.join(', ')}</span><span>{trackText(x.id) || '트랙 미확인'}</span></small>{x.others.length > 0 && <button type="button" className={k.yrBtn} aria-expanded={open.has(x.id)} onClick={() => toggle(x.id)}>다른 연도 {x.others.length}개</button>}</td>
-                <td className={k.phHide}>{x.listing}</td>
+                <td className={k.phHide}>{fmtYMD(x.listing)}</td>
                 <td className={k.phHide}>{x.brokers.join(', ')}</td>
                 <td data-testid="est-track" className={recOf.get(x.id) && trackLabel(recOf.get(x.id)!) ? k.phHide : `${s.unk} ${k.phHide}`}>{(recOf.get(x.id) && trackLabel(recOf.get(x.id)!)) ?? '미확인'}</td>
                 {cells(seq[0], true)}

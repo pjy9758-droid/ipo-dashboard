@@ -40,3 +40,4 @@
 .yearOn { color: #fff; background: var(--g900); }
 
 .box { border: 0; border-top: 2px solid var(--g900); border-radius: 0; padding: 20px 0 0; }
+@media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } }

@@ -1,10 +1,11 @@
 'use client';
+import { fmtYMD } from '@/lib/format';
 import type { PolicyIssue } from '@/lib/policy-issues';
 import type { NewsItem, PressRelease } from '@/lib/types';
 import s from './policy.module.css';
 import { FitLine } from './FitLine';
 
-const fmtDate = (d: string) => d.slice(0, 10).replaceAll('-', '.');
+const fmtDate = (d: string) => fmtYMD(d);
 const FSC_PAGE = (no: string) => `https://www.fsc.go.kr/no010101/${no}`;
 /** 쟁점에 붙일 보도자료 첨부 하나: 연결된 글 중 수집된 첫 글의 PDF (없으면 첫 파일, 수집 전이면 글 페이지) */
 function pressFile(ids: string[] | undefined, press: PressRelease[]) {
@@ -67,7 +68,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
           <p className={s.note}>제목에 금융위·금감원·거래소와 IPO 관련 단어가 함께 있는 기사만 모음 (코인·ETF·채권 상장 기사 제외)</p>
         </aside>
       </div>
-      <p className={s.foot}>2026-12-15 기준으로 정리. 쟁점 요약은 금융위 보도자료, 언론 보도, 법률사무소 자료를 근거로 함</p>
+      <p className={s.foot}>26.12.15 기준으로 정리. 쟁점 요약은 금융위 보도자료, 언론 보도, 법률사무소 자료를 근거로 함</p>
     </main>
   );
 }

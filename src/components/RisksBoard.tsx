@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { MarketTag } from './MarketTag';
-import { josa, trackLabel } from '@/lib/format';
+import { josa, trackLabel, fmtYMD } from '@/lib/format';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
@@ -64,7 +64,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>투자위험 비교</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>{`최초 증권신고서의 사업위험·회사위험 제목을 유형으로 묶음, 기타위험(공통 문구)은 뺌, ${asOf.slice(5).replace('-', '.')} 수집`}</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>{`최초 증권신고서의 사업위험·회사위험 제목을 유형으로 묶음, 기타위험(공통 문구)은 뺌, ${fmtYMD(asOf)} 수집`}</FitLine>
       </header>
 
       <FilterBar>
@@ -204,7 +204,7 @@ function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
     <article className={k.card} data-testid="risk-card">
       <header>
         <Link href={`/company/${r.id}/`}><b>{r.name}</b></Link>
-        <span>{r.dates.listing ? `${r.dates.listing.replace(/-/g, '.')} 상장` : '상장 전'}</span>
+        <span>{r.dates.listing ? `${fmtYMD(r.dates.listing)} 상장` : '상장 전'}</span>
         <MarketTag market={r.market} />
         {trackLabel(r) && <span>{trackLabel(r)}</span>}
         {r.financials?.industry && <span>{r.financials.industry}</span>}

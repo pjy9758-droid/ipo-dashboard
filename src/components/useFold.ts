@@ -10,7 +10,7 @@ export function useFold(first: number, phoneFirst: number, step: number) {
   const shown = n ?? first;
   const phone = () => typeof window.matchMedia === 'function' && window.matchMedia('(max-width: 640px)').matches;
   return {
-    shown, reset: () => setN(null),
+    shown,
     fold: n === null ? phoneFirst : undefined,
     more: () => setN(n === null && phone() ? first : shown + step),
     /** 남은 수: PC에 보일 값과 폰에 보일 값 */

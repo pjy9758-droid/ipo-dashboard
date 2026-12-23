@@ -16,14 +16,14 @@ const rows = () => screen.getAllByTestId('company-row').length;
 describe('폰 홈: 목록은 10곳, 뉴스는 3건부터', () => {
   it('phones start with 10 companies and open 20, then 50 more', () => {
     phone(true); render(<Dashboard records={rs} meta={meta} today="2026-12-24" />);
-    const list = screen.getByTestId('company-list'); expect(list.getAttribute('data-fold')).toBe('10');
+    expect(rows()).toBe(10);
     fireEvent.click(screen.getByRole('button', { name: /더 보기.*65곳 남음/ }));
-    expect(list.getAttribute('data-fold')).toBeNull(); expect(rows()).toBe(20);
+    expect(rows()).toBe(20);
     fireEvent.click(screen.getByRole('button', { name: /더 보기.*55곳 남음/ })); expect(rows()).toBe(70);
   });
-  it('PC keeps 20 and adds 50 at once', () => {
+  it('PC starts with 10 as well', () => {
     phone(false); render(<Dashboard records={rs} meta={meta} today="2026-12-24" />);
-    expect(rows()).toBe(20); fireEvent.click(screen.getByRole('button', { name: /더 보기.*55곳 남음/ })); expect(rows()).toBe(70);
+    expect(rows()).toBe(10); fireEvent.click(screen.getByRole('button', { name: /더 보기.*65곳 남음/ })); expect(rows()).toBe(20);
   });
   it('news shows on phones, three at first', () => {
     phone(true); render(<Dashboard records={rs} meta={meta} today="2026-12-24" news={news} />);
@@ -35,7 +35,7 @@ describe('폰 홈: 목록은 10곳, 뉴스는 3건부터', () => {
   });
   it('the fold hides rows on phones only', () => {
     const css = readFileSync('src/app/globals.css', 'utf-8');
-    expect(css).toMatch(/@media \(max-width: 640px\) \{[^@]*\[data-fold="10"\] > li:nth-child\(n \+ 11\)[^@]*\[data-fold="3"\] > li:nth-child\(n \+ 4\)/);
+    expect(css).toMatch(/@media \(max-width: 640px\) \{[^@]*\[data-fold="3"\] > li:nth-child\(n \+ 4\)/);
   });
 });
 
@@ -54,5 +54,12 @@ describe('폰 유사 딜 찾기: 조건 접기', () => {
     const css = readFileSync('src/components/deals.module.css', 'utf-8');
     expect(css).toMatch(/\.qbox \{ width: 280px; background: var\(--accent-weak\)/);
     expect(css).toMatch(/@media \(max-width: 640px\) \{\s*\.qbox\.qbox \{ background: var\(--g100\)/);
+  });
+});
+
+describe('폰: 분기 성적의 색깔 설명', () => {
+  it('comes before the quarter boxes on phones', () => {
+    const css = readFileSync('src/components/homepricing.module.css', 'utf-8');
+    expect(css).toMatch(/@media \(max-width: 960px\) \{\s*\.wrap \{ margin-top: 36px; display: flex; flex-direction: column; \}\s*\.grid \{ order: 1;/);
   });
 });
