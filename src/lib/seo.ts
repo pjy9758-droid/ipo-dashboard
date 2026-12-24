@@ -34,17 +34,20 @@ export const PAGES = [
   page('/ask/', 'AI에게 IPO 묻기', '국내 IPO에 대해 물으면 증권신고서와 공시에서 모은 자료를 근거로 답합니다. 경쟁률, 밸류에이션, 주관사 비교를 질문해 보십시오.'),
 ];
 
-const meta = (path: string, title: string, description: string) => ({
+/** 메인을 공유할 때만 보이는 한 줄. 카톡은 35자쯤에서 자른다. 검색 결과에는 쓰지 않는다 */
+const HOME_SHARE = '증권사 실무자가 만든 국내 IPO 정보, 청약 일정과 경쟁률';
+
+const meta = (path: string, title: string, description: string, share = description) => ({
   title, description, alternates: { canonical: path },
   // 공유 카드도 그 페이지의 제목으로. 주소(og:url)는 비워 두어 공유한 주소 그대로 열린다
-  openGraph: { type: 'website' as const, siteName: 'ipoipoipo', locale: 'ko_KR', title, description, images: [{ url: `${BASE}/og.png?v=3`, width: 1200, height: 630, alt: 'ipoipoipo 국내 IPO 대시보드' }] },
-  twitter: { card: 'summary_large_image' as const, title, description, images: [`${BASE}/og.png?v=3`] },
+  openGraph: { type: 'website' as const, siteName: 'ipoipoipo', locale: 'ko_KR', title, description: share, images: [{ url: `${BASE}/og.png?v=3`, width: 1200, height: 630, alt: 'ipoipoipo 국내 IPO 대시보드' }] },
+  twitter: { card: 'summary_large_image' as const, title, description: share, images: [`${BASE}/og.png?v=3`] },
 });
 
 export function pageMeta(path: string) {
   const p = PAGES.find(x => x.path === path);
   if (!p) throw new Error(`제목이 없는 페이지: ${path}`);
-  return meta(p.path, p.title, p.description);
+  return meta(p.path, p.title, p.description, path === '/' ? HOME_SHARE : undefined);
 }
 
 const day = (d: string) => `${d.slice(0, 4)}.${d.slice(5, 7)}.${d.slice(8, 10)}`;
