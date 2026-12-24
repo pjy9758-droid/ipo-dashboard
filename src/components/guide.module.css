@@ -26,8 +26,6 @@
 .two p { margin-top: 8px; }
 .points { margin: 0; padding: 14px 0 0 18px; }
 .points li { padding: 6px 0; }
-.wrap .src { margin-top: 8px; font-size: 13px; color: var(--g500); }
-.src a { margin-left: 8px; color: var(--g600); text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 960px) {
   .wrap { padding: 32px 20px 80px; }
   .wrap section { margin-top: 40px; }

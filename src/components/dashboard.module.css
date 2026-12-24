@@ -505,3 +505,11 @@
 @media (min-width: 1441px) { .list.ffList .finCol b { letter-spacing: -.04em; } .list.ffList .col .fy { font-size: 10.5px; margin-right: 0; } }   /* 조 단위 매출도 잘리지 않게 */
 @media (min-width: 961px) and (max-width: 1100px) { .weekTop .evInfo { gap: 2px 4px; letter-spacing: -.03em; } }
 @media (min-width: 961px) and (max-width: 1100px) { .list.ffList .bidCol small { font-size: 10px; letter-spacing: -.07em; } }
+
+/* 작은 휴대폰: 다섯 탭 이름이 서로 붙지 않게 */
+@media (max-width: 360px) { .tabs { gap: 6px; } .tabs button { font-size: 11.5px; } .tabs button small { font-size: 10px; } }
+@media (max-width: 340px) {
+  .tabs { gap: 4px; } .tabs button { font-size: 11px; letter-spacing: -.06em; }
+  .mKey b { font-size: 13.5px; letter-spacing: -.03em; } .mKey span { font-size: 11.5px; }
+  .nm > span { white-space: normal; overflow: visible; }
+}

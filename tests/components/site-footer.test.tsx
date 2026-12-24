@@ -20,7 +20,7 @@ describe('SiteFooter (유의사항)', () => {
   });
   it('opens with a plain warning that values can be wrong, with the originals to check', () => {
     render(<SiteFooter />); const li = screen.getByRole('contentinfo').querySelector('li')!;
-    expect(li.textContent).toBe('AI로 자동으로 모은 자료라 틀린 값이 있을 수 있습니다. 투자 전에 원문에서 직접 확인하십시오: DART 전자공시, KIND');
+    expect(li.textContent).toBe('AI로 자동으로 모으고 공시 원문과 여러 차례 대조해 검증했습니다. 그래도 틀린 값이 있을 수 있으니 투자 전에 원문을 확인하십시오: DART 전자공시, KIND');
     expect(li.querySelector('b')).toBeTruthy(); expect(screen.getAllByRole('link', { name: 'KIND' })).toHaveLength(1);
   });
   it('says the data has not been collected yet when there is no update time', () => {

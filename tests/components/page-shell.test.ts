@@ -474,6 +474,8 @@ describe('작은 휴대폰(320~390)에서 화면이 옆으로 밀리지 않게',
   it('titles are free to wrap on phones until the script has fitted them', () => {
     expect(css('components/FitLine.tsx')).not.toMatch(/style=\{\{ whiteSpace/); expect(css('app/globals.css')).toMatch(/@media \(min-width: 641px\) \{ \[data-fit='line'\] \{ white-space: nowrap; \} \}/);
   });
+  it('the five stage tabs on the home page do not run into each other', () => { expect(css('components/dashboard.module.css')).toMatch(/@media \(max-width: 360px\) \{ \.tabs \{ gap: 6px; \} \.tabs button \{ font-size: 11\.5px/); });
+  it('at 320 the track is written in full instead of cut with dots', () => { expect(css('components/dashboard.module.css')).toMatch(/@media \(max-width: 340px\) \{[^@]*\.nm > span \{ white-space: normal;/); });
   it('the menu and the listings table fit a 320 screen, and a price date drops to the next line', () => {
     expect(css('components/sitenav.module.css')).toMatch(/@media \(max-width: 340px\) \{ \.links \{ gap: 6px; \}/);
     expect(css('components/listings.module.css')).toMatch(/@media \(max-width: 360px\) \{ \.table\.table td, \.table\.table th/);

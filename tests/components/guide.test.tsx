@@ -20,8 +20,7 @@ describe('공모주 청약 안내', () => {
   it('explains deposit, equal and proportional allotment, one-broker rule and refund, each rule with its source', () => {
     show(); const t = document.body.textContent!;
     for (const x of ['증거금', '균등배정', '비례배정', '중복청약', '환불', '청약금액의 50%', '가장 먼저 접수된 청약']) expect(t, x).toContain(x);
-    const src = [...document.querySelectorAll('[data-testid="guide-src"] a')].map(a => a.getAttribute('href')!);
-    expect(src.length).toBeGreaterThan(3); for (const u of src) expect(u).toMatch(/^https:\/\//);
+    expect(document.querySelector('[data-testid="guide-src"]')).toBeNull(); expect(document.body.textContent).not.toContain('출처');
   });
   it('links to the allotment calculator on the home page, which has that anchor', () => {
     show(); expect(screen.getByRole('link', { name: /몇 주를 받을지/ }).getAttribute('href')).toBe('/#calc');

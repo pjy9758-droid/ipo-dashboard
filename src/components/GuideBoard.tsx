@@ -9,15 +9,8 @@ import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 import s from './guide.module.css';
 
-const DART = (no: string) => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${no}`;
-/** 규정 문구를 확인한 원문 */
-const SRC = {
-  rule: { label: '덕양에너젠 증권신고서', href: DART('20260119000297') },
-  unit: { label: '하나에어로다이내믹스 증권신고서', href: DART('20261109000163') },
-  lot: { label: '리센스메디컬 증권발행실적보고서', href: DART('20260324000387') },
-  band: { label: 'YTN 2023.6.26', href: 'https://www.ytn.co.kr/_ln/0102_202306261813385692' },
-};
-const Src = ({ of }: { of: (keyof typeof SRC)[] }) => <p className={s.src} data-testid="guide-src">출처 {of.map(k => <a key={k} href={SRC[k].href} target="_blank" rel="noreferrer">{SRC[k].label}</a>)}</p>;
+// 규정 문구를 확인한 원문 (화면에는 적지 않는다): 증거금·배정·환불·중복청약 = DART 20260119000297 덕양에너젠, 계좌·최소 청약 = 20261109000163 하나에어로다이내믹스,
+// 균등 추첨 = 20260324000387 리센스메디컬 발행실적보고서, 첫날 가격 범위 60~400% = YTN 2023.6.26
 
 const span = (a?: string, b?: string) => { if (!a) return '미정'; const x = fmtYMD(a); if (!b || b === a) return x; const y = fmtYMD(b); return `${x}~${a.slice(0, 7) === b.slice(0, 7) ? y.split('.')[2] : y.slice(3)}`; };
 const price = (r: IpoRecord): ReactNode => (r.offer.finalPrice ? `${r.offer.finalPrice.toLocaleString('ko-KR')}원` : r.offer.priceBandLow && r.offer.priceBandHigh ? <><span className={s.hope}>희망 </span>{r.offer.priceBandLow.toLocaleString('ko-KR')}~<wbr />{r.offer.priceBandHigh.toLocaleString('ko-KR')}원</> : '미정');
@@ -57,16 +50,16 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
         <h2>공모주 청약 순서</h2>
         <ol className={s.steps}>
           <Step n={1} title="청약을 받는 증권사 계좌 만들기">
-            <p>공모주는 주관사와 인수회사로 참여한 증권사에서만 청약할 수 있습니다. 청약 첫날 전 영업일까지 만든 계좌만 받는 증권사도 있어 미리 준비해야 합니다.</p><Src of={['unit']} /></Step>
+            <p>공모주는 주관사와 인수회사로 참여한 증권사에서만 청약할 수 있습니다. 청약 첫날 전 영업일까지 만든 계좌만 받는 증권사도 있어 미리 준비해야 합니다.</p></Step>
           <Step n={2} title="공모가와 회사 확인하기">
             <p>기관 수요예측이 끝나면 공모가가 정해집니다. 회사 이름을 누르면 희망공모가, 기관경쟁률, 의무보유확약 비율, 상장 첫날 유통물량을 볼 수 있습니다.</p></Step>
           <Step n={3} title="증거금 넣고 청약하기">
             <p>일반 투자자의 증거금은 보통 청약금액의 50%{'\u2060'}입니다. 공모가 8,000원짜리를 10주 청약하면 {depositFor(8000, 10).toLocaleString('ko-KR')}원이 필요합니다. 최소 청약은 10주나 20주처럼 증권사마다 다르고, 청약 수수료도 증권사가 따로 정합니다.</p>
-            {st.withDays > 0 && <p>{st.year}년 상장한 일반 기업 {st.withDays}곳 가운데 {st.twoDays}곳은 청약을 이틀 동안 받았습니다.</p>}<Src of={['rule', 'unit']} /></Step>
+            {st.withDays > 0 && <p>{st.year}년 상장한 일반 기업 {st.withDays}곳 가운데 {st.twoDays}곳은 청약을 이틀 동안 받았습니다.</p>}</Step>
           <Step n={4} title="배정 결과와 환불 확인하기">
-            <p>배정받지 못한 만큼의 증거금은 환불일에 돌아오며 이자는 붙지 않습니다.{st.refundMin != null && ` ${st.year}년에는 청약 마감 ${st.refundMin === st.refundMax ? `${st.refundMin}일` : `${st.refundMin}~${st.refundMax}일`} 뒤에 환불했습니다. 주말과 공휴일이 끼면 길어집니다.`}</p><Src of={['rule']} /></Step>
+            <p>배정받지 못한 만큼의 증거금은 환불일에 돌아오며 이자는 붙지 않습니다.{st.refundMin != null && ` ${st.year}년에는 청약 마감 ${st.refundMin === st.refundMax ? `${st.refundMin}일` : `${st.refundMin}~${st.refundMax}일`} 뒤에 환불했습니다. 주말과 공휴일이 끼면 길어집니다.`}</p></Step>
           <Step n={5} title="상장일부터 거래하기">
-            <p>상장 첫날 주가는 공모가의 60~400% 안에서 움직입니다. 공모가가 10,000원이면 6,000원에서 40,000원 사이입니다.</p><Src of={['band']} /></Step>
+            <p>상장 첫날 주가는 공모가의 60~400% 안에서 움직입니다. 공모가가 10,000원이면 6,000원에서 40,000원 사이입니다.</p></Step>
         </ol>
       </section>
 
@@ -78,7 +71,6 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
           <div><h3>비례배정</h3><p>나머지는 청약한 주식 수에 비례해 나눕니다. 증거금을 많이 넣을수록 많이 받습니다.</p>
             <p>비례 경쟁률이 1,000:1이면 1,000주를 청약해야 1주를 받는 셈입니다.{st.medianRetail != null && ` ${st.year}년 일반경쟁률의 중간값은 ${fmtComp(st.medianRetail)}입니다.`}</p></div>
         </div>
-        <Src of={['rule', 'lot']} />
         <p className={s.note}><Link href="/#calc">증거금으로 몇 주를 받을지 계산하기</Link></p>
       </section>
 
@@ -89,7 +81,6 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
           {st.listed > 0 && <li><b>공모주도 손해를 볼 수 있습니다.</b> {st.year}년 상장한 일반 기업 {st.listed}곳 가운데 {st.below}곳은 첫날 공모가보다 낮은 값에 마쳤습니다. <Link href="/stats/after/">상장 후 수익률 통계 보기</Link></li>}
           <li><b>상장 뒤에 풀리는 주식도 봅니다.</b> 기존 주주와 기관이 묶어 둔 주식은 정해진 날부터 시장에 나올 수 있습니다. <Link href="/overhang/">물량 해제 일정 보기</Link></li>
         </ul>
-        <Src of={['rule']} />
         <p className={s.note}>청약 자격과 수량, 수수료는 증권사와 종목마다 다릅니다. 청약 전에 증권신고서와 해당 증권사 공지를 확인해야 합니다.</p>
       </section>
     </main>

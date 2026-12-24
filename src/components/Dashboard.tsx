@@ -308,11 +308,12 @@ function CapCell({ r }: { r: IpoRecord }) {
   return <div className={s.col} data-testid="market-cap"><b>{v ? `약 ${fmtKrwBig(v).replace(/원$/, '')}` : '미정'}</b><span>{v ? '공모가 기준' : '\u00a0'}</span></div>;
 }
 
+const capText = (r: IpoRecord, about?: boolean) => { const v = offerMarketCap(r); return v ? `${about ? '약 ' : ''}${fmtKrwBig(v).replace(/원$/, '')}` : '미확인'; };
+
 /** 상장 탭: 공모금액 아래 공모가 기준 시가총액. 공모금액 칸이 숨는 좁은 화면에서는 공모가 아래에 보인다 */
 function CapLine({ r, narrow }: { r: IpoRecord; narrow?: boolean }) {
   if (r.offer.finalPrice == null) return null;
-  const v = offerMarketCap(r);
-  return <span className={narrow ? s.capNarrow : undefined} data-testid={narrow ? 'cap-narrow' : undefined} title="공모가 × 상장주식수">시총 {v ? fmtKrwBig(v).replace(/원$/, '') : '미확인'}</span>;
+  return <span className={narrow ? s.capNarrow : undefined} data-testid={narrow ? 'cap-narrow' : undefined} title="공모가 × 상장주식수">시총 {capText(r)}</span>;
 }
 
 /** 상장일에 바로 팔 수 있는 주식의 비율 (상장예정주식 대비, 기관 확약분 제외). 신고서 표를 읽지 못한 회사는 미확인 */
@@ -453,7 +454,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                 {ff && <FloatCell r={r} f={floats[r.id]} today={today} />}
                 {ls && <div className={`${s.col} ${s.when}`} data-testid="when-listing"><b>{r.dates.listing ? fmtYMD(r.dates.listing) : '미정'}</b><span>{r.dates.listing ? `D-${daysBetween(today, r.dates.listing)}` : '\u00a0'}</span></div>}
                 {(() => { const k = mobileKey(r, vt, today); return (
-                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}</span>}{k.more && <span>{k.more}</span>}{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{ff && r.listingType === 'general' && <span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span>}</div>); })()}
+                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}</span>}{k.more && <span>{k.more}</span>}{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{(tab === 'listed' || st === 'listing_scheduled') && r.offer.finalPrice != null && <span data-testid="m-cap">시총 {capText(r, st !== 'listed')}</span>}{ff && r.listingType === 'general' && <span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>

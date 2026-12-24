@@ -50,3 +50,4 @@
 .parts { display: inline-block; font-size: 14px; }
 @media (max-width: 640px) { .parts { font-size: 13px; } }
 .odd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--accent); word-break: keep-all; }
+.m em { white-space: nowrap; display: inline-block; }   /* 38점이 3과 8점으로 쪼개지지 않게 */

@@ -1187,3 +1187,18 @@ describe('상장 탭의 공모 시총', () => {
   });
   it('a SPAC merger has no offer price, so no such line', () => { go({ listingType: 'spac_merger', offer: { underwriters: [] } }); expect(screen.getByTestId('amount').textContent).not.toContain('시총'); expect(screen.queryByTestId('cap-narrow')).toBeNull(); });
 });
+
+describe('휴대폰 목록의 시총', () => {
+  const lines = (x: object, tab: RegExp) => { render(<Dashboard records={[rec({ id: 'pc1', name: '폰회사', profile: { listingShares: 12_000_000 }, offer: { underwriters: [], finalPrice: 16400 }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return [...screen.getByTestId('m-key').children].map(e => e.textContent); };
+  it('is on 상장 and 상장 예정', () => {
+    expect(lines({ dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('시총 1,968억'); cleanup();
+    expect(lines({ dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' }, reviewOutcome: 'approved' }, /^상장 예정/)).toContain('시총 약 1,968억');
+  });
+  it('is on the phone tab that gathers 신고서 제출 to 상장 예정, for companies waiting to list', () => {
+    expect(lines({ dates: { registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' } }, /^공모 진행/)).toContain('시총 약 1,968억');
+  });
+  it('says so when the shares are not known, and leaves the line out without an offer price', () => {
+    expect(lines({ profile: undefined, dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('시총 미확인'); cleanup();
+    expect(lines({ listingType: 'spac_merger', offer: { underwriters: [] }, dates: { listing: '2026-12-01' } }, /^상장\s*\d/).join()).not.toContain('시총');
+  });
+});
