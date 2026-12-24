@@ -1,5 +1,6 @@
 import type { IpoRecord } from './types';
 import { addDays } from './dates';
+import { currentStage } from './stage';
 
 export type EventKind = '수요예측' | '청약' | '상장';
 export interface IpoEvent { date: string; id: string; name: string; kind: EventKind }
@@ -17,6 +18,12 @@ function events(records: IpoRecord[]): IpoEvent[] {
 
 export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] {
   return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+}
+
+/** 오늘 뒤로 가장 가까운 날짜의 일정들 (철회·미승인 회사는 뺀다) */
+export function nextEvents(records: IpoRecord[], today: string): IpoEvent[] {
+  const xs = upcomingEvents(records.filter(r => !['withdrawn', 'rejected'].includes(currentStage(r, today))), addDays(today, 1));
+  return xs.filter(e => e.date === xs[0].date);
 }
 
 /** 그 주 월~금 날짜별 일정 (지난 날도 보임, 주말이면 다음 주 월~금) */
