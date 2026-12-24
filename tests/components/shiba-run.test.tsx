@@ -9,6 +9,8 @@ import { ShibaRun, view } from '@/components/ShibaRun';
 
 let frames: FrameRequestCallback[] = [], clock = 0, calls: { u: string; body?: string }[] = [];
 const tick = (seconds: number) => { for (let i = 0; i < seconds * 30; i++) { clock += 1000 / 30; const f = frames; frames = []; act(() => f.forEach(x => x(clock))); } };
+/** 끝날 때까지 돌린다. 장애물이 무작위라 가끔 9초도 넘게 버틴다: 몇 초로 정해 두면 드물게 틀리고, 그때마다 자료 배포까지 막힌다 */
+const untilOver = () => { for (let i = 0; i < 60 && !screen.queryByTestId('run-over'); i++) tick(1); };
 beforeEach(() => {
   frames = []; clock = 0; calls = []; resetChatEndpoint(); localStorage.clear();
   vi.stubGlobal('requestAnimationFrame', (f: FrameRequestCallback) => frames.push(f)); vi.stubGlobal('cancelAnimationFrame', () => { frames = []; });
@@ -46,7 +48,7 @@ describe('시바 장애물 넘기 화면', () => {
     expect(screen.getByTestId('run-score').textContent).toBe('0점');   // 버튼 말고는 시작되지 않는다
     fireEvent.click(screen.getByRole('button', { name: '시작하기' })); expect(screen.queryByRole('button', { name: '시작하기' })).toBeNull();
     tick(0.5); expect(board.getAttribute('data-air')).toBeNull(); fireEvent.pointerDown(board); tick(0.2); expect(board.getAttribute('data-air')).toBe('1');
-    tick(8);
+    untilOver();
     await waitFor(() => expect(screen.getByTestId('run-over').textContent).toMatch(/((미승인|철회) 도장에 걸렸습니다|승인 도장을 놓쳤습니다)\d+점오늘 내 최고 230점오늘 37명 중 5위다시 하기/));
     const sent = calls.filter(c => c.body); expect(sent).toHaveLength(1); expect(sent[0].u).toBe('https://w/shiba/run'); expect(JSON.parse(sent[0].body!).ms).toBeGreaterThan(1000);
     fireEvent.click(screen.getByText('다시 하기')); expect(screen.queryByTestId('run-over')).toBeNull();
@@ -71,7 +73,7 @@ describe('장애물 넘기 1~3위 왕관', () => {
   const reply = (rank: number) => vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : o?.body ? { rank, total: 9, best: 230, top: 412 } : { top: 412, total: 8 })));
   const playOnce = async (c: HTMLElement) => {
     fireEvent.click(c.querySelector('[data-testid="shiba-hop"]')!); fireEvent.click(screen.getByRole('button', { name: '시바 장애물 넘기', hidden: true }));
-    tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); tick(8); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('위'));
+    tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); untilOver(); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('위'));
     fireEvent.click(screen.getByRole('button', { name: '닫기' }));
   };
   it('adds a second crown above the height-jump one, and keeps it on the next page', async () => {
@@ -95,7 +97,7 @@ describe('장애물 넘기 1~3위 왕관', () => {
 describe('1위 한마디', () => {
   const server = (rank: number, say?: string, reply: [number, object] = [200, { say: '덤벼라' }]) => { calls = []; resetChatEndpoint(); vi.stubGlobal('fetch', async (u: string, o?: { body?: string }) => { calls.push({ u, body: o?.body });
     return u.endsWith('/say') ? new Response(JSON.stringify(reply[1]), { status: reply[0] }) : new Response(JSON.stringify(u.includes('chat-endpoint') ? { url: 'https://w' } : o?.body ? { rank, total: 9, best: 230, top: 230, say } : { top: 412, say })); }); };
-  const over = async () => { tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); tick(9); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('9명 중')); };
+  const over = async () => { tick(3); fireEvent.click(screen.getByRole('button', { name: '시작하기' })); untilOver(); await waitFor(() => expect(screen.getByTestId('run-over').textContent).toContain('9명 중')); };
   it('is shown to everyone before the start and after a run', async () => {
     server(5, '시바는 내가 지킨다'); render(<ShibaRun onClose={() => {}} />); tick(3);
     await waitFor(() => expect(screen.getByTestId('run-say').textContent).toBe('1위 한마디 “시바는 내가 지킨다”'));

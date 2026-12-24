@@ -2,6 +2,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
 import { addReport, listReports, markReportsRead, unreadReports, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, verifyTurnstile, REFUSAL_TEXT, type Kv, type SearchArgs } from './logic';
+import { addAlert, staleText } from './alert';
 import { meterOf, type MeterNs } from './meter';
 
 export { ChatMeter } from './meter';
@@ -71,6 +72,8 @@ export default {
       const r = await addReport(env.CHAT_KV, b, req.headers.get('cf-connecting-ip') ?? 'unknown', new Date());
       return json(r, 'error' in r ? 400 : 200, h);
     }
+    // 자동 알림: 수집·배포 작업이 관리자 키로만 넣는다
+    if (path === '/alert' && req.method === 'POST') return admin ? json({ added: await addAlert(env.CHAT_KV, await req.json().catch(() => ({})) as { key?: string; text?: string }, new Date()) }, 200, h) : json({ error: 'forbidden' }, 403, h);
     // 방문 수: 사이트에서 연 화면만 한 건씩 더하고, 날짜별 합계는 관리자 키로만 보여 준다
     if (path === '/visit' && req.method === 'POST') {
       if (!env.VISITS) return json({ error: 'off' }, 503, h);
@@ -177,5 +180,16 @@ export default {
     const work = answer();
     ctx.waitUntil(work);   // 답을 기다리지 않고 나가도 비용을 끝까지 적는다
     return work;
+  },
+  /** 한 시간마다: 사이트 자료가 멈췄는지 본다. 깃허브가 수집을 아예 돌리지 않을 때도 알 수 있게 따로 지킨다 */
+  async scheduled(_e: unknown, env: Env): Promise<void> {
+    let v: { data?: string } = {};
+    for (let i = 0; i < 3 && !v.data; i++) {   // 잠깐 끊긴 것으로 알리지 않게 세 번까지 묻는다
+      if (i) await new Promise(r => setTimeout(r, 5000));
+      const res = await fetch(`https://ipoipoipo.com/version.json?t=${Date.now()}`).catch(() => undefined);
+      if (res?.ok) v = await res.json().catch(() => ({})) as { data?: string };
+    }
+    const text = staleText(v.data, new Date());
+    if (text) await addAlert(env.CHAT_KV, { key: v.data ? 'stale' : 'no-version', text }, new Date());
   },
 };

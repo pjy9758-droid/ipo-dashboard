@@ -5,6 +5,10 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 preview_urls = false
 
+# 한 시간마다 사이트 자료가 멈췄는지 확인
+[triggers]
+crons = ["23 * * * *"]
+
 [vars]
 DATA_URL = "https://ipoipoipo.com/chat-data.json"
 ALLOW_ORIGIN = "https://ipoipoipo.com,https://www.ipoipoipo.com,https://pjy9758-droid.github.io"

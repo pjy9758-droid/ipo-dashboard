@@ -1,13 +1,14 @@
 name: update
 # 매일 한국시간 07:00, 19:00 + 평일 12:00, 16:00 수집 → 테스트 → 빌드 → GitHub Pages 배포.
+# 정각은 깃허브가 가장 붐벼 몇 시간씩 밀리므로 17분 앞당겨 건다
 # (평일 낮 2회는 정정신고서로 바뀐 공모 일정을 빨리 잡으려고)
 # main에 올라오는 커밋은 수집 없이 다시 배포한다.
 on:
   schedule:
-    - cron: '0 22 * * *'   # KST 07:00
-    - cron: '0 3 * * 1-5'  # KST 12:00 (평일)
-    - cron: '0 7 * * 1-5'  # KST 16:00 (평일)
-    - cron: '0 10 * * *'   # KST 19:00
+    - cron: '43 21 * * *'   # KST 06:43
+    - cron: '43 2 * * 1-5'  # KST 11:43 (평일)
+    - cron: '43 6 * * 1-5'  # KST 15:43 (평일)
+    - cron: '43 9 * * *'   # KST 18:43
   workflow_dispatch:
   push:
     branches: [main]
@@ -23,6 +24,7 @@ jobs:
   collect:
     if: github.event_name != 'push'
     runs-on: ubuntu-latest
+    outputs: { soft: '${{ steps.softfail.outputs.list }}' }   # 실패했지만 넘어간 단계
     timeout-minutes: 350   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다 (GitHub 한도 360분)
     steps:
       - uses: actions/checkout@v4
@@ -34,25 +36,30 @@ jobs:
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
       - name: KRX index closes (지수 대비 성과)
+        id: index
         timeout-minutes: 20
         continue-on-error: true   # 지수 수집이 실패해도 나머지 데이터는 올린다
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run index
       - name: DART industry codes (업종별 통계)
+        id: industry
         timeout-minutes: 30
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run industry
       - name: Latest annual results and share counts (현재가 기준 PSR·PER·EV/EBITDA)
+        id: nowfin
         timeout-minutes: 30
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run nowfin
       - name: Publisher links for news (뉴스 링크)
+        id: newslinks
         timeout-minutes: 5
         continue-on-error: true
         run: npm run news:links
       - name: Business sections for themes (테마)
+        id: themes
         timeout-minutes: 90
         continue-on-error: true
         # 한 번에 300건: 220건에 약 50분 걸려서, 90분 제한 안에 끝나는 만큼 (다 끝나야 저장됨)
@@ -64,46 +71,55 @@ jobs:
           fi
           npm run themes
       - name: Listing-track sentences from prospectuses (트랙 근거)
+        id: tracks
         timeout-minutes: 15
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run tracks
       - name: Major events in company history from prospectuses (회사 연혁)
+        id: history
         timeout-minutes: 15
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run history
       - name: Free float and lock-up release table from prospectuses (유통가능물량)
+        id: float
         timeout-minutes: 15
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run float
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
+        id: grades
         timeout-minutes: 15
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run grades
       - name: SPAC mergers from DART (스팩합병 조건·일정)
+        id: mergers
         timeout-minutes: 20
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run mergers
       - name: DART filings for ten years, one file per company (공시 10년치)
+        id: dhistory
         timeout-minutes: 60
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run dhistory
       - name: KRX closes 2·3 years after listing (기간별 수익률)
+        id: longprices
         timeout-minutes: 40
         continue-on-error: true
         env: { KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run longprices
       - name: AI company briefs from filings (기업 한눈 요약)
+        id: ai
         timeout-minutes: 30
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
         run: npm run ai
       - name: Estimated vs actual results (추정 vs 실제 실적)
+        id: estimates
         timeout-minutes: 30
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', GH_TOKEN: '${{ github.token }}' }
@@ -114,10 +130,12 @@ jobs:
           fi
           npm run estimates
       - name: Listed-company list (상장법인목록, 유사기업 후보)
+        id: corp
         timeout-minutes: 5
         continue-on-error: true
         run: npm run corp
       - name: AI similar companies from filings (유사기업)
+        id: aipeers
         timeout-minutes: 40
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
@@ -147,6 +165,10 @@ jobs:
             sleep $((i*10))
           done
           exit 1
+      - id: softfail
+        if: always()
+        env: { STEPS: '${{ toJSON(steps) }}' }
+        run: echo "list=$(echo "$STEPS" | jq -r '[to_entries[]|select(.value.outcome=="failure" and .value.conclusion=="success")|.key]|join(",")')" >> "$GITHUB_OUTPUT"
   deploy:
     needs: collect
     if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
@@ -158,7 +180,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - run: npx vitest run
+      # 가끔 운 나쁘게 틀리는 시험 하나 때문에 새 자료가 막히지 않게, 틀린 시험은 두 번 더 본다 (진짜 잘못이면 세 번 다 틀린다)
+      - run: npx vitest run --retry=2
       # 사이트 주소의 하위 경로: 개인 도메인(ipoipoipo.com)이 연결되면 '', 아니면 '/ipo-dashboard'
       - id: pagecfg
         uses: actions/configure-pages@v5
@@ -181,6 +204,12 @@ jobs:
         with: { path: out }
       - id: pages
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # 깃허브가 방금 올린 묶음을 못 찾는 일이 있어 1분 뒤 한 번 더 한다
+      - if: steps.pages.outcome == 'failure'
+        run: sleep 60
+      - if: steps.pages.outcome == 'failure'
+        uses: actions/deploy-pages@v4
       # 방문자 일별 기록(잠긴 파일)만 저장소에 남긴다. 다른 커밋이 먼저 올라왔으면 그 위에 얹는다
       - name: Keep daily visitor history
         run: |
@@ -194,3 +223,12 @@ jobs:
             sleep $((i*10))
           done
           echo "could not save visitor history"
+  # 실패하면 사이트의 '관리' 글자를 진하게 하고 제보함에 까닭을 남긴다
+  alert:
+    needs: [collect, deploy]
+    if: always() && (needs.collect.result == 'failure' || needs.deploy.result == 'failure' || needs.collect.outputs.soft != '' || (github.event_name == 'schedule' && needs.collect.result == 'cancelled'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/alert.mjs
+        env: { GH_TOKEN: '${{ github.token }}', ADMIN_PASSWORD: '${{ secrets.ADMIN_PASSWORD }}', SOFT: '${{ needs.collect.outputs.soft }}' }
