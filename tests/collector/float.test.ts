@@ -41,7 +41,7 @@ describe('주주별 매각제한 표', () => {
   it('sums by period without counting merged cells twice, and says whose shares they are', () => {
     const t = readFloatTable(ff('holders-baropharm.xml'))!;
     expect(t.total).toBe(11965617); expect(t.free).toBe(3629716); expect(t.free + t.lock.reduce((a, x) => a + x.n, 0)).toBe(t.total);
-    expect(t.lock.find(x => x.m === 30)!.who).toEqual(['최대주주 등']); expect(t.lock.find(x => x.m === 3)!.who).toContain('주관사');
+    expect(Object.keys(t.lock.find(x => x.m === 30)!.who)).toEqual(['최대주주 등']); expect(t.lock.find(x => x.m === 3)!.who['주관사']).toBe(53400); for (const x of t.lock) expect(Object.values(x.who).reduce((a, n) => a + n, 0)).toBe(x.n);
   });
   it('gives up when more than a tenth of the locked shares have no single period', () => { expect(readFloatTable(ff('holders-hb.xml'))).toBeUndefined(); });
 });
@@ -56,7 +56,7 @@ describe('두 표가 다를 때', () => {
   it('uses the holder table when the period table leaves shares out', () => {
     const v = floatInfo([ff('schedule-air.xml'), ff('holders-air.xml')])!;
     expect(v.src).toBe('holders'); expect(v.steps.at(-1)).toEqual({ m: 24, n: v.total }); expect(v.steps.find(x => x.m === 12)!.n).toBe(6523477); expect(v.left).toBeUndefined();
-    expect(v.who!['12']).toContain('자기주식');
+    expect(v.who!['12']['자기주식']).toBe(1373250);
   });
   it('keeps the period table, and says what is left, when there is nothing better', () => {
     const v = floatInfo([ff('schedule-air.xml')])!; expect(v.src).toBe('period'); expect(v.left).toBeGreaterThan(1300000);

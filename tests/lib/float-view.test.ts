@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { floatRows, type FloatEntry } from '@/lib/float';
 
-const base: FloatEntry = { no: '1', total: 1000, src: 'holders', steps: [{ m: 0, n: 300 }, { m: 1, n: 500 }, { m: 3, n: 500 }, { m: 6, n: 600 }, { m: 30, n: 1000 }], who: { '1': ['기존 주주'], '6': ['주관사'], '30': ['최대주주 등'] } };
+const base: FloatEntry = { no: '1', total: 1000, src: 'holders', steps: [{ m: 0, n: 300 }, { m: 1, n: 500 }, { m: 3, n: 500 }, { m: 6, n: 600 }, { m: 30, n: 1000 }], who: { '1': { '기존 주주': 200 }, '6': { '주관사': 100 }, '30': { '최대주주 등': 400 } } };
 describe('floatRows', () => {
   it('gives date, newly released shares and running share, skipping steps that release nothing', () => {
     const r = floatRows(base, '2026-01-30', '2026-03-01');
@@ -26,3 +26,5 @@ describe('floatRows', () => {
   it('leaves the numbers alone when the allotment could not be read', () => { expect(floatRows({ ...base, inst: { no: '9' } }, undefined, '2026-01-30')[0].cum).toBe(300); });
   it('ignores institutional numbers larger than what trades on day one', () => { expect(floatRows({ ...base, inst: { lock: { '6m': 400 } } }, undefined, '2026-01-30')[0].cum).toBe(300); });
 });
+import { manShares } from '@/lib/float';
+describe('manShares', () => { it('rounds to 만주, and to 억주 for the very large', () => { expect([3_624_356, 934_105, 8_400, 127_680_662].map(manShares)).toEqual(['362만주', '93만주', '8,400주', '1.28억주']); }); });

@@ -11,10 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { path: repo, sparse-checkout: "/.github/\n/data/raw.json", sparse-checkout-cone-mode: false }
-      - name: 유통가능물량 표 읽기 (2021년 초 이전)
-        env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: python3 repo/.github/probe-float.py
+        with: { path: repo, sparse-checkout: .github }
+      - name: Nothing to probe right now
+        run: mkdir -p out && echo "nothing to probe" > out/README.txt
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true

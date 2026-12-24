@@ -610,7 +610,7 @@ describe('휴대폰 목록 한 칸', () => {
   it('shows the third line when there is one', () => {
     const r = rec({ id: 'mk', name: '청약끝', dates: { registrationFiled: '2026-11-01', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-31' }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } });
     render(<Dashboard records={[r]} meta={okMeta} today="2026-12-23" />); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
-    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1']);
+    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1', '유통가능 미확인']);
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
@@ -1098,7 +1098,7 @@ describe('수요예측·상장 예정 탭의 날짜 칸', () => {
       offer: { underwriters: [], finalPrice: 8000, amountKrw: 14_080_000_000 }, profile: { listingShares: 14_332_500, offerShares: 2_200_000 } } as never)]} meta={okMeta} today={T} />);
     fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
     const row = within(listRow('예정사') as HTMLElement), head = screen.getByTestId('list-head').textContent!;
-    expect(head).toMatch(/시가총액단계$/); expect(head).not.toContain('상장예정일'); expect(head).toContain('일반경쟁률');
+    expect(head).toMatch(/시가총액상장일유통가능단계$/); expect(head).not.toContain('상장예정일'); expect(head).toContain('일반경쟁률');
     expect(row.queryByTestId('when-listing')).toBeNull();
     expect(row.getByTestId('market-cap').textContent).toBe('약 1,111억공모가 기준');
     expect(row.getByTestId('stage').textContent).toContain('12.24, D-1');
@@ -1138,5 +1138,27 @@ describe('단계별 희망공모가와 환불일', () => {
     cleanup();
     expect(open(/^청약/, d).getByTestId('when-sub').textContent).toBe('26.12.22~23납입 26.12.28'); cleanup();
     expect(open(/^청약/, { ...d, payment: undefined }).getByTestId('when-sub').textContent).toBe('26.12.22~23환불 미정');
+  });
+});
+
+describe('상장일 유통가능 비율', () => {
+  const rs = [
+    rec({ id: 'fa', name: '유통사', dates: { listing: '2026-11-11' }, offer: { finalPrice: 1000 }, prices: { latest: 1100 } }),
+    rec({ id: 'fb', name: '모름사', dates: { listing: '2026-11-12' }, offer: { finalPrice: 1000 }, prices: { latest: 1100 } }),
+    rec({ id: 'fc', name: '스팩사', listingType: 'spac', dates: { listing: '2026-11-13' }, offer: { finalPrice: 2000 }, prices: { latest: 2100 } }),
+    rec({ id: 'fd', name: '예정사', dates: { preReviewFiled: '2026-07-01', registrationFiled: '2026-10-19', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-30' }, offer: { finalPrice: 1000 } })];
+  const show = () => render(<Dashboard records={rs} meta={okMeta} today="2026-12-14" floats={{ fa: { n: 3_624_356, pct: 0.3029 }, fd: { n: 900_000, pct: 0.25, before: true } }} />);
+  const cell = (n: string) => within(screen.getAllByTestId('company-row').find(r => r.textContent!.includes(n))!).getByTestId('float').textContent;
+  const phone = (n: string) => within(screen.getAllByTestId('company-row').find(r => r.textContent!.includes(n))!).queryByTestId('m-float')?.textContent;
+  it('is a column on 상장 with share and stock count; unread says 미확인, SPACs have none', () => {
+    show(); fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ }));
+    expect(screen.getByTestId('list-head').textContent).toContain('상장일유통가능');
+    expect(cell('유통사')).toBe('30.3%362만주'); expect(cell('모름사')).toMatch(/^미확인/); expect(cell('스팩사')).toMatch(/^—/);
+    expect(phone('유통사')).toBe('유통가능 30.3%'); expect(phone('모름사')).toBe('유통가능 미확인'); expect(phone('스팩사')).toBeUndefined();
+  });
+  it('is on 상장 예정 too, saying when institutional lock-ups are not in yet, and not on other tabs', () => {
+    show(); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
+    expect(cell('예정사')).toBe('25.0%확약 반영 전'); expect(phone('예정사')).toBe('유통가능 25.0%');
+    fireEvent.click(screen.getByRole('tab', { name: /^청약/ })); expect(screen.getByTestId('list-head').textContent).not.toContain('유통가능');
   });
 });

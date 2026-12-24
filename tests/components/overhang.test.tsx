@@ -37,9 +37,13 @@ describe('OverhangBoard', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: '공모가보다 높은 종목만' }));
     expect(screen.getAllByTestId('oh-row').every(r => r.textContent!.includes('가나'))).toBe(true);
   });
-  it('explains that institutional release sizes are not known, only the overall ratio', () => {
-    render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
-    expect(screen.getByTestId('oh-note').textContent).toContain('기간별 수량');
+  it('shows shares and share of listed stock, on phones under the label, and says how they were counted', () => {
+    const f = { no: '1', total: 1_000_000, src: 'holders' as const, steps: [{ m: 0, n: 300_000 }, { m: 1, n: 1_000_000 }], who: { '1': { '기존 주주': 700_000 } }, inst: { no: '2', lock: { '1m': 40_000 } } };
+    render(<OverhangBoard records={[a]} holdings={[]} float={{ a: f }} today={T} asOf={T} />);
+    const [x, y] = screen.getAllByTestId('oh-row');
+    expect(x.children[4].textContent).toBe('40,000주전체의 4.0%'); expect(y.children[4].textContent).toBe('700,000주전체의 70.0%');
+    expect(within(y).getByTestId('oh-ph').textContent).toBe('700,000주 (70.0%)');
+    expect(screen.getByTestId('oh-note').textContent).toContain('증권발행실적보고서');
   });
 });
 

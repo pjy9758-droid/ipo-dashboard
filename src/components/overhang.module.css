@@ -29,14 +29,16 @@
 @media (min-width: 1440px) { .scroll { overflow-x: visible; } .table thead th { position: sticky; top: var(--stick); z-index: 2; } }
 /* 휴대폰: 해제일·회사·풀리는 물량·공모가 대비만 */
 .uw { color: var(--g800); word-break: keep-all; }
-.uwPh { display: none; }
+.uwPh, .table td .sizePh { display: none; }
 @media (max-width: 640px) {
   .table { min-width: 0; font-size: 13.5px; }
   .table th:nth-child(3), .table td:nth-child(3), .table th:nth-child(5), .table td:nth-child(5), .table th:nth-child(6), .table td:nth-child(6), .table th:nth-child(7), .table td:nth-child(7) { display: none; }
+  .table td .sizePh { display: block; margin-top: 4px; font-size: 12.5px; color: var(--g700); }
   .uwPh { display: inline; }   /* 휴대폰은 대표주관을 시장 옆에 */
   .table th, .table td { padding: 10px 6px; white-space: normal; word-break: keep-all; }
   .when b { display: block; margin: 0 0 4px; } .kind { display: inline-block; line-height: 1.35; }
 }
+@media (max-width: 380px) { .table { font-size: 13px; } .table th, .table td { padding: 10px 3px; } .company a { overflow-wrap: anywhere; } }
 @media (max-width: 960px) { .wrap { padding: 32px 20px 40px; } }
 
 .seg { background: none; padding: 0; border-radius: 0; }

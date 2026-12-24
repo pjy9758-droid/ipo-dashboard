@@ -65,7 +65,7 @@ export function lockMonths(s: string): number | undefined {
   return uniq.length === 1 ? uniq[0] : undefined;
 }
 
-export interface FloatTable { total: number; free: number; lock: { m: number; n: number; who: string[] }[]; unknown?: number }
+export interface FloatTable { total: number; free: number; lock: { m: number; n: number; who: Record<string, number> }[]; unknown?: number }
 
 /** 합친 칸이 위 줄에서 이어진 것인지 (이어진 칸의 주식 수를 두 번 더하지 않게) */
 function carriedCells(xml: string): boolean[][] {
@@ -128,7 +128,7 @@ export function readFloatTable(xml: string): FloatTable | undefined {
     }
     const near = (x: number, y: number) => Math.abs(x - y) <= Math.max(2, y * 0.0005);
     if (!near(free, T.free) || !near(lock, T.lock) || unknown > lock * 0.1) continue;
-    return { total: T.free + T.lock, free: T.free, lock: [...by].sort((x, y) => x[0] - y[0]).map(([m, e]) => ({ m, n: e.n, who: [...e.who].sort((x, y) => y[1] - x[1]).map(([w]) => w) })), ...(unknown ? { unknown } : {}) };
+    return { total: T.free + T.lock, free: T.free, lock: [...by].sort((x, y) => x[0] - y[0]).map(([m, e]) => ({ m, n: e.n, who: Object.fromEntries([...e.who].sort((x, y) => y[1] - x[1])) })), ...(unknown ? { unknown } : {}) };
   }
   return undefined;
 }
@@ -169,7 +169,7 @@ export function readFloatSchedule(xml: string): FloatSchedule | undefined {
   return { total: Math.abs(sum - 100) < 0.6 ? acc : total, steps };
 }
 
-export interface FloatInfo { total: number; steps: { m: number; n: number }[]; who?: Record<string, string[]>; src: 'period' | 'holders'; left?: number }
+export interface FloatInfo { total: number; steps: { m: number; n: number }[]; who?: Record<string, Record<string, number>>; src: 'period' | 'holders'; left?: number }
 
 /** 신고서 한 건의 표들에서 유통가능물량 일정을 만든다. 기간별 표가 먼저, 없으면 주주별 표를 기간으로 더한다 (뒤에 나온 표가 정정 후 값) */
 export function floatInfo(tables: string[]): FloatInfo | undefined {

@@ -3,7 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, within, cleanup } from '@testing-library/react';
 import { FloatBox } from '@/components/FloatBox';
 import type { FloatEntry } from '@/lib/float';
-const e: FloatEntry = { no: '20260101000001', total: 1000, src: 'holders', steps: [{ m: 0, n: 300 }, { m: 1, n: 500 }, { m: 30, n: 1000 }], who: { '1': ['기존 주주'], '30': ['최대주주 등'] }, inst: { lock: { '3m': 50 } } };
+const e: FloatEntry = { no: '20260101000001', total: 1000, src: 'holders', steps: [{ m: 0, n: 300 }, { m: 1, n: 500 }, { m: 30, n: 1000 }], who: { '1': { '기존 주주': 200 }, '30': { '최대주주 등': 500 } }, inst: { lock: { '3m': 50 } } };
 
 afterEach(cleanup);
 describe('유통가능물량과 보호예수', () => {
