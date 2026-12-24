@@ -32,8 +32,8 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
   it('공모 진행: a SPAC merger has no offering steps, so the merger day is written', () => {
     const m = (merged?: string, listing?: string) => mobileKey(rec({ id: 'm', listingType: 'spac_merger', dates: { registrationFiled: '2026-09-29', listing }, merger: { merged } as never }), 'now', T);
     expect(m('2026-12-29')).toEqual({ main: '합병 26.12.29', sub: '상장 미정' });
-    expect(m('2026-12-15')).toEqual({ main: '상장 미정', sub: '합병 26.12.15' });
-    expect(m('2026-12-15', '2026-12-30')).toEqual({ main: '상장 26.12.30', sub: '합병 26.12.15' });
+    expect(m('2026-12-15')).toEqual({ main: '합병 26.12.15', sub: '상장 미정' });
+    expect(m('2026-12-15', '2026-12-30')).toEqual({ main: '합병 26.12.15', sub: '상장 26.12.30' });
     expect(m()).toEqual({ main: '일정 미정', sub: '' });
   });
   it('공모 진행: once retail subscription is done, the listing day with the retail competition rate', () => {
@@ -51,5 +51,15 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
   it('상장: on the listing day, before a close exists, says when the price comes', () => {
     const r = rec({ id: 'a', dates: { listing: T }, offer: { underwriters: [], finalPrice: 8000 } });
     expect(mobileKey(r, 'listed', T)).toEqual({ main: '장 마감 후 반영', sub: '공모가 8,000원', more: '상장 26.12.18' });
+  });
+});
+
+describe('스팩합병 줄의 순서', () => {
+  it('is always the merger day first and the listing day under it, whether or not the merger day has passed', () => {
+    const go = (merged: string | undefined, listing?: string) => mobileKey({ listingType: 'spac_merger', dates: { listing }, offer: {}, results: {}, prices: {}, merger: { merged } } as never, 'now', '2026-12-24');
+    expect(go('2026-12-18')).toEqual({ main: '합병 26.12.18', sub: '상장 미정' });
+    expect(go('2026-12-29')).toEqual({ main: '합병 26.12.29', sub: '상장 미정' });
+    expect(go('2026-12-18', '2027-01-05')).toEqual({ main: '합병 26.12.18', sub: '상장 27.1.5' });
+    expect(go(undefined, '2027-01-05')).toEqual({ main: '합병 미정', sub: '상장 27.1.5' });
   });
 });

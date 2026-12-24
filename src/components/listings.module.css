@@ -51,15 +51,6 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .mixHead em { font-style: normal; }
 
 /* 표 안 밴드 위치 막대: 5칸 중 해당 칸만 색 (구성비 막대와 같은 색) */
-.gauge { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.steps { display: inline-flex; gap: 2px; }
-.steps i { width: 9px; height: 8px; border-radius: 2px; background: var(--g100); }
-.steps i[data-on="above"] { background: #c8283e; }
-.steps i[data-on="top"] { background: #ec8a95; }
-.steps i[data-on="within"] { background: var(--g400); }
-.steps i[data-on="bottom"] { background: #9cc3f7; }
-.steps i[data-on="below"] { background: #3182f6; }
-.gauge em { font-style: normal; font-size: 13px; color: var(--g700); }
 .mix > span > span:first-child { height: 14px; border-radius: 4px; }
 
 /* 월별 상장 막대 */

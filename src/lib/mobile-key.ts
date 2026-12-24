@@ -30,13 +30,14 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   if (tab === 'now') {
     // 청약이 끝난 곳: 상장일과 일반경쟁률. 공모가와 시총은 화면에서 아래 줄로 (기관경쟁률은 사용자 요청으로 뺌)
     if (r.results.retailCompetition != null) return { main: `상장 ${fmtYMD(d.listing)}`, sub: `일반경쟁률 ${fmtComp(r.results.retailCompetition)}` };
-    const merged = r.listingType === 'spac_merger' ? r.merger?.merged : undefined;
+    // 스팩합병은 지난 날인지와 상관없이 늘 합병일이 위, 상장일이 아래
+    if (r.listingType === 'spac_merger' && (r.merger?.merged || d.listing)) return { main: `합병 ${spanYMD(r.merger?.merged) || '미정'}`, sub: `상장 ${spanYMD(d.listing) || '미정'}` };
     const steps: [string, string | undefined, string | undefined][] = [
-      ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['합병', merged, undefined], ['상장', d.listing, undefined]];
+      ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]];
     if (!steps.some(([, a]) => a)) return { main: '일정 미정', sub: '' };
     // 남은 일정을 차례로: 바로 다음 것은 굵게, 그다음은 아래 줄에. 상장일이 아직 없으면 미정이라고 적는다
     const [main, sub, more] = steps.filter(([k, a, b]) => k === '상장' || (a && (b ?? a) >= today)).map(([k, a, b]) => `${k} ${spanYMD(a, b) || '미정'}`);
-    return { main, sub: sub ?? (merged ? `합병 ${fmtYMD(merged)}` : ''), ...(more ? { more } : {}) };
+    return { main, sub: sub ?? '', ...(more ? { more } : {}) };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
   const listed = `상장 ${fmtYMD(d.listing)}`;

@@ -1282,3 +1282,22 @@ describe('휴대폰 공모 진행: 공모가와 시총', () => {
     expect(lines({ offer: { underwriters: [], finalPrice: 10000 } }, { listing: '2026-12-10' }, /^상장\s*\d/).at(-1)).toBe('첫날 유통 25.0%');
   });
 });
+
+describe('휴대폰 기업명 아래 밴드 위치', () => {
+  const show = (offer: object, dates: object, tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'bg', name: '밴드사', reviewOutcome: 'approved', dates: { registrationFiled: '2026-10-01', ...dates }, offer: { underwriters: [], ...offer }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(screen.getByTestId('company-row')).queryByTestId('band-gauge'); };
+  const band = { priceBandLow: 9000, priceBandHigh: 11000 }, sub = { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' };
+  it('is the last line of the name cell on 공모 진행 and 상장, drawn like the 상장기업 list', () => {
+    for (const [d, tab] of [[sub, /^공모 진행/], [{ listing: '2026-12-10' }, /^상장\s*\d/]] as const) {
+      const g = show({ ...band, finalPrice: 9000 }, d, tab)!; expect(g.textContent).toBe('하단'); expect(g.dataset.pos).toBe('bottom'); expect(g.querySelectorAll('i')).toHaveLength(5);
+      const cell = screen.getByTestId('band-phone'); expect(cell.parentElement!.lastElementChild).toBe(cell); expect(cell.parentElement!.textContent).toContain('밴드사');
+    }
+  });
+  it('is left out before the price is set, without a band, and on the review tabs', () => {
+    expect(show(band, sub, /^공모 진행/)).toBeNull(); expect(show({ finalPrice: 9000 }, sub, /^공모 진행/)).toBeNull();
+    expect(show({ ...band, finalPrice: 9000 }, { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01', registrationFiled: undefined }, /^심사 결과/)).toBeNull();
+  });
+  it('only shows on phones; wider screens already write the position in the price column', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+    expect(css).toMatch(/\.nm \.bandPhone \{ display: none; \}/); expect(css).toMatch(/@media \(max-width: 640px\) \{ \.nm \.bandPhone \{ display: block/);
+  });
+});
