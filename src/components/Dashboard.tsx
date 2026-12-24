@@ -371,7 +371,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const sb = tab === 'subscription' && !pk;
   const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계
   const mc = tab === 'listing_scheduled' && !pk;   // 상장 예정: 상장일은 단계 칸에 있으니 공모가 기준 시가총액을 보인다
-  const ff = !rv;   // 신고서를 낸 뒤의 모든 탭: 상장일 유통가능 비율. 자리를 내려고 트랙은 회사 이름 아래에
+  const ff = !rv;   // 신고서를 낸 뒤의 모든 탭: 상장일 유통가능 비율
   const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
@@ -392,7 +392,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       {note && <span className={s.yearNote}>{note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
-      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span>{hd && <span className={s.trackCol}>최대주주</span>}<span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}{ff && <span className={s.r}>상장일<br />유통가능</span>}<span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>{hd ? '최대주주' : '트랙'}</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}{ff && <span className={s.r}>상장일<br />유통가능</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -410,9 +410,9 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
             <li key={r.id} data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i + 1}</span>
-                <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}</div>
+                <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}</div>
                 {hd ? <div className={`${s.col} ${s.trackCol} ${s.holder}`} data-testid="holder"><b>{holder ? holderName(holder) : <small className={s.trackWait}>미확인</small>}</b><span>{holderPct != null ? `${holderPct}%` : ' '}</span></div>
-                  : null}
+                  : <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span></div>
                 {pl ? <>
@@ -551,7 +551,7 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
     : o.priceBandLow != null && o.priceBandHigh != null ? `희망 ${o.priceBandLow.toLocaleString('ko-KR')}~${won(o.priceBandHigh)}` : '';
   const x = kind === '상장' ? r.results.retailCompetition : r.results.institutionalCompetition;
   const comp = x != null ? `${kind === '상장' ? '일반경쟁률' : '기관경쟁률'} ${fmtComp(x)}` : '';
-  return [MARKET_LABEL[r.market], trackLabel(r), price, comp, leadBrokers(r)[0]].filter((t): t is string => !!t);
+  return [MARKET_LABEL[r.market], trackLabel(r), price, leadBrokers(r)[0], comp].filter((t): t is string => !!t);
 }
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -573,7 +573,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
-                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><em className={s.evKind} data-kind={e.kind} data-testid="ev-kind">{e.kind}</em><b>{e.name}</b></Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j}>{j === 1 && hasTypeTag(byId.get(e.id)!) ? <TypeTag r={byId.get(e.id)!} /> : t}</span>)}</small>}</li>
+                <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><em className={s.evKind} data-kind={e.kind} data-testid="ev-kind">{e.kind}</em><b>{e.name}</b></Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j} className={t.includes('경쟁률') ? s.evComp : undefined}>{j === 1 && hasTypeTag(byId.get(e.id)!) ? <TypeTag r={byId.get(e.id)!} /> : t}</span>)}</small>}</li>
               ))}
             </ul>
           </div>

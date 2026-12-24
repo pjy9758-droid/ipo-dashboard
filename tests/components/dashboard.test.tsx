@@ -176,14 +176,14 @@ describe('Dashboard', () => {
     expect(within(list).getByTestId('review-days').textContent).toContain('103일');   // 8.1 청구 → 11.12 승인
     expect(screen.getByText('승인, 효력 만료')).toBeTruthy();
   });
-  it('home list shows the track under the company name, and a 최대주주 column before the filing', () => {
+  it('home list has a 트랙 column from the filing on, 최대주주 before it', () => {
     const rs = [rec({ id: 't1', name: '특례사', track: 'tech', dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
       rec({ id: 't2', name: '스팩사', listingType: 'spac', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } }),
       rec({ id: 't3', name: '모름사', dates: { preReviewFiled: '2026-12-01' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
-    expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
-    expect(listRow('특례사').querySelector('[data-testid="track-inline"]')!.textContent).toBe('기술특례');
-    expect(listRow('스팩사').querySelector('[data-testid="track-inline"]')!.textContent).toBe('스팩');
+    expect(screen.getByTestId('list-head').textContent).toContain('트랙');
+    expect(listRow('특례사').querySelector('[data-testid="track"]')!.textContent).toBe('기술특례');
+    expect(listRow('스팩사').querySelector('[data-testid="track"]')!.textContent).toBe('스팩');
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     expect(listRow('모름사').querySelector('[data-testid="track"]')).toBeNull(); expect(listRow('모름사').querySelector('[data-testid="holder"]')!.textContent!.trim()).toBe('미확인');
   });
@@ -317,10 +317,11 @@ describe('Dashboard', () => {
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
     expect(today.firstElementChild!.textContent).toBe('15화오늘');   // 휴대폰은 날짜 밑, PC는 요일 옆 (일정 줄이 밀리지 않게)
-    // 가운뎃점으로 잇지 않고 칸마다 따로, 한 줄에 (시장, 가격, 경쟁률, 주관사)
+    // 가운뎃점으로 잇지 않고 칸마다 따로 (첫 줄 시장, 가격, 주관사 / 아랫줄 경쟁률)
     const item = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!;
     const info = (n: string) => [...item(n).querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
-    expect(info('오늘상장')).toBe('코스닥|12,000원|일반경쟁률 1,234.5:1|미래');   // 확정 공모가는 '공모가' 글자 없이 (한 줄에 들어가게)   // 상장은 일반경쟁률, 청약은 기관경쟁률
+    expect(info('오늘상장')).toBe('코스닥|12,000원|미래|일반경쟁률 1,234.5:1');   // 확정 공모가는 '공모가' 글자 없이 (한 줄에 들어가게)   // 상장은 일반경쟁률, 청약은 기관경쟁률
+    expect(item('오늘상장').querySelector('[data-testid="ev-info"]')!.lastElementChild!.className).toMatch(/evComp/);
     expect(info('내일청약')).toBe('코스피|희망 9,500~11,500원|한투');
     // 종류는 이름 앞 색 꼬리표, 이름은 굵게
     const link = within(week).getByRole('link', { name: /오늘상장/ });
@@ -854,7 +855,7 @@ describe('휴대폰 머리 문장: 쉼표마다 줄 바꿈', () => {
 });
 
 describe('휴대폰 홈 목록: 시장·주관사 옆 트랙', () => {
-  it('shows the track next to the market and broker on every width', () => {
+  it('shows the track next to the market and broker, only on phones (PC has its own column)', () => {
     const rs = [rec({ id: 'm1', name: '특례폰', track: 'tech', offer: { underwriters: ['가증권'] } as never, dates: { registrationFiled: '2026-11-20', demandForecastStart: '2026-12-20' } }),
       rec({ id: 'm2', name: '모름폰', dates: { registrationFiled: '2026-11-21', demandForecastStart: '2026-12-21' } })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
@@ -862,7 +863,8 @@ describe('휴대폰 홈 목록: 시장·주관사 옆 트랙', () => {
     expect(t!.textContent).toBe('기술특례');
     expect(listRow('모름폰').querySelector('[data-testid="track-inline"]')).toBeNull();
     const css = readFileSync('src/components/dashboard.module.css', 'utf8');
-    expect(css).not.toMatch(/\.trackInline\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/\.trackInline\s*\{[^}]*display:\s*none/);
+    expect(css).toMatch(/@media \(max-width: 960px\)[^@]*\.trackInline\s*\{[^}]*display:\s*inline/);
   });
 });
 
@@ -1155,11 +1157,11 @@ describe('상장일 유통가능 비율', () => {
     expect(cell('유통사')).toBe('30.3%362만주'); expect(cell('모름사')).toMatch(/^미확인/); expect(cell('스팩사')).toMatch(/^—/);
     expect(phone('유통사')).toBe('유통가능 30.3%'); expect(phone('모름사')).toBe('유통가능 미확인'); expect(phone('스팩사')).toBeUndefined();
   });
-  it('is on every tab from 신고서 제출 on, with the track under the company name instead of its own column', () => {
+  it('is on every tab from 신고서 제출 on', () => {
     const D = { preReviewFiled: '2026-07-01', registrationFiled: '2026-11-19' };
     const xs = [['신고사', {}, /^신고서 제출/], ['예측사', { demandForecastStart: '2026-12-10', demandForecastEnd: '2026-12-16' }, /^수요예측/], ['청약사', { demandForecastStart: '2026-12-01', demandForecastEnd: '2026-12-05', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' }, /^청약/]] as const;
     render(<Dashboard records={xs.map(([name, d], i) => rec({ id: `e${i}`, name, track: 'tech', dates: { ...D, ...d } } as never))} meta={okMeta} today="2026-12-14" floats={{ e0: { n: 900_000, pct: 0.25, before: true }, e1: { n: 900_000, pct: 0.25, before: true }, e2: { n: 900_000, pct: 0.25, before: true } }} />);
-    for (const [n, , tab] of xs) { fireEvent.click(screen.getByRole('tab', { name: tab })); expect(screen.getByTestId('list-head').textContent).toContain('상장일유통가능'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙'); expect(cell(n)).toBe('25.0%확약 반영 전'); expect(phone(n)).toBe('유통가능 25.0%'); }
+    for (const [n, , tab] of xs) { fireEvent.click(screen.getByRole('tab', { name: tab })); expect(screen.getByTestId('list-head').textContent).toContain('상장일유통가능'); expect(screen.getByTestId('list-head').textContent).toContain('트랙'); expect(cell(n)).toBe('25.0%확약 반영 전'); expect(phone(n)).toBe('유통가능 25.0%'); }
   });
   it('is on 상장 예정 too, saying when institutional lock-ups are not in yet, and not before a filing', () => {
     show(); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
