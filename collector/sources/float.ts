@@ -85,7 +85,7 @@ function carriedCells(xml: string): boolean[][] {
   return out;
 }
 
-const RATIO = /지분율|비율|비중|%/, LOCK = /매각\s*제한|유통\s*제한|보호\s*예수|의무\s*보유|의무\s*예탁|매도\s*제한/, FREE = /유통\s*가능/, PERIOD = /기간|시점|해제/;
+const RATIO = /지분율|비율|비중|%/, LOCK = /매각\s*제한|유통\s*제한|보호\s*예수|의무\s*보유|의무\s*예탁|매도\s*(?:제한|금지)|유통\s*불가/, FREE = /유통\s*가능/, PERIOD = /기간|시점|해제/;
 
 /** 누구 물량인지 크게 묶기 */
 export function holderGroup(t: string): string {
@@ -95,6 +95,30 @@ export function holderGroup(t: string): string {
   if (/자기주식|자사주/.test(x)) return '자기주식';
   if (/최대주주|특수관계|임원/.test(x)) return '최대주주 등';
   return '기존 주주';
+}
+
+/** 줄을 '유통제한물량'과 '유통가능물량' 두 묶음으로 나누고 주식 수는 한 칸에 적은 옛 모양 */
+function readBlocks(body: string[][], carried: boolean[][], head: string[], perC: number[]): FloatTable | undefined {
+  const flat = (x: string) => x.replace(/\s/g, ''), at = head.findIndex(h => /주식\s*수|보통주|수량/.test(h) && !/공모\s*전|지분율|비율/.test(h)), p = perC[0];
+  if (at < 1) return undefined;
+  const totalRow = body.filter(r => /합계|총계|^계$/.test(flat(r[0]))).at(-1), total = cellNum(totalRow?.[at]);
+  if (!total) return undefined;
+  let free = 0, lock = 0, unknown = 0; const by = new Map<number, { n: number; who: Map<string, number> }>();
+  for (const [i, r] of body.entries()) {
+    const kind = flat(r[0]), label = r.slice(0, at).map(flat);
+    if (/합계|총계|^계$/.test(kind) || label.some(x => /소계|합계|^계$/.test(x)) || (label.length > 1 && label.every(x => x === kind))) continue;
+    const n = carried[i]?.[at] ? 0 : cellNum(r[at]) ?? 0;
+    if (!n) continue;
+    if (/유통가능/.test(kind)) { free += n; continue; }
+    if (!LOCK.test(kind)) return undefined;
+    lock += n;
+    const m = lockMonths(r[p] ?? '');
+    if (m === undefined) { unknown += n; continue; }
+    const e = by.get(m) ?? { n: 0, who: new Map<string, number>() }, w = holderGroup(r.slice(1, at).join(' '));
+    e.n += n; e.who.set(w, (e.who.get(w) ?? 0) + n); by.set(m, e);
+  }
+  if (!free || !lock || Math.abs(free + lock - total) > Math.max(2, total * 0.0005) || unknown > lock * 0.1) return undefined;
+  return { total, free, lock: [...by].sort((x, y) => x[0] - y[0]).map(([m, e]) => ({ m, n: e.n, who: Object.fromEntries([...e.who].sort((x, y) => y[1] - x[1])) })), ...(unknown ? { unknown } : {}) };
 }
 
 /** 주주별 '상장 후 유통제한 및 유통가능 주식 수' 표 하나 */
@@ -107,7 +131,8 @@ export function readFloatTable(xml: string): FloatTable | undefined {
   const cols = (f: (h: string) => boolean) => head.flatMap((h, i) => (f(h) ? [i] : []));
   const freeC = cols(h => FREE.test(h) && !RATIO.test(h) && !PERIOD.test(h)), lockC = cols(h => LOCK.test(h) && !FREE.test(h) && !RATIO.test(h) && !/기간|시점|해제|사유|근거|비고|여부/.test(h));
   const perC = [...cols(h => PERIOD.test(h)), ...cols(h => /비고|사유/.test(h))];
-  if (!freeC.length || !lockC.length || !perC.length) return undefined;
+  if (!freeC.length || !lockC.length) return perC.length ? readBlocks(rows.slice(k), carried.slice(k), head, perC) : undefined;
+  if (!perC.length) return undefined;
   const body = rows.slice(k).map((r, i) => ({ r, c: carried[k + i] ?? [] }));
   const isSum = (r: string[]) => r.slice(0, 4).some(c => /소\s*계|합\s*계|총\s*계|^계$/.test(c));
   const totalRow = body.filter(({ r }) => /합\s*계|총\s*계|^\s*계\s*$/.test(r[0]) && !/소\s*계/.test(r[0])).at(-1)?.r;
@@ -177,8 +202,8 @@ export function floatInfo(tables: string[]): FloatInfo | undefined {
   const s = last(readFloatSchedule);
   // 정정 전 표가 앞에 실린 신고서가 있어 마지막 표를 쓴다. 일부 주주만 적은 작은 표는 거른다
   const hs = tables.map(readFloatTable).filter((x): x is FloatTable => !!x), top = Math.max(0, ...hs.map(x => x.total));
-  const h = hs.filter(x => x.total >= top * 0.7 && (!s || Math.abs(x.total - s.total) <= s.total * 0.02)).at(-1);
-  const same = s && h && Math.abs(s.steps[0].n - h.free) <= h.total * 0.02;
+  const fit = hs.filter(x => x.total >= top * 0.7 && (!s || Math.abs(x.total - s.total) <= s.total * 0.02)), agree = (x: FloatTable) => !!s && Math.abs(s.steps[0].n - x.free) <= x.total * 0.02;
+  const h = fit.filter(agree).at(-1) ?? fit.at(-1), same = h && agree(h);
   const who = h && (!s || same) ? Object.fromEntries(h.lock.map(x => [String(x.m), x.who])) : undefined;
   const short = s && s.total - s.steps.at(-1)!.n > s.total * 0.001;
   if (s && !(short && same && h && !h.unknown)) { const left = s.total - s.steps.at(-1)!.n; return { total: s.total, steps: s.steps, ...(who ? { who } : {}), src: 'period', ...(left > s.total * 0.001 ? { left } : {}) }; }

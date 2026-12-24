@@ -74,3 +74,17 @@ describe('확약 기간을 주나 날로 적은 표', () => {
 describe('정정 전·후 표가 같이 실린 신고서', () => {
   it('takes the corrected (last) table even when the offering shrank', () => { expect(floatInfo([ff('holders-before.xml'), ff('holders-after.xml')])!.steps[0].n).toBe(5659400); });
 });
+describe('옛 신고서의 표', () => {
+  it('reads tables split into 유통제한 and 유통가능 blocks with one share column', () => {
+    const e = readFloatTable(ff('block-ecopro.xml'))!; expect([e.total, e.free, e.unknown]).toEqual([19850000, 7954723, 145277]); expect(e.lock.map(x => [x.m, x.n])).toEqual([[6, 2230000], [12, 600000], [24, 8920000]]);
+    const s = readFloatTable(ff('block-settle.xml'))!; expect([s.total, s.free, s.unknown]).toEqual([9267000, 4976786, undefined]); expect(s.lock.map(x => [x.m, x.n])).toEqual([[1, 508232], [6, 3781982]]);
+  });
+  it('reads 매도금지물량 columns', () => { const c = readFloatTable(ff('holders-chunlab.xml'))!; expect([c.total, c.free]).toEqual([3808948, 1494123]); expect(c.lock.map(x => x.m)).toEqual([1, 3, 12]); });
+});
+describe('주주 표가 여럿일 때', () => {
+  it('prefers the one whose day-one shares agree with the period table', () => {
+    const other = ff('holders-air.xml').replaceAll('2,871,650', '2,071,650').replaceAll('1,200,000', '400,000').replaceAll('8,174,789', '8,174,789').replaceAll('5,303,139', '6,103,139').replaceAll('36,000', '836,000');
+    expect(readFloatTable(other)!.free).toBe(2071650);
+    expect(floatInfo([ff('schedule-air.xml'), ff('holders-air.xml'), other])!).toMatchObject({ src: 'holders', steps: [{ m: 0, n: 2871650 }, {}, {}, {}, {}] });
+  });
+});
