@@ -41,7 +41,7 @@ def filings(d):
         except Exception: time.sleep(2 * (i + 1))
     return []
 def one(d):
-    if time.time() - T0 > 1560: return
+    if time.time() - T0 > 3300: return
     res = {'name': d['name'], 'filed': d['filed'], 'seen': []}
     for no in (filings(d) or [d['key']])[:7]:
         t = doc(no)

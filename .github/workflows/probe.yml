@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: "/.github/\n/data/raw.json", sparse-checkout-cone-mode: false }
-      - name: 유통가능물량 표 읽기 (최신 공시부터)
+      - name: 유통가능물량 표 읽기 (2021년 초 이전)
         env: { K: '${{ secrets.DART_API_KEY }}' }
         run: python3 repo/.github/probe-float.py
       - name: Save responses to probe-data branch
