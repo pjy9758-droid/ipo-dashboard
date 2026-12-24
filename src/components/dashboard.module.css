@@ -307,6 +307,7 @@
   .mKey { display: block; text-align: right; white-space: nowrap; }
   .mKey b { display: block; font-size: 16px; font-weight: 700; }
   .mKey span { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; }
+  .mKey span span { display: inline; font-size: inherit; margin: 0; }
   .mKey[data-tone="green"] b { color: #0f9d58; } .mKey[data-tone="red"] b, .mKey[data-tone="up"] b { color: var(--up, #f04452); }
   .mKey[data-tone="gray"] b { color: var(--g500); } .mKey[data-tone="down"] b { color: var(--down, #3182f6); }
 }
