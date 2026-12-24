@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import { CompanyDetail } from '@/components/CompanyDetail';
@@ -87,5 +88,14 @@ describe('비교회사 칸 여백', () => {
     const css = (await import('node:fs')).readFileSync('src/components/company.module.css', 'utf-8');
     expect(Number(css.match(/\.ai \.simScroll \{ margin-top: (\d+)px/)![1])).toBeGreaterThanOrEqual(32);
     expect(css).toMatch(/\.ai ul\.peerList \{ margin: \d+px 0 \d+px;/);   // 왼쪽 들여쓰기 없음
+  });
+});
+
+describe('유통물량의 자리', () => {
+  it('comes right under the similar deals, before the other company facts', () => {
+    const src = readFileSync('src/components/CompanyDetail.tsx', 'utf8');
+    const peers = src.indexOf('<PeersBox id='), float = src.indexOf('<FloatBox entry='), grid = src.indexOf('className={s.grid}');
+    expect(peers).toBeGreaterThan(0); expect(float).toBeGreaterThan(peers); expect(float).toBeLessThan(grid);
+    expect(src.slice(src.indexOf('\n', peers), float)).not.toMatch(/<section|<[A-Z]\w+ /);
   });
 });

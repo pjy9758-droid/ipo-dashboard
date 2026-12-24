@@ -148,6 +148,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
 
         {brief && <AiBriefBox b={brief} />}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
+        {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
 
         <div className={s.grid}>
           {isMerger ? <MergerBox r={r} /> : <>
@@ -234,7 +235,6 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             </dl>
           </section></>}
         </div>
-        {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
         {history.length > 0 && <HistoryBox events={history} />}
 
         <section className={s.links}>

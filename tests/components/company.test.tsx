@@ -48,7 +48,7 @@ describe('CompanyDetail', () => {
   it('is laid out in our own order: key figures, then the IPO steps, then the company', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     const heads = screen.getAllByRole('heading', { level: 2 }).map(h => h.firstChild?.textContent?.trim());
-    expect(heads.slice(0, 6)).toEqual(['공모가 산정', '수요예측·청약', '인수단', '상장 후 성과', '회사 정보', '재무 요약']);
+    expect(heads.slice(0, 7)).toEqual(['유통가능물량과 보호예수', '공모가 산정', '수요예측·청약', '인수단', '상장 후 성과', '회사 정보', '재무 요약']);
     const kf = screen.getByTestId('keyfacts');
     expect(within(kf).getAllByRole('term').map(t => t.textContent)).toEqual(['확정공모가', '공모금액', '기관경쟁률', '일반경쟁률', '첫날 수익률']);
     for (const old of ['기업 개요', '공모 정보', '청약 일정', '주간사', '총 공모 주식 수', '진행 상황', '본점 소재지', '기관투자자 등'])
