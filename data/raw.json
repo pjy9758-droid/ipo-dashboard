@@ -20044,19 +20044,6 @@
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000133"
   },
   {
-   "name": "피라인모터스",
-   "market": "KOSDAQ",
-   "preReviewFiled": "2024-12-27",
-   "reviewResult": "2025-04-07",
-   "outcome": "withdrawn",
-   "resultRaw": "심사 철회",
-   "typeHint": "신규상장",
-   "underwriters": [
-    "대신증권(주)"
-   ],
-   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
-  },
-  {
    "name": "아이티켐",
    "market": "KOSDAQ",
    "preReviewFiled": "2024-12-24",
@@ -20068,6 +20055,19 @@
     "KB증권(주)"
    ],
    "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240521000223"
+  },
+  {
+   "name": "피라인모터스",
+   "market": "KOSDAQ",
+   "preReviewFiled": "2024-12-27",
+   "reviewResult": "2025-04-07",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
+   "typeHint": "신규상장",
+   "underwriters": [
+    "대신증권(주)"
+   ],
+   "kindUrl": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20240731000160"
   },
   {
    "name": "넥스트젠바이오",
@@ -51438,1525 +51438,1056 @@
    "month3": 8950,
    "month6": 7350,
    "year1": 7870,
-   "latest": 5700,
-   "latestDate": "2026-12-23"
+   "latest": 5640,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "서울보증보험",
    "listing": "2025-03-14",
    "firstDayClose": 32000,
    "stockCode": "031210",
-   "month1": 32850,
-   "month3": 41250,
-   "month6": 44750,
-   "year1": 57500,
-   "latest": 37750,
-   "latestDate": "2026-12-23"
+   "latest": 32000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "LG씨엔에스",
    "listing": "2025-02-05",
    "firstDayClose": 55800,
    "stockCode": "064400",
-   "month1": 47400,
-   "month3": 52600,
-   "month6": 71800,
-   "year1": 72000,
-   "latest": 97900,
-   "latestDate": "2026-12-23"
+   "latest": 55800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "티엠씨",
    "listing": "2025-12-15",
    "firstDayClose": 16770,
    "stockCode": "217590",
-   "month1": 12670,
-   "month3": 17950,
-   "month6": 18980,
-   "year1": 9630,
-   "latest": 9030,
-   "latestDate": "2026-12-23"
+   "latest": 16770,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "명인제약",
    "listing": "2025-10-01",
    "firstDayClose": 121900,
    "stockCode": "317450",
-   "month1": 74800,
-   "month3": 61600,
-   "month6": 52500,
-   "year1": 42150,
-   "latest": 43300,
-   "latestDate": "2026-12-23"
+   "latest": 121900,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "대한조선",
    "listing": "2025-08-01",
    "firstDayClose": 92400,
    "stockCode": "439260",
-   "month1": 85900,
-   "month3": 74100,
-   "month6": 71200,
-   "year1": 46350,
-   "latest": 40650,
-   "latestDate": "2026-12-23"
+   "latest": 92400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "씨케이솔루션",
    "listing": "2025-03-17",
-   "firstDayClose": 6331,
+   "firstDayClose": 18760,
    "stockCode": "480370",
-   "adjOfferPrice": 5062,
-   "month1": 4148,
-   "month3": 3648,
-   "month6": 3409,
-   "year1": 2780,
-   "latest": 1640,
-   "latestDate": "2026-12-23"
+   "latest": 18760,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "달바글로벌",
    "listing": "2025-05-22",
    "firstDayClose": 110100,
    "stockCode": "483650",
-   "month1": 172500,
-   "month3": 172800,
-   "month6": 130000,
-   "year1": 236500,
-   "latest": 141300,
-   "latestDate": "2026-12-23"
+   "latest": 110100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "디비금융제14호스팩",
    "listing": "2025-07-22",
    "firstDayClose": 1987,
    "stockCode": "0004Y0",
-   "month1": 1996,
-   "month3": 2005,
-   "month6": 2015,
-   "year1": 2005,
-   "latest": 1992,
-   "latestDate": "2026-12-23"
+   "latest": 1987,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아크릴",
    "listing": "2025-12-16",
    "firstDayClose": 67000,
    "stockCode": "0007C0",
-   "month1": 27600,
-   "month3": 41450,
-   "month6": 22400,
-   "year1": 13740,
-   "latest": 15830,
-   "latestDate": "2026-12-23"
+   "latest": 67000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에스엔시스",
    "listing": "2025-08-19",
    "firstDayClose": 45000,
    "stockCode": "0008Z0",
-   "month1": 44750,
-   "month3": 34600,
-   "month6": 32050,
-   "year1": 24150,
-   "latest": 21200,
-   "latestDate": "2026-12-23"
+   "latest": 45000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에임드바이오",
    "listing": "2025-12-04",
    "firstDayClose": 44000,
    "stockCode": "0009K0",
-   "month1": 56100,
-   "month3": 65300,
-   "month6": 27700,
-   "year1": 18970,
-   "latest": 18300,
-   "latestDate": "2026-12-23"
+   "latest": 44000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "제이피아이헬스케어",
    "listing": "2025-08-21",
    "firstDayClose": 21700,
    "stockCode": "0010V0",
-   "month1": 19210,
-   "month3": 17380,
-   "month6": 14920,
-   "year1": 8880,
-   "latest": 6540,
-   "latestDate": "2026-12-23"
+   "latest": 21700,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼진식품",
    "listing": "2025-12-22",
    "firstDayClose": 19210,
    "stockCode": "0013V0",
-   "month1": 9330,
-   "month3": 7700,
-   "month6": 5310,
-   "year1": 4445,
-   "latest": 4420,
-   "latestDate": "2026-12-23"
+   "latest": 19210,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "그린광학",
    "listing": "2025-11-17",
    "firstDayClose": 22850,
    "stockCode": "0015G0",
-   "month1": 18110,
-   "month3": 41000,
-   "month6": 28200,
-   "year1": 9080,
-   "latest": 12970,
-   "latestDate": "2026-12-23"
+   "latest": 22850,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아로마티카",
    "listing": "2025-11-27",
    "firstDayClose": 19920,
    "stockCode": "0015N0",
-   "month1": 10440,
-   "month3": 14040,
-   "month6": 6660,
-   "year1": 5540,
-   "latest": 9030,
-   "latestDate": "2026-12-23"
+   "latest": 19920,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "페스카로",
    "listing": "2025-12-10",
    "firstDayClose": 27100,
    "stockCode": "0015S0",
-   "month1": 16800,
-   "month3": 17980,
-   "month6": 9190,
-   "year1": 7130,
-   "latest": 10460,
-   "latestDate": "2026-12-23"
+   "latest": 27100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "KB제32호스팩",
    "listing": "2025-07-04",
    "firstDayClose": 1986,
    "stockCode": "0037T0",
-   "month1": 2000,
-   "month3": 1999,
-   "month6": 2005,
-   "year1": 1996,
-   "latest": 1996,
-   "latestDate": "2026-12-23"
+   "latest": 1986,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "교보18호스팩",
    "listing": "2025-08-14",
    "firstDayClose": 1984,
    "stockCode": "0041B0",
-   "month1": 2035,
-   "month3": 2055,
-   "month6": 2105,
-   "year1": 2010,
-   "latest": 1995,
-   "latestDate": "2026-12-23"
+   "latest": 1984,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엘에스스팩1호",
    "listing": "2025-07-22",
    "firstDayClose": 2600,
    "stockCode": "0041J0",
-   "month1": 1998,
-   "month3": 2005,
-   "month6": 2010,
-   "year1": 1990,
-   "latest": 1977,
-   "latestDate": "2026-12-23"
+   "latest": 2600,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "하나35호스팩",
    "listing": "2025-08-06",
    "firstDayClose": 1985,
    "stockCode": "0041L0",
-   "month1": 1995,
-   "month3": 1995,
-   "month6": 2005,
-   "year1": 1993,
-   "latest": 1991,
-   "latestDate": "2026-12-23"
+   "latest": 1985,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼성스팩10호",
    "listing": "2025-08-21",
    "firstDayClose": 1977,
    "stockCode": "0044K0",
-   "month1": 1990,
-   "month3": 1995,
-   "month6": 2060,
-   "year1": 1987,
-   "latest": 1981,
-   "latestDate": "2026-12-23"
+   "latest": 1977,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엔에이치스팩32호",
    "listing": "2025-12-05",
    "firstDayClose": 3840,
    "stockCode": "0054V0",
-   "month1": 2000,
-   "month3": 2035,
-   "month6": 2035,
-   "year1": 2005,
-   "latest": 1998,
-   "latestDate": "2026-12-23"
+   "latest": 3840,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "비엔케이제3호스팩",
    "listing": "2025-11-21",
    "firstDayClose": 2100,
    "stockCode": "0068Y0",
-   "month1": 1994,
-   "month3": 2045,
-   "month6": 2000,
-   "year1": 1996,
-   "latest": 1988,
-   "latestDate": "2026-12-23"
+   "latest": 2100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼성스팩11호",
    "listing": "2025-09-30",
    "firstDayClose": 1988,
    "stockCode": "0071M0",
-   "month1": 2005,
-   "month3": 2000,
-   "month6": 2020,
-   "year1": 1980,
-   "latest": 1981,
-   "latestDate": "2026-12-23"
+   "latest": 1988,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "KB제33호스팩",
    "listing": "2025-09-30",
    "firstDayClose": 1976,
    "stockCode": "0072Z0",
-   "month1": 1979,
-   "month3": 1987,
-   "month6": 2005,
-   "year1": 1970,
-   "latest": 1961,
-   "latestDate": "2026-12-23"
+   "latest": 1976,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "메리츠제1호스팩",
    "listing": "2025-12-15",
    "firstDayClose": 2045,
    "stockCode": "0088D0",
-   "month1": 2015,
-   "month3": 2220,
-   "month6": 2160,
-   "year1": 2025,
-   "latest": 2000,
-   "latestDate": "2026-12-23"
+   "latest": 2045,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "신영스팩11호",
    "listing": "2025-11-24",
    "firstDayClose": 2005,
    "stockCode": "0091W0",
-   "month1": 2005,
-   "month3": 2090,
-   "month6": 2065,
-   "year1": 2050,
-   "latest": 2030,
-   "latestDate": "2026-12-23"
+   "latest": 2005,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "미래에셋비전스팩8호",
    "listing": "2025-11-27",
    "firstDayClose": 1982,
    "stockCode": "0093G0",
-   "month1": 1994,
-   "month3": 2020,
-   "month6": 1997,
-   "year1": 1970,
-   "latest": 1966,
-   "latestDate": "2026-12-23"
+   "latest": 1982,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼성스팩12호",
    "listing": "2025-11-28",
    "firstDayClose": 3030,
    "stockCode": "0096B0",
-   "month1": 2005,
-   "month3": 2040,
-   "month6": 1996,
-   "year1": 1983,
-   "latest": 1973,
-   "latestDate": "2026-12-23"
+   "latest": 3030,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "미래에셋비전스팩9호",
    "listing": "2025-12-01",
    "firstDayClose": 3335,
    "stockCode": "0096D0",
-   "month1": 1990,
-   "month3": 2020,
-   "month6": 1998,
-   "year1": 1975,
-   "latest": 1996,
-   "latestDate": "2026-12-23"
+   "latest": 3335,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "미래에셋비전스팩10호",
    "listing": "2025-12-23",
    "firstDayClose": 1991,
    "stockCode": "0097F0",
-   "month1": 1970,
-   "month3": 2000,
-   "month6": 1992,
-   "year1": 1974,
-   "latest": 1956,
-   "latestDate": "2026-12-23"
+   "latest": 1991,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "교보19호스팩",
    "listing": "2025-12-12",
    "firstDayClose": 2030,
    "stockCode": "0098T0",
-   "month1": 2025,
-   "month3": 2075,
-   "month6": 2020,
-   "year1": 1980,
-   "latest": 1975,
-   "latestDate": "2026-12-23"
+   "latest": 2030,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "미래에셋비전스팩11호",
    "listing": "2025-12-22",
    "firstDayClose": 2210,
    "stockCode": "0099W0",
-   "month1": 1968,
-   "month3": 2005,
-   "month6": 1994,
-   "year1": 1969,
-   "latest": 1969,
-   "latestDate": "2026-12-23"
+   "latest": 2210,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "IBKS제25호스팩",
    "listing": "2025-12-19",
-   "firstDayClose": 2864,
+   "firstDayClose": 2715,
    "stockCode": "0099X0",
-   "adjOfferPrice": 2110,
-   "month1": 2247,
-   "month3": 2268,
-   "month6": 2231,
-   "latest": 1510,
-   "latestDate": "2026-12-23"
+   "latest": 2715,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "하나36호스팩",
    "listing": "2025-12-22",
    "firstDayClose": 1977,
    "stockCode": "0101C0",
-   "month1": 1967,
-   "month3": 2005,
-   "month6": 1999,
-   "year1": 1962,
-   "latest": 1960,
-   "latestDate": "2026-12-23"
+   "latest": 1977,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "유진스팩12호",
    "listing": "2025-12-11",
    "firstDayClose": 1985,
    "stockCode": "0105P0",
-   "month1": 1997,
-   "month3": 2020,
-   "month6": 1995,
-   "year1": 1984,
-   "latest": 1970,
-   "latestDate": "2026-12-23"
+   "latest": 1985,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "세나테크놀로지",
    "listing": "2025-11-14",
    "firstDayClose": 80200,
    "stockCode": "061090",
-   "month1": 51600,
-   "month3": 46750,
-   "month6": 49400,
-   "year1": 24750,
-   "latest": 29800,
-   "latestDate": "2026-12-23"
+   "latest": 80200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "쎄크",
    "listing": "2025-04-28",
    "firstDayClose": 13680,
    "stockCode": "081180",
-   "month1": 12880,
-   "month3": 9120,
-   "month6": 9230,
-   "year1": 14180,
-   "latest": 4420,
-   "latestDate": "2026-12-23"
+   "latest": 13680,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "와이즈넛",
    "listing": "2025-01-24",
    "firstDayClose": 10800,
    "stockCode": "096250",
-   "month1": 12950,
-   "month3": 13920,
-   "month6": 14120,
-   "year1": 10800,
-   "latest": 7930,
-   "latestDate": "2026-12-23"
+   "latest": 10800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한텍",
    "listing": "2025-03-20",
    "firstDayClose": 26400,
    "stockCode": "098070",
-   "month1": 42700,
-   "month3": 37200,
-   "month6": 51300,
-   "year1": 42150,
-   "latest": 16290,
-   "latestDate": "2026-12-23"
+   "latest": 26400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한라캐스트",
    "listing": "2025-08-20",
    "firstDayClose": 5920,
    "stockCode": "125490",
-   "month1": 7670,
-   "month3": 8810,
-   "month6": 19130,
-   "year1": 10830,
-   "latest": 13960,
-   "latestDate": "2026-12-23"
+   "latest": 5920,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "원일티엔아이",
    "listing": "2025-05-09",
    "firstDayClose": 35900,
    "stockCode": "136150",
-   "month1": 24900,
-   "month3": 24900,
-   "month6": 25550,
-   "year1": 18350,
-   "latest": 7180,
-   "latestDate": "2026-12-23"
+   "latest": 35900,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아이에스티이",
    "listing": "2025-02-12",
    "firstDayClose": 22500,
    "stockCode": "212710",
-   "month1": 12550,
-   "month3": 10900,
-   "month6": 10510,
-   "year1": 10850,
-   "latest": 3580,
-   "latestDate": "2026-12-23"
+   "latest": 22500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엠디바이스",
    "listing": "2025-03-07",
    "firstDayClose": 11100,
    "stockCode": "226590",
-   "month1": 9120,
-   "month3": 11320,
-   "month6": 10580,
-   "year1": 26850,
-   "latest": 8930,
-   "latestDate": "2026-12-23"
+   "latest": 11100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "싸이닉솔루션",
    "listing": "2025-07-07",
    "firstDayClose": 7960,
    "stockCode": "234030",
-   "month1": 8670,
-   "month3": 9230,
-   "month6": 8850,
-   "year1": 3585,
-   "latest": 2575,
-   "latestDate": "2026-12-23"
+   "latest": 7960,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "동방메디컬",
    "listing": "2025-02-13",
    "firstDayClose": 9680,
    "stockCode": "240550",
-   "month1": 10680,
-   "month3": 11200,
-   "month6": 10700,
-   "year1": 7920,
-   "latest": 7020,
-   "latestDate": "2026-12-23"
+   "latest": 9680,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "이지스",
    "listing": "2025-12-11",
    "firstDayClose": 20500,
    "stockCode": "261520",
-   "month1": 11040,
-   "month3": 10130,
-   "month6": 4540,
-   "year1": 4355,
-   "latest": 4360,
-   "latestDate": "2026-12-23"
+   "latest": 20500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "인투셀",
    "listing": "2025-05-23",
    "firstDayClose": 33200,
    "stockCode": "287840",
-   "month1": 39050,
-   "month3": 25600,
-   "month6": 58000,
-   "year1": 30750,
-   "latest": 15630,
-   "latestDate": "2026-12-23"
+   "latest": 33200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "동국생명과학",
    "listing": "2025-02-17",
-   "firstDayClose": 6265,
+   "firstDayClose": 12530,
    "stockCode": "303810",
-   "adjOfferPrice": 4500,
-   "month1": 4960,
-   "month3": 4620,
-   "month6": 4485,
-   "year1": 3470,
-   "latest": 1629,
-   "latestDate": "2026-12-23"
+   "latest": 12530,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아이티켐",
    "listing": "2025-08-07",
    "firstDayClose": 31050,
    "stockCode": "309710",
-   "month1": 19530,
-   "month3": 27250,
-   "month6": 36500,
-   "latest": 21000,
-   "latestDate": "2026-12-23"
+   "latest": 31050,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "그래피",
    "listing": "2025-08-25",
    "firstDayClose": 11260,
    "stockCode": "318060",
-   "month1": 9090,
-   "month3": 11980,
-   "month6": 61000,
-   "year1": 20150,
-   "latest": 11840,
-   "latestDate": "2026-12-23"
+   "latest": 11260,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아우토크립트",
    "listing": "2025-07-15",
    "firstDayClose": 30850,
    "stockCode": "331740",
-   "month1": 19020,
-   "month3": 14040,
-   "month6": 19240,
-   "year1": 7080,
-   "latest": 8090,
-   "latestDate": "2026-12-23"
+   "latest": 30850,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "지씨지놈",
    "listing": "2025-06-11",
    "firstDayClose": 11100,
    "stockCode": "340450",
-   "month1": 8740,
-   "month3": 7750,
-   "month6": 7790,
-   "year1": 5560,
-   "latest": 14190,
-   "latestDate": "2026-12-23"
+   "latest": 11100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "데이원컴퍼니",
    "listing": "2025-01-24",
    "firstDayClose": 7800,
    "stockCode": "373160",
-   "month1": 6810,
-   "month3": 7970,
-   "month6": 6170,
-   "year1": 4520,
-   "latest": 2160,
-   "latestDate": "2026-12-23"
+   "latest": 7800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "로킷헬스케어",
    "listing": "2025-05-12",
    "firstDayClose": 14750,
    "stockCode": "376900",
-   "month1": 17230,
-   "month3": 15710,
-   "month6": 39750,
-   "year1": 71500,
-   "latest": 23800,
-   "latestDate": "2026-12-23"
+   "latest": 14750,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "뉴로핏",
    "listing": "2025-07-25",
    "firstDayClose": 20300,
    "stockCode": "380550",
-   "month1": 11370,
-   "month3": 20500,
-   "month6": 22100,
-   "year1": 7570,
-   "latest": 7160,
-   "latestDate": "2026-12-23"
+   "latest": 20300,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "씨엠티엑스",
    "listing": "2025-11-20",
    "firstDayClose": 131600,
    "stockCode": "388210",
-   "month1": 93400,
-   "month3": 143600,
-   "month6": 115700,
-   "year1": 35850,
-   "latest": 38800,
-   "latestDate": "2026-12-23"
+   "latest": 131600,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "지에프씨생명과학",
    "listing": "2025-06-30",
    "firstDayClose": 32550,
    "stockCode": "388610",
-   "month1": 18950,
-   "month3": 21050,
-   "month6": 15470,
-   "year1": 5130,
-   "latest": 4860,
-   "latestDate": "2026-12-23"
+   "latest": 32550,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "대진첨단소재",
    "listing": "2025-03-06",
    "firstDayClose": 12110,
    "stockCode": "393970",
-   "month1": 17520,
-   "month3": 10460,
-   "month6": 6170,
-   "year1": 3065,
-   "latest": 2825,
-   "latestDate": "2026-12-23"
+   "latest": 12110,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "더핑크퐁컴퍼니",
    "listing": "2025-11-18",
    "firstDayClose": 41550,
    "stockCode": "403850",
-   "month1": 28400,
-   "month3": 22950,
-   "month6": 14410,
-   "year1": 11620,
-   "latest": 12350,
-   "latestDate": "2026-12-23"
+   "latest": 41550,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "이뮨온시아",
    "listing": "2025-05-19",
-   "firstDayClose": 7216,
+   "firstDayClose": 7500,
    "stockCode": "424870",
-   "adjOfferPrice": 3464,
-   "month1": 5205,
-   "month3": 4916,
-   "month6": 5503,
-   "year1": 5720,
-   "latest": 2725,
-   "latestDate": "2026-12-23"
+   "latest": 7500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "심플랫폼",
    "listing": "2025-03-21",
    "firstDayClose": 14500,
    "stockCode": "444530",
-   "month1": 16120,
-   "month3": 17050,
-   "month6": 11300,
-   "year1": 7990,
-   "latest": 3215,
-   "latestDate": "2026-12-23"
+   "latest": 14500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한국피아이엠",
    "listing": "2025-04-04",
    "firstDayClose": 16100,
    "stockCode": "448900",
-   "month1": 13840,
-   "month3": 14190,
-   "month6": 16770,
-   "year1": 107500,
-   "latest": 81000,
-   "latestDate": "2026-12-23"
+   "latest": 16100,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아스테라시스",
    "listing": "2025-01-24",
    "firstDayClose": 6640,
    "stockCode": "450950",
-   "month1": 9310,
-   "month3": 9440,
-   "month6": 10740,
-   "year1": 12280,
-   "latest": 5050,
-   "latestDate": "2026-12-23"
+   "latest": 6640,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "피아이이",
    "listing": "2025-02-04",
    "firstDayClose": 4365,
    "stockCode": "452450",
-   "month1": 9000,
-   "month3": 8780,
-   "month6": 9130,
-   "year1": 7260,
-   "latest": 5010,
-   "latestDate": "2026-12-23"
+   "latest": 4365,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "지투지바이오",
    "listing": "2025-08-14",
-   "firstDayClose": 31284,
+   "firstDayClose": 93800,
    "stockCode": "456160",
-   "adjOfferPrice": 19344,
-   "month1": 55330,
-   "month3": 92200,
-   "month6": 86100,
-   "year1": 42350,
-   "latest": 52800,
-   "latestDate": "2026-12-23"
+   "latest": 93800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "나우로보틱스",
    "listing": "2025-05-08",
    "firstDayClose": 15400,
    "stockCode": "459510",
-   "month1": 27550,
-   "month3": 17500,
-   "month6": 24150,
-   "year1": 23500,
-   "latest": 12360,
-   "latestDate": "2026-12-23"
+   "latest": 15400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "더즌",
    "listing": "2025-03-24",
-   "firstDayClose": 2696,
+   "firstDayClose": 8080,
    "stockCode": "462860",
-   "adjOfferPrice": 3003,
-   "month1": 2850,
-   "month3": 5280,
-   "month6": 4775,
-   "year1": 3755,
-   "latest": 3310,
-   "latestDate": "2026-12-23"
+   "latest": 8080,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아이지넷",
    "listing": "2025-02-04",
    "firstDayClose": 4355,
    "stockCode": "462980",
-   "month1": 3245,
-   "month3": 3355,
-   "month6": 2805,
-   "year1": 2025,
-   "latest": 1292,
-   "latestDate": "2026-12-23"
+   "latest": 4355,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "뉴엔AI",
    "listing": "2025-07-04",
    "firstDayClose": 38400,
    "stockCode": "463020",
-   "month1": 31300,
-   "month3": 26150,
-   "month6": 17200,
-   "year1": 7630,
-   "latest": 5300,
-   "latestDate": "2026-12-23"
+   "latest": 38400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "모티브링크",
    "listing": "2025-02-20",
    "firstDayClose": 17610,
    "stockCode": "463480",
-   "month1": 12470,
-   "month3": 10250,
-   "month6": 9270,
-   "year1": 8860,
-   "latest": 2895,
-   "latestDate": "2026-12-23"
+   "latest": 17610,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "쿼드메디슨",
    "listing": "2025-12-12",
    "firstDayClose": 17630,
    "stockCode": "464490",
-   "month1": 13330,
-   "month3": 16010,
-   "month6": 7800,
-   "year1": 4200,
-   "latest": 3945,
-   "latestDate": "2026-12-23"
+   "latest": 17630,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "키움히어로제1호스팩",
    "listing": "2025-12-12",
    "firstDayClose": 1986,
    "stockCode": "466690",
-   "month1": 1998,
-   "month3": 2070,
-   "month6": 2000,
-   "year1": 2025,
-   "latest": 2030,
-   "latestDate": "2026-12-23"
+   "latest": 1986,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "프로티나",
    "listing": "2025-07-29",
    "firstDayClose": 17550,
    "stockCode": "468530",
-   "month1": 15540,
-   "month3": 53500,
-   "month6": 83300,
-   "year1": 22300,
-   "latest": 94200,
-   "latestDate": "2026-12-23"
+   "latest": 17550,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "이노테크",
    "listing": "2025-11-07",
    "firstDayClose": 58800,
    "stockCode": "469610",
-   "month1": 40050,
-   "month3": 24550,
-   "month6": 24200,
-   "year1": 12590,
-   "latest": 11860,
-   "latestDate": "2026-12-23"
+   "latest": 58800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "링크솔루션",
    "listing": "2025-06-10",
    "firstDayClose": 26250,
    "stockCode": "474650",
-   "month1": 17280,
-   "month3": 23200,
-   "month6": 37600,
-   "year1": 43700,
-   "latest": 18000,
-   "latestDate": "2026-12-23"
+   "latest": 26250,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엔알비",
    "listing": "2025-07-28",
    "firstDayClose": 16660,
    "stockCode": "475230",
-   "month1": 14200,
-   "month3": 11370,
-   "month6": 16670,
-   "year1": 7790,
-   "latest": 6740,
-   "latestDate": "2026-12-23"
+   "latest": 16660,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "키스트론",
    "listing": "2025-06-02",
    "firstDayClose": 9660,
    "stockCode": "475430",
-   "month1": 6140,
-   "month3": 5280,
-   "month6": 4345,
-   "year1": 5400,
-   "latest": 3835,
-   "latestDate": "2026-12-23"
+   "latest": 9660,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "미트박스",
    "listing": "2025-01-23",
-   "firstDayClose": 4736,
+   "firstDayClose": 14200,
    "stockCode": "475460",
-   "adjOfferPrice": 6337,
-   "month1": 3335,
-   "month3": 5043,
-   "month6": 4930,
-   "year1": 2798,
-   "latest": 1716,
-   "latestDate": "2026-12-23"
+   "latest": 14200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "오름테라퓨틱",
    "listing": "2025-02-14",
    "firstDayClose": 21800,
    "stockCode": "475830",
-   "month1": 30100,
-   "month3": 18910,
-   "month6": 23100,
-   "year1": 117300,
-   "latest": 18070,
-   "latestDate": "2026-12-23"
+   "latest": 21800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "오가노이드사이언스",
    "listing": "2025-05-09",
    "firstDayClose": 32000,
    "stockCode": "476040",
-   "month1": 32450,
-   "month3": 30450,
-   "month6": 33900,
-   "year1": 22400,
-   "latest": 8860,
-   "latestDate": "2026-12-23"
+   "latest": 32000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "알지노믹스",
    "listing": "2025-12-18",
-   "firstDayClose": 45000,
+   "firstDayClose": 90000,
    "stockCode": "476830",
-   "adjOfferPrice": 11250,
-   "month1": 82500,
-   "month3": 107250,
-   "month6": 45150,
-   "year1": 27000,
-   "latest": 31800,
-   "latestDate": "2026-12-23"
+   "latest": 90000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "나라스페이스테크놀로지",
    "listing": "2025-12-17",
    "firstDayClose": 27150,
    "stockCode": "478340",
-   "month1": 30650,
-   "month3": 42600,
-   "month6": 21200,
-   "year1": 9230,
-   "latest": 9380,
-   "latestDate": "2026-12-23"
+   "latest": 27150,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "위너스",
    "listing": "2025-02-24",
    "firstDayClose": 34000,
    "stockCode": "479960",
-   "month1": 17690,
-   "month3": 16040,
-   "month6": 12690,
-   "year1": 10530,
-   "latest": 5840,
-   "latestDate": "2026-12-23"
+   "latest": 34000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에이유브랜즈",
    "listing": "2025-04-03",
    "firstDayClose": 18050,
    "stockCode": "481070",
-   "month1": 12060,
-   "month3": 19100,
-   "month6": 22600,
-   "year1": 17000,
-   "latest": 10490,
-   "latestDate": "2026-12-23"
+   "latest": 18050,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼양엔씨켐",
    "listing": "2025-02-03",
-   "firstDayClose": 8980,
+   "firstDayClose": 17960,
    "stockCode": "482630",
-   "adjOfferPrice": 9000,
-   "month1": 9430,
-   "month3": 8360,
-   "month6": 9070,
-   "year1": 13175,
-   "latest": 8540,
-   "latestDate": "2026-12-23"
+   "latest": 17960,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "도우인시스",
    "listing": "2025-07-23",
    "firstDayClose": 44350,
    "stockCode": "484120",
-   "month1": 29700,
-   "month3": 29200,
-   "month6": 23200,
-   "year1": 17470,
-   "latest": 16130,
-   "latestDate": "2026-12-23"
+   "latest": 44350,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼양컴텍",
    "listing": "2025-08-18",
    "firstDayClose": 16640,
    "stockCode": "484590",
-   "month1": 20950,
-   "month3": 14010,
-   "month6": 11910,
-   "year1": 6520,
-   "latest": 5560,
-   "latestDate": "2026-12-23"
+   "latest": 16640,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "티엑스알로보틱스",
    "listing": "2025-03-20",
    "firstDayClose": 20700,
    "stockCode": "484810",
-   "month1": 22250,
-   "month3": 16160,
-   "month6": 18210,
-   "year1": 16090,
-   "latest": 10160,
-   "latestDate": "2026-12-23"
+   "latest": 20700,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "노타",
    "listing": "2025-11-03",
    "firstDayClose": 31000,
    "stockCode": "486990",
-   "month1": 44200,
-   "month3": 44850,
-   "month6": 35850,
-   "year1": 14620,
-   "latest": 17370,
-   "latestDate": "2026-12-23"
+   "latest": 31000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에스투더블유",
    "listing": "2025-09-19",
    "firstDayClose": 23950,
    "stockCode": "488280",
-   "month1": 20650,
-   "month3": 30350,
-   "month6": 14520,
-   "year1": 15340,
-   "latest": 15530,
-   "latestDate": "2026-12-23"
+   "latest": 23950,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "비츠로넥스텍",
    "listing": "2025-11-21",
    "firstDayClose": 12810,
    "stockCode": "488900",
-   "month1": 10100,
-   "month3": 20750,
-   "month6": 15330,
-   "year1": 7620,
-   "latest": 9750,
-   "latestDate": "2026-12-23"
+   "latest": 12810,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "바이오비쥬",
    "listing": "2025-05-20",
    "firstDayClose": 18380,
    "stockCode": "489460",
-   "month1": 17950,
-   "month3": 17870,
-   "month6": 12270,
-   "year1": 6840,
-   "latest": 19100,
-   "latestDate": "2026-12-23"
+   "latest": 18380,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엘케이켐",
    "listing": "2025-02-25",
    "firstDayClose": 58800,
    "stockCode": "489500",
-   "month1": 30200,
-   "month3": 19330,
-   "month6": 16850,
-   "year1": 49500,
-   "latest": 19070,
-   "latestDate": "2026-12-23"
+   "latest": 58800,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "세미파이브",
    "listing": "2025-12-29",
    "firstDayClose": 27650,
    "stockCode": "490470",
-   "month1": 28400,
-   "month3": 24600,
-   "month6": 20750,
-   "latest": 16100,
-   "latestDate": "2026-12-23"
+   "latest": 27650,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "리브스메드",
    "listing": "2025-12-24",
    "firstDayClose": 49600,
    "stockCode": "491000",
-   "month1": 62200,
-   "month3": 78400,
-   "month6": 36800,
-   "latest": 30550,
-   "latestDate": "2026-12-23"
+   "latest": 49600,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "유안타제17호스팩",
    "listing": "2025-01-23",
    "firstDayClose": 1914,
    "stockCode": "493790",
-   "month1": 1979,
-   "month3": 1989,
-   "month6": 2005,
-   "year1": 2005,
-   "latest": 2030,
-   "latestDate": "2026-12-23"
+   "latest": 1914,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "큐리오시스",
    "listing": "2025-11-13",
-   "firstDayClose": 44017,
+   "firstDayClose": 88000,
    "stockCode": "494120",
-   "month1": 36314,
-   "month3": 31912,
-   "month6": 27111,
-   "year1": 10430,
-   "latest": 25250,
-   "latestDate": "2026-12-23"
+   "latest": 88000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "신한제16호스팩",
    "listing": "2025-05-29",
    "firstDayClose": 2080,
    "stockCode": "496070",
-   "month1": 2015,
-   "month3": 2005,
-   "month6": 2005,
-   "year1": 2010,
-   "latest": 1986,
-   "latestDate": "2026-12-23"
+   "latest": 2080,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한화플러스제5호스팩",
    "listing": "2025-03-20",
-   "firstDayClose": 2402,
+   "firstDayClose": 1971,
    "stockCode": "498390",
-   "adjOfferPrice": 2437,
-   "month1": 2420,
-   "month3": 2450,
-   "month6": 2437,
-   "year1": 2474,
-   "latest": 2050,
-   "latestDate": "2026-12-23"
+   "latest": 1971,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "테라뷰",
    "listing": "2025-12-09",
    "firstDayClose": 16000,
    "stockCode": "GBR050",
-   "month1": 10420,
-   "month3": 6650,
-   "month6": 3105,
-   "year1": 2225,
-   "latest": 1949,
-   "latestDate": "2026-12-23"
+   "latest": 16000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "케이뱅크",
    "listing": "2026-03-05",
    "firstDayClose": 8330,
    "stockCode": "279570",
-   "month1": 6080,
-   "month3": 5600,
-   "month6": 5640,
-   "latest": 4735,
-   "latestDate": "2026-12-23"
+   "latest": 8330,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "덕양에너젠",
    "listing": "2026-01-30",
    "firstDayClose": 34850,
    "stockCode": "0001A0",
-   "month1": 17170,
-   "month3": 19500,
-   "month6": 6860,
-   "latest": 6880,
-   "latestDate": "2026-12-23"
+   "latest": 34850,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "인벤테라",
    "listing": "2026-04-02",
    "firstDayClose": 35250,
    "stockCode": "0007J0",
-   "month1": 22900,
-   "month3": 8840,
-   "month6": 14380,
-   "latest": 8750,
-   "latestDate": "2026-12-23"
+   "latest": 35250,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "와이즈플래닛컴퍼니",
    "listing": "2026-09-23",
    "firstDayClose": 46300,
    "stockCode": "0010S0",
-   "month1": 7740,
-   "month3": 5600,
-   "latest": 5210,
-   "latestDate": "2026-12-23"
+   "latest": 46300,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "액스비스",
    "listing": "2026-03-09",
    "firstDayClose": 46000,
    "stockCode": "0011A0",
-   "month1": 25250,
-   "month3": 16540,
-   "month6": 8580,
-   "latest": 9610,
-   "latestDate": "2026-12-23"
+   "latest": 46000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "채비",
    "listing": "2026-04-29",
    "firstDayClose": 22550,
    "stockCode": "0011T0",
-   "month1": 10860,
-   "month3": 4345,
-   "month6": 4110,
-   "latest": 4070,
-   "latestDate": "2026-12-23"
+   "latest": 22550,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "다비오",
    "listing": "2026-12-18",
    "firstDayClose": 28000,
    "stockCode": "0012G0",
-   "latest": 17730,
-   "latestDate": "2026-12-23"
+   "latest": 28000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엠에스바이오",
    "listing": "2026-10-22",
    "firstDayClose": 13320,
    "stockCode": "0013Y0",
-   "month1": 4795,
-   "latest": 5500,
-   "latestDate": "2026-12-23"
+   "latest": 13320,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "디티에스",
    "listing": "2026-10-23",
    "firstDayClose": 25000,
    "stockCode": "0015M0",
-   "month1": 8830,
-   "latest": 11070,
-   "latestDate": "2026-12-23"
+   "latest": 25000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "빅웨이브로보틱스",
    "listing": "2026-09-29",
    "firstDayClose": 29900,
    "stockCode": "0035S0",
-   "month1": 29450,
-   "latest": 26600,
-   "latestDate": "2026-12-23"
+   "latest": 29900,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "매드업",
    "listing": "2026-07-01",
    "firstDayClose": 10080,
    "stockCode": "0039P0",
-   "month1": 5920,
-   "month3": 9120,
-   "latest": 14280,
-   "latestDate": "2026-12-23"
+   "latest": 10080,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "티앤이코리아",
    "listing": "2026-10-29",
    "firstDayClose": 21500,
    "stockCode": "0053F0",
-   "month1": 10960,
-   "latest": 22500,
-   "latestDate": "2026-12-23"
+   "latest": 21500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "카나프테라퓨틱스",
    "listing": "2026-03-16",
    "firstDayClose": 50600,
    "stockCode": "0082N0",
-   "month1": 37300,
-   "month3": 19550,
-   "month6": 14330,
-   "latest": 13220,
-   "latestDate": "2026-12-23"
+   "latest": 50600,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "메쥬",
    "listing": "2026-03-26",
    "firstDayClose": 39000,
    "stockCode": "0088M0",
-   "month1": 36450,
-   "month3": 16110,
-   "month6": 12090,
-   "latest": 16600,
-   "latestDate": "2026-12-23"
+   "latest": 39000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엔키화이트햇",
    "listing": "2026-12-11",
    "firstDayClose": 56000,
    "stockCode": "0091L0",
-   "latest": 96700,
-   "latestDate": "2026-12-23"
+   "latest": 56000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "삼성스팩13호",
    "listing": "2026-01-21",
    "firstDayClose": 7200,
    "stockCode": "0115H0",
-   "month1": 2140,
-   "month3": 2030,
-   "month6": 1987,
-   "latest": 1960,
-   "latestDate": "2026-12-23"
+   "latest": 7200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "피스피스스튜디오",
    "listing": "2026-06-08",
    "firstDayClose": 13730,
    "stockCode": "0117P0",
-   "month1": 5350,
-   "month3": 5500,
-   "month6": 4065,
-   "latest": 3740,
-   "latestDate": "2026-12-23"
+   "latest": 13730,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한화플러스제6호스팩",
    "listing": "2026-10-30",
    "firstDayClose": 1872,
    "stockCode": "0127E0",
-   "month1": 1883,
-   "latest": 1887,
-   "latestDate": "2026-12-23"
+   "latest": 1872,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "신한제18호스팩",
    "listing": "2026-04-30",
    "firstDayClose": 2355,
    "stockCode": "0129K0",
-   "month1": 1989,
-   "month3": 1972,
-   "month6": 1965,
-   "latest": 1938,
-   "latestDate": "2026-12-23"
+   "latest": 2355,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "신한제17호스팩",
    "listing": "2026-04-01",
    "firstDayClose": 2045,
    "stockCode": "0130D0",
-   "month1": 1991,
-   "month3": 1993,
-   "month6": 1952,
-   "latest": 1950,
-   "latestDate": "2026-12-23"
+   "latest": 2045,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엔에이치스팩33호",
    "listing": "2026-03-27",
    "firstDayClose": 2660,
    "stockCode": "0130H0",
-   "month1": 2010,
-   "month3": 1996,
-   "month6": 1993,
-   "latest": 1962,
-   "latestDate": "2026-12-23"
+   "latest": 2660,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "키움히어로제2호스팩",
    "listing": "2026-04-23",
    "firstDayClose": 2735,
    "stockCode": "0131D0",
-   "month1": 1983,
-   "month3": 1973,
-   "month6": 1975,
-   "latest": 1958,
-   "latestDate": "2026-12-23"
+   "latest": 2735,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "교보20호스팩",
    "listing": "2026-04-02",
    "firstDayClose": 2020,
    "stockCode": "0132G0",
-   "month1": 2005,
-   "month3": 1992,
-   "month6": 1988,
-   "latest": 1972,
-   "latestDate": "2026-12-23"
+   "latest": 2020,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "대신밸런스제20호스팩",
    "listing": "2026-06-05",
    "firstDayClose": 1984,
    "stockCode": "0134X0",
-   "month1": 1973,
-   "month3": 1981,
-   "month6": 1978,
-   "latest": 1988,
-   "latestDate": "2026-12-23"
+   "latest": 1984,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "래블업",
    "listing": "2026-11-03",
    "firstDayClose": 14220,
    "stockCode": "0147B0",
-   "month1": 12800,
-   "latest": 16630,
-   "latestDate": "2026-12-23"
+   "latest": 14220,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "바로팜",
    "listing": "2026-11-11",
    "firstDayClose": 11780,
    "stockCode": "0153R0",
-   "month1": 5430,
-   "latest": 6270,
-   "latestDate": "2026-12-23"
+   "latest": 11780,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "해치텍",
    "listing": "2026-08-25",
    "firstDayClose": 13930,
    "stockCode": "0155E0",
-   "month1": 13470,
-   "month3": 5080,
-   "latest": 5280,
-   "latestDate": "2026-12-23"
+   "latest": 13930,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에이치엘지노믹스",
    "listing": "2026-07-24",
    "firstDayClose": 14790,
    "stockCode": "0156T0",
-   "month1": 9270,
-   "month3": 7370,
-   "latest": 7170,
-   "latestDate": "2026-12-23"
+   "latest": 14790,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "제논",
    "listing": "2026-12-24",
    "firstDayClose": 22850,
-   "stockCode": "0158J0"
+   "stockCode": "0158J0",
+   "latest": 22850,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엘리스",
    "listing": "2026-10-20",
    "firstDayClose": 61500,
    "stockCode": "0158S0",
-   "month1": 57500,
-   "latest": 52000,
-   "latestDate": "2026-12-23"
+   "latest": 61500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엠디에스코리아",
@@ -52964,446 +52495,375 @@
    "firstDayClose": 14700,
    "stockCode": "0159M0",
    "latest": 14700,
-   "latestDate": "2026-12-23"
+   "latestDate": "2026-12-24"
   },
   {
    "name": "네오사피엔스",
    "listing": "2026-09-21",
    "firstDayClose": 34300,
    "stockCode": "0161M0",
-   "month1": 7830,
-   "month3": 6430,
-   "latest": 5270,
-   "latestDate": "2026-12-23"
+   "latest": 34300,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "동원파츠",
    "listing": "2026-11-10",
    "firstDayClose": 29400,
    "stockCode": "0162D0",
-   "month1": 16050,
-   "latest": 21900,
-   "latestDate": "2026-12-23"
+   "latest": 29400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한국제16호스팩",
    "listing": "2026-06-30",
    "firstDayClose": 1941,
    "stockCode": "0164H0",
-   "month1": 1949,
-   "month3": 1945,
-   "latest": 1923,
-   "latestDate": "2026-12-23"
+   "latest": 1941,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "메리츠제2호스팩",
    "listing": "2026-06-19",
    "firstDayClose": 1970,
    "stockCode": "0165X0",
-   "month1": 1947,
-   "month3": 1949,
-   "month6": 1920,
-   "latest": 1914,
-   "latestDate": "2026-12-23"
+   "latest": 1970,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "유캐스트",
    "listing": "2026-11-30",
    "firstDayClose": 13690,
    "stockCode": "0175C0",
-   "latest": 8120,
-   "latestDate": "2026-12-23"
+   "latest": 13690,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엔에이치스팩34호",
    "listing": "2026-09-10",
    "firstDayClose": 2075,
    "stockCode": "0197V0",
-   "month1": 1903,
-   "month3": 1905,
-   "latest": 1895,
-   "latestDate": "2026-12-23"
+   "latest": 2075,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한국제17호스팩",
    "listing": "2026-09-22",
    "firstDayClose": 2155,
    "stockCode": "0200G0",
-   "month1": 1902,
-   "month3": 1891,
-   "latest": 1889,
-   "latestDate": "2026-12-23"
+   "latest": 2155,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에스케이증권제14호기업인수목적",
    "listing": "2026-10-27",
    "firstDayClose": 1945,
    "stockCode": "0205H0",
-   "month1": 1868,
-   "latest": 1878,
-   "latestDate": "2026-12-23"
+   "latest": 1945,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "KB제34호스팩",
    "listing": "2026-09-22",
    "firstDayClose": 1914,
    "stockCode": "0209J0",
-   "month1": 1900,
-   "month3": 1889,
-   "latest": 1888,
-   "latestDate": "2026-12-23"
+   "latest": 1914,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아이엠스팩1호",
    "listing": "2026-11-04",
    "firstDayClose": 1863,
    "stockCode": "0222E0",
-   "month1": 1876,
-   "latest": 1873,
-   "latestDate": "2026-12-23"
+   "latest": 1863,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "우리투자제1호스팩",
    "listing": "2026-12-14",
    "firstDayClose": 1852,
    "stockCode": "0227D0",
-   "latest": 1860,
-   "latestDate": "2026-12-23"
+   "latest": 1852,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "신영스팩12호",
    "listing": "2026-12-03",
    "firstDayClose": 1872,
    "stockCode": "0231Y0",
-   "latest": 1884,
-   "latestDate": "2026-12-23"
+   "latest": 1872,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "져스텍",
    "listing": "2026-06-29",
    "firstDayClose": 17530,
    "stockCode": "153890",
-   "month1": 6920,
-   "month3": 10420,
-   "latest": 6880,
-   "latestDate": "2026-12-23"
+   "latest": 17530,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "멜콘",
    "listing": "2026-10-15",
    "firstDayClose": 17470,
    "stockCode": "179880",
-   "month1": 12260,
-   "latest": 9650,
-   "latestDate": "2026-12-23"
+   "latest": 17470,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "진코스텍",
    "listing": "2026-10-15",
    "firstDayClose": 14940,
    "stockCode": "250030",
-   "month1": 9200,
-   "latest": 13170,
-   "latestDate": "2026-12-23"
+   "latest": 14940,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "덕산넵코어스",
    "listing": "2026-09-30",
    "firstDayClose": 17980,
    "stockCode": "266690",
-   "month1": 7760,
-   "latest": 6140,
-   "latestDate": "2026-12-23"
+   "latest": 17980,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "하나에어로",
    "listing": "2026-11-20",
    "firstDayClose": 6050,
    "stockCode": "271160",
-   "month1": 7450,
-   "latest": 8180,
-   "latestDate": "2026-12-23"
+   "latest": 6050,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "데스틴파워",
    "listing": "2026-12-22",
    "firstDayClose": 8670,
    "stockCode": "273940",
-   "latest": 8650,
-   "latestDate": "2026-12-23"
+   "latest": 8670,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "기도산업",
    "listing": "2026-08-21",
    "firstDayClose": 18580,
    "stockCode": "282620",
-   "month1": 12580,
-   "month3": 10480,
-   "latest": 12460,
-   "latestDate": "2026-12-23"
+   "latest": 18580,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "영광와이케이엠씨",
    "listing": "2026-11-16",
    "firstDayClose": 9200,
    "stockCode": "345290",
-   "month1": 7160,
-   "latest": 8460,
-   "latestDate": "2026-12-23"
+   "latest": 9200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "영광",
    "listing": "2026-11-02",
    "firstDayClose": 21500,
    "stockCode": "359410",
-   "month1": 6120,
-   "latest": 6700,
-   "latestDate": "2026-12-23"
+   "latest": 21500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "레몬헬스케어",
    "listing": "2026-07-06",
    "firstDayClose": 9400,
    "stockCode": "365660",
-   "month1": 5460,
-   "month3": 4120,
-   "latest": 2280,
-   "latestDate": "2026-12-23"
+   "latest": 9400,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "스카이랩스",
    "listing": "2026-09-04",
    "firstDayClose": 23500,
    "stockCode": "386380",
-   "month1": 17000,
-   "month3": 7620,
-   "latest": 7330,
-   "latestDate": "2026-12-23"
+   "latest": 23500,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "레메디",
    "listing": "2026-07-13",
    "firstDayClose": 22000,
    "stockCode": "387690",
-   "month1": 11000,
-   "month3": 16170,
-   "latest": 10070,
-   "latestDate": "2026-12-23"
+   "latest": 22000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "리센스메디컬",
    "listing": "2026-03-31",
    "firstDayClose": 18450,
    "stockCode": "394420",
-   "month1": 30400,
-   "month3": 15940,
-   "month6": 9530,
-   "latest": 3925,
-   "latestDate": "2026-12-23"
+   "latest": 18450,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "한패스",
    "listing": "2026-03-25",
    "firstDayClose": 27200,
    "stockCode": "408470",
-   "month1": 16140,
-   "month3": 7180,
-   "month6": 4755,
-   "latest": 4420,
-   "latestDate": "2026-12-23"
+   "latest": 27200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "니어스랩",
    "listing": "2026-08-24",
    "firstDayClose": 28650,
    "stockCode": "417030",
-   "month1": 31250,
-   "month3": 10600,
-   "latest": 8800,
-   "latestDate": "2026-12-23"
+   "latest": 28650,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "인텔리빅스",
    "listing": "2026-10-30",
    "firstDayClose": 31000,
    "stockCode": "420610",
-   "month1": 6690,
-   "latest": 10630,
-   "latestDate": "2026-12-23"
+   "latest": 31000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "크리에이츠",
    "listing": "2026-10-30",
    "firstDayClose": 9360,
    "stockCode": "439270",
-   "month1": 4255,
-   "latest": 4980,
-   "latestDate": "2026-12-23"
+   "latest": 9360,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "코스모로보틱스",
    "listing": "2026-05-11",
    "firstDayClose": 24000,
    "stockCode": "439960",
-   "month1": 26300,
-   "month3": 19000,
-   "month6": 4350,
-   "latest": 5900,
-   "latestDate": "2026-12-23"
+   "latest": 24000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에스팀",
    "listing": "2026-03-06",
    "firstDayClose": 34000,
    "stockCode": "458350",
-   "month1": 9240,
-   "month3": 5530,
-   "month6": 3410,
-   "latest": 2380,
-   "latestDate": "2026-12-23"
+   "latest": 34000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "브릴스",
    "listing": "2026-10-01",
    "firstDayClose": 30450,
    "stockCode": "468670",
-   "month1": 15560,
-   "latest": 15180,
-   "latestDate": "2026-12-23"
+   "latest": 30450,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "에이엘로봇",
    "listing": "2026-11-18",
    "firstDayClose": 13320,
    "stockCode": "471800",
-   "month1": 23600,
-   "latest": 24800,
-   "latestDate": "2026-12-23"
+   "latest": 13320,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "스트라드비젼",
    "listing": "2026-06-30",
    "firstDayClose": 7200,
    "stockCode": "475040",
-   "month1": 2615,
-   "month3": 3080,
-   "latest": 2840,
-   "latestDate": "2026-12-23"
+   "latest": 7200,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "마키나락스",
    "listing": "2026-05-20",
    "firstDayClose": 60000,
    "stockCode": "477850",
-   "month1": 19070,
-   "month3": 28550,
-   "month6": 13630,
-   "latest": 16950,
-   "latestDate": "2026-12-23"
+   "latest": 60000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "인터엑스",
    "listing": "2026-12-21",
    "firstDayClose": 12680,
    "stockCode": "480200",
-   "latest": 11770,
-   "latestDate": "2026-12-23"
+   "latest": 12680,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "딜리셔스",
    "listing": "2026-08-12",
    "firstDayClose": 5140,
    "stockCode": "483350",
-   "month1": 3055,
-   "month3": 2245,
-   "latest": 2340,
-   "latestDate": "2026-12-23"
+   "latest": 5140,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "글로벌테크놀로지",
    "listing": "2026-09-29",
    "firstDayClose": 18220,
    "stockCode": "486510",
-   "month1": 9030,
-   "latest": 4700,
-   "latestDate": "2026-12-23"
+   "latest": 18220,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "케이앤에스아이앤씨",
    "listing": "2026-08-13",
    "firstDayClose": 15380,
    "stockCode": "487400",
-   "month1": 7540,
-   "month3": 3445,
-   "latest": 4935,
-   "latestDate": "2026-12-23"
+   "latest": 15380,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "폴레드",
    "listing": "2026-05-14",
    "firstDayClose": 20000,
    "stockCode": "487580",
-   "month1": 3735,
-   "month3": 3675,
-   "month6": 2165,
-   "latest": 2490,
-   "latestDate": "2026-12-23"
+   "latest": 20000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "옵토닉스",
    "listing": "2026-11-17",
    "firstDayClose": 18170,
    "stockCode": "493260",
-   "month1": 7720,
-   "latest": 7180,
-   "latestDate": "2026-12-23"
+   "latest": 18170,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "아이엠바이오로직스",
    "listing": "2026-03-20",
    "firstDayClose": 104000,
    "stockCode": "493280",
-   "month1": 61200,
-   "month3": 28150,
-   "month6": 15900,
-   "latest": 18180,
-   "latestDate": "2026-12-23"
+   "latest": 104000,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "넥스아이",
    "listing": "2026-11-12",
    "firstDayClose": 4810,
    "stockCode": "493410",
-   "month1": 3580,
-   "latest": 5790,
-   "latestDate": "2026-12-23"
+   "latest": 4810,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "이에스티",
    "listing": "2026-11-04",
    "firstDayClose": 9890,
    "stockCode": "495910",
-   "month1": 3870,
-   "latest": 3635,
-   "latestDate": "2026-12-23"
+   "latest": 9890,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "엠비디",
    "listing": "2026-11-24",
    "firstDayClose": 4230,
    "stockCode": "498150",
-   "latest": 6550,
-   "latestDate": "2026-12-23"
+   "latest": 4230,
+   "latestDate": "2026-12-24"
   },
   {
    "name": "인제니아테라퓨틱스",
    "listing": "2026-08-18",
    "firstDayClose": 17990,
    "stockCode": "USA280",
-   "month1": 14250,
-   "month3": 20100,
-   "latest": 27750,
-   "latestDate": "2026-12-23"
+   "latest": 17990,
+   "latestDate": "2026-12-24"
   }
  ],
  "dart": [

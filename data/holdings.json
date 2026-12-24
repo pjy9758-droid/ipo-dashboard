@@ -103,30 +103,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250114000473"
  },
  {
-  "recordId": "00870065-20240610",
-  "company": "쓰리에이로직스",
-  "listing": "2024-12-24",
-  "broker": "미래",
-  "kind": "obligation",
-  "shares": 39006,
-  "amountKrw": 429066000,
-  "pricePerShare": 11000,
-  "sellableFrom": "2025-03-24",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241212000606"
- },
- {
-  "recordId": "00870065-20240610",
-  "company": "쓰리에이로직스",
-  "listing": "2024-12-24",
-  "broker": "신한",
-  "kind": "obligation",
-  "shares": 16716,
-  "amountKrw": 183876000,
-  "pricePerShare": 11000,
-  "sellableFrom": "2025-03-24",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241212000606"
- },
- {
   "recordId": "01073261-20240613",
   "company": "동방메디컬",
   "listing": "2025-02-13",
