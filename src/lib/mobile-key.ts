@@ -28,8 +28,8 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     return { main: a?.state === 'extended' ? '효력 연장' : a ? '만료 확인 중' : '승인', sub: approved };
   }
   if (tab === 'now') {
-    // 청약이 끝난 곳: 상장일과 두 경쟁률. 숫자마다 이름을 붙인다
-    if (r.results.retailCompetition != null) return { main: `상장 ${fmtYMD(d.listing)}`, sub: `기관경쟁률 ${fmtComp(r.results.institutionalCompetition)}`, more: `일반경쟁률 ${fmtComp(r.results.retailCompetition)}` };
+    // 청약이 끝난 곳: 상장일과 일반경쟁률. 공모가와 시총은 화면에서 아래 줄로 (기관경쟁률은 사용자 요청으로 뺌)
+    if (r.results.retailCompetition != null) return { main: `상장 ${fmtYMD(d.listing)}`, sub: `일반경쟁률 ${fmtComp(r.results.retailCompetition)}` };
     const merged = r.listingType === 'spac_merger' ? r.merger?.merged : undefined;
     const steps: [string, string | undefined, string | undefined][] = [
       ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['합병', merged, undefined], ['상장', d.listing, undefined]];

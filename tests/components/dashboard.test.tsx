@@ -611,7 +611,7 @@ describe('휴대폰 목록 한 칸', () => {
   it('shows the third line when there is one', () => {
     const r = rec({ id: 'mk', name: '청약끝', dates: { registrationFiled: '2026-11-01', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-31' }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } });
     render(<Dashboard records={[r]} meta={okMeta} today="2026-12-23" />); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
-    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1', '공모가 미정']);
+    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '일반경쟁률 123.9:1', '공모가 미정']);
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
@@ -1272,6 +1272,10 @@ describe('휴대폰 공모 진행: 공모가와 시총', () => {
   it('once set: both on one line, written once', () => {
     const x = lines({ offer: { underwriters: [], finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
     expect(x.filter(t => /시총|공모가/.test(t!))).toEqual(['공모가 10,000원, 시총 약 1,200억']);
+  });
+  it('leaves out the institutional competition and the band position (user request)', () => {
+    const go = (finalPrice: number) => lines({ offer: { underwriters: [], finalPrice, priceBandLow: 9700, priceBandHigh: 12200 }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
+    expect(go(8000)).toEqual(['상장 26.12.18', '일반경쟁률 123.9:1', '공모가 8,000원, 시총 약 960억']);
   });
   it('a SPAC merger has no offer price; the listed tab keeps its float line', () => {
     expect(lines({ listingType: 'spac_merger', offer: { underwriters: [] } }, {}).join()).not.toMatch(/공모가|시총/);

@@ -36,10 +36,10 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
     expect(m('2026-12-15', '2026-12-30')).toEqual({ main: '상장 26.12.30', sub: '합병 26.12.15' });
     expect(m()).toEqual({ main: '일정 미정', sub: '' });
   });
-  it('공모 진행: once retail subscription is done, the listing day with both competition rates, each named', () => {
+  it('공모 진행: once retail subscription is done, the listing day with the retail competition rate', () => {
     const r = rec({ id: 'a', dates: { subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16', listing: '2026-12-21' },
       results: { institutionalCompetition: 83.8, retailCompetition: 1234.5 } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '상장 26.12.21', sub: '기관경쟁률 83.8:1', more: '일반경쟁률 1,234.5:1' });
+    expect(mobileKey(r, 'now', T)).toEqual({ main: '상장 26.12.21', sub: '일반경쟁률 1,234.5:1' });
   });
   it('상장: return against the offer price, with the listing date', () => {
     const r = rec({ id: 'a', dates: { listing: '2026-12-18' }, offer: { underwriters: [], finalPrice: 10_000 }, prices: { latest: 13_520 } });
