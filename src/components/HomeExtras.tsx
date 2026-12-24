@@ -107,8 +107,8 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
     <label>{label}<input inputMode="numeric" aria-label={label} placeholder={hint} value={v ? Number(v).toLocaleString('ko-KR') : ''} onChange={ev => set(ev.target.value.replace(/\D/g, '').slice(0, 13))} /><em>{unit}</em></label>;
   const eqText = (x: number) => (x < 1 ? `균등 ${sh(x)}(${Math.round(x * 100)}% 확률로 1주)` : `균등 ${sh(x)}`);
   return (
-    <section className={s.card} data-testid="allot">
-      <h3>청약 배정 계산기 <small>예상치</small></h3>
+    <section id="calc" className={s.card} data-testid="allot" style={{ scrollMarginTop: 84 }}>
+      <h3>공모주 배정 계산기 <small>예상치</small></h3>
       <div className={s.form}>
         <label>회사<select aria-label="회사" value={co ? id : CUSTOM} onChange={ev => { setId(ev.target.value); setCompIn(undefined); }}>
           {cands.map(r => <option key={r.id} value={r.id}>{r.name} {`(청약 ${fmtMD(r.dates.subscriptionStart)}${r.dates.subscriptionEnd && r.dates.subscriptionEnd !== r.dates.subscriptionStart ? `~${fmtMD(r.dates.subscriptionEnd)}` : ''})`}</option>)}

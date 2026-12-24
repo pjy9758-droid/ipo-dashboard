@@ -9,11 +9,12 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const page = (path: string, title: string, description: string) => ({ path, title: `${title} | ipoipoipo`, description });
 
 export const PAGES = [
-  page('/', '국내 IPO 일정, 공모가, 수요예측 결과', '이번 주 공모주 일정과 상장 예정 기업, 상장예비심사 결과, 확정공모가와 기관경쟁률을 한 화면에서 볼 수 있습니다. DART, KIND, KRX 공개 자료를 매일 갱신합니다.'),
-  page('/calendar/', '공모주 청약 일정, 상장일 캘린더', '공모주 수요예측, 청약, 환불, 상장일을 달력으로 정리했습니다. 이번 달 청약 일정과 주관사를 날짜별로 확인할 수 있습니다.'),
+  page('/', '공모주 청약 일정, 공모가, 경쟁률', '이번 주 공모주 청약 일정과 상장 예정 기업, 상장예비심사 결과, 확정공모가와 기관경쟁률을 한 화면에서 볼 수 있습니다. DART, KIND, KRX 공개 자료를 매일 갱신합니다.'),
+  page('/calendar/', '공모주 캘린더, 청약일과 상장일 달력', '공모주 수요예측, 청약, 환불, 상장일을 달력으로 정리했습니다. 이번 달 청약 일정과 주관사를 날짜별로 확인할 수 있습니다.'),
+  page('/guide/', '공모주 청약 방법, 균등배정과 환불일', '공모주 청약 순서와 증거금, 균등배정과 비례배정, 중복청약, 환불일을 증권신고서를 근거로 설명하고 앞으로 청약할 공모주 일정을 함께 보여 줍니다.'),
   page('/weekly/', '주간 IPO 리포트', '지난주와 이번 주 국내 IPO 시장을 정리한 주간 리포트입니다. 신규 청구, 심사 승인, 수요예측 결과, 신규 상장을 한 번에 볼 수 있습니다.'),
   page('/overhang/', '오버행, 의무보유 물량 해제 일정', '신규 상장사의 의무보유확약과 보호예수 물량이 언제 얼마나 풀리는지 날짜순으로 보여 줍니다. 공모가 대비 주가도 함께 확인할 수 있습니다.'),
-  page('/listings/', '상장기업 리스트, 연도별 공모가와 수익률', '2016년 이후 국내 상장기업의 확정공모가, 공모금액, 기관경쟁률, 첫날 수익률을 연도와 주관사별로 찾아볼 수 있습니다.'),
+  page('/listings/', '공모주 상장기업 리스트, 공모가와 수익률', '2016년 이후 국내 상장기업의 확정공모가, 공모금액, 기관경쟁률, 첫날 수익률을 연도와 주관사별로 찾아볼 수 있습니다.'),
   page('/queue/', '상장예비심사 대기 현황', '한국거래소 상장예비심사를 받고 있는 기업과 청구일, 지난 심사 기간을 정리했습니다. 코스피와 코스닥 심사 대기 순서를 볼 수 있습니다.'),
   page('/deals/', '유사 딜 찾기, IPO 비교', '업종, 테마, 공모 규모가 비슷한 과거 IPO 사례를 찾아 밸류에이션 방법, 적용 배수, 할인율, 수요예측 결과를 비교합니다.'),
   page('/deals/risks/', '증권신고서 투자위험요소 비교', '증권신고서에 적힌 투자위험요소를 회사와 테마별로 모아 비교합니다. 비슷한 회사가 어떤 위험을 적었는지 찾아볼 수 있습니다.'),
@@ -22,7 +23,7 @@ export const PAGES = [
   page('/league/', 'IPO 리그테이블, 주관사 인수 순위', '증권사별 IPO 인수금액, 대표주관 건수, 인수수수료 순위를 연도별로 정리한 리그테이블입니다.'),
   page('/compete/', '증권사 업종별 IPO 주관 실적', '바이오, 소프트웨어, 반도체 등 업종별로 어느 증권사가 IPO를 많이 주관했는지와 심사 승인율, 심사 기간을 비교합니다.'),
   page('/holdings/', '주관사 보유 물량, 의무인수 주식', '주관사가 상장 때 의무로 인수한 주식과 신주인수권을 증권사별로 모아 보유 물량과 평가 수익률을 보여 줍니다.'),
-  page('/stats/', 'IPO 통계, 연도별 상장 건수와 공모금액', '2016년 이후 국내 IPO의 연도별 상장 건수, 공모금액, 경쟁률, 첫날 수익률을 비교하는 통계입니다.'),
+  page('/stats/', '공모주 IPO 통계, 연도별 상장 건수와 공모금액', '2016년 이후 국내 IPO의 연도별 상장 건수, 공모금액, 경쟁률, 첫날 수익률을 비교하는 통계입니다.'),
   page('/stats/review/', '상장예비심사 통계, 승인율과 심사 기간', '한국거래소 상장예비심사의 연도별 청구 건수, 승인율, 평균 심사 기간을 정리한 통계입니다.'),
   page('/stats/pricing/', '수요예측 통계, 확정공모가와 기관경쟁률', '공모가가 희망 범위 위에서 정해진 비율, 기관경쟁률, 의무보유확약 비율을 분기와 연도별로 보여 줍니다.'),
   page('/stats/sectors/', '업종, 테마별 IPO 통계', '업종과 테마별 상장 건수, 공모금액, 상장 뒤 수익률을 비교합니다. 바이오, 반도체, 로봇, 2차전지 등을 볼 수 있습니다.'),
@@ -52,7 +53,7 @@ export function companyMeta(r: IpoRecord, sameName = false) {
   const offered = !!(o.finalPrice || o.priceBandLow || d.subscriptionStart || d.registrationFiled);
   const when = d.listing ?? d.registrationFiled ?? d.preReviewFiled;
   const year = sameName && when ? ` (${when.slice(0, 4)}년 ${d.listing ? '상장' : d.registrationFiled ? '공모' : '청구'})` : '';
-  const what = offered ? '공모가, 수요예측, 상장일' : d.listing ? '상장일, 기업정보' : '상장예비심사';
+  const what = offered ? `${r.listingType === 'spac_merger' ? '' : '공모주 '}공모가, 수요예측, 상장일` : d.listing ? '상장일, 기업정보' : '상장예비심사';
   const facts = [
     o.finalPrice ? `공모가 ${fmtWon(o.finalPrice)}` : o.priceBandLow && o.priceBandHigh ? `희망공모가 ${o.priceBandLow.toLocaleString('ko-KR')}~${fmtWon(o.priceBandHigh)}` : '',
     o.amountKrw ? `공모금액 ${fmtKrwBig(o.amountKrw)}` : '',

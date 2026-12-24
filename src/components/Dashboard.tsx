@@ -566,7 +566,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
     <div data-testid="week" className={s.weekTop}>
-      <h3 className={s.asideTitle}>이번 주 일정</h3>
+      <h3 className={s.asideTitle}>이번 주 공모주 일정</h3>
       <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>

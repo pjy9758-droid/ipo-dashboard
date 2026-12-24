@@ -9,7 +9,7 @@ const done = rec({ id: '00108612-20230906', name: 'DS단석', market: 'KOSPI', d
 describe('검색 결과에 보일 제목과 설명', () => {
   it('a company page says its name with what people search for, and its own numbers', () => {
     const m = companyMeta(done);
-    expect(m.title).toBe('DS단석 공모가, 수요예측, 상장일 | ipoipoipo');
+    expect(m.title).toBe('DS단석 공모주 공모가, 수요예측, 상장일 | ipoipoipo');
     expect(m.description).toContain('DS단석'); expect(m.description).toContain('공모가 100,000원'); expect(m.description).toContain('기관경쟁률 984.1:1'); expect(m.description).toContain('상장일 2023.12.22');
     expect(m.description).not.toMatch(/undefined|NaN|·/);
     expect(m.alternates.canonical).toBe('/company/00108612-20230906/');
@@ -27,6 +27,11 @@ describe('검색 결과에 보일 제목과 설명', () => {
       expect(p.description.length, p.path).toBeGreaterThan(30); expect(p.description.length, p.path).toBeLessThan(120);
     }
     expect(pageMeta('/listings/').alternates.canonical).toBe('/listings/');
+  });
+  it('the main pages carry the word people search for', () => {
+    for (const p of ['/', '/calendar/', '/guide/', '/listings/', '/stats/', '/stats/after/']) expect(PAGES.find(x => x.path === p)!.title, p).toContain('공모주');
+    // 스팩합병은 공모가 없어 공모주라고 적지 않는다
+    expect(companyMeta(rec({ id: 'm', name: '합병사', listingType: 'spac_merger', dates: { registrationFiled: '2026-11-02' } } as never)).title).not.toContain('공모주');
   });
   it('the sitemap lists every page and company but not the admin page', () => {
     const urls = sitemapEntries([done], '2026-12-22').map(x => x.url);
