@@ -19,7 +19,7 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
     const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
     if (open || [d.listing, d.reviewResult, d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0))) {
       const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
-      return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
+      return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'mainProducts', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
     }
     if (d.listing && d.listing >= jan(1)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];
     return [d.preReviewFiled, d.reviewResult].some(x => x && x >= jan(4)) ? [slim(r, {})] : [];

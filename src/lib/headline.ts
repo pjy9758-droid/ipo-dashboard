@@ -20,12 +20,6 @@ export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] 
   return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
 }
 
-/** 오늘 뒤로 가장 가까운 날짜의 일정들 (철회·미승인 회사는 뺀다) */
-export function nextEvents(records: IpoRecord[], today: string): IpoEvent[] {
-  const xs = upcomingEvents(records.filter(r => !['withdrawn', 'rejected'].includes(currentStage(r, today))), addDays(today, 1));
-  return xs.filter(e => e.date === xs[0].date);
-}
-
 /** 그 주 월~금 날짜별 일정 (지난 날도 보임, 주말이면 다음 주 월~금) */
 export function weekSchedule(records: IpoRecord[], today: string): { date: string; events: { id: string; name: string; kind: EventKind }[] }[] {
   const dow = new Date(`${today}T00:00:00Z`).getUTCDay();   // 0 일 … 6 토
@@ -38,6 +32,12 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
     days.push({ date, events: all.filter(e => e.date === date).map(({ id, name, kind }) => ({ id, name, kind })) });
   }
   return days;
+}
+
+/** 다음 주 월~금에 시작하는 수요예측·청약과 상장하는 회사 (철회·미승인은 뺀다) */
+export function nextWeek(records: IpoRecord[], today: string): [EventKind, string[]][] {
+  const all = weekSchedule(records.filter(r => !['withdrawn', 'rejected'].includes(currentStage(r, today))), addDays(today, 7)).flatMap(d => d.events);
+  return (['수요예측', '청약', '상장'] as const).map(k => [k, [...new Set(all.filter(e => e.kind === k).map(e => e.id))]]);
 }
 
 export interface HeadPart { text: string; em?: boolean; after?: string; ids?: string[]; waiting?: boolean }   // after: 앞 조각 끝에 붙는 쉼표 (줄 맨 앞에 쉼표가 오지 않게)

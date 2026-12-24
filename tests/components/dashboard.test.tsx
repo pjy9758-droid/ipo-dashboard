@@ -131,18 +131,18 @@ describe('Dashboard', () => {
     expect(within(list).getByText('올해상장')).toBeTruthy();
     expect(within(list).queryByText('작년상장')).toBeNull();
   });
-  it('review tabs show 최대주주, 업종 and 공모 예정, without 공모가', () => {
+  it('review tabs show 최대주주, 업종 and 주요 제품, without 공모가', () => {
     const r = rec({ id: 'pv', name: '심사사', dates: { preReviewFiled: '2026-12-01' },
       financials: { industry: '소프트웨어 개발 및 공급업', revenue: 27015 },
-      profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000 } });
+      profile: { largestHolder: '전화성', largestHolderPct: 42, listingShares: 35195385, offerShares: 8800000, mainProducts: '대화형 AI' } });
     render(<Dashboard records={[r]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     const head = screen.getByTestId('list-head').textContent!;
-    expect(head).toContain('업종'); expect(head).toContain('공모 예정'); expect(head).toContain('최대주주'); expect(head).not.toContain('공모가');
+    expect(head).toContain('업종'); expect(head).toContain('주요 제품'); expect(head).not.toContain('공모 예정'); expect(head).toContain('최대주주'); expect(head).not.toContain('공모가');
     expect(head).not.toContain('기관경쟁률');
     const row = listRow('심사사');
     expect(row.querySelector('[data-testid="industry"]')!.textContent).toContain('소프트웨어 개발 및 공급업');
-    expect(row.querySelector('[data-testid="offer-plan"]')!.textContent).toBe('상장예정의 25.0%자기자본 미확인');
+    expect(row.querySelector('[data-testid="products"]')!.textContent).toBe('대화형 AI'); expect(row.querySelector('[data-testid="offer-plan"]')).toBeNull();
     expect(row.querySelector('[data-testid="holder"]')!.textContent).toBe('전화성42%');
   });
   it('the results tab is called 심사 결과', () => {
@@ -167,7 +167,7 @@ describe('Dashboard', () => {
     expect(within(list).getByText('대기사')).toBeTruthy();
     expect(within(list).queryByText('오래된승인')).toBeNull();
     expect(within(list).queryByText('신고한승인')).toBeNull();
-    // 신고서 전이라 공모가·경쟁률은 없다: 예비심사 칸(업종·공모 예정 주식 수) + 승인일·효력 만료·심사 기간
+    // 신고서 전이라 공모가·경쟁률은 없다: 예비심사 칸(업종·주요 제품) + 승인일·효력 만료·심사 기간
     expect(within(list).queryByTestId('band')).toBeNull();
     expect(within(list).getByTestId('industry')).toBeTruthy();
     const cell = within(list).getByTestId('approved-at');
@@ -1041,9 +1041,10 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
     const profile = { listingShares: 11_010_000, offerShares: 10_000_000 };
     expect(plan({ listingType: 'spac', profile })).toEqual(['공모금액 약 200억', '예상 시총 약 220억', '상장예정의 90.8%']);
-    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['공모금액 440~528억', '예상 시총 2,202~2,642억', '상장예정의 20.0%']);   // 희망공모가 × 상장예정주식수
-    expect(plan({ profile, financials: { equity: -63_308 } })).toEqual(['상장예정의 90.8%', '자기자본 -633억']);   // 금액이 없으면 비율과 자기자본
-    expect(plan({ profile })).toEqual(['상장예정의 90.8%', '자기자본 미확인']);
+    const later = (p: object) => { render(<Dashboard records={[rec({ id: 'a', name: '한곳', dates: { preReviewFiled: '2026-05-21', registrationFiled: '2026-12-18' }, ...p } as never)]} meta={okMeta} today={T} />); fireEvent.click(screen.getByRole('tab', { name: /^신고서 제출/ })); const x = [...within(listRow('한곳') as HTMLElement).getByTestId('offer-plan').children].map(e => e.textContent); cleanup(); return x; };
+    expect(later({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['공모금액 440~528억', '예상 시총 2,202~2,642억', '상장예정의 20.0%']);   // 희망공모가 × 상장예정주식수
+    expect(later({ profile, financials: { equity: -63_308 } })).toEqual(['상장예정의 90.8%', '자기자본 -633억']);   // 금액이 없으면 비율과 자기자본
+    expect(later({ profile })).toEqual(['상장예정의 90.8%', '자기자본 미확인']);
   });
 });
 
@@ -1203,21 +1204,20 @@ describe('휴대폰 목록의 시총', () => {
   });
 });
 
-describe('제목 아래 다음 일정', () => {
-  const go = (rs: object[]) => { cleanup(); render(<Dashboard records={rs.map((x, i) => rec({ id: `nx${i}`, ...x } as never))} meta={okMeta} today="2026-12-14" />); return screen.getByTestId('hero-next'); };
+describe('제목 아래 다음 주 일정', () => {
+  const go = (rs: object[], today = '2026-12-14') => { cleanup(); render(<Dashboard records={rs.map((x, i) => rec({ id: `nx${i}`, ...x } as never))} meta={okMeta} today={today} />); return screen.getByTestId('hero-next'); };
   const f = (name: string, dates: object, x: object = {}) => ({ name, dates: { registrationFiled: '2026-10-01', ...dates }, ...x });
-  it('names the nearest date after today, whichever week it is in, and links to the company', () => {
-    const el = go([f('나중사', { subscriptionStart: '2027-01-21' }), f('먼저사', { demandForecastStart: '2027-01-11', subscriptionStart: '2027-01-21' }), f('오늘사', { subscriptionStart: '2026-12-14' })]);
-    expect(el.textContent).toBe('다음 일정: 27.1.11 먼저사 수요예측');
-    expect(within(el).getByRole('link', { name: /먼저사/ }).getAttribute('href')).toContain('/company/nx1');
-    expect(el.previousElementSibling).toBe(screen.getByTestId('hero-week'));
+  const rs = [f('예측사', { demandForecastStart: '2026-12-21', demandForecastEnd: '2026-12-24' }), f('청약사', { subscriptionStart: '2026-12-22' }), f('상장일', { listing: '2026-12-21' }), f('상장이', { listing: '2026-12-25' }),
+    f('이번주', { listing: '2026-12-18' }), f('다다음주', { listing: '2026-12-28' }), f('철회사', { listing: '2026-12-22' }, { offerWithdrawn: true })];
+  it('counts next week by kind, in the same form as the line above it', () => {
+    const el = go(rs); expect(el.textContent).toBe('다음 주 수요예측 1곳, 청약 1곳, 상장 예정 2곳'); expect(el.previousElementSibling).toBe(screen.getByTestId('hero-week'));
+    expect(go([]).textContent).toBe('다음 주 수요예측 0곳, 청약 0곳, 상장 예정 0곳');
   });
-  it('lists companies of the same day, three at most, and leaves out withdrawn offers', () => {
-    const d = { listing: '2026-12-16' };
-    expect(go([f('철회사', { listing: '2026-12-15' }, { offerWithdrawn: true }), f('가사', d), f('나사', d)]).textContent).toBe('다음 일정: 26.12.16 가사 상장, 나사 상장');
-    expect(go(['가사', '나사', '다사', '라사', '마사'].map(n => f(n, d))).textContent).toBe('다음 일정: 26.12.16 가사 상장, 나사 상장, 다사 상장 외 2곳');
+  it('a count opens the list of those companies; a zero is not a button', () => {
+    const el = go(rs); fireEvent.click(within(el).getByRole('button', { name: /상장 예정 2곳/ }));
+    expect(screen.getByTestId('focus-chip').textContent).toContain('다음 주 상장 예정 2곳'); const list = screen.getByTestId('company-list'); expect(within(list).getByText('상장일')).toBeTruthy(); expect(within(list).queryByText('이번주')).toBeNull();
+    expect(within(go([])).queryAllByRole('button')).toHaveLength(0);
   });
-  it('says so when nothing is set', () => { expect(go([f('빈사', {})]).textContent).toBe('다음 일정: 아직 없음'); });
 });
 
 describe('청약·상장 예정 탭도 상장 탭처럼 시총이 먼저', () => {
@@ -1245,4 +1245,19 @@ describe('제목 칸과 값 칸의 순서', () => {
     expect(cells).toHaveLength(heads.length);
     for (const [h, id] of [['상장예정일', 'when-listing'], ['첫날유통물량', 'float'], ['청약일', 'when-sub'], ['수요예측일', 'when-forecast'], ['확정공모가', 'final-price']] as const) { const i = heads.indexOf(h); if (i >= 0) expect(cells[i].getAttribute('data-testid'), h).toBe(id); }
   });
+});
+
+describe('심사 탭의 주요 제품과 자기자본', () => {
+  const T = '2026-12-14', filed = { preReviewFiled: '2026-12-01' };
+  const row = (x: object, tab = /^예비심사 중/) => { cleanup(); render(<Dashboard records={[rec({ id: 'pd', name: '제품사', dates: filed, ...x } as never)]} meta={okMeta} today={T} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(listRow('제품사') as HTMLElement); };
+  it('writes the products as filed, or 미확인, and the equity under the net income', () => {
+    const r = row({ profile: { mainProducts: '밀리미터파 레이더 센서' }, financials: { revenue: 14432, netIncome: -3951, equity: 15108 } });
+    expect(r.getByTestId('products').textContent).toBe('밀리미터파 레이더 센서'); expect(r.getByTestId('fin').textContent).toContain('순이익 -40억자기자본 151억');
+    expect(row({}).getByTestId('products').textContent).toBe('미확인');
+  });
+  it('a SPAC keeps its amount and expected market cap in that place, and has no equity line', () => {
+    const r = row({ listingType: 'spac', profile: { mainProducts: '기업인수합병', listingShares: 11_010_000, offerShares: 10_000_000 } });
+    expect(r.getByTestId('offer-plan').textContent).toBe('공모금액 약 200억예상 시총 약 220억상장예정의 90.8%'); expect(r.queryByTestId('products')).toBeNull(); expect(r.getByTestId('fin').textContent).not.toContain('자기자본');
+  });
+  it('from the filing on the plan is there as before', () => { const r = row({ dates: { ...filed, registrationFiled: '2026-12-10' }, financials: { equity: 15108 } }, /^신고서 제출/); expect(r.queryByTestId('products')).toBeNull(); expect(r.getByTestId('offer-plan')).toBeTruthy(); expect(r.getByTestId('fin').textContent).not.toContain('자기자본'); });
 });
