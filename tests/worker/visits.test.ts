@@ -17,12 +17,12 @@ describe('방문 계수기', () => {
     expect(await all(o)).toEqual({
       daily: [{ date: '2026-12-22', views: 3, visits: 2 }, { date: '2026-12-23', views: 1, visits: 1 }],
       pages: [{ date: '2026-12-22', name: '/', views: 2 }, { date: '2026-12-22', name: '/stats/', views: 1 }, { date: '2026-12-23', name: '/', views: 1 }],
-      devices: [{ date: '2026-12-22', name: 'desktop', views: 2 }, { date: '2026-12-22', name: 'mobile', views: 1 }, { date: '2026-12-23', name: 'mobile', views: 1 }], from: [] });
+      devices: [{ date: '2026-12-22', name: 'desktop', views: 2 }, { date: '2026-12-22', name: 'mobile', views: 1 }, { date: '2026-12-23', name: 'mobile', views: 1 }], from: [], installs: [] });
   });
   it('an odd path or device is not stored, only the view is counted', async () => {
     const o = make(() => new Date('2026-12-22T01:00:00Z'));
     await hit(o, { path: '<script>', device: 'x' }); await hit(o, null);
-    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 2, visits: 0 }], pages: [], devices: [], from: [] });
+    expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 2, visits: 0 }], pages: [], devices: [], installs: [], from: [] });
   });
 });
 
@@ -58,6 +58,14 @@ describe('도비가 확인하느라 연 방문 빼기', () => {
     expect(await (await o.fetch(new Request('https://x/count'))).json()).toEqual({ today: 36, total: 70 });
     expect(await all(o)).toEqual({ daily: [{ date: '2026-12-22', views: 84, visits: 34 }, { date: '2026-12-23', views: 182, visits: 36 }],
       pages: [{ date: '2026-12-22', name: '/', views: 47 }, { date: '2026-12-23', name: '/', views: 78 }, { date: '2026-12-23', name: '/company/', views: 4 }],
-      devices: [{ date: '2026-12-23', name: 'mobile', views: 100 }, { date: '2026-12-23', name: 'desktop', views: 82 }], from: [{ date: '2026-12-23', name: '직접 또는 알 수 없음', views: 16 }] });
+      devices: [{ date: '2026-12-23', name: 'mobile', views: 100 }, { date: '2026-12-23', name: 'desktop', views: 82 }], from: [{ date: '2026-12-23', name: '직접 또는 알 수 없음', views: 16 }], installs: [] });
+  });
+});
+
+describe('홈 화면에 추가한 기기', () => {
+  it('is added up by day and kind of phone, without counting as a page view', async () => {
+    let now = new Date('2026-12-24T12:00:00Z'); const o = make(() => now);
+    await hit(o, { install: 'android' }); await hit(o, { install: 'ios' }); now = new Date('2026-12-25T01:00:00Z'); await hit(o, { install: 'android' }); await hit(o, { install: 'toaster' });
+    const x = await all(o); expect(x.daily).toEqual([]); expect(x.installs).toEqual([{ date: '2026-12-24', name: 'android', views: 1 }, { date: '2026-12-24', name: 'ios', views: 1 }, { date: '2026-12-25', name: 'android', views: 1 }]);
   });
 });

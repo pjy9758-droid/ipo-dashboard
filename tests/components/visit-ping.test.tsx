@@ -31,3 +31,22 @@ describe('방문 알림', () => {
     await new Promise(r => setTimeout(r, 30)); expect(f).not.toHaveBeenCalled();
   });
 });
+
+describe('홈 화면에 추가한 수', () => {
+  const ua = (v: string) => Object.defineProperty(navigator, 'userAgent', { value: v, configurable: true });
+  const setup = (standalone: boolean) => { const f = vi.fn(async (_u: string, _o: RequestInit) => new Response('{}')); vi.stubGlobal('fetch', f); vi.stubGlobal('matchMedia', (q: string) => ({ matches: standalone && q.includes('standalone'), addEventListener() {}, removeEventListener() {} })); return () => f.mock.calls.map(c => JSON.parse(c[1].body as string)).filter(b => b.install); };
+  afterEach(() => { delete (navigator as { userAgent?: string }).userAgent; });
+  it('is sent when the browser says it was added, and not again when it is opened from the home screen', async () => {
+    ua('Mozilla/5.0 (Linux; Android 14; SM-S921N) Mobile'); let sent = setup(false); render(<VisitPing host="localhost" />); expect(sent()).toEqual([]);
+    window.dispatchEvent(new Event('appinstalled')); await waitFor(() => expect(sent()).toEqual([{ install: 'android' }])); cleanup();
+    sent = setup(true); render(<VisitPing host="localhost" />); await new Promise(r => setTimeout(r, 30)); expect(sent()).toEqual([]);
+  });
+  it('is sent on the first opening from the home screen where the browser says nothing (iPhone)', async () => {
+    ua('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile'); const sent = setup(true); render(<VisitPing host="localhost" />); await waitFor(() => expect(sent()).toEqual([{ install: 'ios' }]));
+    cleanup(); render(<VisitPing host="localhost" />); await new Promise(r => setTimeout(r, 30)); expect(sent()).toHaveLength(1);
+  });
+  it('is tried again next time when it could not be sent', async () => {
+    let sent = setup(true); vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('끊김'); })); render(<VisitPing host="localhost" />); await waitFor(() => expect(localStorage.getItem('installed')).toBeNull()); await new Promise(r => setTimeout(r, 20)); cleanup();
+    sent = setup(true); render(<VisitPing host="localhost" />); await waitFor(() => expect(sent()).toHaveLength(1));
+  });
+});

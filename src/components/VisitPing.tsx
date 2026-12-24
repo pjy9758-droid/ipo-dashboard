@@ -28,5 +28,21 @@ export function VisitPing({ host = 'ipoipoipo.com' }: { host?: string }) {
     const from = entered.current ? undefined : entry(host); entered.current = true;   // 화면을 연 첫 순간에만
     chatEndpoint().then(async u => { if (u) await fetch(`${u}/visit`, { method: 'POST', body: JSON.stringify({ first, path: page, device, from }), keepalive: true }); }).catch(() => {});
   }, [path, host]);
+  // 홈 화면에 추가한 기기: 브라우저가 추가됐다고 알려 줄 때, 알려 주지 않는 곳(아이폰 등)은 홈 화면에서 처음 열 때 한 번만
+  useEffect(() => {
+    if (location.hostname.replace(/^www\./, '') !== host || navigator.webdriver) return;
+    const added = async () => {
+      try {
+        if (localStorage.getItem('installed')) return;
+        localStorage.setItem('installed', '1');
+      } catch { return; }   // 저장소를 막아 둔 브라우저는 겹쳐 셀 수 있어 세지 않는다
+      const ua = navigator.userAgent, install = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'ios' : /Android/.test(ua) ? 'android' : 'desktop';
+      try { const u = await chatEndpoint(); if (!u || !(await fetch(`${u}/visit`, { method: 'POST', body: JSON.stringify({ install }), keepalive: true })).ok) throw new Error(); }
+      catch { localStorage.removeItem('installed'); }   // 못 보냈으면 다음에 다시
+    };
+    if (window.matchMedia?.('(display-mode: standalone)').matches) added();
+    window.addEventListener('appinstalled', added);
+    return () => window.removeEventListener('appinstalled', added);
+  }, [host]);
   return null;
 }

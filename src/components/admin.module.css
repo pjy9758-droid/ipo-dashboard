@@ -12,7 +12,7 @@
 .sec { margin-top: 40px; }
 .sec h2 { font-size: var(--t-sec); font-weight: 700; margin: 0 0 14px; }
 .muted { color: var(--g500); font-size: 14px; }
-.kpis { display: flex; gap: 40px; margin-bottom: 16px; }
+.kpis { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-bottom: 16px; }
 .kpis b { display: block; font-size: 26px; font-weight: 800; }
 .kpis span { font-size: 13px; color: var(--g500); }
 /* 일별 조회·방문 막대 (조회 파랑, 방문 주황, 막대 위에 숫자) */

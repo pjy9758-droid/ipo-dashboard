@@ -31,9 +31,14 @@ export class VisitCounter {
       const [r] = sql.exec('SELECT COALESCE(SUM(visits), 0) AS total, COALESCE(SUM(CASE WHEN date = ? THEN visits END), 0) AS today FROM visits', kstStamp(this.now()).day).toArray() as { today: number; total: number }[];
       return Response.json({ today: r.today, total: r.total });
     }
-    if (req.method !== 'POST') return Response.json({ daily: sql.exec('SELECT date, views, visits FROM visits ORDER BY date').toArray(), pages: list('page'), devices: list('device'), from: list('from') });
-    const b = (await req.json().catch(() => null) ?? {}) as { first?: unknown; path?: unknown; device?: unknown; from?: unknown };
+    if (req.method !== 'POST') return Response.json({ daily: sql.exec('SELECT date, views, visits FROM visits ORDER BY date').toArray(), pages: list('page'), devices: list('device'), from: list('from'), installs: list('install') });
+    const b = (await req.json().catch(() => null) ?? {}) as { first?: unknown; path?: unknown; device?: unknown; from?: unknown; install?: unknown };
     const { day } = kstStamp(this.now());
+    // 홈 화면에 추가한 기기: 조회와 따로, 휴대폰 종류만 더한다
+    if (b.install !== undefined) {
+      if (b.install === 'android' || b.install === 'ios' || b.install === 'desktop') sql.exec('INSERT INTO hits (date, kind, name, n) VALUES (?, ?, ?, 1) ON CONFLICT(date, kind, name) DO UPDATE SET n = n + 1', day, 'install', b.install);
+      return Response.json({ ok: true });
+    }
     sql.exec('INSERT INTO visits (date, views, visits) VALUES (?, 1, ?) ON CONFLICT(date) DO UPDATE SET views = views + 1, visits = visits + excluded.visits', day, b.first === true ? 1 : 0);
     const add = (kind: string, name: string) => sql.exec('INSERT INTO hits (date, kind, name, n) VALUES (?, ?, ?, 1) ON CONFLICT(date, kind, name) DO UPDATE SET n = n + 1', day, kind, name);
     const capped = (kind: string, name: string) => {

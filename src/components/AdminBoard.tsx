@@ -166,6 +166,7 @@ export function AdminBoard() {
           <div className={s.kpis}>
             <div><b>{sum('views').toLocaleString()}</b><span>최근 30일 조회</span></div><div><b>{sum('visits').toLocaleString()}</b><span>최근 30일 방문</span></div>
             <div><b>{all('views').toLocaleString()}</b><span>{v.daily[0] ? `${md(v.daily[0].date)}부터 누적 조회` : '누적 조회'}</span></div>
+            {counted && <div data-testid="installs" title="추가한 뒤 지운 것은 알 수 없음. 같은 기기에서 다시 추가하면 한 번만 셈"><b>{counted.installs.total.toLocaleString()}</b><span>홈 화면에 추가한 기기<br />{[`오늘 ${counted.installs.today.toLocaleString()}`, ...counted.installs.by.map(x => `${x.label} ${x.n.toLocaleString()}`)].join(', ')}</span></div>}
           </div>
           {lastEst && <p className={s.muted} data-testid="est-note">{md(lastEst)}까지는 10단위 추정치, 그 뒤는 한 건씩 센 값</p>}
           <p className={s.legend} data-testid="chart-legend"><i data-k="views" />조회 <i data-k="visits" />방문</p>
