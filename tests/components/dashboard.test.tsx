@@ -1169,3 +1169,11 @@ describe('상장일 유통가능 비율', () => {
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(screen.getByTestId('list-head').textContent).not.toContain('유통가능');
   });
 });
+
+describe('공모금액 칸에는 주식 수를 적지 않는다', () => {
+  it('shows only the amount for a listed company', () => {
+    render(<Dashboard records={[rec({ id: 'am1', name: '금액사', offer: { underwriters: [], shares: 1_760_000, finalPrice: 8000, amountKrw: 14_080_000_000 } as never, dates: { listing: '2026-12-01' } })]} meta={okMeta} today="2026-12-14" />);
+    fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ }));
+    expect(screen.getByTestId('amount').textContent).toBe('141억');
+  });
+});
