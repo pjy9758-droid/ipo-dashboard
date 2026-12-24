@@ -1,17 +1,25 @@
 name: probe-sources
 on:
   push:
-    paths: ['.github/workflows/probe.yml', '.github/probe-list.ts']
+    paths: ['.github/workflows/probe.yml']
 permissions: { contents: read }
 jobs:
-  list:
+  collect:
     strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4] } }
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - env: { DART_API_KEY: "${{ secrets.DART_API_KEY }}" }
-        run: npx tsx .github/probe-list.ts
+      - name: speed class
+        run: |
+          curl -s -o /dev/null -m 40 -w "결과 DART 큰 파일 %{speed_download}B/s %{time_total}초 상태 %{http_code}\n" "https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=${{ secrets.DART_API_KEY }}" || true
+      - name: collect without publishing
+        env: { DART_API_KEY: "${{ secrets.DART_API_KEY }}" }
+        run: |
+          cp data/ipo.json /tmp/a.json; cp data/holdings.json /tmp/h.json
+          t=$(date +%s); npm run collect; echo "결과 수집 $(( $(date +%s) - t ))초 코드 $?"
+          t=$(date +%s); npm run industry; echo "결과 업종 $(( $(date +%s) - t ))초"
+          node -e "const f=require('fs'),r=p=>JSON.parse(f.readFileSync(p)),a=r('/tmp/a.json'),b=r('data/ipo.json'),m=new Map(a.map(x=>[x.id,JSON.stringify(x)]));const d=b.filter(x=>m.get(x.id)!==JSON.stringify(x));console.log('결과 회사',a.length,'→',b.length,'달라진 곳',d.length,d.slice(0,12).map(x=>{const o=JSON.parse(m.get(x.id)||'{}');return x.name+':'+Object.keys(x).filter(k=>JSON.stringify(x[k])!==JSON.stringify(o[k])).join('+')}).join(', '));const h=r('/tmp/h.json'),g=r('data/holdings.json');console.log('결과 주관사 물량',h.length,'→',g.length,JSON.stringify(h)===JSON.stringify(g)?'같음':'다름')"
