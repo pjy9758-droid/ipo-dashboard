@@ -1,4 +1,5 @@
 name: update
+# 제시간 수집은 worker/src/clock.ts가 workflow_dispatch로 깨운다. 아래 예약은 그것이 안 될 때를 위한 비상용.
 # 매일 한국시간 07:00, 19:00 + 평일 12:00, 16:00 수집 → 테스트 → 빌드 → GitHub Pages 배포.
 # 정각은 깃허브가 가장 붐벼 몇 시간씩 밀리므로 17분 앞당겨 건다
 # (평일 낮 2회는 정정신고서로 바뀐 공모 일정을 빨리 잡으려고)
@@ -21,8 +22,24 @@ permissions:
 # 수집(데이터 쓰기)은 한 번에 하나씩. 코드 push는 데이터를 쓰지 않으므로 수집을 기다리지 않고 바로 배포한다.
 concurrency: { group: "${{ github.event_name == 'push' && 'deploy-only' || 'data-writer' }}", cancel-in-progress: false }
 jobs:
+  # 제시간 수집은 채팅 서버(Worker)가 정각에 깨운다. 아래 예약은 비상용: 8시간 안에 시작한 다른 수집이 있으면 늦게 온 예약은 지나간다
+  gate:
+    runs-on: ubuntu-latest
+    outputs: { go: '${{ steps.g.outputs.go }}' }
+    steps:
+      - id: g
+        env: { GH_TOKEN: '${{ github.token }}', EVENT: '${{ github.event_name }}' }
+        run: |
+          go=1
+          if [ "$EVENT" = schedule ]; then
+            since=$(date -u -d '8 hours ago' +%FT%TZ)
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/runs?event=workflow_dispatch&per_page=20" -q "[.workflow_runs[]|select(.created_at > \"$since\" and (.conclusion == \"success\" or .status != \"completed\"))]|length" || echo 0)
+            [ "${n:-0}" -gt 0 ] && { go=0; echo "제시간 수집이 이미 돌았음: 이번 예약은 지나감"; }
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   collect:
-    if: github.event_name != 'push'
+    needs: gate
+    if: github.event_name != 'push' && needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
     outputs: { soft: '${{ steps.softfail.outputs.list }}' }   # 실패했지만 넘어간 단계
     timeout-minutes: 350   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다 (GitHub 한도 360분)
@@ -170,8 +187,8 @@ jobs:
         env: { STEPS: '${{ toJSON(steps) }}' }
         run: echo "list=$(echo "$STEPS" | jq -r '[to_entries[]|select(.value.outcome=="failure" and .value.conclusion=="success")|.key]|join(",")')" >> "$GITHUB_OUTPUT"
   deploy:
-    needs: collect
-    if: always() && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
+    needs: [gate, collect]
+    if: always() && needs.gate.outputs.go == '1' && (needs.collect.result == 'success' || needs.collect.result == 'skipped')
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.pages.outputs.page_url }}' }
     steps:

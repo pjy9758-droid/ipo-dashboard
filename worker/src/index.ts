@@ -3,6 +3,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { ChatCompany } from '../../src/lib/chat-data';
 import { addReport, listReports, markReportsRead, unreadReports, costUsd, searchDeals, companyDetail, isDevRequest, isAdviceRequest, sanitizeAnswer, isRefusalAnswer, verifyTurnstile, REFUSAL_TEXT, type Kv, type SearchArgs } from './logic';
 import { addAlert, staleText } from './alert';
+import { collectSlot, wakeCollect } from './clock';
 import { meterOf, type MeterNs } from './meter';
 
 export { ChatMeter } from './meter';
@@ -10,7 +11,7 @@ export { VisitCounter } from './visits';
 export { ShibaJumps } from './shiba';   // Durable Object 클래스는 진입 파일에서 내보내야 한다
 
 interface ShibaNs { idFromName(n: string): unknown; get(id: unknown): { fetch(r: Request): Promise<Response> } }
-interface Env { SHIBA?: ShibaNs; VISITS?: ShibaNs; METER?: MeterNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; TURNSTILE_SECRET?: string }
+interface Env { SHIBA?: ShibaNs; VISITS?: ShibaNs; METER?: MeterNs; ANTHROPIC_API_KEY: string; CHAT_KV: Kv; DATA_URL?: string; ALLOW_ORIGIN?: string; STATS_KEY?: string; COLLECT_TOKEN?: string; TURNSTILE_SECRET?: string }
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ROUNDS = 5;
@@ -183,6 +184,11 @@ export default {
   },
   /** 한 시간마다: 사이트 자료가 멈췄는지 본다. 깃허브가 수집을 아예 돌리지 않을 때도 알 수 있게 따로 지킨다 */
   async scheduled(_e: unknown, env: Env): Promise<void> {
+    // 정각마다 돈다. 수집할 시각이면 깃허브 작업을 깨운다 (열쇠가 없으면 깃허브 예약에 맡긴다)
+    if (env.COLLECT_TOKEN && collectSlot(new Date())) {
+      const fail = await wakeCollect(env.COLLECT_TOKEN);
+      if (fail) await addAlert(env.CHAT_KV, { key: 'wake-fail', text: fail }, new Date());
+    }
     let v: { data?: string } = {};
     for (let i = 0; i < 3 && !v.data; i++) {   // 잠깐 끊긴 것으로 알리지 않게 세 번까지 묻는다
       if (i) await new Promise(r => setTimeout(r, 5000));

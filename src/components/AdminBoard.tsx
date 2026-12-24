@@ -19,7 +19,7 @@ interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?:
 const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투자 권유', offtopic: 'IPO 무관' };
 
 const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_merger: '스팩합병', reit: '리츠', transfer: '이전상장', relisting: '재상장' };
-const EVENT: Record<string, string> = { schedule: '정기', workflow_dispatch: '수동', push: '배포만' };
+const EVENT: Record<string, string> = { schedule: '예약', workflow_dispatch: '제시간·수동', push: '배포만' };
 const DEVICE: Record<string, string> = { desktop: 'PC', mobile: '휴대폰', tablet: '태블릿' };
 /** 한국 시간 '12.22 16:42' (분까지) */
 const kst = (iso: string) => { const t = new Date(Date.parse(iso) + 9 * 3600_000).toISOString(); return `${Number(t.slice(5, 7))}.${t.slice(8, 10)} ${t.slice(11, 16)}`; };

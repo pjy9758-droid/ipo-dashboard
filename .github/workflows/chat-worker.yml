@@ -57,6 +57,8 @@ jobs:
           # 봇 확인(Turnstile): 사이트 키와 비밀 키가 둘 다 있을 때만 켠다 (하나만 있으면 모두 막히므로)
           if [ -n "${{ secrets.TURNSTILE_SECRET }}" ] && [ -n "${{ secrets.TURNSTILE_SITE_KEY }}" ]; then printf '%s' "${{ secrets.TURNSTILE_SECRET }}" | npx --yes wrangler@4 secret put TURNSTILE_SECRET; fi
           if [ -n "${{ secrets.ADMIN_PASSWORD }}" ]; then printf '%s' "${{ secrets.ADMIN_PASSWORD }}:chat-stats" | sha256sum | cut -d' ' -f1 | tr -d '\n' | npx --yes wrangler@4 secret put STATS_KEY; fi
+          # 제시간 수집을 깨우는 열쇠 (이 저장소의 Actions 실행 권한만)
+          if [ -n "${{ secrets.COLLECT_TOKEN }}" ]; then printf '%s' "${{ secrets.COLLECT_TOKEN }}" | npx --yes wrangler@4 secret put COLLECT_TOKEN; else echo "COLLECT_TOKEN 없음: 수집은 깃허브 예약에 맡김"; fi
       - name: Publish the endpoint for the site
         if: env.SKIP != '1'
         run: |
