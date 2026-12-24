@@ -11,9 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { path: repo, sparse-checkout: .github }
+        with: { path: repo, sparse-checkout: ".github\ndata" }
       - name: Nothing to probe right now
-        run: mkdir -p out && echo "nothing to probe" > out/README.txt
+        env: { DART_API_KEY: "${{ secrets.DART_API_KEY }}" }
+        timeout-minutes: 8
+        run: mkdir -p out && node repo/.github/probe-dart.mjs
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
