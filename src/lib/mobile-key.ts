@@ -1,6 +1,5 @@
 import type { IpoRecord } from './types';
 import { daysBetween } from './dates';
-import { approvalOf } from './stage';
 import { fmtComp, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
 
 export interface MobileKey { main: string; sub: string; more?: string; tone?: 'green' | 'red' | 'gray' | 'up' | 'down' }
@@ -15,17 +14,12 @@ export const spanYMD = (a?: string, b?: string) => (a ? `${a.slice(2, 4)}.${span
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
 export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   const d = r.dates;
-  // 심사 세 탭은 같은 틀: 굵은 줄은 그 탭에서 가장 궁금한 날짜, 아래는 관련 날짜 (심사 결과의 만료일은 화면에서 한 줄 더)
+  // 심사 세 탭은 같은 틀: 굵은 줄은 그 탭에서 가장 궁금한 날짜, 아래는 관련 날짜 (심사 결과와 공모 대기의 만료일은 화면에서 한 줄 더)
   if (tab === 'review') return { main: `청구 ${fmtYMD(d.preReviewFiled)}`, sub: d.preReviewFiled ? `${daysBetween(d.preReviewFiled, today)}일째` : '' };
-  if (tab === 'result') {
+  if (tab === 'result' || tab === 'waiting') {
     const o = r.reviewOutcome;
     const label = o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인';
     return { main: d.reviewResult ? `${label} ${fmtYMD(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${fmtYMD(d.preReviewFiled)}` : '', tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
-  }
-  if (tab === 'waiting') {   // 모두 승인된 회사라 만료일이 주인공
-    const a = approvalOf(r, today), approved = `승인 ${fmtYMD(d.reviewResult)}`;
-    if (a?.state === 'valid') return { main: `만료 ${fmtYMD(a.until)}`, sub: `D-${daysBetween(today, a.until)}`, more: approved };
-    return { main: a?.state === 'extended' ? '효력 연장' : a ? '만료 확인 중' : '승인', sub: approved };
   }
   if (tab === 'now') {
     // 청약이 끝난 곳: 상장일과 일반경쟁률. 공모가와 시총은 화면에서 아래 줄로 (기관경쟁률은 사용자 요청으로 뺌)

@@ -1025,12 +1025,12 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
   });
-  it('phones lead with the result in 심사 결과 and with the expiry in 공모 대기, in the same three-line frame', () => {
+  it('phones lead with the result in 심사 결과 and in 공모 대기, in the same three-line frame', () => {
     const r = { reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never;
     const lines = () => [...within(listRow('한곳') as HTMLElement).getByTestId('m-key').children].map(e => e.textContent);
     one(r); expect(lines()[0]).toBe('승인 26.12.17'); expect(lines()).toHaveLength(3);
     fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
-    expect(lines()[0]).toBe('만료 27.6.17'); expect(lines()[1]).toMatch(/^D-\d+$/); expect(lines()[2]).toBe('승인 26.12.17'); expect(lines()).toHaveLength(3);
+    expect(lines()).toEqual(['승인 26.12.17', '청구 26.5.21', expect.stringMatching(/^만료 27\.6\.17, D-\d+$/)]);
   });
   it('phones show it too, as a third line of the summary, for approvals only', () => {
     const key = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('m-key');
@@ -1299,5 +1299,13 @@ describe('휴대폰 기업명 아래 밴드 위치', () => {
   it('only shows on phones; wider screens already write the position in the price column', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
     expect(css).toMatch(/\.nm \.bandPhone \{ display: none; \}/); expect(css).toMatch(/@media \(max-width: 640px\) \{ \.nm \.bandPhone \{ display: block/);
+  });
+});
+
+describe('휴대폰 심사 결과와 공모 대기', () => {
+  const lines = (tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'sm', name: '승인사', reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-11-17' }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); const k = screen.getByTestId('m-key'); return [k.dataset.tone, ...[...k.children].map(e => e.textContent)]; };
+  it('read the same: approval first and large, then the filing day, then the expiry with days left', () => {
+    expect(lines(/^심사 결과/)).toEqual(['green', '승인 26.11.17', '청구 26.5.21', '만료 27.5.17, D-153']);
+    expect(lines(/^공모 대기/)).toEqual(lines(/^심사 결과/));
   });
 });
