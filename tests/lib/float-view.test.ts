@@ -28,3 +28,14 @@ describe('floatRows', () => {
 });
 import { manShares } from '@/lib/float';
 describe('manShares', () => { it('rounds to 만주, and to 억주 for the very large', () => { expect([3_624_356, 934_105, 8_400, 127_680_662].map(manShares)).toEqual(['362만주', '93만주', '8,400주', '1.28억주']); }); });
+
+import { dayOneFloat, floatNow } from '@/lib/float';
+describe('현재 유통 비율', () => {
+  const e = { no: '1', total: 1000, steps: [{ m: 0, n: 300 }, { m: 1, n: 575 }, { m: 6, n: 1000 }], src: 'period' as const, inst: {} };
+  it('follows the release dates, so it depends on the day the page is read', () => {
+    const f = dayOneFloat(e, '2026-11-11');
+    expect(f.steps).toEqual([['2026-12-11', 0.575], ['2027-05-11', 1]]);
+    expect(floatNow(f, '2026-12-10')).toBe(0.3); expect(floatNow(f, '2026-12-11')).toBe(0.575); expect(floatNow(f, '2027-06-01')).toBe(1);
+  });
+  it('has no dates before the listing day is known', () => { expect(dayOneFloat(e).steps).toBeUndefined(); });
+});

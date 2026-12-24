@@ -32,11 +32,13 @@ export const releaseDate = (listing: string, m: number) => (m === 0 ? listing : 
 export const manShares = (n: number) => (n >= 1e8 ? `${(n / 1e8).toFixed(2)}억주` : n >= 1e4 ? `${Math.round(n / 1e4).toLocaleString('ko-KR')}만주` : `${n.toLocaleString('ko-KR')}주`);
 
 /** 목록에 보일 상장일 유통가능 물량. before: 기관 확약 배정이 아직 공시되지 않아 빼지 못한 숫자 */
-export interface DayOneFloat { n: number; pct: number; before?: true }
-export function dayOneFloat(e: FloatEntry): DayOneFloat {
-  const r = floatRows(e, undefined, '')[0];
-  return { n: r.added, pct: Math.round(r.pct * 1e4) / 1e4, ...(e.inst ? {} : { before: true as const }) };
+export interface DayOneFloat { n: number; pct: number; before?: true; /** 상장 뒤 풀리는 날과 그날부터의 누적 비율 */ steps?: [string, number][] }
+export function dayOneFloat(e: FloatEntry, listing?: string): DayOneFloat {
+  const round = (x: number) => Math.round(x * 1e4) / 1e4, [r, ...later] = floatRows(e, listing, '');
+  return { n: r.added, pct: round(r.pct), ...(e.inst ? {} : { before: true as const }), ...(listing ? { steps: later.map(x => [x.date!, round(x.pct)] as [string, number]) } : {}) };
 }
+/** 보는 날 기준 유통 비율: 신고서의 해제 일정대로 풀렸다고 본 값 */
+export const floatNow = (f: DayOneFloat, today: string) => (f.steps ?? []).reduce((p, [d, x]) => (d <= today ? x : p), f.pct);
 
 /** 시점마다 새로 풀리는 주식과 누적 유통가능 비율. 새로 풀리는 것이 없는 시점은 뺀다 */
 export function floatRows(e: FloatEntry, listing: string | undefined, today: string): FloatRow[] {

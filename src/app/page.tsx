@@ -11,6 +11,6 @@ export const metadata = pageMeta('/');
 export default function Home() {
   const records = loadRecords(), today = todayKst();
   // 홈은 올해 상장과 앞으로 상장할 곳만 보여 주므로 그만큼만 보낸다
-  const float = loadFloat(), floats = Object.fromEntries(records.filter(r => float[r.id] && (!r.dates.listing || r.dates.listing >= `${today.slice(0, 4)}-01-01`)).map(r => [r.id, dayOneFloat(float[r.id])]));
+  const float = loadFloat(), floats = Object.fromEntries(records.filter(r => float[r.id] && (!r.dates.listing || r.dates.listing >= `${today.slice(0, 4)}-01-01`)).map(r => [r.id, dayOneFloat(float[r.id], r.dates.listing)]));
   return <Dashboard floats={floats} records={records} meta={loadMeta()} today={today} news={rankNews(loadNews(), loadPolicyNews(), records, today)} policyFeed={loadPolicyFeed()} themes={loadThemes()} changes={recentChanges(loadScheduleChanges(), today)} />;
 }

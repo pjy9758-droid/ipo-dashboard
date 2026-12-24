@@ -14,7 +14,7 @@ import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/
 import type { RankedNews } from '@/lib/news-rank';
 import { useFold } from './useFold';
 import { offerMarketCap } from '@/lib/market-cap';
-import { manShares, type DayOneFloat } from '@/lib/float';
+import { floatNow, manShares, type DayOneFloat } from '@/lib/float';
 import { mobileKey, spanYMD } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
@@ -272,11 +272,12 @@ function expectedAmount(r: IpoRecord): string | undefined {
 }
 
 const SPAC_PRICE = 2000;   // 2024년 이후 상장한 스팩의 공모가는 모두 2,000원
-/** 공모 예정: 공모금액과 상장예정 주식 대비 비율 (공모주수는 적지 않는다). 일반 회사는 신고서에 희망공모가가 나오기 전에는 금액이 미정 */
+/** 공모 예정: 공모금액과 상장예정 주식 대비 비율 (공모주수는 적지 않는다). 희망공모가가 나오기 전이면 금액 대신 자기자본을 적는다 */
 function PlanCell({ r }: { r: IpoRecord }) {
   const n = r.profile?.offerShares ?? r.offer.shares, all = r.profile?.listingShares;
   if (!n) return <div className={s.col} data-testid="offer-plan"><b>{r.listingType === 'spac_merger' ? '공모 없음' : DASH}</b></div>;
   const amount = expectedAmount(r) ?? (r.listingType === 'spac' ? `약 ${Math.round(n * SPAC_PRICE / 1e8).toLocaleString('ko-KR')}억` : undefined);
+  if (!amount && all) return <div className={s.col} data-testid="offer-plan"><b><small className={s.planK}>상장예정의 </small>{fmtPct(n / all, 1)}</b><span>자기자본 {r.financials?.equity != null ? fmtMil(r.financials.equity) : '미확인'}</span></div>;
   return (
     <div className={s.col} data-testid="offer-plan">
       {amount ? <b><small className={s.planK}>공모금액 </small>{amount}</b> : <span>공모금액 미정</span>}
@@ -308,9 +309,10 @@ function CapCell({ r }: { r: IpoRecord }) {
 }
 
 /** 상장일에 바로 팔 수 있는 주식의 비율 (상장예정주식 대비, 기관 확약분 제외). 신고서 표를 읽지 못한 회사는 미확인 */
-function FloatCell({ r, f }: { r: IpoRecord; f?: DayOneFloat }) {
+function FloatCell({ r, f, today }: { r: IpoRecord; f?: DayOneFloat; today: string }) {
+  const listed = !!r.dates.listing && r.dates.listing <= today;
   if (r.listingType !== 'general') return <div className={s.col} data-testid="float" title="일반 상장만 집계"><b>{DASH}</b><span>{'\u00a0'}</span></div>;
-  return <div className={s.col} data-testid="float" title={`상장예정주식 가운데 상장일에 바로 팔 수 있는 주식${f ? ` ${f.n.toLocaleString('ko-KR')}주` : ''}`}><b>{f ? fmtPct(f.pct, 1) : '미확인'}</b><span>{f ? (f.before ? '확약 반영 전' : manShares(f.n)) : '\u00a0'}</span></div>;
+  return <div className={s.col} data-testid="float" title={`상장예정주식 가운데 상장 첫날 바로 팔 수 있는 주식${f ? ` ${f.n.toLocaleString('ko-KR')}주` : ''}${f && listed ? '. 현재는 신고서의 보호예수 해제 일정대로 풀렸다고 본 비율' : ''}`}><b>{f ? fmtPct(f.pct, 1) : '미확인'}</b><span>{f ? (listed ? `현재 ${fmtPct(floatNow(f, today), 1)}` : f.before ? '확약 반영 전' : manShares(f.n)) : '\u00a0'}</span></div>;
 }
 
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
@@ -370,7 +372,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const sb = tab === 'subscription' && !pk;
   const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계
   const mc = tab === 'listing_scheduled' && !pk;   // 상장 예정: 상장일은 단계 칸에 있으니 공모가 기준 시가총액을 보인다
-  const ff = !rv;   // 신고서를 낸 뒤의 모든 탭: 상장일 유통가능 비율
+  const ff = !rv;   // 신고서를 낸 뒤의 모든 탭: 첫날 유통물량
   const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
   return (
     <div>
@@ -391,7 +393,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       {note && <span className={s.yearNote}>{note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
-      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>{hd ? '최대주주' : '트랙'}</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}{ff && <span className={s.r}>상장일<br />유통가능</span>}<span className={s.c} data-align="center">단계</span></div>
+      <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>{hd ? '최대주주' : '트랙'}</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : '공모금액'}</span>}<span className={s.r}>{pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{mc && <span className={s.r}>시가총액</span>}{ff && <span className={s.r}>첫날<br />유통물량</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
@@ -441,10 +443,10 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                 {(fl || df) && <><WhenCell r={r} kind="forecast" /><WhenCell r={r} kind="sub" /></>}
                 {sb && <WhenCell r={r} kind="sub" refund />}
                 {mc && <CapCell r={r} />}
-                {ff && <FloatCell r={r} f={floats[r.id]} />}
+                {ff && <FloatCell r={r} f={floats[r.id]} today={today} />}
                 {ls && <div className={`${s.col} ${s.when}`} data-testid="when-listing"><b>{r.dates.listing ? fmtYMD(r.dates.listing) : '미정'}</b><span>{r.dates.listing ? `D-${daysBetween(today, r.dates.listing)}` : '\u00a0'}</span></div>}
                 {(() => { const k = mobileKey(r, vt, today); return (
-                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}</span>}{k.more && <span>{k.more}</span>}{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{ff && r.listingType === 'general' && <span data-testid="m-float">유통가능 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span>}</div>); })()}
+                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}</span>}{k.more && <span>{k.more}</span>}{vt === 'result' && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{ff && r.listingType === 'general' && <span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>

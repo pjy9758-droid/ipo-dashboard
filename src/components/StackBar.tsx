@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import s from './stackbar.module.css';
 
 export type Tone = 'ok' | 'strong' | 'mid' | 'light' | 'alert' | 'home' | 'up2' | 'up1' | 'up0' | 'down1' | 'down2';
@@ -17,7 +18,7 @@ export function StackBar({ parts, scale = 1, caption = true, percent = false, br
         </span>
       </span>
       {caption && (() => {
-        const txt = (ps: Part[]) => ps.map(p => `${p.label} ${percent ? share(p.value / total) : p.value}`).join(', ');
+        const txt = (ps: Part[]) => ps.map((p, j) => <Fragment key={p.label}>{j > 0 && ' '}<span data-part className={s.part}>{`${p.label} ${percent ? share(p.value / total) : p.value}${j < ps.length - 1 ? ',' : ''}`}</span></Fragment>);
         // breakAt 항목부터는 둘째 줄
         const cut = breakAt ? parts.findIndex(q => q.label === breakAt) : -1;
         const i = cut < 0 ? -1 : shown.findIndex(p => parts.indexOf(p) >= cut);
