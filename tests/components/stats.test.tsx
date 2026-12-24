@@ -307,7 +307,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
   const count = () => within(screen.getAllByTestId('y-2026')[0]).getByText(/곳$/).textContent;
   afterEach(() => sessionStorage.clear());
   it('one picker at the top starts with every type; adding or removing a type changes every section, 예비심사 included', () => {
-    render(<StatsBoard records={more.filter(r => r.listingType !== 'relisting')} allRecords={more} today={T} asOf={T} />);
+    render(<StatsBoard records={more} today={T} asOf={T} />);
     const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
     expect(g.closest('header')).toBeTruthy();
     expect(within(g).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('true');
@@ -321,14 +321,14 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     expect(count()).toBe('3곳');
   });
   it('says that offer pricing and share returns count only general listings among the chosen types', () => {
-    render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="pricing" />);
+    render(<StatsBoard records={more} today={T} asOf={T} view="pricing" />);
     expect(screen.getByTestId('stats-types-note').textContent).toContain('수요예측·주가 성과는 고른 유형 중 일반 상장만');
   });
   it('keeps the choice when moving to another stats tab', () => {
-    const { unmount } = render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="overview" />);
+    const { unmount } = render(<StatsBoard records={more} today={T} asOf={T} view="overview" />);
     fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }));
     unmount();
-    render(<StatsBoard records={more} allRecords={more} today={T} asOf={T} view="review" />);
+    render(<StatsBoard records={more} today={T} asOf={T} view="review" />);
     expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }).getAttribute('aria-pressed')).toBe('false');
   });
 });

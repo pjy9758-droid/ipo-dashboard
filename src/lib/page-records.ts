@@ -1,0 +1,42 @@
+import type { IpoRecord } from './types';
+import { approvalOf, currentStage } from './stage';
+
+/**
+ * 페이지에 실어 보내는 회사 기록을 그 화면이 읽는 항목만 남겨 줄인다 (모든 기록을 그대로 보내면 메인이 3MB, 통계가 6MB였다).
+ * 화면이 달라지지 않는지는 tests/pages/page-records.test.tsx가 실제 자료로 맞대어 본다
+ */
+const pick = <T extends object, K extends keyof T>(o: T, ks: readonly K[]): Pick<T, K> => Object.fromEntries(ks.filter(k => o[k] !== undefined).map(k => [k, o[k]])) as Pick<T, K>;
+
+const HEAD = ['id', 'market', 'listingType', 'reviewOutcome', 'offerWithdrawn'] as const;
+const PRICED = ['finalPrice', 'priceBandLow', 'priceBandHigh', 'amountKrw'] as const;
+const slim = (r: IpoRecord, x: Partial<IpoRecord>): IpoRecord => ({ name: '', dates: pick(r.dates, ['listing', 'preReviewFiled', 'reviewResult']), offer: { underwriters: [] }, results: {}, prices: {}, ...pick(r, HEAD), ...x }) as IpoRecord;
+
+/** 메인: 진행 중이거나 올해 움직인 회사는 자세히, 작년부터 상장한 회사는 성적만(온도계·분기 성적), 그 앞 3년은 월별 그래프에 셀 날짜만 */
+export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
+  const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`;
+  return records.flatMap(r => {
+    const d = r.dates, st = currentStage(r, today);
+    const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
+    if (open || [d.listing, d.reviewResult, d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0))) {
+      const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
+      return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
+    }
+    if (d.listing && d.listing >= jan(1)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];
+    return [d.preReviewFiled, d.reviewResult].some(x => x && x >= jan(4)) ? [slim(r, {})] : [];
+  });
+}
+
+/** 통계: 탭마다 읽는 항목만. 회사 이름은 목록이 나오는 탭에만 */
+export function statsRecords(records: IpoRecord[], view: 'overview' | 'pricing' | 'after' | 'review' | 'sectors'): IpoRecord[] {
+  return records.map(r => !r.dates.listing ? slim(r, {}) : slim(r, {
+    ...(view === 'after' || view === 'sectors' ? { name: r.name } : {}),
+    offer: { ...pick(r.offer, PRICED), ...(view === 'after' ? pick(r.offer, ['syndicate', 'valuation']) : {}), underwriters: view === 'after' ? r.offer.underwriters : [] },
+    results: pick(r.results, view === 'pricing' ? ['institutionalCompetition', 'lockupRatio', 'retailCompetition'] : ['institutionalCompetition', 'lockupRatio']),
+    prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'month1', 'month3', 'month6', 'year1', 'latest']),
+  }));
+}
+
+/** 회사별 딸린 자료(테마 등)도 보내는 회사 것만 */
+export function pickIds<T>(by: Record<string, T>, rs: IpoRecord[]): Record<string, T> {
+  return Object.fromEntries(rs.filter(r => by[r.id] !== undefined && r.name).map(r => [r.id, by[r.id]]));
+}

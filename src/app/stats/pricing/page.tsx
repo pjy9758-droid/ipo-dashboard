@@ -1,8 +1,8 @@
 import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { StatsBoard } from '@/components/StatsBoard';
-import { loadIndex, loadIndustry, loadLongPrices, loadMeta, loadRecords, loadThemes } from '@/lib/data';
-import { withoutRelisting } from '@/lib/stats';
+import { loadMeta, loadRecords } from '@/lib/data';
+import { statsRecords } from '@/lib/page-records';
 import { todayKst, toKstDate } from '@/lib/dates';
 
 export const metadata = pageMeta('/stats/pricing/');
@@ -12,7 +12,7 @@ export default function StatsPage() {
   return (
     <>
       <SiteNav current="stats-pricing" />
-      <StatsBoard records={withoutRelisting(loadRecords())} allRecords={loadRecords()} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} index={loadIndex()} industry={loadIndustry()} themes={loadThemes()} long={loadLongPrices()} view="pricing" />
+      <StatsBoard records={statsRecords(loadRecords(), 'pricing')} today={todayKst()} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} view="pricing" />
     </>
   );
 }

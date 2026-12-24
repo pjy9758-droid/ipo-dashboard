@@ -23,7 +23,7 @@ const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.u
 export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
 
 /** view를 주면 그 탭의 섹션만 (통계 탭마다 따로 페이지), 없으면 전부 */
-export function StatsBoard({ records: all, allRecords, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; allRecords?: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
+export function StatsBoard({ records: all, today, asOf, index, industry = {}, themes = {}, long, view }: { records: IpoRecord[]; today: string; asOf: string; index?: IndexData; industry?: Record<string, string>; themes?: Record<string, string[]>; long?: LongPrices; view?: StatsView }) {
   const show = (v: StatsView) => !view || view === v;
   // 통계에 넣을 상장 유형: 기본은 전체. 사용자가 고르며, 통계 탭을 옮겨도 고른 것이 남는다
   const [types, setTypesState] = useState<IpoRecord['listingType'][]>(ALL_TYPES);
@@ -31,8 +31,7 @@ export function StatsBoard({ records: all, allRecords, today, asOf, index, indus
     try { const v = JSON.parse(sessionStorage.getItem(TYPES_KEY) ?? 'null'); if (Array.isArray(v)) setTypesState(v.filter(t => ALL_TYPES.includes(t))); } catch { /* 저장된 값이 없으면 기본값 */ }
   }, []);
   const setTypes = (v: IpoRecord['listingType'][]) => { setTypesState(v); try { sessionStorage.setItem(TYPES_KEY, JSON.stringify(v)); } catch { /* 저장 못 해도 화면은 바뀐다 */ } };
-  const typeSrc = allRecords ?? all;
-  const records = useMemo(() => typeSrc.filter(r => types.includes(r.listingType)), [typeSrc, types]);
+  const records = useMemo(() => all.filter(r => types.includes(r.listingType)), [all, types]);
   const years = useMemo(() => yearlyStats(records, today, types), [records, today, types]);
   const listedYears = years;
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
