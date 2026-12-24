@@ -19,9 +19,9 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
 
 /** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
-export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
+export function ListingsBoard({ records, today, asOf, pageYear }: { records: IpoRecord[]; today: string; asOf: string; /** 지난 연도 페이지: 그 해 회사만 받았으므로 다른 연도는 그 연도 페이지로 옮겨 간다 */ pageYear?: number }) {
   const thisYear = Number(today.slice(0, 4));
-  const [year, setYear] = useState<number | null>(thisYear);
+  const [year, setYear] = useState<number | null>(pageYear ?? thisYear);
   const [markets, setMarkets] = useState<Market[]>([]);
   const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
   const [broker, setBroker] = useState('');
@@ -33,13 +33,16 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
     const p = new URLSearchParams(window.location.search);
     const y = Number(p.get('year'));
     /* eslint-disable react-hooks/set-state-in-effect -- 주소는 브라우저에서만 읽을 수 있다 */
-    if (y >= FIRST_YEAR && y <= thisYear) setYear(y);
+    if (!pageYear && y >= FIRST_YEAR && y <= thisYear) setYear(y);
+    if (!pageYear && p.get('year') === 'all') setYear(null);
     const t = p.getAll('type').filter((x): x is ListingType => (TYPES as string[]).includes(x));
     if (t.length) setTypes(t);
     if (p.get('view') === 'review') setView('review');
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [thisYear]);
+  }, [thisYear, pageYear]);
 
+  const yearHref = (y: number) => (y === thisYear ? '/listings/' : `/listings/${y}/`);
+  const pickYear = (v: string) => { if (pageYear) window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${v === 'all' ? '/listings/?year=all' : yearHref(Number(v))}`); else setYear(v === 'all' ? null : Number(v)); };
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const brokers = useMemo(() => {
     const n = new Map<string, number>();
@@ -79,7 +82,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
 
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기">
-          <select aria-label="상장 연도" className={s.sel} value={year ?? 'all'} onChange={e => setYear(e.target.value === 'all' ? null : Number(e.target.value))}>
+          <select aria-label="상장 연도" className={s.sel} value={year ?? 'all'} onChange={e => pickYear(e.target.value)}>
             <option value="all">전체</option>
             {years.map(y => <option key={y} value={y}>{y}년</option>)}
           </select>
@@ -159,6 +162,7 @@ export function ListingsBoard({ records, today, asOf }: { records: IpoRecord[]; 
       </>}
       <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
       <p className={s.note}>수익률은 확정공모가 대비 종가 기준, 평균은 값이 있는 회사만</p>
+      <nav className={s.years} aria-label="연도별 상장기업" data-testid="year-links"><b>연도별 상장기업</b>{years.map(y => <Link key={y} href={yearHref(y)} aria-current={(pageYear ?? thisYear) === y ? 'page' : undefined}>{y}년</Link>)}</nav>
     </main>
   );
 }

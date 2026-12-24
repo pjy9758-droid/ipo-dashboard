@@ -140,3 +140,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .views button { font-size: 16px; margin-right: 18px; }
 .unk { color: var(--g500, #8b95a1); }
 .yr { display: block; font-size: 12px; font-weight: 400; color: var(--g500, #8b95a1); white-space: nowrap; }
+
+.years { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--g200); font-size: 15px; }
+.years b { font-weight: 700; margin-right: 4px; }
+.years a { color: var(--g700); text-decoration: underline; text-underline-offset: 3px; }
+.years a[aria-current] { color: var(--g900); font-weight: 700; text-decoration: none; }

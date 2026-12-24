@@ -20,6 +20,7 @@ import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 import { HistoryBox } from './HistoryBox';
 import { FloatBox } from './FloatBox';
+import { companySummary } from '@/lib/company-summary';
 import type { FloatEntry } from '@/lib/float';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
@@ -146,7 +147,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </dl>
         <BidMix r={r} /></>}
 
-        {brief && <AiBriefBox b={brief} />}
+        {brief ? <AiBriefBox b={brief} /> : <p className={s.summary} data-testid="summary">{companySummary(r, today)}</p>}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
         {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
 

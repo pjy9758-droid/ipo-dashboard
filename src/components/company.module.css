@@ -167,3 +167,6 @@
 .filings li { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
 .filings li span:first-child { font-size: 14px; color: var(--g600); }
 @media (max-width: 960px) { .filings li { grid-template-columns: 1fr auto; gap: 4px 10px; } .filings a { grid-column: 1 / -1; grid-row: 2; overflow-wrap: anywhere; } }
+
+.summary { margin-top: 32px; padding-left: 22px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.75; color: var(--g800); word-break: keep-all; text-wrap: pretty; }
+@media (max-width: 640px) { .summary { padding-left: 14px; font-size: 15px; } }

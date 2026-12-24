@@ -3,6 +3,7 @@ import type { IpoRecord } from './types';
 import { fmtComp, fmtKrwBig, fmtWon, MARKET_LABEL, trackLabel } from './format';
 import { leadBrokers } from './brokers';
 import { addMonths } from './dates';
+import { isThin } from './company-summary';
 
 export const SITE = 'https://ipoipoipo.com';
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -64,11 +65,15 @@ export function companyMeta(r: IpoRecord, sameName = false) {
     leads.length ? `대표주관 ${leads.slice(0, 3).join(', ')}` : '',
   ].filter(Boolean);
   const kind = [MARKET_LABEL[r.market], trackLabel(r)].filter(Boolean).join(' ');
-  return meta(`/company/${r.id}/`, `${r.name} ${what}${year} | ipoipoipo`, `${r.name}(${kind}) IPO 정보. ${facts.join(', ')}${facts.length ? '. ' : ''}DART, KIND 공시로 정리한 일정과 심사 결과를 볼 수 있습니다.`);
+  return { ...(isThin(r) ? { robots: { index: false, follow: true } } : {}), ...meta(`/company/${r.id}/`, `${r.name} ${what}${year} | ipoipoipo`, `${r.name}(${kind}) IPO 정보. ${facts.join(', ')}${facts.length ? '. ' : ''}DART, KIND 공시로 정리한 일정과 심사 결과를 볼 수 있습니다.`) } as ReturnType<typeof meta> & { robots?: { index: boolean; follow: boolean } };
 }
+
+/** 상장한 회사가 있는 지난 연도들 (올해는 /listings/ 가 맡는다) */
+export const pastYears = (records: IpoRecord[], today: string) => [...new Set(records.map(r => +(r.dates.listing ?? '0').slice(0, 4)))].filter(y => y >= 2016 && y < +today.slice(0, 4)).sort();
+export const yearMeta = (y: number, n: number) => meta(`/listings/${y}/`, `${y}년 공모주 상장기업 ${n}곳, 공모가와 수익률 | ipoipoipo`, `${y}년 코스피, 코스닥에 상장한 기업 ${n}곳의 확정공모가, 공모금액, 기관경쟁률, 첫날 수익률과 현재 수익률을 한 표에서 볼 수 있습니다.`);
 
 /** 검색엔진에 알려 줄 전체 주소. 회사는 마지막으로 일이 있었던 날을 함께 적는다 */
 export function sitemapEntries(records: IpoRecord[], today: string): { url: string; lastModified?: string }[] {
   const last = (r: IpoRecord) => { const x = Object.values(r.dates).filter((v): v is string => !!v && v <= today).sort().at(-1); return x && x > addMonths(today, -12) ? { lastModified: x } : {}; };
-  return [...PAGES.map(p => ({ url: SITE + p.path, lastModified: today })), ...records.map(r => ({ url: `${SITE}/company/${encodeURIComponent(r.id)}/`, ...last(r) }))];
+  return [...PAGES.map(p => ({ url: SITE + p.path, lastModified: today })), ...pastYears(records, today).map(y => ({ url: `${SITE}/listings/${y}/` })), ...records.filter(r => !isThin(r)).map(r => ({ url: `${SITE}/company/${encodeURIComponent(r.id)}/`, ...last(r) }))];
 }

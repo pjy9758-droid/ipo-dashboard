@@ -193,3 +193,13 @@ describe('유형 처음 값', () => {
     fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(on()).toEqual(all);
   });
 });
+
+describe('연도별 목록 페이지', () => {
+  const rs = [rec({ id: 'y25', name: '작년사', dates: { listing: '2025-05-02' }, offer: { finalPrice: 1000 } } as never)];
+  it('opens on its year and links every year with a real address, this year being the main list', () => {
+    render(<ListingsBoard records={rs} today="2026-12-24" asOf="2026-12-24" pageYear={2025} />);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('2025년 상장 1곳'); expect(screen.getByRole('link', { name: '작년사' })).toBeTruthy();
+    const nav = screen.getByTestId('year-links'), href = (n: string) => within(nav).getByRole('link', { name: n }).getAttribute('href')!.replace(/\/?$/, '/');
+    expect(href('2016년')).toBe('/listings/2016/'); expect(href('2026년')).toBe('/listings/'); expect(within(nav).getByRole('link', { name: '2025년' }).getAttribute('aria-current')).toBe('page');
+  });
+});

@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import { companyMeta, pageMeta, PAGES, sitemapEntries } from '@/lib/seo';
+import { companyMeta, pageMeta, PAGES, sitemapEntries, yearMeta } from '@/lib/seo';
+import robots from '@/app/robots';
 import { rec } from '../helpers/record';
 
 const done = rec({ id: '00108612-20230906', name: 'DS단석', market: 'KOSPI', dates: { preReviewFiled: '2023-06-01', subscriptionStart: '2023-12-14', subscriptionEnd: '2023-12-15', listing: '2023-12-22' },
@@ -36,8 +37,23 @@ describe('검색 결과에 보일 제목과 설명', () => {
   it('the sitemap lists every page and company but not the admin page', () => {
     const urls = sitemapEntries([done], '2026-12-22').map(x => x.url);
     expect(urls).toContain('https://ipoipoipo.com/'); expect(urls).toContain('https://ipoipoipo.com/company/00108612-20230906/');
-    expect(urls).toHaveLength(PAGES.length + 1); expect(urls.join()).not.toContain('admin');
+    expect(urls).toContain('https://ipoipoipo.com/listings/2023/');   // 지난 연도 목록
+    expect(urls).toHaveLength(PAGES.length + 2); expect(urls.join()).not.toContain('admin');
   });
+});
+
+describe('알맹이가 없는 페이지와 화면용 파일', () => {
+  const empty = rec({ id: 'e', name: '빈곳', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2017-01-01', reviewResult: '2017-03-01' } } as never);
+  it('a company page with almost nothing on it is left out of search and the sitemap, but its links are followed', () => {
+    expect(companyMeta(empty).robots).toEqual({ index: false, follow: true }); expect(companyMeta(done).robots).toBeUndefined();
+    expect(sitemapEntries([done, empty], '2026-12-22').map(x => x.url).join()).not.toContain('/company/e/');
+  });
+  it('robots keeps crawlers off the files that only draw the screen, never off pages', () => {
+    const r = robots().rules as { allow: string; disallow: string[] };
+    expect(r.allow).toBe('/'); expect(r.disallow).toEqual(expect.arrayContaining(['/*index.txt$', '/*__next', '/search-index.json', '/chat-data.json']));
+    expect(r.disallow.join()).not.toMatch(/company|_next\/static/);
+  });
+  it('each past year has its own title', () => { expect(yearMeta(2025, 120).title).toBe('2025년 공모주 상장기업 120곳, 공모가와 수익률 | ipoipoipo'); expect(yearMeta(2025, 120).alternates.canonical).toBe('/listings/2025/'); });
 });
 
 describe('검색엔진 소유 확인', () => {
