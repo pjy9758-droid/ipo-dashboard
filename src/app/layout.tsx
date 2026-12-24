@@ -16,6 +16,7 @@ export const metadata = {
   // 네이버 서치어드바이저 소유 확인. 지우면 등록이 풀린다
   verification: { other: { 'naver-site-verification': '28026b48313bc380347c1205d6b65c4ca476dbd0' } },
   title: 'ipoipoipo',
+  appleWebApp: { title: 'ipoipoipo' },
   description: DESC,
   openGraph: {
     type: 'website', siteName: 'ipoipoipo', locale: 'ko_KR',   // og:url은 비워 둔다: 공유한 페이지 주소 그대로 열리게
@@ -28,10 +29,14 @@ export const metadata = {
 /** Cloudflare 웹 애널리틱스 (관리자 페이지 방문자 통계). 빌드 때 토큰이 있을 때만 붙는다 */
 const BEACON = process.env.NEXT_PUBLIC_CF_BEACON;
 
+/** 홈 화면 추가 창은 화면이 준비되기 전에 올 수 있어 먼저 받아 둔다 (바닥글의 홈 화면에 추가하기 버튼이 쓴다) */
+const INSTALL = "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__install=e})";
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>

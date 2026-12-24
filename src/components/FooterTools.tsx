@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import { chatEndpoint } from '@/lib/chat-endpoint';
+import { howToInstall } from '@/lib/install-help';
 import s from './sitefooter.module.css';
 
 /** 바닥글의 관리 링크: 안 읽은 오류 제보가 있으면 진한 검정 굵은 글씨 */
@@ -60,6 +61,22 @@ export function ReportButton() {
         </form>
       )}
       {state.msg && <p role="status" className={state.ok ? s.ok : s.err}>{state.msg}</p>}
+    </div>
+  );
+}
+
+/** 홈 화면에 추가하기: 브라우저가 추가 창을 띄워 주면 그 창을, 아니면 그 브라우저의 방법을 적는다. 창은 layout이 미리 받아 둔 것(__install)을 한 번 쓴다 */
+export function InstallButton() {
+  const [help, setHelp] = useState('');
+  const click = async () => {
+    const w = window as { __install?: { prompt: () => Promise<unknown> } }, offer = w.__install;
+    if (offer) { w.__install = undefined; setHelp(''); try { await offer.prompt(); return; } catch { /* 창을 못 띄우면 방법을 적는다 */ } }
+    setHelp(h => (h ? '' : howToInstall(navigator.userAgent, navigator.maxTouchPoints ?? 0)));
+  };
+  return (
+    <div className={s.install}>
+      <button type="button" className={s.reportBtn} aria-expanded={!!help} onClick={click}>홈 화면에 추가하기</button>
+      {help && <p role="status" className={s.help} data-testid="install-help">{help}</p>}
     </div>
   );
 }

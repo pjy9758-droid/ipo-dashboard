@@ -1,5 +1,5 @@
 import { shortDates } from '@/lib/format';
-import { AdminLink, ReportButton, VisitCount } from './FooterTools';
+import { AdminLink, InstallButton, ReportButton, VisitCount } from './FooterTools';
 import s from './sitefooter.module.css';
 import { ShibaWalker } from './ShibaWalker';
 
@@ -22,7 +22,7 @@ export function SiteFooter({ updatedAt }: { updatedAt?: string }) {
           <li>이 사이트가 정리하고 계산한 자료와 화면을 무단으로 복제하거나 자동으로 수집해 다시 게시하는 것을 금합니다. DART, KIND, KRX의 공시 원문은 해당하지 않습니다.</li>
           <li>데이터 기준 {updatedAt ? `${shortDates(kst(updatedAt))} (KST)` : '수집 전'}, 평일 하루 4번(오전 7시, 낮 12시, 오후 4시, 오후 7시), 주말 2번(오전 7시, 오후 7시) 갱신합니다. <AdminLink /><VisitCount /></li>
         </ul>
-        <ReportButton />
+        <div className={s.tools}><ReportButton /><InstallButton /></div>
       </div>
       <ShibaWalker />
     </footer>
