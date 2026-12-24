@@ -10,7 +10,7 @@ import type { IpoRecord, Stage, AllotmentGroup, NewsItem, Disclosure } from '@/l
 import { addMonths, toKstDate } from '@/lib/dates';
 import { longReturn, type LongPrices } from '@/lib/yearly';
 import { currentStage } from '@/lib/stage';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName, fmtYMD, fmtMD } from '@/lib/format';
+import { breakName, DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName, fmtYMD, fmtMD } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import { classifyDisclosure } from '@/lib/disclosures';
 import s from './company.module.css';
@@ -135,7 +135,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </section>
 
         {isMerger ? m && <dl className={s.keyfacts} data-testid="keyfacts">
-          <div><dt>합병 상대</dt><dd className={s.spacName}>{m.spac.replace('기업인수목적', '스팩')}</dd></div>
+          <div><dt>합병 상대</dt><dd className={s.spacName}>{breakName(m.spac.replace('기업인수목적', '스팩')).map((t, i) => <Fragment key={i}>{i > 0 && <wbr />}{t}</Fragment>)}</dd></div>
           <div><dt>합병 때 기업가치</dt><dd title="합병가액 × 회사 발행주식수">{m.value ? fmtKrwBig(m.value) : DASH}</dd></div>
           {m.close && m.shares && <div><dt>지금 시가총액</dt><dd>{fmtKrwBig(m.close * m.shares)}</dd></div>}
           {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate)} 종가</small>}</dd></div>}

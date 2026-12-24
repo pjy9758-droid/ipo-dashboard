@@ -65,3 +65,6 @@
 @media (max-width: 640px) { .print { display: none; } }   /* 휴대폰은 인쇄 대신 화면으로 본다 */
 /* 작은 옛날 모니터(1024 폭): 메뉴 사이를 좁히고 검색칸이 줄어들게 */
 @media (min-width: 961px) and (max-width: 1199px) { .nav { gap: 20px; } .searchDesk { min-width: 0; flex: 0 1 260px; } }
+/* 작은 휴대폰(360 이하): 메뉴가 화면 밖으로 나가지 않게 글자와 간격을 줄인다 */
+@media (max-width: 360px) { .links { gap: 7px; padding-left: 16px; padding-right: 8px; } .nav .links a { font-size: 13.5px; letter-spacing: -.04em; } }
+@media (max-width: 340px) { .links { gap: 6px; } .nav .links a { font-size: 13px; } }

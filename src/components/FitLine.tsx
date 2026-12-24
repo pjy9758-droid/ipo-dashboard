@@ -24,5 +24,5 @@ export function FitLine({ children, className, min = 16, as: Tag = 'h1', testId 
     (document as Document & { fonts?: { ready: Promise<unknown> } }).fonts?.ready.then(() => { if (alive) fit(); });
     return () => { alive = false; ro?.disconnect(); };
   }, [children, min]);
-  return <Tag ref={ref} className={className} data-fit="line" data-testid={testId} style={{ whiteSpace: 'nowrap' }}>{children}</Tag>;
+  return <Tag ref={ref} className={className} data-fit="line" data-testid={testId}>{children}</Tag>;
 }

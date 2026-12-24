@@ -145,3 +145,5 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .years b { font-weight: 700; margin-right: 4px; }
 .years a { color: var(--g700); text-decoration: underline; text-underline-offset: 3px; }
 .years a[aria-current] { color: var(--g900); font-weight: 700; text-decoration: none; }
+@media (max-width: 360px) { .mixHead { flex-wrap: wrap; } }
+@media (max-width: 360px) { .table.table td, .table.table th { padding-left: 1px; padding-right: 1px; } .table.table td[data-col], .table.table th { font-size: 12px; letter-spacing: -.02em; } }

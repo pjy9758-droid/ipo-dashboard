@@ -65,3 +65,6 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
   button[data-on="pc"] { display: none; }
   [data-fold="3"] > li:nth-child(n + 4) { display: none; }
 }
+
+/* 한 줄 제목: 스크립트가 크기를 맞추기 전, 휴대폰에서는 줄을 바꿔 화면이 옆으로 밀리지 않게 한다 */
+@media (min-width: 641px) { [data-fit='line'] { white-space: nowrap; } }

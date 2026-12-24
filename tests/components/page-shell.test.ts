@@ -461,3 +461,23 @@ describe('오버행 휴대폰의 남은 날', () => {
     expect(readFileSync('src/components/overhang.module.css', 'utf-8')).toMatch(/\.when span \{[^}]*white-space: nowrap;[^}]*display: inline-block;/);
   });
 });
+
+describe('작은 휴대폰(320~390)에서 화면이 옆으로 밀리지 않게', () => {
+  const css = (f: string) => readFileSync(`src/${f}`, 'utf-8');
+  it('company facts wrap inside their cell when a value is wider than it: grades, web addresses, date ranges', () => {
+    const c = css('components/company.module.css');
+    expect(c).toMatch(/max-width: 640px\) \{\n  \.dl dd b, \.dl dd span \{[^}]*display: inline-block;[^}]*max-width: 100%;[^}]*white-space: normal;[^}]*overflow-wrap: anywhere;/);
+    expect(c).toMatch(/\.dl dd \.gradeLine \{ display: block; white-space: normal;/);
+    expect(c).toMatch(/\.amend span \{ display: block; white-space: normal; \}/);
+  });
+  it('the band heading on the listings page takes two lines when it has to', () => { expect(css('components/listings.module.css')).toMatch(/max-width: 360px\) \{ \.mixHead \{ flex-wrap: wrap; \} \}/); });
+  it('titles are free to wrap on phones until the script has fitted them', () => {
+    expect(css('components/FitLine.tsx')).not.toMatch(/style=\{\{ whiteSpace/); expect(css('app/globals.css')).toMatch(/@media \(min-width: 641px\) \{ \[data-fit='line'\] \{ white-space: nowrap; \} \}/);
+  });
+  it('the menu and the listings table fit a 320 screen, and a price date drops to the next line', () => {
+    expect(css('components/sitenav.module.css')).toMatch(/@media \(max-width: 340px\) \{ \.links \{ gap: 6px; \}/);
+    expect(css('components/listings.module.css')).toMatch(/@media \(max-width: 360px\) \{ \.table\.table td, \.table\.table th/);
+    expect(css('components/company.module.css')).toMatch(/\.keyfacts dd small \{ display: inline-block; \}/);
+  });
+  it('a long SPAC name breaks before 스팩, not in the middle', () => { expect(css('components/CompanyDetail.tsx')).toMatch(/className=\{s\.spacName\}>\{breakName\(/); });
+});
