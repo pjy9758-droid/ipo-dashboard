@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
@@ -27,7 +28,7 @@ const dot = (d: string) => fmtYMD(d);
 /** 주관사 리그테이블: 상장 연도별 인수금액 순위 */
 export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
-  const [year, setYear] = useState<number | null>(thisYear);
+  const [year, setYear] = useState<number | null>(openYear(today));
   const [key, setKey] = useState<LeagueKey>('amount');
   const [open, setOpen] = useState<string | null>(null);
   const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);

@@ -1,5 +1,5 @@
 import type { IpoRecord } from './types';
-import { addDays, daysBetween } from './dates';
+import { addDays, daysBetween, openYear } from './dates';
 
 const median = (a: number[]) => { const x = [...a].sort((p, q) => p - q), m = Math.floor(x.length / 2); return x.length ? (x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2) : undefined; };
 
@@ -14,9 +14,9 @@ export function subscriptions(records: IpoRecord[], today: string): { coming: Ip
 }
 
 export interface GuideStats { year: number; listed: number; below: number; twoDays: number; withDays: number; refundMin?: number; refundMax?: number; medianRetail?: number }
-/** 올해 상장한 일반 기업에서 센 숫자: 첫날 공모가 아래로 끝난 곳, 청약 이틀, 청약 마감부터 환불(없으면 납입)까지 날 수 */
+/** 올해(3월까지는 작년) 상장한 일반 기업에서 센 숫자: 첫날 공모가 아래로 끝난 곳, 청약 이틀, 청약 마감부터 환불(없으면 납입)까지 날 수 */
 export function guideStats(records: IpoRecord[], today: string): GuideStats {
-  const y = today.slice(0, 4), l = records.filter(r => r.listingType === 'general' && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
+  const y = String(openYear(today)), l = records.filter(r => r.listingType === 'general' && r.dates.listing?.startsWith(y) && r.dates.listing <= today);
   const days = l.filter(r => r.dates.subscriptionStart && r.dates.subscriptionEnd), priced = l.filter(r => r.offer.finalPrice && r.prices.firstDayClose);
   const back = days.map(r => r.dates.refund ?? r.dates.payment).map((d, i) => (d ? daysBetween(days[i].dates.subscriptionEnd!, d) : NaN)).filter(n => n > 0);
   return {

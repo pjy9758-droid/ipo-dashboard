@@ -23,7 +23,7 @@ import { approvalOf, currentStage } from '@/lib/stage';
 import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, holderName, breakName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
-import { toKstDate, daysBetween, addDays } from '@/lib/dates';
+import { toKstDate, daysBetween, addDays, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import { BandGauge } from './BandGauge';
@@ -149,7 +149,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
           </div>
           <Trend rows={live} today={today} />
-          <Facts rows={live} filter={filter} today={today} />
+          <Facts rows={live} filter={openYear(today) < Number(today.slice(0, 4)) ? { ...filter, from: `${openYear(today)}-01-01`, to: `${openYear(today)}-12-31` } : filter} today={today} />
           <HomeWatch rows={live} today={today} />
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
@@ -253,6 +253,12 @@ const tabRows = (t: Tab, rows: IpoRecord[], today: string) => rows.filter(r => {
   const d = t.inYear?.(r);
   return !t.inYear || (!!d && d >= yearStart(today) && d <= today);
 });
+
+/** 3월까지는 올해 상장과 심사 결과가 적으니 작년 회사를 목록에 이어 보인다. 건수는 올해 것만 센다 */
+const lastYearRows = (t: Tab, rows: IpoRecord[], today: string) => {
+  const y = openYear(today);
+  return t.inYear && `${y}` < today.slice(0, 4) ? rows.filter(r => t.stages.includes(currentStage(r, today)) && !!t.inYear!(r)?.startsWith(`${y}-`)) : [];
+};
 
 /** 기관 신청가격 분포 (참여 건수): 통계 화면과 같은 누적 막대 + 건수 설명 */
 function BidCell({ r }: { r: IpoRecord }) {
@@ -376,8 +382,8 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   { floats: Record<string, DayOneFloat>; note?: string; live: IpoRecord[]; today: string; focus: Focus | null; setFocus: (f: Focus | null) => void; themes: Record<string, string[]>; changes: Record<string, ScheduleChange[]> }) {
   // 표에 쓰인 가장 최근 종가의 날짜 (KIND 최근거래일)
   const priceDay = live.reduce((a, r) => (r.prices.latest != null && (r.prices.latestDate ?? '') > a ? r.prices.latestDate! : a), '');
-  // 처음에는 올해 상장. 연초라 아직 한 곳도 없으면 진행 중인 단계를 연다
-  const [tab, setTab] = useState(() => (tabRows(TABS.find(x => x.key === 'listed')!, live, today).length ? 'listed' : 'now'));
+  // 처음에는 상장 (연초에는 작년 상장이 이어진다). 보일 곳이 하나도 없으면 진행 중인 단계를 연다
+  const [tab, setTab] = useState(() => { const x = TABS.find(k => k.key === 'listed')!; return tabRows(x, live, today).length || lastYearRows(x, live, today).length ? 'listed' : 'now'; });
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
   // PC에는 '공모 진행'이 없으니 회사가 있는 가장 가까운 단계를 연다. 휴대폰 너비로 바뀌면 다시 '공모 진행'으로
@@ -406,7 +412,9 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const ls = !pk && ['demand_forecast', 'subscription'].includes(tab);   // 상장예정일을 보이는 단계
   const cf = tab === 'listed' || !pk && ['subscription', 'listing_scheduled'].includes(tab);   // 공모가가 정해진 뒤의 탭: 시가총액이 먼저, 공모금액은 그 아래
   const ff = !rv;   // 신고서를 낸 뒤의 모든 탭: 첫날 유통물량
-  const list = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort((a, b) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b)));
+  const order = (a: IpoRecord, b: IpoRecord) => (t.asc ? 1 : -1) * t.sort(a).localeCompare(t.sort(b));
+  const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
+  const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
   return (
     <div>
       {pk && (
@@ -428,6 +436,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
       <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span><span className={`${s.trackCol}`}>{hd ? '최대주주' : '트랙'}</span><span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : cf ? <>시가총액<small className={s.basis}>공모가 기준</small></> : '공모금액'}</span>}<span className={hd ? s.prodCol : s.r}>{hd ? '주요 제품' : pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{ff && <span className={s.r}>첫날<br />유통물량</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
+      {past.length > 0 && cur.length === 0 && <p className={s.yearNone} data-testid="year-none">{today.slice(0, 4)}년에 {tab === 'listed' ? '상장한 회사' : '나온 심사 결과'} 아직 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${ff ? s.ffList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
           const st = currentStage(r, today);
@@ -441,9 +450,11 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
             : (st === 'approved' || st === 'rejected' || st === 'withdrawn') && r.dates.reviewResult ? ` ${fmtMD(r.dates.reviewResult)}` : '';
           const holder = r.profile?.largestHolder, holderPct = r.profile?.largestHolderPct;
           return (
-            <li key={r.id} data-testid="company-row">
+            <Fragment key={r.id}>
+            {past.length > 0 && i === cur.length && <li className={s.yearDivider} data-testid="year-divider">{openYear(today)}년 {t.label} {past.length}곳</li>}
+            <li data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
-                <span className={s.rank}>{i + 1}</span>
+                <span className={s.rank}>{i < cur.length ? i + 1 : i - cur.length + 1}</span>
                 <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}{(vt === 'now' || vt === 'listed') && bandPosition(r) && <span className={s.bandPhone} data-testid="band-phone"><BandGauge r={r} /></span>}</div>
                 {hd ? <div className={`${s.col} ${s.trackCol} ${s.holder}`} data-testid="holder"><b>{holder ? holderName(holder) : <small className={s.trackWait}>미확인</small>}</b><span>{holderPct != null ? `${holderPct}%` : ' '}</span></div>
                   : <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
@@ -485,6 +496,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                     : when && <small>{when.trim()}</small>}</span>
               </Link>
             </li>
+            </Fragment>
           );
         })}
       </ul>

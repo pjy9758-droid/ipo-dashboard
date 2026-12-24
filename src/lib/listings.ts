@@ -6,14 +6,16 @@ import { leadBrokers } from './brokers';
 import { daysBetween } from './dates';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition, valuationText } from './format';
 
-export interface ListFilter { year: number | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
+export interface ListFilter { /** 한 해, 여러 해, 전체(null) */ year: number | number[] | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
+
+const inYear = (d: string, y: ListFilter['year']) => y === null || [y].flat().includes(Number(d.slice(0, 4)));
 
 /** 상장일이 그 해(null이면 전체)이고 오늘 이전인 회사. 시장·유형·대표주관사·회사명 검색. 상장일 늦은 순 */
 export function listedRows(records: IpoRecord[], f: ListFilter, today: string): IpoRecord[] {
   const q = f.q.trim();
   return records.filter(r => {
     const d = r.dates.listing;
-    if (!d || d > today || (f.year !== null && !d.startsWith(String(f.year)))) return false;
+    if (!d || d > today || !inYear(d, f.year)) return false;
     if (f.markets.length && !f.markets.includes(r.market)) return false;
     if (f.types.length && !f.types.includes(r.listingType)) return false;
     if (f.broker && !leadBrokers(r).includes(f.broker)) return false;
@@ -34,7 +36,7 @@ export function reviewRows(records: IpoRecord[], f: ListFilter, today: string): 
     let kind: ReviewKind | undefined; let date: string | undefined;
     if (r.offerWithdrawn && r.dates.registrationFiled) { kind = 'offerWithdrawn'; date = r.dates.registrationFiled; }
     else if ((r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult) { kind = r.reviewOutcome; date = r.dates.reviewResult; }
-    if (!kind || !date || date > today || (f.year !== null && !date.startsWith(String(f.year)))) continue;
+    if (!kind || !date || date > today || !inYear(date, f.year)) continue;
     if (f.markets.length && !f.markets.includes(r.market)) continue;
     if (f.types.length && !f.types.includes(r.listingType)) continue;
     if (f.broker && !leadBrokers(r).includes(f.broker)) continue;

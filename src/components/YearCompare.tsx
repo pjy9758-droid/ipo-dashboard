@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
 import { ALL_TYPES, yearAsOf, cumulativeListings, type YearStats } from '@/lib/yearly';
@@ -51,8 +52,8 @@ function delta(kind: Kind, a: number | null, b: number | null): { txt: string; s
 /** 두 해를 골라 핵심 지표를 나란히 비교 (기본: 작년 → 올해) */
 export function YearCompare({ records, years, today }: { records: IpoRecord[]; years: YearStats[]; today: string }) {
   const thisYear = Number(today.slice(0, 4));
-  const [a, setA] = useState(thisYear - 1);
-  const [b, setB] = useState(thisYear);
+  const [a, setA] = useState(openYear(today) - 1);
+  const [b, setB] = useState(openYear(today));
   const [same, setSame] = useState(true);
   const mmdd = today.slice(5, 10);
   const md = `${Number(today.slice(5, 7))}.${Number(today.slice(8, 10))}`;

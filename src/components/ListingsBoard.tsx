@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { MarketTag } from './MarketTag';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -22,7 +23,10 @@ const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merge
 /** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
 export function ListingsBoard({ records, today, asOf, pageYear }: { records: IpoRecord[]; today: string; asOf: string; /** 지난 연도 페이지: 그 해 회사만 받았으므로 다른 연도는 그 연도 페이지로 옮겨 간다 */ pageYear?: number }) {
   const thisYear = Number(today.slice(0, 4));
-  const [year, setYear] = useState<number | null>(pageYear ?? thisYear);
+  // 3월까지는 올해 상장이 적어 작년과 함께 연다
+  const both = !pageYear && openYear(today) < thisYear;
+  const [year, setYear] = useState<number | null | 'recent'>(pageYear ?? (both ? 'recent' : thisYear));
+  const span = year === 'recent' ? [thisYear - 1, thisYear] : year;
   const [markets, setMarkets] = useState<Market[]>([]);
   const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
   const [broker, setBroker] = useState('');
@@ -43,7 +47,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   }, [thisYear, pageYear]);
 
   const yearHref = (y: number) => (y === thisYear ? '/listings/' : `/listings/${y}/`);
-  const pickYear = (v: string) => { if (pageYear) window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${v === 'all' ? '/listings/?year=all' : yearHref(Number(v))}`); else setYear(v === 'all' ? null : Number(v)); };
+  const pickYear = (v: string) => { if (pageYear) window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${v === 'all' ? '/listings/?year=all' : yearHref(Number(v))}`); else setYear(v === 'all' ? null : v === 'recent' ? v : Number(v)); };
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
   const brokers = useMemo(() => {
     const n = new Map<string, number>();
@@ -51,8 +55,8 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
     return sortBrokerNames(n.keys());   // 가나다순, 영문 이름(KB, NH 등)은 한글 다음
   }, [records]);
   const isDefault = types.length === ALL_TYPES.length && ALL_TYPES.every(t => types.includes(t));
-  const review = reviewRows(records, { year, markets, types, broker, q }, today);
-  const rows = sortRows(listedRows(records, { year, markets, types, broker, q }, today), sort.key, sort.dir);
+  const review = reviewRows(records, { year: span, markets, types, broker, q }, today);
+  const rows = sortRows(listedRows(records, { year: span, markets, types, broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
   const mix = bandMix(rows);
@@ -62,7 +66,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const toggle = <T,>(list: T[], v: T, set: (x: T[]) => void) => set(list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
   const fmt = (k: string) => COLUMNS.find(c => c.key === k)!;
   const pctTxt = (x?: number) => (x == null ? '—' : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
-  const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
+  const label = year === 'recent' ? `${thisYear - 1}~${thisYear}년` : year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
   const onSort = (key: string) => setSort(sort.key === key ? { key, dir: sort.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: 'desc' });
 
   return (
@@ -85,6 +89,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
         <FilterGroup label="연도" aria="상장 연도 고르기">
           <select aria-label="상장 연도" className={s.sel} value={year ?? 'all'} onChange={e => pickYear(e.target.value)}>
             <option value="all">전체</option>
+            {both && <option value="recent">{thisYear - 1}~{thisYear}년</option>}
             {years.map(y => <option key={y} value={y}>{y}년</option>)}
           </select>
         </FilterGroup>
@@ -107,7 +112,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
       </FilterBar>
 
       {view === 'review' ? <ReviewTable rows={review} /> : <>
-      <MonthlyChart rows={rows} />
+      <MonthlyChart rows={rows} note={year === 'recent' ? `${label} 합계` : undefined} />
 
       <div className={s.avgs}>
         <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}>{pctTxt(avg.firstDay)}</b></div>
@@ -163,7 +168,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
       </>}
       <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
       <p className={s.note}>수익률은 확정공모가 대비 종가 기준, 평균은 값이 있는 회사만</p>
-      <nav className={s.years} aria-label="연도별 상장기업" data-testid="year-links"><b>연도별 상장기업</b>{years.map(y => <Link key={y} href={yearHref(y)} aria-current={(pageYear ?? thisYear) === y ? 'page' : undefined}>{y}년</Link>)}</nav>
+      <nav className={s.years} aria-label="연도별 상장기업" data-testid="year-links"><b>연도별 상장기업</b>{years.map(y => <Link key={y} href={yearHref(y)} aria-current={(pageYear ?? (both ? 0 : thisYear)) === y ? 'page' : undefined} onClick={() => { if (both && y === thisYear) { setYear(y); window.scrollTo?.({ top: 0 }); } }}>{y}년</Link>)}</nav>
     </main>
   );
 }
@@ -174,13 +179,13 @@ const BAND_ORDER = ['below', 'bottom', 'within', 'top', 'above'] as const;
 const LEGEND: [string, string][] = [['above', '상단 초과'], ['top', '상단'], ['within', '밴드 내'], ['bottom', '하단'], ['below', '하단 미만'], ['none', '밴드 없음']];
 const bandTotal = (b: { above: number; top: number; within: number; bottom: number; below: number }) => b.above + b.top + b.within + b.bottom + b.below;
 /** 월별 상장 건수 막대 (높이 = 건수, 색 = 밴드 위치), 아래 줄에 공모금액 */
-function MonthlyChart({ rows }: { rows: IpoRecord[] }) {
+function MonthlyChart({ rows, note }: { rows: IpoRecord[]; note?: string }) {
   const months = monthlyListings(rows);
   const max = Math.max(1, ...months.map(m => m.count));
   const eokTxt = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
   return (
     <section className={s.monthly} data-testid="monthly" aria-label="월별 상장">
-      <div className={s.monthlyHead}><span>월별 상장</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치, 아래는 공모금액과 상단 이상 비율</small>
+      <div className={s.monthlyHead}><span>월별 상장{note && ` (${note})`}</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치, 아래는 공모금액과 상단 이상 비율</small>
         <span className={s.legend}>{LEGEND.map(([k, l]) => <span key={k}><i className={s[`seg_${k}`]} />{l}</span>)}</span></div>
       <div className={s.bars}>
         {months.map(m => (

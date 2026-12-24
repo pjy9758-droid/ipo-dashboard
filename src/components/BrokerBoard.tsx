@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -67,8 +68,8 @@ type Sort = { side: 0 | 1; key: 'filed' | 'approved' | 'rate' | 'name'; dir: 'de
 export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
-  const [yearA, setYearA] = useState(thisYear - 1);
-  const [year, setYear] = useState(thisYear);
+  const [yearA, setYearA] = useState(openYear(today) - 1);
+  const [year, setYear] = useState(openYear(today));
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
   const prev = brokerTable(records, yearA, types).rows, cur = brokerTable(records, year, types).rows;
   const picker = (label: string, value: number, set: (y: number) => void) => (

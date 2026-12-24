@@ -31,6 +31,12 @@ describe('메인: 줄여 보낸 기록', () => {
     const page = (rs: typeof all, t: typeof th) => snap(<Dashboard records={rs} meta={loadMeta()} today={day} themes={t} floats={floats} />, walk);
     same(page(all, th), page(slim, pickIds(th, slim)), '메인');
   }, 60_000);
+  it.each(['2027-01-04', '2027-04-02'])('looks the same when built on %s (연초에는 작년 회사가 이어진다)', built => {
+    vi.useFakeTimers({ now: new Date(`${built}T12:00:00+09:00`), toFake: ['Date'] });
+    const slim = homeRecords(all, built), th = loadThemes();
+    const page = (rs: typeof all, t: typeof th) => snap(<Dashboard records={rs} meta={loadMeta()} today={built} themes={t} floats={floats} />, walk);
+    same(page(all, th), page(slim, pickIds(th, slim)), built);
+  }, 60_000);
   it('is a fraction of the whole', () => { const size = (x: unknown) => JSON.stringify(x).length; expect(size(homeRecords(all, day))).toBeLessThan(size(all) * 0.35); });
 });
 

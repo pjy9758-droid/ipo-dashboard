@@ -1,4 +1,5 @@
 import type { IpoRecord } from './types';
+import { openYear } from './dates';
 import { approvalOf, currentStage } from './stage';
 
 /**
@@ -13,11 +14,11 @@ const slim = (r: IpoRecord, x: Partial<IpoRecord>): IpoRecord => ({ name: '', da
 
 /** 메인: 진행 중이거나 올해 움직인 회사는 자세히, 작년부터 상장한 회사는 성적만(온도계·분기 성적), 그 앞 3년은 월별 그래프에 셀 날짜만 */
 export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
-  const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`;
+  const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`, from = `${openYear(today)}-01-01`;   // 3월까지는 작년 상장과 심사 결과도 목록에 이어 보인다
   return records.flatMap(r => {
     const d = r.dates, st = currentStage(r, today);
     const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
-    if (open || [d.listing, d.reviewResult, d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0))) {
+    if (open || [d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0)) || [d.listing, d.reviewResult].some(x => x && x >= from)) {
       const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
       return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'mainProducts', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
     }

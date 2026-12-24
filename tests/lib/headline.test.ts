@@ -61,3 +61,11 @@ describe('머리 문장: 이번 주는 월~금 전체', () => {
     expect(say([week[0]])).toBe('이번 주 1곳 상장, 공모를 기다리는 곳은 없음');
   });
 });
+
+describe('일정이 없는 주', () => {
+  it('is cut at the comma too, so phones can break the line there', () => {
+    const cut = (n: number) => todayHeadline([], '2027-01-04', n).map(p => p.text + (p.after ?? ''));
+    expect(cut(11)).toEqual(['이번 주 공모 일정은 없고,', ' ', '11곳은', ' 공모를 기다리는 중']); expect(cut(0)).toEqual(['이번 주 공모 일정은 없고,', ' 공모를 기다리는 곳도 없음']);
+    expect(todayHeadline([], '2027-01-04', 11).find(p => p.waiting)!.text).toBe('11곳은');
+  });
+});

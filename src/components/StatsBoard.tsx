@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { sectorStats, themeStats } from '@/lib/sector';
 import { THEME_GROUPS } from '@/lib/themes';
@@ -37,7 +38,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const [unit, setUnit] = useState<PeriodUnit>('year');
-  const [pYear, setPYear] = useState(Number(today.slice(0, 4)));
+  const [pYear, setPYear] = useState(openYear(today));
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
   const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));

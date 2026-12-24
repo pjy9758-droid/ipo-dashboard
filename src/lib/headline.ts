@@ -66,9 +66,10 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
   const a = list(now, true), b = list(week, false);
   if (a.length) out.push({ text: '오늘 ' }, ...a);
   if (b.length) out.push({ text: `${a.length ? ', ' : ''}이번 주 ` }, ...b);
-  if (!a.length && !b.length) out.push({ text: waiting ? `이번 주 공모 일정은 없고, ${waiting}곳이 공모를 기다리는 중` : '이번 주 공모 일정은 없고, 공모를 기다리는 곳도 없음' });
-  else if (waiting) out.push({ text: ', ' }, { text: `${waiting}곳은`, waiting: true }, { text: ' 공모를 기다리는 중' });
-  else out.push({ text: ', 공모를 기다리는 곳은 없음' });
+  const quiet = !a.length && !b.length;
+  if (quiet) out.push({ text: '이번 주 공모 일정은 없고' });
+  if (waiting) out.push({ text: ', ' }, { text: `${waiting}곳은`, waiting: true }, { text: ' 공모를 기다리는 중' });
+  else out.push({ text: `, 공모를 기다리는 곳${quiet ? '도' : '은'} 없음` });
   // 조각은 줄바꿈 없이 그려지므로, 맨 앞 쉼표는 앞 조각 끝으로 옮긴다
   for (let i = 1; i < out.length; i++) if (out[i].text.startsWith(',')) { out[i - 1] = { ...out[i - 1], after: `${out[i - 1].after ?? ''},` }; out[i] = { ...out[i], text: out[i].text.slice(1) }; }
   return out;

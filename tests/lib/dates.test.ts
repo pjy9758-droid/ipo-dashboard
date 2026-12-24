@@ -46,3 +46,10 @@ describe('addMonths', () => {
   it('same day of the month', () => expect(addMonths('2026-11-30', 6)).toBe('2027-05-30'));
   it('clamps to the last day of a shorter month', () => expect(addMonths('2026-08-31', 6)).toBe('2027-02-28'));
 });
+
+import { openYear } from '@/lib/dates';
+describe('openYear: 연도 하나로 여는 화면의 처음 연도', () => {
+  it('is last year until the end of March, then this year', () => {
+    expect([openYear('2027-01-01'), openYear('2027-03-31'), openYear('2027-04-01'), openYear('2026-12-31')]).toEqual([2026, 2026, 2027, 2026]);
+  });
+});

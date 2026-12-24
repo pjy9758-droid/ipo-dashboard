@@ -534,3 +534,7 @@
 .nm .bandPhone { display: none; }
 @media (max-width: 640px) { .nm .bandPhone { display: block; margin-top: 6px; } .nm .bandPhone em { font-size: 12.5px; color: var(--g600); } }
 @media (max-width: 340px) { .nm .bandPhone i { width: 6px; } .nm .bandPhone > span { gap: 4px; } .nm .bandPhone em { font-size: 11.5px; } }
+
+/* 연초: 올해 회사 아래에 작년 회사를 잇는 구분 줄 */
+.yearDivider { padding: 22px 8px 10px; font-size: 15px; font-weight: 700; color: var(--g700); border-bottom: 1px solid var(--g200); }
+.yearNone { padding: 18px 8px 0; font-size: 15px; color: var(--g500); }

@@ -1,4 +1,5 @@
 'use client';
+import { openYear } from '@/lib/dates';
 import { useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
@@ -16,7 +17,7 @@ const UNITS: [Unit, string][] = [['year', '연도별'], ['quarter', '분기별']
 export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [unit, setUnit] = useState<Unit>('quarter');
-  const [year, setYear] = useState(thisYear);
+  const [year, setYear] = useState(openYear(today));
   const qs = pricingGroups(rows, today, unit, year);
   const [open, setOpen] = useState<string | null>(null);
   const years = Array.from({ length: thisYear - 2015 }, (_, i) => thisYear - i);
