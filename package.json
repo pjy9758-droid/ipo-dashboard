@@ -18,6 +18,7 @@
     "estimates": "tsx collector/estimates.ts",
     "tracks": "tsx collector/track-basis.ts",
     "history": "tsx collector/history.ts",
+    "float": "tsx collector/float.ts",
     "mergers": "tsx collector/spac-mergers.ts",
     "grades": "tsx collector/tech-grades.ts",
     "dhistory": "tsx collector/disclosure-history.ts",

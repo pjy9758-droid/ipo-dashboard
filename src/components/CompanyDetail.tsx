@@ -19,6 +19,8 @@ import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 import { HistoryBox } from './HistoryBox';
+import { FloatBox } from './FloatBox';
+import type { FloatEntry } from '@/lib/float';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
 const shares = (x?: number) => (x != null ? `${x.toLocaleString('ko-KR')}주` : DASH);
@@ -75,7 +77,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [] }: { history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float }: { float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -232,6 +234,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             </dl>
           </section></>}
         </div>
+        {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
         {history.length > 0 && <HistoryBox events={history} />}
 
         <section className={s.links}>

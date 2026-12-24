@@ -73,6 +73,11 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npm run history
+      - name: Free float and lock-up release table from prospectuses (유통가능물량)
+        timeout-minutes: 15
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run float
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
         timeout-minutes: 15
         continue-on-error: true

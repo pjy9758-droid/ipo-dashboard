@@ -1,3 +1,4 @@
+import type { FloatEntry } from './float';
 import { applyMergers, type KindMerger, type Merger } from './spac-merger';
 import { todayKst } from './dates';
 import { settleSimilar } from './similar-deals';
@@ -106,6 +107,12 @@ export function loadTrackBases(): TrackBases {
 }
 
 /** 회사 id → 증권신고서 연혁의 주요 사건 [연월, 내용], 오래된 순 (data/history.json) */
+export function loadFloat(): Record<string, FloatEntry> {
+  if (!existsSync(join(process.cwd(), 'data', 'float.json'))) return {};
+  const all = (read('float.json') as { byId: Record<string, FloatEntry | { none: true }> }).byId;
+  return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1])));
+}
+
 export function loadHistory(): Record<string, [string, string][]> {
   return existsSync(join(process.cwd(), 'data', 'history.json')) ? (read('history.json') as { byId: Record<string, [string, string][]> }).byId : {};
 }
