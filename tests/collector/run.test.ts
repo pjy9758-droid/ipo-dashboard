@@ -81,6 +81,12 @@ describe('runCollect', () => {
     expect(written[0].holdings).toHaveLength(1);
   });
 
+  it('hands the filings already read for holdings to the next run, so they are not downloaded again', async () => {
+    const kept = { '20260101000001': { final: {}, v: 4 } } as never; let got: unknown;
+    const { d, written } = deps({}, { ...emptyRaw(), holdingsDocs: kept });
+    d.fetch.holdings = async (_r, raw) => { got = raw.holdingsDocs; return []; };
+    await runCollect(d); expect(got).toEqual(kept); expect(written[0].raw.holdingsDocs).toEqual(kept);
+  });
   it('a failing holdings step leaves its file as it was and the rest is still written', async () => {
     const { d, written } = deps();
     d.fetch.holdings = async () => { throw new Error('DART down'); };

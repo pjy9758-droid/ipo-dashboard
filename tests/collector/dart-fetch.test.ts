@@ -1,7 +1,10 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { zipSync, strToU8 } from 'fflate';
-import { fetchDartData } from '../../collector/sources/dart';
+import { cachedCorpCodes, fetchDartData, fetchDartList } from '../../collector/sources/dart';
+import { mkdtempSync, utimesSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const estk = readFileSync('tests/fixtures/dart/estkRs-sample.json', 'utf-8');
 const list = JSON.stringify({ status: '000', total_page: 1, list: [
@@ -158,5 +161,24 @@ describe('수요예측 결과 빈칸 보충', () => {
     urls.length = 0;
     await fetchDartData('2025-09-01', '2025-12-01', 'k', { dart: again.offerings, results: again.results });
     expect(urls.some(u => u.includes('document.xml'))).toBe(false);
+  });
+});
+
+describe('회사번호 파일', () => {
+  it('is downloaded once a run: the later steps read the copy saved by the first', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'corp-')), file = join(dir, 'corp.json'); let n = 0;
+    const get = async () => { n++; return { '005930': '00126380' }; };
+    expect(await cachedCorpCodes(file, get)).toEqual({ '005930': '00126380' }); expect(await cachedCorpCodes(file, get)).toEqual({ '005930': '00126380' }); expect(n).toBe(1);
+    utimesSync(file, new Date(Date.now() - 13 * 3600e3), new Date(Date.now() - 13 * 3600e3)); await cachedCorpCodes(file, get); expect(n).toBe(2);   // 반나절 지난 것은 새로 받는다
+    writeFileSync(file, '깨진 파일'); await cachedCorpCodes(file, get); expect(n).toBe(3);
+  });
+});
+
+describe('공시 목록은 주식 신고만', () => {
+  it('asks for equity filings and depositary receipts only, not every bond and derivative filing', async () => {
+    const asked: string[] = []; const was = globalThis.fetch;
+    globalThis.fetch = (async (u: string) => { asked.push(String(u)); return new Response(JSON.stringify({ status: '013', list: [] })); }) as never;
+    try { await fetchDartList('2026-12-01', '2026-12-24', 'k'); } finally { globalThis.fetch = was; }
+    expect(asked.map(u => /pblntf[a-z_]*=\w+/.exec(u)![0])).toEqual(['pblntf_detail_ty=C001', 'pblntf_detail_ty=C005']);
   });
 });

@@ -141,6 +141,8 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       dart: replaceWindow(prev.dart, dart.offerings, deps.from, x => x.registrationFiled),
       // 신고서가 창 밖이면 DART가 그 공모를 다시 읽지 않는다. 그런 공모의 결과 문서는 창 안이어도 이전 값을 남긴다
       results: replaceWindow(prev.results.filter(x => x.filed < deps.from || outsideWindow.has(x.corpCode)), dart.results, '9999', x => x.filed),
+      // 이미 읽은 주관사 물량 문서. 넘기지 않으면 매번 400여 건을 처음부터 다시 받는다
+      ...(prev.holdingsDocs ? { holdingsDocs: prev.holdingsDocs } : {}),
       financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
     const corpFill = loadCorpFill();
