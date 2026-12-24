@@ -324,6 +324,9 @@ export function parseDartCorpCodes(xml: string): Record<string, string> {
 }
 
 // ---- 네트워크 (얇게). 키는 쿼리에 들어가므로 오류 메시지는 http.ts가 가린다 ----
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { unzipSync } from 'fflate';
 import { fetchText, fetchBytes } from '../http';
 import { addDays } from '../../src/lib/dates';
@@ -358,13 +361,14 @@ export function termsDocument(g: DartCompanyFilings): DartListRow | undefined {
   return finalTerms(g) ?? g.amended ?? g.initial;
 }
 
+const LIST_TYPES = ['C001', 'C005'];   // 지분증권, 기타(외국 회사의 증권예탁증권). 발행공시 전체는 2년에 549쪽인데 이 둘은 40쪽이고, 묶은 결과는 170곳이 똑같았다 (2026-12-24 대조)
 export async function fetchDartList(from: string, to: string, key: string): Promise<DartListRow[]> {
   const out: DartListRow[] = [];
-  for (let s = from; s <= to; s = addDays(s, 90)) {
+  for (const type of LIST_TYPES) for (let s = from; s <= to; s = addDays(s, 90)) {
     const e = addDays(s, 89) < to ? addDays(s, 89) : to;
     for (let page = 1; ; page++) {
       const json = JSON.parse(await fetchText(
-        `${DART}/list.json?crtfc_key=${key}&bgn_de=${compact(s)}&end_de=${compact(e)}&pblntf_ty=C&page_no=${page}&page_count=100`,
+        `${DART}/list.json?crtfc_key=${key}&bgn_de=${compact(s)}&end_de=${compact(e)}&pblntf_detail_ty=${type}&page_no=${page}&page_count=100`,
         { minIntervalMs: 300 }));
       out.push(...parseDartList(json));
       if (json.status !== '000' || page >= Number(json.total_page ?? 1)) break;
@@ -373,8 +377,17 @@ export async function fetchDartList(from: string, to: string, key: string): Prom
   return out;
 }
 
+/** 회사번호 파일은 3.6MB라 느린 서버에서는 받는 데 4분이 걸린다. 한 번 수집에서 처음 받은 것을 뒤 단계들이 나눠 쓴다 */
+export async function cachedCorpCodes(file: string, get: () => Promise<Record<string, string>>): Promise<Record<string, string>> {
+  try { if (Date.now() - statSync(file).mtimeMs < 12 * 3600e3) return JSON.parse(readFileSync(file, 'utf-8')); } catch { /* 없거나 깨졌으면 새로 받는다 */ }
+  const got = await get();
+  try { writeFileSync(file, JSON.stringify(got)); } catch { /* 저장 못 해도 수집은 계속 */ }
+  return got;
+}
+
 /** DART 회사 고유번호 목록 (zip 안의 CORPCODE.xml) */
-export async function fetchDartCorpCodes(key: string): Promise<Record<string, string>> {
+export const fetchDartCorpCodes = (key: string) => cachedCorpCodes(join(tmpdir(), 'dart-corp-codes.json'), () => downloadCorpCodes(key));
+async function downloadCorpCodes(key: string): Promise<Record<string, string>> {
   const files = unzipSync(await fetchBytes(`${DART}/corpCode.xml?crtfc_key=${key}`, { minIntervalMs: 300 }));
   const name = Object.keys(files).find(f => /\.xml$/i.test(f));
   if (!name) throw new Error('DART corpCode: no xml in zip');
