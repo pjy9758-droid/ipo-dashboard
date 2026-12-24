@@ -402,9 +402,8 @@
 @media (max-width: 960px) { .weekTop .day.today, .weekTop .day.today:first-of-type { padding-left: 0; } }
 
 /* 트랙: 넓은 화면은 트랙 칸에, 휴대폰은 시장·주관사 옆에 */
-.trackInline { display: none; margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--g300, #d1d6db); font-weight: 600; color: var(--g700, #333d4b); white-space: nowrap; }
+.trackInline { margin-left: 6px; padding-left: 6px; border-left: 1px solid var(--g300, #d1d6db); font-weight: 600; color: var(--g700, #333d4b); white-space: nowrap; }
 .trackTag { padding-left: 0; border-left: 0; }   /* 테두리 꼬리표에는 앞 세로줄이 필요 없다 */
-@media (max-width: 960px) { .trackInline { display: inline; } }
 .trackWait { font-size: 12px; font-weight: 500; color: var(--g500, #8b95a1); }
 /* 이번 주 일정 표와 필터 줄이 붙어 보이지 않게 */
 /* 단계 탭 줄 오른쪽 필터 드롭다운 셋 */
@@ -467,35 +466,37 @@
   .list .trackCol em { font-size: 12.5px; letter-spacing: -.03em; }
 }
 
+/* 신고서를 낸 뒤의 탭: 트랙 칸이 없고(회사 이름 아래) 상장일 유통가능 칸이 있다 */
+@media (min-width: 961px) { .listhead.ffList, .list.ffList .row { grid-template-columns: 22px minmax(150px, 1.6fr); } }
 /* 신고서 제출 탭: 공모금액 범위(200~240억)가 잘리지 않게 공모 예정 칸의 최소 너비를 지킨다 */
 @media (min-width: 961px) {
-  .listhead.flList, .list.flList .row { grid-template-columns: 22px minmax(132px, 1.5fr) 72px minmax(0, 1fr) minmax(136px, 1.2fr); }
+  .listhead.flList, .list.flList .row { grid-template-columns: 22px minmax(150px, 1.6fr) minmax(0, 1fr) minmax(136px, 1.2fr); }
 }
 @media (min-width: 961px) and (max-width: 1100px) {
-  .listhead.flList, .list.flList .row { grid-template-columns: 20px minmax(112px, 1.4fr) 56px minmax(0, 1fr) minmax(126px, 1.2fr); }
+  .listhead.flList, .list.flList .row { grid-template-columns: 20px minmax(128px, 1.5fr) minmax(0, 1fr) minmax(126px, 1.2fr); }
 }
 .when b { white-space: normal !important; }
 /* 수요예측·청약 탭은 날짜 칸이 많아 좁은 PC 화면에서 간격을 조금 더 줄인다 */
 @media (min-width: 961px) and (max-width: 1100px) {
-  .listhead.dtList, .list.dtList .row { grid-template-columns: 18px minmax(108px, 1.3fr) 52px; gap: 5px; }
+  .listhead.dtList, .list.dtList .row { grid-template-columns: 18px minmax(124px, 1.4fr); gap: 5px; }
   .listhead.dtList { font-size: 12px; letter-spacing: -.03em; }
   .list.dtList .when b { font-size: 12.5px; letter-spacing: -.04em; }
   .rvList .indCol b.clip { display: block; overflow: visible; }
 }
 /* 심사 단계: 트랙 칸 자리에 최대주주와 지분율. 아는 트랙·유형은 회사 이름 옆에 남긴다 */
 .list .holder b { display: block; font-size: 13.5px; line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
-.trackShown { display: inline; }
 .nm .holderPhone { display: none; }
 @media (max-width: 960px) { .nm .holderPhone { display: block; margin-top: 3px; white-space: normal; word-break: keep-all; } }
 @media (min-width: 1200px) { .listhead.hdList, .list.hdList .row { grid-template-columns: 22px minmax(140px, 1.3fr) 128px; } }
 @media (min-width: 961px) and (max-width: 1199px) { .listhead.hdList, .list.hdList .row { grid-template-columns: 20px minmax(112px, 1.2fr) 108px; } .list .holder b { font-size: 12.5px; letter-spacing: -.03em; } }
 .list.hdList .nm b { white-space: normal; overflow: visible; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }   /* 이 세 탭은 긴 회사 이름도 두 줄로 다 보이게 (나눌 자리는 breakName) */
 
-/* 상장 예정·상장 탭은 칸이 하나 더 많아 좁은 PC 화면에서 간격과 작은 글씨를 조금 더 줄인다 (숨기지 않는다) */
+/* 신고서를 낸 뒤의 탭은 칸이 하나 더 많아 좁은 PC 화면에서 간격과 작은 글씨를 조금 더 줄인다 (숨기지 않는다) */
 @media (min-width: 961px) and (max-width: 1100px) {
-  .listhead.ffList, .list.ffList .row { grid-template-columns: 18px minmax(100px, 1.2fr) 50px; gap: 5px; }
+  .listhead.ffList, .list.ffList .row { grid-template-columns: 18px minmax(124px, 1.4fr); gap: 5px; }
   .listhead.ffList { font-size: 12px; letter-spacing: -.04em; }
   .list.ffList .col b { font-size: 13px; letter-spacing: -.05em; }
   .list.ffList .col > span { font-size: 11px; letter-spacing: -.05em; }
   .list.ffList .col .fy { font-size: 10px; }
+  .listhead.ffList.flList, .list.ffList.flList .row { grid-template-columns: 20px minmax(128px, 1.5fr) minmax(0, 1fr) minmax(126px, 1.2fr); }
 }

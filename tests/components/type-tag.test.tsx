@@ -13,9 +13,9 @@ describe('메인화면의 이전상장·재상장·리츠 꼬리표', () => {
   it('marks transfers, relistings and REITs with a boxed tag in the list and the week, and nobody else', () => {
     render(<Dashboard records={rs} meta={{ updatedAt: '2026-12-24T00:00:00Z', sources: {} } as never} today="2026-12-24" />);
     const tags = (name: string) => within(screen.getAllByTestId('company-row').find(x => x.textContent!.includes(name))!).queryAllByTestId('type-tag').map(x => x.textContent);
-    expect(tags('이전사')).toEqual(['이전상장', '이전상장']);   // 휴대폰 줄과 PC 트랙 칸 (화면마다 하나만 보임)
-    expect(tags('재상장사')).toEqual(['재상장', '재상장']);
-    expect(tags('부동산사')).toEqual(['리츠', '리츠']);
+    expect(tags('이전사')).toEqual(['이전상장']);
+    expect(tags('재상장사')).toEqual(['재상장']);
+    expect(tags('부동산사')).toEqual(['리츠']);
     expect(tags('일반사')).toEqual([]); expect(tags('스팩사')).toEqual([]);
     expect(within(screen.getByTestId('week')).getAllByTestId('type-tag').map(x => x.textContent).sort()).toEqual(['리츠', '이전상장', '재상장']);
   });
