@@ -1040,8 +1040,8 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
   it('writes the amount and the part of the listing; until a price is out, the part and the equity, never a guessed amount', () => {
     const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
     const profile = { listingShares: 11_010_000, offerShares: 10_000_000 };
-    expect(plan({ listingType: 'spac', profile })).toEqual(['공모금액 약 200억', '상장예정의 90.8%']);
-    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['공모금액 440~528억', '상장예정의 20.0%']);
+    expect(plan({ listingType: 'spac', profile })).toEqual(['공모금액 약 200억', '예상 시총 약 220억', '상장예정의 90.8%']);
+    expect(plan({ profile: { ...profile, offerShares: 2_200_000 }, offer: { priceBandLow: 20000, priceBandHigh: 24000, shares: 2_200_000 } })).toEqual(['공모금액 440~528억', '예상 시총 2,202~2,642억', '상장예정의 20.0%']);   // 희망공모가 × 상장예정주식수
     expect(plan({ profile, financials: { equity: -63_308 } })).toEqual(['상장예정의 90.8%', '자기자본 -633억']);   // 금액이 없으면 비율과 자기자본
     expect(plan({ profile })).toEqual(['상장예정의 90.8%', '자기자본 미확인']);
   });
@@ -1175,15 +1175,15 @@ describe('공모금액 칸에는 주식 수를 적지 않는다', () => {
   it('shows only the amount for a listed company', () => {
     render(<Dashboard records={[rec({ id: 'am1', name: '금액사', offer: { underwriters: [], shares: 1_760_000, finalPrice: 8000, amountKrw: 14_080_000_000 } as never, dates: { listing: '2026-12-01' } })]} meta={okMeta} today="2026-12-14" />);
     fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ }));
-    expect(screen.getByTestId('amount').textContent).toBe('141억시총 미확인');
+    expect(screen.getByTestId('amount').textContent).toBe('시총 미확인공모금액 141억');
   });
 });
 
 describe('상장 탭의 공모 시총', () => {
   const go = (x: object) => { render(<Dashboard records={[rec({ id: 'mc1', name: '시총사', offer: { underwriters: [], finalPrice: 16400, amountKrw: 29_192_000_000 }, dates: { listing: '2026-12-01' }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ })); };
-  it('is under the amount, and under the offer price on screens too narrow for the amount column', () => {
+  it('leads its column with the amount under it, and is under the offer price on screens too narrow for the amount column', () => {
     go({ profile: { listingShares: 12_000_000 } });
-    expect(screen.getByTestId('amount').textContent).toBe('292억시총 1,968억'); expect(screen.getByTestId('cap-narrow').textContent).toBe('시총 1,968억');
+    expect(screen.getByTestId('amount').textContent).toBe('1,968억공모금액 292억'); expect(screen.getByTestId('list-head').textContent).toContain('시가총액공모가 기준'); expect(screen.getByTestId('cap-narrow').textContent).toBe('시총 1,968억');
   });
   it('a SPAC merger has no offer price, so no such line', () => { go({ listingType: 'spac_merger', offer: { underwriters: [] } }); expect(screen.getByTestId('amount').textContent).not.toContain('시총'); expect(screen.queryByTestId('cap-narrow')).toBeNull(); });
 });
