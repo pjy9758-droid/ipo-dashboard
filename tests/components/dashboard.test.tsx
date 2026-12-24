@@ -611,7 +611,7 @@ describe('휴대폰 목록 한 칸', () => {
   it('shows the third line when there is one', () => {
     const r = rec({ id: 'mk', name: '청약끝', dates: { registrationFiled: '2026-11-01', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-31' }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } });
     render(<Dashboard records={[r]} meta={okMeta} today="2026-12-23" />); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
-    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1', '첫날 유통 미확인']);
+    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '기관경쟁률 65.5:1', '일반경쟁률 123.9:1', '공모가 미정']);
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
@@ -1163,11 +1163,11 @@ describe('첫날 유통물량', () => {
     const D = { preReviewFiled: '2026-07-01', registrationFiled: '2026-11-19' };
     const xs = [['신고사', {}, /^신고서 제출/], ['예측사', { demandForecastStart: '2026-12-10', demandForecastEnd: '2026-12-16' }, /^수요예측/], ['청약사', { demandForecastStart: '2026-12-01', demandForecastEnd: '2026-12-05', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' }, /^청약/]] as const;
     render(<Dashboard records={xs.map(([name, d], i) => rec({ id: `e${i}`, name, track: 'tech', dates: { ...D, ...d } } as never))} meta={okMeta} today="2026-12-14" floats={{ e0: { n: 900_000, pct: 0.25, before: true }, e1: { n: 900_000, pct: 0.25, before: true }, e2: { n: 900_000, pct: 0.25, before: true } }} />);
-    for (const [n, , tab] of xs) { fireEvent.click(screen.getByRole('tab', { name: tab })); expect(screen.getByTestId('list-head').textContent).toContain('첫날유통물량'); expect(screen.getByTestId('list-head').textContent).toContain('트랙'); expect(cell(n)).toBe('25.0%확약 반영 전'); expect(phone(n)).toBe('첫날 유통 25.0%'); }
+    for (const [n, , tab] of xs) { fireEvent.click(screen.getByRole('tab', { name: tab })); expect(screen.getByTestId('list-head').textContent).toContain('첫날유통물량'); expect(screen.getByTestId('list-head').textContent).toContain('트랙'); expect(cell(n)).toBe('25.0%확약 반영 전'); expect(phone(n)).toBeUndefined(); }
   });
   it('is on 상장 예정 too, saying when institutional lock-ups are not in yet, and not before a filing', () => {
     show(); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
-    expect(cell('예정사')).toBe('25.0%확약 반영 전'); expect(phone('예정사')).toBe('첫날 유통 25.0%');
+    expect(cell('예정사')).toBe('25.0%확약 반영 전'); expect(phone('예정사')).toBeUndefined();   // 휴대폰은 그 자리에 공모가와 시총
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(screen.getByTestId('list-head').textContent).not.toContain('유통물량');
   });
 });
@@ -1193,10 +1193,10 @@ describe('휴대폰 목록의 시총', () => {
   const lines = (x: object, tab: RegExp) => { render(<Dashboard records={[rec({ id: 'pc1', name: '폰회사', profile: { listingShares: 12_000_000 }, offer: { underwriters: [], finalPrice: 16400 }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return [...screen.getByTestId('m-key').children].map(e => e.textContent); };
   it('is on 상장 and 상장 예정', () => {
     expect(lines({ dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('공모가 16,400원, 시총 1,968억'); cleanup();   // 한 줄로 (사용자 요청)
-    expect(lines({ dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' }, reviewOutcome: 'approved' }, /^상장 예정/)).toContain('시총 약 1,968억');
+    expect(lines({ dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' }, reviewOutcome: 'approved' }, /^상장 예정/)).toContain('공모가 16,400원, 시총 약 1,968억');
   });
   it('is on the phone tab that gathers 신고서 제출 to 상장 예정, for companies waiting to list', () => {
-    expect(lines({ dates: { registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' } }, /^공모 진행/)).toContain('시총 약 1,968억');
+    expect(lines({ dates: { registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' } }, /^공모 진행/)).toContain('공모가 16,400원, 시총 약 1,968억');
   });
   it('says so when the shares are not known, and leaves the line out without an offer price', () => {
     expect(lines({ profile: undefined, dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('공모가 16,400원, 시총 미확인'); cleanup();
@@ -1260,4 +1260,21 @@ describe('심사 탭의 주요 제품과 자기자본', () => {
     expect(r.getByTestId('offer-plan').textContent).toBe('공모금액 약 200억예상 시총 약 220억상장예정의 90.8%'); expect(r.queryByTestId('products')).toBeNull(); expect(r.getByTestId('fin').textContent).not.toContain('자기자본');
   });
   it('from the filing on the plan is there as before', () => { const r = row({ dates: { ...filed, registrationFiled: '2026-12-10' }, financials: { equity: 15108 } }, /^신고서 제출/); expect(r.queryByTestId('products')).toBeNull(); expect(r.getByTestId('offer-plan')).toBeTruthy(); expect(r.getByTestId('fin').textContent).not.toContain('자기자본'); });
+});
+
+describe('휴대폰 공모 진행: 공모가와 시총', () => {
+  const lines = (x: object, dates: object, tab = /^공모 진행/) => { cleanup(); render(<Dashboard records={[rec({ id: 'mp', name: '진행사', reviewOutcome: 'approved', profile: { listingShares: 12_000_000 }, dates: { registrationFiled: '2026-10-01', ...dates }, ...x } as never)]} meta={okMeta} today="2026-12-14" floats={{ mp: { pct: 0.25, n: 100 } as never }} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return [...screen.getByTestId('m-key').children].map(e => e.textContent); };
+  const ahead = { demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' };
+  it('before the price is set: the band and the expected market cap, in place of the first-day float', () => {
+    expect(lines({ offer: { underwriters: [], priceBandLow: 5000, priceBandHigh: 6000 } }, ahead).slice(-2)).toEqual(['희망공모가 5,000~6,000원', '예상 시총 600~720억']);
+    expect(lines({ offer: { underwriters: [] } }, ahead).at(-1)).toBe('공모가 미정'); expect(screen.queryByTestId('m-float')).toBeNull();
+  });
+  it('once set: both on one line, written once', () => {
+    const x = lines({ offer: { underwriters: [], finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
+    expect(x.filter(t => /시총|공모가/.test(t!))).toEqual(['공모가 10,000원, 시총 약 1,200억']);
+  });
+  it('a SPAC merger has no offer price; the listed tab keeps its float line', () => {
+    expect(lines({ listingType: 'spac_merger', offer: { underwriters: [] } }, {}).join()).not.toMatch(/공모가|시총/);
+    expect(lines({ offer: { underwriters: [], finalPrice: 10000 } }, { listing: '2026-12-10' }, /^상장\s*\d/).at(-1)).toBe('첫날 유통 25.0%');
+  });
 });
