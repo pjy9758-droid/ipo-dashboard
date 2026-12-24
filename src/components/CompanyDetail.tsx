@@ -20,6 +20,7 @@ import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 import { HistoryBox } from './HistoryBox';
 import { FloatBox } from './FloatBox';
+import { currentMarketCap, offerMarketCap } from '@/lib/market-cap';
 import { companySummary } from '@/lib/company-summary';
 import type { FloatEntry } from '@/lib/float';
 
@@ -79,6 +80,7 @@ const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
 export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float }: { float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+  const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
@@ -138,9 +140,10 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           {m.close && m.shares && <div><dt>지금 시가총액</dt><dd>{fmtKrwBig(m.close * m.shares)}</dd></div>}
           {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate)} 종가</small>}</dd></div>}
         </dl> : <>
-        <dl className={s.keyfacts} data-testid="keyfacts">
+        <dl className={`${s.keyfacts} ${s.six}`} data-testid="keyfacts">
           <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : DASH}</dd></div>
           <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : DASH}</dd></div>
+          <div data-testid="cap"><dt>공모 시총</dt><dd>{cap ? <><small>약 </small>{fmtKrwBig(cap)}</> : r.offer.finalPrice != null ? <small>미확인</small> : DASH}</dd>{capNow && <small className={s.liveAt} title={`${dot(r.prices.latestDate!)} 종가 × 거래소 상장주식수`}>현재 {fmtKrwBig(capNow)}</small>}</div>
           <div><dt>기관경쟁률</dt><dd data-testid="competition">{fmtComp(r.results.institutionalCompetition)}</dd></div>
           <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
           <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>

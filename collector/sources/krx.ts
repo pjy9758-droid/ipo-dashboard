@@ -88,9 +88,9 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
     return memo.get(k)!;
   };
   const other = (m: IndexMarket): IndexMarket => (m === 'KOSPI' ? 'KOSDAQ' : 'KOSPI');
-  const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today
-    && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && codeOf(r.id));
-  // 최근 거래일 상장주식수 (분할·무상증자 보정용)
+  const all = records.filter(r => r.dates.listing && r.dates.listing <= today
+    && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && codeOf(r.id)), gen = all.filter(r => r.listingType === 'general');
+  // 최근 거래일 상장주식수 (분할·무상증자 보정, 현재 시가총액)
   if (out.latest !== today) {
     for (let d = today, i = 0; i < 10; i++, d = addDays(d, -1)) {
       const p = await table('KOSPI', d);
@@ -99,7 +99,7 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
       const q = await table('KOSDAQ', d);
       if (q === undefined) break;
       if (!q?.size) continue;
-      for (const r of gen) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) out.now[r.id] = x.shares; }
+      for (const r of all) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) out.now[r.id] = x.shares; }
       out.latest = d;
       break;
     }

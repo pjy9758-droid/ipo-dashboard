@@ -1175,6 +1175,15 @@ describe('공모금액 칸에는 주식 수를 적지 않는다', () => {
   it('shows only the amount for a listed company', () => {
     render(<Dashboard records={[rec({ id: 'am1', name: '금액사', offer: { underwriters: [], shares: 1_760_000, finalPrice: 8000, amountKrw: 14_080_000_000 } as never, dates: { listing: '2026-12-01' } })]} meta={okMeta} today="2026-12-14" />);
     fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ }));
-    expect(screen.getByTestId('amount').textContent).toBe('141억');
+    expect(screen.getByTestId('amount').textContent).toBe('141억시총 미확인');
   });
+});
+
+describe('상장 탭의 공모 시총', () => {
+  const go = (x: object) => { render(<Dashboard records={[rec({ id: 'mc1', name: '시총사', offer: { underwriters: [], finalPrice: 16400, amountKrw: 29_192_000_000 }, dates: { listing: '2026-12-01' }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: /^상장\s*\d/ })); };
+  it('is under the amount, and under the offer price on screens too narrow for the amount column', () => {
+    go({ profile: { listingShares: 12_000_000 } });
+    expect(screen.getByTestId('amount').textContent).toBe('292억시총 1,968억'); expect(screen.getByTestId('cap-narrow').textContent).toBe('시총 1,968억');
+  });
+  it('a SPAC merger has no offer price, so no such line', () => { go({ listingType: 'spac_merger', offer: { underwriters: [] } }); expect(screen.getByTestId('amount').textContent).not.toContain('시총'); expect(screen.queryByTestId('cap-narrow')).toBeNull(); });
 });

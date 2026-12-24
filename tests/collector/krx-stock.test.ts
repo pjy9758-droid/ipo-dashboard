@@ -51,6 +51,10 @@ describe('updateLongPrices', () => {
     expect(out.now).toEqual({ a: 300, b: 1, moved: 10 });
   });
 
+  it('keeps the listed shares of SPACs, REITs and transfers too, without their long-run prices', async () => {
+    const out = await updateLongPrices([rec({ id: 'a', listingType: 'spac', market: 'KOSDAQ', dates: { listing: '2023-03-10' } })], id => codes[id], { byId: {}, now: {} }, T, fetchTable, 200);
+    expect(out.now).toEqual({ a: 300 }); expect(out.byId).toEqual({});
+  });
   it('does not fetch dates it already has, and stops at the call limit', async () => {
     const prev: LongPrices = { latest: T, now: { a: 300 }, byId: { a: { year2: { date: '2025-03-10', close: 2000, shares: 100 } } } };
     calls.length = 0;

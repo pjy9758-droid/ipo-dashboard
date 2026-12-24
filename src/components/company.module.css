@@ -170,3 +170,9 @@
 
 .summary { margin-top: 32px; padding-left: 22px; border-left: 3px solid var(--accent); font-size: 16px; line-height: 1.75; color: var(--g800); word-break: keep-all; text-wrap: pretty; }
 @media (max-width: 640px) { .summary { padding-left: 14px; font-size: 15px; } }
+
+/* 핵심 숫자 여섯 칸: 넓으면 한 줄, 중간은 세 칸씩, 휴대폰은 두 칸씩이라 빈칸이 남지 않는다 */
+.six { grid-template-columns: repeat(6, auto); justify-content: space-between; }
+.six > div { padding-right: 12px; }
+@media (max-width: 1200px) { .six { grid-template-columns: repeat(3, 1fr); justify-content: stretch; } .six > div:nth-child(4) { border-left: 0; padding-left: 0; } }
+@media (max-width: 960px) { .six { grid-template-columns: 1fr 1fr; } }

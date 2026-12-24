@@ -308,6 +308,13 @@ function CapCell({ r }: { r: IpoRecord }) {
   return <div className={s.col} data-testid="market-cap"><b>{v ? `약 ${fmtKrwBig(v).replace(/원$/, '')}` : '미정'}</b><span>{v ? '공모가 기준' : '\u00a0'}</span></div>;
 }
 
+/** 상장 탭: 공모금액 아래 공모가 기준 시가총액. 공모금액 칸이 숨는 좁은 화면에서는 공모가 아래에 보인다 */
+function CapLine({ r, narrow }: { r: IpoRecord; narrow?: boolean }) {
+  if (r.offer.finalPrice == null) return null;
+  const v = offerMarketCap(r);
+  return <span className={narrow ? s.capNarrow : undefined} data-testid={narrow ? 'cap-narrow' : undefined} title="공모가 × 상장주식수">시총 {v ? fmtKrwBig(v).replace(/원$/, '') : '미확인'}</span>;
+}
+
 /** 상장일에 바로 팔 수 있는 주식의 비율 (상장예정주식 대비, 기관 확약분 제외). 신고서 표를 읽지 못한 회사는 미확인 */
 function FloatCell({ r, f, today }: { r: IpoRecord; f?: DayOneFloat; today: string }) {
   const listed = !!r.dates.listing && r.dates.listing <= today;
@@ -421,7 +428,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                   <PlanCell r={r} />
                   {fl && <ValCell r={r} />}
                 </> : <>
-                  <div className={`${s.col} ${s.wide} ${s.when}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : tilde(expectedAmount(r)) ?? DASH}</b></div>
+                  <div className={`${s.col} ${s.wide} ${s.when}`} data-testid="amount"><b>{r.offer.amountKrw ? fmtKrwBig(r.offer.amountKrw).replace(/원$/, '') : tilde(expectedAmount(r)) ?? DASH}</b>{tab === 'listed' && <CapLine r={r} />}</div>
                   <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
                   {!df && <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
@@ -429,7 +436,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                   {!df && <BidCell r={r} />}
                   <ValCell r={r} />
                 </>}
-                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}</div>}
+                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}{tab === 'listed' && <CapLine r={r} narrow />}</div>}
                 {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {fmtYMD(r.dates.reviewResult)}</b>
                       <span>{approvalText(r, today)}</span></div>

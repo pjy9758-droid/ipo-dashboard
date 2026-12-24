@@ -50,7 +50,7 @@ describe('CompanyDetail', () => {
     const heads = screen.getAllByRole('heading', { level: 2 }).map(h => h.firstChild?.textContent?.trim());
     expect(heads.slice(0, 7)).toEqual(['유통가능물량과 보호예수', '공모가 산정', '수요예측·청약', '인수단', '상장 후 성과', '회사 정보', '재무 요약']);
     const kf = screen.getByTestId('keyfacts');
-    expect(within(kf).getAllByRole('term').map(t => t.textContent)).toEqual(['확정공모가', '공모금액', '기관경쟁률', '일반경쟁률', '첫날 수익률']);
+    expect(within(kf).getAllByRole('term').map(t => t.textContent)).toEqual(['확정공모가', '공모금액', '공모 시총', '기관경쟁률', '일반경쟁률', '첫날 수익률']);
     for (const old of ['기업 개요', '공모 정보', '청약 일정', '주간사', '총 공모 주식 수', '진행 상황', '본점 소재지', '기관투자자 등'])
       expect(screen.queryByText(old)).toBeNull();
   });
@@ -318,4 +318,17 @@ describe('일정의 배정·납입', () => {
     expect(at({ payment: '2026-10-13', allotmentNotice: '2026-10-12' }).at(-2)).toBe('납입26.10.13');
   });
   it('is left out when the date is not known', () => { const t = at({}); expect(t).toHaveLength(6); expect(t.join('')).not.toContain('납입'); });
+});
+
+describe('시가총액', () => {
+  const co = (x: object = {}) => rec({ id: 'cap', name: '시총사', dates: { listing: '2026-11-11' }, offer: { underwriters: [], finalPrice: 16400 }, prices: { latest: 6270, latestDate: '2026-12-23' }, profile: { listingShares: 12_000_000 }, ...x } as never);
+  const long = { latest: '2026-12-23', now: { cap: 12_007_297 }, byId: {} };
+  it('shows the value at the offer price large and the current one under it', () => {
+    render(<CompanyDetail record={co()} today="2026-12-24" long={long} />);
+    expect(screen.getByTestId('cap').textContent).toBe('공모 시총약 1,968억원현재 753억원');
+  });
+  it('says so when it is not known, and stays a dash before a price is set', () => {
+    render(<CompanyDetail record={co({ profile: undefined })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총미확인'); cleanup();
+    render(<CompanyDetail record={co({ dates: {}, offer: { underwriters: [] }, prices: {} })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총—');
+  });
 });
