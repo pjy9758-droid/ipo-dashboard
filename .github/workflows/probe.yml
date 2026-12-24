@@ -1,24 +1,14 @@
 name: probe-sources
-# 데이터 출처 응답 수집 (KIND / DART / KRX). 응답 본문을 산출물로 저장한다. 키는 출력·저장하지 않는다.
 on:
   push:
-    paths: ['.github/workflows/probe.yml']
-  workflow_dispatch:
-permissions:
-  contents: write
+    paths: ['.github/workflows/probe.yml', '.github/probe-conn.sh']
+permissions: { contents: read }
 jobs:
-  probe:
+  conn:
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8], } }
     runs-on: ubuntu-latest
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-        with: { path: repo, sparse-checkout: ".github\ndata" }
-      - name: Nothing to probe right now
-        env: { DART_API_KEY: "${{ secrets.DART_API_KEY }}" }
-        timeout-minutes: 8
-        run: mkdir -p out && node repo/.github/probe-dart.mjs
-      - name: Save responses to probe-data branch
-        run: |
-          grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
-          cd out && git init -q -b probe-data && git add -A
-          git -c user.name=probe -c user.email=probe@users.noreply.github.com commit -qm "probe $(date -u +%FT%TZ)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
+        with: { sparse-checkout: .github }
+      - run: bash .github/probe-conn.sh
