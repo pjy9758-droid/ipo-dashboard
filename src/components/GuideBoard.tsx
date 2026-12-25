@@ -2,9 +2,8 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { IpoRecord } from '@/lib/types';
-import { depositFor, guideStats, subscriptions } from '@/lib/guide';
-import { leadBrokers } from '@/lib/brokers';
-import { fmtComp, fmtYMD } from '@/lib/format';
+import { depositFor, guideStats } from '@/lib/guide';
+import { fmtComp } from '@/lib/format';
 import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 import s from './guide.module.css';
@@ -12,39 +11,17 @@ import s from './guide.module.css';
 // 규정 문구를 확인한 원문 (화면에는 적지 않는다): 증거금·배정·환불·중복청약 = DART 20260119000297 덕양에너젠, 계좌·최소 청약 = 20261109000163 하나에어로다이내믹스,
 // 균등 추첨 = 20260324000387 리센스메디컬 발행실적보고서, 첫날 가격 범위 60~400% = YTN 2023.6.26
 
-const span = (a?: string, b?: string) => { if (!a) return '미정'; const x = fmtYMD(a); if (!b || b === a) return x; const y = fmtYMD(b); return `${x}~${a.slice(0, 7) === b.slice(0, 7) ? y.split('.')[2] : y.slice(3)}`; };
-const price = (r: IpoRecord): ReactNode => (r.offer.finalPrice ? `${r.offer.finalPrice.toLocaleString('ko-KR')}원` : r.offer.priceBandLow && r.offer.priceBandHigh ? <><span className={s.hope}>희망 </span>{r.offer.priceBandLow.toLocaleString('ko-KR')}~<wbr />{r.offer.priceBandHigh.toLocaleString('ko-KR')}원</> : '미정');
-const day = (d?: string) => (d ? fmtYMD(d) : '미정');
-
-function Table({ rows, closed }: { rows: IpoRecord[]; closed?: boolean }) {
-  return (
-    <table className={s.table}>
-      <thead><tr><th>회사</th><th>청약일</th><th>공모가</th><th className={s.pc}>주관사</th><th className={s.pc}>환불일</th><th>{closed ? '일반경쟁률' : '상장일'}</th></tr></thead>
-      <tbody>{rows.map(r => (
-        <tr key={r.id}><td><Link href={`/company/${r.id}/`}>{r.name}</Link><small className={s.ph} data-testid="ph-broker">{leadBrokers(r).join(', ') || '주관사 미정'}</small></td><td>{span(r.dates.subscriptionStart, r.dates.subscriptionEnd)}<small className={s.ph} data-testid="ph-refund">환불 {day(r.dates.refund ?? r.dates.payment)}</small></td><td>{price(r)}</td>
-          <td className={s.pc}>{leadBrokers(r).join(', ') || '미정'}</td><td className={s.pc}>{day(r.dates.refund ?? r.dates.payment)}</td>
-          <td>{closed ? (r.results.retailCompetition != null ? fmtComp(r.results.retailCompetition) : '미확인') : day(r.dates.listing)}</td></tr>))}</tbody>
-    </table>
-  );
-}
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => <li className={s.step}><span className={s.no} aria-hidden>{n}</span><div><h3>{title}</h3>{children}</div></li>;
 
-/** 공모주 청약 안내: 지금 할 수 있는 청약과 순서, 배정 방식. 규정은 증권신고서 문구, 숫자는 올해 자료로 적는다 */
+/** 공모주 청약 안내: 순서와 배정 방식 (일정은 청약 한눈에 보기와 캘린더에). 규정은 증권신고서 문구, 숫자는 올해 자료로 적는다 */
 export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
-  const today = useKstToday(buildToday), sub = subscriptions(records, today), st = guideStats(records, today);
+  const today = useKstToday(buildToday), st = guideStats(records, today);
   return (
     <main className={s.wrap}>
       <header className={s.head}>
-        <FitLine>공모주 청약 방법과 일정</FitLine>
+        <FitLine>공모주 청약 방법</FitLine>
         <p className={s.sub}>공모주는 회사가 증시에 상장하면서 일반에 파는 주식입니다. 정해진 청약일에 증권사에서 신청하고, 배정받은 주식은 상장일부터 팔 수 있습니다.</p>
       </header>
-
-      <section data-testid="guide-coming">
-        <h2>앞으로 청약할 공모주</h2>
-        {sub.coming.length ? <Table rows={sub.coming} /> : <p className={s.none}>지금 잡힌 청약 일정이 없습니다. 증권신고서가 나오면 여기에 올라옵니다.</p>}
-        <p className={s.note}>일정은 증권신고서 기준이며 정정신고서가 나오면 바뀔 수 있습니다. <Link href="/calendar/">공모 캘린더에서 달력으로 보기</Link></p>
-      </section>
-      {sub.closed.length > 0 && <section><h2>최근 30일 안에 끝난 청약</h2><Table rows={sub.closed} closed /></section>}
 
       <section>
         <h2>공모주 청약 순서</h2>
@@ -52,7 +29,7 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
           <Step n={1} title="청약을 받는 증권사 계좌 만들기">
             <p>공모주는 주관사와 인수회사로 참여한 증권사에서만 청약할 수 있습니다. 청약 첫날 전 영업일까지 만든 계좌만 받는 증권사도 있어 미리 준비해야 합니다.</p></Step>
           <Step n={2} title="공모가와 회사 확인하기">
-            <p>기관 수요예측이 끝나면 공모가가 정해집니다. 회사 이름을 누르면 희망공모가, 기관경쟁률, 의무보유확약 비율, 상장 첫날 유통물량을 볼 수 있습니다.</p></Step>
+            <p>기관 수요예측이 끝나면 공모가가 정해집니다. <Link href="/subscriptions/">청약 한눈에 보기</Link>에서 회사 이름을 누르면 희망공모가, 기관경쟁률, 의무보유확약 비율, 상장 첫날 유통물량을 볼 수 있습니다.</p></Step>
           <Step n={3} title="증거금 넣고 청약하기">
             <p>일반 투자자의 증거금은 보통 청약금액의 50%{'\u2060'}입니다. 공모가 8,000원짜리를 10주 청약하면 {depositFor(8000, 10).toLocaleString('ko-KR')}원이 필요합니다. 최소 청약은 10주나 20주처럼 증권사마다 다르고, 청약 수수료도 증권사가 따로 정합니다.</p>
             {st.withDays > 0 && <p>{st.year}년 상장한 일반 기업 {st.withDays}곳 가운데 {st.twoDays}곳은 청약을 이틀 동안 받았습니다.</p>}</Step>

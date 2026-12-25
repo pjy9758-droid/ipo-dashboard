@@ -1,17 +1,7 @@
 import type { IpoRecord } from './types';
-import { addDays, daysBetween, openYear } from './dates';
+import { daysBetween, openYear } from './dates';
 
 const median = (a: number[]) => { const x = [...a].sort((p, q) => p - q), m = Math.floor(x.length / 2); return x.length ? (x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2) : undefined; };
-
-/** 청약할 수 있거나 앞둔 공모(빠른 순)와 최근 30일 안에 끝난 공모(최근 순). 스팩합병은 청약이 없다 */
-export function subscriptions(records: IpoRecord[], today: string): { coming: IpoRecord[]; closed: IpoRecord[] } {
-  const live = records.filter(r => r.dates.subscriptionStart && r.reviewOutcome !== 'withdrawn' && !r.offerWithdrawn);
-  const end = (r: IpoRecord) => r.dates.subscriptionEnd ?? r.dates.subscriptionStart!, from = addDays(today, -30);
-  return {
-    coming: live.filter(r => end(r) >= today).sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!)),
-    closed: live.filter(r => end(r) < today && end(r) >= from).sort((a, b) => end(b).localeCompare(end(a))),
-  };
-}
 
 /** 청약 시작일의 달마다 회사 (빠른 순). 공모를 거둔 곳은 뺀다 */
 export function subscriptionMonths(records: IpoRecord[]): Map<string, IpoRecord[]> {

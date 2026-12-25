@@ -5,18 +5,8 @@
 .wrap section { margin-top: 48px; }
 .wrap h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; padding-bottom: 12px; border-bottom: 1px solid var(--g900); }
 .wrap h3 { font-size: var(--t-item); font-weight: 700; letter-spacing: -.02em; }
-.table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.table th:first-child { width: 24%; }
-.ph { display: none; }
-.table th { font-size: 13px; font-weight: 500; color: var(--g500); text-align: right; padding: 12px 8px 10px; }
-.table td { font-size: 15px; text-align: right; padding: 14px 8px; border-top: 1px solid var(--g100); font-variant-numeric: tabular-nums; }
-.table th:first-child, .table td:first-child { text-align: left; padding-left: 0; }
-.table th:last-child, .table td:last-child { padding-right: 0; }
-.table a { font-weight: 700; }
-.table a:hover { text-decoration: underline; }
-.wrap .none { padding: 20px 0 4px; }
 .wrap .note { margin-top: 14px; font-size: 14px; color: var(--g600); }
-.note a, .points a { font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
+.note a, .points a, .step a { font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 .steps { list-style: none; margin: 0; padding: 0; }
 .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 22px 0; border-top: 1px solid var(--g200); }
 .step:first-child { border-top: 0; }
@@ -32,13 +22,3 @@
   .two { grid-template-columns: 1fr; gap: 24px; }
   .step { grid-template-columns: 30px minmax(0, 1fr); }
 }
-@media (max-width: 640px) {
-  .pc { display: none; }
-  .ph, .hope { display: block; font-size: 12.5px; font-weight: 500; color: var(--g500); margin-top: 2px; }
-  .table th:first-child { width: 32%; }
-  .table th:nth-child(2) { width: 27%; }
-  .table th:last-child { width: 19%; }
-  .table th { font-size: 12.5px; padding-left: 4px; padding-right: 4px; }
-  .table td { font-size: 14px; padding: 13px 4px; letter-spacing: -.03em; word-break: keep-all; }
-}
-@media (max-width: 360px) { .table td { font-size: 12.5px; padding-left: 2px; padding-right: 2px; letter-spacing: -.05em; } .ph, .hope { font-size: 11.5px; } }

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { GuideBoard } from '@/components/GuideBoard';
 import { rec } from '../helpers/record';
 
@@ -9,14 +9,12 @@ afterEach(cleanup);
 const rs = [rec({ id: 'n1', name: '다음달', dates: { subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' }, offer: { priceBandLow: 5000, priceBandHigh: 6000, underwriters: ['가나증권'] } } as never)];
 const show = (r = rs) => render(<GuideBoard records={r} today="2026-12-24" />);
 describe('공모주 청약 안내', () => {
-  it('says what it is in the title and lists coming subscriptions with a link, 미정 where unknown', () => {
-    show(); expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('공모주 청약 방법과 일정');
-    const row = within(screen.getByTestId('guide-coming')).getByRole('link', { name: '다음달' }).closest('tr')!;
-    expect(row.textContent).toContain('27.1.21~22'); expect(row.textContent).toContain('희망 5,000~6,000원'); expect(row.textContent).toContain('미정');
-    // 휴대폰은 칸을 숨기는 대신 주관사와 환불일을 이름과 청약일 밑에 적는다
-    expect(within(row as HTMLElement).getByTestId('ph-broker').textContent).toBe('가나'); expect(within(row as HTMLElement).getByTestId('ph-refund').textContent).toBe('환불 미정');
+  it('is about how to subscribe only: the schedule is on 청약 한눈에 보기 and the calendar, not repeated here', () => {
+    show(); expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('공모주 청약 방법');
+    expect(document.querySelector('table')).toBeNull(); expect(document.body.textContent).not.toMatch(/다음달|앞으로 청약할|끝난 청약/);
+    expect(screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['공모주 청약 순서', '균등배정과 비례배정', '꼭 알아둘 점']);
   });
-  it('says so when nothing is open', () => { show([]); expect(screen.getByTestId('guide-coming').textContent).toContain('지금 잡힌 청약 일정이 없습니다'); });
+  it('sends people to the page with the company names, since there are none here', () => { show(); expect(screen.getByRole('link', { name: '청약 한눈에 보기' }).getAttribute('href')).toMatch(/^\/subscriptions\/?$/); });
   it('explains deposit, equal and proportional allotment, one-broker rule and refund, each rule with its source', () => {
     show(); const t = document.body.textContent!;
     for (const x of ['증거금', '균등배정', '비례배정', '중복청약', '환불', '청약금액의 50%', '가장 먼저 접수된 청약']) expect(t, x).toContain(x);

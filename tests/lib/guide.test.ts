@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { guideStats, subscriptions, depositFor } from '@/lib/guide';
+import { guideStats, depositFor } from '@/lib/guide';
 import { rec } from '../helpers/record';
 
 const g = (id: string, dates: object, extra: object = {}) => rec({ id, name: id, dates, ...extra } as never);
@@ -11,14 +11,6 @@ const rs = [
   g('철회곳', { subscriptionStart: '2027-01-25', subscriptionEnd: '2027-01-26' }, { offerWithdrawn: true, reviewOutcome: 'withdrawn' }),
   g('합병곳', { listing: '2026-12-01' }, { listingType: 'spac_merger' })];
 
-describe('청약 안내의 일정', () => {
-  it('open and coming subscriptions first by date, then the ones closed in the last 30 days, newest first', () => {
-    const s = subscriptions(rs, '2026-12-24');
-    expect(s.coming.map(r => r.name)).toEqual(['다음달']); expect(s.closed.map(r => r.name)).toEqual(['끝난곳']);
-    expect(subscriptions(rs, '2027-01-22').coming.map(r => r.name)).toEqual(['다음달']);   // 마지막 날까지는 청약할 수 있다
-    expect(subscriptions(rs, '2027-01-23').coming).toEqual([]);
-  });
-});
 describe('올해 숫자', () => {
   it('counts this year general listings from their own dates and prices', () => {
     expect(guideStats(rs, '2026-12-24')).toEqual({ year: 2026, listed: 2, below: 1, twoDays: 2, withDays: 2, refundMin: 4, refundMax: 4, medianRetail: 53 });
