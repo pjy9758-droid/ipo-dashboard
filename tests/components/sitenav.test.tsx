@@ -34,8 +34,8 @@ describe('묶음 메뉴', () => {
     render(<SiteNav current="overhang" />);
     expect(top().find(a => a.textContent === '일정')!.className).toMatch(/on/);
     const tabs = within(sub()!).getAllByRole('link');
-    expect(tabs.map(a => a.textContent)).toEqual(['공모 캘린더', '공모주 청약 안내', '주간 리포트', '오버행']);
-    expect(tabs[3].getAttribute('aria-current')).toBe('page');
+    expect(tabs.map(a => a.textContent)).toEqual(['공모 캘린더', '청약 한눈에 보기', '공모주 청약 안내', '주간 리포트', '오버행']);
+    expect(tabs[4].getAttribute('aria-current')).toBe('page');
   });
   it('groups hold the right pages', () => {
     const tabsOf = (c: Parameters<typeof SiteNav>[0]['current']) => { cleanup(); render(<SiteNav current={c} />); return within(sub()!).getAllByRole('link').map(a => a.textContent); };
