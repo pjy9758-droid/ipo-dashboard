@@ -41,16 +41,17 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
       results: { institutionalCompetition: 83.8, retailCompetition: 1234.5 } });
     expect(mobileKey(r, 'now', T)).toEqual({ main: '상장 26.12.21', sub: '일반경쟁률 1,234.5:1' });
   });
-  it('상장: return against the offer price, with the listing date', () => {
+  it('상장: return against the offer price, named, with where the price landed in the band', () => {
     const r = rec({ id: 'a', dates: { listing: '2026-12-18' }, offer: { underwriters: [], finalPrice: 10_000 }, prices: { latest: 13_520 } });
-    expect(mobileKey(r, 'listed', T)).toEqual({ main: '+35.2%', sub: '공모가 10,000원', more: '상장 26.12.18', tone: 'up' });
+    expect(mobileKey(r, 'listed', T)).toEqual({ main: '+35.2%', label: '공모가 대비', sub: '공모가 10,000원', tone: 'up' });
+    r.offer.priceBandLow = 12_000; r.offer.priceBandHigh = 14_000; expect(mobileKey(r, 'listed', T).sub).toBe('공모가 10,000원 (하단 미만)');
   });
-  it('상장: a listing without an offering writes only its date', () => {
-    expect(mobileKey(rec({ id: 'a', listingType: 'spac_merger', dates: { listing: '2026-12-18' } }), 'listed', T)).toEqual({ main: '—', sub: '상장 26.12.18' });
+  it('상장: a listing without an offering has nothing under the main line (the date is under the name)', () => {
+    expect(mobileKey(rec({ id: 'a', listingType: 'spac_merger', dates: { listing: '2026-12-18' } }), 'listed', T)).toEqual({ main: '—', sub: '' });
   });
   it('상장: on the listing day, before a close exists, says when the price comes', () => {
     const r = rec({ id: 'a', dates: { listing: T }, offer: { underwriters: [], finalPrice: 8000 } });
-    expect(mobileKey(r, 'listed', T)).toEqual({ main: '장 마감 후 반영', sub: '공모가 8,000원', more: '상장 26.12.18' });
+    expect(mobileKey(r, 'listed', T)).toEqual({ main: '장 마감 후 반영', sub: '공모가 8,000원' });
   });
 });
 

@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { HomePricing } from './HomePricing';
 import { HomeExtras } from './HomeExtras';
 import { BID_PARTS, bidsOf } from './BidMix';
-import { StackBar } from './StackBar';
+import { StackBar, share } from './StackBar';
+import { BandGauge } from './BandGauge';
 import { FitLine } from './FitLine';
 import { MarketTag, TypeTag, hasTypeTag } from './MarketTag';
 import { latestFinancials } from '@/lib/financials';
@@ -26,7 +27,6 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, holderName, breakName, trackLabel, STAG
 import { toKstDate, daysBetween, addDays, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
-import { BandGauge } from './BandGauge';
 import s from './dashboard.module.css';
 import x from './homeextras.module.css';
 
@@ -332,6 +332,14 @@ function CapFirst({ r, listed }: { r: IpoRecord; listed: boolean }) {
   return <><b title="공모가 × 상장주식수">{r.offer.finalPrice == null ? '미정' : offerMarketCap(r) ? capText(r, !listed) : '시총 미확인'}</b><span>공모금액 {amountText(r) ?? '미확인'}</span></>;
 }
 
+/** 휴대폰 목록 맨 아래 한 줄: 기관 신청가격 분포 막대와 가장 많이 몰린 구간 */
+function BidPhone({ r }: { r: IpoRecord }) {
+  const x = bidsOf(r);
+  if (!x) return null;
+  const parts = BID_PARTS.map(([k, label, tone]) => ({ label, value: x.b[k], tone })), most = parts.reduce((a, p) => (p.value > a.value ? p : a));
+  return <div className={s.bidPhone} data-testid="bid-phone"><span>기관 신청가격</span><StackBar caption={false} parts={parts} /><span>{most.label} {share(most.value / x.n)}</span></div>;
+}
+
 /** 휴대폰 공모 진행 줄: 공모가와 시총. 정해지기 전에는 희망공모가와 예상 시총을 두 줄로 */
 function PhonePrice({ r }: { r: IpoRecord }) {
   const { finalPrice, priceBandLow: lo, priceBandHigh: hi } = r.offer, won = (x: number) => x.toLocaleString('ko-KR');
@@ -455,7 +463,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
             <li data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
                 <span className={s.rank}>{i < cur.length ? i + 1 : i - cur.length + 1}</span>
-                <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}{(vt === 'now' || vt === 'listed') && bandPosition(r) && <span className={s.bandPhone} data-testid="band-phone"><BandGauge r={r} /></span>}</div>
+                <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{hd && holder && <span className={s.holderPhone} data-testid="holder-phone">최대주주 {holderName(holder)}{holderPct != null && ` ${holderPct}%`}</span>}{vt === 'now' && bandPosition(r) && <span className={s.bandPhone} data-testid="band-phone"><BandGauge r={r} /></span>}{vt === 'listed' && r.dates.listing && <span className={s.listedPhone} data-testid="listed-phone">상장 {fmtYMD(r.dates.listing)}</span>}</div>
                 {hd ? <div className={`${s.col} ${s.trackCol} ${s.holder}`} data-testid="holder"><b>{holder ? holderName(holder) : <small className={s.trackWait}>미확인</small>}</b><span>{holderPct != null ? `${holderPct}%` : ' '}</span></div>
                   : <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
@@ -489,11 +497,12 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                 {ls && <div className={`${s.col} ${s.when}`} data-testid="when-listing"><b>{r.dates.listing ? fmtYMD(r.dates.listing) : '미정'}</b><span>{r.dates.listing ? `D-${daysBetween(today, r.dates.listing)}` : '\u00a0'}</span></div>}
                 {ff && <FloatCell r={r} f={floats[r.id]} today={today} />}
                 {(() => { const k = mobileKey(r, vt, today); return (
-                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}><b>{k.main}</b>{k.sub && <span>{k.sub}{tab === 'listed' && r.offer.finalPrice != null && <span data-testid="m-cap">, 시총 {capText(r)}</span>}</span>}{k.more && <span>{k.more}</span>}{(vt === 'result' || vt === 'waiting') && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{vt === 'now' && <PhonePrice r={r} />}{ff && vt !== 'now' && r.listingType === 'general' && <span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span>}</div>); })()}
+                  <div className={s.mKey} data-testid="m-key" data-tone={k.tone}>{k.label ? <p><small>{k.label}</small> <b>{k.main}</b></p> : <b>{k.main}</b>}{k.sub && <span>{k.sub}{tab === 'listed' && r.offer.finalPrice != null && !bandPosition(r) && <span data-testid="m-cap">, 시총 {capText(r)}</span>}</span>}{k.more && <span>{k.more}</span>}{(vt === 'result' || vt === 'waiting') && approvalOf(r, today) && <span>{approvalText(r, today)}</span>}{vt === 'now' && <PhonePrice r={r} />}{ff && vt !== 'now' && r.listingType === 'general' && <span>{tab === 'listed' && bandPosition(r) && <span data-testid="m-cap">시총 {capText(r)}, </span>}<span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span></span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">심사 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일</small>
                     : when && <small>{when.trim()}</small>}</span>
+                {vt === 'listed' && <BidPhone r={r} />}
               </Link>
             </li>
             </Fragment>

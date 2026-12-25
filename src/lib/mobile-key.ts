@@ -1,8 +1,8 @@
 import type { IpoRecord } from './types';
 import { daysBetween } from './dates';
-import { fmtComp, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
+import { bandPosition, fmtComp, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
 
-export interface MobileKey { main: string; sub: string; more?: string; tone?: 'green' | 'red' | 'gray' | 'up' | 'down' }
+export interface MobileKey { main: string; label?: string; sub: string; more?: string; tone?: 'green' | 'red' | 'gray' | 'up' | 'down' }
 
 const md = (d?: string) => (d ? fmtMD(d) : '—');
 /** '12.22~23' (같은 달이면 끝은 날만) */
@@ -10,6 +10,12 @@ const span = (a?: string, b?: string) => (!a ? '—' : !b || b === a ? md(a) : a
 
 /** '27.1.11~15' (연도까지) */
 export const spanYMD = (a?: string, b?: string) => (a ? `${a.slice(2, 4)}.${span(a, b)}` : '');
+
+/** '공모가 8,000원 (하단 미만)': 괄호는 희망공모가 안에서 정해진 자리 */
+function priceText(r: IpoRecord): string {
+  const pos = bandPosition(r);
+  return `공모가 ${r.offer.finalPrice!.toLocaleString('ko-KR')}원${pos ? ` (${pos === '밴드 내' ? pos : pos.replace('밴드 ', '')})` : ''}`;
+}
 
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
 export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
@@ -34,7 +40,7 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     return { main, sub: sub ?? '', ...(more ? { more } : {}) };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
-  const listed = `상장 ${fmtYMD(d.listing)}`;
-  if (r.offer.finalPrice == null) return { main: fmtSignedPct(ret), sub: listed };   // 공모 없이 상장한 곳
-  return { main: ret == null && d.listing === today ? '장 마감 후 반영' : fmtSignedPct(ret), sub: `공모가 ${r.offer.finalPrice.toLocaleString('ko-KR')}원`, more: listed, ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
+  const label = ret != null ? { label: '공모가 대비' } : {};   // 상장일은 화면에서 기업명 아래에
+  if (r.offer.finalPrice == null) return { main: fmtSignedPct(ret), ...label, sub: '' };   // 공모 없이 상장한 곳
+  return { main: ret == null && d.listing === today ? '장 마감 후 반영' : fmtSignedPct(ret), ...label, sub: priceText(r), ...(ret != null && ret !== 0 ? { tone: ret > 0 ? 'up' as const : 'down' as const } : {}) };
 }

@@ -216,7 +216,7 @@ describe('Dashboard', () => {
     fireEvent.click(screen.getByRole('tab', { name: /^상장 \d/ }));
     expect(within(row('상장분포')).getByTestId('bid-bar')).toBeTruthy();
     expect(within(row('상장없음')).queryByTestId('bid-bar')).toBeNull();
-    expect(screen.getByText('기관 신청가격')).toBeTruthy();                       // 머리글
+    expect(screen.getByTestId('list-head').textContent).toContain('기관 신청가격');                       // 머리글
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     expect(screen.queryByText('기관 신청가격')).toBeNull();
   });
@@ -1273,7 +1273,7 @@ describe('휴대폰 공모 진행: 공모가와 시총', () => {
     const x = lines({ offer: { underwriters: [], finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
     expect(x.filter(t => /시총|공모가/.test(t!))).toEqual(['공모가 10,000원, 시총 약 1,200억']);
   });
-  it('leaves out the institutional competition and the band position (user request)', () => {
+  it('leaves out the institutional competition (user request)', () => {
     const go = (finalPrice: number) => lines({ offer: { underwriters: [], finalPrice, priceBandLow: 9700, priceBandHigh: 12200 }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
     expect(go(8000)).toEqual(['상장 26.12.18', '일반경쟁률 123.9:1', '공모가 8,000원, 시총 약 960억']);
   });
@@ -1283,22 +1283,32 @@ describe('휴대폰 공모 진행: 공모가와 시총', () => {
   });
 });
 
-describe('휴대폰 기업명 아래 밴드 위치', () => {
-  const show = (offer: object, dates: object, tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'bg', name: '밴드사', reviewOutcome: 'approved', dates: { registrationFiled: '2026-10-01', ...dates }, offer: { underwriters: [], ...offer }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(screen.getByTestId('company-row')).queryByTestId('band-gauge'); };
-  const band = { priceBandLow: 9000, priceBandHigh: 11000 }, sub = { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' };
-  it('is the last line of the name cell on 공모 진행 and 상장, drawn like the 상장기업 list', () => {
-    for (const [d, tab] of [[sub, /^공모 진행/], [{ listing: '2026-12-10' }, /^상장\s*\d/]] as const) {
-      const g = show({ ...band, finalPrice: 9000 }, d, tab)!; expect(g.textContent).toBe('하단'); expect(g.dataset.pos).toBe('bottom'); expect(g.querySelectorAll('i')).toHaveLength(5);
-      const cell = screen.getByTestId('band-phone'); expect(cell.parentElement!.lastElementChild).toBe(cell); expect(cell.parentElement!.textContent).toContain('밴드사');
+describe('휴대폰 목록의 기관 신청가격 막대', () => {
+  const bids = { above: 3, top: 31, within: 0, bottom: 53, below: 344 }, band = { priceBandLow: 9000, priceBandHigh: 11000 };
+  const show = (offer: object, dates: object, tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'bg', name: '막대사', reviewOutcome: 'approved', profile: { listingShares: 12_000_000 }, dates: { registrationFiled: '2026-10-01', ...dates }, offer: { underwriters: [], ...offer }, results: { bids }, prices: { latest: 16000 }, ...x } as never)]} meta={okMeta} today="2026-12-14" floats={{ bg: { pct: 0.268, n: 100 } as never }} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(screen.getByTestId('company-row')); };
+  const sub = { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' };
+  it('is the last thing in the row on 상장, named, with the fullest price range', () => {
+    for (const [d, tab] of [[{ listing: '2026-12-10' }, /^상장\s*\d/]] as const) {
+      const q = show({ ...band, finalPrice: 8000 }, d, tab), b = q.getByTestId('bid-phone');
+      expect(b.textContent).toBe('기관 신청가격하단 미만 80%'); expect(b.parentElement!.lastElementChild).toBe(b);
+      expect([...b.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '하단', '하단 미만']);
+      expect(q.queryByTestId('band-gauge')).toBeNull();   // 블록은 막대와 겹쳐 보여 뺌 (사용자 요청)
     }
   });
-  it('is left out before the price is set, without a band, and on the review tabs', () => {
-    expect(show(band, sub, /^공모 진행/)).toBeNull(); expect(show({ finalPrice: 9000 }, sub, /^공모 진행/)).toBeNull();
-    expect(show({ ...band, finalPrice: 9000 }, { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01', registrationFiled: undefined }, /^심사 결과/)).toBeNull();
+  it('상장: the date is under the name, and the numbers are named', () => {
+    const q = show({ ...band, finalPrice: 8000 }, { listing: '2026-12-10' }, /^상장\s*\d/);
+    expect(q.getByTestId('listed-phone').textContent).toBe('상장 26.12.10');
+    expect([...q.getByTestId('m-key').children].map(e => e.textContent)).toEqual(['공모가 대비 +100.0%', '공모가 8,000원 (하단 미만)', '시총 960억, 첫날 유통 26.8%']);
   });
-  it('only shows on phones; wider screens already write the position in the price column', () => {
+  it('is left out without bids, for SPACs, and on the review tabs', () => {
+    expect(show({ ...band, finalPrice: 8000 }, { listing: '2026-12-10' }, /^상장\s*\d/, { results: {} }).queryByTestId('bid-phone')).toBeNull();
+    const now = show({ ...band, finalPrice: 9000 }, sub, /^공모 진행/); expect(now.queryByTestId('bid-phone')).toBeNull(); expect(now.getByTestId('band-phone').textContent).toBe('하단');
+    expect(show({ finalPrice: 2000 }, { listing: '2026-12-10' }, /^상장\s*\d/, { listingType: 'spac' }).queryByTestId('bid-phone')).toBeNull();
+    expect(show({ ...band, finalPrice: 9000 }, { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01', registrationFiled: undefined }, /^심사 결과/).queryByTestId('bid-phone')).toBeNull();
+  });
+  it('only shows on phones; wider screens have their own column', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/\.nm \.bandPhone \{ display: none; \}/); expect(css).toMatch(/@media \(max-width: 640px\) \{ \.nm \.bandPhone \{ display: block/);
+    expect(css).toMatch(/\.bidPhone, \.nm \.listedPhone \{ display: none; \}/); expect(css).toMatch(/\.list \.bidPhone \{ display: grid; grid-column: 1 \/ -1/);  expect(css).toMatch(/\.list \.row \{ grid-auto-flow: row; \}/);   // 세로로 채우면 막대가 왼쪽 칸에 끼어든다
   });
 });
 
