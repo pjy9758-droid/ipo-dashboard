@@ -3,6 +3,7 @@ import './globals.css';
 import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/SiteFooter';
 import { FreshPage } from '@/components/FreshPage';
+import { CursorHint } from '@/components/CursorHint';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
 
@@ -37,7 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko">
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
-        {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage />
+        {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>
     </html>

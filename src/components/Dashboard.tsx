@@ -122,7 +122,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
             const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
-            return <span key={i}>{click ? <button type="button" className={s.headLink} onClick={click}>{inner}</button> : inner}{p.after}{p.after?.endsWith(',') && <br className={s.brPhone} data-phone-break="" />}</span>;
+            return <span key={i}>{click ? <button type="button" className={s.headLink} data-cursor="목록 보기" onClick={click}>{inner}</button> : inner}{p.after}{p.after?.endsWith(',') && <br className={s.brPhone} data-phone-break="" />}</span>;
           })}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
             <div className={s.heroNow} data-testid="hero-now">
@@ -193,7 +193,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
     <section className={s.flow} data-testid="pipeline">
       {TABS.filter(t => t.only !== 'phone').map(t => { const xs = tabRows(t, rows, today); return (
         <div key={t.key} className={(t.key === 'demand_forecast' || t.key === 'subscription') && xs.length ? s.hot : undefined}>
-          <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick(t.key)} title={`${t.label} 목록 보기`}>
+          <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick(t.key)} data-cursor="목록 보기">
             <span>{t.label}</span><b>{xs.length}<small>곳</small></b><i>{sub(t.key, xs) || ' '}</i>
           </button>
         </div>
