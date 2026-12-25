@@ -25,6 +25,8 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
     expect(k({ priceBandLow: 2000, priceBandHigh: 2000 })).toEqual({ label: '희망공모가', main: '2,000원', sub: '' });
     expect(k({ priceBandLow: 5000, priceBandHigh: 6000, finalPrice: 6000 })).toEqual({ label: '공모가', main: '6,000원', sub: '밴드 상단' });
     expect(k({})).toEqual({ main: '공모가 미정', sub: '' });
+    // 스팩은 신고서에 공모가 하나만 적힌다
+    expect(mobileKey(rec({ id: 's', listingType: 'spac', dates: d, offer: { underwriters: [], priceBandLow: 2000 } }), 'now', T)).toEqual({ label: '공모가', main: '2,000원', sub: '' });
     expect(mobileKey(rec({ id: 'b', dates: { registrationFiled: '2026-10-19' } }), 'now', T)).toEqual({ main: '일정 미정', sub: '' });
   });
   it('공모 진행: the steps, with the next one marked, until the subscription ends', () => {

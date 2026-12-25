@@ -41,10 +41,10 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
     // 스팩합병은 지난 날인지와 상관없이 늘 합병일이 위, 상장일이 아래
     if (r.listingType === 'spac_merger') return r.merger?.merged || d.listing ? { main: `합병 ${spanYMD(r.merger?.merged) || '미정'}`, sub: `상장 ${spanYMD(d.listing) || '미정'}` } : { main: '일정 미정', sub: '' };
     const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer, won = (x: number) => x.toLocaleString('ko-KR');
-    const band = lo && hi ? `${lo === hi ? won(lo) : `${won(lo)}~${won(hi)}`}원` : undefined;
+    const band = lo && hi ? `${lo === hi ? won(lo) : `${won(lo)}~${won(hi)}`}원` : undefined, only = r.listingType === 'spac' && lo && !hi ? `${won(lo)}원` : undefined;
     // 청약이 끝날 때까지는 가격이 위 (날짜는 화면에서 아래 일정 막대에)
-    if (offerSteps(r, today)) return p != null ? { label: '공모가', main: `${won(p)}원`, sub: bandPosition(r) ?? '' } : band ? { label: '희망공모가', main: band, sub: '' } : { main: '공모가 미정', sub: '' };
-    const price = p != null ? priceText(r) : band ? `희망공모가 ${band}` : '';
+    if (offerSteps(r, today)) return p != null ? { label: '공모가', main: `${won(p)}원`, sub: bandPosition(r) ?? '' } : only ? { label: '공모가', main: only, sub: '' } : band ? { label: '희망공모가', main: band, sub: '' } : { main: '공모가 미정', sub: '' };
+    const price = p != null ? priceText(r) : only ? `공모가 ${only}` : band ? `희망공모가 ${band}` : '';
     // 청약이 끝난 곳: 상장일과 공모가 (일반경쟁률은 화면에서 기업명 아래, 기관경쟁률은 사용자 요청으로 뺌)
     if (d.listing || d.subscriptionEnd) return { main: `상장 ${spanYMD(d.listing) || '미정'}`, sub: price || '공모가 미정' };
     return { main: '일정 미정', sub: price };

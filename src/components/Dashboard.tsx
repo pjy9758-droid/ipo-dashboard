@@ -516,7 +516,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `심사 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
                   : vt === 'now'
                   ? <div className={`${s.col} ${fl || df ? '' : s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
-                      ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : <><b>{DASH}</b><span> </span></>}</div>
+                      ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : r.listingType === 'spac' && r.offer.priceBandLow != null ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span> </span></> : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} today={today} />}
                 {(fl || df) && <><WhenCell r={r} kind="forecast" /><WhenCell r={r} kind="sub" /></>}
                 {sb && <WhenCell r={r} kind="sub" refund />}
