@@ -1,0 +1,31 @@
+name: retry-collect
+# 정기 수집이 접속 거절(예: KIND 403)로 멈추면 10분 뒤 다른 컴퓨터에서 한 번만 다시 돌린다.
+# 알림을 이미 보낸 실패와 두 번째 실패는 건드리지 않는다. 손으로 부르면 적은 실행을 기다리지 않고 바로 다시 돌린다
+on:
+  workflow_run: { workflows: [update], types: [completed] }
+  workflow_dispatch:
+    inputs: { run: { description: '다시 돌릴 실행 번호', required: true } }
+permissions: { contents: read, actions: write }
+jobs:
+  retry:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.event != 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env: { GH_TOKEN: '${{ github.token }}', RUN_ID: '${{ inputs.run || github.event.workflow_run.id }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rerun once
+        env:
+          PICK: '([.jobs[]|select(.name=="collect")][0].conclusion=="failure") and ([.jobs[]|select(.name=="alert")][0].conclusion=="skipped")'
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            ok=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/1/jobs" -q "$PICK")
+            if [ "$ok" != true ]; then echo "접속 거절이 아님: 지나감"; exit 0; fi
+            sleep 600
+          fi
+          gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
+          echo "다시 돌림: $RUN_ID"
+      - name: Tell the admin when the retry could not start
+        if: failure()
+        run: node .github/alert.mjs
+        env: { ADMIN_PASSWORD: '${{ secrets.ADMIN_PASSWORD }}' }

@@ -41,7 +41,7 @@ jobs:
     needs: gate
     if: github.event_name != 'push' && needs.gate.outputs.go == '1'
     runs-on: ubuntu-latest
-    outputs: { soft: '${{ steps.softfail.outputs.list }}' }   # 실패했지만 넘어간 단계
+    outputs: { soft: '${{ steps.softfail.outputs.list }}', refused: '${{ steps.collect.outputs.refused }}' }   # 실패했지만 넘어간 단계, 접속을 거절당했는지
     timeout-minutes: 350   # 문서를 다시 읽는 수집은 2시간 넘게 걸린다 (GitHub 한도 360분)
     steps:
       - uses: actions/checkout@v4
@@ -50,8 +50,15 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Collect last 2 years
+        id: collect
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
-        run: npm run collect   # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다
+        # 실패하면 data/는 그대로, 여기서 멈춰 배포하지 않는다. 접속을 거절당한 것이면 retry-collect.yml이 10분 뒤 한 번 더 돌린다
+        run: |
+          set -o pipefail
+          npm run collect 2>&1 | tee "$RUNNER_TEMP/collect.log" || {
+            if grep -q 'collect failed: fetch failed' "$RUNNER_TEMP/collect.log"; then echo "refused=1" >> "$GITHUB_OUTPUT"; fi
+            exit 1
+          }
       - name: KRX index closes (지수 대비 성과)
         id: index
         timeout-minutes: 20
@@ -255,7 +262,8 @@ jobs:
   # 실패하면 사이트의 '관리' 글자를 진하게 하고 제보함에 까닭을 남긴다
   alert:
     needs: [collect, deploy]
-    if: always() && (needs.collect.result == 'failure' || needs.deploy.result == 'failure' || needs.collect.outputs.soft != '' || (github.event_name == 'schedule' && needs.collect.result == 'cancelled'))
+    # 접속을 거절당한 첫 실패는 알리지 않는다: 10분 뒤 다시 돌고, 그때도 실패하면 알린다
+    if: always() && !(needs.collect.result == 'failure' && needs.collect.outputs.refused == '1' && github.run_attempt == 1) && (needs.collect.result == 'failure' || needs.deploy.result == 'failure' || needs.collect.outputs.soft != '' || (github.event_name == 'schedule' && needs.collect.result == 'cancelled'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

@@ -22,7 +22,7 @@ export function alertText({ jobs, soft, url }) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { GH_TOKEN, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID: run, SOFT = '', TEST = '', ADMIN_PASSWORD: pw } = process.env;
+  const { GH_TOKEN, GITHUB_REPOSITORY: repo, GITHUB_RUN_ID, RUN_ID, SOFT = '', TEST = '', ADMIN_PASSWORD: pw } = process.env, run = RUN_ID || GITHUB_RUN_ID;
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/runs/${run}/jobs`, { headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github+json' } });
   if (!res.ok) throw new Error(`jobs HTTP ${res.status}`);
   const a = TEST ? { key: `test-${run}`, text: '알림이 잘 오는지 보내 본 시험입니다. 사이트에는 문제가 없습니다.' } : alertText({ jobs: (await res.json()).jobs, soft: SOFT, url: `https://github.com/${repo}/actions/runs/${run}` });
