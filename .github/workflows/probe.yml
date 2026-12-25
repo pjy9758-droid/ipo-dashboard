@@ -12,8 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: repo, sparse-checkout: .github }
-      - name: Nothing to probe right now
-        run: mkdir -p out && echo "nothing to probe" > out/README.txt
+      - name: Filings since October
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: mkdir -p out && python3 -I repo/.github/probe-filings.py > out/filings.txt 2> out/err.txt || true
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
