@@ -19,6 +19,8 @@ import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 import { HistoryBox } from './HistoryBox';
+import { IssuesBox } from './IssuesBox';
+import type { ListingIssues } from '@/lib/listing-issues';
 import { FloatBox } from './FloatBox';
 import { currentMarketCap, offerMarketCap } from '@/lib/market-cap';
 import { companySummary } from '@/lib/company-summary';
@@ -79,7 +81,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float }: { float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
@@ -239,6 +241,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             </dl>
           </section></>}
         </div>
+        {issues && issues.list.length > 0 && <IssuesBox {...issues} />}
         {history.length > 0 && <HistoryBox events={history} />}
 
         <section className={s.links}>

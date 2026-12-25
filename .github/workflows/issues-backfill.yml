@@ -1,0 +1,30 @@
+name: issues-backfill
+# 상장 과정의 이슈와 조치를 한 번에 읽는다 (해당 글이 있는 회사만 Claude에 묻고 비용 상한 1달러). 평소에는 update.yml이 이어서 갱신한다
+on:
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run issues
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', ISSUES_LIMIT: '400', ISSUES_USD: '1' }
+      - name: Check no key in data
+        run: if grep -qF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data/listing-issues.json; then echo "key found in data"; exit 1; fi
+      - name: Commit data and deploy
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/listing-issues.json; git diff --cached --quiet && exit 0
+          git commit -qm "data: issues on the way to listing, from prospectuses"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run deploy.yml --ref main

@@ -135,6 +135,12 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
         run: npm run ai
+      - name: Issues on the way to listing, from prospectuses (상장 이슈와 조치)
+        id: issues
+        timeout-minutes: 15
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run issues
       - name: Estimated vs actual results (추정 vs 실제 실적)
         id: estimates
         timeout-minutes: 30

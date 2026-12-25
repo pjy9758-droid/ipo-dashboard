@@ -23,6 +23,7 @@
     "grades": "tsx collector/tech-grades.ts",
     "dhistory": "tsx collector/disclosure-history.ts",
     "admin": "tsx collector/admin-pack.ts",
+    "issues": "tsx collector/listing-issues.ts",
     "ai": "tsx collector/ai-briefs.ts",
     "crosscheck": "tsx collector/crosscheck.ts",
     "corp": "tsx collector/corp-list.ts",

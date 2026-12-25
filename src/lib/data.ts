@@ -3,6 +3,7 @@ import { applyMergers, type KindMerger, type Merger } from './spac-merger';
 import { todayKst } from './dates';
 import { settleSimilar } from './similar-deals';
 import type { TrackBases } from './track-basis';
+import type { ListingIssues } from './listing-issues';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
@@ -115,6 +116,11 @@ export function loadFloat(): Record<string, FloatEntry> {
 
 export function loadHistory(): Record<string, [string, string][]> {
   return existsSync(join(process.cwd(), 'data', 'history.json')) ? (read('history.json') as { byId: Record<string, [string, string][]> }).byId : {};
+}
+
+/** 회사 id → 상장 과정의 이슈와 조치 (data/listing-issues.json) */
+export function loadListingIssues(): ListingIssues {
+  return existsSync(join(process.cwd(), 'data', 'listing-issues.json')) ? (read('listing-issues.json') as { byId: ListingIssues }).byId : {};
 }
 
 /** 회사 id → 기술특례 전문평가 등급 (data/tech-grades.json). 읽지 못한 회사는 뺀다 */

@@ -185,3 +185,14 @@
   .keyfacts dd { white-space: normal; }
   .keyfacts dd small { display: inline-block; }
 }
+/* 상장 과정의 이슈와 조치: 왼쪽 이슈, 오른쪽 조치 */
+.issues { margin-top: 48px; }
+.issues h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin-bottom: 10px; }
+.issues dl { margin: 0; border-bottom: 1px solid var(--g100); }
+.issues dl > div { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 4px 32px; padding: 13px 0; border-top: 1px solid var(--g100); font-size: 15px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.issues dt { font-weight: 700; color: var(--g900); }
+.issues dd { margin: 0; color: var(--g800); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.issues em { flex: none; font-style: normal; font-size: 13px; font-weight: 600; color: var(--g500); }
+.issues em[data-done] { color: var(--g900); }
+.issues .note a { color: var(--g700); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 760px) { .issues { margin-top: 32px; } .issues dl > div { grid-template-columns: 1fr; } }
