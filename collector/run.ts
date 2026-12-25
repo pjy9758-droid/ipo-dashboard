@@ -31,7 +31,7 @@ export interface CollectDeps {
     /** DART 종목코드 → 회사번호. 실패하면 이름으로만 맞춘다 */
     dartCorpCodes?(): Promise<Record<string, string>>;
     dart(from: string, to: string, prev: Pick<RawData, 'dart' | 'results'>,
-      kindOfferings: { name: string; registrationFiled: string; corpCode?: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
+      kindOfferings: { name: string; registrationFiled: string; corpCode?: string }[], reviews?: { name: string; filed: string }[]): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }>;
     /** 주관사 물량. 없거나 실패하면 data/holdings.json 은 그대로 둔다 */
     holdings?(records: IpoRecord[], raw: RawData, today: string): Promise<Holding[]>;
     /** IPO 뉴스. 실패하면 data/news.json 은 그대로 둔다 */
@@ -132,7 +132,9 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       .filter(p => !offered.has(normalizeName(p.name)))
       .map(p => ({ name: p.name, registrationFiled: addDays(p.listing, -45) }));
     const cands = [...kindOffers, ...listedOnly].map(withCorp);
-    const dart = await deps.fetch.dart(deps.from, today, prev, [...new Map(cands.map(x => [x.name + x.registrationFiled, x])).values()]);
+    // KIND 공모기업 목록에 안 올라오는 새 신고서는 심사 승인 명단으로 찾는다
+    const reviewed = preReviews.filter(p => p.outcome === 'approved' && !/합병/.test(p.typeHint ?? '') && p.preReviewFiled >= addDays(today, -540)).map(p => ({ name: p.name, filed: p.preReviewFiled }));
+    const dart = await deps.fetch.dart(deps.from, today, prev, [...new Map(cands.map(x => [x.name + x.registrationFiled, x])).values()], reviewed);
     const outsideWindow = new Set(prev.dart.filter(o => o.registrationFiled < deps.from).map(o => o.corpCode));
     const raw: RawData = {
       preReviews: replaceWindow(prev.preReviews, preReviews, deps.from, x => x.preReviewFiled),
@@ -223,7 +225,7 @@ export function fileDeps(from: string): CollectDeps {
       kindPrices: fetchKindPrices,
       kindDetail: fetchKindPreReviewDetail,
       dartCorpCodes: () => fetchDartCorpCodes(key),
-      dart: (f, t, prev, kind) => fetchDartData(f, t, key, prev, kind),
+      dart: (f, t, prev, kind, reviews) => fetchDartData(f, t, key, prev, kind, reviews),
       holdings: (records, raw, today) => collectHoldings(records, raw, today, n => fetchDocument(n, key), raw.holdingsDocs ??= {}),
       news: () => fetchNews(),
       policyNews: () => fetchPolicyNews(),

@@ -136,6 +136,12 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
   // id를 정한 뒤에 붙인다 (보충한 고유번호로 id가 바뀌지 않게)
   for (const r of records) if (!r.corpCode && corpFill[r.id]) r.corpCode = corpFill[r.id].corpCode;
   const { kept, moves } = joinRenamed(records);
+  // KIND 공모기업 목록에 없는 신고서: 제출일과 수요예측일도 신고서에서 (이름 바뀐 회사를 합친 뒤에 본다)
+  for (const d of input.dart) {
+    if (d.withdrawn) continue;
+    const r = kept.find(x => x.corpCode === d.corpCode && x.links.dart?.endsWith(d.rceptNo));
+    if (r?.dates.preReviewFiled && !r.dates.registrationFiled) Object.assign(r.dates, { registrationFiled: d.registrationFiled, ...(d.demandForecastStart ? { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd } : {}) });
+  }
   return { records: kept, unmatched, moves };
 }
 

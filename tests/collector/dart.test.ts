@@ -351,3 +351,23 @@ describe('상장 뒤 유상증자 신고서를 공모 신고서로 잘못 읽지
     expect(keepRead({ ...base, priceBandLow: 1136000, priceBandHigh: 136000 }, { ...base, priceBandLow: 113000, priceBandHigh: 136000 }).priceBandLow).toBe(113000);
   });
 });
+
+describe('KIND 공모기업 목록에 없는 새 신고서 (심사 명단으로 찾음)', () => {
+  const row = (rceptNo: string, name: string, reportName: string, corpCls = 'E', corpCode = '01403198') => ({ corpCode, name, rceptNo, reportName, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}`, corpCls });
+  const rows = [row('20261016000426', '제이앤티지', '증권신고서(지분증권)'), row('20261111000314', '제이앤티지', '철회신고서'), row('20261215000498', '제이앤티지', '[첨부추가]증권신고서(지분증권)')];
+  const review = [{ name: '㈜제이앤티지', filed: '2026-06-11' }];
+  it('takes the filing made after the pre-review request, skipping one that was withdrawn', () => {
+    expect(groupDartFilings(rows, [])).toEqual([]);
+    expect(groupDartFilings(rows, [], review).map(g => g.initial!.rceptNo)).toEqual(['20261215000498']);
+    expect(groupDartFilings(rows.slice(0, 2), [], review)).toEqual([]);
+  });
+  it('leaves out filings before the request, listed companies of the same name, and never lists one offering twice', () => {
+    expect(groupDartFilings(rows, [], [{ name: '제이앤티지', filed: '2026-12-20' }])).toEqual([]);
+    expect(groupDartFilings(rows.map(r => ({ ...r, corpCls: 'K' })), [], review)).toEqual([]);
+    expect(groupDartFilings(rows, [{ name: '제이앤티지', registrationFiled: '2026-12-15' }], review)).toHaveLength(1);
+  });
+  it('keeps one already collected after the company is listed (its class changes), but not a later rights issue', () => {
+    const k = [...rows, row('20270120000001', '제이앤티지', '증권발행실적보고서'), row('20270801000001', '제이앤티지', '증권신고서(지분증권)')].map(r => ({ ...r, corpCls: 'K' }));
+    expect(groupDartFilings(k, [], review, new Set(['20261215000498'])).map(g => g.initial!.rceptNo)).toEqual(['20261215000498']);
+  });
+});

@@ -260,3 +260,13 @@ describe('다른 공모(상장 뒤 유상증자)의 DART 값은 쓰지 않는다
     expect(j.dates).toMatchObject({ subscriptionStart: '2025-02-13', listing: '2025-02-24', registrationFiled: '2024-12-13' });
   });
 });
+
+describe('KIND 공모기업 목록에 없는 신고서', () => {
+  const input = (x: object = {}) => ({ preReviews: [{ name: '제이앤티지', market: 'KOSDAQ', preReviewFiled: '2026-06-11', reviewResult: '2026-10-12', outcome: 'approved', underwriters: ['대신증권(주)'] }], offerings: [], prices: [], results: [],
+    dart: [{ corpCode: '01403198', name: '제이앤티지', rceptNo: '20261215000498', registrationFiled: '2026-12-15', underwriters: ['대신증권(주)'], shares: 1_000_000, priceBandLow: 21000, priceBandHigh: 26000, demandForecastStart: '2027-01-04', demandForecastEnd: '2027-01-08', subscriptionStart: '2027-01-13', subscriptionEnd: '2027-01-14', ...x }] }) as never;
+  it('the filing date and demand forecast come from the filing itself', () => {
+    const d = mergeSources(input()).records[0].dates;
+    expect(d).toMatchObject({ registrationFiled: '2026-12-15', demandForecastStart: '2027-01-04', demandForecastEnd: '2027-01-08', subscriptionStart: '2027-01-13' });
+  });
+  it('a withdrawn filing leaves the company waiting, without a filing date', () => { expect(mergeSources(input({ withdrawn: true })).records[0].dates.registrationFiled).toBeUndefined(); });
+});

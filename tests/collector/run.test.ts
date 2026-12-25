@@ -224,3 +224,14 @@ describe('상장 당일 장중 가격이 이전 수집에 남아 있을 때', ()
     expect(raw.prices.find(p => p.name === '오늘사')?.firstDayClose).toBeUndefined();
   });
 });
+
+describe('심사 명단으로 신고서 찾기', () => {
+  it('hands DART the approved companies of the last year and a half, leaving out mergers and withdrawals', async () => {
+    const { d } = deps(); let got: unknown;
+    const pr = (name: string, x: object = {}) => ({ name, market: 'KOSDAQ', preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', outcome: 'approved', underwriters: [], ...x });
+    d.now = () => new Date('2026-12-25T03:00:00Z');
+    d.fetch.kindPreReviews = async (f: string, t: string) => [pr('승인사'), pr('철회사', { outcome: 'withdrawn' }), pr('심사사', { outcome: undefined }), pr('합병사', { typeHint: '스팩 소멸합병' }), pr('옛회사', { preReviewFiled: '2025-01-01' })].filter(x => x.preReviewFiled >= f && x.preReviewFiled <= t) as never;
+    d.fetch.dart = async (...a: unknown[]) => { got = a[4]; return { offerings: [], results: [] }; };
+    await runCollect(d); expect(got).toEqual([{ name: '승인사', filed: '2026-08-01' }]);
+  });
+});

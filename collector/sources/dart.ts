@@ -244,14 +244,20 @@ export interface DartCompanyFilings {
 const CYCLE_DAYS = 365;   // 최초 신고서 후 이 기간 안의 정정·확정·실적보고서만 같은 공모로 본다
 const KIND_MATCH_DAYS = 45; // KIND 공모기업의 신고서 제출일과 이만큼 가까우면 같은 공모
 
+/** 예비심사를 승인받은 회사와 청구일 */
+export interface Reviewed { name: string; filed: string }
+
 /**
  * 공시 목록을 공모 한 건씩 묶는다.
  * DART의 corp_cls는 "지금" 기준이라 이미 상장한 회사의 IPO도 상장사로 나온다.
  * 그래서 KIND 공모기업 목록이 주어지면 이름과 신고서 제출일이 맞는 공모만 남긴다.
  * 목록이 없으면 비상장(E)·코넥스(N) 발행사만 남긴다.
+ * KIND 목록에는 신고서를 낸 회사가 빠지기도 한다 (2026년 11~12월 7곳). 그래서 심사 승인 명단(reviews)에 있는 비상장사는
+ * 청구일 뒤에 낸, 철회하지 않은 첫 신고서를 함께 남긴다. known은 이미 받아 둔 신고서 번호 (상장 뒤 회사 구분이 바뀌어도 지킨다).
  */
 export function groupDartFilings(rows: DartListRow[],
-  kindOfferings?: { name: string; registrationFiled: string; corpCode?: string }[]): DartCompanyFilings[] {
+  kindOfferings?: { name: string; registrationFiled: string; corpCode?: string }[],
+  reviews: Reviewed[] = [], known: Set<string> = new Set()): DartCompanyFilings[] {
   const cycles: DartCompanyFilings[] = [];
   const current = new Map<string, DartCompanyFilings>();
   for (const r of [...rows].sort((a, b) => a.rceptNo.localeCompare(b.rceptNo))) {
@@ -282,6 +288,12 @@ export function groupDartFilings(rows: DartListRow[],
     const byName = kindOfferings.find(k => normalizeName(k.name) === normalizeName(g.name) && near(g, k.registrationFiled));
     const k = byCode ?? byName;
     if (k) out.push(byCode && normalizeName(byCode.name) !== normalizeName(g.name) ? { ...g, name: byCode.name } : g);
+  }
+  for (const v of reviews) {
+    const mine = (g: DartCompanyFilings) => normalizeName(g.name) === normalizeName(v.name) && g.initial!.filed >= v.filed;
+    if (out.some(mine)) continue;
+    const g = cycles.find(x => mine(x) && !x.withdrawn && (x.corpCls === 'E' || x.corpCls === 'N' || known.has(x.initial!.rceptNo)));
+    if (g) out.push(g);
   }
   return out;
 }
@@ -408,9 +420,9 @@ export async function fetchDocument(rceptNo: string, key: string): Promise<strin
 
 export async function fetchDartData(from: string, to: string, key: string,
   prev: { dart: DartOffering[]; results: DartDemandResult[] } = { dart: [], results: [] },
-  kindOfferings?: { name: string; registrationFiled: string }[],
+  kindOfferings?: { name: string; registrationFiled: string }[], reviews: Reviewed[] = [],
 ): Promise<{ offerings: DartOffering[]; results: DartDemandResult[] }> {
-  const groups = groupDartFilings(await fetchDartList(from, to, key), kindOfferings);
+  const groups = groupDartFilings(await fetchDartList(from, to, key), kindOfferings, reviews, new Set(prev.dart.map(o => o.rceptNo)));
   const offerings: DartOffering[] = [];
   const results: DartDemandResult[] = [];
   let fixBudget = VAL_FIX_BUDGET, resBudget = RES_FIX_BUDGET;
