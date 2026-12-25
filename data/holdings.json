@@ -2199,6 +2199,26 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000334"
  },
  {
+  "recordId": "01076240-20260521",
+  "company": "비앤비코리아",
+  "broker": "미래",
+  "kind": "obligation",
+  "shares": 16666,
+  "amountKrw": 999960000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000712"
+ },
+ {
+  "recordId": "01076240-20260521",
+  "company": "비앤비코리아",
+  "broker": "미래",
+  "kind": "conditional",
+  "shares": 20530,
+  "amountKrw": 1231800000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000712"
+ },
+ {
   "recordId": "01797635-20260522",
   "company": "에이엘로봇",
   "listing": "2026-11-18",
@@ -2365,6 +2385,17 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261109000163"
  },
  {
+  "recordId": "01403198-20260611",
+  "company": "제이앤티지",
+  "broker": "대신",
+  "kind": "conditional",
+  "shares": 38600,
+  "amountKrw": 810600000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000498"
+ },
+ {
   "recordId": "01543043-20260617",
   "company": "티앤이코리아",
   "listing": "2026-10-29",
@@ -2448,6 +2479,26 @@
   "sellableFrom": "2027-05-04",
   "until": "2028-05-04",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261021000363"
+ },
+ {
+  "recordId": "01625480-20260623",
+  "company": "바이다",
+  "broker": "NH",
+  "kind": "obligation",
+  "shares": 66000,
+  "amountKrw": 462000000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000270"
+ },
+ {
+  "recordId": "01625480-20260623",
+  "company": "바이다",
+  "broker": "NH",
+  "kind": "conditional",
+  "shares": 22000,
+  "amountKrw": 154000000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000270"
  },
  {
   "recordId": "00566418-20260703",
@@ -2653,6 +2704,46 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210000521"
  },
  {
+  "recordId": "01182790-20260731",
+  "company": "범한메카텍",
+  "broker": "NH",
+  "kind": "obligation",
+  "shares": 21930,
+  "amountKrw": 500004000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000178"
+ },
+ {
+  "recordId": "01182790-20260731",
+  "company": "범한메카텍",
+  "broker": "유진",
+  "kind": "obligation",
+  "shares": 21929,
+  "amountKrw": 499981200,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000178"
+ },
+ {
+  "recordId": "01182790-20260731",
+  "company": "범한메카텍",
+  "broker": "NH",
+  "kind": "conditional",
+  "shares": 43500,
+  "amountKrw": 991800000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000178"
+ },
+ {
+  "recordId": "01182790-20260731",
+  "company": "범한메카텍",
+  "broker": "유진",
+  "kind": "conditional",
+  "shares": 43500,
+  "amountKrw": 991800000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000178"
+ },
+ {
   "recordId": "00960234-20260731",
   "company": "영광와이케이엠씨",
   "listing": "2026-11-16",
@@ -2700,5 +2791,43 @@
   "sellableFrom": "2027-02-10",
   "until": "2028-05-10",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030000113"
+ },
+ {
+  "recordId": "01044092-20260825",
+  "company": "이나인페이",
+  "broker": "한투",
+  "kind": "obligation",
+  "shares": 133333,
+  "amountKrw": 999997500,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000229"
+ },
+ {
+  "recordId": "01044092-20260825",
+  "company": "이나인페이",
+  "broker": "한투",
+  "kind": "conditional",
+  "shares": 64000,
+  "amountKrw": 480000000,
+  "unconfirmed": true,
+  "note": "취득 여부 미확인 (증권발행실적보고서 전)",
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000229"
+ },
+ {
+  "recordId": "01912128-20260914",
+  "company": "(주)태석광학",
+  "broker": "신한",
+  "kind": "obligation",
+  "shares": 40000,
+  "amountKrw": 700000000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000287"
+ },
+ {
+  "recordId": "01912128-20260914",
+  "company": "(주)태석광학",
+  "broker": "대신",
+  "kind": "obligation",
+  "shares": 17142,
+  "amountKrw": 299985000,
+  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000287"
  }
 ]

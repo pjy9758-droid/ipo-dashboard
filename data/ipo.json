@@ -9342,7 +9342,10 @@
    "payment": "2017-05-04",
    "refund": "2017-05-02",
    "allotmentNotice": "2017-05-02",
-   "listing": "2017-05-11"
+   "listing": "2017-05-11",
+   "registrationFiled": "2017-03-23",
+   "demandForecastStart": "2017-04-06",
+   "demandForecastEnd": "2017-04-21"
   },
   "offer": {
    "underwriters": [
@@ -51293,7 +51296,8 @@
    "subscriptionEnd": "2021-06-03",
    "payment": "2021-06-07",
    "allotmentNotice": "2021-06-07",
-   "listing": "2021-06-11"
+   "listing": "2021-06-11",
+   "registrationFiled": "2021-04-28"
   },
   "offer": {
    "underwriters": [
@@ -58314,7 +58318,8 @@
    "payment": "2021-11-12",
    "refund": "2021-11-12",
    "allotmentNotice": "2021-11-12",
-   "listing": "2021-11-18"
+   "listing": "2021-11-18",
+   "registrationFiled": "2021-10-08"
   },
   "offer": {
    "underwriters": [
@@ -67513,7 +67518,8 @@
    "subscriptionEnd": "2022-08-17",
    "payment": "2022-08-19",
    "allotmentNotice": "2022-08-19",
-   "listing": "2022-08-26"
+   "listing": "2022-08-26",
+   "registrationFiled": "2022-07-04"
   },
   "offer": {
    "underwriters": [
@@ -98336,7 +98342,11 @@
   },
   "prices": {
    "firstDayClose": 10800,
-   "latest": 10800,
+   "month1": 12950,
+   "month3": 13920,
+   "month6": 14120,
+   "year1": 10800,
+   "latest": 7910,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -99500,7 +99510,11 @@
   },
   "prices": {
    "firstDayClose": 22500,
-   "latest": 22500,
+   "month1": 12550,
+   "month3": 10900,
+   "month6": 10510,
+   "year1": 10850,
+   "latest": 3595,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -99779,8 +99793,13 @@
    "retailCompetition": 459.0668
   },
   "prices": {
-   "firstDayClose": 14200,
-   "latest": 14200,
+   "firstDayClose": 4736,
+   "adjOfferPrice": 6337,
+   "month1": 3335,
+   "month3": 5043,
+   "month6": 4930,
+   "year1": 2798,
+   "latest": 1741,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -100288,7 +100307,11 @@
   },
   "prices": {
    "firstDayClose": 4355,
-   "latest": 4355,
+   "month1": 3245,
+   "month3": 3355,
+   "month6": 2805,
+   "year1": 2025,
+   "latest": 1290,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -100476,7 +100499,11 @@
   },
   "prices": {
    "firstDayClose": 7800,
-   "latest": 7800,
+   "month1": 6810,
+   "month3": 7970,
+   "month6": 6170,
+   "year1": 4520,
+   "latest": 2085,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -101377,7 +101404,11 @@
   },
   "prices": {
    "firstDayClose": 21800,
-   "latest": 21800,
+   "month1": 30100,
+   "month3": 18910,
+   "month6": 23100,
+   "year1": 117300,
+   "latest": 17410,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -101489,7 +101520,11 @@
   },
   "prices": {
    "firstDayClose": 9680,
-   "latest": 9680,
+   "month1": 10680,
+   "month3": 11200,
+   "month6": 10700,
+   "year1": 7920,
+   "latest": 7020,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -101653,7 +101688,11 @@
   },
   "prices": {
    "firstDayClose": 14500,
-   "latest": 14500,
+   "month1": 16120,
+   "month3": 17050,
+   "month6": 11300,
+   "year1": 7990,
+   "latest": 3225,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -101956,7 +101995,11 @@
   },
   "prices": {
    "firstDayClose": 34000,
-   "latest": 34000,
+   "month1": 17690,
+   "month3": 16040,
+   "month6": 12690,
+   "year1": 10530,
+   "latest": 5840,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -102078,8 +102121,13 @@
    "retailCompetition": 15.17878
   },
   "prices": {
-   "firstDayClose": 12530,
-   "latest": 12530,
+   "firstDayClose": 6265,
+   "adjOfferPrice": 4500,
+   "month1": 4960,
+   "month3": 4620,
+   "month6": 4485,
+   "year1": 3470,
+   "latest": 1618,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -102507,7 +102555,11 @@
   },
   "prices": {
    "firstDayClose": 14750,
-   "latest": 14750,
+   "month1": 17230,
+   "month3": 15710,
+   "month6": 39750,
+   "year1": 71500,
+   "latest": 21700,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -102660,7 +102712,11 @@
   },
   "prices": {
    "firstDayClose": 17610,
-   "latest": 17610,
+   "month1": 12470,
+   "month3": 10250,
+   "month6": 9270,
+   "year1": 8860,
+   "latest": 2850,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -102909,7 +102965,11 @@
   },
   "prices": {
    "firstDayClose": 32000,
-   "latest": 32000,
+   "month1": 32450,
+   "month3": 30450,
+   "month6": 33900,
+   "year1": 22400,
+   "latest": 10330,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -103231,8 +103291,13 @@
    "retailCompetition": 222.009664
   },
   "prices": {
-   "firstDayClose": 8080,
-   "latest": 8080,
+   "firstDayClose": 2696,
+   "adjOfferPrice": 3003,
+   "month1": 2850,
+   "month3": 5280,
+   "month6": 4775,
+   "year1": 3755,
+   "latest": 3150,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -103430,8 +103495,13 @@
    "retailCompetition": 1320.6831733333333
   },
   "prices": {
-   "firstDayClose": 18760,
-   "latest": 18760,
+   "firstDayClose": 6331,
+   "adjOfferPrice": 5062,
+   "month1": 4148,
+   "month3": 3648,
+   "month6": 3409,
+   "year1": 2780,
+   "latest": 1631,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -103633,7 +103703,11 @@
   },
   "prices": {
    "firstDayClose": 4365,
-   "latest": 4365,
+   "month1": 9000,
+   "month3": 8780,
+   "month6": 9130,
+   "year1": 7260,
+   "latest": 4980,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -103722,7 +103796,11 @@
   },
   "prices": {
    "firstDayClose": 32000,
-   "latest": 32000,
+   "month1": 32850,
+   "month3": 41250,
+   "month6": 44750,
+   "year1": 57500,
+   "latest": 37600,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -103852,8 +103930,13 @@
    "retailCompetition": 1282.304290909091
   },
   "prices": {
-   "firstDayClose": 17960,
-   "latest": 17960,
+   "firstDayClose": 8980,
+   "adjOfferPrice": 9000,
+   "month1": 9430,
+   "month3": 8360,
+   "month6": 9070,
+   "year1": 13175,
+   "latest": 8530,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -104407,7 +104490,11 @@
   },
   "prices": {
    "firstDayClose": 33200,
-   "latest": 33200,
+   "month1": 39050,
+   "month3": 25600,
+   "month6": 58000,
+   "year1": 30750,
+   "latest": 15240,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -104602,7 +104689,11 @@
   },
   "prices": {
    "firstDayClose": 11100,
-   "latest": 11100,
+   "month1": 9120,
+   "month3": 11320,
+   "month6": 10580,
+   "year1": 26850,
+   "latest": 8610,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -104746,7 +104837,11 @@
   },
   "prices": {
    "firstDayClose": 35900,
-   "latest": 35900,
+   "month1": 24900,
+   "month3": 24900,
+   "month6": 25550,
+   "year1": 18350,
+   "latest": 7150,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -104850,7 +104945,11 @@
   },
   "prices": {
    "firstDayClose": 6640,
-   "latest": 6640,
+   "month1": 9310,
+   "month3": 9440,
+   "month6": 10740,
+   "year1": 12280,
+   "latest": 5030,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -104996,7 +105095,11 @@
   },
   "prices": {
    "firstDayClose": 20700,
-   "latest": 20700,
+   "month1": 22250,
+   "month3": 16160,
+   "month6": 18210,
+   "year1": 16090,
+   "latest": 10010,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105144,7 +105247,11 @@
   },
   "prices": {
    "firstDayClose": 12110,
-   "latest": 12110,
+   "month1": 17520,
+   "month3": 10460,
+   "month6": 6170,
+   "year1": 3065,
+   "latest": 2825,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105263,7 +105370,11 @@
   },
   "prices": {
    "firstDayClose": 15400,
-   "latest": 15400,
+   "month1": 27550,
+   "month3": 17500,
+   "month6": 24150,
+   "year1": 23500,
+   "latest": 12220,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105527,7 +105638,11 @@
   },
   "prices": {
    "firstDayClose": 55800,
-   "latest": 55800,
+   "month1": 47400,
+   "month3": 52600,
+   "month6": 71800,
+   "year1": 72000,
+   "latest": 104800,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105660,7 +105775,11 @@
   },
   "prices": {
    "firstDayClose": 1914,
-   "latest": 1914,
+   "month1": 1979,
+   "month3": 1989,
+   "month6": 2005,
+   "year1": 2005,
+   "latest": 2030,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105885,8 +106004,13 @@
    "retailCompetition": 913.237180875761
   },
   "prices": {
-   "firstDayClose": 7500,
-   "latest": 7500,
+   "firstDayClose": 7216,
+   "adjOfferPrice": 3464,
+   "month1": 5205,
+   "month3": 4916,
+   "month6": 5503,
+   "year1": 5720,
+   "latest": 2680,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -105989,7 +106113,11 @@
   },
   "prices": {
    "firstDayClose": 26400,
-   "latest": 26400,
+   "month1": 42700,
+   "month3": 37200,
+   "month6": 51300,
+   "year1": 42150,
+   "latest": 18400,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -106133,7 +106261,11 @@
   },
   "prices": {
    "firstDayClose": 58800,
-   "latest": 58800,
+   "month1": 30200,
+   "month3": 19330,
+   "month6": 16850,
+   "year1": 49500,
+   "latest": 19130,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -106236,7 +106368,11 @@
   },
   "prices": {
    "firstDayClose": 9660,
-   "latest": 9660,
+   "month1": 6140,
+   "month3": 5280,
+   "month6": 4345,
+   "year1": 5400,
+   "latest": 3945,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -106400,7 +106536,11 @@
   },
   "prices": {
    "firstDayClose": 18050,
-   "latest": 18050,
+   "month1": 12060,
+   "month3": 19100,
+   "month6": 22600,
+   "year1": 17000,
+   "latest": 10130,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -106788,7 +106928,11 @@
   },
   "prices": {
    "firstDayClose": 30850,
-   "latest": 30850,
+   "month1": 19020,
+   "month3": 14040,
+   "month6": 19240,
+   "year1": 7080,
+   "latest": 8300,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107007,7 +107151,11 @@
   },
   "prices": {
    "firstDayClose": 26250,
-   "latest": 26250,
+   "month1": 17280,
+   "month3": 23200,
+   "month6": 37600,
+   "year1": 43700,
+   "latest": 17440,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107098,7 +107246,11 @@
   },
   "prices": {
    "firstDayClose": 2080,
-   "latest": 2080,
+   "month1": 2015,
+   "month3": 2005,
+   "month6": 2005,
+   "year1": 2010,
+   "latest": 1982,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107210,7 +107362,11 @@
   },
   "prices": {
    "firstDayClose": 18380,
-   "latest": 18380,
+   "month1": 17950,
+   "month3": 17870,
+   "month6": 12270,
+   "year1": 6840,
+   "latest": 19230,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107317,7 +107473,11 @@
   },
   "prices": {
    "firstDayClose": 110100,
-   "latest": 110100,
+   "month1": 172500,
+   "month3": 172800,
+   "month6": 130000,
+   "year1": 236500,
+   "latest": 126800,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107449,7 +107609,11 @@
   },
   "prices": {
    "firstDayClose": 13680,
-   "latest": 13680,
+   "month1": 12880,
+   "month3": 9120,
+   "month6": 9230,
+   "year1": 14180,
+   "latest": 4420,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107603,7 +107767,11 @@
   },
   "prices": {
    "firstDayClose": 16100,
-   "latest": 16100,
+   "month1": 13840,
+   "month3": 14190,
+   "month6": 16770,
+   "year1": 107500,
+   "latest": 86500,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107715,7 +107883,11 @@
   },
   "prices": {
    "firstDayClose": 44350,
-   "latest": 44350,
+   "month1": 29700,
+   "month3": 29200,
+   "month6": 23200,
+   "year1": 17470,
+   "latest": 16140,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -107891,7 +108063,11 @@
   },
   "prices": {
    "firstDayClose": 11100,
-   "latest": 11100,
+   "month1": 8740,
+   "month3": 7750,
+   "month6": 7790,
+   "year1": 5560,
+   "latest": 14270,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108058,7 +108234,11 @@
   },
   "prices": {
    "firstDayClose": 38400,
-   "latest": 38400,
+   "month1": 31300,
+   "month3": 26150,
+   "month6": 17200,
+   "year1": 7630,
+   "latest": 5300,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108125,8 +108305,13 @@
    "retailCompetition": 113.7667452631579
   },
   "prices": {
-   "firstDayClose": 1971,
-   "latest": 1971,
+   "firstDayClose": 2402,
+   "adjOfferPrice": 2437,
+   "month1": 2420,
+   "month3": 2450,
+   "month6": 2437,
+   "year1": 2474,
+   "latest": 2050,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108205,7 +108390,11 @@
   },
   "prices": {
    "firstDayClose": 17550,
-   "latest": 17550,
+   "month1": 15540,
+   "month3": 53500,
+   "month6": 83300,
+   "year1": 22300,
+   "latest": 95400,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108335,7 +108524,11 @@
   },
   "prices": {
    "firstDayClose": 32550,
-   "latest": 32550,
+   "month1": 18950,
+   "month3": 21050,
+   "month6": 15470,
+   "year1": 5130,
+   "latest": 4885,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108452,7 +108645,10 @@
   },
   "prices": {
    "firstDayClose": 31050,
-   "latest": 31050,
+   "month1": 19530,
+   "month3": 27250,
+   "month6": 36500,
+   "latest": 21000,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108671,7 +108867,11 @@
   },
   "prices": {
    "firstDayClose": 7960,
-   "latest": 7960,
+   "month1": 8670,
+   "month3": 9230,
+   "month6": 8850,
+   "year1": 3585,
+   "latest": 2580,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -108835,7 +109035,11 @@
   },
   "prices": {
    "firstDayClose": 11260,
-   "latest": 11260,
+   "month1": 9090,
+   "month3": 11980,
+   "month6": 61000,
+   "year1": 20150,
+   "latest": 11150,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -109083,7 +109287,11 @@
   },
   "prices": {
    "firstDayClose": 16660,
-   "latest": 16660,
+   "month1": 14200,
+   "month3": 11370,
+   "month6": 16670,
+   "year1": 7790,
+   "latest": 6650,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -109329,7 +109537,11 @@
   },
   "prices": {
    "firstDayClose": 16640,
-   "latest": 16640,
+   "month1": 20950,
+   "month3": 14010,
+   "month6": 11910,
+   "year1": 6520,
+   "latest": 5540,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -109483,8 +109695,13 @@
    "retailCompetition": 470.1112
   },
   "prices": {
-   "firstDayClose": 93800,
-   "latest": 93800,
+   "firstDayClose": 31284,
+   "adjOfferPrice": 19344,
+   "month1": 55330,
+   "month3": 92200,
+   "month6": 86100,
+   "year1": 42350,
+   "latest": 49450,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -109620,7 +109837,11 @@
   },
   "prices": {
    "firstDayClose": 20300,
-   "latest": 20300,
+   "month1": 11370,
+   "month3": 20500,
+   "month6": 22100,
+   "year1": 7570,
+   "latest": 7030,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -109851,7 +110072,11 @@
   },
   "prices": {
    "firstDayClose": 23950,
-   "latest": 23950,
+   "month1": 20650,
+   "month3": 30350,
+   "month6": 14520,
+   "year1": 15340,
+   "latest": 15680,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110139,7 +110364,11 @@
   },
   "prices": {
    "firstDayClose": 92400,
-   "latest": 92400,
+   "month1": 85900,
+   "month3": 74100,
+   "month6": 71200,
+   "year1": 46350,
+   "latest": 40150,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110230,7 +110459,11 @@
   },
   "prices": {
    "firstDayClose": 1986,
-   "latest": 1986,
+   "month1": 2000,
+   "month3": 1999,
+   "month6": 2005,
+   "year1": 1996,
+   "latest": 1993,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110349,7 +110582,11 @@
   },
   "prices": {
    "firstDayClose": 5920,
-   "latest": 5920,
+   "month1": 7670,
+   "month3": 8810,
+   "month6": 19130,
+   "year1": 10830,
+   "latest": 14740,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110474,7 +110711,11 @@
   },
   "prices": {
    "firstDayClose": 45000,
-   "latest": 45000,
+   "month1": 44750,
+   "month3": 34600,
+   "month6": 32050,
+   "year1": 24150,
+   "latest": 20900,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110584,7 +110825,11 @@
   },
   "prices": {
    "firstDayClose": 1987,
-   "latest": 1987,
+   "month1": 1996,
+   "month3": 2005,
+   "month6": 2015,
+   "year1": 2005,
+   "latest": 1983,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110741,7 +110986,11 @@
   },
   "prices": {
    "firstDayClose": 2600,
-   "latest": 2600,
+   "month1": 1998,
+   "month3": 2005,
+   "month6": 2010,
+   "year1": 1990,
+   "latest": 1976,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -110866,7 +111115,11 @@
   },
   "prices": {
    "firstDayClose": 20500,
-   "latest": 20500,
+   "month1": 11040,
+   "month3": 10130,
+   "month6": 4540,
+   "year1": 4355,
+   "latest": 4390,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111028,7 +111281,11 @@
   },
   "prices": {
    "firstDayClose": 19920,
-   "latest": 19920,
+   "month1": 10440,
+   "month3": 14040,
+   "month6": 6660,
+   "year1": 5540,
+   "latest": 9470,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111154,7 +111411,11 @@
   },
   "prices": {
    "firstDayClose": 1984,
-   "latest": 1984,
+   "month1": 2035,
+   "month3": 2055,
+   "month6": 2105,
+   "year1": 2010,
+   "latest": 1989,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111280,7 +111541,11 @@
   },
   "prices": {
    "firstDayClose": 12810,
-   "latest": 12810,
+   "month1": 10100,
+   "month3": 20750,
+   "month6": 15330,
+   "year1": 7620,
+   "latest": 9480,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111406,7 +111671,11 @@
   },
   "prices": {
    "firstDayClose": 21700,
-   "latest": 21700,
+   "month1": 19210,
+   "month3": 17380,
+   "month6": 14920,
+   "year1": 8880,
+   "latest": 6440,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111547,7 +111816,11 @@
   },
   "prices": {
    "firstDayClose": 1985,
-   "latest": 1985,
+   "month1": 1995,
+   "month3": 1995,
+   "month6": 2005,
+   "year1": 1993,
+   "latest": 1991,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111650,7 +111923,11 @@
   },
   "prices": {
    "firstDayClose": 1977,
-   "latest": 1977,
+   "month1": 1990,
+   "month3": 1995,
+   "month6": 2060,
+   "year1": 1987,
+   "latest": 1979,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111742,7 +112019,11 @@
   },
   "prices": {
    "firstDayClose": 121900,
-   "latest": 121900,
+   "month1": 74800,
+   "month3": 61600,
+   "month6": 52500,
+   "year1": 42150,
+   "latest": 43300,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -111876,8 +112157,12 @@
    "retailCompetition": 2203.9742333333334
   },
   "prices": {
-   "firstDayClose": 88000,
-   "latest": 88000,
+   "firstDayClose": 44017,
+   "month1": 36314,
+   "month3": 31912,
+   "month6": 27111,
+   "year1": 10430,
+   "latest": 25200,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112020,7 +112305,11 @@
   },
   "prices": {
    "firstDayClose": 49600,
-   "latest": 49600,
+   "month1": 62200,
+   "month3": 78400,
+   "month6": 36800,
+   "year1": 42700,
+   "latest": 29650,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112144,7 +112433,11 @@
   },
   "prices": {
    "firstDayClose": 67000,
-   "latest": 67000,
+   "month1": 27600,
+   "month3": 41450,
+   "month6": 22400,
+   "year1": 13740,
+   "latest": 15740,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112289,7 +112582,11 @@
   },
   "prices": {
    "firstDayClose": 16000,
-   "latest": 16000,
+   "month1": 10420,
+   "month3": 6650,
+   "month6": 3105,
+   "year1": 2225,
+   "latest": 1930,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112463,7 +112760,11 @@
   },
   "prices": {
    "firstDayClose": 31000,
-   "latest": 31000,
+   "month1": 44200,
+   "month3": 44850,
+   "month6": 35850,
+   "year1": 14620,
+   "latest": 18610,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112635,7 +112936,11 @@
   },
   "prices": {
    "firstDayClose": 58800,
-   "latest": 58800,
+   "month1": 40050,
+   "month3": 24550,
+   "month6": 24200,
+   "year1": 12590,
+   "latest": 12500,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -112899,7 +113204,11 @@
   },
   "prices": {
    "firstDayClose": 41550,
-   "latest": 41550,
+   "month1": 28400,
+   "month3": 22950,
+   "month6": 14410,
+   "year1": 11620,
+   "latest": 12060,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113183,7 +113492,11 @@
   },
   "prices": {
    "firstDayClose": 27100,
-   "latest": 27100,
+   "month1": 16800,
+   "month3": 17980,
+   "month6": 9190,
+   "year1": 7130,
+   "latest": 10460,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113436,7 +113749,11 @@
   },
   "prices": {
    "firstDayClose": 80200,
-   "latest": 80200,
+   "month1": 51600,
+   "month3": 46750,
+   "month6": 49400,
+   "year1": 24750,
+   "latest": 30000,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113641,7 +113958,11 @@
   },
   "prices": {
    "firstDayClose": 1986,
-   "latest": 1986,
+   "month1": 1998,
+   "month3": 2070,
+   "month6": 2000,
+   "year1": 2025,
+   "latest": 2025,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113780,7 +114101,11 @@
   },
   "prices": {
    "firstDayClose": 2100,
-   "latest": 2100,
+   "month1": 1994,
+   "month3": 2045,
+   "month6": 2000,
+   "year1": 1996,
+   "latest": 1980,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113889,7 +114214,11 @@
   },
   "prices": {
    "firstDayClose": 1976,
-   "latest": 1976,
+   "month1": 1979,
+   "month3": 1987,
+   "month6": 2005,
+   "year1": 1970,
+   "latest": 1956,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -113988,7 +114317,11 @@
   },
   "prices": {
    "firstDayClose": 1988,
-   "latest": 1988,
+   "month1": 2005,
+   "month3": 2000,
+   "month6": 2020,
+   "year1": 1980,
+   "latest": 1983,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114107,7 +114440,11 @@
   },
   "prices": {
    "firstDayClose": 19210,
-   "latest": 19210,
+   "month1": 9330,
+   "month3": 7700,
+   "month6": 5310,
+   "year1": 4445,
+   "latest": 4455,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114206,7 +114543,10 @@
   },
   "prices": {
    "firstDayClose": 34000,
-   "latest": 34000,
+   "month1": 9240,
+   "month3": 5530,
+   "month6": 3410,
+   "latest": 2375,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114330,7 +114670,11 @@
   },
   "prices": {
    "firstDayClose": 27150,
-   "latest": 27150,
+   "month1": 30650,
+   "month3": 42600,
+   "month6": 21200,
+   "year1": 9230,
+   "latest": 9450,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114548,7 +114892,10 @@
   },
   "prices": {
    "firstDayClose": 18450,
-   "latest": 18450,
+   "month1": 30400,
+   "month3": 15940,
+   "month6": 9530,
+   "latest": 3930,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114698,7 +115045,11 @@
   },
   "prices": {
    "firstDayClose": 22850,
-   "latest": 22850,
+   "month1": 18110,
+   "month3": 41000,
+   "month6": 28200,
+   "year1": 9080,
+   "latest": 14690,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -114958,7 +115309,11 @@
   },
   "prices": {
    "firstDayClose": 17630,
-   "latest": 17630,
+   "month1": 13330,
+   "month3": 16010,
+   "month6": 7800,
+   "year1": 4200,
+   "latest": 3940,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115080,7 +115435,11 @@
   },
   "prices": {
    "firstDayClose": 16770,
-   "latest": 16770,
+   "month1": 12670,
+   "month3": 17950,
+   "month6": 18980,
+   "year1": 9630,
+   "latest": 9000,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115211,7 +115570,10 @@
   },
   "prices": {
    "firstDayClose": 27650,
-   "latest": 27650,
+   "month1": 28400,
+   "month3": 24600,
+   "month6": 20750,
+   "latest": 16080,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115382,7 +115744,10 @@
   },
   "prices": {
    "firstDayClose": 35250,
-   "latest": 35250,
+   "month1": 22900,
+   "month3": 8840,
+   "month6": 14380,
+   "latest": 8370,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115521,7 +115886,10 @@
   },
   "prices": {
    "firstDayClose": 22550,
-   "latest": 22550,
+   "month1": 10860,
+   "month3": 4345,
+   "month6": 4110,
+   "latest": 4050,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115674,7 +116042,11 @@
   },
   "prices": {
    "firstDayClose": 131600,
-   "latest": 131600,
+   "month1": 93400,
+   "month3": 143600,
+   "month6": 115700,
+   "year1": 35850,
+   "latest": 38650,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115800,7 +116172,11 @@
   },
   "prices": {
    "firstDayClose": 44000,
-   "latest": 44000,
+   "month1": 56100,
+   "month3": 65300,
+   "month6": 27700,
+   "year1": 18970,
+   "latest": 17860,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -115950,8 +116326,13 @@
    "retailCompetition": 1865.9616116504853
   },
   "prices": {
-   "firstDayClose": 90000,
-   "latest": 90000,
+   "firstDayClose": 45000,
+   "adjOfferPrice": 11250,
+   "month1": 82500,
+   "month3": 107250,
+   "month6": 45150,
+   "year1": 27000,
+   "latest": 30900,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116233,7 +116614,10 @@
   },
   "prices": {
    "firstDayClose": 34850,
-   "latest": 34850,
+   "month1": 17170,
+   "month3": 19500,
+   "month6": 6860,
+   "latest": 6830,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116350,7 +116734,11 @@
   },
   "prices": {
    "firstDayClose": 2005,
-   "latest": 2005,
+   "month1": 2005,
+   "month3": 2090,
+   "month6": 2065,
+   "year1": 2050,
+   "latest": 2030,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116575,7 +116963,11 @@
   },
   "prices": {
    "firstDayClose": 1982,
-   "latest": 1982,
+   "month1": 1994,
+   "month3": 2020,
+   "month6": 1997,
+   "year1": 1970,
+   "latest": 1973,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116722,7 +117114,11 @@
   },
   "prices": {
    "firstDayClose": 3030,
-   "latest": 3030,
+   "month1": 2005,
+   "month3": 2040,
+   "month6": 1996,
+   "year1": 1983,
+   "latest": 1974,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116834,7 +117230,11 @@
   },
   "prices": {
    "firstDayClose": 3335,
-   "latest": 3335,
+   "month1": 1990,
+   "month3": 2020,
+   "month6": 1998,
+   "year1": 1975,
+   "latest": 1995,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -116932,7 +117332,11 @@
   },
   "prices": {
    "firstDayClose": 3840,
-   "latest": 3840,
+   "month1": 2000,
+   "month3": 2035,
+   "month6": 2035,
+   "year1": 2005,
+   "latest": 1993,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117024,7 +117428,11 @@
   },
   "prices": {
    "firstDayClose": 2030,
-   "latest": 2030,
+   "month1": 2025,
+   "month3": 2075,
+   "month6": 2020,
+   "year1": 1980,
+   "latest": 1968,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117256,7 +117664,11 @@
   },
   "prices": {
    "firstDayClose": 2210,
-   "latest": 2210,
+   "month1": 1968,
+   "month3": 2005,
+   "month6": 1994,
+   "year1": 1969,
+   "latest": 1955,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117366,8 +117778,12 @@
    "retailCompetition": 646.622184
   },
   "prices": {
-   "firstDayClose": 2715,
-   "latest": 2715,
+   "firstDayClose": 2864,
+   "adjOfferPrice": 2110,
+   "month1": 2247,
+   "month3": 2268,
+   "month6": 2231,
+   "latest": 1510,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117519,7 +117935,11 @@
   },
   "prices": {
    "firstDayClose": 1977,
-   "latest": 1977,
+   "month1": 1967,
+   "month3": 2005,
+   "month6": 1999,
+   "year1": 1962,
+   "latest": 1960,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117640,7 +118060,10 @@
   },
   "prices": {
    "firstDayClose": 27200,
-   "latest": 27200,
+   "month1": 16140,
+   "month3": 7180,
+   "month6": 4755,
+   "latest": 4300,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117790,7 +118213,10 @@
   },
   "prices": {
    "firstDayClose": 24000,
-   "latest": 24000,
+   "month1": 26300,
+   "month3": 19000,
+   "month6": 4350,
+   "latest": 5650,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -117940,7 +118366,8 @@
   },
   "prices": {
    "firstDayClose": 25000,
-   "latest": 25000,
+   "month1": 8830,
+   "latest": 10350,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118098,7 +118525,10 @@
   },
   "prices": {
    "firstDayClose": 46000,
-   "latest": 46000,
+   "month1": 25250,
+   "month3": 16540,
+   "month6": 8580,
+   "latest": 9480,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118199,7 +118629,11 @@
   },
   "prices": {
    "firstDayClose": 1985,
-   "latest": 1985,
+   "month1": 1997,
+   "month3": 2020,
+   "month6": 1995,
+   "year1": 1984,
+   "latest": 1963,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118386,7 +118820,10 @@
   },
   "prices": {
    "firstDayClose": 39000,
-   "latest": 39000,
+   "month1": 36450,
+   "month3": 16110,
+   "month6": 12090,
+   "latest": 16050,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118528,7 +118965,11 @@
   },
   "prices": {
    "firstDayClose": 2045,
-   "latest": 2045,
+   "month1": 2015,
+   "month3": 2220,
+   "month6": 2160,
+   "year1": 2025,
+   "latest": 2000,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118677,7 +119118,10 @@
   },
   "prices": {
    "firstDayClose": 50600,
-   "latest": 50600,
+   "month1": 37300,
+   "month3": 19550,
+   "month6": 14330,
+   "latest": 12810,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118798,7 +119242,10 @@
   },
   "prices": {
    "firstDayClose": 104000,
-   "latest": 104000,
+   "month1": 61200,
+   "month3": 28150,
+   "month6": 15900,
+   "latest": 17270,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -118902,7 +119349,10 @@
   },
   "prices": {
    "firstDayClose": 7200,
-   "latest": 7200,
+   "month1": 2140,
+   "month3": 2030,
+   "month6": 1987,
+   "latest": 1959,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119006,7 +119456,9 @@
   },
   "prices": {
    "firstDayClose": 7200,
-   "latest": 7200,
+   "month1": 2615,
+   "month3": 3080,
+   "latest": 3090,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119162,7 +119614,11 @@
   },
   "prices": {
    "firstDayClose": 1991,
-   "latest": 1991,
+   "month1": 1970,
+   "month3": 2000,
+   "month6": 1992,
+   "year1": 1974,
+   "latest": 1967,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119446,7 +119902,9 @@
   },
   "prices": {
    "firstDayClose": 17530,
-   "latest": 17530,
+   "month1": 6920,
+   "month3": 10420,
+   "latest": 6670,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119564,7 +120022,10 @@
   },
   "prices": {
    "firstDayClose": 8330,
-   "latest": 8330,
+   "month1": 6080,
+   "month3": 5600,
+   "month6": 5640,
+   "latest": 4710,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119728,7 +120189,8 @@
   },
   "prices": {
    "firstDayClose": 17980,
-   "latest": 17980,
+   "month1": 7760,
+   "latest": 5850,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -119849,7 +120311,9 @@
   },
   "prices": {
    "firstDayClose": 9400,
-   "latest": 9400,
+   "month1": 5460,
+   "month3": 4120,
+   "latest": 2190,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120068,7 +120532,10 @@
   },
   "prices": {
    "firstDayClose": 60000,
-   "latest": 60000,
+   "month1": 19070,
+   "month3": 28550,
+   "month6": 13630,
+   "latest": 16950,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120211,7 +120678,10 @@
   },
   "prices": {
    "firstDayClose": 2045,
-   "latest": 2045,
+   "month1": 1991,
+   "month3": 1993,
+   "month6": 1952,
+   "latest": 1951,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120308,7 +120778,10 @@
   },
   "prices": {
    "firstDayClose": 2660,
-   "latest": 2660,
+   "month1": 2010,
+   "month3": 1996,
+   "month6": 1993,
+   "latest": 1962,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120424,7 +120897,10 @@
   },
   "prices": {
    "firstDayClose": 2355,
-   "latest": 2355,
+   "month1": 1989,
+   "month3": 1972,
+   "month6": 1965,
+   "latest": 1941,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120612,7 +121088,10 @@
   },
   "prices": {
    "firstDayClose": 20000,
-   "latest": 20000,
+   "month1": 3735,
+   "month3": 3675,
+   "month6": 2165,
+   "latest": 2490,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120740,7 +121219,9 @@
   },
   "prices": {
    "firstDayClose": 10080,
-   "latest": 10080,
+   "month1": 5920,
+   "month3": 9120,
+   "latest": 12990,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -120888,7 +121369,10 @@
   },
   "prices": {
    "firstDayClose": 2020,
-   "latest": 2020,
+   "month1": 2005,
+   "month3": 1992,
+   "month6": 1988,
+   "latest": 1960,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121045,7 +121529,10 @@
   },
   "prices": {
    "firstDayClose": 2735,
-   "latest": 2735,
+   "month1": 1983,
+   "month3": 1973,
+   "month6": 1975,
+   "latest": 1961,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121184,7 +121671,8 @@
   },
   "prices": {
    "firstDayClose": 29900,
-   "latest": 29900,
+   "month1": 29450,
+   "latest": 25450,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121336,7 +121824,10 @@
   },
   "prices": {
    "firstDayClose": 13730,
-   "latest": 13730,
+   "month1": 5350,
+   "month3": 5500,
+   "month6": 4065,
+   "latest": 3700,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121564,7 +122055,9 @@
   },
   "prices": {
    "firstDayClose": 15380,
-   "latest": 15380,
+   "month1": 7540,
+   "month3": 3445,
+   "latest": 4670,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121728,7 +122221,10 @@
   },
   "prices": {
    "firstDayClose": 1984,
-   "latest": 1984,
+   "month1": 1973,
+   "month3": 1981,
+   "month6": 1978,
+   "latest": 1986,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121846,7 +122342,9 @@
   },
   "prices": {
    "firstDayClose": 22000,
-   "latest": 22000,
+   "month1": 11000,
+   "month3": 16170,
+   "latest": 9370,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -121948,7 +122446,9 @@
   },
   "prices": {
    "firstDayClose": 23500,
-   "latest": 23500,
+   "month1": 17000,
+   "month3": 7620,
+   "latest": 6740,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122056,7 +122556,9 @@
   },
   "prices": {
    "firstDayClose": 17990,
-   "latest": 17990,
+   "month1": 14250,
+   "month3": 20100,
+   "latest": 27800,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122194,7 +122696,9 @@
   },
   "prices": {
    "firstDayClose": 5140,
-   "latest": 5140,
+   "month1": 3055,
+   "month3": 2245,
+   "latest": 2390,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122435,7 +122939,10 @@
   },
   "prices": {
    "firstDayClose": 1970,
-   "latest": 1970,
+   "month1": 1947,
+   "month3": 1949,
+   "month6": 1920,
+   "latest": 1913,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122544,7 +123051,9 @@
   },
   "prices": {
    "firstDayClose": 1941,
-   "latest": 1941,
+   "month1": 1949,
+   "month3": 1945,
+   "latest": 1925,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122662,7 +123171,9 @@
   },
   "prices": {
    "firstDayClose": 28650,
-   "latest": 28650,
+   "month1": 31250,
+   "month3": 10600,
+   "latest": 8460,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122802,7 +123313,9 @@
   },
   "prices": {
    "firstDayClose": 13930,
-   "latest": 13930,
+   "month1": 13470,
+   "month3": 5080,
+   "latest": 5200,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -122961,7 +123474,8 @@
   },
   "prices": {
    "firstDayClose": 31000,
-   "latest": 31000,
+   "month1": 6690,
+   "latest": 10540,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123143,7 +123657,9 @@
   },
   "prices": {
    "firstDayClose": 14790,
-   "latest": 14790,
+   "month1": 9270,
+   "month3": 7370,
+   "latest": 7170,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123309,7 +123825,8 @@
   },
   "prices": {
    "firstDayClose": 9360,
-   "latest": 9360,
+   "month1": 4255,
+   "latest": 5050,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123420,7 +123937,8 @@
   },
   "prices": {
    "firstDayClose": 18170,
-   "latest": 18170,
+   "month1": 7720,
+   "latest": 6930,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123541,7 +124059,8 @@
   },
   "prices": {
    "firstDayClose": 4230,
-   "latest": 4230,
+   "month1": 6160,
+   "latest": 7070,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123643,7 +124162,8 @@
   },
   "prices": {
    "firstDayClose": 18220,
-   "latest": 18220,
+   "month1": 9030,
+   "latest": 4540,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123767,7 +124287,9 @@
   },
   "prices": {
    "firstDayClose": 46300,
-   "latest": 46300,
+   "month1": 7740,
+   "month3": 5600,
+   "latest": 5140,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -123916,7 +124438,8 @@
   },
   "prices": {
    "firstDayClose": 30450,
-   "latest": 30450,
+   "month1": 15560,
+   "latest": 15260,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124075,7 +124598,8 @@
   },
   "prices": {
    "firstDayClose": 13320,
-   "latest": 13320,
+   "month1": 4795,
+   "latest": 5140,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124218,7 +124742,9 @@
   },
   "prices": {
    "firstDayClose": 18580,
-   "latest": 18580,
+   "month1": 12580,
+   "month3": 10480,
+   "latest": 12380,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124343,7 +124869,9 @@
   },
   "prices": {
    "firstDayClose": 34300,
-   "latest": 34300,
+   "month1": 7830,
+   "month3": 6430,
+   "latest": 4910,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124476,7 +125004,8 @@
   },
   "prices": {
    "firstDayClose": 17470,
-   "latest": 17470,
+   "month1": 12260,
+   "latest": 9150,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124681,7 +125210,8 @@
   },
   "prices": {
    "firstDayClose": 11780,
-   "latest": 11780,
+   "month1": 5430,
+   "latest": 5920,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -124976,7 +125506,8 @@
   },
   "prices": {
    "firstDayClose": 61500,
-   "latest": 61500,
+   "month1": 57500,
+   "latest": 51800,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125125,7 +125656,8 @@
   },
   "prices": {
    "firstDayClose": 14220,
-   "latest": 14220,
+   "month1": 12800,
+   "latest": 17600,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125164,23 +125696,82 @@
   "track": "tech"
  },
  {
-  "id": "ne92208ad-20260521",
+  "id": "01076240-20260521",
   "name": "비앤비코리아",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-05-21",
-   "reviewResult": "2026-12-17"
+   "reviewResult": "2026-12-17",
+   "subscriptionStart": "2027-01-21",
+   "subscriptionEnd": "2027-01-22",
+   "payment": "2027-01-26",
+   "refund": "2027-01-26",
+   "allotmentNotice": "2027-01-26",
+   "registrationFiled": "2026-12-23",
+   "demandForecastStart": "2027-01-12",
+   "demandForecastEnd": "2027-01-18"
   },
   "offer": {
    "underwriters": [
     "미래에셋증권 주식회사"
-   ]
+   ],
+   "priceBandLow": 60000,
+   "priceBandHigh": 70000,
+   "shares": 2053000,
+   "faceValue": 500,
+   "secondaryShares": 1120000,
+   "syndicate": [
+    {
+     "name": "미래에셋증권",
+     "role": "대표",
+     "shares": 2053000,
+     "amount": 123180000000,
+     "fee": 1862699400
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      70,
+      75
+     ],
+     "shares": [
+      1437100,
+      1539750
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      513250,
+      615900
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 50
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2026년 3분기말 기준 연환산 당기순이익)",
+    "multiple": 16.24,
+    "perShare": 83069,
+    "discount": [
+     15.73,
+     27.77
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260128000281"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260128000281",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000712"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -125210,7 +125801,32 @@
    "auditor": "삼정회계법인",
    "listingShares": 6219777,
    "offerShares": 1866000
-  }
+  },
+  "corpCode": "01076240",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "assets": 104543,
+    "revenue": 149599
+   },
+   {
+    "year": 2025,
+    "assets": 69804,
+    "revenue": 141169
+   },
+   {
+    "year": 2024,
+    "assets": 46283,
+    "revenue": 80321
+   },
+   {
+    "year": 2023,
+    "assets": 34413,
+    "revenue": 44208
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "nfec4742c-20260521",
@@ -125343,7 +125959,8 @@
   },
   "prices": {
    "firstDayClose": 13320,
-   "latest": 13320,
+   "month1": 23600,
+   "latest": 25300,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125490,7 +126107,7 @@
   },
   "prices": {
    "firstDayClose": 28000,
-   "latest": 28000,
+   "latest": 13460,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125676,7 +126293,9 @@
   },
   "prices": {
    "firstDayClose": 2075,
-   "latest": 2075,
+   "month1": 1903,
+   "month3": 1905,
+   "latest": 1896,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125817,7 +126436,7 @@
   },
   "prices": {
    "firstDayClose": 13690,
-   "latest": 13690,
+   "latest": 7120,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -125963,7 +126582,7 @@
   },
   "prices": {
    "firstDayClose": 12680,
-   "latest": 12680,
+   "latest": 10800,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126175,7 +126794,8 @@
   },
   "prices": {
    "firstDayClose": 6050,
-   "latest": 6050,
+   "month1": 7450,
+   "latest": 7650,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126263,24 +126883,96 @@
   }
  },
  {
-  "id": "ne3e5ab59-20260611",
+  "id": "01403198-20260611",
   "name": "제이앤티지",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-06-11",
-   "reviewResult": "2026-10-12"
+   "reviewResult": "2026-10-12",
+   "subscriptionStart": "2027-01-13",
+   "subscriptionEnd": "2027-01-14",
+   "payment": "2027-01-18",
+   "refund": "2027-01-18",
+   "allotmentNotice": "2027-01-18",
+   "registrationFiled": "2026-12-15",
+   "demandForecastStart": "2027-01-04",
+   "demandForecastEnd": "2027-01-08"
   },
   "offer": {
    "underwriters": [
     "대신증권(주)",
     "엔에이치투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 21000,
+   "priceBandHigh": 26000,
+   "shares": 3860000,
+   "faceValue": 500,
+   "secondaryShares": 1000000,
+   "syndicate": [
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 2895000,
+     "amount": 60795000000,
+     "fee": 1538625375
+    },
+    {
+     "name": "NH투자증권",
+     "role": "공동",
+     "shares": 965000,
+     "amount": 20265000000,
+     "fee": 512874600
+    }
+   ],
+   "allotment": {
+    "employee": {
+     "pct": [
+      1.1,
+      1.1
+     ],
+     "shares": [
+      43000,
+      43000
+     ]
+    },
+    "institution": {
+     "pct": [
+      68.9,
+      73.9
+     ],
+     "shares": [
+      2659000,
+      2852000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      965000,
+      1158000
+     ]
+    }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2026년 3분기 LTM 기준 EBITDA)",
+    "multiple": 14.86,
+    "perShare": 39473,
+    "discount": [
+     34.13,
+     46.8
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260331000921"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260331000921",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261215000498"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -126310,7 +127002,9 @@
    "auditor": "신한회계법인",
    "listingShares": 18909144,
    "offerShares": 4300000
-  }
+  },
+  "corpCode": "01403198",
+  "track": "general"
  },
  {
   "id": "02032951-20260612",
@@ -126362,7 +127056,8 @@
   },
   "prices": {
    "firstDayClose": 1945,
-   "latest": 1945,
+   "month1": 1868,
+   "latest": 1876,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126490,7 +127185,9 @@
   },
   "prices": {
    "firstDayClose": 2155,
-   "latest": 2155,
+   "month1": 1902,
+   "month3": 1891,
+   "latest": 1888,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126575,7 +127272,8 @@
   },
   "prices": {
    "firstDayClose": 1872,
-   "latest": 1872,
+   "month1": 1883,
+   "latest": 1887,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126696,7 +127394,8 @@
   },
   "prices": {
    "firstDayClose": 21500,
-   "latest": 21500,
+   "month1": 10960,
+   "latest": 22100,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -126840,7 +127539,8 @@
   },
   "prices": {
    "firstDayClose": 21500,
-   "latest": 21500,
+   "month1": 6120,
+   "latest": 6480,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -127077,7 +127777,8 @@
   },
   "prices": {
    "firstDayClose": 9890,
-   "latest": 9890,
+   "month1": 3870,
+   "latest": 3615,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -127119,23 +127820,77 @@
   "track": "tech"
  },
  {
-  "id": "nc0311a76-20260623",
+  "id": "01625480-20260623",
   "name": "바이다",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-06-23",
-   "reviewResult": "2026-12-17"
+   "reviewResult": "2026-12-17",
+   "subscriptionStart": "2027-02-02",
+   "subscriptionEnd": "2027-02-03",
+   "payment": "2027-02-05",
+   "refund": "2027-02-05",
+   "allotmentNotice": "2027-02-05",
+   "registrationFiled": "2026-12-21",
+   "demandForecastStart": "2027-01-25",
+   "demandForecastEnd": "2027-01-29"
   },
   "offer": {
    "underwriters": [
     "엔에이치투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 7000,
+   "priceBandHigh": 9000,
+   "shares": 2200000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 2200000,
+     "amount": 15400000000,
+     "fee": 793100000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      70,
+      75
+     ],
+     "shares": [
+      1540000,
+      1650000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      550000,
+      660000
+     ]
+    }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "추정치",
+    "multiple": 19.46,
+    "perShare": 11556,
+    "discount": [
+     22.11,
+     39.42
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260324000130"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260324000130",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000270"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -127164,7 +127919,9 @@
    "auditor": "우리회계법인",
    "listingShares": 16148992,
    "offerShares": 2200000
-  }
+  },
+  "corpCode": "01625480",
+  "track": "tech"
  },
  {
   "id": "ne8f6f49a-20260625",
@@ -127453,7 +128210,7 @@
   },
   "prices": {
    "firstDayClose": 14700,
-   "latest": 14700,
+   "latest": 11920,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -127564,7 +128321,8 @@
   },
   "prices": {
    "firstDayClose": 14940,
-   "latest": 14940,
+   "month1": 9200,
+   "latest": 13000,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -127832,7 +128590,7 @@
   },
   "prices": {
    "firstDayClose": 56000,
-   "latest": 56000,
+   "latest": 100900,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -127923,7 +128681,8 @@
   },
   "prices": {
    "firstDayClose": 1863,
-   "latest": 1863,
+   "month1": 1876,
+   "latest": 1875,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -128089,7 +128848,8 @@
   },
   "prices": {
    "firstDayClose": 4810,
-   "latest": 4810,
+   "month1": 3580,
+   "latest": 5440,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -128594,7 +129354,7 @@
   },
   "prices": {
    "firstDayClose": 8670,
-   "latest": 8670,
+   "latest": 8620,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -128720,24 +129480,103 @@
   }
  },
  {
-  "id": "n35385525-20260731",
+  "id": "01182790-20260731",
   "name": "범한메카텍",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-07-31",
-   "reviewResult": "2026-11-12"
+   "reviewResult": "2026-11-12",
+   "subscriptionStart": "2027-01-25",
+   "subscriptionEnd": "2027-01-26",
+   "payment": "2027-01-28",
+   "refund": "2027-01-28",
+   "allotmentNotice": "2027-01-28",
+   "registrationFiled": "2026-11-24",
+   "demandForecastStart": "2027-01-14",
+   "demandForecastEnd": "2027-01-20"
   },
   "offer": {
    "underwriters": [
     "유진투자증권(주)",
     "엔에이치투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 22800,
+   "priceBandHigh": 28000,
+   "shares": 8700000,
+   "faceValue": 1000,
+   "secondaryShares": 3900000,
+   "syndicate": [
+    {
+     "name": "NH투자증권",
+     "role": "대표",
+     "shares": 4045500,
+     "amount": 92237400000,
+     "fee": 1669273272
+    },
+    {
+     "name": "유진증권",
+     "role": "대표",
+     "shares": 4045500,
+     "amount": 92237400000,
+     "fee": 1669272862
+    },
+    {
+     "name": "BNK투자증권",
+     "role": "인수",
+     "shares": 609000,
+     "amount": 13885200000,
+     "fee": 249933600
+    }
+   ],
+   "allotment": {
+    "employee": {
+     "pct": [
+      4.5,
+      4.5
+     ],
+     "shares": [
+      391500,
+      391500
+     ]
+    },
+    "institution": {
+     "pct": [
+      65.5,
+      70.5
+     ],
+     "shares": [
+      5698500,
+      6133500
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      2175000,
+      2610000
+     ]
+    }
+   },
+   "valuation": {
+    "model": "EV/EBITDA",
+    "basis": "실적치 (2026년 3분기 누적 EBITDA 연환산)",
+    "multiple": 14.21,
+    "perShare": 35005,
+    "discount": [
+     20.01,
+     34.87
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000186"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260130000186",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000540"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -128768,7 +129607,35 @@
    "auditor": "삼덕회계법인",
    "listingShares": 32433316,
    "offerShares": 6600000
-  }
+  },
+  "corpCode": "01182790",
+  "statements": [
+   {
+    "year": 2025,
+    "assets": 157296,
+    "liabilities": 109302,
+    "equity": 47994,
+    "revenue": 74974,
+    "netIncome": -19701
+   },
+   {
+    "year": 2024,
+    "assets": 274124,
+    "liabilities": 109899,
+    "equity": 164225,
+    "revenue": 141070,
+    "netIncome": -48778
+   },
+   {
+    "year": 2023,
+    "assets": 343406,
+    "liabilities": 153747,
+    "equity": 189659,
+    "revenue": 130464,
+    "netIncome": -17350
+   }
+  ],
+  "track": "unprofitable"
  },
  {
   "id": "00960234-20260731",
@@ -128855,7 +129722,8 @@
   },
   "prices": {
    "firstDayClose": 9200,
-   "latest": 9200,
+   "month1": 7160,
+   "latest": 8340,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -129065,7 +129933,8 @@
   },
   "prices": {
    "firstDayClose": 29400,
-   "latest": 29400,
+   "month1": 16050,
+   "latest": 21250,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -129157,7 +130026,7 @@
   },
   "prices": {
    "firstDayClose": 1852,
-   "latest": 1852,
+   "latest": 1863,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -129250,7 +130119,7 @@
   },
   "prices": {
    "firstDayClose": 1872,
-   "latest": 1872,
+   "latest": 1887,
    "latestDate": "2026-12-24"
   },
   "links": {
@@ -129493,23 +130362,56 @@
   }
  },
  {
-  "id": "nf167359c-20260825",
+  "id": "01044092-20260825",
   "name": "이나인페이",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-08-25",
-   "reviewResult": "2026-10-15"
+   "reviewResult": "2026-10-15",
+   "subscriptionStart": "2027-01-19",
+   "subscriptionEnd": "2027-01-20",
+   "payment": "2027-01-22",
+   "refund": "2027-01-22",
+   "allotmentNotice": "2027-01-22",
+   "registrationFiled": "2026-11-17",
+   "demandForecastStart": "2027-01-08",
+   "demandForecastEnd": "2027-01-14"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 7500,
+   "priceBandHigh": 10500,
+   "shares": 6400000,
+   "faceValue": 500,
+   "secondaryShares": 2900000,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 6400000,
+     "amount": 48000000000,
+     "fee": 1224999937
+    }
+   ],
+   "valuation": {
+    "model": "PER",
+    "basis": "실적치(2026년 3분기 기준 LTM 당기순이익)",
+    "multiple": 16.35,
+    "perShare": 11800,
+    "discount": [
+     11.02,
+     36.44
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260527000839"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260527000839",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261117000140"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -129539,7 +130441,9 @@
    "auditor": "우리회계법인",
    "listingShares": 24237055,
    "offerShares": 7500000
-  }
+  },
+  "corpCode": "01044092",
+  "track": "general"
  },
  {
   "id": "nbe1651f7-20260907",
@@ -129670,24 +130574,86 @@
   }
  },
  {
-  "id": "n48516d55-20260914",
+  "id": "01912128-20260914",
   "name": "(주)태석광학",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2026-09-14",
-   "reviewResult": "2026-10-13"
+   "reviewResult": "2026-10-13",
+   "subscriptionStart": "2027-01-18",
+   "subscriptionEnd": "2027-01-19",
+   "payment": "2027-01-21",
+   "refund": "2027-01-21",
+   "allotmentNotice": "2027-01-21",
+   "registrationFiled": "2026-11-12",
+   "demandForecastStart": "2027-01-07",
+   "demandForecastEnd": "2027-01-13"
   },
   "offer": {
    "underwriters": [
     "신한투자증권 주식회사",
     "대신증권(주)"
-   ]
+   ],
+   "priceBandLow": 17500,
+   "priceBandHigh": 20200,
+   "shares": 2478000,
+   "faceValue": 500,
+   "secondaryShares": 826000,
+   "syndicate": [
+    {
+     "name": "신한투자증권",
+     "role": "대표",
+     "shares": 1734600,
+     "amount": 30355500000,
+     "fee": 647728781
+    },
+    {
+     "name": "대신증권",
+     "role": "대표",
+     "shares": 743400,
+     "amount": 13009500000,
+     "fee": 239570919
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      70,
+      75
+     ],
+     "shares": [
+      1734600,
+      1858500
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      619500,
+      743400
+     ]
+    }
+   },
+   "valuation": {
+    "model": "PER",
+    "basis": "2026년 3분기 연환산 조정 당기순이익",
+    "multiple": 19.53,
+    "perShare": 22104,
+    "discount": [
+     8.61,
+     20.83
+    ]
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260727000478"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260727000478",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000748"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -129718,7 +130684,48 @@
    "auditor": "예일회계법인",
    "listingShares": 8307705,
    "offerShares": 1652994
-  }
+  },
+  "corpCode": "01912128",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "assets": 124484,
+    "liabilities": 38987,
+    "equity": 85496,
+    "revenue": 73150,
+    "operatingIncome": 13372,
+    "netIncome": 9826
+   },
+   {
+    "year": 2025,
+    "assets": 101397,
+    "liabilities": 29658,
+    "equity": 71738,
+    "revenue": 60009,
+    "operatingIncome": 10081,
+    "netIncome": 8464
+   },
+   {
+    "year": 2024,
+    "assets": 44790,
+    "liabilities": 12170,
+    "equity": 32620,
+    "revenue": 44601,
+    "operatingIncome": 12429,
+    "netIncome": 10086
+   },
+   {
+    "year": 2023,
+    "assets": 25950,
+    "liabilities": 5100,
+    "equity": 20850,
+    "revenue": 41886,
+    "operatingIncome": 16215,
+    "netIncome": 12928
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "n7018ff8d-20260917",
@@ -130451,23 +131458,70 @@
   }
  },
  {
-  "id": "nf30cb173-20261030",
+  "id": "02057525-20261030",
   "name": "비엔케이제4호기업인수목적",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
    "preReviewFiled": "2026-10-30",
-   "reviewResult": "2026-12-01"
+   "reviewResult": "2026-12-01",
+   "subscriptionStart": "2027-01-11",
+   "subscriptionEnd": "2027-01-12",
+   "payment": "2027-01-14",
+   "refund": "2027-01-14",
+   "allotmentNotice": "2027-01-14",
+   "registrationFiled": "2026-12-02",
+   "demandForecastStart": "2027-01-05",
+   "demandForecastEnd": "2027-01-06"
   },
   "offer": {
    "underwriters": [
     "(주)비엔케이투자증권"
-   ]
+   ],
+   "priceBandLow": 2000,
+   "shares": 7500000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "BNK투자증권",
+     "role": "대표",
+     "shares": 7500000,
+     "amount": 15000000000,
+     "fee": 450000000
+    }
+   ],
+   "allotment": {
+    "institution": {
+     "pct": [
+      70,
+      75
+     ],
+     "shares": [
+      5250000,
+      5625000
+     ]
+    },
+    "retail": {
+     "pct": [
+      25,
+      30
+     ],
+     "shares": [
+      1875000,
+      2250000
+     ]
+    }
+   },
+   "depositRate": {
+    "institution": 0,
+    "retail": 100
+   }
   },
   "results": {},
   "prices": {},
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20261022000165"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20261022000165",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202000422"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -130492,7 +131546,31 @@
    "auditor": "이촌회계법인",
    "listingShares": 7810000,
    "offerShares": 7500000
-  }
+  },
+  "corpCode": "02057525",
+  "statements": [
+   {
+    "year": 2026,
+    "currentAssets": 2200,
+    "assets": 2200,
+    "currentLiabilities": 8,
+    "liabilities": 1619,
+    "capital": 31,
+    "equity": 581,
+    "operatingIncome": 0,
+    "netIncome": -2
+   },
+   {
+    "year": 2026,
+    "currentAssets": 310,
+    "assets": 310,
+    "currentLiabilities": 8,
+    "liabilities": 8,
+    "capital": 31,
+    "equity": 302
+   }
+  ],
+  "track": "general"
  },
  {
   "id": "n94b34197-20261030",
@@ -137747,7 +138825,9 @@
   },
   "prices": {
    "firstDayClose": 1914,
-   "latest": 1914,
+   "month1": 1900,
+   "month3": 1889,
+   "latest": 1887,
    "latestDate": "2026-12-24"
   },
   "links": {
