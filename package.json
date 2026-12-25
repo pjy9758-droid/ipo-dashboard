@@ -24,6 +24,7 @@
     "dhistory": "tsx collector/disclosure-history.ts",
     "admin": "tsx collector/admin-pack.ts",
     "ai": "tsx collector/ai-briefs.ts",
+    "crosscheck": "tsx collector/crosscheck.ts",
     "corp": "tsx collector/corp-list.ts",
     "ai:peers": "tsx collector/ai-peers.ts",
     "live": "tsx collector/live.ts"

@@ -1,0 +1,24 @@
+import { describe, it, expect } from 'vitest';
+import { crossCheck } from '../../collector/sources/crosscheck';
+import { rec } from '../helpers/record';
+
+describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
+  const row = (rceptNo: string, name: string, reportName = '증권신고서(지분증권)', corpCls = 'E') => ({ corpCode: name, name, rceptNo, reportName, corpCls, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}` });
+  const ok = (id: string, name: string, dates: object, x: object = {}) => rec({ id, name, listingType: 'general', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-01', reviewResult: '2026-10-01', ...dates }, ...x } as never);
+  const F = '2025-01-01';
+  it('finds an approved company whose filing is in DART but not on the site', () => {
+    const x = crossCheck([ok('a', '빠진사', {}), ok('b', '있는사', { registrationFiled: '2026-11-02' })], [row('20261124000001', '빠진사'), row('20261102000001', '있는사')], [], F);
+    expect(x.problems).toEqual([{ name: '빠진사', what: '신고서 2026-11-24 제출(DART), 사이트에는 없음' }]); expect(x.filings).toBe(2);
+  });
+  it('does not complain about withdrawn filings, companies not under review, or filings before the request', () => {
+    expect(crossCheck([ok('a', '철회사', {}), ok('c', '전사', {})], [row('20261101000001', '철회사'), row('20261110000001', '철회사', '철회신고서'), row('20261101000002', '남의사'), row('20260101000001', '전사')], [], F).problems).toEqual([]);
+  });
+  it('a rights issue after listing is not a missing filing', () => {
+    expect(crossCheck([ok('a', '상장사', { registrationFiled: '2026-10-05', listing: '2026-11-20' })], [row('20261005000001', '상장사'), row('20261201000001', '상장사', '증권신고서(지분증권)', 'K')], [], F).problems).toEqual([]);
+  });
+  it('finds a listed company missing from the site, or with a listing day more than a week off', () => {
+    const corps = [{ name: '새상장', code: '000001', listed: '2026-11-11' }, { name: '다른날', code: '000002', listed: '2026-11-11' }, { name: '같은날', code: '000003', listed: '2026-11-11' }, { name: '옛상장', code: '000004', listed: '2020-01-01' }];
+    const x = crossCheck([ok('d', '다른날', { registrationFiled: '2026-10-05', listing: '2026-10-11' }), ok('e', '옛이름', { registrationFiled: '2026-10-05', listing: '2026-11-13' }, { stockCode: '000003' })], [], corps, F);
+    expect(x.problems.map(p => p.name)).toEqual(['새상장', '다른날']); expect(x.listings).toBe(3);
+  });
+});

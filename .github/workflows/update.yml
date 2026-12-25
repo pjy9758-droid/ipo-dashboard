@@ -151,6 +151,12 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: npm run corp
+      - name: Cross-check against DART filings and the exchange list (교차검증)
+        id: crosscheck
+        timeout-minutes: 10
+        continue-on-error: true   # 어긋난 곳이 있으면 자료는 올리되 관리자에게 알린다
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run crosscheck
       - name: AI similar companies from filings (유사기업)
         id: aipeers
         timeout-minutes: 40
