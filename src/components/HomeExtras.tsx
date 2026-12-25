@@ -80,14 +80,14 @@ export function TempCard({ records, today }: { records: IpoRecord[]; today: stri
   );
 }
 
-/** 휴대폰 맨 위 오른쪽: 이모지와 온도만. 누르면 온도계 카드가 바로 아래에 펼쳐진다 (PC는 아래쪽 카드 그대로) */
+/** 휴대폰 맨 위 오른쪽: 온도계 그림과 온도만. 누르면 온도계 카드가 바로 아래에 펼쳐진다 (PC는 아래쪽 카드 그대로) */
 export function TempMini({ records, today }: { records: IpoRecord[]; today: string }) {
   const t = useMemo(() => marketTemperature(records, today), [records, today]);
   const [open, setOpen] = useState(false);
   if (!t) return null;
   return (
     <>
-      <button type="button" className={`${s.mini} ${s[t.level]}`} data-testid="temp-mini" aria-expanded={open} aria-label={`IPO 온도 ${t.score}점, ${LEVEL[t.level].text}, 자세히 보기`} onClick={() => setOpen(o => !o)}><span>🌡️</span>{t.score}°</button>
+      <button type="button" className={`${s.mini} ${s[t.level]}`} data-testid="temp-mini" aria-expanded={open} aria-label={`IPO 온도 ${t.score}점, ${LEVEL[t.level].text}, 자세히 보기`} onClick={() => setOpen(o => !o)}><ThermoIcon score={t.score} />{t.score}°</button>
       {open && <div className={s.miniCard}><TempCard records={records} today={today} /></div>}
     </>
   );

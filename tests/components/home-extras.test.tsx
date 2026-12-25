@@ -125,9 +125,9 @@ describe('서로 안 맞는 경쟁률과 청약 건수', () => {
 
 describe('휴대폰 맨 위 온도', () => {
   const rs = [...Array.from({ length: 20 }, (_, i) => L(`o${i}`, `2026-0${1 + (i % 6)}-10`, 500, 0.1, 12000)), ...Array.from({ length: 10 }, (_, i) => L(`h${i}`, `2026-12-${String(1 + i).padStart(2, '0')}`, 1000, 0.3, 20000))];
-  it('shows only the thermometer emoji and the degrees, and a tap opens and closes the full card', () => {
+  it('shows only the drawn thermometer of the card and the degrees, and a tap opens and closes the full card', () => {
     render(<TempMini records={rs} today={TODAY} />);
-    const b = screen.getByTestId('temp-mini'); expect(b.textContent).toMatch(/^🌡️\d+°$/); expect(b.getAttribute('aria-label')).toMatch(/^IPO 온도 \d+점, 뜨거움/);
+    const b = screen.getByTestId('temp-mini'); expect(b.textContent).toMatch(/^\d+°$/); expect(within(b).getByTestId('temp-icon').tagName).toBe('svg'); expect(b.getAttribute('aria-label')).toMatch(/^IPO 온도 \d+점, 뜨거움/);
     expect(screen.queryByTestId('temp')).toBeNull();
     fireEvent.click(b); expect(b.getAttribute('aria-expanded')).toBe('true'); expect(screen.getByTestId('temp').textContent).toContain('기관경쟁률');
     fireEvent.click(b); expect(screen.queryByTestId('temp')).toBeNull();
