@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { render, screen, cleanup, fireEvent, within, act } from '@testing-library/react';
 import { CalendarBoard } from '@/components/CalendarBoard';
 import { SiteNav } from '@/components/SiteNav';
@@ -126,5 +127,24 @@ describe('달력 고르기 양식 (상장 리스트와 같은 체크 상자)', (
     expect(screen.getAllByTestId('cal-bar').length).toBe(before);
     fireEvent.click(kospi); fireEvent.click(within(mk).getByRole('button', { name: '코스닥' }));
     expect(screen.getAllByTestId('cal-bar').length).toBe(before);
+  });
+});
+
+describe('휴대폰 달력: 범례를 눌러 골라 보기', () => {
+  const key = () => within(screen.getByRole('group', { name: '일정 골라 보기' })).getAllByRole('checkbox');
+  const day = (d: number) => screen.getAllByTestId('cal-day').find(b => b.textContent === String(d) && !b.hasAttribute('data-out'))!;
+  const dots = () => new Set([...document.querySelectorAll('[data-dot]')].map(e => e.getAttribute('data-dot')));
+  it('fits one line with short names, and a tap keeps only that kind; a second tap brings all back', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    expect(key().map(b => b.textContent)).toEqual(['청약', '상장', '수요', '납입', '신고', '해제', '만료']);
+    expect(key()[5].getAttribute('aria-label')).toBe('확약 해제 일정만 보기');
+    const all = dots(); fireEvent.click(key()[1]); expect([...dots()]).toEqual(['listing']); expect(key()[1].getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(day(18)); expect(screen.getAllByTestId('cal-item')).toHaveLength(1);
+    fireEvent.click(key()[0]); expect(dots()).toEqual(new Set(['listing', 'subscription']));
+    fireEvent.click(key()[0]); fireEvent.click(key()[1]); expect(dots()).toEqual(all);
+  });
+  it('phones have no second picker under the calendar', () => {
+    const css = readFileSync('src/components/calendar.module.css', 'utf-8');
+    expect(css).toMatch(/\.cal, \.wrap > \[data-noprint\] \{ display: none; \}/); expect(css).not.toMatch(/\[data-noprint\] \{ order/);
   });
 });

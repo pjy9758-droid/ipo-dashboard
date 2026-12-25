@@ -109,7 +109,9 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
           <button type="button" aria-label="앞 달 보기" onClick={() => move(-1)}>‹</button><b>{mm.replace('-', '.')}</b><button type="button" aria-label="뒤 달 보기" onClick={() => move(1)}>›</button>
           {!thisMonth && <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달로</button>}
         </div>
-        <div className={s.pKey} aria-hidden="true">{ORDER.map(k => <span key={k}><i className={`${s.pDot} ${s[k]}`} />{CAL_KINDS.find(x => x.key === k)!.label}</span>)}</div>
+        <div className={s.pKey} role="group" aria-label="일정 골라 보기" data-some={kinds.length ? '' : undefined}>{ORDER.map(k => (
+          <button key={k} type="button" role="checkbox" aria-checked={kinds.includes(k)} aria-label={`${CAL_KINDS.find(x => x.key === k)!.label} 일정만 보기`} onClick={() => setKinds(flip(kinds, k))}><i className={`${s.pDot} ${s[k]}`} />{CAL_SHORT[k]}</button>
+        ))}</div>
         <div className={s.pGrid}>
           {DOW.map(d => <span key={d} className={s.pDow}>{d}</span>)}
           {weeks.flat().map(d => {

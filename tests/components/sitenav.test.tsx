@@ -17,7 +17,7 @@ describe('묶음 메뉴', () => {
   it('a group opens its first page', () => {
     render(<SiteNav current="home" />);
     const href = (n: string) => top().find(a => a.textContent!.replace(/실무$/, '') === n)!.getAttribute('href');
-    expect(href('일정')).toMatch(/^\/calendar\/?$/);
+    expect(href('일정')).toMatch(/^\/subscriptions\/?$/);   // 청약 한눈에 보기가 맨 앞 (사용자 요청)
     expect(href('IPO 기업')).toMatch(/^\/listings\/?$/);
     expect(href('통계')).toMatch(/^\/stats\/?$/);
     expect(href('주관사')).toMatch(/^\/brokers\/?$/);
@@ -34,7 +34,7 @@ describe('묶음 메뉴', () => {
     render(<SiteNav current="overhang" />);
     expect(top().find(a => a.textContent === '일정')!.className).toMatch(/on/);
     const tabs = within(sub()!).getAllByRole('link');
-    expect(tabs.map(a => a.textContent)).toEqual(['공모 캘린더', '청약 한눈에 보기', '공모주 청약 안내', '주간 리포트', '오버행']);
+    expect(tabs.map(a => a.textContent)).toEqual(['청약 한눈에 보기', '공모 캘린더', '공모주 청약 안내', '주간 리포트', '오버행']);
     expect(tabs[4].getAttribute('aria-current')).toBe('page');
   });
   it('groups hold the right pages', () => {
