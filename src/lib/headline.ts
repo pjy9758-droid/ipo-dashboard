@@ -1,5 +1,5 @@
 import type { IpoRecord } from './types';
-import { addDays } from './dates';
+import { addDays, weekStartOf } from './dates';
 import { currentStage } from './stage';
 
 export type EventKind = '수요예측' | '청약' | '상장';
@@ -20,18 +20,10 @@ export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] 
   return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
 }
 
-/** 그 주 월~금 날짜별 일정 (지난 날도 보임, 주말이면 다음 주 월~금) */
+/** 그 주 월~금 날짜별 일정. 지난 날도 보이고, 주말에는 끝나는 주를 그대로 둔다 (신규 청구 수와 같은 월~일 기준) */
 export function weekSchedule(records: IpoRecord[], today: string): { date: string; events: { id: string; name: string; kind: EventKind }[] }[] {
-  const dow = new Date(`${today}T00:00:00Z`).getUTCDay();   // 0 일 … 6 토
-  const start = dow === 6 ? addDays(today, 2) : dow === 0 ? addDays(today, 1) : addDays(today, 1 - dow);
-  const startDow = new Date(`${start}T00:00:00Z`).getUTCDay();
-  const all = events(records);
-  const days = [];
-  for (let i = 0; i <= 5 - startDow; i++) {
-    const date = addDays(start, i);
-    days.push({ date, events: all.filter(e => e.date === date).map(({ id, name, kind }) => ({ id, name, kind })) });
-  }
-  return days;
+  const start = weekStartOf(today), all = events(records);
+  return [0, 1, 2, 3, 4].map(i => addDays(start, i)).map(date => ({ date, events: all.filter(e => e.date === date).map(({ id, name, kind }) => ({ id, name, kind })) }));
 }
 
 /** 다음 주 월~금에 시작하는 수요예측·청약과 상장하는 회사 (철회·미승인은 뺀다) */

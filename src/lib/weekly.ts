@@ -1,14 +1,10 @@
 import type { IpoRecord } from './types';
-import { addDays } from './dates';
+import { addDays, weekStartOf } from './dates';
 import { returnOf } from './format';
 import { medianInstitutionalCompetition } from './stats';
 import { calendarEvents, type CalEvent } from './calendar';
 
-/** 그 주의 월요일 (월~일) */
-export function weekStartOf(d: string): string {
-  const dow = new Date(`${d}T00:00:00Z`).getUTCDay();   // 0=일
-  return addDays(d, -((dow + 6) % 7));
-}
+export { weekStartOf };
 
 export interface WeeklyReport {
   start: string; end: string;

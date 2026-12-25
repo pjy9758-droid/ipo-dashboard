@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { weekSchedule, upcomingEvents, todayHeadline } from '@/lib/headline';
+import { nextWeek, weekSchedule, upcomingEvents, todayHeadline } from '@/lib/headline';
 import { rec } from '../helpers/record';
 
 describe('weekSchedule', () => {
@@ -20,8 +20,14 @@ describe('weekSchedule', () => {
     expect(w.map(d => d.date)).toEqual(['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18']);
     expect(w[1].events).toEqual([{ id: 'ga', name: '가', kind: '수요예측' }]);
   });
-  it('on a weekend shows next Monday–Friday', () =>
-    expect(weekSchedule(rs, '2026-12-12').map(d => d.date)[0]).toBe('2026-12-14'));
+  it('on a weekend still shows the week that is ending, like the counts of new filings (월~일이 한 주)', () => {
+    for (const d of ['2026-12-12', '2026-12-13']) expect(weekSchedule(rs, d).map(x => x.date), d).toEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']);
+    expect(weekSchedule(rs, '2026-12-14')[0].date).toBe('2026-12-14');
+  });
+  it('on a weekend 다음 주 is the coming Monday, not the week after it', () => {
+    const l = [rec({ id: 'mon', name: '월상장', dates: { listing: '2026-12-28' } }), rec({ id: 'far', name: '다다음', dates: { listing: '2027-01-05' } })];
+    for (const d of ['2026-12-25', '2026-12-26', '2026-12-27']) expect(nextWeek(l, d).find(x => x[0] === '상장')![1], d).toEqual(['mon']);
+  });
   it('upcoming events after today, sorted', () => {
     expect(upcomingEvents(rs, '2026-12-17')[0]).toEqual({ date: '2026-12-17', id: 'na', name: '나', kind: '청약' });
   });

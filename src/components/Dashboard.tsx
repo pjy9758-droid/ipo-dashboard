@@ -24,7 +24,7 @@ import { approvalOf, currentStage } from '@/lib/stage';
 import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, breakName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
-import { toKstDate, daysBetween, addDays, openYear } from '@/lib/dates';
+import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import s from './dashboard.module.css';
@@ -106,7 +106,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!approvalOf(r, today)).length;
   const head = todayHeadline(live, today, waiting), next = nextWeek(live, today);
   // 이번 주(월요일~오늘) 변화
-  const monday = addDays(today, -((new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7));
+  const monday = weekStartOf(today);
   const inWeek = (d?: string) => !!d && d >= monday && d <= today;
   const wkFiled = live.filter(r => inWeek(r.dates.preReviewFiled)).length;
   const wkApproved = live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).length;

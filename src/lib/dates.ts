@@ -45,3 +45,9 @@ export function addMonths(d: string, n: number): string {
 
 /** 연도 하나로 여는 화면(순위, 시장 숫자 등)의 처음 연도: 3월까지는 올해 자료가 거의 없어 작년으로 연다 */
 export const openYear = (today: string): number => Number(today.slice(0, 4)) - (today.slice(5, 7) <= '03' ? 1 : 0);
+
+/** 그 주의 월요일 (월~일). '이번 주'와 '다음 주'는 어디서나 이 기준 */
+export function weekStartOf(d: string): string {
+  const dow = new Date(`${d}T00:00:00Z`).getUTCDay();   // 0=일
+  return addDays(d, -((dow + 6) % 7));
+}
