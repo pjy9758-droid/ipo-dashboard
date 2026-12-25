@@ -27,7 +27,7 @@ describe('심사 단계의 최대주주 칸', () => {
   });
   it('review and result tabs show the largest holder and stake instead of the track', () => {
     open(/예비심사 중/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
-    expect(row('심사중사').getByTestId('holder').textContent).toBe('진백글로벌55.54%'); expect(row('심사중사').getByTestId('holder-phone').textContent).toBe('최대주주 진백글로벌 55.54%');
+    expect(row('심사중사').getByTestId('holder').textContent).toBe('진백글로벌55.54%'); expect(row('심사중사').queryByTestId('holder-phone')).toBeNull();
     expect(row('스팩사').getByTestId('holder').textContent!.trim()).toBe('위벤처스'); expect(row('스팩사').getByTestId('track-inline').textContent).toBe('스팩');
     expect(row('합병사').getByTestId('holder').textContent!.trim()).toBe('미확인'); expect(row('합병사').queryByTestId('holder-phone')).toBeNull();
   });
@@ -40,6 +40,6 @@ describe('심사 단계의 최대주주 칸', () => {
   });
   it('the waiting tab shows the largest holder too', () => {
     open(/공모 대기/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
-    expect(row('대기사').getByTestId('holder').textContent).toBe('이제환30%'); expect(row('대기사').getByTestId('holder-phone').textContent).toBe('최대주주 이제환 30%');
+    expect(row('대기사').getByTestId('holder').textContent).toBe('이제환30%'); expect(row('대기사').queryByTestId('holder-phone')).toBeNull();
   });
 });

@@ -56,7 +56,7 @@
 .r { text-align: right; }
 .list { list-style: none; }
 .row { padding: 16px 8px; border-bottom: 1px solid var(--g100); }
-.row:hover { background: var(--g50); }
+@media (hover: hover) { .row:hover { background: var(--g50); } }
 .rank { font-size: 15px; font-weight: 600; color: var(--accent); }
 .nm { min-width: 0; }
 .nm b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
@@ -488,8 +488,6 @@
 /* 심사 단계: 트랙 칸 자리에 최대주주와 지분율. 아는 트랙·유형은 회사 이름 옆에 남긴다 */
 .list .holder b { display: block; font-size: 13.5px; line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .trackShown { display: inline; }
-.nm .holderPhone { display: none; }
-@media (max-width: 960px) { .nm .holderPhone { display: block; margin-top: 3px; white-space: normal; word-break: keep-all; } }
 @media (min-width: 1200px) { .listhead.hdList, .list.hdList .row { grid-template-columns: 22px minmax(140px, 1.3fr) 128px; } }
 @media (min-width: 961px) and (max-width: 1199px) { .listhead.hdList, .list.hdList .row { grid-template-columns: 20px minmax(112px, 1.2fr) 108px; } .list .holder b { font-size: 12.5px; letter-spacing: -.03em; } }
 .list.hdList .nm b { white-space: normal; overflow: visible; word-break: keep-all; overflow-wrap: anywhere; line-height: 1.3; }   /* 이 세 탭은 긴 회사 이름도 두 줄로 다 보이게 (나눌 자리는 breakName) */
