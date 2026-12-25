@@ -13,6 +13,8 @@ import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 
 const LANES = 4;
+/** 휴대폰 점과 그날 목록의 순서: 청약과 상장 먼저 */
+const ORDER: CalKind[] = ['subscription', 'listing', 'demand', 'payment', 'filing', 'unlock', 'expiry'];
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 
@@ -23,7 +25,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
   const [markets, setMarkets] = useState<Market[]>([]);
   const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
   const [q, setQ] = useState('');
-  const [past, setPast] = useState(false);   // 휴대폰 목록: 이번 달의 지난 일정을 펼쳤는지
+  const [day, setDay] = useState<string>();   // 휴대폰 달력에서 누른 날
   const all = useMemo(() => calendarEvents(records), [records]);
   const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
@@ -33,11 +35,12 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
   const nowN = events.filter(e => e.start <= today && e.end >= today).length;
   const soon = addDays(today, 14);
   const nextN = events.filter(e => e.start > today && e.start <= soon).length;
-  // 휴대폰 목록 (시작일 기준). 이번 달은 오늘부터 보이고 끝난 일정은 접는다. 다른 달이거나 검색 중이면 모두
-  const listed = events.filter(e => e.start.slice(0, 7) === mm).sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
-  const fold = mm === today.slice(0, 7) && !q.trim();
-  const over = fold ? listed.filter(e => e.end < today).length : 0;
-  const phone = over && !past ? listed.filter(e => e.end >= today) : listed;
+  // 휴대폰: 누른 날, 없으면 오늘(이번 달)부터 일정이 있는 첫날. 검색 중이면 그 달의 결과를 모두
+  const on = (d: string) => inMonth.filter(e => e.start <= d && e.end >= d).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+  const days = weeks.flat().filter(d => d.slice(0, 7) === mm), thisMonth = mm === today.slice(0, 7), from = days.filter(d => !thisMonth || d >= today);
+  const picked = day && day.slice(0, 7) === mm ? day : from.find(d => on(d).length) ?? (thisMonth ? today : days[0]);
+  const listed = q.trim() ? [...inMonth].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)) : on(picked);
+  const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
   const move = (d: number) => setYm(({ y, m }) => { const t = y * 12 + (m - 1) + d; return { y: Math.floor(t / 12), m: (t % 12) + 1 }; });
   const chip = (on: boolean) => `${s.chip} ${on ? s.on : ''}`;
 
@@ -51,7 +54,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
         </p>
       </header>
       <FilterBar>
-        <FilterGroup label="월" aria="달 고르기">
+        <FilterGroup label="월" aria="달 고르기" testId="cal-month">
           <button type="button" className={s.chip} aria-label="이전 달" onClick={() => move(-1)}>‹</button>
           <b className={s.month}>{ym.y}.{String(ym.m).padStart(2, '0')}</b>
           <button type="button" className={s.chip} aria-label="다음 달" onClick={() => move(1)}>›</button>
@@ -100,25 +103,39 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
           );
         })}
       </div>
-      {/* 휴대폰: 달력 대신 날짜별 목록 (시작일 기준) */}
-      <ol data-testid="cal-list" className={s.list}>
-        {over > 0 && <li className={s.pastRow}><button type="button" aria-expanded={past} onClick={() => setPast(!past)}>{past ? '지난 일정 접기' : `지난 일정 ${over}건 보기`}</button></li>}
-        {over > 0 && !past && phone.length === 0 && <li className={s.pastRow}>이번 달 남은 일정 없음</li>}
-        {phone.map(e => {
-          const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
-          const on = e.start <= today && e.end >= today;
-          return (
-            <li key={`${e.id}-${e.kind}-${e.note ?? ''}`} data-testid="cal-item" data-today={on ? '' : undefined} className={on ? s.liOn : ''}>
-              <span className={s.liDate}>{md(e.start)} {DOW[new Date(`${e.start}T00:00:00Z`).getUTCDay()]}</span>
-              <b className={`${s.liKind} ${s[e.kind]}`}>{CAL_KINDS.find(k => k.key === e.kind)!.label}{e.note ? ` ${e.note}` : ''}</b>
-              <Link href={`/company/${e.id}/`} className={s.liName}>{e.name}</Link>
-              {e.end !== e.start && <small> ~{md(e.end)}</small>}
-              <em className={s.liInfo}><MetaLine parts={[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])]} /></em>
+      {/* 휴대폰: 날짜마다 색 점, 누르면 아래에 그날 일정 */}
+      <section className={s.phone} aria-label="휴대폰 달력">
+        <div className={s.pNav}>
+          <button type="button" aria-label="앞 달 보기" onClick={() => move(-1)}>‹</button><b>{mm.replace('-', '.')}</b><button type="button" aria-label="뒤 달 보기" onClick={() => move(1)}>›</button>
+          {!thisMonth && <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달로</button>}
+        </div>
+        <div className={s.pKey} aria-hidden="true">{ORDER.map(k => <span key={k}><i className={`${s.pDot} ${s[k]}`} />{CAL_KINDS.find(x => x.key === k)!.label}</span>)}</div>
+        <div className={s.pGrid}>
+          {DOW.map(d => <span key={d} className={s.pDow}>{d}</span>)}
+          {weeks.flat().map(d => {
+            const out = d.slice(0, 7) !== mm, es = out ? [] : on(d);
+            return (
+              <button key={d} type="button" data-testid="cal-day" data-out={out ? '' : undefined} disabled={out} aria-current={!out && !q.trim() && d === picked ? 'date' : undefined} aria-label={out ? undefined : `${md(d)} 일정 ${es.length}건`}
+                className={`${s.pDay} ${d === today ? s.pToday : ''}`} onClick={() => { setQ(''); setDay(d); }}>
+                <em>{Number(d.slice(8))}</em><span>{ORDER.filter(k => es.some(e => e.kind === k)).map(k => <i key={k} data-dot={k} className={`${s.pDot} ${s[k]}`} />)}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className={s.pPicked} data-testid="cal-picked">{q.trim() ? '검색 결과' : <>{md(picked)} {DOW[new Date(`${picked}T00:00:00Z`).getUTCDay()]}{picked === today && <em>오늘</em>}</>}<small>{listed.length}건</small></p>
+        <ol data-testid="cal-list" className={s.list}>
+          {!listed.length && <li className={s.pNone}>일정 없음</li>}
+          {listed.map(e => (
+            <li key={`${e.id}-${e.kind}-${e.note ?? ''}`} data-testid="cal-item">
+              <span className={s.pKind}><i className={`${s.pDot} ${s[e.kind]}`} />{CAL_KINDS.find(k => k.key === e.kind)!.label}{e.note && <small>{e.note}</small>}</span>
+              <Link href={`/company/${e.id}/`}>{e.name}</Link>
+              <span className={s.pWhen}>{md(e.start)}{e.end !== e.start && `~${e.end.slice(0, 7) === e.start.slice(0, 7) ? Number(e.end.slice(8)) : md(e.end)}`}</span>
+              <em><MetaLine parts={[MARKET_LABEL[e.market], e.brokers[0] && brokerShort(e.brokers[0])]} /></em>
             </li>
-          );
-        })}
-      </ol>
-      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준, 확약 해제는 기관 확약이 있는 상장사의 상장일부터 15일·1·3·6개월 뒤, 승인 만료는 승인 후 신고서를 내지 않은 회사의 승인 6개월 뒤 (상장일·승인일로 계산한 날짜라 실제와 하루쯤 다를 수 있음), 막대를 누르면 기업 페이지, 한 칸에 {LANES}줄까지 보이고 나머지는 +N</p>
+          ))}
+        </ol>
+      </section>
+      <p className={s.note}>KIND 공모기업·DART 증권신고서 일정 기준, 확약 해제는 기관 확약이 있는 상장사의 상장일부터 15일·1·3·6개월 뒤, 승인 만료는 승인 후 신고서를 내지 않은 회사의 승인 6개월 뒤 (상장일·승인일로 계산한 날짜라 실제와 하루쯤 다를 수 있음)<span className={s.pcOnly}>, 막대를 누르면 기업 페이지, 한 칸에 {LANES}줄까지 보이고 나머지는 +N</span></p>
     </main>
   );
 }

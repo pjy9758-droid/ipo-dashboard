@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
-import { TempCard, AllotCalc } from '@/components/HomeExtras';
+import { readFileSync } from 'node:fs';
+import { TempCard, TempMini, AllotCalc } from '@/components/HomeExtras';
 import { rec } from '../helpers/record';
 
 afterEach(cleanup);
@@ -119,5 +120,23 @@ describe('서로 안 맞는 경쟁률과 청약 건수', () => {
     expect(screen.getByRole('status').textContent).toBe('두 값이 서로 맞지 않습니다. 경쟁률 1,000:1에 10,000건이면 한 건당 평균 3억원을 낸 셈입니다. 청약 건수를 확인하십시오.');
     set('청약 건수', '250000'); expect(screen.queryByRole('status')).toBeNull();
     set('경쟁률', '2'); expect(screen.getByRole('status').textContent).toBe('두 값이 서로 맞지 않습니다. 경쟁률 2:1에 250,000건이면 한 건당 평균 8주로, 최소 청약인 10주보다 적습니다. 경쟁률이나 청약 건수를 확인하십시오.');
+  });
+});
+
+describe('휴대폰 맨 위 온도', () => {
+  const rs = [...Array.from({ length: 20 }, (_, i) => L(`o${i}`, `2026-0${1 + (i % 6)}-10`, 500, 0.1, 12000)), ...Array.from({ length: 10 }, (_, i) => L(`h${i}`, `2026-12-${String(1 + i).padStart(2, '0')}`, 1000, 0.3, 20000))];
+  it('shows only the thermometer emoji and the degrees, and a tap opens and closes the full card', () => {
+    render(<TempMini records={rs} today={TODAY} />);
+    const b = screen.getByTestId('temp-mini'); expect(b.textContent).toMatch(/^🌡️\d+°$/); expect(b.getAttribute('aria-label')).toMatch(/^IPO 온도 \d+점, 뜨거움/);
+    expect(screen.queryByTestId('temp')).toBeNull();
+    fireEvent.click(b); expect(b.getAttribute('aria-expanded')).toBe('true'); expect(screen.getByTestId('temp').textContent).toContain('기관경쟁률');
+    fireEvent.click(b); expect(screen.queryByTestId('temp')).toBeNull();
+  });
+  it('draws nothing with too few listings, and only phones swap the lower card for it', () => {
+    expect(render(<TempMini records={[]} today={TODAY} />).container.innerHTML).toBe('');
+    const css = readFileSync('src/components/homeextras.module.css', 'utf8');
+    expect(css).toMatch(/\.mini, \.miniCard \{ display: none; \}/);
+    expect(css).toMatch(/@media \(max-width: 640px\) \{[^@]*\.stack \[data-testid='temp'\] \{ display: none; \}/);
+    expect(readFileSync('src/components/Dashboard.tsx', 'utf8')).toMatch(/className=\{s\.heroTop\}[^\n]*<TempMini /);
   });
 });

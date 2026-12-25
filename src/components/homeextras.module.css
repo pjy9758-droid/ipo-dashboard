@@ -51,3 +51,12 @@
 @media (max-width: 640px) { .parts { font-size: 13px; } }
 .odd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--accent); word-break: keep-all; }
 .m em { white-space: nowrap; display: inline-block; }   /* 38점이 3과 8점으로 쪼개지지 않게 */
+/* 휴대폰: 온도계는 맨 위 오른쪽의 이모지와 온도로 대신하고, 누르면 그 아래에 카드가 펼쳐진다 */
+.mini, .miniCard { display: none; }
+@media (max-width: 640px) {
+  .mini { display: inline-flex; align-items: center; gap: 2px; margin: -8px -8px -8px auto; padding: 8px; font: inherit; font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; background: none; border: 0; cursor: pointer; }
+  .mini:focus-visible { outline: 2px solid var(--g900); border-radius: 8px; }
+  .miniCard { display: block; flex: 0 0 100%; margin-bottom: 16px; }
+  .stack [data-testid='temp'] { display: none; }
+}
+@media (max-width: 340px) { .mini { font-size: 15px; } }

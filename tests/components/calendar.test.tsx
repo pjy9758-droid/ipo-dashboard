@@ -53,20 +53,36 @@ describe('CalendarBoard', () => {
   });
 });
 
-describe('휴대폰용 날짜별 목록', () => {
-  it('lists this month\'s events by start date, today marked, linking to the company', () => {
+describe('휴대폰 달력: 날짜마다 색 점, 누르면 아래에 그날 일정', () => {
+  const day = (d: number) => screen.getAllByTestId('cal-day').find(b => b.textContent === String(d) && !b.hasAttribute('data-out'))!;
+  const items = () => screen.queryAllByTestId('cal-item').map(li => li.textContent);
+  const dots = (d: number) => [...day(d).querySelectorAll('[data-dot]')].map(e => e.getAttribute('data-dot'));
+  it('opens on today and lists what runs that day, each linking to the company', () => {
     render(<CalendarBoard records={records} today={T} />);
-    const list = screen.getByTestId('cal-list');
-    fireEvent.click(screen.getByRole('button', { name: /지난 일정 \d+건 보기/ }));
-    const items = within(list).getAllByTestId('cal-item').map(li => li.textContent);
-    expect(items).toEqual([
-      '12.1 화수요예측가나 ~12.7코스닥 유진',
-      '12.10 목청약가나 ~12.11코스닥 유진',
-      '12.15 화청약다라 ~12.16코스피 삼성',
-      '12.18 금상장가나코스닥 유진',
-    ]);
-    expect(within(list).getAllByTestId('cal-item')[2].hasAttribute('data-today')).toBe(true);
-    expect(within(list).getByRole('link', { name: /다라/ }).getAttribute('href')).toMatch(/\/company\/b\/?$/);
+    expect(day(15).getAttribute('aria-current')).toBe('date'); expect(screen.getByTestId('cal-picked').textContent).toBe('12.15 화오늘1건');
+    expect(items()).toEqual(['청약다라12.15~16코스피 삼성']);
+    expect(within(screen.getByTestId('cal-list')).getByRole('link', { name: '다라' }).getAttribute('href')).toMatch(/\/company\/b\/?$/);
+  });
+  it('puts one dot per kind on every day of a span, and a tap shows that day', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    expect([dots(1), dots(7), dots(8), dots(10), dots(11), dots(18)]).toEqual([['demand'], ['demand'], [], ['subscription'], ['subscription'], ['listing']]);
+    fireEvent.click(day(3)); expect(items()).toEqual(['수요예측가나12.1~7코스닥 유진']);
+    fireEvent.click(day(8)); expect(screen.getByTestId('cal-list').textContent).toContain('일정 없음');
+  });
+  it('moves by month, opening on the first day with something, and filters thin the dots', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    fireEvent.click(screen.getByRole('button', { name: '앞 달 보기' })); expect(items()).toEqual(['상장지난달11.5코스닥']);
+    fireEvent.click(screen.getByRole('button', { name: '뒤 달 보기' })); fireEvent.click(within(screen.getByRole('group', { name: '일정 구분' })).getByRole('button', { name: '상장' }));
+    expect(dots(10)).toEqual([]); expect(dots(18)).toEqual(['listing']);
+  });
+  it('when today has nothing, opens on the next day that has', () => {
+    render(<CalendarBoard records={[rec({ id: 'n', name: '다음사', dates: { listing: '2026-12-28' } })]} today="2026-12-25" />);
+    expect(screen.getByTestId('cal-picked').textContent).toContain('12.28 월'); expect(items()).toEqual(['상장다음사12.28코스닥']);
+  });
+  it('a search lists every match of the month at once', () => {
+    render(<CalendarBoard records={records} today={T} />);
+    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '가나' } });
+    expect(items()).toHaveLength(3); expect(screen.getByTestId('cal-picked').textContent).toBe('검색 결과3건');
   });
 });
 
@@ -76,9 +92,9 @@ describe('새 일정 구분', () => {
     const x = rec({ id: 'x', name: '확약사', dates: { listing: '2026-11-18' }, results: { lockupRatio: 0.3 } });
     render(<CalendarBoard records={[x]} today="2026-12-10" />);
     fireEvent.click(screen.getByRole('button', { name: '확약 해제' }));
-    fireEvent.click(screen.getByRole('button', { name: /지난 일정 \d+건 보기/ }));
+    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '확약사' } });
     const items = screen.getAllByTestId('cal-item').map(li => li.textContent);
-    expect(items).toEqual([expect.stringContaining('확약 해제 15일'), expect.stringContaining('확약 해제 1개월')]);
+    expect(items).toEqual([expect.stringContaining('15일'), expect.stringContaining('1개월')]);
     expect(screen.getByRole('button', { name: '승인 만료' })).toBeTruthy();
   });
 });
@@ -110,31 +126,5 @@ describe('달력 고르기 양식 (상장 리스트와 같은 체크 상자)', (
     expect(screen.getAllByTestId('cal-bar').length).toBe(before);
     fireEvent.click(kospi); fireEvent.click(within(mk).getByRole('button', { name: '코스닥' }));
     expect(screen.getAllByTestId('cal-bar').length).toBe(before);
-  });
-});
-
-
-describe('휴대폰 목록은 오늘부터', () => {
-  const T2 = '2026-12-23';
-  const c = (id: string, name: string, listing: string) => rec({ id, name, dates: { listing } });
-  const rs = [c('p', '지난사', '2026-12-04'), c('t', '오늘사', '2026-12-23'), c('n', '다음사', '2026-12-28')];
-  const names = () => within(screen.getByTestId('cal-list')).queryAllByTestId('cal-item').map(li => li.querySelector('a')!.textContent);
-  it('folds what is over this month behind a button that opens it', () => {
-    render(<CalendarBoard records={rs} today={T2} />);
-    expect(names()).not.toContain('지난사'); expect(names()).toEqual(expect.arrayContaining(['오늘사', '다음사']));
-    const b = within(screen.getByTestId('cal-list')).getByRole('button', { name: /지난 일정 \d+건 보기/ });
-    fireEvent.click(b); expect(names()[0]).toBe('지난사');
-    fireEvent.click(within(screen.getByTestId('cal-list')).getByRole('button', { name: '지난 일정 접기' })); expect(names()).not.toContain('지난사');
-  });
-  it('shows everything for another month and while searching', () => {
-    render(<CalendarBoard records={rs} today={T2} />);
-    fireEvent.change(screen.getByLabelText('회사명·주관사 검색'), { target: { value: '지난사' } });
-    expect(names()).toContain('지난사');
-    cleanup(); render(<CalendarBoard records={[c('o', '지난달사', '2026-11-20')]} today={T2} />);
-    fireEvent.click(screen.getByRole('button', { name: '이전 달' })); expect(names()).toContain('지난달사');
-  });
-  it('says so when nothing is left this month', () => {
-    render(<CalendarBoard records={[c('p', '지난사', '2026-12-04')]} today="2026-12-31" />);
-    expect(screen.getByTestId('cal-list').textContent).toContain('이번 달 남은 일정 없음');
   });
 });

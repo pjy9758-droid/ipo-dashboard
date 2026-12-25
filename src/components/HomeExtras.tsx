@@ -80,6 +80,19 @@ export function TempCard({ records, today }: { records: IpoRecord[]; today: stri
   );
 }
 
+/** 휴대폰 맨 위 오른쪽: 이모지와 온도만. 누르면 온도계 카드가 바로 아래에 펼쳐진다 (PC는 아래쪽 카드 그대로) */
+export function TempMini({ records, today }: { records: IpoRecord[]; today: string }) {
+  const t = useMemo(() => marketTemperature(records, today), [records, today]);
+  const [open, setOpen] = useState(false);
+  if (!t) return null;
+  return (
+    <>
+      <button type="button" className={`${s.mini} ${s[t.level]}`} data-testid="temp-mini" aria-expanded={open} aria-label={`IPO 온도 ${t.score}점, ${LEVEL[t.level].text}, 자세히 보기`} onClick={() => setOpen(o => !o)}><span>🌡️</span>{t.score}°</button>
+      {open && <div className={s.miniCard}><TempCard records={records} today={today} /></div>}
+    </>
+  );
+}
+
 /** 1주보다 적으면 소수 둘째 자리까지 */
 const sh = (x: number) => { const v = x < 1 ? Math.round(x * 100) / 100 : Math.round(x * 10) / 10; return `${v.toLocaleString('ko-KR')}주`; };
 /** 일반 배정 주수. 범위면 적은 쪽(우리사주가 다 팔렸을 때) */

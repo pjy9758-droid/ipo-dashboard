@@ -3,7 +3,7 @@ import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { HomePricing } from './HomePricing';
-import { HomeExtras } from './HomeExtras';
+import { HomeExtras, TempMini } from './HomeExtras';
 import { BID_PARTS, bidsOf } from './BidMix';
 import { StackBar, share } from './StackBar';
 import { FitLine } from './FitLine';
@@ -117,7 +117,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     <>
       <SiteNav current="home" />
       <div className={s.wrap}>
-        <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><FilterBar filter={filter} onChange={update} /></div>
+        <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><TempMini records={records} today={today} /><FilterBar filter={filter} onChange={update} /></div>
         <section className={s.hero}>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
