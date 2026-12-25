@@ -51,13 +51,14 @@ export const issuesSchema = {
 
 type Ask = (r: IpoRecord, excerpt: string) => Promise<{ issues: RawIssue[]; usd: number }>;
 /** 아직 안 읽은 회사의 신고서를 읽는다. 해당 글이 있는 회사만 AI에 묻고, 이번 비용이 usd에 닿으면 나머지는 다음에 */
-export async function updateIssues(records: IpoRecord[], prev: IssuesFile, first: (corp: string) => string | undefined, linesOf: (no: string) => Promise<string[] | undefined>, ask: Ask, max: { limit: number; usd: number }): Promise<IssuesFile & { usd: number }> {
+export async function updateIssues(records: IpoRecord[], prev: IssuesFile, first: (corp: string) => string | undefined, linesOf: (no: string) => Promise<string[] | undefined>, ask: Ask, max: { limit: number; usd: number; until?: number; now?: () => number; save?: (f: IssuesFile) => void }): Promise<IssuesFile & { usd: number }> {
   const byId: ListingIssues = prev.v === ISSUES_V ? { ...prev.byId } : {};
   let n = 0, usd = 0;
   for (const r of records) {
     if (n >= max.limit) break;
     const no = r.listingType === 'general' && r.corpCode && !byId[r.id] && (r.dates.listing ?? r.dates.registrationFiled ?? '') >= FROM ? first(r.corpCode) : undefined;
     if (!no) continue;
+    if (max.until != null && (max.now ?? Date.now)() >= max.until) break;   // 작업 시간이 끝나 읽은 것까지 잃지 않게
     n++;
     try {
       const lines = await linesOf(no);
@@ -70,6 +71,7 @@ export async function updateIssues(records: IpoRecord[], prev: IssuesFile, first
       byId[r.id] = { no, list: checkIssues(a.issues, ex) };
       console.log(`${r.name}: ${a.issues.length}건 중 ${byId[r.id].list.length}건 근거 확인`);
     } catch (e) { console.log(`상장 이슈 ${r.name}: ${String(e).slice(0, 120)}`); }
+    max.save?.({ v: ISSUES_V, byId });
   }
   return { v: ISSUES_V, byId, usd };
 }

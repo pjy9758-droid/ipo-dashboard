@@ -33,6 +33,11 @@ describe('updateIssues', () => {
     const out = await updateIssues(['a', 'b', 'c'].map(i => g(i, '2026-01-01')), { v: ISSUES_V, byId: {} }, c => c, async no => lines(no), ask, { limit: 9, usd: 0.05 });
     expect(Object.keys(out.byId)).toHaveLength(2); expect(out.usd).toBeCloseTo(0.06);
   });
+  it('hands over what is read so far after every company, and stops when the time is up', async () => {
+    const saved: number[] = []; let t = 0;
+    await updateIssues(['a', 'b', 'c'].map(i => g(i, '2026-01-01')), { v: ISSUES_V, byId: {} }, c => c, async no => lines(no), ask, { limit: 9, usd: 1, until: 2, now: () => t++, save: f => saved.push(Object.keys(f.byId).length) });
+    expect(saved).toEqual([1, 2]);
+  });
   it('a failed answer is not remembered', async () => {
     const out = await updateIssues([g('a', '2026-01-01')], { v: ISSUES_V, byId: {} }, c => c, async no => lines(no), async () => { throw new Error('x'); }, { limit: 9, usd: 1 });
     expect(out.byId).toEqual({});

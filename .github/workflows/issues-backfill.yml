@@ -17,7 +17,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run issues
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', ISSUES_LIMIT: '400', ISSUES_USD: '1' }
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', ISSUES_LIMIT: '400', ISSUES_USD: '1', ISSUES_MIN: '45' }
       - name: Check no key in data
         run: if grep -qF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data/listing-issues.json; then echo "key found in data"; exit 1; fi
       - name: Commit data and deploy

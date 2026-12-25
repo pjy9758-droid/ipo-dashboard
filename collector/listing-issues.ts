@@ -14,6 +14,7 @@ const json = (p: string) => JSON.parse(readFileSync(p, 'utf-8'));
 const file = 'data/listing-issues.json';
 const first = new Map((json('data/raw.json').dart as { corpCode: string; rceptNo: string }[]).map(d => [d.corpCode, d.rceptNo]));   // AI 비용이 드는 작업은 보충 목록을 쓰지 않는다
 const client = new Anthropic();
+const write = (f: IssuesFile) => writeFileSync(file, JSON.stringify({ v: f.v, byId: Object.fromEntries(Object.entries(f.byId).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
 const out = await updateIssues(json('data/ipo.json') as IpoRecord[], existsSync(file) ? json(file) as IssuesFile : { v: ISSUES_V, byId: {} }, c => first.get(c),
   async no => { const xml = await fetchDocument(no, KEY); return xml ? riskSectionLines(xml) : undefined; },
   async (r, ex) => {
@@ -24,7 +25,7 @@ const out = await updateIssues(json('data/ipo.json') as IpoRecord[], existsSync(
     } as never) as Anthropic.Beta.BetaMessage;
     if (res.stop_reason !== 'end_turn') throw new Error(`멈춤 (${res.stop_reason})`);
     return { issues: (JSON.parse(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('')) as { issues: RawIssue[] }).issues, usd: costUsd(res.usage) };
-  }, { limit: Number(process.env.ISSUES_LIMIT ?? 20), usd: Number(process.env.ISSUES_USD ?? 0.2) });
-const byId = Object.fromEntries(Object.entries(out.byId).sort(([a], [b]) => a.localeCompare(b)));
-writeFileSync(file, JSON.stringify({ v: out.v, byId }) + '\n');
+  }, { limit: Number(process.env.ISSUES_LIMIT ?? 20), usd: Number(process.env.ISSUES_USD ?? 0.2), until: Date.now() + Number(process.env.ISSUES_MIN ?? 10) * 60_000, save: write });
+write(out);
+const byId = out.byId;
 console.log(`상장 이슈: ${Object.values(byId).filter(x => x.list.length).length}곳 (읽은 회사 ${Object.keys(byId).length}곳), 이번 비용 약 $${out.usd.toFixed(2)}`);
