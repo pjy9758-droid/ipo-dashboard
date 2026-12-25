@@ -26,8 +26,9 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
   const months = useMemo(() => subscriptionMonths(records), [records]);
   const now = today.slice(0, 7), next = [...months.values()].flat().find(r => (r.dates.subscriptionEnd ?? r.dates.subscriptionStart!) >= today);
   const [picked, setPicked] = useState<string>();
-  const m = picked ?? next?.dates.subscriptionStart!.slice(0, 7) ?? now, rows = months.get(m) ?? [];
-  const keys = [...new Set([...months.keys(), m])].sort(), i = keys.indexOf(m), label = (k: string) => `${+k.slice(0, 4)}년 ${+k.slice(5)}월`;
+  const m = picked ?? now, rows = months.get(m) ?? [];
+  const keys = [...new Set([...months.keys(), now, m])].sort(), i = keys.indexOf(m), label = (k: string) => `${+k.slice(0, 4)}년 ${+k.slice(5)}월`;
+  const over = m === now && !rows.some(r => (r.dates.subscriptionEnd ?? r.dates.subscriptionStart!) >= today);   // 이번 달에 남은 청약이 없다
   return (
     <main className={s.wrap}>
       <header className={s.head}>
@@ -37,6 +38,7 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
           <b>{m.replace('-', '.')}</b>
           <button type="button" aria-label="다음 달" disabled={i >= keys.length - 1} onClick={() => setPicked(keys[i + 1])}>›</button>
         </div>
+        {over && <p className={s.left} data-testid="sub-left">{+m.slice(5)}월에 남은 청약 일정이 없습니다.{next && <> 다음 청약은 <button type="button" onClick={() => setPicked(next.dates.subscriptionStart!.slice(0, 7))}>{fmtYMD(next.dates.subscriptionStart!)} {next.name}</button></>}</p>}
       </header>
       {rows.length ? (
         <div className={s.list}>
@@ -55,7 +57,7 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
             );
           })}
         </div>
-      ) : <p className={s.none}>이 달에 잡힌 청약이 없습니다.</p>}
+      ) : !over && <p className={s.none}>이 달에 잡힌 청약이 없습니다.</p>}
       <p className={s.note}>희망공모가와 일정은 바뀔 수 있습니다. 확정공모가는 수요예측이 끝난 뒤 정해집니다.</p>
     </main>
   );
