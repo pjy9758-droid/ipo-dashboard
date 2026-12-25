@@ -34,7 +34,7 @@ describe('묶음 메뉴', () => {
     render(<SiteNav current="overhang" />);
     expect(top().find(a => a.textContent === '일정')!.className).toMatch(/on/);
     const tabs = within(sub()!).getAllByRole('link');
-    expect(tabs.map(a => a.textContent)).toEqual(['청약 한눈에 보기', '공모 캘린더', '공모주 청약 안내', '주간 리포트', '오버행']);
+    expect(tabs.map(a => a.textContent)).toEqual(['청약 한눈에 보기', '공모 캘린더', '주간 리포트', '오버행', '공모주 청약 안내']);
     expect(tabs[4].getAttribute('aria-current')).toBe('page');
   });
   it('groups hold the right pages', () => {
