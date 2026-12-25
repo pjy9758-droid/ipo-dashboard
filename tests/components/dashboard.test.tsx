@@ -606,12 +606,13 @@ describe('휴대폰 목록 한 칸', () => {
     fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ }));
     const key = listRow('모바일사').querySelector('[data-testid="m-key"]')!;
     expect(key.textContent).toContain('청구 26.10.2');
-    expect(key.textContent).toMatch(/\d+일째/);
+    expect(listRow('모바일사').querySelector('[data-testid="review-bar"]')!.textContent).toMatch(/^심사 \d+일째$/);
   });
   it('shows the third line when there is one', () => {
     const r = rec({ id: 'mk', name: '청약끝', dates: { registrationFiled: '2026-11-01', subscriptionStart: '2026-12-01', subscriptionEnd: '2026-12-02', listing: '2026-12-31' }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } });
     render(<Dashboard records={[r]} meta={okMeta} today="2026-12-23" />); fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ }));
-    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '일반경쟁률 123.9:1', '공모가 미정']);
+    expect([...listRow('청약끝').querySelector('[data-testid="m-key"]')!.children].map(x => x.textContent)).toEqual(['상장 26.12.31', '공모가 미정']);
+    expect(listRow('청약끝').querySelector('[data-testid="retail-phone"]')!.textContent).toBe('일반경쟁률 123.9:1');
   });
   it('phone CSS hides the extra columns and shows the summary, without cutting the name', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
@@ -1013,7 +1014,7 @@ describe('심사 탭: 해가 다른 날짜', () => {
   it('writes the year, so a filing from last year is not taken for this year', () => {
     render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-04-30' } })]} meta={okMeta} today="2026-12-23" />);
     fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); const row = within(listRow('작년청구') as HTMLElement);
-    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13');
+    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13매출 미확인');
   });
 });
 
@@ -1030,12 +1031,12 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
     const lines = () => [...within(listRow('한곳') as HTMLElement).getByTestId('m-key').children].map(e => e.textContent);
     one(r); expect(lines()[0]).toBe('승인 26.12.17'); expect(lines()).toHaveLength(3);
     fireEvent.click(screen.getByRole('tab', { name: /^공모 대기/ }));
-    expect(lines()).toEqual(['승인 26.12.17', '청구 26.5.21', expect.stringMatching(/^만료 27\.6\.17, D-\d+$/)]);
+    expect(lines()).toEqual(['승인 26.12.17', '청구 26.5.21', '매출 미확인']);
   });
-  it('phones show it too, as a third line of the summary, for approvals only', () => {
-    const key = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('m-key');
-    expect([...key.children].map(x => x.textContent)).toEqual(['승인 26.12.17', '청구 26.5.21', '만료 27.6.17, D-176']); cleanup();
-    expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('m-key').children).toHaveLength(2);
+  it('phones show it too, at the end of the bar, for approvals only', () => {
+    const q = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never);
+    expect(q.getByTestId('approval-bar').textContent).toBe('승인 효력만료 27.6.17, D-176'); cleanup();
+    expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).queryByTestId('approval-bar')).toBeNull();
   });
   it('writes the amount and the part of the listing; until a price is out, the part and the equity, never a guessed amount', () => {
     const plan = (p: object) => { const t = one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' }, ...p } as never).getByTestId('offer-plan'); const x = [...t.children].map(e => e.textContent); cleanup(); return x; };
@@ -1193,10 +1194,10 @@ describe('휴대폰 목록의 시총', () => {
   const lines = (x: object, tab: RegExp) => { render(<Dashboard records={[rec({ id: 'pc1', name: '폰회사', profile: { listingShares: 12_000_000 }, offer: { underwriters: [], finalPrice: 16400 }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return [...screen.getByTestId('m-key').children].map(e => e.textContent); };
   it('is on 상장 and 상장 예정', () => {
     expect(lines({ dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('공모가 16,400원, 시총 1,968억'); cleanup();   // 한 줄로 (사용자 요청)
-    expect(lines({ dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' }, reviewOutcome: 'approved' }, /^상장 예정/)).toContain('공모가 16,400원, 시총 약 1,968억');
+    expect(lines({ dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-08-01', registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' }, reviewOutcome: 'approved' }, /^상장 예정/)).toEqual(['상장 26.12.20', '공모가 16,400원', '시총 약 1,968억']);
   });
   it('is on the phone tab that gathers 신고서 제출 to 상장 예정, for companies waiting to list', () => {
-    expect(lines({ dates: { registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' } }, /^공모 진행/)).toContain('공모가 16,400원, 시총 약 1,968억');
+    expect(lines({ dates: { registrationFiled: '2026-10-01', subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08', listing: '2026-12-20' } }, /^공모 진행/)).toContain('시총 약 1,968억');
   });
   it('says so when the shares are not known, and leaves the line out without an offer price', () => {
     expect(lines({ profile: undefined, dates: { listing: '2026-12-01' } }, /^상장\s*\d/)).toContain('공모가 16,400원, 시총 미확인'); cleanup();
@@ -1241,7 +1242,7 @@ describe('제목 칸과 값 칸의 순서', () => {
   ])('%s: every value sits under its own heading', (tab, dates) => {
     render(<Dashboard records={[rec({ id: 'od', name: '순서사', dates: { ...D, ...dates } } as never)]} meta={okMeta} today={day} floats={{ od: { pct: 0.25, n: 100 } as never }} />);
     fireEvent.click(screen.getByRole('tab', { name: new RegExp(`^${tab}\\s*\\d`) }));
-    const heads = [...screen.getByTestId('list-head').children].map(e => e.textContent!), cells = [...(listRow('순서사').querySelector('a') ?? listRow('순서사')).children].filter(e => e.getAttribute('data-testid') !== 'm-key');
+    const heads = [...screen.getByTestId('list-head').children].map(e => e.textContent!), cells = [...(listRow('순서사').querySelector('a') ?? listRow('순서사')).children].filter(e => !['m-key', 'step-bar'].includes(e.getAttribute('data-testid')!));
     expect(cells).toHaveLength(heads.length);
     for (const [h, id] of [['상장예정일', 'when-listing'], ['첫날유통물량', 'float'], ['청약일', 'when-sub'], ['수요예측일', 'when-forecast'], ['확정공모가', 'final-price']] as const) { const i = heads.indexOf(h); if (i >= 0) expect(cells[i].getAttribute('data-testid'), h).toBe(id); }
   });
@@ -1266,16 +1267,16 @@ describe('휴대폰 공모 진행: 공모가와 시총', () => {
   const lines = (x: object, dates: object, tab = /^공모 진행/) => { cleanup(); render(<Dashboard records={[rec({ id: 'mp', name: '진행사', reviewOutcome: 'approved', profile: { listingShares: 12_000_000 }, dates: { registrationFiled: '2026-10-01', ...dates }, ...x } as never)]} meta={okMeta} today="2026-12-14" floats={{ mp: { pct: 0.25, n: 100 } as never }} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return [...screen.getByTestId('m-key').children].map(e => e.textContent); };
   const ahead = { demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' };
   it('before the price is set: the band and the expected market cap, in place of the first-day float', () => {
-    expect(lines({ offer: { underwriters: [], priceBandLow: 5000, priceBandHigh: 6000 } }, ahead).slice(-2)).toEqual(['희망공모가 5,000~6,000원', '예상 시총 600~720억']);
+    expect(lines({ offer: { underwriters: [], priceBandLow: 5000, priceBandHigh: 6000 } }, ahead)).toEqual(['희망공모가 5,000~6,000원', '예상 시총 600~720억']);
     expect(lines({ offer: { underwriters: [] } }, ahead).at(-1)).toBe('공모가 미정'); expect(screen.queryByTestId('m-float')).toBeNull();
   });
-  it('once set: both on one line, written once', () => {
+  it('once set: the price with its place in the band, then the market cap, written once', () => {
     const x = lines({ offer: { underwriters: [], finalPrice: 10000, priceBandLow: 9000, priceBandHigh: 11000 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
-    expect(x.filter(t => /시총|공모가/.test(t!))).toEqual(['공모가 10,000원, 시총 약 1,200억']);
+    expect(x.filter(t => /시총|공모가/.test(t!))).toEqual(['공모가 10,000원 (밴드 내)', '시총 약 1,200억']);
   });
   it('leaves out the institutional competition (user request)', () => {
     const go = (finalPrice: number) => lines({ offer: { underwriters: [], finalPrice, priceBandLow: 9700, priceBandHigh: 12200 }, results: { institutionalCompetition: 65.5, retailCompetition: 123.9 } }, { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' });
-    expect(go(8000)).toEqual(['상장 26.12.18', '일반경쟁률 123.9:1', '공모가 8,000원, 시총 약 960억']);
+    expect(go(8000)).toEqual(['상장 26.12.18', '공모가 8,000원 (하단 미만)', '시총 약 960억']);
   });
   it('a SPAC merger has no offer price; the listed tab keeps its float line', () => {
     expect(lines({ listingType: 'spac_merger', offer: { underwriters: [] } }, {}).join()).not.toMatch(/공모가|시총/);
@@ -1287,8 +1288,8 @@ describe('휴대폰 목록의 기관 신청가격 막대', () => {
   const bids = { above: 3, top: 31, within: 0, bottom: 53, below: 344 }, band = { priceBandLow: 9000, priceBandHigh: 11000 };
   const show = (offer: object, dates: object, tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'bg', name: '막대사', reviewOutcome: 'approved', profile: { listingShares: 12_000_000 }, dates: { registrationFiled: '2026-10-01', ...dates }, offer: { underwriters: [], ...offer }, results: { bids }, prices: { latest: 16000 }, ...x } as never)]} meta={okMeta} today="2026-12-14" floats={{ bg: { pct: 0.268, n: 100 } as never }} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(screen.getByTestId('company-row')); };
   const sub = { subscriptionStart: '2026-12-09', subscriptionEnd: '2026-12-10', listing: '2026-12-18' };
-  it('is the last thing in the row on 상장, named, with the fullest price range', () => {
-    for (const [d, tab] of [[{ listing: '2026-12-10' }, /^상장\s*\d/]] as const) {
+  it('is the last thing in the row on 공모 진행 and 상장, named, with the fullest price range', () => {
+    for (const [d, tab] of [[sub, /^공모 진행/], [{ listing: '2026-12-10' }, /^상장\s*\d/]] as const) {
       const q = show({ ...band, finalPrice: 8000 }, d, tab), b = q.getByTestId('bid-phone');
       expect(b.textContent).toBe('기관 신청가격하단 미만 80%'); expect(b.parentElement!.lastElementChild).toBe(b);
       expect([...b.querySelectorAll('[data-seg]')].map(e => e.getAttribute('data-seg'))).toEqual(['상단 초과', '상단', '하단', '하단 미만']);
@@ -1302,20 +1303,41 @@ describe('휴대폰 목록의 기관 신청가격 막대', () => {
   });
   it('is left out without bids, for SPACs, and on the review tabs', () => {
     expect(show({ ...band, finalPrice: 8000 }, { listing: '2026-12-10' }, /^상장\s*\d/, { results: {} }).queryByTestId('bid-phone')).toBeNull();
-    const now = show({ ...band, finalPrice: 9000 }, sub, /^공모 진행/); expect(now.queryByTestId('bid-phone')).toBeNull(); expect(now.getByTestId('band-phone').textContent).toBe('하단');
     expect(show({ finalPrice: 2000 }, { listing: '2026-12-10' }, /^상장\s*\d/, { listingType: 'spac' }).queryByTestId('bid-phone')).toBeNull();
     expect(show({ ...band, finalPrice: 9000 }, { preReviewFiled: '2026-08-01', reviewResult: '2026-12-01', registrationFiled: undefined }, /^심사 결과/).queryByTestId('bid-phone')).toBeNull();
   });
   it('only shows on phones; wider screens have their own column', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/\.bidPhone, \.nm \.listedPhone \{ display: none; \}/); expect(css).toMatch(/\.list \.bidPhone \{ display: grid; grid-column: 1 \/ -1/);  expect(css).toMatch(/\.list \.row \{ grid-auto-flow: row; \}/);   // 세로로 채우면 막대가 왼쪽 칸에 끼어든다
+    expect(css).toMatch(/\.bidPhone, \.stepBar, \.nm \.listedPhone \{ display: none; \}/); expect(css).toMatch(/\.list \.bidPhone \{ display: grid; grid-column: 1 \/ -1/);  expect(css).toMatch(/\.list \.row \{ grid-auto-flow: row; \}/);   // 세로로 채우면 막대가 왼쪽 칸에 끼어든다
   });
 });
 
 describe('휴대폰 심사 결과와 공모 대기', () => {
-  const lines = (tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'sm', name: '승인사', reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-11-17' }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); const k = screen.getByTestId('m-key'); return [k.dataset.tone, ...[...k.children].map(e => e.textContent)]; };
-  it('read the same: approval first and large, then the filing day, then the expiry with days left', () => {
-    expect(lines(/^심사 결과/)).toEqual(['green', '승인 26.11.17', '청구 26.5.21', '만료 27.5.17, D-153']);
+  const lines = (tab: RegExp, x: object = {}) => { cleanup(); render(<Dashboard records={[rec({ id: 'sm', name: '승인사', reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-11-17' }, financials: { revenue: 14432 }, ...x } as never)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); const k = screen.getByTestId('m-key'); return [k.dataset.tone, ...[...k.children].map(e => e.textContent)]; };
+  it('read the same: approval first and large, then the filing day and sales; the expiry is at the end of the bar', () => {
+    expect(lines(/^심사 결과/)).toEqual(['green', '승인 26.11.17', '청구 26.5.21', '25년 매출 144억']);
     expect(lines(/^공모 대기/)).toEqual(lines(/^심사 결과/));
   });
+});
+
+describe('휴대폰 심사와 공모 진행 막대', () => {
+  const show = (tab: RegExp, dates: object, x: object = {}, usual?: Record<string, number>) => { cleanup(); render(<Dashboard records={[rec({ id: 'pb', name: '막대사', listingType: 'general', market: 'KOSDAQ', dates, ...x } as never)]} meta={okMeta} today="2026-12-14" usualReview={usual} />); fireEvent.click(screen.getByRole('tab', { name: tab })); return within(screen.getByTestId('company-row')); };
+  const width = (e: HTMLElement) => e.querySelector('i')?.style.width;
+  it('예비심사 중: days so far against the usual length, marked when it runs over', () => {
+    const u = { 'general KOSDAQ': 100 };
+    let b = show(/^예비심사 중/, { preReviewFiled: '2026-11-14' }, {}, u).getByTestId('review-bar'); expect(b.textContent).toBe('심사 31일째보통 100일'); expect(width(b)).toBe('31%'); expect(b.querySelector('i')!.dataset.tone).toBe('gray');
+    b = show(/^예비심사 중/, { preReviewFiled: '2026-07-13' }, {}, u).getByTestId('review-bar'); expect(b.textContent).toBe('심사 155일째보통 100일'); expect(width(b)).toBe('100%'); expect(b.querySelector('i')!.dataset.tone).toBe('over');
+    expect(screen.getByTestId('usual-note').textContent).toContain('최근 1년');
+    b = show(/^예비심사 중/, { preReviewFiled: '2026-11-14' }).getByTestId('review-bar'); expect(b.textContent).toBe('심사 31일째'); expect(b.querySelector('i')).toBeNull(); expect(screen.queryByTestId('usual-note')).toBeNull();
+  });
+  it('승인 효력: how much of it has run', () => {
+    const b = show(/^공모 대기/, { preReviewFiled: '2026-05-01', reviewResult: '2026-09-14' }, { reviewOutcome: 'approved', preReview: { result: '심사 승인' } }).getByTestId('approval-bar');
+    expect(b.textContent).toBe('승인 효력만료 27.3.14, D-89'); expect(width(b)).toBe('51%');
+  });
+  it('공모 진행: the steps with dates until the subscription ends, then the bid bar takes over', () => {
+    const d = { registrationFiled: '2026-10-19', demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22', listing: '2027-02-03' };
+    expect([...show(/^공모 진행/, d).getByTestId('step-bar').children].map(e => [e.textContent, (e as HTMLElement).dataset.state])).toEqual([['수요예측27.1.11~15', 'next'], ['청약27.1.21~22', 'ahead'], ['상장27.2.3', 'ahead']]);
+    expect(show(/^공모 진행/, { ...d, subscriptionStart: '2026-12-07', subscriptionEnd: '2026-12-08' }).queryByTestId('step-bar')).toBeNull();
+  });
+  it('a SPAC has no sales line', () => { expect(show(/^예비심사 중/, { preReviewFiled: '2026-11-14' }, { listingType: 'spac' }).getByTestId('m-key').textContent).toBe('청구 26.11.14'); });
 });

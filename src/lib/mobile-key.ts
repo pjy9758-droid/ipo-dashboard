@@ -1,6 +1,5 @@
 import type { IpoRecord } from './types';
-import { daysBetween } from './dates';
-import { bandPosition, fmtComp, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
+import { bandPosition, fmtMD, fmtYMD, fmtSignedPct, returnOf } from './format';
 
 export interface MobileKey { main: string; label?: string; sub: string; more?: string; tone?: 'green' | 'red' | 'gray' | 'up' | 'down' }
 
@@ -17,27 +16,38 @@ function priceText(r: IpoRecord): string {
   return `공모가 ${r.offer.finalPrice!.toLocaleString('ko-KR')}원${pos ? ` (${pos === '밴드 내' ? pos : pos.replace('밴드 ', '')})` : ''}`;
 }
 
+export interface OfferStep { label: string; when: string; state: 'done' | 'next' | 'ahead' }
+
+/** 공모 일정 세 단계. 청약이 끝났거나 일정이 아직 하나도 없으면 없음 */
+export function offerSteps(r: IpoRecord, today: string): OfferStep[] | undefined {
+  const d = r.dates, last = d.subscriptionEnd ?? d.subscriptionStart;
+  if (r.listingType === 'spac_merger' || r.results.retailCompetition != null || (last && last < today) || !(last || d.demandForecastStart)) return undefined;
+  const steps = [['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]] as const;
+  const next = steps.findIndex(([, a, b]) => !a || (b ?? a) >= today);
+  return steps.map(([label, a, b], i) => ({ label, when: spanYMD(a, b) || '미정', state: i < next ? 'done' : i === next ? 'next' : 'ahead' }));
+}
+
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
 export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   const d = r.dates;
-  // 심사 세 탭은 같은 틀: 굵은 줄은 그 탭에서 가장 궁금한 날짜, 아래는 관련 날짜 (심사 결과와 공모 대기의 만료일은 화면에서 한 줄 더)
-  if (tab === 'review') return { main: `청구 ${fmtYMD(d.preReviewFiled)}`, sub: d.preReviewFiled ? `${daysBetween(d.preReviewFiled, today)}일째` : '' };
+  // 심사 세 탭은 같은 틀: 굵은 줄은 그 탭에서 가장 궁금한 날짜, 아래는 관련 날짜 (며칠째인지와 만료일은 화면에서 아래 막대에)
+  if (tab === 'review') return { main: `청구 ${fmtYMD(d.preReviewFiled)}`, sub: '' };
   if (tab === 'result' || tab === 'waiting') {
     const o = r.reviewOutcome;
     const label = o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인';
     return { main: d.reviewResult ? `${label} ${fmtYMD(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${fmtYMD(d.preReviewFiled)}` : '', tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
   }
   if (tab === 'now') {
-    // 청약이 끝난 곳: 상장일과 일반경쟁률. 공모가와 시총은 화면에서 아래 줄로 (기관경쟁률은 사용자 요청으로 뺌)
-    if (r.results.retailCompetition != null) return { main: `상장 ${fmtYMD(d.listing)}`, sub: `일반경쟁률 ${fmtComp(r.results.retailCompetition)}` };
     // 스팩합병은 지난 날인지와 상관없이 늘 합병일이 위, 상장일이 아래
-    if (r.listingType === 'spac_merger' && (r.merger?.merged || d.listing)) return { main: `합병 ${spanYMD(r.merger?.merged) || '미정'}`, sub: `상장 ${spanYMD(d.listing) || '미정'}` };
-    const steps: [string, string | undefined, string | undefined][] = [
-      ['수요예측', d.demandForecastStart, d.demandForecastEnd], ['청약', d.subscriptionStart, d.subscriptionEnd], ['상장', d.listing, undefined]];
-    if (!steps.some(([, a]) => a)) return { main: '일정 미정', sub: '' };
-    // 남은 일정을 차례로: 바로 다음 것은 굵게, 그다음은 아래 줄에. 상장일이 아직 없으면 미정이라고 적는다
-    const [main, sub, more] = steps.filter(([k, a, b]) => k === '상장' || (a && (b ?? a) >= today)).map(([k, a, b]) => `${k} ${spanYMD(a, b) || '미정'}`);
-    return { main, sub: sub ?? '', ...(more ? { more } : {}) };
+    if (r.listingType === 'spac_merger') return r.merger?.merged || d.listing ? { main: `합병 ${spanYMD(r.merger?.merged) || '미정'}`, sub: `상장 ${spanYMD(d.listing) || '미정'}` } : { main: '일정 미정', sub: '' };
+    const { finalPrice: p, priceBandLow: lo, priceBandHigh: hi } = r.offer, won = (x: number) => x.toLocaleString('ko-KR');
+    const band = lo && hi ? `${lo === hi ? won(lo) : `${won(lo)}~${won(hi)}`}원` : undefined;
+    // 청약이 끝날 때까지는 가격이 위 (날짜는 화면에서 아래 일정 막대에)
+    if (offerSteps(r, today)) return p != null ? { label: '공모가', main: `${won(p)}원`, sub: bandPosition(r) ?? '' } : band ? { label: '희망공모가', main: band, sub: '' } : { main: '공모가 미정', sub: '' };
+    const price = p != null ? priceText(r) : band ? `희망공모가 ${band}` : '';
+    // 청약이 끝난 곳: 상장일과 공모가 (일반경쟁률은 화면에서 기업명 아래, 기관경쟁률은 사용자 요청으로 뺌)
+    if (d.listing || d.subscriptionEnd) return { main: `상장 ${spanYMD(d.listing) || '미정'}`, sub: price || '공모가 미정' };
+    return { main: '일정 미정', sub: price };
   }
   const ret = returnOf(r, r.prices.latest ?? r.prices.firstDayClose);
   const label = ret != null ? { label: '공모가 대비' } : {};   // 상장일은 화면에서 기업명 아래에

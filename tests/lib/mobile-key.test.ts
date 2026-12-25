@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { mobileKey } from '@/lib/mobile-key';
+import { mobileKey, offerSteps } from '@/lib/mobile-key';
 import { rec } from '../helpers/record';
 
 const T = '2026-12-18';
 describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
-  it('예비심사 중: filing date and days waited', () => {
-    expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02' } }), 'review', T)).toEqual({ main: '청구 26.10.2', sub: '77일째' });
+  it('예비심사 중: the filing date (the days are in the bar below)', () => {
+    expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02' } }), 'review', T)).toEqual({ main: '청구 26.10.2', sub: '' });
   });
   it('심사 결과: the result and its date, the filing date below', () => {
     expect(mobileKey(rec({ id: 'a', dates: { preReviewFiled: '2026-10-02', reviewResult: '2026-12-17' }, reviewOutcome: 'approved' }), 'result', T))
@@ -19,15 +19,19 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
     expect(k('2026-06-10')).toEqual({ main: '승인 26.6.10', sub: '청구 26.1.2', tone: 'green' });
     expect(k('2026-03-10')).toEqual({ main: '승인 26.3.10', sub: '청구 26.1.2', tone: 'green' });
   });
-  it('공모 진행: the next step still ahead', () => {
-    const r = rec({ id: 'a', dates: { registrationFiled: '2026-12-01', demandForecastStart: '2026-12-15', demandForecastEnd: '2026-12-16', subscriptionStart: '2026-12-22', subscriptionEnd: '2026-12-23', listing: '2026-12-31' } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '청약 26.12.22~23', sub: '상장 26.12.31' });
-    expect(mobileKey(r, 'now', '2026-12-24')).toEqual({ main: '상장 26.12.31', sub: '' });
-  });
-  it('공모 진행: the steps after the next one are written out, and the listing day is 미정 until set', () => {
-    const r = rec({ id: 'a', dates: { registrationFiled: '2026-10-19', demandForecastStart: '2027-01-11', demandForecastEnd: '2027-01-15', subscriptionStart: '2027-01-21', subscriptionEnd: '2027-01-22' } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '수요예측 27.1.11~15', sub: '청약 27.1.21~22', more: '상장 미정' });
+  it('공모 진행: until the subscription ends the price leads; the dates are in the step bar', () => {
+    const d = { registrationFiled: '2026-12-01', demandForecastStart: '2026-12-15', demandForecastEnd: '2026-12-16', subscriptionStart: '2026-12-18', subscriptionEnd: '2026-12-18' }, k = (offer: object) => mobileKey(rec({ id: 'a', dates: d, offer: { underwriters: [], ...offer } }), 'now', T);
+    expect(k({ priceBandLow: 5000, priceBandHigh: 6000 })).toEqual({ label: '희망공모가', main: '5,000~6,000원', sub: '' });
+    expect(k({ priceBandLow: 2000, priceBandHigh: 2000 })).toEqual({ label: '희망공모가', main: '2,000원', sub: '' });
+    expect(k({ priceBandLow: 5000, priceBandHigh: 6000, finalPrice: 6000 })).toEqual({ label: '공모가', main: '6,000원', sub: '밴드 상단' });
+    expect(k({})).toEqual({ main: '공모가 미정', sub: '' });
     expect(mobileKey(rec({ id: 'b', dates: { registrationFiled: '2026-10-19' } }), 'now', T)).toEqual({ main: '일정 미정', sub: '' });
+  });
+  it('공모 진행: the steps, with the next one marked, until the subscription ends', () => {
+    const d = { registrationFiled: '2026-10-19', demandForecastStart: '2026-12-15', demandForecastEnd: '2026-12-16', subscriptionStart: '2026-12-21', subscriptionEnd: '2026-12-22' };
+    expect(offerSteps(rec({ id: 'a', dates: d }), T)).toEqual([{ label: '수요예측', when: '26.12.15~16', state: 'done' }, { label: '청약', when: '26.12.21~22', state: 'next' }, { label: '상장', when: '미정', state: 'ahead' }]);
+    expect(offerSteps(rec({ id: 'a', dates: d }), '2026-12-22')).toHaveLength(3); expect(offerSteps(rec({ id: 'a', dates: d }), '2026-12-23')).toBeUndefined();
+    expect(offerSteps(rec({ id: 'b', dates: { registrationFiled: '2026-10-19' } }), T)).toBeUndefined(); expect(offerSteps(rec({ id: 'm', listingType: 'spac_merger', dates: d }), T)).toBeUndefined();
   });
   it('공모 진행: a SPAC merger has no offering steps, so the merger day is written', () => {
     const m = (merged?: string, listing?: string) => mobileKey(rec({ id: 'm', listingType: 'spac_merger', dates: { registrationFiled: '2026-09-29', listing }, merger: { merged } as never }), 'now', T);
@@ -36,10 +40,10 @@ describe('mobileKey (휴대폰 목록 오른쪽 한 칸)', () => {
     expect(m('2026-12-15', '2026-12-30')).toEqual({ main: '합병 26.12.15', sub: '상장 26.12.30' });
     expect(m()).toEqual({ main: '일정 미정', sub: '' });
   });
-  it('공모 진행: once retail subscription is done, the listing day with the retail competition rate', () => {
+  it('공모 진행: once the subscription is done, the listing day, then the price (the competition rate is under the name)', () => {
     const r = rec({ id: 'a', dates: { subscriptionStart: '2026-12-15', subscriptionEnd: '2026-12-16', listing: '2026-12-21' },
       results: { institutionalCompetition: 83.8, retailCompetition: 1234.5 } });
-    expect(mobileKey(r, 'now', T)).toEqual({ main: '상장 26.12.21', sub: '일반경쟁률 1,234.5:1' });
+    expect(mobileKey(r, 'now', T)).toEqual({ main: '상장 26.12.21', sub: '공모가 미정' });
   });
   it('상장: return against the offer price, named, with where the price landed in the band', () => {
     const r = rec({ id: 'a', dates: { listing: '2026-12-18' }, offer: { underwriters: [], finalPrice: 10_000 }, prices: { latest: 13_520 } });
