@@ -140,7 +140,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
             <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} onClick={() => open({ pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>
         </section>
-        <Pipeline rows={live} today={today} onPick={tab => open({ tab })} />
+        <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
           <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /></div>
@@ -176,8 +176,9 @@ function LastUpdated({ meta }: { meta: Meta }) {
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { tab?: string; pick?: { label: string; ids: string[] } };
 
-/** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다 */
-function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; onPick: (tab: string) => void }) {
+/** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다.
+    연초에 올해 것이 아직 0곳이면 밑에 작년 숫자를 적고, 누르면 작년 회사만 연다 */
+function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; onPick: (f: Focus) => void }) {
   const sub = (key: string, xs: IpoRecord[]): string => {
     const last = (ds: (string | undefined)[]) => { const e = ds.filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; };
     switch (key) {
@@ -191,11 +192,12 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
   };
   return (
     <section className={s.flow} data-testid="pipeline">
-      {TABS.filter(t => t.only !== 'phone').map(t => { const xs = tabRows(t, rows, today); return (
+      {TABS.filter(t => t.only !== 'phone').map(t => { const xs = tabRows(t, rows, today), old = xs.length ? [] : lastYearRows(t, rows, today), label = `${openYear(today)}년 ${t.label}`; return (
         <div key={t.key} className={(t.key === 'demand_forecast' || t.key === 'subscription') && xs.length ? s.hot : undefined}>
-          <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick(t.key)} data-cursor="목록 보기">
-            <span>{t.label}</span><b>{xs.length}<small>곳</small></b><i>{sub(t.key, xs) || ' '}</i>
+          <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick({ tab: t.key })} data-cursor="목록 보기">
+            <span>{t.label}</span><b>{xs.length}<small>곳</small></b>{!old.length && <i>{sub(t.key, xs) || ' '}</i>}
           </button>
+          {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
         </div>
       ); })}
     </section>
