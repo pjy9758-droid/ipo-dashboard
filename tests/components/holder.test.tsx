@@ -25,21 +25,18 @@ describe('심사 단계의 최대주주 칸', () => {
     expect(breakName('비엔케이제4호기업인수목적')).toEqual(['비엔케이제4호', '기업인수목적']); expect(breakName('카카오페이증권제1호스팩')).toEqual(['카카오페이증권제1호', '스팩']);
     expect(breakName('아이벡스메디칼시스템즈')).toEqual(['아이벡스메디칼', '시스템즈']); expect(breakName('덕산일렉테라')).toEqual(['덕산일렉테라']); expect(breakName('Superior Essex Inc.')).toEqual(['Superior Essex Inc.']);
   });
-  it('review and result tabs show the largest holder and stake instead of the track', () => {
-    open(/예비심사 중/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
-    expect(row('심사중사').getByTestId('holder').textContent).toBe('진백글로벌55.54%'); expect(row('심사중사').queryByTestId('holder-phone')).toBeNull();
-    expect(row('스팩사').getByTestId('holder').textContent!.trim()).toBe('위벤처스'); expect(row('스팩사').getByTestId('track-inline').textContent).toBe('스팩');
-    expect(row('합병사').getByTestId('holder').textContent!.trim()).toBe('미확인'); expect(row('합병사').queryByTestId('holder-phone')).toBeNull();
+  it('the review, result and waiting tabs have no largest holder; it stays on the company page', () => {
+    for (const [tab, name] of [[/예비심사 중/, '심사중사'], [/심사 결과/, '결과사'], [/공모 대기/, '대기사']] as const) {
+      open(tab); const head = screen.getByTestId('list-head').textContent!; expect(head).not.toContain('최대주주'); expect(head).not.toContain('트랙');
+      expect(row(name).queryByTestId('holder')).toBeNull(); expect(row(name).queryByTestId('track')).toBeNull(); cleanup();
+    }
   });
   it('a track that is already known stays beside the company name', () => {
-    open(/심사 결과/); expect(row('결과사').getByTestId('holder').textContent).toBe('김홍범20%'); expect(row('결과사').getByTestId('track-inline').textContent).toBe('기술특례');
+    open(/심사 결과/); expect(row('결과사').getByTestId('track-inline').textContent).toBe('기술특례');
   });
-  it('gives the holder column room for company names on PC', () => {
+  it('PC: sales take only what they need, and 주요 제품 gets the most room, then 업종', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/@media \(min-width: 1200px\) \{ \.listhead\.hdList, \.list\.hdList \.row \{ grid-template-columns: 22px minmax\(140px, 1\.3fr\) 128px;/);
-  });
-  it('the waiting tab shows the largest holder too', () => {
-    open(/공모 대기/); expect(screen.getByTestId('list-head').textContent).toContain('최대주주'); expect(screen.getByTestId('list-head').textContent).not.toContain('트랙');
-    expect(row('대기사').getByTestId('holder').textContent).toBe('이제환30%'); expect(row('대기사').queryByTestId('holder-phone')).toBeNull();
+    expect(css).toMatch(/@media \(min-width: 961px\) \{\s*\.listhead\.hdList, \.list\.hdList \.row \{ grid-template-columns: 22px minmax\(128px, 1\.1fr\) 106px minmax\(0, 1\.25fr\) minmax\(0, 2fr\) 112px 78px;/);
+    expect(css).toMatch(/\.list\.hdList \.nm > \.whoLine \{ display: flex; flex-wrap: wrap;/);   // 증권사 이름은 시장 옆에, 자리가 모자라면 트랙만 아래로
   });
 });

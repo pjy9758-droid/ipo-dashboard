@@ -12,6 +12,7 @@ const HEAD = /^[가나다라마바사아자차카타파하거너더러머버서�
 const TITLE = /중복\s?상장|물적\s?분할\s?자회사|확약\s?사항|자금\s?통제/;
 const BODY = [/(심사|거래소)[^.]{0,160}(확약서|시정\s?조치|즉시\s?이행)/, /심사\s?과정에서[^.]{0,200}(사임|선임|설치|개선|보완)/];
 
+export const looksLikeIssue = (t: string) => TITLE.test(t) || BODY.some(re => re.test(t));
 /** 투자위험요소 가운데 상장 과정의 이슈와 조치가 적힌 항목만 통째로. 없으면 undefined */
 export function issueExcerpt(lines: string[]): string | undefined {
   const secs: string[][] = [];
