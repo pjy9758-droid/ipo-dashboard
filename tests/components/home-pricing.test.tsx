@@ -50,3 +50,13 @@ describe('통계의 네 묶음', () => {
     expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{[^@]*\.four \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^@]*\.four \.ratios em \{ display: block;/);
   });
 });
+describe('칸과 묶음의 구분', () => {
+  const css = readFileSync('src/components/homepricing.module.css', 'utf8');
+  it('the thick line opens the block above its title, not between the title and its content', () => {
+    const head = css.match(/^\.head \{[^}]*\}/m)![0]; expect(head).toContain('border-top: 2px solid var(--g900)'); expect(head).not.toContain('border-bottom');
+  });
+  it('on phones a stronger line and wider space part the groups, and a group ends without a row line', () => {
+    const phone = css.slice(css.indexOf('@media (max-width: 960px)')); expect(phone).toMatch(/\.pc > section:not\(:first-child\) \{ margin-top: 26px; padding-top: 22px; border-top: 1px solid var\(--g300\); \}/);
+    expect(phone).toMatch(/\.pc > section > :last-child \{ border-bottom: 0; \}/);
+  });
+});
