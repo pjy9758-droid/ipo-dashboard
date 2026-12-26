@@ -1,4 +1,5 @@
 'use client';
+import { useTween } from './useTween';
 import { openYear } from '@/lib/dates';
 import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
@@ -96,8 +97,9 @@ function Cumulative({ records, a, b, thisYear, mmdd, md }: { records: IpoRecord[
   const line = (y: number) => cumulativeListings(records, y, y === thisYear ? mmdd : undefined, ALL_TYPES);
   const la = line(a), lb = line(b);
   const max = Math.max(1, ...[...la, ...lb].map(v => v ?? 0));
-  const W = 1200, H = 200, X = (i: number) => 20 + (i * (W - 40)) / 11, Y = (v: number) => H - 24 - (v / max) * (H - 44);
-  const path = (vs: (number | null)[]) => vs.map((v, i) => (v == null ? '' : `${i && vs[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`)).join('');
+  const W = 1200, H = 200, X = (i: number) => 20 + (i * (W - 40)) / 11;
+  const ys = useTween([...la, ...lb].map(v => (v == null ? null : H - 24 - (v / max) * (H - 44))));   // 연도를 바꾸면 선이 새 자리로 옮겨 간다
+  const path = (vs: (number | null)[]) => vs.map((v, i) => (v == null ? '' : `${i && vs[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)},${v.toFixed(1)}`)).join('');
   const last = (vs: (number | null)[]) => [...vs].reverse().find(v => v != null) ?? 0;
   const sameA = yearAsOf(records, a, mmdd, ALL_TYPES)?.listed ?? 0;
   return (
@@ -110,8 +112,8 @@ function Cumulative({ records, a, b, thisYear, mmdd, md }: { records: IpoRecord[
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${a}년과 ${b}년 월별 누적 상장`}>
         {Array.from({ length: 12 }, (_, i) => <text key={i} x={X(i)} y={H - 6} textAnchor="middle" className={s.cumTick}>{i + 1}월</text>)}
-        <path d={path(la)} data-year={a} className={s.cumLineA} />
-        <path d={path(lb)} data-year={b} className={s.cumLineB} />
+        <path d={path(ys.slice(0, 12))} data-year={a} className={s.cumLineA} />
+        <path d={path(ys.slice(12))} data-year={b} className={s.cumLineB} />
       </svg>
     </div>
   );

@@ -68,7 +68,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
           {listedYears.map(y => (
             <li key={y.year} data-testid={`y-${y.year}`}>
               <Link className={s.yr} href={`/listings/?year=${y.year}${types.map(t => `&type=${t}`).join('')}`} title={`${y.year}년 상장 리스트 보기`}>{y.year}</Link>
-              <StackBar scale={y.listed / maxListed} caption={false} parts={[
+              <StackBar live scale={y.listed / maxListed} caption={false} parts={[
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />
               <b>{y.listed}곳</b>
@@ -102,7 +102,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
               <tr key={y.key} data-testid={unit === 'year' ? `y-${y.key}` : `p-${y.key}`}>
                 <td className={s.yr}>{y.label}</td>
                 <td className={s.r}>{y.general || DASH}</td>
-                <td className={s.wideCol}>{n ? <StackBar parts={[
+                <td className={s.wideCol}>{n ? <StackBar live parts={[
                   { label: '상단 초과', value: y.band.above, tone: 'up2' }, { label: '상단', value: y.band.top, tone: 'up1' },
                   { label: '밴드 내', value: y.band.within, tone: 'mid' }, { label: '하단', value: y.band.bottom, tone: 'down1' },
                   { label: '하단 미만', value: y.band.below, tone: 'down2' }]} /> : DASH}</td>
@@ -166,7 +166,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
                 <td className={s.r}>{y.filed || DASH}</td>
-                <td className={s.wideCol}>{y.filed ? <StackBar scale={y.filed / maxFiled} parts={[
+                <td className={s.wideCol}>{y.filed ? <StackBar live scale={y.filed / maxFiled} parts={[
                   { label: '승인', value: y.approved, tone: 'ok' }, { label: '미승인', value: y.rejected, tone: 'alert' },
                   { label: '철회', value: y.withdrawn, tone: 'mid' }, { label: '대기', value: y.filed - decided, tone: 'light' }]} /> : DASH}</td>
                 <td className={s.r}>{decided ? fmtPct(y.approved / decided, 0) : DASH}</td>
@@ -228,7 +228,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                 <tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.key ? null : r.key)} aria-expanded={open === r.key}>
                   <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
-                  <td className={s.wideCol}><span className={s.sectorBar} style={{ width: `${(r.count / max) * 100}%` }} /></td>
+                  <td className={s.wideCol}><span className={s.sectorBar} data-anim="" style={{ width: `${(r.count / max) * 100}%` }} /></td>
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
                   <td className={s.r}>{fmtComp(r.medianInst)}</td>
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>

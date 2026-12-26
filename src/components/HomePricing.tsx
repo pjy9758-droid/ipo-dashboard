@@ -32,10 +32,10 @@ export function HomePricing({ rows, today, onPick }: { rows: IpoRecord[]; today:
                 <button type="button" data-testid="hp-listed" data-cursor="목록 보기" onClick={() => onPick(`${name} 상장`, q.records.map(r => r.id))}>상장 {q.listed}곳</button></div>
               <button type="button" className={s.num} data-testid="hp-band" data-cursor="목록 보기" onClick={() => onPick(`${name} 상단 이상 확정`, tops.map(r => r.id))}>
                 <span>희망가 상단 이상 확정</span><b>{pct(top, bandN)}</b><small>{bandN}곳 중 {top}곳</small></button>
-              <StackBar caption={false} parts={[{ label: '상단 초과', value: b.above, tone: 'up2' }, { label: '상단', value: b.top, tone: 'up1' }, { label: '밴드 내', value: b.within, tone: 'mid' }, { label: '하단', value: b.bottom, tone: 'down1' }, { label: '하단 미만', value: b.below, tone: 'down2' }]} />
+              <StackBar live caption={false} parts={[{ label: '상단 초과', value: b.above, tone: 'up2' }, { label: '상단', value: b.top, tone: 'up1' }, { label: '밴드 내', value: b.within, tone: 'mid' }, { label: '하단', value: b.bottom, tone: 'down1' }, { label: '하단 미만', value: b.below, tone: 'down2' }]} />
               <button type="button" className={s.num} data-testid="hp-first" data-cursor="목록 보기" onClick={() => onPick(`${name} 첫날 공모가 위 마감`, up.map(r => r.id))}>
                 <span>첫날 공모가 위 마감</span><b>{pct(up.length, firstN)}</b><small>{firstN}곳 중 {up.length}곳</small></button>
-              <StackBar caption={false} parts={[{ label: '100% 이상', value: f.over100, tone: 'up2' }, { label: '50~100%', value: f.to100, tone: 'up1' }, { label: '0~50%', value: f.to50, tone: 'up0' }, { label: '공모가 하회', value: f.down, tone: 'down2' }]} />
+              <StackBar live caption={false} parts={[{ label: '100% 이상', value: f.over100, tone: 'up2' }, { label: '50~100%', value: f.to100, tone: 'up1' }, { label: '0~50%', value: f.to50, tone: 'up0' }, { label: '공모가 하회', value: f.down, tone: 'down2' }]} />
               <p className={s.comp} data-testid="hp-inst"><span>기관경쟁률 중간값</span><b>{fmtComp(q.medianComp)}</b></p>
               <p className={s.comp} data-testid="hp-retail"><span>일반경쟁률 중간값</span><b>{fmtComp(q.medianRetail)}</b></p>
             </div>

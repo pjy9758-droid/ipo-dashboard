@@ -68,3 +68,6 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 
 /* 한 줄 제목: 스크립트가 크기를 맞추기 전, 휴대폰에서는 줄을 바꿔 화면이 옆으로 밀리지 않게 한다 */
 @media (min-width: 641px) { [data-fit='line'] { white-space: nowrap; } }
+/* 기준을 바꾸면 막대가 새 값까지 자라거나 줄어든다 (숫자는 RollNumber, 선은 useTween) */
+[data-anim] { transition: width .5s cubic-bezier(.25, .8, .25, 1), height .5s cubic-bezier(.25, .8, .25, 1), flex-grow .5s cubic-bezier(.25, .8, .25, 1), bottom .5s cubic-bezier(.25, .8, .25, 1); }
+@media (prefers-reduced-motion: reduce) { [data-anim] { transition: none; } }

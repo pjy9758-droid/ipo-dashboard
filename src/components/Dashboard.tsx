@@ -21,6 +21,7 @@ import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetitio
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { onePerTopic } from '@/lib/policy-filter';
 import { SlideLine } from './SlideLine';
+import { useTween } from './useTween';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -549,7 +550,8 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   const avg3 = (count: (m: string) => number) => months.map(m => [1, 2, 3].reduce((t, k) => t + count(`${Number(m.slice(0, 4)) - k}${m.slice(4)}`), 0) / 3);
   const avgFiled = avg3(nFiled), avgApproved = avg3(nApproved);
   const max = Math.max(1, ...filed, ...approved, ...avgFiled, ...avgApproved);
-  const line = (v: number[]) => v.map((n, i) => `${((i + 0.5) / 12) * 100},${100 - (n / max) * 100}`).join(' ');
+  const ys = useTween([...avgFiled, ...avgApproved].map(n => 100 - (n / max) * 100));   // 평균 선도 막대와 함께 움직인다
+  const line = (v: (number | null)[]) => v.map((y, i) => `${((i + 0.5) / 12) * 100},${y}`).join(' ');
   return (
     <div className={s.trend} data-testid="trend">
       <h3>월별 예비심사 청구·승인</h3>
@@ -562,8 +564,8 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.pairBars}>
               {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
                 <div key={k} className={s.pairCol}>
-                  <em style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}>{n || ''}</em>
-                  <i data-kind={k} data-n={n} className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
+                  <em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}>{n || ''}</em>
+                  <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
                 </div>
               ))}
             </div>
@@ -571,7 +573,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
           </div>
         ))}
         <svg className={s.avgLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          {([['filed', avgFiled, s.avFiled], ['approved', avgApproved, s.avApproved]] as const).map(([k, v, cls]) => (
+          {([['filed', ys.slice(0, 12), s.avFiled], ['approved', ys.slice(12), s.avApproved]] as const).map(([k, v, cls]) => (
             <g key={k}><polyline points={line(v)} className={s.avHalo} /><polyline points={line(v)} className={cls} data-avg-line={k} /></g>
           ))}
         </svg>

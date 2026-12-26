@@ -15,6 +15,7 @@ import s from './listings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
+import { RollNumber } from './RollNumber';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -106,7 +107,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="유형">
-          {TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}
+          <span className={s.typeRow}>{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}</span>
           {(markets.length > 0 || !isDefault || broker || q) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setTypes(ALL_TYPES); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
@@ -115,19 +116,19 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
       <MonthlyChart rows={rows} note={year === 'recent' ? `${label} 합계` : undefined} />
 
       <div className={s.avgs}>
-        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}>{pctTxt(avg.firstDay)}</b></div>
-        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}>{pctTxt(avg.current)}</b></div>
-        <div><span>기관경쟁률 평균</span><b>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</b></div>
-        <div><span>확약 비율 평균</span><b>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</b></div>
+        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b></div>
+        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b></div>
+        <div><span>기관경쟁률 평균</span><b><RollNumber>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</RollNumber></b></div>
+        <div><span>확약 비율 평균</span><b><RollNumber>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></b></div>
       </div>
 
       {mixN > 0 && (
         <div className={s.mix} data-testid="band-mix">
           <div className={s.mixHead}>
-            <span>밴드 위치 <small>확정공모가 기준 {mixN}곳</small></span>
-            <b><em className={s.up}>상단 이상 {share(mix.above + mix.top)}</em>, <em className={s.down}>하단 이하 {share(mix.bottom + mix.below)}</em></b>
+            <span>밴드 위치 <small>확정공모가 기준 <RollNumber>{`${mixN}`}</RollNumber>곳</small></span>
+            <b><em className={s.up}>상단 이상 <RollNumber>{share(mix.above + mix.top)}</RollNumber></em>, <em className={s.down}>하단 이하 <RollNumber>{share(mix.bottom + mix.below)}</RollNumber></em></b>
           </div>
-          <StackBar parts={[
+          <StackBar live parts={[
             { label: '상단 초과', value: mix.above, tone: 'up2' }, { label: '상단', value: mix.top, tone: 'up1' },
             { label: '밴드 내', value: mix.within, tone: 'mid' }, { label: '하단', value: mix.bottom, tone: 'down1' },
             { label: '하단 미만', value: mix.below, tone: 'down2' }]} />
@@ -191,11 +192,10 @@ function MonthlyChart({ rows, note }: { rows: IpoRecord[]; note?: string }) {
         {months.map(m => (
           <div key={m.month} className={s.barCol} data-testid={`m-${m.month}`}
             title={`${m.month}월 ${m.count}곳${m.count ? `, ${eokTxt(m.amount)}` : ''}`}>
-            <b>{m.count || ''}</b>
-            <span className={s.bar} style={{ height: `${(m.count / max) * 100}%` }}>
+            <b><RollNumber>{m.count ? `${m.count}` : ''}</RollNumber></b>
+            <span className={s.bar} data-anim="" style={{ height: `${(m.count / max) * 100}%` }}>
               {/* 아래부터 하단 미만 → 상단 초과, 밴드·확정가가 없는 회사는 맨 위 회색 */}
-              {BAND_ORDER.map(k => m.band[k] ? <i key={k} data-part={k} data-n={m.band[k]} className={s[`seg_${k}`]} style={{ flexGrow: m.band[k] }} /> : null)}
-              {m.count - bandTotal(m.band) > 0 && <i data-part="none" data-n={m.count - bandTotal(m.band)} className={s.seg_none} style={{ flexGrow: m.count - bandTotal(m.band) }} />}
+              {[...BAND_ORDER.map(k => [k, m.band[k]] as const), ['none', m.count - bandTotal(m.band)] as const].map(([k, n]) => <i key={k} data-anim="" data-part={n > 0 ? k : undefined} data-n={n > 0 ? n : undefined} className={s[`seg_${k}`]} style={{ flexGrow: Math.max(0, n) }} />)}
             </span>
             <em>{m.month}월</em>
             <small>{m.amount ? eokTxt(m.amount) : ''}</small>

@@ -95,7 +95,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
                   <b>{r.broker}</b>
-                  <StackBar caption={false} scale={r.amount / maxV} parts={[
+                  <StackBar live caption={false} scale={r.amount / maxV} parts={[
                     { label: '대표', value: r.byRole.lead, tone: r.broker === focus ? 'home' : 'strong' },
                     { label: '공동', value: r.byRole.co, tone: 'mid' },
                     { label: '인수', value: r.byRole.under, tone: 'light' },

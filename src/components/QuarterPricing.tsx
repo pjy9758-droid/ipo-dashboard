@@ -48,12 +48,12 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
             <b>{q.quarter}</b><i aria-hidden className={s.chev} />
           </button>
           <span className={s.r}><b>{q.listed}건</b></span>
-          <StackBar parts={[
+          <StackBar live parts={[
             { label: '상단 초과', value: q.band.above, tone: 'up2' }, { label: '상단', value: q.band.top, tone: 'up1' },
             { label: '밴드 내', value: q.band.within, tone: 'mid' }, { label: '하단', value: q.band.bottom, tone: 'down1' },
             { label: '하단 미만', value: q.band.below, tone: 'down2' }]} />
           <span className={s.r}><b>{fmtComp(q.medianComp)}</b><small>{q.compCount}건</small></span>
-          <StackBar parts={[
+          <StackBar live parts={[
             { label: '100% 이상', value: q.firstDay.over100, tone: 'up2' }, { label: '50~100%', value: q.firstDay.to100, tone: 'up1' },
             { label: '0~50%', value: q.firstDay.to50, tone: 'up0' }, { label: '공모가 하회', value: q.firstDay.down, tone: 'down2' }]} />
         </div>

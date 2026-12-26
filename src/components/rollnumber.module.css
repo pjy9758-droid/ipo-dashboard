@@ -1,0 +1,4 @@
+/* 진짜 글자는 자리만 차지하고(투명), 보이는 것은 0~9 띠다. overflow 대신 clip-path라 글자 밑줄이 옆 글자와 맞는다 */
+.d.d { position: relative; display: inline-block; height: 1.2em; line-height: 1.2; font: inherit; color: inherit; line-height: 1.2; letter-spacing: inherit; font-variant-numeric: tabular-nums; clip-path: inset(0); -webkit-text-fill-color: transparent; }
+.d::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / ""; position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentColor; transform: translateY(calc(var(--d) * -1.2em)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .d::before { transition: none; } }

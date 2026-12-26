@@ -136,7 +136,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
                   const v = sizeBy === 'n' ? x.share : x.amountShare;
                   return (
                     <li key={x.broker}>
-                      <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i style={{ width: `${(v / max) * 100}%` }} />
+                      <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i data-anim="" style={{ width: `${(v / max) * 100}%` }} />
                       <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)}, {pct(v)}</b>
                     </li>
                   );
@@ -158,7 +158,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>
                 <td className={s.r}>{r.rejected ? <b className={s.down}>{r.rejected}</b> : 0}</td><td className={s.r}>{r.withdrawn}</td>
                 <td><span className={s.mix} data-testid="mix" aria-label={`승인 ${r.approved}, 미승인 ${r.rejected}, 철회 ${r.withdrawn}`} title={`승인 ${r.approved}, 미승인 ${r.rejected}, 철회 ${r.withdrawn}`}>
-                  <i className={s.mixOk} style={{ flexGrow: r.approved }} /><i className={s.mixNo} style={{ flexGrow: r.rejected }} /><i className={s.mixOut} style={{ flexGrow: r.withdrawn }} /></span></td>
+                  <i data-anim="" className={s.mixOk} style={{ flexGrow: r.approved }} /><i data-anim="" className={s.mixNo} style={{ flexGrow: r.rejected }} /><i data-anim="" className={s.mixOut} style={{ flexGrow: r.withdrawn }} /></span></td>
                 <td className={s.r}><b>{pct(r.approvalRate)}</b></td><td className={s.r}>{pct(r.withdrawalRate)}</td>
               </tr>
             ))}</tbody>

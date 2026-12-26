@@ -44,7 +44,7 @@ function YearCells({ row, home, now, label, open, onPick }: {
         {home && r?.approved ? <small className={s.rank}>{rankText(r.approvedRank)}</small> : null}
       </td>
       <td className={s.result}>
-        <StackBar parts={[
+        <StackBar live parts={[
           { label: '승인', value: r?.approved ?? 0, tone: 'ok' },
           { label: '미승인', value: r?.rejected ?? 0, tone: 'alert' },
           { label: '철회', value: r?.withdrawn ?? 0, tone: 'mid' },
