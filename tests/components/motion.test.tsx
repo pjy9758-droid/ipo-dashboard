@@ -5,7 +5,11 @@ import { readFileSync } from 'node:fs';
 import { RollNumber } from '@/components/RollNumber';
 import { StackBar } from '@/components/StackBar';
 import { useTween } from '@/components/useTween';
+import { Dashboard } from '@/components/Dashboard';
+import { YearCompare } from '@/components/YearCompare';
+import { AllotCalc } from '@/components/HomeExtras';
 import { ListingsBoard } from '@/components/ListingsBoard';
+import { yearlyStats } from '@/lib/yearly';
 import { rec } from '../helpers/record';
 
 /** 기준을 바꾸면 숫자는 굴러가고 그래프는 새 값까지 움직인다 (사용자 요청, 2026-12-26). 움직이려면 같은 요소가 남아 값만 바뀌어야 한다 */
@@ -20,6 +24,17 @@ describe('RollNumber', () => {
     expect(container.querySelectorAll('span:not([data-digit])')).toHaveLength(0);   // 기호를 span으로 싸면 '이름표 span' 글자 크기 규칙이 먹어 작아진다
     rerender(<RollNumber>—</RollNumber>); expect(container.textContent).toBe('—');
   });
+});
+describe('굴러가는 숫자를 넣은 세 곳 (사용자 요청)', () => {
+  const T = '2026-12-26', L = (id: string, listing: string, listingType = 'general') => rec({ id, name: id, listingType, reviewOutcome: 'approved', dates: { listing, preReviewFiled: `${listing.slice(0, 4)}-01-05` }, offer: { finalPrice: 100 }, prices: { firstDayClose: 150 } } as never);
+  it('no digit is a span, so label rules such as "span::after →" never reach it', () => { const { container } = render(<RollNumber>12</RollNumber>); expect(container.querySelector('span')).toBeNull(); });
+  it('메인 단계 숫자', () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${T}T03:00:00Z`) }); render(<Dashboard records={[L('가', '2026-12-01'), L('나', '2026-12-02', 'spac')]} meta={{ updatedAt: `${T}T01:00:00Z`, sources: {} } as never} today={T} />);
+    const n = () => screen.getByTestId('stage-listed').querySelector('[data-digit]')!, d = n(); expect(screen.getByTestId('stage-listed').querySelector('b')!.textContent).toBe('2곳');
+    fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(n()).toBe(d); expect(screen.getByTestId('stage-listed').querySelector('b')!.textContent).toBe('1곳'); vi.useRealTimers();
+  });
+  it('통계 연도 비교 카드', () => { const two = [L('가', '2025-03-01'), L('나', '2026-03-02')]; render(<YearCompare records={two} years={yearlyStats(two, T)} today={T} />); const c = screen.getByTestId('cmp-listed'); expect(c.querySelectorAll('[data-digit]').length).toBeGreaterThanOrEqual(2); });
+  it('배정 계산기 결과', () => { render(<AllotCalc records={[]} today={T} />); fireEvent.change(screen.getByLabelText('공모가'), { target: { value: '10000' } }); fireEvent.change(screen.getByLabelText('경쟁률'), { target: { value: '100' } }); const b = screen.getByTestId('allot-result').querySelector('b')!; expect(b.textContent).toMatch(/^약 [\d.]+주$/); expect(b.querySelector('[data-digit]')).toBeTruthy(); });
 });
 describe('그래프', () => {
   it('a live stack keeps an empty part so it can grow back, without counting it', () => {

@@ -1,4 +1,5 @@
 'use client';
+import { RollNumber } from './RollNumber';
 import { offeredShares } from '@/lib/clean';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -138,9 +139,9 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
       <p className={s.result} data-testid="allot-result">
         {!e ? '공모가를 넣으면 계산합니다.'
           : e.belowMin ? `최소 청약은 10주입니다. 증거금이 ${Math.ceil(price * rate / 10).toLocaleString('ko-KR')}원 이상이어야 합니다.`
-            : e.full ? <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b>{sh(e.total)}</b> (미달이면 청약한 만큼 모두 배정)</>
+            : e.full ? <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b><RollNumber>{sh(e.total)}</RollNumber></b> (미달이면 청약한 만큼 모두 배정)</>
               : e.equal == null && e.proRata == null ? '경쟁률을 넣으면 계산합니다.'
-                : <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b>약 {sh(e.total)}</b><span className={s.parts}>({[e.equal != null && eqText(e.equal), e.proRata != null && `비례 ${sh(e.proRata)}`].filter(Boolean).join(' + ')})</span></>}
+                : <>증거금 {Number(deposit).toLocaleString('ko-KR')}원으로 {e.applied.toLocaleString('ko-KR')}주 청약 → <b>약 <RollNumber>{sh(e.total)}</RollNumber></b><span className={s.parts}>({[e.equal != null && eqText(e.equal), e.proRata != null && `비례 ${sh(e.proRata)}`].filter(Boolean).join(' + ')})</span></>}
       </p>
       {odd && <p className={s.odd} role="status">
         두 값이 서로 맞지 않습니다. 경쟁률 {Number(comp).toLocaleString('ko-KR')}:1에 {Number(accounts).toLocaleString('ko-KR')}건이면 {'few' in odd

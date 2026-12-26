@@ -22,6 +22,7 @@ import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetitio
 import { onePerTopic } from '@/lib/policy-filter';
 import { SlideLine } from './SlideLine';
 import { useTween } from './useTween';
+import { RollNumber } from './RollNumber';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -197,7 +198,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
       {TABS.filter(t => t.only !== 'phone').map(t => { const xs = tabRows(t, rows, today), old = xs.length ? [] : lastYearRows(t, rows, today), label = `${openYear(today)}년 ${t.label}`; return (
         <div key={t.key} className={(t.key === 'demand_forecast' || t.key === 'subscription') && xs.length ? s.hot : undefined}>
           <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick({ tab: t.key })} data-cursor="목록 보기">
-            <span>{t.label}</span><b>{xs.length}<small>곳</small></b>{!old.length && <i>{sub(t.key, xs) || ' '}</i>}
+            <span>{t.label}</span><b><RollNumber>{`${xs.length}`}</RollNumber><small>곳</small></b>{!old.length && <i>{sub(t.key, xs) || ' '}</i>}
           </button>
           {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
         </div>

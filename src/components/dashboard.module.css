@@ -123,7 +123,8 @@
 .stageBtn { all: unset; display: block; width: 100%; cursor: pointer; box-sizing: border-box; }
 .lastYear { all: unset; cursor: pointer; font-size: 13px; color: var(--g600); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--g300); }
 .lastYear:hover { color: var(--g900); } .lastYear:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
-.stageBtn:hover b, .stageBtn:focus-visible b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.stageBtn b { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 2px no-repeat; }   /* 밑줄: 굴러가는 숫자 밑에는 text-decoration이 그려지지 않는다 */
+.stageBtn:hover b, .stageBtn:focus-visible b { background-size: 100% 2px; }
 .link { all: unset; cursor: pointer; }
 .link:hover, .link:focus-visible { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 .focus { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }

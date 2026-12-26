@@ -1,5 +1,6 @@
 'use client';
 import { useTween } from './useTween';
+import { RollNumber } from './RollNumber';
 import { openYear } from '@/lib/dates';
 import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
@@ -81,7 +82,7 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
           return (
             <li key={m.key} data-testid={`cmp-${m.key}`}>
               <span className={s.cardLab}>{m.label}</span>
-              <div className={s.cardVals}><span>{value(m.kind, va)}</span><b>{value(m.kind, vb)}</b></div>
+              <div className={s.cardVals}><span><RollNumber>{value(m.kind, va)}</RollNumber></span><b><RollNumber>{value(m.kind, vb)}</RollNumber></b></div>
               <em data-testid="delta" className={d.sign > 0 ? s.up : d.sign < 0 ? s.down : ''}>{d.txt}</em>
             </li>
           );
