@@ -148,6 +148,12 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
         run: npm run issues
+      - name: What the company does, by keyword (사업 내용 자세히, 새 회사와 새 정정만)
+        id: biz
+        timeout-minutes: 15
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run biz
       - name: Estimated vs actual results (추정 vs 실제 실적)
         id: estimates
         timeout-minutes: 30

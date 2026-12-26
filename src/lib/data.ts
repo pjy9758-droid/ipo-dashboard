@@ -4,6 +4,7 @@ import { todayKst } from './dates';
 import { settleSimilar } from './similar-deals';
 import type { TrackBases } from './track-basis';
 import type { ListingIssues } from './listing-issues';
+import type { BizFile } from './business';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
@@ -116,6 +117,11 @@ export function loadFloat(): Record<string, FloatEntry> {
 
 export function loadHistory(): Record<string, [string, string][]> {
   return existsSync(join(process.cwd(), 'data', 'history.json')) ? (read('history.json') as { byId: Record<string, [string, string][]> }).byId : {};
+}
+
+/** 회사 id → 키워드별 사업 내용 (data/business.json) */
+export function loadBusiness(): BizFile['byId'] {
+  return existsSync(join(process.cwd(), 'data', 'business.json')) ? (read('business.json') as BizFile).byId : {};
 }
 
 /** 회사 id → 상장 과정의 이슈와 조치 (data/listing-issues.json) */

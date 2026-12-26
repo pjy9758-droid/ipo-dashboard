@@ -1,0 +1,33 @@
+name: business-backfill
+# 회사가 하는 사업을 키워드별로 한 번에 정리한다 (2025년 이후 회사, 비용 상한은 usd). 평소에는 update.yml이 새 회사만 이어서 읽는다
+on:
+  workflow_dispatch:
+    inputs:
+      limit: { description: '읽을 회사 수 상한', default: '5' }
+      usd: { description: '비용 상한 (달러)', default: '1' }
+permissions:
+  actions: write
+  contents: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  business:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run biz
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}', BIZ_LIMIT: '${{ inputs.limit }}', BIZ_USD: '${{ inputs.usd }}', BIZ_MIN: '100' }
+      - name: Check no key in data
+        run: if grep -qF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data/business.json; then echo "key found in data"; exit 1; fi
+      - name: Commit data and deploy
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/business.json; git diff --cached --quiet && exit 0
+          git commit -qm "data: what each company does, by keyword"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          gh workflow run deploy.yml --ref main

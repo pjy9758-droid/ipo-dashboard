@@ -1,0 +1,14 @@
+.more { margin-top: 16px; }
+.more summary { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border: 1px solid var(--g300); border-radius: 8px; background: #fff; font-size: var(--t-label); font-weight: 600; color: var(--g800); cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { border-color: var(--g500); }
+.more summary::after { content: ''; width: 6px; height: 6px; margin-top: -3px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.more[open] summary::after { margin-top: 3px; transform: rotate(-135deg); }
+.more dl { margin: 14px 0 0; }
+.more dl > div { padding: 12px 0; border-top: 1px solid var(--g200); }
+.more dt { font-size: var(--t-item); font-weight: 700; color: var(--g900); }
+.more dt small { margin-left: 10px; font-size: var(--t-help); font-weight: 500; color: var(--accent); white-space: nowrap; }
+.more dd { margin: 4px 0 0; font-size: var(--t-body); font-weight: 400; line-height: 1.65; color: var(--g700); word-break: keep-all; text-wrap: pretty; }
+.more p { margin-top: 4px; font-size: var(--t-note); font-weight: 400; line-height: 1.5; color: var(--g500); }
+.more a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 961px) { .more dl > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; } .more dt small { display: block; margin: 3px 0 0; } .more dd { margin: 0; } }

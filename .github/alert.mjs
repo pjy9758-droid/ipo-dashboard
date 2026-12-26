@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 /** 실패해도 넘어가는 단계의 이름 (update.yml의 id) */
 export const NAMES = {
   index: '지수', industry: '업종', nowfin: '최근 실적과 주식수', newslinks: '뉴스 링크', themes: '테마', tracks: '트랙 근거', history: '회사 연혁', float: '유통물량', grades: '기술평가 등급',
-  mergers: '스팩합병', dhistory: '10년치 공시', longprices: '상장주식수와 장기 주가', ai: 'AI 한눈 요약', estimates: '추정 실적', corp: '상장회사 목록', aipeers: 'AI 유사기업', issues: '상장 이슈', crosscheck: '교차검증에서 어긋난 회사 있음(기록의 교차검증 단계 참고)',
+  mergers: '스팩합병', dhistory: '10년치 공시', longprices: '상장주식수와 장기 주가', ai: 'AI 한눈 요약', estimates: '추정 실적', corp: '상장회사 목록', aipeers: 'AI 유사기업', issues: '상장 이슈', biz: '사업 내용', crosscheck: '교차검증에서 어긋난 회사 있음(기록의 교차검증 단계 참고)',
 };
 
 export function alertText({ jobs, soft, url }) {

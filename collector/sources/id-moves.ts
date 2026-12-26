@@ -3,7 +3,7 @@ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'nod
 
 const empty = (v: unknown) => v == null || (typeof v === 'object' && v !== null && 'none' in v);
 
-export const ID_FILES = ['ai-briefs', 'ai-peers', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes']
+export const ID_FILES = ['ai-briefs', 'ai-peers', 'business', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes']
   .map(f => `data/${f}.json`);
 /** 회사마다 파일 하나(<id>.json)로 둔 자료 */
 export const ID_DIRS = ['data/risk-text'];

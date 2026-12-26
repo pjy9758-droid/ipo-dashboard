@@ -22,6 +22,8 @@ import { FitLine } from './FitLine';
 import { HistoryBox } from './HistoryBox';
 import { IssuesBox } from './IssuesBox';
 import type { ListingIssues } from '@/lib/listing-issues';
+import type { BizEntry } from '@/lib/business';
+import { BusinessMore } from './BusinessMore';
 import { FloatBox } from './FloatBox';
 import { currentMarketCap, offerMarketCap } from '@/lib/market-cap';
 import { companySummary } from '@/lib/company-summary';
@@ -82,7 +84,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, biz, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
@@ -209,6 +211,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           </section>
         </div>
   );
+  const more = biz && biz.list.length > 0 ? <BusinessMore {...biz} /> : null;
   return (
     <>
       <SiteNav current="company" />
@@ -245,7 +248,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         </dl>
         <BidMix r={r} /></>}
 
-        {brief ? <AiBriefBox b={brief} /> : <p className={s.summary} data-testid="summary">{companySummary(r, today)}</p>}
+        {brief ? <AiBriefBox b={brief}>{more}</AiBriefBox> : <div className={s.summary} data-testid="summary">{companySummary(r, today)}{more}</div>}
         {/* 순서: 어떤 회사 → 가격 근거 → 비교 → 물량 → 자세한 자료 → 이슈와 조치 → 연혁. 상장한 회사는 성과·회사 정보·재무를 요약 바로 아래로 (사용자 결정, 2026-12-26) */}
         {listed && facts}
         {isMerger ? <div className={s.grid}><MergerBox r={r} /><MergerCompany r={r} /></div> : offering}
@@ -353,7 +356,7 @@ function PeersBox({ id, p, recs, nowFin }: { id: string; p: AiPeers; recs: IpoRe
 }
 
 /** Claude가 증권신고서를 읽고 만든 요약. 근거 구절이 원문에서 확인된 항목만 보인다 */
-function AiBriefBox({ b }: { b: AiBrief }) {
+function AiBriefBox({ b, children }: { b: AiBrief; children?: React.ReactNode }) {
   const risks = b.risks.filter(x => x.ok);
   const changes = b.amendment.changed ? b.amendment.items : [];
   return (
@@ -362,6 +365,7 @@ function AiBriefBox({ b }: { b: AiBrief }) {
         <span>AI가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${b.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>를 읽고 정리 ({dot(b.at)})</span>, <span>투자 권유 아님</span>, <span>원문 확인 필요</span>
       </small></h2>
       {b.summaryOk && <p className={s.aiLead}>{b.summary}</p>}
+      {children}
       {risks.length > 0 && <div><b>주요 위험</b><ul>{risks.map(x => <li key={x.title}><b>{x.title}</b> {x.detail}</li>)}</ul></div>}
       {changes.length > 0 && <div data-testid="amend"><b>정정 변경점</b> <span className={s.unit}>{b.amendment.note}</span>
         <ul className={s.amend}>{changes.map(x => <li key={x.field}>{x.field}: <span><s>{x.before}</s></span> <span>→ <b>{x.after}</b></span></li>)}</ul></div>}
