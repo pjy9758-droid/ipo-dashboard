@@ -50,3 +50,5 @@
 }
 @media (max-width: 380px) { .pc section > p { gap: 4px 8px; letter-spacing: -.03em; } .row, .ratios, .comp .cols { gap: 6px; } .ratios b { font-size: 14px; } }
 @media (max-width: 340px) { .pc section > p { gap: 4px 6px; letter-spacing: -.05em; } .pc section > p i { margin-right: 3px; } .row { grid-template-columns: 62px minmax(0, 1fr) 50px 44px; } .row em, .ratios em { letter-spacing: -.05em; } }
+/* 펼친 회사 목록: 휴대폰에서 이름과 주관사를 자르지 않는다 */
+@media (max-width: 960px) { .panel li a > span:first-child :is(b, span) { white-space: normal; overflow: visible; word-break: keep-all; line-height: 1.4; } .panel li a { grid-template-columns: minmax(0, 1fr) auto 74px; gap: 8px; } .panel li a > span:not(:first-child) { white-space: nowrap; } .panel ul { padding: 4px 12px; } }

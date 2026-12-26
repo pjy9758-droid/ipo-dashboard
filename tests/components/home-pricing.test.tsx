@@ -41,3 +41,8 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     const css = readFileSync('src/components/homepricing.module.css', 'utf8'); expect(css).toMatch(/@media \(max-width: 960px\) \{[^@]*\.pc \{ display: block;/); expect(css).not.toContain('.phone');
   });
 });
+describe('펼친 회사 목록 (휴대폰)', () => {
+  it('names and underwriters wrap instead of being cut', () => {
+    expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/@media \(max-width: 960px\) \{ \.panel li a > span:first-child :is\(b, span\) \{ white-space: normal; overflow: visible;/);
+  });
+});
