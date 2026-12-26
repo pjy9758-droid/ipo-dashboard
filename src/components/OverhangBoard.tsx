@@ -7,6 +7,7 @@ import type { Holding } from '@/lib/holdings';
 import { overhangRows } from '@/lib/overhang';
 import { DASH, MARKET_LABEL, fmtSignedPct, fmtYMD } from '@/lib/format';
 import { leadBrokers } from '@/lib/brokers';
+import { useUrlState } from '@/lib/url-state';
 import s from './overhang.module.css';
 import { FitLine } from './FitLine';
 
@@ -19,9 +20,9 @@ const eok = (x: number) => `${(x / 1e8).toFixed(1)}억`;
 
 /** 오버행: 앞으로 풀리는 물량 (기관 확약 해제 · 주관사 물량) */
 export function OverhangBoard({ records, holdings, float, today, asOf }: { records: IpoRecord[]; holdings: Holding[]; float?: Record<string, FloatEntry>; today: string; asOf: string }) {
-  const [days, setDays] = useState(30);
-  const [above, setAbove] = useState(false);
-  const [q, setQ] = useState('');
+  const [days, setDays] = useUrlState('days', 30, { ok: v => WINDOWS.some(w => w === v) });
+  const [above, setAbove] = useUrlState('above', false);
+  const [q, setQ] = useUrlState('q', '');
   const before = useRef(days);   // 검색을 지우면 돌아갈 기간
   /** 이름을 찾을 때는 가장 긴 기간으로 넓힌다: 30일 뒤에 풀리는 회사가 '없음'으로 보이지 않게 */
   const search = (v: string) => { if (!key(q) && key(v)) { before.current = days; setDays(WINDOWS[WINDOWS.length - 1]); } else if (key(q) && !key(v)) setDays(before.current); setQ(v); };

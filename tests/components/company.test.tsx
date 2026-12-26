@@ -109,10 +109,11 @@ describe('CompanyDetail', () => {
     expect(screen.getByText('523.6:1')).toBeTruthy();
     expect(screen.getByText('밴드 상단')).toBeTruthy();
   });
-  it('missing values render as —', () => {
+  it('missing values before listing say when they come', () => {
     render(<CompanyDetail record={rec({ name: '빈회사', dates: { preReviewFiled: '2026-11-01' } })} today="2026-12-24" />);
-    expect(screen.getByTestId('first-day-return').textContent).toBe('—');
-    expect(screen.getByTestId('competition').textContent).toBe('—');
+    expect(screen.getByTestId('first-day-return').textContent).toBe('상장 후 공개');
+    expect(screen.getByTestId('competition').textContent).toBe('수요예측 후 공개');
+    cleanup(); render(<CompanyDetail record={rec({ name: '빈회사', dates: { listing: '2026-11-01' } })} today="2026-12-24" />); expect(screen.getByTestId('competition').textContent).toBe('—');   // 상장한 회사는 줄표
   });
   it('links to DART and KIND originals', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
@@ -327,8 +328,8 @@ describe('시가총액', () => {
     render(<CompanyDetail record={co()} today="2026-12-24" long={long} />);
     expect(screen.getByTestId('cap').textContent).toBe('공모 시총약 1,968억원현재 753억원');
   });
-  it('says so when it is not known, and stays a dash before a price is set', () => {
+  it('says so when it is not known, and says when the price will be set', () => {
     render(<CompanyDetail record={co({ profile: undefined })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총미확인'); cleanup();
-    render(<CompanyDetail record={co({ dates: {}, offer: { underwriters: [] }, prices: {} })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총—');
+    render(<CompanyDetail record={co({ dates: {}, offer: { underwriters: [] }, prices: {} })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총수요예측 후 확정');
   });
 });

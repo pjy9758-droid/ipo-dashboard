@@ -33,15 +33,15 @@
 .links { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .links h2 { width: 100%; }
 .links a, .links span { font-size: var(--t-label); font-weight: 600; background: var(--g100); color: var(--g700); border-radius: 8px; padding: 9px 13px; }
-.links span { color: var(--g400); }
-.note { width: 100%; font-size: var(--t-note); color: var(--g400); margin-top: 8px; }
+.links span { color: var(--g500); }
+.note { width: 100%; font-size: var(--t-note); color: var(--g500); margin-top: 8px; }
 @media (max-width: 860px) {
   .wrap { padding: 32px 20px 80px; } .nav { padding: 0 20px; }
   .timeline, .timeline[data-n="7"] { grid-template-columns: repeat(3, 1fr); }
   .grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 
-.unit { letter-spacing: -.055em; font-size: var(--t-note); font-weight: 400; color: var(--g500, #8b95a1); margin-left: 6px; }
+.unit { letter-spacing: -.055em; font-size: var(--t-note); font-weight: 400; color: var(--g500); margin-left: 6px; }
 
 .line { display: block; }
 .full { margin-top: 56px; }
@@ -117,15 +117,15 @@
 /* 비교회사: 신고서에 쓴 회사 이름 나열 */
 .peerList { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; margin: 4px 0 14px; padding: 0; font-size: var(--t-item); font-weight: 700; }
 .liveAt { display: block; margin-top: 2px; font-size: var(--t-note); color: var(--g500); font-weight: 500; }
-.former { margin: 2px 0 6px; font-size: var(--t-label); color: var(--g500, #8b95a1); }
+.former { margin: 2px 0 6px; font-size: var(--t-label); color: var(--g500); }
 /* 비슷한 IPO 딜 비교 표 */
 .simScroll { overflow-x: auto; margin-top: 8px; }
 .ai .simScroll { margin-top: 36px; }
 .ai ul.peerList { margin: 6px 0 18px; }   /* 아래 글과 왼쪽을 맞춘다 */
 .simTable { width: 100%; border-collapse: collapse; font-size: var(--t-label); font-variant-numeric: tabular-nums; }
 .simTable caption { caption-side: bottom; text-align: left; padding-top: 8px; }
-.simCap { font-size: var(--t-help); color: var(--g500, #8b95a1); line-height: 1.5; }
-.simTable th { font-size: var(--t-help); font-weight: 600; color: var(--g500, #8b95a1); text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--g200, #e5e8eb); white-space: nowrap; }
+.simCap { font-size: var(--t-help); color: var(--g500); line-height: 1.5; }
+.simTable th { font-size: var(--t-help); font-weight: 600; color: var(--g500); text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--g200, #e5e8eb); white-space: nowrap; }
 .simTable th:first-child { text-align: left; }
 /* 제목은 회사와 공모가 배수 위 빈자리에 */
 .simTable th.simTitle { padding: 6px 10px 6px 0; border-bottom: 0; white-space: normal; word-break: keep-all; line-height: 1.45; color: var(--g900, #191f28); vertical-align: bottom; }
@@ -140,7 +140,7 @@
 /* 묶음 사이 세로선: 경쟁률·수익률·현재가 기준 */
 .simTable tbody td:nth-child(3), .simTable tbody td:nth-child(5), .simTable tbody td:nth-child(7),
 .simTable thead tr:last-child th:nth-child(3), .simTable thead tr:last-child th:nth-child(5), .simTable thead tr:last-child th:nth-child(7) { border-left: 1px solid var(--g100, #f2f4f6); }
-.simNa { color: var(--g500, #8b95a1) !important; font-size: var(--t-help); }
+.simNa { color: var(--g500) !important; font-size: var(--t-help); }
 @media (max-width: 640px) { .dl { grid-template-columns: minmax(96px, max-content) minmax(0, 1fr); } }   /* 휴대폰에서 값 칸이 화면 밖으로 나가지 않게 */
 .dl dd .gradeLine { display: block; white-space: normal; word-break: keep-all; }
 /* 트랙 근거 문장: 두 칸을 다 써서 왼쪽부터 읽게 */
@@ -196,3 +196,7 @@
 .issues em[data-done] { color: var(--g900); }
 .issues .note a { color: var(--g700); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 760px) { .issues { margin-top: 32px; } .issues dl > div { grid-template-columns: 1fr; } }
+
+/* 상장 전: 아직 없는 값 자리에 언제 나오는지 */
+.wait { font-weight: 400; color: var(--g600); letter-spacing: -.02em; } .wait span { white-space: nowrap; }
+.keyfacts .wait { display: block; font-size: var(--t-label); font-weight: 500; line-height: 1.45; white-space: normal; word-break: keep-all; }

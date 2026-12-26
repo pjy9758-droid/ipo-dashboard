@@ -19,7 +19,7 @@
 .empty { padding: 28px 0; color: var(--g600); }
 .empty a { color: var(--accent); font-weight: 600; }
 .more { margin: 16px auto 0; display: block; border: 0; background: var(--g100); padding: 10px 18px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; }
-.note { margin-top: 28px; font-size: var(--t-note); color: var(--g400); line-height: 1.6; }
+.note { margin-top: 28px; font-size: var(--t-note); color: var(--g500); line-height: 1.6; }
 @media (max-width: 720px) {
   .list li { grid-template-columns: 1fr auto; gap: 4px 10px; }
   .list time { grid-column: 2; grid-row: 1; } .kind { grid-column: 1; grid-row: 1; }

@@ -1,5 +1,5 @@
 :root {
-  --g900:#191f28; --g800:#333d4b; --g700:#4e5968; --g600:#6b7684; --g500:#8b95a1;
+  --g900:#191f28; --g800:#333d4b; --g700:#4e5968; --g600:#586270; --g500:#646e7b;
   --g400:#b0b8c1; --g300:#d1d6db; --g200:#e5e8eb; --g100:#f2f4f6; --g50:#f9fafb;
   --accent:#c8283e; --accent-weak:#fcecee; --up:#f04452; --down:#3182f6; --ok:#03b26c; --ok-weak:#e5f8ef;
 }
@@ -38,7 +38,7 @@ button[data-check] {
   display: inline-flex; align-items: center; cursor: pointer; font: inherit; font-size: var(--t-body); font-weight: 600;
 }
 button[data-check][aria-pressed="true"] { border-bottom-color: var(--accent) !important; }
-button[data-check][aria-pressed="false"] { color: var(--g400) !important; }
+button[data-check][aria-pressed="false"] { color: var(--g500) !important; }
 button[data-check]:hover { color: var(--accent) !important; }
 /* 고르기 상자: 회색 바탕 대신 밑줄 + 작은 화살표 */
 select:not([multiple]) {

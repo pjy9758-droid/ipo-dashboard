@@ -1,7 +1,7 @@
 'use client';
 import { openYear } from '@/lib/dates';
 import { MarketTag } from './MarketTag';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType, Market } from '@/lib/types';
 import { StackBar } from './StackBar';
@@ -11,6 +11,7 @@ import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon, fmtYMD } from '@/lib/format';
 import { BandGauge } from './BandGauge';
+import { useUrlState, sortParam } from '@/lib/url-state';
 import s from './listings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -26,26 +27,15 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const thisYear = Number(today.slice(0, 4));
   // 3월까지는 올해 상장이 적어 작년과 함께 연다
   const both = !pageYear && openYear(today) < thisYear;
-  const [year, setYear] = useState<number | null | 'recent'>(pageYear ?? (both ? 'recent' : thisYear));
+  const [year, setYear] = useUrlState<number | null | 'recent'>('year', pageYear ?? (both ? 'recent' : thisYear), { read: raw => { const y = Number(raw); return pageYear ? undefined : raw === 'all' ? null : raw === 'recent' && both ? 'recent' : y >= FIRST_YEAR && y <= thisYear ? y : undefined; } });
   const span = year === 'recent' ? [thisYear - 1, thisYear] : year;
-  const [markets, setMarkets] = useState<Market[]>([]);
-  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
-  const [broker, setBroker] = useState('');
-  const [q, setQ] = useState('');
-  const [sort, setSort] = useState<{ key: string; dir: 'asc' | 'desc' }>({ key: 'amount', dir: 'desc' });
-  const [view, setView] = useState<'listed' | 'review'>('listed');
-  // 통계 '연도별 상장'에서 넘어오면 주소의 year·type으로 연다 (?year=2025&type=general)
-  useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const y = Number(p.get('year'));
-    /* eslint-disable react-hooks/set-state-in-effect -- 주소는 브라우저에서만 읽을 수 있다 */
-    if (!pageYear && y >= FIRST_YEAR && y <= thisYear) setYear(y);
-    if (!pageYear && p.get('year') === 'all') setYear(null);
-    const t = p.getAll('type').filter((x): x is ListingType => (TYPES as string[]).includes(x));
-    if (t.length) setTypes(t);
-    if (p.get('view') === 'review') setView('review');
-    /* eslint-enable react-hooks/set-state-in-effect */
-  }, [thisYear, pageYear]);
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
+  const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => TYPES.includes(t)) });
+  const [broker, setBroker] = useUrlState('broker', '');
+  const [q, setQ] = useUrlState('q', '');
+  const [sort, setSort] = useUrlState<{ key: string; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, sortParam());
+  const [view, setView] = useUrlState<'listed' | 'review'>('view', 'listed', { ok: v => v === 'listed' || v === 'review' });
+  // 통계 '연도별 상장'에서 넘어오는 주소(?year=2025&type=general)도 위 조건들이 그대로 읽는다
 
   const yearHref = (y: number) => (y === thisYear ? '/listings/' : `/listings/${y}/`);
   const pickYear = (v: string) => { if (pageYear) window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${v === 'all' ? '/listings/?year=all' : yearHref(Number(v))}`); else setYear(v === 'all' ? null : v === 'recent' ? v : Number(v)); };

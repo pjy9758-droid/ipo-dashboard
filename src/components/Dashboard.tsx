@@ -30,6 +30,7 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, breakName, trackLabel, STAGE_LABEL, fmt
 import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
+import { useUrlState } from '@/lib/url-state';
 import s from './dashboard.module.css';
 import x from './homeextras.module.css';
 
@@ -53,7 +54,8 @@ function readFilter(today: string): Filter {
   return { markets: list('markets', MARKETS), types: list('types', TYPES, DEFAULT_TYPES), from: yearStart(today), to: today };
 }
 function writeFilter(f: Filter, today: string) {
-  const q = new URLSearchParams();
+  const q = new URLSearchParams(window.location.search);   // 고른 단계(stage)는 그대로 둔다
+  q.delete('markets'); q.delete('types');
   if (f.markets.length !== MARKETS.length) q.set('markets', f.markets.join(','));
   if (f.types.length !== DEFAULT_TYPES.length || !DEFAULT_TYPES.every(t => f.types.includes(t))) q.set('types', f.types.join(','));
   const qs = q.toString();
@@ -414,7 +416,8 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   // 표에 쓰인 가장 최근 종가의 날짜 (KIND 최근거래일)
   const priceDay = live.reduce((a, r) => (r.prices.latest != null && (r.prices.latestDate ?? '') > a ? r.prices.latestDate! : a), '');
   // 처음에는 상장 (연초에는 작년 상장이 이어진다). 보일 곳이 하나도 없으면 진행 중인 단계를 연다
-  const [tab, setTab] = useState(() => { const x = TABS.find(k => k.key === 'listed')!; return tabRows(x, live, today).length || lastYearRows(x, live, today).length ? 'listed' : 'now'; });
+  const [firstTab] = useState(() => { const x = TABS.find(k => k.key === 'listed')!; return tabRows(x, live, today).length || lastYearRows(x, live, today).length ? 'listed' : 'now'; });
+  const [tab, setTab] = useUrlState('stage', firstTab, { ok: k => TABS.some(x => x.key === k) });
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
   // PC에는 '공모 진행'이 없으니 회사가 있는 가장 가까운 단계를 연다. 휴대폰 너비로 바뀌면 다시 '공모 진행'으로
@@ -430,7 +433,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
     fit(); mq.addEventListener('change', fit);
     return () => mq.removeEventListener('change', fit);
   }, [today]);
-  const [limit, setLimit] = useState(10);   // 더 보기: 20곳, 그다음부터 50곳씩
+  const [limit, setLimit] = useUrlState('rows', 10, { ok: n => n >= 10 && n <= 1000 });   // 더 보기: 20곳, 그다음부터 50곳씩
   const t = TABS.find(x => x.key === tab)!;
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다

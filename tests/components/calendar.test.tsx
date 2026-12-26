@@ -148,3 +148,13 @@ describe('휴대폰 달력: 범례를 눌러 골라 보기', () => {
     expect(css).toMatch(/\.cal, \.wrap > \[data-noprint\] \{ display: none; \}/); expect(css).not.toMatch(/\[data-noprint\] \{ order/);
   });
 });
+
+describe('PC 달력의 +N', () => {
+  it('is a button that opens every event of that day under the week, and closes again', () => {
+    const rs = Array.from({ length: 7 }, (_, i) => rec({ id: `m${i}`, name: `가나${i}`, listingType: 'general', dates: { subscriptionStart: '2026-12-16', subscriptionEnd: '2026-12-16' } }));
+    vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); render(<CalendarBoard records={rs} today="2026-12-15" />); vi.useRealTimers();
+    const plus = screen.getByRole('button', { name: '12.16 일정 모두 보기, 3건 더' }); expect(plus.textContent).toBe('+3'); expect(screen.queryByTestId('cal-more')).toBeNull();
+    fireEvent.click(plus); expect(plus.getAttribute('aria-expanded')).toBe('true'); expect(within(screen.getByTestId('cal-more')).getAllByRole('link')).toHaveLength(7); expect(screen.getByTestId('cal-more').textContent).toContain('일정 7건');
+    fireEvent.click(within(screen.getByTestId('cal-more')).getByRole('button', { name: '닫기' })); expect(screen.queryByTestId('cal-more')).toBeNull();
+  });
+});

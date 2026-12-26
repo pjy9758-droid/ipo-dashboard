@@ -10,6 +10,7 @@ import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, 
 import { GRADE_GROUPS, gradeGroup, gradeStats, gradeText, type TechGrades } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
 import { PcNote } from './PcNote';
+import { useUrlState } from '@/lib/url-state';
 import s from './listings.module.css';
 import d from './deals.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -28,20 +29,15 @@ const dealWhy = (x: { name: string; reason: string; filing?: boolean }) => [x.fi
 /** 유사 딜 비교: 조건에 맞는 과거 딜, 밸류에이션 방법별 배수·할인율, 증권사 비교 */
 export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {}, sectors = {} }: { sectors?: Record<string, string | undefined>; grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
-  const [from, setFrom] = useState(thisYear - 2);
-  const [markets, setMarkets] = useState<Market[]>([]);
-  const [minA, setMinA] = useState('');
-  const [maxA, setMaxA] = useState('');
-  const [q, setQ] = useState('');
-  const [theme, setTheme] = useState('');
-  const [grade, setGrade] = useState('');
-  const [like, setLike] = useState('');
+  const [from, setFrom] = useUrlState('since', thisYear - 2, { ok: y => y >= 2016 && y <= thisYear });
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', []);
+  const [minA, setMinA] = useUrlState('min', '');
+  const [maxA, setMaxA] = useUrlState('max', '');
+  const [q, setQ] = useUrlState('q', '');
+  const [theme, setTheme] = useUrlState('theme', '');
+  const [grade, setGrade] = useUrlState('grade', '');
+  const [like, setLike] = useUrlState('like', '', { ok: id => !!peers[id] });
   // 회사 상세의 '유사 딜에서 비교'에서 넘어오면 주소의 like로 연다 (?like=회사id)
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('like');
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- 주소는 브라우저에서만 읽을 수 있다
-    if (id && peers[id]) setLike(id);
-  }, [peers]);
   const byId = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const anchor = like ? peers[like] : undefined;
   // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)

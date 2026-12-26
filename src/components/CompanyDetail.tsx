@@ -1,5 +1,5 @@
 import { offeredShares } from '@/lib/clean';
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { BidMix } from './BidMix';
 import { MetaLine } from './MetaLine';
 import Link from 'next/link';
@@ -13,6 +13,7 @@ import { currentStage } from '@/lib/stage';
 import { breakName, DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName, fmtYMD, fmtMD } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import { classifyDisclosure } from '@/lib/disclosures';
+import { pending, type Step } from '@/lib/pending';
 import s from './company.module.css';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
 import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
@@ -34,12 +35,12 @@ const group = (g?: AllotmentGroup) => (g ? `${rng(g.shares[0], g.shares[1], x =>
 const LATER = [['month1', '1개월 후'], ['month3', '3개월 후'], ['month6', '6개월 후'], ['year1', '1년 후']] as const;
 
 /** 주가 한 줄: 가격과 공모가 대비 등락률 */
-function PriceRow({ id, label, price, offer }: { id: string; label: string; price?: number; offer?: number }) {
+function PriceRow({ id, label, price, offer, none = DASH }: { id: string; label: string; price?: number; offer?: number; none?: ReactNode }) {
   const ret = offer && price != null ? price / offer - 1 : null;
   return (
     <>
       <dt>{label}</dt>
-      <dd data-testid={id}>{fmtWon(price)}{ret != null && <span className={ret >= 0 ? s.up : s.down}> {fmtSignedPct(ret)}</span>}</dd>
+      <dd data-testid={id}>{price != null ? fmtWon(price) : none}{ret != null && <span className={ret >= 0 ? s.up : s.down}> {fmtSignedPct(ret)}</span>}</dd>
     </>
   );
 }
@@ -116,6 +117,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
     const pc = (x: number) => `${(x / total * 100).toFixed(2)}%`;
     return [`신주모집 ${neu.toLocaleString('ko-KR')}주 (${pc(neu)})`, `구주매출 ${old.toLocaleString('ko-KR')}주 (${pc(old)})`];
   })() : undefined;
+  const soon = pending(r, today);
+  /** 아직 없는 값: 언제 나오는지 (상장 전), 아니면 줄표 */
+  const wait = (step: Step): ReactNode => { const t = soon(step); return t ? <span className={s.wait}>{t[0]}{t[1] && <> <span>({t[1]})</span></>}</span> : DASH; };
   return (
     <>
       <SiteNav current="company" />
@@ -143,12 +147,12 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate)} 종가</small>}</dd></div>}
         </dl> : <>
         <dl className={`${s.keyfacts} ${s.six}`} data-testid="keyfacts">
-          <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : DASH}</dd></div>
-          <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : DASH}</dd></div>
-          <div data-testid="cap"><dt>공모 시총</dt><dd>{cap ? <><small>약 </small>{fmtKrwBig(cap)}</> : r.offer.finalPrice != null ? <small>미확인</small> : DASH}</dd>{capNow && <small className={s.liveAt} title={`${dot(r.prices.latestDate!)} 종가 × 거래소 상장주식수`}>현재 {fmtKrwBig(capNow)}</small>}</div>
-          <div><dt>기관경쟁률</dt><dd data-testid="competition">{fmtComp(r.results.institutionalCompetition)}</dd></div>
-          <div><dt>일반경쟁률</dt><dd>{fmtComp(r.results.retailCompetition)}</dd></div>
-          <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{fmtSignedPct(ret)}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>
+          <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : wait('price')}</dd></div>
+          <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : wait('price')}</dd></div>
+          <div data-testid="cap"><dt>공모 시총</dt><dd>{cap ? <><small>약 </small>{fmtKrwBig(cap)}</> : r.offer.finalPrice != null ? <small>미확인</small> : wait('price')}</dd>{capNow && <small className={s.liveAt} title={`${dot(r.prices.latestDate!)} 종가 × 거래소 상장주식수`}>현재 {fmtKrwBig(capNow)}</small>}</div>
+          <div><dt>기관경쟁률</dt><dd data-testid="competition">{r.results.institutionalCompetition != null ? fmtComp(r.results.institutionalCompetition) : wait('demand')}</dd></div>
+          <div><dt>일반경쟁률</dt><dd>{r.results.retailCompetition != null ? fmtComp(r.results.retailCompetition) : wait('sub')}</dd></div>
+          <div><dt>첫날 수익률</dt><dd data-testid="first-day-return" className={ret == null ? '' : ret >= 0 ? s.up : s.down}>{ret != null ? fmtSignedPct(ret) : wait('list')}</dd>{r.prices.liveAt && <small data-testid="live-at" className={s.liveAt}>장중 {r.prices.liveAt} 기준</small>}</div>
         </dl>
         <BidMix r={r} /></>}
 
@@ -161,25 +165,25 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
           <section>
             <h2>공모가 산정</h2>
             <dl className={s.dl} data-testid="offer">
-              <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : DASH}</dd>
-              <dt>확정공모가</dt><dd>{fmtWon(r.offer.finalPrice)} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
-              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : DASH}</dd>
-              <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : DASH}</dd>
-              <dt>공모주식수</dt><dd>{shares(offeredShares(r))}</dd>
-              <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : DASH}</dd>
-              <dt>액면가</dt><dd>{fmtWon(r.offer.faceValue)}</dd>
+              <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : wait('filing')}</dd>
+              <dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : wait('price')} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
+              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : wait('filing')}</dd>
+              <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : wait('filing')}</dd>
+              <dt>공모주식수</dt><dd>{offeredShares(r) != null ? shares(offeredShares(r)) : wait('filing')}</dd>
+              <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : wait('filing')}</dd>
+              <dt>액면가</dt><dd>{r.offer.faceValue != null ? fmtWon(r.offer.faceValue) : wait('filing')}</dd>
             </dl>
           </section>
           <section>
             <h2>수요예측·청약</h2>
             <dl className={s.dl} data-testid="schedule">
-              <dt>확약 비율</dt><dd>{fmtPct(r.results.lockupRatio, 2)}</dd>
-              <dt>기관 배정</dt><dd>{group(r.offer.allotment?.institution)}</dd>
-              <dt>일반 배정</dt><dd>{group(r.offer.allotment?.retail)}</dd>
-              <dt>우리사주 배정</dt><dd>{group(r.offer.allotment?.employee)}</dd>
-              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : DASH}</dd>
-              <dt>배정 공고</dt><dd>{dot(r.dates.allotmentNotice)}</dd>
-              <dt>납입·환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : dot(r.dates.payment ?? r.dates.refund)}</dd>
+              <dt>확약 비율</dt><dd>{r.results.lockupRatio != null ? fmtPct(r.results.lockupRatio, 2) : wait('demand')}</dd>
+              <dt>기관 배정</dt><dd>{r.offer.allotment?.institution != null ? group(r.offer.allotment.institution) : wait('filing')}</dd>
+              <dt>일반 배정</dt><dd>{r.offer.allotment?.retail != null ? group(r.offer.allotment.retail) : wait('filing')}</dd>
+              <dt>우리사주 배정</dt><dd>{r.offer.allotment?.employee != null ? group(r.offer.allotment.employee) : wait('filing')}</dd>
+              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : wait('filing')}</dd>
+              <dt>배정 공고</dt><dd>{r.dates.allotmentNotice ? dot(r.dates.allotmentNotice) : wait('filing')}</dd>
+              <dt>납입·환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : r.dates.payment ?? r.dates.refund ? dot(r.dates.payment ?? r.dates.refund) : wait('filing')}</dd>
             </dl>
           </section>
 
@@ -198,16 +202,16 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <h2>상장 후 성과 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
             <dl className={s.dl}>
               {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
-              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{fmtWon(r.prices.firstDayClose)}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
+              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
               {LATER.map(([k, label]) => (
-                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} />
+                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} none={wait('list')} />
               ))}
               {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
                 const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
                 return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
                   ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)})</small></> : DASH}</dd></Fragment>;
               })}
-              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} />
+              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} none={wait('list')} />
               {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
                 <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
             </dl>

@@ -1,12 +1,13 @@
 'use client';
 import { MetaLine } from './MetaLine';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
 import { MARKET_LABEL } from '@/lib/format';
 import { addDays } from '@/lib/dates';
 import { calendarEvents, monthWeeks, weekSegments, CAL_KINDS, CAL_SHORT, type CalKind } from '@/lib/calendar';
 import { brokerShort } from '@/lib/brokers';
+import { useUrlState } from '@/lib/url-state';
 import s from './calendar.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
@@ -20,12 +21,13 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 
 export function CalendarBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
   const today = useKstToday(buildToday);
-  const [ym, setYm] = useState({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) });
-  const [kinds, setKinds] = useState<CalKind[]>([]);
-  const [markets, setMarkets] = useState<Market[]>([]);
+  const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
+  const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', [], { ok: v => v.every(k => ORDER.includes(k)) });
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
   const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
-  const [q, setQ] = useState('');
-  const [day, setDay] = useState<string>();   // 휴대폰 달력에서 누른 날
+  const [q, setQ] = useUrlState('q', '');
+  const [day, setDay] = useUrlState<string | undefined>('day', undefined, { ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v ?? '') });   // 휴대폰 달력에서 누른 날
+  const [more, setMore] = useUrlState('open', '');   // PC 달력에서 '+4'를 눌러 펼친 날
   const all = useMemo(() => calendarEvents(records), [records]);
   const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
@@ -36,7 +38,8 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
   const soon = addDays(today, 14);
   const nextN = events.filter(e => e.start > today && e.start <= soon).length;
   // 휴대폰: 누른 날, 없으면 오늘(이번 달)부터 일정이 있는 첫날. 검색 중이면 그 달의 결과를 모두
-  const on = (d: string) => inMonth.filter(e => e.start <= d && e.end >= d).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.start.localeCompare(b.start) || a.name.localeCompare(b.name));
+  const byKind = (a: (typeof events)[number], b: (typeof events)[number]) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.start.localeCompare(b.start) || a.name.localeCompare(b.name);
+  const on = (d: string) => inMonth.filter(e => e.start <= d && e.end >= d).sort(byKind);
   const days = weeks.flat().filter(d => d.slice(0, 7) === mm), thisMonth = mm === today.slice(0, 7), from = days.filter(d => !thisMonth || d >= today);
   const picked = day && day.slice(0, 7) === mm ? day : from.find(d => on(d).length) ?? (thisMonth ? today : days[0]);
   const listed = q.trim() ? [...inMonth].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)) : on(picked);
@@ -81,15 +84,16 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
           const segs = weekSegments(events, week);
           const shown = segs.filter(g => g.lane < LANES);
           const hidden = (d: string) => segs.filter(g => g.lane >= LANES && g.event.start <= d && g.event.end >= d).length;
+          const all4 = week.includes(more) ? events.filter(e => e.start <= more && e.end >= more).sort(byKind) : [];
           return (
-            <div key={week[0]} className={s.week}>
+            <Fragment key={week[0]}><div className={s.week}>
               {week.map((d, i) => (
                 <div key={d} className={`${s.day} ${d.slice(0, 7) !== mm ? s.out : ''}`} style={{ gridColumn: i + 1 }}>
                   <span className={`${s.num} ${d === today ? s.today : ''}`} data-cal-today={d === today ? '' : undefined}>{Number(d.slice(8))}</span>
                 </div>
               ))}
               {week.map((d, i) => hidden(d) > 0 && (
-                <span key={`m${d}`} className={s.more} style={{ gridColumn: i + 1, gridRow: LANES + 2 }}>+{hidden(d)}</span>
+                <button type="button" key={`m${d}`} className={s.more} style={{ gridColumn: i + 1, gridRow: LANES + 2 }} aria-expanded={more === d} aria-label={`${md(d)} 일정 모두 보기, ${hidden(d)}건 더`} onClick={() => setMore(more === d ? '' : d)}>+{hidden(d)}</button>
               ))}
               {shown.map(g => (
                 <Link key={`${g.event.id}-${g.event.kind}-${g.event.note ?? ''}`} href={`/company/${g.event.id}/`} data-testid="cal-bar"
@@ -100,6 +104,11 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
                 </Link>
               ))}
             </div>
+            {all4.length > 0 && <section className={s.moreBox} data-testid="cal-more" aria-label={`${md(more)} 일정`}>
+              <p className={s.moreHead}><b>{md(more)} {DOW[new Date(`${more}T00:00:00Z`).getUTCDay()]}</b><span>일정 {all4.length}건</span><button type="button" onClick={() => setMore('')}>닫기</button></p>
+              <ol>{all4.map(e => <li key={`${e.id}-${e.kind}-${e.note ?? ''}`}><span className={s.pKind}><i className={`${s.pDot} ${s[e.kind]}`} />{CAL_SHORT[e.kind]}{e.note && ` ${e.note}`}</span><Link href={`/company/${e.id}/`}>{e.name}</Link></li>)}</ol>
+            </section>}
+            </Fragment>
           );
         })}
       </div>

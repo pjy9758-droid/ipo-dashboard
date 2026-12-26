@@ -10,6 +10,7 @@ import { ALL_TYPES } from '@/lib/yearly';
 import { TYPE_LABEL, fmtYMD } from '@/lib/format';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
+import { useUrlState } from '@/lib/url-state';
 import s from './league.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -28,14 +29,14 @@ const dot = (d: string) => fmtYMD(d);
 /** 주관사 리그테이블: 상장 연도별 인수금액 순위 */
 export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
-  const [year, setYear] = useState<number | null>(openYear(today));
-  const [key, setKey] = useState<LeagueKey>('amount');
+  const [year, setYear] = useUrlState<number | null>('year', openYear(today), { ok: y => y === null || (y >= FIRST_YEAR && y <= thisYear) });
+  const [key, setKey] = useUrlState<LeagueKey>('sort', 'amount', { ok: v => KEYS.some(k => k.key === v) });
   const [open, setOpen] = useState<string | null>(null);
-  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
+  const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => ALL_TYPES.includes(t)) });
   const t = leagueTable(records, year, key, today, types);
   const top = t.rows[0];
   const maxV = Math.max(...t.rows.map(r => r.amount), 1);
-  const [focus, setFocus] = useState(DEFAULT_FOCUS);
+  const [focus, setFocus] = useUrlState('focus', DEFAULT_FOCUS);
   const homeIdx = focus ? t.rows.findIndex(r => r.broker === focus) : -1;
   const home = t.rows[homeIdx];
   const label = year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;

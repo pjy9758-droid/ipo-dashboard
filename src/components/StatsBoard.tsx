@@ -14,6 +14,7 @@ import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
 import { PerformanceSection } from './PerformanceSection';
+import { useUrlState } from '@/lib/url-state';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
@@ -37,8 +38,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   const listedYears = years;
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
-  const [unit, setUnit] = useState<PeriodUnit>('year');
-  const [pYear, setPYear] = useState(openYear(today));
+  const [unit, setUnit] = useUrlState<PeriodUnit>('unit', 'year');
+  const [pYear, setPYear] = useUrlState('year', openYear(today), { ok: y => y >= 2016 && y <= Number(today.slice(0, 4)) });
   const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
   const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));

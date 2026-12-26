@@ -8,6 +8,7 @@ import { addDays } from '@/lib/dates';
 import { CAL_KINDS } from '@/lib/calendar';
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, STAGE_LABEL, bandPosition, fmtComp, fmtSignedPct, returnOf, fmtYMD } from '@/lib/format';
+import { useUrlState } from '@/lib/url-state';
 import s from './weekly.module.css';
 import { FitLine } from './FitLine';
 
@@ -42,7 +43,7 @@ const PHONE_CSS = `@media (max-width: 640px) { ${Object.entries(PHONE_HIDE).flat
 /** 주간 리포트: 한 주(월~일)의 수요예측·청약·상장·심사·신고서와 다음 주 일정 */
 export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisWeek = weekStartOf(today);
-  const [start, setStart] = useState(thisWeek);
+  const [start, setStart] = useUrlState('week', thisWeek, { ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v) && weekStartOf(v) === v });
   const w = useMemo(() => weeklyReport(records, start), [records, start]);
   const sm = w.summary;
   const parts = [

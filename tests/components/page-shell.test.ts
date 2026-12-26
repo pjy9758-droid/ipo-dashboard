@@ -483,3 +483,12 @@ describe('작은 휴대폰(320~390)에서 화면이 옆으로 밀리지 않게',
   });
   it('a long SPAC name breaks before 스팩, not in the middle', () => { expect(css('components/CompanyDetail.tsx')).toMatch(/className=\{s\.spacName\}>\{breakName\(/); });
 });
+
+describe('회색 글씨는 읽힌다', () => {
+  const g = readFileSync('src/app/globals.css', 'utf-8');
+  const hex = (n: string) => g.match(new RegExp(`--${n}:(#[0-9a-f]{6})`))![1];
+  const lum = (h: string) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => (x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const cr = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  it('text greys reach 4.5:1 on white, the pale grey and the pale red backgrounds', () => { for (const n of ['g500', 'g600']) for (const bg of ['#ffffff', hex('g50'), hex('g100'), '#fdeef0']) expect(cr(hex(n), bg)).toBeGreaterThanOrEqual(4.5); });
+  it('no text uses the paler greys', () => { for (const f of readdirSync('src/components').filter(x => x.endsWith('.css') && !/^shiba/.test(x))) expect(readFileSync(`src/components/${f}`, 'utf-8')).not.toMatch(/[ {;]color: var\(--g400\)/); expect(g).not.toMatch(/[ {;]color: var\(--g400\)/); });
+});

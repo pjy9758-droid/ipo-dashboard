@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { reviewQueue } from '@/lib/queue';
 import { MARKET_LABEL, fmtYMD } from '@/lib/format';
+import { useUrlState } from '@/lib/url-state';
 import s from './queue.module.css';
 import { FitLine } from './FitLine';
 
@@ -12,7 +13,7 @@ const ymd = (d: string) => fmtYMD(d);
 
 /** 예비심사 대기 순서판 */
 export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
-  const [spac, setSpac] = useState(false);
+  const [spac, setSpac] = useUrlState('spac', false);
   const q = useMemo(() => reviewQueue(records, today), [records, today]);
   const rows = q.rows.filter(r => spac || !r.spac);
   const late = rows.filter(r => (r.over ?? 0) > 0).length;

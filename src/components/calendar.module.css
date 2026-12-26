@@ -28,16 +28,26 @@
 .out .num { color: var(--g300); }
 .num { font-size: var(--t-label); font-weight: 600; font-variant-numeric: tabular-nums; width: 26px; height: 26px; line-height: 26px; text-align: center; margin-left: -4px; }
 .today { background: var(--accent); color: #fff; border-radius: 50%; }
-.more { font-size: var(--t-note); color: var(--g500); font-weight: 600; padding: 2px 10px; position: relative; z-index: 1; }
+.more { font: inherit; justify-self: start; font-size: var(--t-help); color: var(--g700); font-weight: 600; padding: 1px 10px; margin-left: 4px; border: 0; border-radius: 6px; background: none; cursor: pointer; position: relative; z-index: 1; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
+.more:hover, .more[aria-expanded="true"] { background: var(--g100); color: var(--g900); }
+/* '+4'를 누르면 그 주 바로 아래에 그날 일정을 모두 */
+.moreBox { padding: 14px 16px 16px; background: var(--g50); border-bottom: 1px solid var(--g200); }
+.moreHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; font-size: var(--t-help); color: var(--g600); }
+.moreHead b { font-size: var(--t-body); color: var(--g900); }
+.moreHead button { font: inherit; margin-left: auto; color: var(--g700); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.moreBox ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 20px; }
+.moreBox li { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: var(--t-label); }
+.moreBox li span { white-space: nowrap; }
+.moreBox li a { color: var(--g900); font-weight: 600; text-decoration: none; word-break: keep-all; } .moreBox li a:hover { text-decoration: underline; }
 .bar { position: relative; z-index: 1; margin: 0 4px; min-height: 24px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; font-size: var(--t-note); letter-spacing: -.04em; font-weight: 600;
   background: var(--t); color: var(--c); white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
-.bar span { font-weight: 500; color: var(--k, inherit); opacity: .8; margin-right: 6px; white-space: nowrap; }   /* "해제 3개월" 꼬리표는 한 줄로 */
+.bar span { font-weight: 500; color: var(--k, inherit); margin-right: 6px; white-space: nowrap; }   /* "해제 3개월" 꼬리표는 한 줄로 */
 .bar:hover { filter: brightness(.97); }
 .cont { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .goes { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 /* 일정 종류별 색 (C안): 대부분 회색, 청약은 빨강, 상장은 검정, 수요예측은 옅은 남색. --t 바탕, --c 글자, --k 앞 꼬리표, --d 범례 점 */
 .filing { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
-.demand { --t: #e4e9f0; --c: #2f4566; --k: #6b7f9c; --d: #b9c6d8; }
+.demand { --t: #e4e9f0; --c: #2f4566; --k: #4c6081; --d: #b9c6d8; }
 .subscription { --t: #c8283e; --c: #fff; --k: #fff; --d: #c8283e; }
 .payment { --t: #fff; --c: var(--g600); --k: var(--g500); --d: var(--g200); box-shadow: inset 0 0 0 1px var(--g300); }
 .listing { --t: #333d4b; --c: #fff; --k: #fff; --d: #333d4b; }

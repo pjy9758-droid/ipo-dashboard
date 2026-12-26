@@ -56,10 +56,3 @@ describe('폰 유사 딜 찾기: 조건 접기', () => {
     expect(css).toMatch(/@media \(max-width: 640px\) \{\s*\.qbox\.qbox \{ background: var\(--g100\)/);
   });
 });
-
-describe('폰: 분기 성적의 색깔 설명', () => {
-  it('comes before the quarter boxes on phones', () => {
-    const css = readFileSync('src/components/homepricing.module.css', 'utf-8');
-    expect(css).toMatch(/@media \(max-width: 960px\) \{\s*\.wrap \{ margin-top: 36px; display: flex; flex-direction: column; \}\s*\.grid \{ order: 1;/);
-  });
-});

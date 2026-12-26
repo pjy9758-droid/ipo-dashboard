@@ -10,6 +10,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
+import { useUrlState } from '@/lib/url-state';
 import s from './brokers.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -67,9 +68,9 @@ type Sort = { side: 0 | 1; key: 'filed' | 'approved' | 'rate' | 'name'; dir: 'de
 
 export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
-  const [types, setTypes] = useState<ListingType[]>(ALL_TYPES);
-  const [yearA, setYearA] = useState(openYear(today) - 1);
-  const [year, setYear] = useState(openYear(today));
+  const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => ALL_TYPES.includes(t)) });
+  const [yearA, setYearA] = useUrlState('y1', openYear(today) - 1, { ok: y => y >= FIRST_YEAR && y <= thisYear });
+  const [year, setYear] = useUrlState('y2', openYear(today), { ok: y => y >= FIRST_YEAR && y <= thisYear });
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => FIRST_YEAR + i);
   const prev = brokerTable(records, yearA, types).rows, cur = brokerTable(records, year, types).rows;
   const picker = (label: string, value: number, set: (y: number) => void) => (
@@ -80,7 +81,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const find = (rows: BrokerRow[], b: string) => rows.find(r => r.broker === b);
   const v = (rows: BrokerRow[], b: string, k: 'approved' | 'filed') => find(rows, b)?.[k] ?? 0;
   // 정렬: 처음엔 왼쪽 연도 승인 많은 순. 칸 이름을 누르면 그 칸으로, 한 번 더 누르면 반대로
-  const [sort, setSort] = useState<Sort>({ side: 0, key: 'approved', dir: 'desc' });
+  const [sort, setSort] = useUrlState<Sort>('sort', { side: 0, key: 'approved', dir: 'desc' }, { write: x => `${x.side}.${x.key}.${x.dir}`, read: raw => { const m = raw.match(/^([01])\.(filed|approved|rate|name)\.(asc|desc)$/); return m ? { side: Number(m[1]) as 0 | 1, key: m[2] as Sort['key'], dir: m[3] as Sort['dir'] } : undefined; } });
   const val = (b: string, x: Sort) => x.key === 'name' ? 0 : x.key === 'rate' ? (find(x.side ? cur : prev, b)?.approvalRate ?? -1) : v(x.side ? cur : prev, b, x.key);
   const sorted = [...new Set([...MAIN_BROKERS, ...prev.map(r => r.broker), ...cur.map(r => r.broker)])]
     .sort((a, b) => {
@@ -99,7 +100,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const brokers = showSmall ? sorted : sorted.filter(b => !small(b));
   const yy = (y: number) => String(y).slice(2);
   // 강조할 증권사: 처음엔 강조 없음. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
-  const [focus, setFocus] = useState(DEFAULT_FOCUS);
+  const [focus, setFocus] = useUrlState('focus', DEFAULT_FOCUS);
   const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);
   const toggle = (broker: string, side: 0 | 1, kind: Kind) =>

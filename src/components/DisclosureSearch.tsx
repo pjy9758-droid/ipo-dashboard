@@ -3,6 +3,7 @@ import { fmtYMD } from '@/lib/format';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { DISCLOSURE_KINDS, classifyDisclosure, decodeHistory, searchDisclosures, type DisclosureKind, type DisclosureRow, type HistoryFile } from '@/lib/disclosures';
+import { useUrlState } from '@/lib/url-state';
 import s from './disclosures.module.css';
 import { FitLine } from './FitLine';
 
@@ -12,8 +13,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const norm = (x: string) => x.replace(/\s/g, '').toLowerCase();
 
 export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows: DisclosureRow[]; asOf: string; companies: number; history?: HistoryCompany[] }) {
-  const [q, setQ] = useState('');
-  const [kinds, setKinds] = useState<DisclosureKind[]>([]);
+  const [q, setQ] = useUrlState('q', '');
+  const [kinds, setKinds] = useUrlState<DisclosureKind[]>('kinds', []);
   const [limit, setLimit] = useState(100);
   // 회사 하나를 고르면 그 회사의 과거 공시 파일(IPO 회사 10년, 그 밖 상장사 5년)을 불러와 그 목록만 보여 준다
   const [picked, setPicked] = useState<{ id: string; name: string; rows: DisclosureRow[] } | null>(null);

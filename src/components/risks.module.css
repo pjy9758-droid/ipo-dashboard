@@ -33,7 +33,7 @@
 .cos a { color: var(--g700); margin-right: 10px; white-space: nowrap; }
 .cos a:hover { color: var(--accent); }
 @media (max-width: 600px) { .ttl { min-width: 200px; } .cos { min-width: 160px; } }
-.noEx { font-style: normal; color: var(--g400); font-size: var(--t-help); }
+.noEx { font-style: normal; color: var(--g500); font-size: var(--t-help); }
 
 /* 테마·업종 검색과 회사별 위험 요약 */
 .q { min-width: 240px; }
@@ -44,19 +44,19 @@
 .card header span { font-size: var(--t-label); color: var(--g600, #4e5968); }
 .grp { margin: 8px 0 12px; }
 .grp h3 { font-size: var(--t-label); font-weight: 700; color: var(--accent, #c8283e); margin: 0 0 6px; }
-.grp h3 small { font-weight: 400; color: var(--g500, #8b95a1); margin-left: 4px; }
+.grp h3 small { font-weight: 400; color: var(--g500); margin-left: 4px; }
 .grp ol { margin: 0; padding-left: 30px; }   /* 10. 같은 두 자리 번호가 잘리지 않게 */
 .grp li { margin: 0 0 10px; font-size: var(--t-body); line-height: 1.55; }
 .grp li b { font-weight: 600; color: var(--g900, #191f28); }
 .grp li p { margin: 3px 0 0; color: var(--g700, #333d4b); font-size: var(--t-label); line-height: 1.65; }
-.noSum { font-size: var(--t-help); color: var(--g500, #8b95a1); margin: 0 0 6px; }
+.noSum { font-size: var(--t-help); color: var(--g500); margin: 0 0 6px; }
 .more { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid var(--g300, #d1d6db); background: #fff; border-radius: 8px; font-size: var(--t-body); cursor: pointer; }
 /* 위험 제목을 누르면 요약 글이 펼쳐진다 */
 .grp li { margin-bottom: 6px; }
 .grp li details summary { cursor: pointer; list-style: none; font-weight: 600; color: var(--g900, #191f28); }
 .grp li details summary::-webkit-details-marker { display: none; }
 .grp li details summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px;
-  border-right: 1.5px solid var(--g500, #8b95a1); border-bottom: 1.5px solid var(--g500, #8b95a1); transform: rotate(45deg); transition: transform .15s; }
+  border-right: 1.5px solid var(--g500); border-bottom: 1.5px solid var(--g500); transform: rotate(45deg); transition: transform .15s; }
 .grp li details[open] summary::after { transform: rotate(225deg); margin-bottom: -1px; }
 .grp li details summary:hover { color: var(--accent, #c8283e); }
 .grp li details p { margin: 6px 0 10px; }
@@ -67,13 +67,13 @@
   border-radius: 6px; padding: 1px 8px; cursor: pointer; white-space: nowrap; }
 .yrBtn[aria-expanded="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); }
 .sub td { background: var(--g50, #f9fafb); }
-.wait { color: var(--g500, #8b95a1); font-size: var(--t-help); text-align: right; white-space: nowrap; }
+.wait { color: var(--g500); font-size: var(--t-help); text-align: right; white-space: nowrap; }
 /* 기준 회사 테마·업종 바꾸기 */
 .terms { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; font-size: var(--t-label); color: var(--g600, #4e5968); }
 .terms button { font: inherit; font-size: var(--t-label); color: var(--g700, #333d4b); background: var(--g100, #f2f4f6); border: 1px solid transparent; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
 .terms button[aria-pressed="true"] { color: var(--accent, #c8283e); border-color: var(--accent, #c8283e); background: #fff; }
 .warn { margin: 8px 0 0; font-size: var(--t-label); color: var(--accent, #c8283e); }
-.cat { font-size: var(--t-help); color: var(--g500, #8b95a1); margin-left: 6px; }
+.cat { font-size: var(--t-help); color: var(--g500); margin-left: 6px; }
 /* 첫 화면 안내 */
 .start { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 32px; }
 .start > div { border: 1px solid var(--g200, #e5e8eb); border-radius: 10px; padding: 18px 20px; }
@@ -82,10 +82,10 @@
 .themeBtns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .themeBtns button { font: inherit; font-size: var(--t-body); color: var(--g800, #333d4b); background: var(--g100, #f2f4f6); border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .themeBtns button:hover { border-color: var(--accent, #c8283e); color: var(--accent, #c8283e); }
-.themeBtns small { color: var(--g500, #8b95a1); font-size: var(--t-help); margin-left: 2px; }
+.themeBtns small { color: var(--g500); font-size: var(--t-help); margin-left: 2px; }
 .allBtn { font: inherit; font-size: var(--t-label); color: var(--g600, #4e5968); background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
 @media (max-width: 960px) { .start { grid-template-columns: 1fr; } }
-.recentLabel { font-size: var(--t-label) !important; color: var(--g500, #8b95a1) !important; margin: 4px 0 8px !important; }
+.recentLabel { font-size: var(--t-label) !important; color: var(--g500) !important; margin: 4px 0 8px !important; }
 /* 회사 줄만 보이게 접은 카드: 누르면 위험 제목이 펼쳐진다 */
 .card:has(.fold[aria-expanded="false"]) { padding: 12px 0; }
 .card:has(.fold[aria-expanded="false"]) header { margin-bottom: 0; }
@@ -101,7 +101,7 @@
 .chart li i { display: block; height: 12px; background: var(--g100, #f2f4f6); border-radius: 2px; overflow: hidden; }
 .chart li i b { display: block; height: 100%; background: var(--accent, #c8283e); }
 .chart li em { font-style: normal; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-.chart li small { color: var(--g500, #8b95a1); font-size: var(--t-label); text-align: right; font-variant-numeric: tabular-nums; }
+.chart li small { color: var(--g500); font-size: var(--t-label); text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .chart li { grid-template-columns: 112px 1fr 40px; } .chart li small { display: none; } .chart li span { font-size: 14px; white-space: normal; word-break: keep-all; } }
 .sortBtn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .sortBtn:hover { color: var(--g900); }
@@ -113,7 +113,7 @@
 @media (max-width: 960px) {
   .phHide { display: none; }
   .sortBtn.phOnly { display: inline-flex; margin-left: 10px; }
-  .phMeta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; font-size: 12px; color: var(--g500, #8b95a1); white-space: normal; }
+  .phMeta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; font-size: 12px; color: var(--g500); white-space: normal; }
   .est tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
   .est .sub > :first-child { background: var(--g50, #f9fafb); }
 }

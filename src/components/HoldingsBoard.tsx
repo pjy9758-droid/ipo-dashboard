@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
+import { useUrlState } from '@/lib/url-state';
 import s from './holdings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -37,10 +38,10 @@ function memoLines(h: { until?: string; note?: string }): string[] {
 
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
   // 처음엔 전체 (DEFAULT_FOCUS 가 비어 있음)
-  const [broker, setBroker] = useState(() => (visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : ''));
+  const [broker, setBroker] = useUrlState('broker', visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : '');
   const all = visibleHoldings(holdings, today);
   const brokers = sortBrokerNames(new Set(all.flatMap(h => h.broker.split('·'))));
-  const [showUnconfirmed, setShowUnconfirmed] = useState(false);
+  const [showUnconfirmed, setShowUnconfirmed] = useUrlState('more', false);
   const byBroker = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
   const unconfirmed = byBroker.filter(h => h.unconfirmed).length;
   const rows = showUnconfirmed ? byBroker : byBroker.filter(h => !h.unconfirmed);

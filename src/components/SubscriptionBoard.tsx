@@ -7,6 +7,7 @@ import { leadBrokers } from '@/lib/brokers';
 import { MARKET_LABEL, TYPE_LABEL, fmtYMD } from '@/lib/format';
 import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
+import { useUrlState } from '@/lib/url-state';
 import s from './subscriptions.module.css';
 
 const day = (d?: string) => (d ? fmtYMD(d) : '미정');
@@ -25,7 +26,7 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
   const today = useKstToday(built);
   const months = useMemo(() => subscriptionMonths(records), [records]);
   const now = today.slice(0, 7), next = [...months.values()].flat().find(r => (r.dates.subscriptionEnd ?? r.dates.subscriptionStart!) >= today);
-  const [picked, setPicked] = useState<string>();
+  const [picked, setPicked] = useUrlState<string | undefined>('month', undefined, { ok: v => /^\d{4}-\d{2}$/.test(v ?? '') });
   const m = picked ?? now, rows = months.get(m) ?? [];
   const keys = [...new Set([...months.keys(), now, m])].sort(), i = keys.indexOf(m), label = (k: string) => `${+k.slice(0, 4)}년 ${+k.slice(5)}월`;
   const over = m === now && !rows.some(r => (r.dates.subscriptionEnd ?? r.dates.subscriptionStart!) >= today);   // 이번 달에 남은 청약이 없다

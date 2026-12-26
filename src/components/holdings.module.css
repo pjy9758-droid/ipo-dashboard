@@ -35,7 +35,7 @@
 @media (max-width: 1439px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 .up { color: var(--up, #e42939); }
 .down { color: var(--down, #2f6fdb); }
-.asof { display: block; font-size: var(--t-note); color: var(--g400); font-weight: 400; }
+.asof { display: block; font-size: var(--t-note); color: var(--g500); font-weight: 400; }
 .pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-label); color: var(--g600); margin: 4px 0 14px; }
 .pick select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--g200); background: #fff; }
 /* 휴대폰: 매도 가능일 · 회사 · 구분 · 수익률만 */

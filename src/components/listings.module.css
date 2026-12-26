@@ -27,7 +27,7 @@
 .r { text-align: right !important; }
 .sortBtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 th[aria-sort] .sortBtn { color: var(--g900); }
-.idx { width: 36px; color: var(--g400); font-weight: 600; font-size: var(--t-help); }
+.idx { width: 36px; color: var(--g500); font-weight: 600; font-size: var(--t-help); }
 .name a { font-weight: 700; color: var(--g900); text-decoration: none; }
 .name a:hover { text-decoration: underline; }
 .up { color: var(--up) !important; }
@@ -46,7 +46,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .mix { padding: 20px 0 22px; border-bottom: 1px solid var(--g200); }
 .mixHead { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
 .mixHead span { font-size: var(--t-label); color: var(--g600); font-weight: 500; }
-.mixHead small { margin-left: 6px; color: var(--g400); font-weight: 500; }
+.mixHead small { margin-left: 6px; color: var(--g500); font-weight: 500; }
 .mixHead b { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; }
 .mixHead em { font-style: normal; }
 
@@ -57,7 +57,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .monthly { margin-top: 32px; }
 .monthlyHead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
 .monthlyHead span { font-size: var(--t-label); color: var(--g600); font-weight: 500; }
-.monthlyHead small { font-size: var(--t-note); color: var(--g400); }
+.monthlyHead small { font-size: var(--t-note); color: var(--g500); }
 .bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; height: 196px; align-items: end; }
 .barCol { display: grid; grid-template-rows: 18px 1fr 18px 16px 16px; height: 100%; text-align: center; }
 .barCol b { font-size: var(--t-help); font-weight: 700; color: var(--g800); font-variant-numeric: tabular-nums; align-self: end; }
@@ -71,7 +71,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .topShare { color: var(--g600) !important; font-weight: 600; }
 .barCol:hover .bar { opacity: 1; }
 .barCol em { font-style: normal; font-size: var(--t-note); color: var(--g600); border-top: 1px solid var(--g200); padding-top: 3px; }
-.barCol small { font-size: var(--t-tag); color: var(--g400); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.barCol small { font-size: var(--t-tag); color: var(--g500); font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (max-width: 720px) { .bars { gap: 3px; height: 150px; } .barCol small { display: none; } .barCol em { font-size: 11px; } }
 /* 휴대폰: 핵심 칸만 */
 @media (max-width: 960px) {
@@ -129,8 +129,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 
 /* 보기 탭 글자: 본문보다 조금 크게 (상장 / 미승인·철회) */
 .views button { font-size: var(--t-item); margin-right: 18px; }
-.unk { color: var(--g500, #8b95a1); }
-.yr { display: block; font-size: var(--t-note); font-weight: 400; color: var(--g500, #8b95a1); white-space: nowrap; }
+.unk { color: var(--g500); }
+.yr { display: block; font-size: var(--t-note); font-weight: 400; color: var(--g500); white-space: nowrap; }
 
 .years { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--g200); font-size: var(--t-body); }
 .years b { font-weight: 700; margin-right: 4px; }
@@ -142,3 +142,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .typeRow { display: flex; flex-wrap: nowrap; gap: 4px; }
 @media (max-width: 640px) { .typeRow { width: 100%; justify-content: space-between; gap: 0; } .typeRow button[data-check] { margin-right: 0; white-space: nowrap; } }
 @media (max-width: 340px) { .typeRow button[data-check] { font-size: 14px; letter-spacing: -.04em; } }
+
+/* 1280~1439 화면: 현재 수익률까지 옆으로 밀지 않고 보이게 칸 사이를 좁힌다 */
+@media (min-width: 961px) and (max-width: 1439px) { .table th { padding-left: 5px; padding-right: 5px; letter-spacing: -.04em; } .table td { padding-left: 5px; padding-right: 5px; letter-spacing: -.035em; } .table .idx { width: 24px; } }
+@media (min-width: 1200px) and (max-width: 1340px) { .table th, .table td { padding-left: 3px; padding-right: 3px; } .table td { font-size: 13px; } .table .name a { font-size: 14px; } }

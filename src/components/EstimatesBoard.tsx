@@ -7,6 +7,7 @@ import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figure
 import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { FilterBar, FilterGroup } from './FilterGroup';
+import { useUrlState, sortParam } from '@/lib/url-state';
 import s from './listings.module.css';
 import k from './risks.module.css';
 
@@ -27,15 +28,15 @@ const TEXT_KEYS: SortKey[] = ['name', 'broker', 'track'];   // 글자 칸은 처
 export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; data: EstimatesFile['byId']; asOf: string }) {
   const all = useMemo(() => estimateRows(records, data, r => leadBrokers(r).length ? leadBrokers(r) : r.offer.underwriters), [records, data]);
   const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort();
-  const [from, setFrom] = useState('');
+  const [from, setFrom] = useUrlState('since', '');
   const [open, setOpen] = useState<Set<string>>(new Set());   // 다른 추정 연도를 펼친 회사
   const toggle = (id: string) => setOpen(p => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const [broker, setBroker] = useState('');
-  const [track, setTrack] = useState('');
+  const [broker, setBroker] = useUrlState('broker', '');
+  const [track, setTrack] = useUrlState('track', '');
   const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
   const recOf = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const trackOk = (id: string) => !track || (track === 'general' ? trackOf.get(id) === 'general' : !!trackOf.get(id) && trackOf.get(id) !== 'general');
-  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'listing', dir: 'desc' });
+  const [sort, setSort] = useUrlState<{ key: SortKey; dir: 'asc' | 'desc' }>('sort', { key: 'listing', dir: 'desc' }, sortParam());
   const trackText = (id: string) => (recOf.get(id) && trackLabel(recOf.get(id)!)) ?? '';
   const val = (x: EstimateRow, key: SortKey): string | number | null => ({
     name: x.name, listing: x.listing, broker: x.brokers.join(', '), track: trackText(x.id) || null,

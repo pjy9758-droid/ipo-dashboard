@@ -42,7 +42,7 @@ describe('유사기업 on the company page', () => {
   it('shows nothing without peer data', () => {
     render(<CompanyDetail record={r} today="2026-12-20" />);
     expect(screen.queryByTestId('ai-peers')).toBeNull();
-    expect(screen.getByTestId('filing-peers').textContent).toBe('—');
+    expect(screen.getByTestId('filing-peers').textContent).toBe('미확인');
   });
 });
 

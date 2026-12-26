@@ -24,13 +24,24 @@
 .legends { display: flex; flex-wrap: wrap; gap: 6px 36px; margin-top: 12px; }
 .legends div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
 .legends em { font-style: normal; font-size: var(--t-help); font-weight: 600; color: var(--g700); }
+.phone { display: none; }
 @media (max-width: 960px) {
-  .wrap { margin-top: 36px; display: flex; flex-direction: column; }
-  .grid { order: 1; margin-top: 14px; border-top: 1px solid var(--g200); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .q, .q:first-child, .q:last-child { padding: 16px 12px; }
-  .q:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .q:nth-child(even) { padding-right: 0; }
-  .q:nth-child(n + 3) { border-top: 1px solid var(--g200); }
-  .num { grid-template-columns: 1fr; row-gap: 1px; } .num b { font-size: 22px; }
-  .comp { flex-direction: column; gap: 1px; }
+  .wrap { margin-top: 36px; }
+  .grid, .legends { display: none; }
+  .phone { display: table; table-layout: fixed; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .phone th, .phone td { padding: 0 10px 0 0; text-align: left; vertical-align: top; font-weight: 400; }
+  .phone [colspan] { padding-right: 0; }
+  .phone thead th { padding-top: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--g200); }
+  .phone thead b { display: block; font-size: 14px; font-weight: 700; color: var(--g700); white-space: nowrap; }
+  .phone thead b.nowQ { color: var(--accent); }
+  .phone button { font: inherit; display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; color: var(--g600); cursor: pointer; white-space: nowrap; }
+  .phone thead button { font-size: 12px; padding: 2px 0 4px; }
+  .phone .lab th { padding: 20px 0 2px; font-size: 13px; font-weight: 600; color: var(--g700); }
+  .phone .big b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.03em; color: var(--g900); }
+  .phone .big small { display: block; margin-bottom: 4px; font-size: 12px; }
+  .phone .leg { padding-top: 8px; }
+  .phone .leg p { gap: 4px 12px; font-size: 12px; }
+  .phone .ratio { font-size: 14px; font-weight: 700; color: var(--g900); white-space: nowrap; }
 }
+@media (max-width: 380px) { .phone th, .phone td { padding-right: 6px; } .phone .ratio { font-size: 13px; letter-spacing: -.05em; } .phone thead b { font-size: 13px; letter-spacing: -.03em; } .phone .leg p { gap: 4px 8px; letter-spacing: -.03em; } }
+@media (max-width: 340px) { .phone .leg p { gap: 4px 6px; letter-spacing: -.05em; } .phone .leg i { margin-right: 3px; } }

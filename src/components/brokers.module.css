@@ -19,7 +19,7 @@
 .table tbody tr > * { border-bottom: 1px solid var(--g100); }
 .table tbody tr:hover > * { background: var(--g50); }
 
-.idx { width: 36px; text-align: left !important; color: var(--g400); font-size: var(--t-label); font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
+.idx { width: 36px; text-align: left !important; color: var(--g500); font-size: var(--t-label); font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
 .broker { text-align: left !important; font-weight: 700; white-space: nowrap; color: var(--g900); }
 .first { padding-left: 20px !important; border-left: 1px solid var(--g100); }
 .num { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--g800); }
