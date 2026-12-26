@@ -340,7 +340,7 @@ function SimilarTable({ id, p, byId, nowFin }: { id: string; p: AiPeers; byId: M
 function PeersBox({ id, p, recs, nowFin }: { id: string; p: AiPeers; recs: IpoRecord[]; nowFin: Record<string, NowFin> }) {
   const byId = new Map(recs.map(r => [r.id, r]));
   return (
-    <section className={s.ai} data-testid="ai-peers">
+    <section className={`${s.ai} ${s.noBar}`} data-testid="ai-peers">
       <h2>비교회사 <small className={`${s.unit} ${s.aiNote}`}>
         <span>주관사가 <a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${p.rcept}`} target="_blank" rel="noopener noreferrer">증권신고서</a>에 쓴 그대로</span>, <span>투자 권유 아님</span>
       </small></h2>

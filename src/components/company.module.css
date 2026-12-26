@@ -200,3 +200,5 @@
 /* 상장 전: 아직 없는 값 자리에 언제 나오는지 */
 .wait { font-weight: 400; color: var(--g600); letter-spacing: -.02em; } .wait span { white-space: nowrap; }
 .keyfacts .wait { display: block; font-size: var(--t-label); font-weight: 500; line-height: 1.45; white-space: normal; word-break: keep-all; }
+/* 빨간 줄은 한눈 요약에만 (사용자 결정, 2026-12-26) */
+.ai.noBar { border-left: 0; padding: 0; margin-top: 48px; }

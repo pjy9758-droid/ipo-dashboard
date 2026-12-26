@@ -99,3 +99,11 @@ describe('유통물량의 자리', () => {
     expect(src.slice(src.indexOf('\n', peers), float)).not.toMatch(/<section|<[A-Z]\w+ /);
   });
 });
+
+describe('빨간 줄은 한눈 요약에만', () => {
+  it('the comparison box drops the bar and its indent, the summary keeps it', () => {
+    const src = readFileSync('src/components/CompanyDetail.tsx', 'utf8'), css = readFileSync('src/components/company.module.css', 'utf8');
+    expect(src).toMatch(/className=\{`\$\{s\.ai\} \$\{s\.noBar\}`\} data-testid="ai-peers"/); expect(src).toMatch(/className=\{s\.ai\} data-testid="ai-brief"/);
+    expect(css).toMatch(/\.ai\.noBar \{[^}]*border-left: 0;[^}]*padding: 0;/);
+  });
+});
