@@ -359,6 +359,7 @@ describe('메뉴·제목 글씨 크기는 한곳에서 정한다', () => {
     for (const f of files) for (const r of rules(f)) {
       if (f === 'sitefooter.module.css' || /\.grp h3/.test(r.sel)) continue;      // 유의사항, 위험 분류 꼬리표는 제목이 아니라 라벨
       const last = r.sel.split(',').map(x => x.trim()).filter(x => /(\bh[123]|\.h2|\.asideTitle|\.focus b)$/.test(x));
+      if (/^var\(--t-num\)$/.test(r.size!) && r.sel === '.hero h1') continue;   // 메인 맨 위 문장만 PC에서 40px (사용자 결정, 2026-12-26)
       if (last.length && !/^var\(--t-(page|sec|item)\)$/.test(r.size!)) own.push(`${f} ${r.sel} ${r.size}`);
     }
     expect(own).toEqual([]);
@@ -502,4 +503,14 @@ describe('메인: 회색 바탕에 흰 상자', () => {
     expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop, \.listAnchor, \.facts, \.bottom \.news, \.bottom \.news \+ \.news \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/);
     expect(hp).toMatch(/  \.wrap \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/); expect(hx).toMatch(/\[data-testid='allot'\] \{ order: 1; margin: 10px -20px 0; border-radius: 0; padding: 20px; \}/);
   });
+});
+
+describe('메인 맨 위 문장', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+  it('sits on white that runs edge to edge from the menu, without clipping the filter menus', () => {
+    expect(css).toMatch(/\.heroTop, \.hero \{ isolation: isolate; background: none; \}/);
+    expect(css).toMatch(/\.heroTop::before, \.hero::before \{[^}]*z-index: -1;[^}]*box-shadow: 0 0 0 100vmax #fff; clip-path: inset\(0 -100vmax\); \}/);
+    expect(css).not.toMatch(/\.heroTop \{[^}]*(clip-path|overflow)/);
+  });
+  it('is 40px on PC only; phones keep their size', () => { expect(css).toMatch(/@media \(min-width: 961px\) \{[^@]*\.hero h1 \{ font-size: var\(--t-num\);/); });
 });

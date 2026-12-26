@@ -574,5 +574,12 @@
 .flow { padding: 0 24px; } .main { padding-top: 0; } .listAnchor > :first-child { margin-top: 0; }
 .watch, .bottom { gap: 14px; margin: 14px -24px 0; } .wCard { padding: 22px 24px; border-radius: 14px; background: #fff; }
 .bottom .news, .bottom .news + .news { margin: 0; padding: 22px 24px; border-radius: 14px; background: #fff; }
-@media (min-width: 961px) { .heroTop { margin-left: -48px; margin-right: -48px; padding: 0 48px; background: var(--g100); } .hero { padding-bottom: 22px; } }
-@media (max-width: 960px) { .weekTop, .listAnchor, .facts, .bottom .news, .bottom .news + .news { margin: 10px -20px 0; padding: 20px; border-radius: 0; } .bottom { display: block; margin: 0; } .hero { padding-bottom: 18px; } }
+@media (max-width: 960px) { .weekTop, .listAnchor, .facts, .bottom .news, .bottom .news + .news { margin: 10px -20px 0; padding: 20px; border-radius: 0; } .bottom { display: block; margin: 0; } }
+/* 맨 위 문장은 메뉴와 이어진 흰 바탕 위에. 흰색은 화면 끝까지 가되, 필터 메뉴가 잘리지 않게 뒤에 깐 층만 넓힌다 */
+.heroTop, .hero { isolation: isolate; background: none; } .hero { position: relative; display: flow-root; }
+.heroTop::before, .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+@media (min-width: 961px) {
+  .heroTop::before { top: -24px; }
+  .hero { padding-bottom: 34px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
+}
+@media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 24px; } }
