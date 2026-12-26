@@ -338,15 +338,15 @@ describe('기업 상세 순서', () => {
   const heads = (r: ReturnType<typeof rec>, today = '2026-12-24') => {
     const { container } = render(<CompanyDetail record={r} today={today} issues={{ no: '20261201000001', list: [{ t: '중복상장', a: '배당 정책 공시', d: true }] } as never}
       peers={{ at: '2026-12-01', peers: ['가나'], similar: [] } as never} news={[{ url: 'https://a.b/c', title: '기사', source: '연합뉴스', published: '2026-12-01T00:00:00Z' }] as never}
-      disclosures={[{ rceptNo: '1', title: '증권신고서(지분증권)', date: '2026-12-01' }] as never} />);
+      disclosures={[{ rceptNo: '1', title: '증권신고서(지분증권)', date: '2026-12-01' }] as never} history={[['2020.01', '설립']] as never} />);
     return [...container.querySelectorAll('main h2')].map(h => h.childNodes[0].textContent!.trim());
   };
   const base = { id: 'o', name: '순서', listingType: 'general', links: { dart: 'https://dart.fss.or.kr/x' } } as const;
-  it('before listing: issues, price, comparison, float, facts, then news, filings, originals', () => {
-    expect(heads(rec({ ...base, dates: { registrationFiled: '2026-12-01' } }))).toEqual(['상장 과정의 이슈와 조치', '공모가 산정', '수요예측·청약', '인수단', '비교회사', '유통가능물량과 보호예수', '상장 후 성과', '회사 정보', '재무 요약', '최근 기사', 'DART 공시', '원문']);
+  it('before listing: price, comparison, float, facts, issues right above the history, then news, filings, originals', () => {
+    expect(heads(rec({ ...base, dates: { registrationFiled: '2026-12-01' } }))).toEqual(['공모가 산정', '수요예측·청약', '인수단', '비교회사', '유통가능물량과 보호예수', '상장 후 성과', '회사 정보', '재무 요약', '상장 과정의 이슈와 조치', '회사 연혁', '최근 기사', 'DART 공시', '원문']);
   });
   it('after listing: performance, company and financials come first', () => {
-    expect(heads(rec({ ...base, dates: { listing: '2026-12-22' } })).slice(0, 5)).toEqual(['상장 후 성과', '회사 정보', '재무 요약', '상장 과정의 이슈와 조치', '공모가 산정']);
+    expect(heads(rec({ ...base, dates: { listing: '2026-12-22' } })).slice(0, 10)).toEqual(['상장 후 성과', '회사 정보', '재무 요약', '공모가 산정', '수요예측·청약', '인수단', '비교회사', '유통가능물량과 보호예수', '상장 과정의 이슈와 조치', '회사 연혁']);
   });
 });
 

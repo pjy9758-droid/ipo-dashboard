@@ -246,13 +246,13 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         <BidMix r={r} /></>}
 
         {brief ? <AiBriefBox b={brief} /> : <p className={s.summary} data-testid="summary">{companySummary(r, today)}</p>}
-        {/* 순서: 어떤 회사 → 문제는 없나 → 가격 근거 → 비교 → 물량 → 자세한 자료. 상장한 회사는 성과·회사 정보·재무를 요약 바로 아래로 (사용자 결정, 2026-12-26) */}
+        {/* 순서: 어떤 회사 → 가격 근거 → 비교 → 물량 → 자세한 자료 → 이슈와 조치 → 연혁. 상장한 회사는 성과·회사 정보·재무를 요약 바로 아래로 (사용자 결정, 2026-12-26) */}
         {listed && facts}
-        {issues && issues.list.length > 0 && <IssuesBox {...issues} />}
         {isMerger ? <div className={s.grid}><MergerBox r={r} /><MergerCompany r={r} /></div> : offering}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
         {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
         {!listed && !isMerger && facts}
+        {issues && issues.list.length > 0 && <IssuesBox {...issues} />}
         {history.length > 0 && <HistoryBox events={history} />}
         {news.length > 0 && (
           <section className={s.full} data-testid="company-news">
