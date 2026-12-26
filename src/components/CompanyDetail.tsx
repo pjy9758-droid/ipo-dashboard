@@ -215,7 +215,7 @@ export function CompanyDetail({ record: r, biz, today, news = [], disclosures = 
   return (
     <>
       <SiteNav current="company" />
-      <main className={s.wrap}>
+      <main className={`${s.wrap} ${s.boxes}`} data-boxes="">
         <header className={s.head}>
           <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
           <FitLine>{r.name}</FitLine>

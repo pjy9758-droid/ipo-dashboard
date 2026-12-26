@@ -487,8 +487,15 @@ describe('회색 글씨는 읽힌다', () => {
 
 describe('메인: 회색 바탕에 흰 상자', () => {
   const css = readFileSync('src/components/dashboard.module.css', 'utf-8'), hp = readFileSync('src/components/homepricing.module.css', 'utf-8'), hx = readFileSync('src/components/homeextras.module.css', 'utf-8');
-  it('only the home page has the grey ground', () => {
-    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/body:has\(\[data-home\]\) \{ background: var\(--g100\); \}/); expect(readFileSync('src/components/Dashboard.tsx', 'utf-8')).toContain('data-home');
+  it('the home and company pages have the grey ground', () => {
+    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/body:has\(\[data-boxes\]\) \{ background: var\(--g100\); \}/); for (const f of ['Dashboard', 'CompanyDetail']) expect(readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('data-boxes=""');
+  });
+  it('on the company page every block is a box of its own, edge to edge on phones; the red bar stays inside the summary box only', () => {
+    const co = readFileSync('src/components/company.module.css', 'utf-8');
+    expect(co).toMatch(/\.boxes > :not\(\.head, \.grid, \.postponedNote\), \.boxes > \.grid > \* \{ margin: 14px -24px 0; padding: 22px 24px; border: 0; border-radius: 14px; background: #fff; \}/);
+    expect(co).toMatch(/@media \(max-width: 860px\) \{\n  \.boxes > :not\(\.head, \.grid, \.postponedNote\), \.boxes > \.grid > \* \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/);
+    expect(co).toMatch(/@media \(min-width: 1200px\) \{ \.boxes > \.grid \{ gap: 12px; \} \.boxes > \.grid > \* \{ padding: 22px 20px; \} \}/);   // 세 칸으로 나눠도 안쪽 너비가 전과 같게
+    expect(co).toMatch(/\.boxes > \.ai:not\(\.noBar\)::before, \.boxes > \.summary::before \{[^}]*background: var\(--accent\)/);
   });
   it('boxes grow into the page margin, so nothing inside gets narrower; on phones they run edge to edge', () => {
     expect(css).toMatch(/\.flow, \.weekTop, \.listAnchor, \.trend, \.facts \{ margin: 14px -24px 0; padding: 22px 24px; [^}]*background: #fff;/); expect(hp).toMatch(/^\.wrap \{ margin: 14px -24px 0; padding: 22px 24px; background: #fff;/m);

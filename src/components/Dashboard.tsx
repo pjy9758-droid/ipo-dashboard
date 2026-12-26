@@ -121,7 +121,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   return (
     <>
       <SiteNav current="home" />
-      <div className={s.wrap} data-home="">
+      <div className={s.wrap} data-boxes="">
         <div className={s.heroTop} data-stick=""><LastUpdated meta={meta} /><TempMini records={records} today={today} /><FilterBar filter={filter} onChange={update} /></div>
         <section className={s.hero}>
           <FitLine min={20}>{head.map((p, i) => {
