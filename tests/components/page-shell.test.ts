@@ -484,3 +484,15 @@ describe('회색 글씨는 읽힌다', () => {
   it('text greys reach 4.5:1 on white, the pale grey and the pale red backgrounds', () => { for (const n of ['g500', 'g600']) for (const bg of ['#ffffff', hex('g50'), hex('g100'), '#fdeef0']) expect(cr(hex(n), bg)).toBeGreaterThanOrEqual(4.5); });
   it('no text uses the paler greys', () => { for (const f of readdirSync('src/components').filter(x => x.endsWith('.css') && !/^shiba/.test(x))) expect(readFileSync(`src/components/${f}`, 'utf-8')).not.toMatch(/[ {;]color: var\(--g400\)/); expect(g).not.toMatch(/[ {;]color: var\(--g400\)/); });
 });
+
+describe('메인: 회색 바탕에 흰 상자', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf-8'), hp = readFileSync('src/components/homepricing.module.css', 'utf-8'), hx = readFileSync('src/components/homeextras.module.css', 'utf-8');
+  it('only the home page has the grey ground', () => {
+    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/body:has\(\[data-home\]\) \{ background: var\(--g100\); \}/); expect(readFileSync('src/components/Dashboard.tsx', 'utf-8')).toContain('data-home');
+  });
+  it('boxes grow into the page margin, so nothing inside gets narrower; on phones they run edge to edge', () => {
+    expect(css).toMatch(/\.flow, \.weekTop, \.listAnchor, \.trend, \.facts \{ margin: 14px -24px 0; padding: 22px 24px; [^}]*background: #fff;/); expect(hp).toMatch(/^\.wrap \{ margin: 14px -24px 0; padding: 22px 24px; background: #fff;/m);
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop, \.listAnchor, \.facts, \.bottom \.news, \.bottom \.news \+ \.news \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/);
+    expect(hp).toMatch(/  \.wrap \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/); expect(hx).toMatch(/\[data-testid='allot'\] \{ order: 1; margin: 10px -20px 0; border-radius: 0; padding: 20px; \}/);
+  });
+});

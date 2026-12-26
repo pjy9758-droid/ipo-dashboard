@@ -77,3 +77,5 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 /* 기준을 바꾸면 막대가 새 값까지 자라거나 줄어든다 (숫자는 RollNumber, 선은 useTween) */
 [data-anim] { transition: width .5s cubic-bezier(.25, .8, .25, 1), height .5s cubic-bezier(.25, .8, .25, 1), flex-grow .5s cubic-bezier(.25, .8, .25, 1), bottom .5s cubic-bezier(.25, .8, .25, 1); }
 @media (prefers-reduced-motion: reduce) { [data-anim] { transition: none; } }
+/* 메인은 회색 바탕에 흰 상자로 칸을 나눈다 (상자는 dashboard.module.css) */
+body:has([data-home]) { background: var(--g100); }
