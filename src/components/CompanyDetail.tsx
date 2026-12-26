@@ -188,7 +188,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             <dl className={s.dl} data-testid="profile">
               <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
               {trackLabel(r) && <><dt className={trackWhy && s.noLine}>상장 트랙</dt><dd className={trackWhy && s.noLine} data-testid="track-row">{trackLabel(r)}</dd></>}
-              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why">{r.links.dart ? <a href={r.links.dart} target="_blank" rel="noopener noreferrer" title={trackWhy.by}>근거</a> : '근거'}: {trackWhy.q}</dd>}
+              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why"><details><summary>근거</summary>{trackWhy.q}{r.links.dart && <> <a href={r.links.dart} target="_blank" rel="noopener noreferrer" title={trackWhy.by}>공시 원문</a></>}</details></dd>}
               {grade?.a && <><dt>기술평가</dt><dd data-testid="tech-grade">{gradeLines(grade).map(t => <span key={t} className={s.gradeLine}>{t}</span>)}</dd></>}
               <dt>대표이사</dt><dd>{p?.ceo ?? DASH}</dd>
               <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>

@@ -202,3 +202,9 @@
 .keyfacts .wait { display: block; font-size: var(--t-label); font-weight: 500; line-height: 1.45; white-space: normal; word-break: keep-all; }
 /* 빨간 줄은 한눈 요약에만 (사용자 결정, 2026-12-26) */
 .ai.noBar { border-left: 0; padding: 0; margin-top: 48px; }
+/* 상장 트랙 근거: 접어 두고 누르면 펼친다 */
+.why summary { display: inline-block; cursor: pointer; list-style: none; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); }
+.why details[open] summary { display: block; margin-bottom: 2px; }
+.why details[open] summary::after { margin-bottom: -1px; transform: rotate(-135deg); }

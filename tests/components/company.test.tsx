@@ -257,7 +257,8 @@ describe('상장 트랙 근거', () => {
     const r = rec({ id: 't', name: '트랙회사', track: 'growth', links: { dart: 'https://dart.fss.or.kr/x' } });
     const { unmount } = render(<CompanyDetail record={r} today="2026-12-22" trackWhy={{ by: '증권신고서', q: '당사는 성장성추천 적용 기업입니다.' }} />);
     expect(screen.getByTestId('track-row').textContent).toBe('성장성 추천');
-    const why = screen.getByTestId('track-why'); expect(why.textContent).toBe('근거: 당사는 성장성추천 적용 기업입니다.'); expect(why.querySelector('a')!.getAttribute('href')).toBe('https://dart.fss.or.kr/x'); unmount();
+    const why = screen.getByTestId('track-why'); const fold = why.querySelector('details')!; expect(fold.open).toBe(false); expect(fold.querySelector('summary')!.textContent).toBe('근거');
+    expect(why.textContent).toBe('근거당사는 성장성추천 적용 기업입니다. 공시 원문'); expect(why.querySelector('a')!.getAttribute('href')).toBe('https://dart.fss.or.kr/x'); unmount();
     render(<CompanyDetail record={r} today="2026-12-22" />); expect(screen.queryByTestId('track-why')).toBeNull(); expect(screen.getByTestId('track-row').textContent).toBe('성장성 추천');
   });
 });
