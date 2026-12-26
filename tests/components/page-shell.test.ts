@@ -514,3 +514,5 @@ describe('메인 맨 위 문장', () => {
   });
   it('is 40px on PC only; phones keep their size', () => { expect(css).toMatch(/@media \(min-width: 961px\) \{[^@]*\.hero h1 \{ font-size: var\(--t-num\);/); });
 });
+
+it('목록의 순위 숫자는 두 자리여도 한 줄로', () => { expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.rank \{[^}]*white-space: nowrap;/); });
