@@ -1,39 +1,39 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
-.eyebrow { font-size: 15px; font-weight: 600; color: var(--g600); }
+.eyebrow { font-size: var(--t-body); font-weight: 600; color: var(--g600); }
 .head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.sub { margin-top: 14px; font-size: 15px; color: var(--g600); }
+.sub { margin-top: 14px; font-size: var(--t-body); color: var(--g600); }
 .homeTxt { color: var(--accent); font-weight: 700; }
 
 .controls { display: flex; align-items: center; gap: 8px; margin-top: 32px; flex-wrap: wrap; }
-.year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-size: 15px; font-weight: 600; color: var(--g900); cursor: pointer; }
+.year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-size: var(--t-body); font-weight: 600; color: var(--g900); cursor: pointer; }
 .sep { width: 1px; height: 18px; background: var(--g200); margin: 0 8px; }
-.chip { font: inherit; font-size: 14px; font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.chip { font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
 .chip.on { color: #fff; background: var(--g900); }
 .year:focus-visible, .chip:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
 .legendRow { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
-.legendNote { font-size: 13px; color: var(--g500); }
+.legendNote { font-size: var(--t-help); color: var(--g500); }
 
 .scroll { overflow-x: auto; margin-top: 16px; }
 .list { min-width: 980px; }
 .listhead, .row { display: grid; grid-template-columns: 36px minmax(200px, 1.5fr) 120px 100px 170px 120px minmax(200px, 1fr); gap: 16px; align-items: center; }
 .recent, .listhead > span:last-child { padding-left: 28px; }   /* 인수수수료 숫자와 붙지 않게 */
-.listhead { font-size: 13px; font-weight: 600; color: var(--g500); padding: 0 0 10px; border-bottom: 1px solid var(--g200); }
+.listhead { font-size: var(--t-help); font-weight: 600; color: var(--g500); padding: 0 0 10px; border-bottom: 1px solid var(--g200); }
 .row { padding: 16px 0; border-bottom: 1px solid var(--g100); }
 .row:hover { background: var(--g50); }
 .r { text-align: right; }
-.row b { display: block; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.row small { display: block; font-size: 12.5px; color: var(--g500); margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.idx { padding-left: 10px; font-size: 14px; font-weight: 600; color: var(--g400); font-variant-numeric: tabular-nums; }
+.row b { display: block; font-size: var(--t-item); font-weight: 700; font-variant-numeric: tabular-nums; }
+.row small { display: block; font-size: var(--t-note); color: var(--g500); margin-top: 3px; letter-spacing: -.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.idx { padding-left: 10px; font-size: var(--t-label); font-weight: 600; color: var(--g400); font-variant-numeric: tabular-nums; }
 .name { display: flex; flex-direction: column; gap: 8px; }
-.name b { font-size: 16px; }
+.name b { font-size: var(--t-item); }
 .recent { padding-left: 28px; }
-.recent a { font-size: 15px; font-weight: 600; color: var(--g900); text-decoration: none; }
+.recent a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; }
 .recent a:hover { text-decoration: underline; }
 .row.home { background: #fdf5f6; box-shadow: inset 3px 0 0 var(--accent); }
 .row.home .idx, .row.home .name b { color: var(--accent); }
-.empty { margin-top: 40px; font-size: 16px; color: var(--g500); }
-.note { font-size: 13px; color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
+.empty { margin-top: 40px; font-size: var(--t-item); color: var(--g500); }
+.note { font-size: var(--t-help); color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
@@ -47,12 +47,12 @@
 .countBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
 .countOn { background: var(--g900) !important; color: #fff; text-decoration: none; }
 .dealsBox { background: var(--g50); padding: 16px 16px 18px 52px; border-bottom: 1px solid var(--g100); }
-.dealsHead { font-size: 13px; font-weight: 600; color: var(--g600); margin-bottom: 10px; }
+.dealsHead { font-size: var(--t-help); font-weight: 600; color: var(--g600); margin-bottom: 10px; }
 .deals { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
 .deals li { display: flex; flex-direction: column; gap: 2px; }
-.deals a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: 14.5px; }
+.deals a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: var(--t-label); }
 .deals a:hover { text-decoration: underline; }
-.deals span { font-size: 12.5px; color: var(--g500); }
+.deals span { font-size: var(--t-note); color: var(--g500); }
 /* 휴대폰: 순위, 증권사(막대와 그 아래 인수금액), 대표주관, 인수수수료 (평균·최근 딜은 PC에서) */
 @media (max-width: 640px) {
   .list { min-width: 0; }
@@ -67,7 +67,7 @@
   .row > :nth-child(3) small { margin-top: 0; }
   .scroll { max-height: none; overflow: visible; }
   .listhead { top: var(--stick); }
-  .row small { white-space: nowrap; font-size: 11.5px; }
+  .row small { white-space: nowrap; font-size: 12px; }
   .row > :nth-child(4) small { white-space: normal; word-break: keep-all; }   /* '공동 1, 인수 1'은 두 줄로 */
   .dealsBox { padding-left: 16px; }
 }
@@ -80,4 +80,4 @@
   .row > :nth-child(3)[data-hit] { flex-direction: row; justify-content: flex-start; align-self: auto; margin: 4px 0 -4px -4px; padding: 2px 4px; }   /* 막대 아래 한 줄만 칠한다 */
 }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
-@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13.5px; } }
+@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }

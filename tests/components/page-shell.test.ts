@@ -182,7 +182,7 @@ describe('home week: today is marked inside its own box', () => {
 describe('filter toggles use the page text size', () => {
   it('check toggles inherit the font at 15px instead of the browser button default', () => {
     const g = readFileSync('src/app/globals.css', 'utf-8');
-    expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*15px/);
+    expect(g).toMatch(/button\[data-check\]\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*var\(--t-body\)/);
   });
 });
 
@@ -198,14 +198,14 @@ describe('경쟁력 표는 촘촘하게', () => {
 describe('select boxes use the page text size', () => {
   it('selects inherit the font at 15px (low specificity so page classes still win)', () => {
     const g = readFileSync('src/app/globals.css', 'utf-8');
-    expect(g).toMatch(/:where\(select:not\(\[multiple\]\)\)\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*15px/);
+    expect(g).toMatch(/:where\(select:not\(\[multiple\]\)\)\s*\{[^}]*font:\s*inherit[^}]*font-size:\s*var\(--t-body\)/);
   });
 });
 
 describe('상장 리스트 보기 탭 크기', () => {
   it('상장 / 미승인·철회 tabs are 16px', () => {
     const css = readFileSync('src/components/listings.module.css', 'utf-8');
-    expect(css.slice(css.lastIndexOf('/* 보기 탭 글자'))).toMatch(/\.views button\s*\{[^}]*font-size:\s*16px/);
+    expect(css.slice(css.lastIndexOf('/* 보기 탭 글자'))).toMatch(/\.views button\s*\{[^}]*font-size:\s*var\(--t-item\)/);
   });
 });
 
@@ -324,11 +324,11 @@ describe('휴대폰 메타 줄과 메뉴', () => {
 });
 
 describe('심사 대기 현황 글씨 크기', () => {
-  it('company names read at 17px and their market/underwriter line at 14px', () => {
+  it('company names use the name step and their market/underwriter line the label step', () => {
     const css = readFileSync('src/components/queue.module.css', 'utf-8');
-    expect(css).toMatch(/\.who a\s*\{[^}]*font-size:\s*17px/);
-    expect(css).toMatch(/\.who small\s*\{[^}]*font-size:\s*14px/);
-    expect(css).toMatch(/\.list em\s*\{[^}]*font-size:\s*15px/);
+    expect(css).toMatch(/\.who a\s*\{[^}]*font-size:\s*var\(--t-item\)/);
+    expect(css).toMatch(/\.who small\s*\{[^}]*font-size:\s*var\(--t-label\)/);
+    expect(css).toMatch(/\.list em\s*\{[^}]*font-size:\s*var\(--t-body\)/);
   });
 });
 
@@ -357,10 +357,10 @@ describe('메뉴·제목 글씨 크기는 한곳에서 정한다', () => {
   const css = (f: string) => readFileSync(`src/components/${f}`, 'utf-8').replace(/\/\*[\s\S]*?\*\//g, '');
   const files = readdirSync('src/components').filter(f => f.endsWith('.module.css'));
   const rules = (f: string) => [...css(f).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim(), size: m[2].match(/font-size:\s*([^;]+)/)?.[1].trim() })).filter(r => r.size);
-  it('globals.css holds the four steps, smaller on phones', () => {
+  it('globals.css holds the steps, smaller on phones', () => {
     const g = readFileSync('src/app/globals.css', 'utf-8');
-    expect(g).toMatch(/:root \{ --t-menu: 16px; --t-page: 28px; --t-sec: 20px; --t-item: 17px; \}/);
-    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --t-menu: 15px; --t-page: 22px; --t-sec: 18px; --t-item: 16px; \} \}/);
+    expect(g).toMatch(/:root \{ --t-num: 40px; --t-page: 28px; --t-sec: 20px; --t-item: 16px; --t-menu: 16px; --t-body: 15px; --t-label: 14px; --t-help: 13px; --t-note: 13px; --t-tag: 11px; \}/);
+    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --t-menu: 15px; --t-page: 22px; --t-sec: 18px; --t-item: 15px; \} \}/);
   });
   it('no page sets its own size for a heading', () => {
     const own: string[] = [];
@@ -474,7 +474,7 @@ describe('작은 휴대폰(320~390)에서 화면이 옆으로 밀리지 않게',
   it('titles are free to wrap on phones until the script has fitted them', () => {
     expect(css('components/FitLine.tsx')).not.toMatch(/style=\{\{ whiteSpace/); expect(css('app/globals.css')).toMatch(/@media \(min-width: 641px\) \{ \[data-fit='line'\] \{ white-space: nowrap; \} \}/);
   });
-  it('the five stage tabs on the home page do not run into each other', () => { expect(css('components/dashboard.module.css')).toMatch(/@media \(max-width: 360px\) \{ \.tabs \{ gap: 6px; \} \.tabs button \{ font-size: 11\.5px/); });
+  it('the five stage tabs on the home page do not run into each other', () => { expect(css('components/dashboard.module.css')).toMatch(/@media \(max-width: 360px\) \{ \.tabs \{ gap: 6px; \} \.tabs button \{ font-size: 11px/); });
   it('at 320 the track is written in full instead of cut with dots', () => { expect(css('components/dashboard.module.css')).toMatch(/@media \(max-width: 340px\) \{[^@]*\.nm > span \{ white-space: normal;/); });
   it('the menu and the listings table fit a 320 screen, and a price date drops to the next line', () => {
     expect(css('components/sitenav.module.css')).toMatch(/@media \(max-width: 340px\) \{ \.links \{ gap: 6px; \}/);

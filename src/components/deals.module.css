@@ -2,13 +2,13 @@
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; margin-top: 48px; }
 .h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; margin: 48px 0 6px; }
 .two .h2 { margin-top: 0; }
-.h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.h2 small { font-size: var(--t-help); font-weight: 500; color: var(--g500); margin-left: 8px; }
 .amt { width: 96px; }
 .tilde { color: var(--g500); margin: 0 2px; }
 .meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
-.uw { font-size: 12px; color: var(--g600); font-weight: 500; word-break: keep-all; }
+.uw { font-size: var(--t-note); color: var(--g600); font-weight: 500; word-break: keep-all; }
 @media (min-width: 641px) { .uw { display: none; } }   /* PC는 대표주관 칸이 따로 있음 */
-.tr { display: block; white-space: pre-line; font-size: 12px; color: var(--g500); font-weight: 500; margin-top: 2px; }
+.tr { display: block; white-space: pre-line; font-size: var(--t-note); color: var(--g500); font-weight: 500; margin-top: 2px; }
 .table td.ind, td.ind { white-space: normal; min-width: 150px; max-width: 220px; line-height: 1.35; color: var(--g600) !important; }
 .focus td { background: #fcecee; }
 @media (max-width: 1240px) { .two { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(3, 1fr); } .six > div:nth-child(4) { padding-left: 0; border-left: 0; } }
@@ -23,9 +23,9 @@
 /* 사업 · 테마 칸: 테마 태그, 한 줄 요약, KIND 업종(회색) */
 .table td.biz, td.biz { white-space: normal; min-width: 220px; max-width: 340px; line-height: 1.4; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
-.tags em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-weak); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
-.sum { display: block; font-size: 13px; color: var(--g800); word-break: keep-all; overflow-wrap: anywhere; }
-.kind { display: block; font-size: 12px; color: var(--g500); margin-top: 2px; }
+.tags em { font-style: normal; font-size: var(--t-note); font-weight: 700; color: var(--accent); background: var(--accent-weak); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+.sum { display: block; font-size: var(--t-help); color: var(--g800); word-break: keep-all; overflow-wrap: anywhere; }
+.kind { display: block; font-size: var(--t-note); color: var(--g500); margin-top: 2px; }
 .themeOn { background: var(--accent-weak); color: var(--accent); font-weight: 700; }
 /* 필터: 이름표와 입력이 한 덩어리로 줄바꿈 */
 .grp { display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
@@ -44,27 +44,27 @@
   .cmpT, .dealT { width: 100%; }
 }
 
-.wip { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--g700); }
+.wip { margin-top: 14px; padding: 2px 0 2px 12px; border-left: 3px solid var(--accent); font-size: var(--t-label); color: var(--g700); }
 
 /* 기준 회사로 찾을 때: 머리 설명과 AI가 고른 이유 */
-.likeHead { margin-top: 20px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: 14px; color: var(--g700); line-height: 1.6; }
+.likeHead { margin-top: 20px; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-size: var(--t-label); color: var(--g700); line-height: 1.6; }
 .likeHead p + p { margin-top: 2px; }
 .likeHead span { color: var(--g500); margin-right: 6px; }
-.why { display: block; margin-top: 4px; font-size: 12.5px; color: var(--accent); font-weight: 600; white-space: normal; word-break: keep-all; }
+.why { display: block; margin-top: 4px; font-size: var(--t-note); color: var(--accent); font-weight: 600; white-space: normal; word-break: keep-all; }
 
 /* 필터 지우기: 고르기 줄 밖 (오른쪽 아래)에 띄워서, 눌러도 줄이 바뀌지 않게 */
-.clear { position: absolute; right: 0; top: calc(100% + 6px); font: inherit; font-size: 13px; color: var(--g500); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.clear { position: absolute; right: 0; top: calc(100% + 6px); font: inherit; font-size: var(--t-help); color: var(--g500); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
 .clear:hover { color: var(--g900); }
 @media (max-width: 640px) { .clear { position: static; margin: 8px 0 0 auto; display: block; } }
 
 /* 기준 회사: AI가 고른 비슷한 상장사 */
 .likeListed { margin-top: 40px; }
 .likeListed h2 { font-size: var(--t-sec); font-weight: 700; }
-.likeListed h2 small { font-size: 13px; font-weight: 500; color: var(--g500); margin-left: 8px; }
+.likeListed h2 small { font-size: var(--t-help); font-weight: 500; color: var(--g500); margin-left: 8px; }
 .likeListed ul { list-style: none; padding: 0; margin: 12px 0 0; border-top: 1px solid var(--g200); }
-.likeListed li { display: grid; grid-template-columns: 180px 260px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--g100); font-size: 15px; }
-.llMeta { color: var(--g500); font-size: 13px; }
-.llWhy { color: var(--g700); font-size: 14px; }
+.likeListed li { display: grid; grid-template-columns: 180px 260px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--g100); font-size: var(--t-body); }
+.llMeta { color: var(--g500); font-size: var(--t-help); }
+.llWhy { color: var(--g700); font-size: var(--t-label); }
 @media (max-width: 960px) { .likeListed li { grid-template-columns: 1fr; gap: 2px; } }
 .two .flush { margin-top: 0; }   /* 왼쪽 표와 높이를 맞춤 */
 /* 딜 목록: 표를 화면 폭에 맞추고, 남는 폭은 사업·테마 칸이 가져감 */
@@ -72,7 +72,7 @@
 .dealT td.biz { width: 100%; min-width: 260px; max-width: none; }   /* 남는 폭을 모두 가져감, 표는 넘치지 않음 */
 @media (max-width: 600px) { .dealT td.biz { min-width: 0; } }
 .dealT td.brk { white-space: normal; max-width: 110px; min-width: 64px; word-break: keep-all; line-height: 1.4; }
-.basis { display: block; margin: 3px 0 2px; font-size: 12px; color: var(--g500); white-space: normal; word-break: keep-all; line-height: 1.4; }
+.basis { display: block; letter-spacing: -.04em; margin: 3px 0 2px; font-size: var(--t-note); color: var(--g500); white-space: normal; word-break: keep-all; line-height: 1.4; }
 @media (max-width: 600px) { .dealT td.biz .basis { display: none; } }
 /* 휴대폰 딜 목록: 회사 칸이 남는 폭을 다 먹지 않게 칸 폭을 정해 둔다 (회사 34%, 밸류에이션 108px, 나머지는 사업·테마) */
 @media (max-width: 640px) {

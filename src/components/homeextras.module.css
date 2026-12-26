@@ -2,38 +2,38 @@
 @media (max-width: 960px) { .row { grid-template-columns: 1fr; gap: 16px; margin-top: 20px; } }
 .card { border: 1px solid var(--g200); border-radius: 12px; padding: 20px 22px; background: #fff; min-width: 0; }
 .card h3 { margin: 0 0 12px; font-size: var(--t-sec); letter-spacing: -.03em; font-weight: 700; }
-.card h3 small { font-size: 13px; color: var(--g500); font-weight: 500; margin-left: 6px; }
-.level { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.card h3 small { font-size: var(--t-help); color: var(--g500); font-weight: 500; margin-left: 6px; }
+.level { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--t-page); font-weight: 800; letter-spacing: -.02em; }
 .hot { color: var(--accent); } .normal { color: var(--g800); } .cold { color: #2f5bd3; }
 .ms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.m span { display: block; font-size: 12.5px; color: var(--g500); }
-.m b { display: block; font-size: 18px; font-weight: 700; margin: 2px 0; white-space: nowrap; }
-.m b i { font-style: normal; font-size: 11px; margin-left: 4px; }
-.m small { font-size: 12px; color: var(--g500); white-space: nowrap; }
+.m span { display: block; font-size: var(--t-note); color: var(--g500); }
+.m b { display: block; font-size: var(--t-sec); font-weight: 700; margin: 2px 0; white-space: nowrap; }
+.m b i { font-style: normal; font-size: var(--t-tag); margin-left: 4px; }
+.m small { font-size: var(--t-note); color: var(--g500); white-space: nowrap; }
 .up { color: var(--accent); } .down { color: #2f5bd3; }
-.note { font-size: 12.5px; color: var(--g500); margin: 12px 0 0; line-height: 1.55; }
+.note { font-size: var(--t-note); color: var(--g500); margin: 12px 0 0; line-height: 1.55; }
 .note a { color: var(--g700); text-decoration: underline; }
 .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
-.form label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--g600); min-width: 0; }
-.form label > select, .form label > input { flex: 1; min-width: 0; font: inherit; font-size: 15px; color: var(--g900); padding: 6px 8px; border: 1px solid var(--g200); border-radius: 6px; background: #fff; }
+.form label { display: flex; align-items: center; gap: 6px; font-size: var(--t-help); color: var(--g600); min-width: 0; }
+.form label > select, .form label > input { flex: 1; min-width: 0; font: inherit; font-size: var(--t-body); color: var(--g900); padding: 6px 8px; border: 1px solid var(--g200); border-radius: 6px; background: #fff; }
 .form label em { font-style: normal; color: var(--g500); }
-.result { margin: 14px 0 0; font-size: 15px; }
-.result b { font-size: 20px; color: var(--accent); white-space: nowrap; margin-right: 6px; }
+.result { margin: 14px 0 0; font-size: var(--t-body); }
+.result b { font-size: var(--t-sec); color: var(--accent); white-space: nowrap; margin-right: 6px; }
 /* 좁은 PC: 회사 고르기 칸이 청약 날짜까지 보이게 한 줄을 다 쓴다 */
 @media (min-width: 641px) and (max-width: 1200px) { .form label:first-child { grid-column: 1 / -1; } }
 @media (max-width: 640px) { .form { grid-template-columns: 1fr; } }
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-.score { font-size: 26px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.score { font-size: var(--t-page); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
 .gauge { position: relative; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #2f5bd3 0%, #c9d3ea 40%, #e8e8ea 50%, #f1c9cf 60%, var(--accent) 100%); }
 .gauge i { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--g900); }
-.scale { position: relative; height: 16px; margin: 4px 0 14px; font-size: 11.5px; color: var(--g500); }
+.scale { position: relative; height: 16px; margin: 4px 0 14px; font-size: var(--t-note); color: var(--g500); }
 .scale span { position: absolute; white-space: nowrap; }
 .scale span:nth-child(1) { left: 0; } .scale span:nth-child(2) { left: 40%; transform: translateX(-50%); }
 .scale span:nth-child(3) { left: 60%; transform: translateX(-50%); } .scale span:nth-child(4) { right: 0; }
 .m span em { font-style: normal; font-weight: 700; color: var(--g700); margin-left: 6px; }
 .m small.why { display: block; margin-top: 2px; white-space: nowrap; }
-.toggle { margin-top: 12px; font: inherit; font-size: 13px; font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
-.cos { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13px; }
+.toggle { margin-top: 12px; font: inherit; font-size: var(--t-help); font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+.cos { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: var(--t-help); }
 .cos th { text-align: right; font-weight: 600; color: var(--g500); padding: 4px 0 4px 10px; border-bottom: 1px solid var(--g200); white-space: nowrap; }
 .cos td { text-align: right; padding: 5px 0 5px 10px; border-bottom: 1px solid var(--g100); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cos th:first-child, .cos td:first-child { text-align: left; }
@@ -47,14 +47,14 @@
   .stack [data-testid='allot'] { order: 1; margin-top: 40px; }
   .page > p { order: 2; }   /* PC 안내 문구는 계산기 아래 */
 }
-.parts { display: inline-block; font-size: 14px; }
+.parts { display: inline-block; font-size: var(--t-label); }
 @media (max-width: 640px) { .parts { font-size: 13px; } }
-.odd { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--accent); word-break: keep-all; }
+.odd { margin: 6px 0 0; font-size: var(--t-label); line-height: 1.5; color: var(--accent); word-break: keep-all; }
 .m em { white-space: nowrap; display: inline-block; }   /* 38점이 3과 8점으로 쪼개지지 않게 */
 /* 휴대폰: 온도계는 맨 위 오른쪽의 그림과 온도로 대신하고, 누르면 그 아래에 카드가 펼쳐진다 */
 .mini, .miniCard { display: none; }
 @media (max-width: 640px) {
-  .mini { display: inline-flex; align-items: center; gap: 4px; margin: -8px -8px -8px auto; padding: 8px; font: inherit; font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; background: none; border: 0; cursor: pointer; }
+  .mini { display: inline-flex; align-items: center; gap: 4px; margin: -8px -8px -8px auto; padding: 8px; font: inherit; font-size: 18px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; background: none; border: 0; cursor: pointer; }
   .mini:focus-visible { outline: 2px solid var(--g900); border-radius: 8px; }
   .miniCard { display: block; flex: 0 0 100%; margin-bottom: 16px; }
   .stack [data-testid='temp'] { display: none; }

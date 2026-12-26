@@ -1,23 +1,23 @@
-.note { margin-top: 18px; font-size: 13.5px; color: var(--g500); line-height: 1.5; }
-.wait { margin-top: 18px; font-size: 14.5px; color: var(--g600); }
+.note { margin-top: 18px; font-size: var(--t-label); color: var(--g500); line-height: 1.5; }
+.wait { margin-top: 18px; font-size: var(--t-label); color: var(--g600); }
 .form { display: flex; gap: 10px; margin-top: 18px; align-items: stretch; }
-.box { flex: 1; font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--g300); border-radius: 10px; resize: vertical; line-height: 1.5; }
+.box { flex: 1; font: inherit; font-size: var(--t-body); padding: 12px 14px; border: 1px solid var(--g300); border-radius: 10px; resize: vertical; line-height: 1.5; }
 .box:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-.go { font: inherit; font-size: 15px; font-weight: 700; padding: 0 22px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
+.go { font: inherit; font-size: var(--t-body); font-weight: 700; padding: 0 22px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; }
 .go:disabled { background: var(--g300); cursor: default; }
 .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.exLabel { font-size: 13px; font-weight: 600; color: var(--g500); margin-right: 4px; }
-.ex { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; color: var(--g700); background: var(--g50, #f6f7f8); border: 1px solid var(--g200); border-radius: 999px; padding: 7px 14px 7px 8px; cursor: pointer; text-align: left; line-height: 1.35; }
+.exLabel { font-size: var(--t-help); font-weight: 600; color: var(--g500); margin-right: 4px; }
+.ex { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: var(--t-label); color: var(--g700); background: var(--g50, #f6f7f8); border: 1px solid var(--g200); border-radius: 999px; padding: 7px 14px 7px 8px; cursor: pointer; text-align: left; line-height: 1.35; }
 .ex:hover { border-color: var(--accent); color: var(--g900); background: #fff; }
 .ex:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.exQ { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1px solid var(--g300); color: var(--accent); font-size: 11px; font-weight: 800; }
+.exQ { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 1px solid var(--g300); color: var(--accent); font-size: var(--t-tag); font-weight: 800; }
 .ex:hover .exQ { border-color: var(--accent); }
-.err { margin-top: 18px; font-size: 14.5px; color: var(--accent); font-weight: 600; }
+.err { margin-top: 18px; font-size: var(--t-label); color: var(--accent); font-weight: 600; }
 .answer { margin-top: 24px; padding: 20px 22px; border: 1px solid var(--g200); border-radius: 12px; }
-.text { white-space: pre-wrap; font-size: 15px; line-height: 1.7; color: var(--g900); overflow-x: auto; }
-.src { margin-top: 14px; font-size: 14px; color: var(--g600); }
+.text { white-space: pre-wrap; font-size: var(--t-body); line-height: 1.7; color: var(--g900); overflow-x: auto; }
+.src { margin-top: 14px; font-size: var(--t-label); color: var(--g600); }
 .src a { font-weight: 600; }
-.left { margin-top: 6px; font-size: 13px; color: var(--g500); }
+.left { margin-top: 6px; font-size: var(--t-help); color: var(--g500); }
 @media (max-width: 600px) { .form { flex-direction: column; } .go { padding: 12px; } .exLabel { width: 100%; } }
 .bot { display: flex; justify-content: flex-end; }   /* 확인이 필요할 때만 상자가 나타난다 */
 .waiting { display: flex; align-items: center; gap: 10px; }

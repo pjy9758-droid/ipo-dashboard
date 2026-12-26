@@ -1,17 +1,17 @@
-.table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; border-top: 1px solid var(--g200); }
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-body); font-variant-numeric: tabular-nums; border-top: 1px solid var(--g200); }
 .table th, .table td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--g100); text-align: left; white-space: nowrap; }
-.table thead th { font-size: 13.5px; font-weight: 600; color: var(--g600); border-bottom-color: var(--g200); }
+.table thead th { font-size: var(--t-label); font-weight: 600; color: var(--g600); border-bottom-color: var(--g200); }
 .table tbody th { font-weight: 600; }
-.date em { font-style: normal; font-size: 13px; color: var(--g600); margin-left: 8px; }
+.date em { font-style: normal; font-size: var(--t-help); color: var(--g600); margin-left: 8px; }
 .table .add, .table thead th:nth-child(3) { text-align: right; padding-right: 40px; }
 .cum b { display: inline-block; min-width: 58px; margin-right: 8px; font-weight: 700; }
-.cum small { font-size: 13px; color: var(--g600); }
+.cum small { font-size: var(--t-help); color: var(--g600); }
 .bar { display: inline-block; width: 180px; height: 8px; margin-right: 12px; border-radius: 4px; background: var(--g100); overflow: hidden; vertical-align: 1px; }
 .bar i { display: block; height: 100%; border-radius: 4px; background: var(--g500); }
 .table .who { white-space: normal; word-break: keep-all; padding-right: 0; color: var(--g700); }
 .past th, .past td { color: var(--g500); }
 .past .cum b { color: var(--g700); }
-.note { margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--g600); word-break: keep-all; text-wrap: pretty; }
+.note { margin-top: 12px; font-size: var(--t-help); line-height: 1.6; color: var(--g600); word-break: keep-all; text-wrap: pretty; }
 .note a { text-decoration: underline; }
 @media (max-width: 1100px) { .bar { width: 100px; } .table .add, .table thead th:nth-child(3) { padding-right: 24px; } }
 /* 휴대폰: 한 시점이 세 줄 (시점과 날짜, 누적 비율, 새로 풀리는 주식과 주인) */

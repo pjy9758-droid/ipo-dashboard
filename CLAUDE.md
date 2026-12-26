@@ -50,3 +50,4 @@
 - 테스트를 먼저 쓰고 실패를 본 뒤 구현한다. 끝나면 전체 테스트를 돌린다.
 - 확인용 그림과 스크립트는 저장소가 아닌 작업용 임시 폴더에 둔다.
 - 자료는 한 출처만 믿지 않는다. 새 자료나 규칙을 넣을 때는 다른 출처(DART, KIND, KRX)와 맞대고 빠진 회사가 없는지 센다. 수집마다 `npm run crosscheck`가 DART 신고서 목록과 거래소 상장법인 목록을 화면의 기록과 맞댄다.
+- 글자 크기는 8단계(--t-num·page·sec·item·body·label·note·tag, src/app/globals.css)만 쓴다. 새 크기를 만들지 않는다 (tests/components/type-scale.test.ts)

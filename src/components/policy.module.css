@@ -1,34 +1,34 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
 .head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.sub { margin-top: 14px; font-size: 15px; color: var(--g600); }
+.sub { margin-top: 14px; font-size: var(--t-body); color: var(--g600); }
 .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 32px; }
-.filters button { border: 0; border-radius: 999px; background: var(--g100); color: var(--g700); font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; cursor: pointer; }
+.filters button { border: 0; border-radius: 999px; background: var(--g100); color: var(--g700); font: inherit; font-size: var(--t-label); font-weight: 600; padding: 8px 16px; cursor: pointer; }
 .filters button.on { background: var(--g900); color: #fff; }
 .filters button:focus-visible { outline: 2px solid var(--accent, #c8283e); outline-offset: 2px; }
 .main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 64px; margin-top: 24px; }
 .issues { list-style: none; margin: 0; padding: 0; }
 .issue { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-top: 1px solid var(--g200); }
 .when { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-.when time { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.stLive, .stNote { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+.when time { font-size: var(--t-body); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stLive, .stNote { font-size: var(--t-note); font-weight: 700; border-radius: 6px; padding: 2px 8px; }
 .stLive { color: var(--accent, #c8283e); background: #fcecee; }
 .stNote { color: var(--g600); background: var(--g100); }
-.agency { font-size: 13px; color: var(--g500); font-weight: 600; }
+.agency { font-size: var(--t-help); color: var(--g500); font-weight: 600; }
 .body h2 { font-size: var(--t-item); font-weight: 700; letter-spacing: -.02em; margin-top: 4px; line-height: 1.4; }
-.points { margin: 12px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.7; color: var(--g800); max-width: 72ch; }
-.impact { margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--g800); background: var(--g50, #f9fafb); border-left: 3px solid var(--g900); padding: 10px 14px; max-width: 72ch; }
-.impact b { display: block; font-size: 13px; color: var(--g600); margin-bottom: 2px; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: 13px; color: var(--g500); }
+.points { margin: 12px 0 0; padding-left: 18px; font-size: var(--t-body); line-height: 1.7; color: var(--g800); max-width: 72ch; }
+.impact { margin-top: 14px; font-size: var(--t-body); line-height: 1.6; color: var(--g800); background: var(--g50, #f9fafb); border-left: 3px solid var(--g900); padding: 10px 14px; max-width: 72ch; }
+.impact b { display: block; font-size: var(--t-help); color: var(--g600); margin-bottom: 2px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: var(--t-help); color: var(--g500); }
 .links a { color: var(--g700); margin-left: 8px; text-decoration: underline; text-underline-offset: 2px; }
 .side { border-top: 1px solid var(--g200); padding-top: 28px; align-self: start; position: sticky; top: 24px; }
 .side h3 { font-size: var(--t-sec); font-weight: 700; }
 .side ul { list-style: none; margin: 12px 0 0; padding: 0; }
 .side li { padding: 12px 0; border-bottom: 1px solid var(--g100); }
-.side li a { display: block; font-size: 15px; font-weight: 600; color: var(--g900); line-height: 1.45; text-decoration: none; }
+.side li a { display: block; font-size: var(--t-body); font-weight: 600; color: var(--g900); line-height: 1.45; text-decoration: none; }
 .side li a:hover { text-decoration: underline; }
-.side li span { font-size: 12.5px; color: var(--g500); }
-.empty { font-size: 14px; color: var(--g600); margin-top: 12px; }
-.note, .foot { font-size: 12.5px; color: var(--g500); margin-top: 12px; }
+.side li span { font-size: var(--t-note); color: var(--g500); }
+.empty { font-size: var(--t-label); color: var(--g600); margin-top: 12px; }
+.note, .foot { font-size: var(--t-note); color: var(--g500); margin-top: 12px; }
 .foot { margin-top: 40px; }
 @media (max-width: 960px) {
   .wrap { padding: 40px 20px 80px; }
@@ -40,7 +40,7 @@
 
 /* 금융위 보도자료: 날짜 · 제목 · 첨부 한 줄 */
 
-.pressFile { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 8px; background: var(--g100); color: var(--g800); font-size: 12.5px; font-weight: 600; text-decoration: none; }
+.pressFile { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 10px; border-radius: 8px; background: var(--g100); color: var(--g800); font-size: var(--t-note); font-weight: 600; text-decoration: none; }
 .pressFile b { color: var(--accent, #c8283e); font-weight: 700; }
 .pressFile:hover { background: var(--g200); }
 

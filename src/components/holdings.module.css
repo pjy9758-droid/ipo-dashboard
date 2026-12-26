@@ -1,31 +1,31 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
 .head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.head p { margin-top: 10px; font-size: 15px; color: var(--g600); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.badge { font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 4px 10px; }
-.empty { margin-top: 40px; font-size: 15px; color: var(--g600); }
+.head p { margin-top: 10px; font-size: var(--t-body); color: var(--g600); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge { font-size: var(--t-help); font-weight: 700; color: #fff; background: var(--accent); border-radius: 999px; padding: 4px 10px; }
+.empty { margin-top: 40px; font-size: var(--t-body); color: var(--g600); }
 .scroll { overflow-x: auto; margin-top: 32px; }
-.table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 980px; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-label); min-width: 980px; }
 .table th, .table td { padding: 12px 10px; text-align: center; border-bottom: 1px solid var(--g100); vertical-align: middle; white-space: nowrap; }
-.table thead th { font-size: 13px; font-weight: 600; color: var(--g600); background: var(--g50); border-bottom: 1px solid var(--g200); }
+.table thead th { font-size: var(--t-help); font-weight: 600; color: var(--g600); background: var(--g50); border-bottom: 1px solid var(--g200); }
 .table thead th { vertical-align: bottom; }
 .table thead th[data-align="left"] { text-align: left; }
 .table thead th[data-align="right"] { text-align: right; }
 .when { white-space: nowrap; text-align: left !important; }
 .when b { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 8px; }
-.when span { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 8px; }
+.when span { font-size: var(--t-note); font-weight: 700; border-radius: 999px; padding: 3px 8px; }
 .soon { color: #fff; background: var(--accent); }
 .wait { color: var(--g700); background: var(--g100); }
 .open { color: var(--ok); background: var(--ok-weak); }
 .company { font-weight: 700; text-align: left !important; white-space: nowrap; }
-.kind { font-size: 12.5px; font-weight: 600; border-radius: 6px; padding: 3px 8px; background: var(--g100); color: var(--g800); white-space: nowrap; }
+.kind { font-size: var(--t-note); font-weight: 600; border-radius: 6px; padding: 3px 8px; background: var(--g100); color: var(--g800); white-space: nowrap; }
 .warrant { background: var(--accent-weak); color: var(--accent); }
 .unsubscribed { background: var(--ok-weak); color: var(--ok); }
 .num { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right !important; }
-.memo { text-align: left !important; font-size: 13px; color: var(--g600); white-space: normal !important; min-width: 200px; max-width: 300px; line-height: 1.45; }
+.memo { text-align: left !important; font-size: var(--t-help); color: var(--g600); white-space: normal !important; min-width: 200px; max-width: 300px; line-height: 1.45; }
 .memo span { display: block; word-break: keep-all; }
-.muted { color: var(--g500); font-weight: 500; font-size: 13px; }
+.muted { color: var(--g500); font-weight: 500; font-size: var(--t-help); }
 .table a { color: var(--accent); font-weight: 600; }
-.note { font-size: 12.5px; color: var(--g500); margin-top: 14px; line-height: 1.7; }
+.note { font-size: var(--t-note); color: var(--g500); margin-top: 14px; line-height: 1.7; }
 @media (max-width: 960px) { .wrap { padding: 32px 20px 80px; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
@@ -35,8 +35,8 @@
 @media (max-width: 1439px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 .up { color: var(--up, #e42939); }
 .down { color: var(--down, #2f6fdb); }
-.asof { display: block; font-size: 11.5px; color: var(--g400); font-weight: 400; }
-.pick { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--g600); margin: 4px 0 14px; }
+.asof { display: block; font-size: var(--t-note); color: var(--g400); font-weight: 400; }
+.pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-label); color: var(--g600); margin: 4px 0 14px; }
 .pick select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--g200); background: #fff; }
 /* 휴대폰: 매도 가능일 · 회사 · 구분 · 수익률만 */
 @media (max-width: 960px) {
@@ -50,11 +50,11 @@
   .company { white-space: normal !important; word-break: keep-all; }
 }
 @media (max-width: 960px) { .when b { white-space: nowrap; display: block; margin-right: 0; } .when span { white-space: nowrap; } }
-.toggle { font: inherit; font-size: 13.5px; font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 7px 12px; margin: 4px 0 14px 12px; cursor: pointer; }
+.toggle { font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g700); background: var(--g100); border: 0; border-radius: 8px; padding: 7px 12px; margin: 4px 0 14px 12px; cursor: pointer; }
 .toggle[aria-pressed="true"] { color: #fff; background: var(--g900); }
 /* 휴대폰: 네 칸이 화면 폭 안에 들어오게 고정 */
 @media (max-width: 640px) {
-  .table { width: 100%; table-layout: fixed; font-size: 12.5px; }
+  .table { width: 100%; table-layout: fixed; font-size: 13px; }
   .table th, .table td { padding: 9px 3px; overflow-wrap: anywhere; }
   .table th:nth-child(1), .table td:nth-child(1) { width: 26%; }
   .table th:nth-child(2), .table td:nth-child(2) { width: 32%; }

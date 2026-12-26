@@ -1,22 +1,22 @@
 .box { padding: 18px 0 20px; border-bottom: 1px solid var(--g200); }
-.box p { margin: 0 0 12px; font-size: 13.5px; font-weight: 500; color: var(--g600); letter-spacing: 0; }
-.box p small { margin-left: 6px; font-size: 13px; color: var(--g500); font-weight: 500; }
+.box p { margin: 0 0 12px; font-size: var(--t-label); font-weight: 500; color: var(--g600); letter-spacing: 0; }
+.box p small { margin-left: 6px; font-size: var(--t-help); color: var(--g500); font-weight: 500; }
 .bar { display: flex; }
 .bar span[aria-hidden] { height: 14px; border-radius: 4px; }
 .box dl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; }
-.box dt { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--g600); white-space: nowrap; }
+.box dt { display: flex; align-items: center; gap: 6px; font-size: var(--t-label); color: var(--g600); white-space: nowrap; }
 .box dt::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 2px; background: var(--g400); }
 .box [data-tone='up2'] dt::before { background: #c8283e; }
 .box [data-tone='up1'] dt::before { background: #ec8a95; }
 .box [data-tone='down1'] dt::before { background: #9cc3f7; }
 .box [data-tone='down2'] dt::before { background: #3182f6; }
-.box dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.box dd small { margin-left: 6px; font-size: 13px; font-weight: 500; color: var(--g500); letter-spacing: 0; }
+.box dd { margin: 4px 0 0; font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.box dd small { margin-left: 6px; font-size: var(--t-help); font-weight: 500; color: var(--g500); letter-spacing: 0; }
 /* 휴대폰: 다섯 칸이 좁아 한 줄에 하나씩, 이름은 왼쪽 숫자는 오른쪽 */
 @media (max-width: 960px) {
   .box dl { grid-template-columns: 1fr; gap: 9px; }
   .box dl > div { display: flex; justify-content: space-between; align-items: baseline; }
-  .box dt { font-size: 14.5px; }
+  .box dt { font-size: 15px; }
   .box dd { margin: 0; font-size: 16px; }
   .box dd small { display: inline-block; min-width: 58px; text-align: right; font-size: 14px; }
 }

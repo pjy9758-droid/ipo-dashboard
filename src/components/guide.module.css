@@ -1,16 +1,16 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
 .head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
-.wrap p, .wrap li { font-size: 16px; line-height: 1.7; color: var(--g800); word-break: keep-all; }
+.wrap p, .wrap li { font-size: var(--t-item); line-height: 1.7; color: var(--g800); word-break: keep-all; }
 .wrap .sub { margin-top: 12px; color: var(--g600); }
 .wrap section { margin-top: 48px; }
 .wrap h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; padding-bottom: 12px; border-bottom: 1px solid var(--g900); }
 .wrap h3 { font-size: var(--t-item); font-weight: 700; letter-spacing: -.02em; }
-.wrap .note { margin-top: 14px; font-size: 14px; color: var(--g600); }
+.wrap .note { margin-top: 14px; font-size: var(--t-label); color: var(--g600); }
 .note a, .points a, .step a { font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 .steps { list-style: none; margin: 0; padding: 0; }
 .step { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 22px 0; border-top: 1px solid var(--g200); }
 .step:first-child { border-top: 0; }
-.no { font-size: 20px; font-weight: 700; line-height: 1.4; color: var(--accent); font-variant-numeric: tabular-nums; }
+.no { font-size: var(--t-sec); font-weight: 700; line-height: 1.4; color: var(--accent); font-variant-numeric: tabular-nums; }
 .step p { margin-top: 6px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding-top: 22px; }
 .two p { margin-top: 8px; }

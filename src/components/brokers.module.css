@@ -1,32 +1,32 @@
 .wrap { max-width: 1440px; margin: 0 auto; padding: 48px 48px 96px; }
-.eyebrow { font-size: 15px; font-weight: 600; color: var(--g600); }
+.eyebrow { font-size: var(--t-body); font-weight: 600; color: var(--g600); }
 .head h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
 .head h1 .hl { color: var(--accent); }
-.sub { margin-top: 14px; font-size: 15px; color: var(--g600); }
+.sub { margin-top: 14px; font-size: var(--t-body); color: var(--g600); }
 
-.pick { display: flex; align-items: center; gap: 8px; margin-top: 32px; font-size: 15px; color: var(--g600); }
+.pick { display: flex; align-items: center; gap: 8px; margin-top: 32px; font-size: var(--t-body); color: var(--g600); }
 .year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-weight: 600; color: var(--g900); cursor: pointer; }
 .year:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
 .scroll { overflow-x: auto; margin-top: 16px; }
-.table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 960px; }
+.table { width: 100%; border-collapse: collapse; font-size: var(--t-body); min-width: 960px; }
 .table th, .table td { padding: 14px 8px; text-align: right; vertical-align: middle; }
 .table thead th { vertical-align: bottom; }
 .table thead th { font-weight: 600; color: var(--g500); white-space: nowrap; }
-.years th { font-size: 15px; color: var(--g700); text-align: left; padding: 0 8px 10px 20px; border-bottom: 1px solid var(--g200); }
+.years th { font-size: var(--t-body); color: var(--g700); text-align: left; padding: 0 8px 10px 20px; border-bottom: 1px solid var(--g200); }
 .years th.cur { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
-.cols th { font-size: 13px; padding: 10px 8px; border-bottom: 1px solid var(--g200); }
+.cols th { font-size: var(--t-help); padding: 10px 8px; border-bottom: 1px solid var(--g200); }
 .table tbody tr > * { border-bottom: 1px solid var(--g100); }
 .table tbody tr:hover > * { background: var(--g50); }
 
-.idx { width: 36px; text-align: left !important; color: var(--g400); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
+.idx { width: 36px; text-align: left !important; color: var(--g400); font-size: var(--t-label); font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
 .broker { text-align: left !important; font-weight: 700; white-space: nowrap; color: var(--g900); }
 .first { padding-left: 20px !important; border-left: 1px solid var(--g100); }
 .num { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--g800); }
 .strong { font-weight: 700; color: var(--g900); }
 .soft { color: var(--g600); }
 .zero { color: var(--g300) !important; font-weight: 500 !important; }
-.rank { display: block; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; }
+.rank { display: block; white-space: nowrap; font-size: var(--t-note); font-weight: 600; color: var(--accent); margin-top: 2px; }
 
 .result { padding-left: 20px !important; }
 /* 숫자 칸은 내용만큼: 남는 너비는 심사 결과 막대가 가져간다 */
@@ -49,7 +49,7 @@ tr.home .idx { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 tr.home .rate.now .bar i { background: var(--accent); }
 tr.home .rate.now b { color: var(--accent); }
 
-.note { font-size: 13px; color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
+.note { font-size: var(--t-help); color: var(--g500); margin-top: 20px; line-height: 1.7; max-width: 80ch; }
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
@@ -64,17 +64,17 @@ tr.home .rate.now b { color: var(--accent); }
 .countBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
 .countOn { background: var(--g900) !important; color: #fff; text-decoration: none; }
 .picksRow td { background: var(--g50); text-align: left !important; padding: 16px 12px 18px; }
-.picksHead { font-size: 13px; font-weight: 600; color: var(--g600); margin-bottom: 10px; }
+.picksHead { font-size: var(--t-help); font-weight: 600; color: var(--g600); margin-bottom: 10px; }
 .picks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
 .picks li { display: flex; flex-direction: column; gap: 2px; }
-.picks a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: 14.5px; }
+.picks a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: var(--t-label); }
 .picks a:hover { text-decoration: underline; }
-.picks span { font-size: 12.5px; color: var(--g500); }
+.picks span { font-size: var(--t-note); color: var(--g500); }
 .picks em { font-style: normal; font-weight: 600; }
 .b_approved { color: var(--ok); }
 .b_rejected { color: var(--up); }
 .b_withdrawn, .b_pending { color: var(--g600); }
-.more { display: block; margin: 14px auto 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.more { display: block; margin: 14px auto 0; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g600); background: var(--g100); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
 .more:hover { color: var(--g900); }
 /* 휴대폰: 두 연도의 청구·승인 숫자만 (심사 결과 막대·승인율은 PC에서) */
 /* PC에선 칸 위 연도 줄이 있으니 칸 이름의 연도는 화면에 안 보이게(읽기 프로그램에는 남김) */
@@ -84,7 +84,7 @@ tr.home .rate.now b { color: var(--accent); }
 .sortBtn:hover { color: var(--g900); }
 .sortBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .sortOn { color: var(--g900); font-weight: 700; }
-.arrow { font-size: 9px; color: var(--accent); min-width: 9px; }
+.arrow { font-size: var(--t-tag); color: var(--accent); min-width: 9px; }
 @media (max-width: 640px) {
   .years th.first { display: none; }
   .yTag { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
@@ -111,7 +111,7 @@ tr.home .rate.now b { color: var(--accent); }
   .cols th { font-size: 12px; color: var(--g600); }
 }
 
-.pickWord { font-size: 15px; color: var(--g600); margin: 0 6px; }
+.pickWord { font-size: var(--t-body); color: var(--g600); margin: 0 6px; }
 /* 정렬 화살표가 자리를 차지하면 머리 글자가 숫자보다 왼쪽으로 밀린다: 화살표는 글자 밖 오른쪽에 띄운다 */
 .sortBtn { position: relative; }
 .arrow { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 2px; min-width: 0; }
@@ -120,7 +120,7 @@ tr.home .rate.now b { color: var(--accent); }
 .table tr:hover .gap, .home .gap { background: #fff !important; }
 @media (min-width: 961px) and (max-width: 1199px) { .table { min-width: 0; } .cols th:not(.resultH), td.num { padding-left: 14px; } }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
-@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13.5px; } }
+@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
 .yearPart { display: inline-block; white-space: pre; }
 /* 폰 표에는 막대가 없으니 색깔 설명도 뺀다 */
 @media (max-width: 640px) { .legendRow { display: none; } }

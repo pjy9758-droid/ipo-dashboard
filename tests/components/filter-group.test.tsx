@@ -69,7 +69,7 @@ describe('경쟁력: 분류 on its own line', () => {
 describe('filter text size', () => {
   it('labels are 14px and options 15px', () => {
     const css = readFileSync('src/components/filtergroup.module.css', 'utf-8');
-    expect(css).toMatch(/\.lab\s*\{[^}]*font-size:\s*14px/);
-    expect(css).toMatch(/\.opts\s*\{[^}]*font-size:\s*15px/);
+    expect(css).toMatch(/\.lab\s*\{[^}]*font-size:\s*var\(--t-label\)/);
+    expect(css).toMatch(/\.opts\s*\{[^}]*font-size:\s*var\(--t-body\)/);
   });
 });

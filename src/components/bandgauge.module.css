@@ -6,4 +6,4 @@
 .steps i[data-on="within"] { background: var(--g400); }
 .steps i[data-on="bottom"] { background: #9cc3f7; }
 .steps i[data-on="below"] { background: #3182f6; }
-.gauge em { font-style: normal; font-size: 13px; color: var(--g700); }
+.gauge em { font-style: normal; font-size: var(--t-help); color: var(--g700); }

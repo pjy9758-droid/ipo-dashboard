@@ -15,8 +15,11 @@ a { color: inherit; text-decoration: none; }
 /* 한글은 단어 중간에서 줄을 바꾸지 않는다 (예: "기준"이 "기/준"으로 갈리지 않게) */
 body { word-break: keep-all; overflow-wrap: break-word; }
 /* 메뉴·제목 글씨 크기는 여기서만 정한다: 메뉴, 화면 제목, 칸 제목, 카드 안 제목 */
-:root { --t-menu: 16px; --t-page: 28px; --t-sec: 20px; --t-item: 17px; }
-@media (max-width: 960px) { :root { --t-menu: 15px; --t-page: 22px; --t-sec: 18px; --t-item: 16px; } }
+/* 글자 크기 8단계. 여기 없는 크기는 쓰지 않는다 (tests/components/type-scale.test.ts가 막는다)
+   num 단계 숫자, page 페이지 제목과 큰 숫자, sec 구역 제목, item 회사명과 항목 제목, menu 메뉴, body 본문과 선택지, label 표의 값과 필터 이름, help 표 머리, note 설명과 기준일, tag 꼬리표 */
+:root { --t-num: 40px; --t-page: 28px; --t-sec: 20px; --t-item: 16px; --t-menu: 16px; --t-body: 15px; --t-label: 14px; --t-help: 13px; --t-note: 13px; --t-tag: 11px; }
+@media (max-width: 1199px) { :root { --t-note: 12px; } }
+@media (max-width: 960px) { :root { --t-menu: 15px; --t-page: 22px; --t-sec: 18px; --t-item: 15px; } }
 thead th { vertical-align: bottom; }   /* 머리글 길이가 달라도 아랫줄에 맞춤 */
 
 /* ── 덜 템플릿스러운 공통 모양 (2026.12) ── */
@@ -32,7 +35,7 @@ button[aria-pressed="true"]:not([data-check]) { color: var(--g900) !important; b
 button[data-check] {
   background: none !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; box-shadow: none !important;
   padding: 3px 1px !important; margin-right: 14px; color: var(--g900) !important; text-decoration: none !important;
-  display: inline-flex; align-items: center; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600;
+  display: inline-flex; align-items: center; cursor: pointer; font: inherit; font-size: var(--t-body); font-weight: 600;
 }
 button[data-check][aria-pressed="true"] { border-bottom-color: var(--accent) !important; }
 button[data-check][aria-pressed="false"] { color: var(--g400) !important; }
@@ -48,7 +51,7 @@ select:not([multiple]):hover { border-bottom-color: var(--g900) !important; }
 /* 고른 게 없으면 '전체'인 필터(상장 리스트·유사 딜): 빈 상자여도 글자는 흐리게 하지 않는다 */
 button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !important; }
 /* 고르기 상자 글자: 브라우저 기본(13.3px) 대신 본문 크기. :where라 페이지별 크기 지정이 이긴다 */
-:where(select:not([multiple])) { font: inherit; font-size: 15px; color: var(--g900); }
+:where(select:not([multiple])) { font: inherit; font-size: var(--t-body); color: var(--g900); }
 
 /* 인쇄: 메뉴·바닥글·필터·버튼 줄은 빼고, 옆으로 넘치던 표는 다 보이게 */
 @media print {
