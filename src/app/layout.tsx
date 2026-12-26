@@ -30,7 +30,7 @@ export const metadata = {
 /** Cloudflare 웹 애널리틱스 (관리자 페이지 방문자 통계). 빌드 때 토큰이 있을 때만 붙는다 */
 const BEACON = process.env.NEXT_PUBLIC_CF_BEACON;
 
-/** 홈 화면 추가 창은 화면이 준비되기 전에 올 수 있어 먼저 받아 둔다 (바닥글의 홈 화면에 추가하기 버튼이 쓴다) */
+/** 홈 화면 추가 창은 화면이 준비되기 전에 올 수 있어 먼저 받아 둔다 (바닥글의 휴대폰에 앱처럼 설치하기 버튼이 쓴다) */
 const INSTALL = "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__install=e})";
 
 export default function RootLayout({ children }: { children: ReactNode }) {

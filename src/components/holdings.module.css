@@ -61,3 +61,23 @@
   .table th:nth-child(4), .table td:nth-child(4) { width: 22%; }
   .table th:nth-child(8), .table td:nth-child(8) { width: 20%; }
 }
+
+/* 휴대폰: 줄을 누르면 표에서 뺀 칸이 아래로 펼쳐진다. PC는 모든 칸이 보여 쓰지 않는다 */
+.moreBtn, .moreRow { display: none; }
+@media (max-width: 960px) {
+  .table tbody tr:not(.moreRow) { cursor: pointer; }
+  .when span { display: inline-block; margin-top: 3px; }
+  .moreBtn { display: inline-block; width: 7px; height: 7px; vertical-align: middle; margin: -4px 0 0 7px; padding: 0; background: none; border: 0; border-right: 1.5px solid var(--g500); border-bottom: 1.5px solid var(--g500); transform: rotate(45deg); cursor: pointer; }
+  .moreBtn[aria-expanded="true"] { transform: translateY(4px) rotate(-135deg); }
+  .opened > td { border-bottom-color: transparent !important; }
+  .moreRow { display: table-row; }
+  .table .moreRow > td { padding: 0 0 12px; text-align: left; }
+  .moreRow dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 0; padding: 12px 14px; background: var(--g50); border-radius: 8px; }
+  .moreRow dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .moreRow dt { flex: none; color: var(--g500); }
+  .moreRow dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .moreRow dd small { display: block; font-size: 12px; font-weight: 400; color: var(--g500); }
+  .moreRow .moreMemo { grid-column: 1 / -1; }
+  .moreMemo dd { font-weight: 400; }
+  .moreMemo dd span { display: block; word-break: keep-all; }
+}

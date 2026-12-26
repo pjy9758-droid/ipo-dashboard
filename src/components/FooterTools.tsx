@@ -65,7 +65,7 @@ export function ReportButton() {
   );
 }
 
-/** 홈 화면에 추가하기: 브라우저가 추가 창을 띄워 주면 그 창을, 아니면 그 브라우저의 방법을 적는다. 창은 layout이 미리 받아 둔 것(__install)을 한 번 쓴다 */
+/** 휴대폰에 앱처럼 설치하기(홈 화면에 추가): 브라우저가 추가 창을 띄워 주면 그 창을, 아니면 그 브라우저의 방법을 적는다. 창은 layout이 미리 받아 둔 것(__install)을 한 번 쓴다 */
 export function InstallButton() {
   const [help, setHelp] = useState('');
   const click = async () => {
@@ -75,7 +75,7 @@ export function InstallButton() {
   };
   return (
     <div className={s.install}>
-      <button type="button" className={s.reportBtn} aria-expanded={!!help} onClick={click}>홈 화면에 추가하기</button>
+      <button type="button" className={s.reportBtn} aria-expanded={!!help} onClick={click}>휴대폰에 앱처럼 설치하기</button>
       {help && <p role="status" className={s.help} data-testid="install-help">{help}</p>}
     </div>
   );

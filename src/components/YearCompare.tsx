@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
 import { ALL_TYPES, yearAsOf, cumulativeListings, type YearStats } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct } from '@/lib/format';
+import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 
 type Kind = 'count' | 'money' | 'share' | 'ratio' | 'comp' | 'days';
@@ -74,6 +75,7 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
         <span className={s.seg} role="group" aria-label="비교 기간">
           <button type="button" aria-pressed={same} className={same ? s.on : ''} onClick={() => setSame(true)}>같은 시점 (1.1~{md})</button>
           <button type="button" aria-pressed={!same} className={!same ? s.on : ''} onClick={() => setSame(false)}>연간 전체</button>
+          <SlideLine pick />
         </span></div>
       <ul className={s.cards}>
         {METRICS.map(m => {

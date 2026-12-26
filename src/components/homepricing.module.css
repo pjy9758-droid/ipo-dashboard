@@ -19,24 +19,23 @@
 .ratios button { font: inherit; font-size: var(--t-label); padding: 0; text-align: right; color: var(--g700); background: none; border: 0; cursor: pointer; }
 .ratios button:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 961px) and (max-width: 1199px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; gap: 24px; } .row { grid-template-columns: 68px minmax(0, 1fr) 56px 48px; gap: 6px; } .cols, .ratios { grid-template-columns: 1fr 1fr 38px; gap: 6px; } .ratios b { font-size: 14px; } .pc section > p { gap: 4px 9px; letter-spacing: -.04em; } }
-.phone { display: none; }
+/* 경쟁률 줄의 분기 이름: PC는 왼쪽 묶음과 줄이 나란해 쓰지 않는다 */
+.ratios em { display: none; }
 @media (max-width: 960px) {
   .wrap { margin-top: 36px; }
-  .pc { display: none; }
-  .phone { display: table; table-layout: fixed; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .phone th, .phone td { padding: 0 10px 0 0; text-align: left; vertical-align: top; font-weight: 400; }
-  .phone [colspan] { padding-right: 0; }
-  .phone thead th { padding-top: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--g200); }
-  .phone thead b { display: block; font-size: 14px; font-weight: 700; color: var(--g700); white-space: nowrap; }
-  .phone thead b.nowQ { color: var(--accent); }
-  .phone button { font: inherit; display: block; width: 100%; padding: 0; text-align: left; background: none; border: 0; color: var(--g600); cursor: pointer; white-space: nowrap; }
-  .phone thead button { font-size: 12px; padding: 2px 0 4px; }
-  .phone .lab th { padding: 20px 0 2px; font-size: 13px; font-weight: 600; color: var(--g700); }
-  .phone .big b { display: block; font-size: 18px; font-weight: 700; letter-spacing: -.03em; color: var(--g900); }
-  .phone .big small { display: block; margin-bottom: 4px; font-size: 12px; }
-  .phone .leg { padding-top: 8px; }
-  .phone .leg p { gap: 4px 12px; font-size: 12px; }
-  .phone .ratio { font-size: 14px; font-weight: 700; color: var(--g900); white-space: nowrap; }
+  .pc { display: block; padding-top: 0; }
+  .pc section { padding-top: 22px; }
+  .pc section > p { gap: 4px 12px; font-size: 12px; }
+  .row { grid-template-columns: 68px minmax(0, 1fr) 52px 50px; gap: 8px; height: 38px; }
+  .row em, .ratios em { display: block; font-style: normal; font-size: 13px; color: var(--g700); white-space: nowrap; text-align: left; }
+  .row.now em, .ratios.now em { font-weight: 700; color: var(--accent); }
+  .row b { font-size: 18px; }
+  .row small { font-size: 12px; }
+  .ratios { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; height: 38px; }
+  .comp .cols { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; }
+  .cols span:first-child { grid-column: 2; }
+  .ratios b { font-size: 15px; }
+  .ratios button { height: 100%; font-size: 13px; }
 }
-@media (max-width: 380px) { .phone th, .phone td { padding-right: 6px; } .phone .ratio { font-size: 13px; letter-spacing: -.05em; } .phone thead b { font-size: 13px; letter-spacing: -.03em; } .phone .leg p { gap: 4px 8px; letter-spacing: -.03em; } }
-@media (max-width: 340px) { .phone .leg p { gap: 4px 6px; letter-spacing: -.05em; } .phone .leg i { margin-right: 3px; } }
+@media (max-width: 380px) { .pc section > p { gap: 4px 8px; letter-spacing: -.03em; } .row, .ratios, .comp .cols { gap: 6px; } .ratios b { font-size: 14px; } }
+@media (max-width: 340px) { .pc section > p { gap: 4px 6px; letter-spacing: -.05em; } .pc section > p i { margin-right: 3px; } .row { grid-template-columns: 62px minmax(0, 1fr) 50px 44px; } .row em, .ratios em { letter-spacing: -.05em; } }

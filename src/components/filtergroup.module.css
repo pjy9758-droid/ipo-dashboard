@@ -2,7 +2,7 @@
 .grp { display: flex; align-items: center; gap: 14px; min-width: 0; }
 /* 이 덩어리부터 새 줄 */
 .newLine { flex-basis: 100%; }
-.lab { flex: none; font-size: var(--t-label); font-weight: 600; color: var(--g500); }
+.lab { flex: none; white-space: nowrap; font-size: var(--t-label); font-weight: 600; color: var(--g500); }
 .opts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 4px; min-width: 0; font-size: var(--t-body); }
 @media (max-width: 640px) {
   .bar { flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0; }
@@ -19,3 +19,6 @@
   .moreBtn::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
   .moreBtn[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
 }
+/* 이름이 네 글자 이상인 화면(테마·업종, 상장 트랙)은 이름 칸을 넓혀 한 줄로, 입력칸은 그만큼 줄인다 */
+@media (max-width: 640px) { .bar.bar:has(.lab[data-long]) .grp { grid-template-columns: 72px minmax(0, 1fr); } }
+@media (max-width: 640px) { .opts > input { min-width: 0 !important; } }

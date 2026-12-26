@@ -31,6 +31,9 @@ button[aria-pressed]:not([data-check]) {
 }
 button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; }
 button[aria-pressed="true"]:not([data-check]) { color: var(--g900) !important; border-bottom-color: var(--accent) !important; font-weight: 700; }
+/* 고른 것이 바뀌면 빨간 줄이 미끄러져 간다: 스크립트가 돌면 단추의 밑줄 대신 SlideLine pick이 맡는다 */
+[data-slid]:has(> [data-slide="pick"]) { position: relative; }
+[data-slid]:has(> [data-slide="pick"]) button[aria-pressed="true"]:not([data-check]) { border-bottom-color: transparent !important; }
 /* 여러 개 고르는 버튼(시장·유형): 글자 + 밑줄. 고른 것은 진한 글자에 빨간 밑줄, 안 고른 것은 회색 (굵기는 같게 두어 눌러도 폭이 그대로) */
 button[data-check] {
   background: none !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; box-shadow: none !important;

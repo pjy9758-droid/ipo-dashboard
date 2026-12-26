@@ -110,9 +110,9 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
               const me = { year: x.year, used: x.used, est: x.est, act: x.act as Figures | null, revRate: x.revRate, netRate: x.netRate };
               const seq = open.has(x.id) ? [me, ...x.others].sort((p, q) => p.year.localeCompare(q.year)) : [me];
               const cells = (y: typeof me, first: boolean) => <>
-                <td className={s.r} data-testid={first ? 'est-rev' : undefined} title={y.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{eok(y.est.rev)}<small className={s.yr}>{y.year}년 추정{y.used ? '' : ' (참고)'}</small></td>
+                <td className={s.r} data-testid={first ? 'est-rev' : undefined} title={y.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{eok(y.est.rev)}<small className={s.yr}><i className={k.cent}>{y.year.slice(0, 2)}</i>{y.year.slice(2)}년 추정</small></td>
                 {y.act ? <>
-                  <td className={s.r} data-testid={first ? 'act-rev' : undefined}>{eok(y.act.rev)}<small className={s.yr}>{y.year}년 실적</small></td><td className={`${s.r} ${tone(y.revRate)}`}>{pct(y.revRate)}</td>
+                  <td className={s.r} data-testid={first ? 'act-rev' : undefined}>{eok(y.act.rev)}<small className={s.yr}><i className={k.cent}>{y.year.slice(0, 2)}</i>{y.year.slice(2)}년 실적</small></td><td className={`${s.r} ${tone(y.revRate)}`}>{pct(y.revRate)}</td>
                   <td className={s.r}>{eok(y.est.net)}</td><td className={s.r}>{eok(y.act.net)}</td><td className={`${s.r} ${tone(y.netRate)}`}>{pct(y.netRate)}</td>
                 </> : <>
                   <td colSpan={2} className={k.wait}>{waitText(y.year, asOf)}</td>

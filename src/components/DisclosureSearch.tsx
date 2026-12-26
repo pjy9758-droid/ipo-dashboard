@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { DISCLOSURE_KINDS, classifyDisclosure, decodeHistory, searchDisclosures, type DisclosureKind, type DisclosureRow, type HistoryFile } from '@/lib/disclosures';
 import { useUrlState } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './disclosures.module.css';
 import { FitLine } from './FitLine';
 
@@ -68,6 +69,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
           <button type="button" className={s.back} onClick={() => { setPicked(null); setLimit(100); }}>최근 공시로</button>
           <div className={s.years}>
             {['전체', ...years].map(y => <button key={y} type="button" className={`${s.yearBtn} ${year === y ? s.yearOn : ''}`} aria-pressed={year === y} onClick={() => { setYear(y); setLimit(100); }}>{y}</button>)}
+            <SlideLine pick />
           </div>
         </div>
       ) : null}

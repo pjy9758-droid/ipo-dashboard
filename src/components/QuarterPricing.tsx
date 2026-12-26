@@ -7,6 +7,7 @@ import { pricingGroups } from '@/lib/pricing';
 import { leadBrokers } from '@/lib/brokers';
 import { DASH, MARKET_LABEL, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, bandPosition, returnOf } from '@/lib/format';
 import { StackBar, StackLegend } from './StackBar';
+import { SlideLine } from './SlideLine';
 import s from './dashboard.module.css';
 import { MarketTag } from './MarketTag';
 
@@ -29,6 +30,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
         {UNITS.map(([u, label]) => (
           <button key={u} type="button" aria-pressed={unit === u} className={unit === u ? s.on : ''} onClick={() => { setUnit(u); setOpen(null); }}>{label}</button>
         ))}
+        <SlideLine pick />
         {unit !== 'year' && (
           <select aria-label="연도" value={year} onChange={e => { setYear(Number(e.target.value)); setOpen(null); }}>
             {years.map(y => <option key={y} value={y}>{y}년</option>)}

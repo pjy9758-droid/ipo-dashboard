@@ -14,10 +14,10 @@ const UA = {
   ipad: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
 };
 describe('홈 화면에 추가하기', () => {
-  const btn = () => screen.getByRole('button', { name: '홈 화면에 추가하기' });
+  const btn = () => screen.getByRole('button', { name: '휴대폰에 앱처럼 설치하기' });
   it('sits next to the report button', () => {
     render(<SiteFooter />); const all = screen.getAllByRole('button').map(b => b.textContent);
-    expect(all.indexOf('홈 화면에 추가하기')).toBe(all.indexOf('오류 제보·건의사항') + 1);
+    expect(all.indexOf('휴대폰에 앱처럼 설치하기')).toBe(all.indexOf('오류 제보·건의사항') + 1);
   });
   it('opens the browser’s own window when the browser offers one, and only once per offer', async () => {
     const prompt = vi.fn(async () => {}); (window as { __install?: unknown }).__install = { prompt, userChoice: Promise.resolve({ outcome: 'dismissed' }) };

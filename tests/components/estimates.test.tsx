@@ -180,3 +180,12 @@ describe('휴대폰에서 달성률이 바로 보인다', () => {
     expect(first()).toBe('es-a'); fireEvent.click(b); expect(first()).toBe('es-b');
   });
 });
+
+describe('추정 실적 표는 한 줄로 읽힌다', () => {
+  it('no (참고) under the forecast, numbers share a baseline, the corner header stays above the names', () => {
+    expect(readFileSync('src/components/EstimatesBoard.tsx', 'utf8')).not.toContain('(참고)');
+    const css = readFileSync('src/components/risks.module.css', 'utf8');
+    expect(css).toMatch(/\.est tbody td \{ vertical-align: baseline; \}/); expect(css).toMatch(/\.est thead tr > :first-child \{ z-index: 3; \}/);
+    expect(readFileSync('src/components/brokers.module.css', 'utf8')).toMatch(/\.arrow \{ position: absolute; right: 100%;/);
+  });
+});

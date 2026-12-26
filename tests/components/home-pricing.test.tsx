@@ -34,19 +34,10 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     fireEvent.click(pc.getAllByTestId('hp-first')[3]); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]);
     fireEvent.click(pc.getAllByTestId('hp-listed')[3]); expect(pick.mock.calls[2][1]).toHaveLength(4);
   });
-  it('on phones, one table with the quarters side by side: each name once, every number still opens its companies', () => {
-    const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
-    const t = within(screen.getByTestId('hp-phone'));
-    expect(t.getAllByTestId('hpp-q').map(x => x.textContent)).toEqual(['25.4분기상장 1곳', '26.1분기상장 1곳', '26.3분기상장 1곳', '26.4분기상장 4곳']);
-    for (const name of ['희망가 상단 이상 확정', '첫날 공모가 위 마감', '기관경쟁률 중간값', '일반경쟁률 중간값']) expect(t.getAllByText(name)).toHaveLength(1);
-    expect(t.getAllByTestId('hpp-band')[3].textContent).toBe('75%3/4곳'); expect(t.getAllByTestId('hpp-first')[3].textContent).toBe('67%2/3곳');
-    expect(t.getAllByTestId('hpp-inst')).toHaveLength(4); expect(t.getAllByTestId('hpp-retail')).toHaveLength(4);
-    for (const l of ['상단 초과', '하단 미만', '100% 이상', '공모가 하회']) expect(t.getByText(l)).toBeTruthy();
-    fireEvent.click(t.getAllByTestId('hpp-band')[3]); fireEvent.click(t.getAllByTestId('hpp-first')[3]); fireEvent.click(within(t.getAllByTestId('hpp-q')[3]).getByRole('button'));
-    expect(pick.mock.calls[0]).toEqual(['26년 4분기 상단 이상 확정', ['today', 'b', 'a']]); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]); expect(pick.mock.calls[2][1]).toHaveLength(4);
-  });
-  it('the PC groups and the phone table never show together', () => {
-    const css = readFileSync('src/components/homepricing.module.css', 'utf-8');
-    expect(css).toMatch(/^\.phone \{ display: none; \}/m); expect(css).toMatch(/@media \(max-width: 960px\) \{[\s\S]*\.pc \{ display: none; \}[\s\S]*\.phone \{ display: table;/);
+  it('phones use the same three groups: every quarter is a row with its bar, share and count', () => {
+    render(<HomePricing rows={rs} today="2026-12-22" onPick={() => {}} />); expect(screen.queryByTestId('hp-phone')).toBeNull();
+    const n = screen.getAllByTestId('hp-band').length; expect(screen.getAllByTestId('hp-quarter')).toHaveLength(n);
+    expect(screen.getAllByTestId('hp-quarter').map(x => x.textContent)).toEqual(screen.getAllByTestId('hp-band').map(x => x.querySelector('em')!.textContent));
+    const css = readFileSync('src/components/homepricing.module.css', 'utf8'); expect(css).toMatch(/@media \(max-width: 960px\) \{[^@]*\.pc \{ display: block;/); expect(css).not.toContain('.phone');
   });
 });

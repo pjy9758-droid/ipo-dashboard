@@ -12,6 +12,7 @@ import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, fmtWon, fmtYMD } from '@/lib/format';
 import { BandGauge } from './BandGauge';
 import { useUrlState, sortParam } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './listings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -74,6 +75,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
       <div className={s.views} role="group" aria-label="보기">
         <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>
         <button type="button" aria-pressed={view === 'review'} className={view === 'review' ? s.viewOn : ''} onClick={() => setView('review')}>미승인·철회</button>
+        <SlideLine pick />
       </div>
 
       <FilterBar>

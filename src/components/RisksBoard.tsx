@@ -8,6 +8,7 @@ import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/
 import { THEME_GROUPS } from '@/lib/themes';
 import { FitLine } from './FitLine';
 import { FilterBar, FilterGroup } from './FilterGroup';
+import { SlideLine } from './SlideLine';
 import s from './listings.module.css';
 import k from './risks.module.css';
 
@@ -82,7 +83,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </FilterGroup>
       </FilterBar>
       {anchor && anchorTerms.length > 0 && (
-        <p className={k.terms}>{anchor.name}의 테마·업종으로 비교: {anchorTerms.map(t => <button key={t} type="button" aria-pressed={t === useTheme} onClick={() => { setQ(t); setShown(10); }}>{t}</button>)}</p>
+        <p className={k.terms}>{anchor.name}의 테마·업종으로 비교: {anchorTerms.map(t => <button key={t} type="button" aria-pressed={t === useTheme} onClick={() => { setQ(t); setShown(10); }}>{t}</button>)}<SlideLine pick /></p>
       )}
       {mismatch && <p className={k.warn} data-testid="risk-mismatch">{josa(anchor!.name, '은/는')} {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
       {!started && (
@@ -202,15 +203,14 @@ function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
   const count = h.b.length + h.c.length + h.e.length;
   return (
     <article className={k.card} data-testid="risk-card">
-      <header>
-        <Link href={`/company/${r.id}/`}><b>{r.name}</b></Link>
+      <div className={k.cardHead}><header>
+        <Link href={`/company/${r.id}/`} title={r.name}><b>{r.name}</b></Link>
         <span>{r.dates.listing ? `${fmtYMD(r.dates.listing)} 상장` : '상장 전'}</span>
         <MarketTag market={r.market} />
         {trackLabel(r) && <span>{trackLabel(r)}</span>}
-        {r.financials?.industry && <span>{r.financials.industry}</span>}
-        <button type="button" className={k.fold} aria-expanded={open} onClick={() => setOpen(!open)}>위험 {count}개</button>
+        <button type="button" className={k.fold} aria-expanded={open} onClick={() => setOpen(!open)}>위험 {count}개</button></header>
         {open && hasSum && <button type="button" className={k.openAll} onClick={() => setAll(!all)}>{all ? '요약 모두 접기' : '요약 모두 펼치기'}</button>}
-      </header>
+      </div>
       {open && detail === null && <p className={k.noSum}>요약 없음: 신고서에서 제목 아래 요약 글을 찾지 못해 제목만 보입니다.</p>}
       {open && groups.map(g => (
         <div key={g.label} className={k.grp}>

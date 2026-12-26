@@ -11,6 +11,7 @@ import { TYPE_LABEL, fmtYMD } from '@/lib/format';
 import { leagueTable, type LeagueKey } from '@/lib/league';
 import { StackBar, StackLegend } from './StackBar';
 import { useUrlState } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './league.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
@@ -71,6 +72,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         {KEYS.map(k => (
           <button key={k.key} type="button" className={`${s.chip} ${key === k.key ? s.on : ''}`} aria-pressed={key === k.key} onClick={() => setKey(k.key)}>{k.label}</button>
         ))}
+        <SlideLine pick />
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
           <span className={s.types} data-testid="types-pick">{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}

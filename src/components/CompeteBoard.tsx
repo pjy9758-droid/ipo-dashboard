@@ -6,6 +6,7 @@ import { approvalRates, durations, sectorExpertise, sizeShare, themeMatrix, type
 import { MarketTag } from './MarketTag';
 import { DASH, fmtYMD } from '@/lib/format';
 import { useUrlState } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 import { HScroll } from './HScroll';
 import { FilterBar, FilterGroup } from './FilterGroup';
@@ -53,6 +54,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       <FilterBar>
       <FilterGroup label="보기" aria="경쟁력 보기" testId="compete-tabs">
         {VIEWS.map(v => <button key={v.key} type="button" className={`${s.chip} ${v.key === view ? s.on : ''}`} aria-pressed={v.key === view} onClick={() => setView(v.key)}>{v.label}</button>)}
+        <SlideLine pick />
       </FilterGroup>
       <FilterGroup label="기간" aria="기간 고르기">
         <select aria-label="시작 연도" className={s.perfSel} value={from} onChange={e => setFrom(Math.min(Number(e.target.value), to))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
@@ -62,6 +64,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       {view === 'sector' && (
         <FilterGroup label="분류" aria="업종 분류" newLine>
           {(['theme', 'sector'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => setBy(k)}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
+          <SlideLine pick />
         </FilterGroup>
       )}
       </FilterBar>
@@ -122,6 +125,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         <div data-testid="sizes">
           <div className={s.subBar}>
             {(['n', 'amount'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${sizeBy === k ? s.on : ''}`} aria-pressed={sizeBy === k} onClick={() => setSizeBy(k)}>{k === 'n' ? '딜 건수' : '공모금액'}</button>)}
+            <SlideLine pick />
           </div>
           <p className={s.panelCap}>{sizeBy === 'n' ? '딜 건수 기준 상위 10곳, 공동주관은 각자 1건' : '공모금액 기준 상위 10곳, 공동주관은 금액을 똑같이 나눔'}</p>
         <div className={s.sizeGrid}>

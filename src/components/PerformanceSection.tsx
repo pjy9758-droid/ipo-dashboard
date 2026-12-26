@@ -4,6 +4,7 @@ import type { IpoRecord } from '@/lib/types';
 import { FACTORS, METRICS, performanceBy, type Factor } from '@/lib/performance';
 import type { LongPrices } from '@/lib/yearly';
 import { DASH } from '@/lib/format';
+import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 
 const FIRST = 2016;
@@ -23,9 +24,11 @@ export function PerformanceSection({ records, today, long }: { records: IpoRecor
     <section className={s.sec} data-testid="performance">
       <h2>딜 성과 분석 <small>{f.question}, 확정공모가 대비, 일반 상장</small></h2>
       <div className={s.perfBar}>
-        {FACTORS.map(x => <button key={x.key} type="button" className={`${s.chip} ${x.key === factor ? s.on : ''}`} aria-pressed={x.key === factor} onClick={() => setFactor(x.key)}>{x.label}</button>)}
+        {FACTORS.map(x => <button key={x.key} type="button" className={`${s.chip} ${x.key === factor ? s.on : ''}`} data-set="factor" aria-pressed={x.key === factor} onClick={() => setFactor(x.key)}>{x.label}</button>)}
+        <SlideLine pick on='[data-set="factor"][aria-pressed="true"]' />
         <span className={s.perfSep} />
-        {(['avg', 'median'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${k === stat ? s.on : ''}`} aria-pressed={k === stat} onClick={() => setStat(k)}>{k === 'avg' ? '평균' : '중간값'}</button>)}
+        {(['avg', 'median'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${k === stat ? s.on : ''}`} data-set="stat" aria-pressed={k === stat} onClick={() => setStat(k)}>{k === 'avg' ? '평균' : '중간값'}</button>)}
+        <SlideLine pick on='[data-set="stat"][aria-pressed="true"]' />
         <span className={s.perfSep} />
         <select aria-label="시작 연도" className={s.perfSel} value={from} onChange={e => setFrom(Math.min(Number(e.target.value), to))}>{years.map(y => <option key={y} value={y}>{y}</option>)}</select>
         <span className={s.perfTo}>~</span>

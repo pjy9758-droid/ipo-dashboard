@@ -8,6 +8,7 @@ import { overhangRows } from '@/lib/overhang';
 import { DASH, MARKET_LABEL, fmtSignedPct, fmtYMD } from '@/lib/format';
 import { leadBrokers } from '@/lib/brokers';
 import { useUrlState } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './overhang.module.css';
 import { FitLine } from './FitLine';
 
@@ -40,6 +41,7 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
         <input type="search" aria-label="기업명 검색" className={s.search} placeholder="기업명 검색" value={q} onChange={e => search(e.target.value)} />
         <div className={s.seg} role="group" aria-label="기간">
           {WINDOWS.map(d => <button key={d} type="button" className={days === d ? s.on : ''} aria-pressed={days === d} onClick={() => setDays(d)}>{d}일</button>)}
+          <SlideLine pick />
         </div>
         <label className={s.check}><input type="checkbox" checked={above} onChange={e => setAbove(e.target.checked)} />공모가보다 높은 종목만</label>
       </div>

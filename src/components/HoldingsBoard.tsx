@@ -1,6 +1,6 @@
 'use client';
 import { fmtYMD, shortDates } from '@/lib/format';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { HOLDING_LABEL, visibleHoldings, valueHolding, type Holding } from '@/lib/holdings';
 import { daysBetween } from '@/lib/dates';
@@ -36,6 +36,24 @@ function memoLines(h: { until?: string; note?: string }): string[] {
   return parts.map(shortDates).flatMap(p => p.split(/\s(?=\([^)]{7,}\))/));   // (추정)처럼 짧은 괄호는 같은 줄에
 }
 
+/** 휴대폰에서 줄을 누르면 펼쳐지는 세부 정보: 표에서 뺀 칸을 모두 보여 준다 */
+function More({ h, v }: { h: Holding; v: ReturnType<typeof valueHolding> }) {
+  const none = h.listing ? '미확인' : '상장 전', memo = memoLines(h), amount = h.amountKrw ?? (v.cost && h.shares !== undefined ? v.cost * h.shares : undefined);
+  const rows: [string, React.ReactNode, string?][] = [
+    ['주관사', h.broker], ['수량', h.shares === undefined ? '미확인' : `${num(h.shares)}주`],
+    [h.kind === 'warrant' ? '행사가' : '취득가', v.cost ? `${num(v.cost)}원` : '미확인'], [h.kind === 'warrant' ? '행사금액' : '취득금액', amount ? won(amount) : '미확인'],
+    ['현재가', v.price ? <>{num(v.price)}원{v.priceDate && <small>{fmtYMD(v.priceDate)}</small>}</> : none],
+    ['평가손익', v.belowStrike ? '행사가 미달' : v.gain == null ? none : krwShort(v.gain), v.gain == null || v.belowStrike ? undefined : v.gain >= 0 ? s.up : s.down],
+    ['상장일', h.listing ? fmtYMD(h.listing) : '상장 전'], ['공시', h.source ? <a href={h.source} target="_blank" rel="noreferrer">공시 보기</a> : '미확인'],
+  ];
+  return (
+    <tr className={s.moreRow} data-testid="holding-more"><td colSpan={4}>
+      <dl>{rows.map(([k, x, c]) => <div key={k}><dt>{k}</dt><dd className={c}>{x}</dd></div>)}
+        {memo.length > 0 && <div className={s.moreMemo}><dt>비고</dt><dd>{memo.map((l, i) => <span key={i}>{l}</span>)}</dd></div>}</dl>
+    </td></tr>
+  );
+}
+
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
   // 처음엔 전체 (DEFAULT_FOCUS 가 비어 있음)
   const [broker, setBroker] = useUrlState('broker', visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : '');
@@ -45,6 +63,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   const byBroker = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
   const unconfirmed = byBroker.filter(h => h.unconfirmed).length;
   const rows = showUnconfirmed ? byBroker : byBroker.filter(h => !h.unconfirmed);
+  const [open, setOpen] = useState<string[]>([]);   // 휴대폰에서 펼친 줄
   const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
     <main className={s.wrap}>
@@ -53,7 +72,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
         <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${fmtYMD(asOf)} 기준`}</FitLine>
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
       </header>
-      <PcNote>휴대폰에서는 매도 가능일·회사·구분·수익률만 보여 줍니다. 수량·취득가·평가손익은 PC 화면에서 볼 수 있습니다.</PcNote>
+      <PcNote>기업을 누르면 수량·취득가·평가손익 같은 세부 정보가 보입니다.</PcNote>
       <FilterBar>
       <FilterGroup label="주관사" aria="주관사 고르기">
         <select aria-label="주관사" value={broker} onChange={e => setBroker(e.target.value)}>
@@ -70,10 +89,11 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
           <table className={s.table}>
             <thead><tr><th data-align="left">매도 가능일</th><th data-align="left">회사</th><th>주관사</th><th>구분</th><th data-align="right">수량(주)</th><th data-align="right">취득가</th><th data-align="right">현재가</th><th data-align="right">수익률</th><th data-align="right">취득금액</th><th data-align="right">평가손익</th><th>상장일</th><th data-align="left">비고</th><th>공시</th></tr></thead>
             <tbody>
-              {rows.map((h, i) => { const v = valueHolding(h, prices[h.recordId]); return (
-                <tr key={`${h.recordId}-${h.kind}-${i}`} data-testid="holding">
+              {rows.map((h, i) => { const v = valueHolding(h, prices[h.recordId]), id = [h.recordId, h.kind, h.broker, h.shares, h.sellableFrom].join('|'), on = open.includes(id); return (
+                <Fragment key={`${id}-${i}`}>
+                <tr data-testid="holding" className={on ? s.opened : undefined} onClick={() => setOpen(o => (o.includes(id) ? o.filter(x => x !== id) : [...o, id]))}>
                   <When h={h} today={today} />
-                  <td data-testid="company" className={s.company}>{h.company}</td>
+                  <td data-testid="company" className={s.company}>{h.company}<button type="button" className={s.moreBtn} aria-expanded={on} aria-label={`${h.company} ${HOLDING_LABEL[h.kind]} 세부 정보`} /></td>
                   <td data-testid="broker">{h.broker}</td>
                   <td><span className={`${s.kind} ${s[h.kind]}`}>{HOLDING_LABEL[h.kind]}</span></td>
                   <td className={s.num}>{num(h.shares)}</td>
@@ -86,6 +106,8 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
                   <td className={s.memo} data-testid="memo">{memoLines(h).length ? memoLines(h).map((l, i) => <span key={i}>{l}</span>) : '–'}</td>
                   <td>{h.source ? <a href={h.source} target="_blank" rel="noreferrer">보기</a> : '–'}</td>
                 </tr>
+                {on && <More h={h} v={v} />}
+                </Fragment>
               ); })}
             </tbody>
           </table>

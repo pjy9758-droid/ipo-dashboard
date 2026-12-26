@@ -128,3 +128,16 @@ describe('머리글 정렬은 그 칸 내용과 같게', () => {
     expect(['수량(주)', '취득가', '현재가', '수익률', '취득금액', '평가손익'].map(th)).toEqual(Array(6).fill('right'));
   });
 });
+
+describe('휴대폰: 기업을 누르면 보유분 세부 정보', () => {
+  it('tapping a row opens the figures the phone table leaves out, and closes again', () => {
+    render(<HoldingsBoard holdings={[h({ shares: 1000, pricePerShare: 10_000, sellableFrom: '2027-01-01' }), h({ recordId: 'n', company: '상장전', listing: undefined })]} today="2026-12-15" asOf="2026-12-15" prices={{ r: { latest: 15_000, latestDate: '2026-12-12' } }} />);
+    expect(screen.queryByTestId('holding-more')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '유캐스트 의무인수분 세부 정보' }));
+    const t = screen.getByTestId('holding-more').textContent!;
+    for (const x of ['주관사유진', '수량1,000주', '취득가10,000원', '취득금액0.1억', '현재가15,000원', '26.12.12', '상장일26.11.30']) expect(t).toContain(x);
+    expect(within(screen.getByTestId('holding-more')).getByRole('link', { name: /공시/ }).getAttribute('href')).toBe('https://dart/x');
+    fireEvent.click(screen.getAllByTestId('company')[0]); expect(screen.queryByTestId('holding-more')).toBeNull();
+    fireEvent.click(screen.getAllByTestId('company')[1]); expect(screen.getByTestId('holding-more').textContent).toContain('현재가상장 전');
+  });
+});

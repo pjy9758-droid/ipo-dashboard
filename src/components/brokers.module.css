@@ -112,9 +112,9 @@ tr.home .rate.now b { color: var(--accent); }
 }
 
 .pickWord { font-size: var(--t-body); color: var(--g600); margin: 0 6px; }
-/* 정렬 화살표가 자리를 차지하면 머리 글자가 숫자보다 왼쪽으로 밀린다: 화살표는 글자 밖 오른쪽에 띄운다 */
+/* 정렬 화살표가 자리를 차지하면 머리 글자가 숫자보다 왼쪽으로 밀린다: 화살표는 글자 밖 왼쪽에 띄운다 (오른쪽은 옆 연도 칸으로 넘어간다) */
 .sortBtn { position: relative; }
-.arrow { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 2px; min-width: 0; }
+.arrow { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 3px; min-width: 0; }
 /* 두 연도 묶음 사이 빈 칸: 앞 연도 승인율과 뒤 연도 청구가 붙어 읽히지 않게 */
 .table .gap { width: 28px; min-width: 28px; padding: 0 !important; border: 0 !important; background: #fff !important; }
 .table tr:hover .gap, .home .gap { background: #fff !important; }
@@ -124,3 +124,5 @@ tr.home .rate.now b { color: var(--accent); }
 .yearPart { display: inline-block; white-space: pre; }
 /* 폰 표에는 막대가 없으니 색깔 설명도 뺀다 */
 @media (max-width: 640px) { .legendRow { display: none; } }
+/* 휴대폰은 칸이 좁아 화살표를 옆에 두면 옆 칸 이름에 닿는다: 이름 위에 띄운다 */
+@media (max-width: 960px) { .arrow { right: auto; left: 50%; top: auto; bottom: 100%; transform: translateX(-50%); margin: 0; line-height: 1; } .cols th { padding-top: 16px; } }

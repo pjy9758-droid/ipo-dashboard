@@ -15,6 +15,7 @@ import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
 import { PerformanceSection } from './PerformanceSection';
 import { useUrlState } from '@/lib/url-state';
+import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
@@ -89,6 +90,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
           {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
             <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>
           ))}
+          <SlideLine pick />
           {unit !== 'year' && (
             <select className={s.sel} aria-label="연도" value={pYear} onChange={e => setPYear(Number(e.target.value))}>
               {years.map(y => <option key={y.year} value={y.year}>{y.year}년</option>)}
@@ -207,6 +209,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
       <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마, 회사마다 대표 테마 하나'}, 줄을 누르면 회사 목록</small></h2>
       <div className={s.subBar}>
         {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => { setBy(k); setOpen(null); }}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}
+        <SlideLine pick />
       </div>
       <div className={s.pickRow}>
         <select aria-label="섹터 통계 연도" className={s.sel} value={year ?? 'all'} onChange={e => { setYear(e.target.value === 'all' ? null : Number(e.target.value)); setOpen(null); }}>
@@ -217,6 +220,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
       {by === 'theme' && (
         <div className={s.groupBar}>
           {['전체', ...THEME_GROUPS.map(g => g.group)].map(g => <button key={g} type="button" className={`${s.chip} ${s.small} ${group === g ? s.on : ''}`} aria-pressed={group === g} onClick={() => { setGroup(g); setOpen(null); }}>{g}</button>)}
+          <SlideLine pick />
         </div>
       )}
       {by === 'theme' && !theme.covered ? <p className={s.secNote}>테마 수집 중입니다. 수집이 끝나면 테마별 상장이 채워집니다.</p> : (

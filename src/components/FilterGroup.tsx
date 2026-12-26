@@ -18,7 +18,7 @@ export function FilterBar({ children, more }: { children: ReactNode; more?: stri
 export function FilterGroup({ label, children, aria, testId, newLine, more }: { label: string; children: ReactNode; aria?: string; testId?: string; newLine?: boolean; more?: boolean }) {
   return (
     <div className={newLine ? `${s.grp} ${s.newLine}` : s.grp} role="group" aria-label={aria ?? label} data-testid={testId} data-more={more ? '' : undefined}>
-      <span className={s.lab}>{label}</span>
+      <span className={s.lab} data-long={label.length > 3 ? '' : undefined}>{label}</span>
       <div className={s.opts}>{children}</div>
     </div>
   );

@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { FilterBar, FilterGroup } from '@/components/FilterGroup';
+import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
 import { RisksBoard } from '@/components/RisksBoard';
@@ -207,5 +209,18 @@ describe('테마·업종으로 찾아 회사별 위험 요약 보기', () => {
     fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '의약품' } });
     const cards = within(screen.getByTestId('risk-companies')).getAllByTestId('risk-card');
     expect(cards.map(c => within(c).getByRole('link').textContent)).toEqual(['다바이오']);
+  });
+});
+
+describe('회사 줄은 한 줄, 필터 이름도 한 줄', () => {
+  it('the company row leaves the industry out, and the name gives way with an ellipsis', () => {
+    const src = readFileSync('src/components/RisksBoard.tsx', 'utf8'), css = readFileSync('src/components/risks.module.css', 'utf8');
+    expect(src).not.toMatch(/<span>\{r\.financials\.industry\}<\/span>/); expect(src).toMatch(/title=\{r\.name\}/);
+    expect(css).toMatch(/\.card header \{ display: flex; flex-wrap: nowrap;/); expect(css).toMatch(/\.card header a \{[^}]*text-overflow: ellipsis;[^}]*white-space: nowrap;/);
+  });
+  it('names of four letters or more get a wider column on phones', () => {
+    render(<FilterBar><FilterGroup label="테마·업종">x</FilterGroup><FilterGroup label="시장">y</FilterGroup></FilterBar>);
+    expect(screen.getByText('테마·업종').hasAttribute('data-long')).toBe(true); expect(screen.getByText('시장').hasAttribute('data-long')).toBe(false);
+    const css = readFileSync('src/components/filtergroup.module.css', 'utf8'); expect(css).toMatch(/\.lab \{[^}]*white-space: nowrap;/); expect(css).toMatch(/\.bar\.bar:has\(\.lab\[data-long\]\) \.grp \{ grid-template-columns: 72px/);
   });
 });
