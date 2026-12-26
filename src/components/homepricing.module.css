@@ -1,5 +1,5 @@
 .wrap { margin-top: 48px; }
-.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-top: 14px; border-top: 2px solid var(--g900); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .head :is(h2, h3) { margin: 0; font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; }
 .head small { font-size: var(--t-help); color: var(--g500); }
 .head a { margin-left: auto; font-size: var(--t-label); font-weight: 600; color: var(--g600); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--g300); }
