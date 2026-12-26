@@ -165,7 +165,9 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         <div className={s.grid} data-testid="facts">
           <section>
             <h2>상장 후 성과 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
-            <dl className={s.dl}>
+            {soon('list') && Object.values(r.prices).every(x => x == null)
+              ? <dl className={s.dl}><dt>공모가 대비 주가</dt><dd>{wait('list')}</dd></dl>
+              : <dl className={s.dl}>
               {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
               <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
               {LATER.map(([k, label]) => (
@@ -179,7 +181,7 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
               <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} none={wait('list')} />
               {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
                 <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
-            </dl>
+            </dl>}
           </section>
           <section>
             <h2>회사 정보</h2>

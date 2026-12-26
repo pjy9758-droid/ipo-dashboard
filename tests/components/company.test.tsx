@@ -349,3 +349,15 @@ describe('기업 상세 순서', () => {
     expect(heads(rec({ ...base, dates: { listing: '2026-12-22' } })).slice(0, 5)).toEqual(['상장 후 성과', '회사 정보', '재무 요약', '상장 과정의 이슈와 조치', '공모가 산정']);
   });
 });
+
+describe('상장 전에는 상장 후 성과가 한 줄', () => {
+  const perf = () => screen.getByText('상장 후 성과', { exact: false, selector: 'h2' }).closest('section')!;
+  it('one row that says when it comes, instead of the same words on every row', () => {
+    render(<CompanyDetail record={rec({ listingType: 'general', dates: { registrationFiled: '2026-12-01', listing: '2027-01-22' } })} today="2026-12-26" />);
+    expect(within(perf()).getAllByRole('term').map(x => x.textContent)).toEqual(['공모가 대비 주가']); expect(within(perf()).getByRole('definition').textContent).toBe('상장 후 공개 (27.1.22)');
+  });
+  it('all rows once listed, and as before for companies that stopped', () => {
+    render(<CompanyDetail record={rec({ listingType: 'general', dates: { listing: '2026-12-22' } })} today="2026-12-26" />); expect(within(perf()).getAllByRole('term').length).toBeGreaterThan(4); cleanup();
+    render(<CompanyDetail record={rec({ listingType: 'general', dates: {}, reviewOutcome: 'withdrawn' })} today="2026-12-26" />); expect(within(perf()).getAllByRole('term').length).toBeGreaterThan(4);
+  });
+});
