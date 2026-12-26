@@ -107,3 +107,15 @@ describe('봇 확인은 필요할 때만 보인다', () => {
     expect((render1.mock.calls[0] as unknown as [HTMLElement, Record<string, unknown>])[1]).toMatchObject({ sitekey: 'site-key-1', appearance: 'interaction-only' });
   });
 });
+
+describe('답을 기다리는 동안', () => {
+  it('a spinner turns from pressing 묻기 until the answer (or an error) comes', async () => {
+    let done: (v: unknown) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn((u: string) => String(u).endsWith('chat-endpoint.json') ? Promise.resolve({ ok: true, json: async () => ({ url: 'https://w.example/' }) }) : new Promise(r => { done = r; })));
+    render(<AskBoard filings={1} />); expect(screen.queryByTestId('ask-spinner')).toBeNull();
+    fireEvent.change(screen.getByLabelText('질문'), { target: { value: '로봇 테마 알려 줘' } }); fireEvent.click(screen.getByRole('button', { name: '묻기' }));
+    expect(screen.getByTestId('ask-spinner')).toBeTruthy(); expect(screen.getByRole('status').textContent).toContain('자료를 찾고 있습니다');
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2)); expect(screen.getByTestId('ask-spinner')).toBeTruthy();
+    done({ json: async () => ({ answer: '답' }) }); await screen.findByTestId('ask-answer'); expect(screen.queryByTestId('ask-spinner')).toBeNull();
+  });
+});

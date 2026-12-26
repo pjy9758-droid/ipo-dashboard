@@ -1,0 +1,4 @@
+.line { position: absolute; height: 2px; background: var(--g900); pointer-events: none; }
+.line[hidden] { display: none; }
+@media print { .line { display: none; } }
+.press { position: fixed; z-index: 30; background: rgba(78, 89, 104, .16); opacity: 0; pointer-events: none; }

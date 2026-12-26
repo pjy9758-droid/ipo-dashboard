@@ -20,3 +20,7 @@
 .left { margin-top: 6px; font-size: 13px; color: var(--g500); }
 @media (max-width: 600px) { .form { flex-direction: column; } .go { padding: 12px; } .exLabel { width: 100%; } }
 .bot { display: flex; justify-content: flex-end; }   /* 확인이 필요할 때만 상자가 나타난다 */
+.waiting { display: flex; align-items: center; gap: 10px; }
+.spin { flex: none; width: 20px; height: 20px; border: 2.5px solid var(--g200); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }

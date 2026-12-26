@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import type { FloatEntry } from '@/lib/float';
@@ -11,6 +11,7 @@ import s from './overhang.module.css';
 import { FitLine } from './FitLine';
 
 const WINDOWS = [30, 60, 90];
+const key = (x: string) => x.replace(/\s/g, '').toLowerCase();
 const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
 const won = (x?: number) => (x == null ? DASH : `${x.toLocaleString('ko-KR')}원`);
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
@@ -20,8 +21,12 @@ const eok = (x: number) => `${(x / 1e8).toFixed(1)}억`;
 export function OverhangBoard({ records, holdings, float, today, asOf }: { records: IpoRecord[]; holdings: Holding[]; float?: Record<string, FloatEntry>; today: string; asOf: string }) {
   const [days, setDays] = useState(30);
   const [above, setAbove] = useState(false);
+  const [q, setQ] = useState('');
+  const before = useRef(days);   // 검색을 지우면 돌아갈 기간
+  /** 이름을 찾을 때는 가장 긴 기간으로 넓힌다: 30일 뒤에 풀리는 회사가 '없음'으로 보이지 않게 */
+  const search = (v: string) => { if (!key(q) && key(v)) { before.current = days; setDays(WINDOWS[WINDOWS.length - 1]); } else if (key(q) && !key(v)) setDays(before.current); setQ(v); };
   const all = useMemo(() => overhangRows(records, holdings, today, days, float), [records, holdings, today, days, float]);
-  const rows = above ? all.filter(r => (r.ret ?? -1) > 0) : all;
+  const rows = all.filter(r => (!above || (r.ret ?? -1) > 0) && key(r.name).includes(key(q)));
   const companies = new Set(rows.map(r => r.id)).size;
   const byId = useMemo(() => new Map(records.map(r => [r.id, leadBrokers(r).join(', ')])), [records]);
   return (
@@ -31,6 +36,7 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
         <p>{companies}개 회사, 기준 {fmtYMD(asOf)}</p>
       </header>
       <div className={s.bar}>
+        <input type="search" aria-label="기업명 검색" className={s.search} placeholder="기업명 검색" value={q} onChange={e => search(e.target.value)} />
         <div className={s.seg} role="group" aria-label="기간">
           {WINDOWS.map(d => <button key={d} type="button" className={days === d ? s.on : ''} aria-pressed={days === d} onClick={() => setDays(d)}>{d}일</button>)}
         </div>
@@ -56,7 +62,7 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
             ))}</tbody>
           </table>
         </div>
-      ) : <p className={s.empty}>{days}일 안에 풀리는 물량이 없습니다.</p>}
+      ) : <p className={s.empty}>{key(q) ? `‘${q.trim()}’ 검색 결과가 없습니다. ${days}일 안에 물량이 풀리는 회사만 나옵니다.` : `${days}일 안에 풀리는 물량이 없습니다.`}</p>}
       <p className={s.note} data-testid="oh-note">
         주식 수는 증권신고서의 유통가능물량·보호예수 표, 기관 확약은 증권발행실적보고서의 실제 배정 수량 기준. 표를 읽지 못한 회사는 확약 비율만 표시. 비율은 상장예정주식 대비이며 상장 뒤 증자·분할은 미반영.
         주관사 물량(의무인수분, 상장 전 투자분, 실권주, 신주인수권)은 공시로 확인한 수량이고 금액은 취득가 기준. 상장 전 투자분은 기존 주주 물량에도 들어 있을 수 있음. 날짜는 상장일로 계산해 실제와 하루쯤 다를 수 있음.

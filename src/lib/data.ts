@@ -9,7 +9,7 @@ import { cleanRecords, cleanHoldings } from './clean';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
 import { withLinks } from './news-links';
-import { isRegulationNews, onePerTopic } from './policy-filter';
+import { isIpoTopic, isRegulationNews, onePerTopic } from './policy-filter';
 import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import type { AiPeers } from './ai-peers';
@@ -50,9 +50,9 @@ export const loadDisclosures = (): Record<string, Disclosure[]> =>
 /** 금융위·금감원·거래소 IPO 관련 보도. 첫 수집 전에는 파일이 없다 */
 export const loadPress = (): PressRelease[] =>
   existsSync(join(process.cwd(), 'data', 'press.json')) ? read<PressRelease[]>('press.json') : [];
-/** 금융당국·거래소 소식 전체 (정책·규제 기사가 없을 때 홈에 대신 보여 준다) */
+/** 금융당국·거래소 소식 (정책·규제 기사가 없을 때만 홈에 대신 보여 준다). 공모와 상관없는 기사는 여기서도 뺀다 */
 export const loadPolicyFeed = (): NewsItem[] =>
-  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? withLinks(read<NewsItem[]>('policy-news.json'), newsLinks()) : [];
+  existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? withLinks(read<NewsItem[]>('policy-news.json'), newsLinks()).filter(x => isIpoTopic(x.title)).slice(0, 20) : [];
 export const loadPolicyNews = (): NewsItem[] =>
   existsSync(join(process.cwd(), 'data', 'policy-news.json')) ? onePerTopic(withLinks(read<NewsItem[]>('policy-news.json'), newsLinks()).filter(x => isRegulationNews(x.title))) : [];
 

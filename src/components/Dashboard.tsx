@@ -20,6 +20,7 @@ import { mobileKey, offerSteps, spanYMD } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { onePerTopic } from '@/lib/policy-filter';
+import { SlideLine } from './SlideLine';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -458,6 +459,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
             {x.label} <small>{tabRows(x, live, today).length}</small>
           </button>
         ))}
+        <SlideLine />
       </div>
       {note && <span className={s.yearNote}>{note}</span>}
       </div>

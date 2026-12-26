@@ -64,3 +64,16 @@ describe('물량 해제 대표주관', () => {
     expect(screen.getAllByTestId('oh-row')[0].children[i].textContent).toBe('한투, 삼성');
   });
 });
+
+describe('기업명 검색', () => {
+  const show = () => render(<OverhangBoard records={[a, b]} holdings={hs} today={T} asOf={T} />);
+  const box = () => screen.getByLabelText('기업명 검색') as HTMLInputElement, type = (value: string) => fireEvent.change(box(), { target: { value } });
+  const names = () => screen.queryAllByTestId('oh-row').map(r => within(r).getByRole('link').textContent), h1 = () => screen.getByRole('heading', { level: 1 }).textContent;
+  it('finds a company whose shares come out later than the period on screen, then goes back when cleared', () => {
+    show(); expect(names()).toEqual(['가나']); type(' 다 라'); expect(names()).toEqual(['다라']); expect(h1()).toBe('앞으로 90일 물량 해제 1건'); expect(screen.getByRole('button', { name: '90일' }).getAttribute('aria-pressed')).toBe('true');
+    type(''); expect(names()).toEqual(['가나']); expect(h1()).toBe('앞으로 30일 물량 해제 1건');
+  });
+  it('keeps a period picked while searching, and says when nothing matches', () => {
+    show(); type('다라'); fireEvent.click(screen.getByRole('button', { name: '30일' })); expect(names()).toEqual([]); expect(document.body.textContent).toContain('‘다라’ 검색 결과가 없습니다. 30일 안에 물량이 풀리는 회사만 나옵니다.');
+  });
+});

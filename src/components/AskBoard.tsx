@@ -82,7 +82,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
           {EXAMPLES.map(x => <button key={x} type="button" className={k.ex} onClick={() => { setQ(x); ask(x); }}><span aria-hidden="true" className={k.exQ}>Q</span>{x}</button>)}
         </div>
       )}
-      {busy && <p className={k.wait}>자료를 찾고 있습니다. 10~30초 걸릴 수 있습니다.</p>}
+      {busy && <p className={`${k.wait} ${k.waiting}`} role="status"><span className={k.spin} data-testid="ask-spinner" aria-hidden="true" />자료를 찾고 있습니다. 10~30초 걸릴 수 있습니다.</p>}
       {res.error && <p role="alert" className={k.err}>{res.error}</p>}
       {res.answer && (
         <section className={k.answer} data-testid="ask-answer">
