@@ -70,7 +70,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
       <p className={k.note} data-testid="ask-note">미리 수집한 {years ? `${years[0]}~${years[1]}년 ` : ''}증권신고서 {filings.toLocaleString('ko-KR')}건의 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
 
       {endpoint === null ? <p className={k.wait}>준비 중입니다. 곧 열립니다.</p> : (
-        <form className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>
+        <form data-box="" className={k.form} onSubmit={e => { e.preventDefault(); ask(q); }}>
           <textarea aria-label="질문" className={k.box} rows={3} maxLength={500} placeholder="질문을 입력하세요" value={q} onChange={e => setQ(e.target.value)} />
           <button type="submit" className={k.go} disabled={busy || (!!siteKey && !token)}>{busy ? '찾는 중' : '묻기'}</button>
         </form>
@@ -85,7 +85,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
       {busy && <p className={`${k.wait} ${k.waiting}`} role="status"><span className={k.spin} data-testid="ask-spinner" aria-hidden="true" />자료를 찾고 있습니다. 10~30초 걸릴 수 있습니다.</p>}
       {res.error && <p role="alert" className={k.err}>{res.error}</p>}
       {res.answer && (
-        <section className={k.answer} data-testid="ask-answer">
+        <section data-box="" className={k.answer} data-testid="ask-answer">
           <div className={k.text}>{res.answer}</div>
           {res.sources && res.sources.length > 0 && <p className={k.src}>자세히 보기: {res.sources.map((x, i) => <span key={x.id}>{i > 0 && ', '}<Link href={`/company/${x.id}/`}>{x.name}</Link></span>)}</p>}
           {res.left != null && <p className={k.left} data-testid="ask-left">오늘 남은 질문 {res.left}번</p>}

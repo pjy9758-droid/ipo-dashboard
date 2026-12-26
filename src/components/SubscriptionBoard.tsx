@@ -42,7 +42,7 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
         {over && <p className={s.left} data-testid="sub-left">{+m.slice(5)}월에 남은 청약 일정이 없습니다.{next && <> 다음 청약은 <button type="button" onClick={() => setPicked(next.dates.subscriptionStart!.slice(0, 7))}>{fmtYMD(next.dates.subscriptionStart!)} {next.name}</button></>}</p>}
       </header>
       {rows.length ? (
-        <div className={s.list}>
+        <div data-box="" className={s.list}>
           <div className={`${s.row} ${s.top}`} aria-hidden="true"><span>회사</span><span>주관사</span><span>청약일</span><span>공모가</span><span>환불일</span><span>상장일</span></div>
           {rows.map(r => {
             const [kind, p] = price(r), a = r.dates.subscriptionStart!, b = r.dates.subscriptionEnd;

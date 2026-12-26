@@ -78,7 +78,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
         </FilterGroup>
       </FilterBar>
 
-      <div className={s.cal}>
+      <div data-box="" className={s.cal}>
         <div className={s.dow}>{DOW.map(d => <span key={d}>{d}</span>)}</div>
         {weeks.map(week => {
           const segs = weekSegments(events, week);
@@ -113,7 +113,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
         })}
       </div>
       {/* 휴대폰: 날짜마다 색 점, 누르면 아래에 그날 일정 */}
-      <section className={s.phone} aria-label="휴대폰 달력">
+      <section data-box="" className={s.phone} aria-label="휴대폰 달력">
         <div className={s.pNav}>
           <button type="button" aria-label="앞 달 보기" onClick={() => move(-1)}>‹</button><b>{mm.replace('-', '.')}</b><button type="button" aria-label="뒤 달 보기" onClick={() => move(1)}>›</button>
           {!thisMonth && <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달로</button>}

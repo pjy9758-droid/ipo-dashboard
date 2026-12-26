@@ -18,7 +18,7 @@
 .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; background: var(--d); }
 
 .cal { margin-top: 28px; border-top: 2px solid var(--g900); }
-.dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: sticky; top: var(--stick); z-index: 2; background: #fff; border-bottom: 1px solid var(--g200); }
+.dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); border-bottom: 1px solid var(--g200); }
 .dow span { padding: 10px 8px; font-size: var(--t-help); font-weight: 600; color: var(--g500); }
 .dow span:first-child { color: var(--up); }
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: 32px repeat(4, minmax(24px, auto)) 20px; row-gap: 3px;

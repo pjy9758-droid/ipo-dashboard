@@ -183,7 +183,7 @@
 @media (max-width: 960px) { .qItem { grid-template-columns: 1fr 90px 90px; } .qItem > :nth-child(3) { display: none; } }
 
 /* 틀 고정: 목록 머리글 */
-.listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--box, #fff); border-bottom: 1px solid var(--g100); }
+.listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); border-bottom: 1px solid var(--g100); }
 
 /* 맨 위 문장 아래: 지금 수요예측·청약 중인 회사 */
 .heroNow { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }

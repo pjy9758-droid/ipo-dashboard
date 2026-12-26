@@ -219,6 +219,6 @@
 .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { content: ''; position: absolute; left: 24px; top: 24px; bottom: 24px; width: 3px; background: var(--accent); }
 @media (max-width: 960px) {
   .boxes > .head { margin-bottom: 20px; } .boxes > .timeline, .boxes > .keyfacts { padding-top: 6px; padding-bottom: 6px; }
-  .boxes > .ai:not(.noBar), .boxes > .summary { padding-left: 33px; } .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { left: 16px; top: 22px; bottom: 22px; }
+  .boxes > .ai:not(.noBar), .boxes > .summary { padding-left: 28px; } .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { left: 12px; top: 22px; bottom: 22px; }
 }
 @media (min-width: 1200px) { .boxes > .grid > * { padding: 22px 18px; } }   /* 세 칸으로 나눠도 안쪽 너비가 줄지 않게 */

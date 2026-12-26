@@ -24,7 +24,7 @@ function Name({ r }: { r: IpoRecord }) {
 }
 function Section({ id, title, rows, head, children }: { id: string; title: string; rows: number; head: string[]; children: ReactNode }) {
   return (
-    <section className={s.sec} data-testid={id}>
+    <section data-box="" className={s.sec} data-testid={id}>
       <h2>{title} <small>{rows}곳</small></h2>
       {rows ? (
         <div className={s.scroll}><table className={s.table}>
@@ -96,7 +96,7 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
         {w.results.map(r => <tr key={r.id}><td>{md(r.dates.reviewResult)}</td><Name r={r} />
           <td className={`${s.r} ${s[`o_${r.reviewOutcome}`] ?? ''}`}><b>{OUTCOME[r.reviewOutcome!]}</b></td><td className={s.r}>{md(r.dates.preReviewFiled)}</td></tr>)}
       </Section>
-      <section className={s.sec} data-testid="wk-next">
+      <section data-box="" className={s.sec} data-testid="wk-next">
         <h2>다음 주 일정 <small>{md(addDays(w.start, 7))} ~ {md(addDays(w.start, 13))} 시작</small></h2>
         {w.next.length ? <ul className={s.next}>{w.next.map(e => (
           <li key={`${e.id}-${e.kind}`}><span>{md(e.start)}{e.end !== e.start ? `~${md(e.end)}` : ''}</span><b className={s[e.kind]}>{CAL_KINDS.find(k => k.key === e.kind)!.label}</b>

@@ -21,7 +21,7 @@ export function PerformanceSection({ records, today, long }: { records: IpoRecor
   const f = FACTORS.find(x => x.key === factor)!;
   const years = Array.from({ length: thisYear - FIRST + 1 }, (_, i) => thisYear - i);
   return (
-    <section className={s.sec} data-testid="performance">
+    <section data-box="" className={s.sec} data-testid="performance">
       <h2>딜 성과 분석 <small>{f.question}, 확정공모가 대비, 일반 상장</small></h2>
       <div className={s.perfBar}>
         {FACTORS.map(x => <button key={x.key} type="button" className={`${s.chip} ${x.key === factor ? s.on : ''}`} data-set="factor" aria-pressed={x.key === factor} onClick={() => setFactor(x.key)}>{x.label}</button>)}

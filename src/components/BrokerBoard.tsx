@@ -147,6 +147,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
+      <div data-box="">
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
       </div>
@@ -203,6 +204,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             {showSmall ? '접기' : `청구 1건 이하 증권사 ${folded.length}곳 더 보기`}
           </button>
         )}
+      </div>
       </div>
       <p className={s.note}>
         KIND 상장예비심사기업 기준({fmtYMD(asOf)}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·

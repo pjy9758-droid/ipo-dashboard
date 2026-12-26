@@ -23,7 +23,7 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
         <p className={s.sub}>공모주는 회사가 증시에 상장하면서 일반에 파는 주식입니다. 정해진 청약일에 증권사에서 신청하고, 배정받은 주식은 상장일부터 팔 수 있습니다.</p>
       </header>
 
-      <section>
+      <section data-box="">
         <h2>공모주 청약 순서</h2>
         <ol className={s.steps}>
           <Step n={1} title="청약을 받는 증권사 계좌 만들기">
@@ -40,7 +40,7 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
         </ol>
       </section>
 
-      <section>
+      <section data-box="">
         <h2>균등배정과 비례배정</h2>
         <div className={s.two}>
           <div><h3>균등배정</h3><p>일반 투자자 몫의 절반 이상은 최소 증거금을 낸 모든 사람에게 똑같이 기회를 줍니다. 청약한 사람이 주식보다 많으면 추첨합니다.</p>
@@ -51,7 +51,7 @@ export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[
         <p className={s.note}><Link href="/#calc">증거금으로 몇 주를 받을지 계산하기</Link></p>
       </section>
 
-      <section>
+      <section data-box="">
         <h2>꼭 알아둘 점</h2>
         <ul className={s.points}>
           <li><b>한 공모주는 증권사 한 곳에서만 청약합니다.</b> 여러 증권사에 넣는 중복청약은 가장 먼저 접수된 청약만 인정합니다. 한 증권사에서 여러 계좌로 넣으면 전부 무효가 됩니다.</li>

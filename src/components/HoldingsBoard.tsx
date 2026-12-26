@@ -85,7 +85,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
         {`취득 미확인 ${unconfirmed}건 포함`}</button></FilterGroup>}
       </FilterBar>
       {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
-        <div className={s.scroll}>
+        <div data-box=""><div className={s.scroll}>
           <table className={s.table}>
             <thead><tr><th data-align="left">매도 가능일</th><th data-align="left">회사</th><th>주관사</th><th>구분</th><th data-align="right">수량(주)</th><th data-align="right">취득가</th><th data-align="right">현재가</th><th data-align="right">수익률</th><th data-align="right">취득금액</th><th data-align="right">평가손익</th><th>상장일</th><th data-align="left">비고</th><th>공시</th></tr></thead>
             <tbody>
@@ -111,7 +111,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
               ); })}
             </tbody>
           </table>
-        </div>
+        </div></div>
       )}
       <p className={s.note}>
         매도 가능일 = 상장일 + 공시에 적힌 보유 기간입니다. 의무인수분은 「코스닥시장 상장규정」, 1% 의무취득분은 「증권 인수업무 등에 관한 규정」 제9조제14항(상장일부터 6개월 이상),

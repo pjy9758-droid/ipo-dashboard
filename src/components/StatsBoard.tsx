@@ -60,7 +60,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 {show('overview') && <>
       <YearCompare records={records} years={years} today={today} />
 
-      <section className={s.sec} data-testid="listed">
+      <section data-box="" className={s.sec} data-testid="listed">
         <h2>연도별 상장 <small>오늘까지 상장한 회사</small></h2>
         <StackLegend items={[{ label: '코스피', tone: 'strong' }, { label: '코스닥', tone: 'mid' }, { label: '코넥스 등', tone: 'light' }]} />
         <ul className={s.bars}>
@@ -81,12 +81,12 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 </>}
 
       {show('pricing') && <>
-      <section className={s.sec} data-testid="pricing"><QuarterPricing rows={records} today={today} /></section>
+      <section data-box="" className={s.sec} data-testid="pricing"><QuarterPricing rows={records} today={today} /></section>
 
 </>}
 
       {show('after') && <>
-      <section className={s.sec} data-testid="after">
+      <section data-box="" className={s.sec} data-testid="after">
         <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률, 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={`${s.table} ${s.hz}`} data-testid="horizons">
@@ -121,7 +121,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 </>}
 
       {show('review') && <>
-      <section className={s.sec} data-testid="review">
+      <section data-box="" className={s.sec} data-testid="review">
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
         <table className={`${s.table} ${s.rvT}`}>
@@ -167,7 +167,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
       : theme.rows.filter(r => group === '전체' || r.group === group).map(r => ({ ...r, key: r.theme, label: r.theme, sub: r.group }));
   const max = Math.max(1, ...rows.map(r => r.count));
   return (
-    <section className={s.sec} data-testid="sectors">
+    <section data-box="" className={s.sec} data-testid="sectors">
       <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마, 회사마다 대표 테마 하나'}, 줄을 누르면 회사 목록</small></h2>
       <div className={s.subBar}>
         {(['sector', 'theme'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${by === k ? s.on : ''}`} aria-pressed={by === k} onClick={() => { setBy(k); setOpen(null); }}>{k === 'sector' ? '섹터별' : '테마별'}</button>)}

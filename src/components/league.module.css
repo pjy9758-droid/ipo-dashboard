@@ -38,7 +38,7 @@
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
 @media (min-width: 1200px) { .scroll { overflow-x: visible; } }
-.listhead { position: sticky; top: var(--stick); z-index: 2; background: #fff; padding-top: 10px; }
+.listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); padding-top: 10px; }
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .listhead { top: 0; } }
 
 /* 건수를 누르면 참여 상장 목록 */
@@ -80,4 +80,4 @@
   .row > :nth-child(3)[data-hit] { flex-direction: row; justify-content: flex-start; align-self: auto; margin: 4px 0 -4px -4px; padding: 2px 4px; }   /* 막대 아래 한 줄만 칠한다 */
 }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
-@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
+@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }

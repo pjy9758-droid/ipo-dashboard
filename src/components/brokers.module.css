@@ -9,7 +9,7 @@
 .year:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
 .scroll { overflow-x: auto; margin-top: 16px; }
-.table { width: 100%; border-collapse: collapse; font-size: var(--t-body); min-width: 960px; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-body); min-width: 960px; }
 .table th, .table td { padding: 14px 8px; text-align: right; vertical-align: middle; }
 .table thead th { vertical-align: bottom; }
 .table thead th { font-weight: 600; color: var(--g500); white-space: nowrap; }
@@ -54,7 +54,7 @@ tr.home .rate.now b { color: var(--accent); }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
 @media (min-width: 1200px) { .scroll { overflow-x: visible; } }
-.table thead { position: sticky; top: var(--stick); z-index: 2; background: #fff; box-shadow: inset 0 -1px 0 var(--g200); }
+.table thead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
 @media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 
@@ -116,11 +116,11 @@ tr.home .rate.now b { color: var(--accent); }
 .sortBtn { position: relative; }
 .arrow { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 3px; min-width: 0; }
 /* 두 연도 묶음 사이 빈 칸: 앞 연도 승인율과 뒤 연도 청구가 붙어 읽히지 않게 */
-.table .gap { width: 28px; min-width: 28px; padding: 0 !important; border: 0 !important; background: #fff !important; }
-.table tr:hover .gap, .home .gap { background: #fff !important; }
+.table .gap { width: 28px; min-width: 28px; padding: 0 !important; border: 0 !important; background: var(--cell, #fff) !important; }
+.table tr:hover .gap, .home .gap { background: var(--cell, #fff) !important; }
 @media (min-width: 961px) and (max-width: 1199px) { .table { min-width: 0; } .cols th:not(.resultH), td.num { padding-left: 14px; } }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
-@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: space-between; width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
+@media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
 .yearPart { display: inline-block; white-space: pre; }
 /* 폰 표에는 막대가 없으니 색깔 설명도 뺀다 */
 @media (max-width: 640px) { .legendRow { display: none; } }

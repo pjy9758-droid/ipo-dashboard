@@ -69,7 +69,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       )}
       </FilterBar>
       {view === 'sector' && by === 'sector' && (
-        <div data-testid="sector">
+        <div data-box="" data-testid="sector">
           <p className={s.panelCap}>대표주관한 상장을 섹터로 나눈 건수, 칸 색은 그 증권사 딜 중 비율 (진할수록 높음), 가장 많은 섹터 표시<span className={s.swipe}>, 옆으로 밀면 섹터 전체</span></p>
         <HScroll className={s.scroll}>
           <table className={`${s.table} ${s.fixed} ${s.narrow} ${s.fill}`}>
@@ -95,7 +95,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         </div>
       )}
       {view === 'sector' && by === 'theme' && (
-        <div data-testid="themes">
+        <div data-box="" data-testid="themes">
           <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. (확인 {tm.covered}곳 / 상장 {tm.listed}곳)</p>
           {tm.rows.length ? (
         <HScroll className={s.scroll}>
@@ -122,7 +122,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         </div>
       )}
       {view === 'sizes' && (
-        <div data-testid="sizes">
+        <div data-box="" data-testid="sizes">
           <div className={s.subBar}>
             {(['n', 'amount'] as const).map(k => <button key={k} type="button" className={`${s.chip} ${sizeBy === k ? s.on : ''}`} aria-pressed={sizeBy === k} onClick={() => setSizeBy(k)}>{k === 'n' ? '딜 건수' : '공모금액'}</button>)}
             <SlideLine pick />
@@ -153,7 +153,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         </div>
       )}
       {view === 'approval' && (
-        <div data-testid="approval">
+        <div data-box="" data-testid="approval">
           <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 승인 ÷ (승인 + 미승인 + 철회)</p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.rateT} ${s.rateNarrow}`}>
@@ -172,7 +172,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         </div>
       )}
       {view === 'durations' && (
-        <div data-testid="durations">
+        <div data-box="" data-testid="durations">
           <p className={s.panelCap}>상장한 해 기준, 단계별 걸린 날의 중간값</p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.durT}`}>

@@ -80,6 +80,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         </FilterGroup>
       </FilterBar>
 
+      <div data-box="">
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '대표주관 몫', tone: 'strong' }, { label: '공동주관 몫', tone: 'mid' }, { label: '인수단 몫', tone: 'light' }]} />
         <span className={s.legendNote}>막대 길이는 1위 대비 인수금액</span>
@@ -131,6 +132,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           </div>
         </div>
       )}
+      </div>
       <p className={s.note}>
         DART 증권신고서 인수인정보 기준({fmtYMD(asOf)}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
         대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? `, 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}

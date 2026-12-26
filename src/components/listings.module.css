@@ -38,7 +38,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
 @media (min-width: 1440px) { .scroll { overflow-x: visible; } }
-.table thead th { position: sticky; top: var(--stick); z-index: 2; background: #fff; box-shadow: inset 0 -1px 0 var(--g200); }
+.table thead th { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); box-shadow: inset 0 -1px 0 var(--g200); }
 /* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
 @media (max-width: 1439px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 
@@ -72,7 +72,7 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 .barCol:hover .bar { opacity: 1; }
 .barCol em { font-style: normal; font-size: var(--t-note); color: var(--g600); border-top: 1px solid var(--g200); padding-top: 3px; }
 .barCol small { font-size: var(--t-tag); color: var(--g500); font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 720px) { .bars { gap: 3px; height: 150px; } .barCol small { display: none; } .barCol em { font-size: 11px; } }
+@media (max-width: 720px) { .bars { gap: 3px; height: 118px; } .barCol { grid-template-rows: 18px 1fr 18px; } .barCol small { display: none; } .barCol em { font-size: 11px; } }
 /* 휴대폰: 핵심 칸만 */
 @media (max-width: 960px) {
   .table [data-col]:not([data-col="amount"]):not([data-col="firstDay"]):not([data-col="current"]) { display: none; }
@@ -140,9 +140,13 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 @media (max-width: 360px) { .table.table td, .table.table th { padding-left: 1px; padding-right: 1px; } .table.table td[data-col], .table.table th { font-size: 12px; letter-spacing: -.02em; } }
 /* 유형 여섯 개는 휴대폰에서도 한 줄 */
 .typeRow { display: flex; flex-wrap: nowrap; gap: 4px; }
-@media (max-width: 640px) { .typeRow { width: 100%; justify-content: space-between; gap: 0; } .typeRow button[data-check] { margin-right: 0; white-space: nowrap; } }
+@media (max-width: 640px) { .typeRow { width: 100%; justify-content: flex-start; gap: var(--type-gap); } .typeRow button[data-check] { margin-right: 0; white-space: nowrap; } }
 @media (max-width: 340px) { .typeRow button[data-check] { font-size: 14px; letter-spacing: -.04em; } }
 
 /* 1280~1439 화면: 현재 수익률까지 옆으로 밀지 않고 보이게 칸 사이를 좁힌다 */
 @media (min-width: 961px) and (max-width: 1439px) { .table th { padding-left: 5px; padding-right: 5px; letter-spacing: -.04em; } .table td { padding-left: 5px; padding-right: 5px; letter-spacing: -.035em; } .table .idx { width: 24px; } }
 @media (min-width: 1200px) and (max-width: 1340px) { .table th, .table td { padding-left: 3px; padding-right: 3px; } .table td { font-size: 13px; } .table .name a { font-size: 14px; } }
+
+/* 상자 안의 평균과 밴드 위치: 상자가 경계이므로 맨 위와 맨 아래 줄은 긋지 않는다 */
+[data-box] > .avgs { border-top: 0; } [data-box] > .mix:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+[data-box].monthly { min-height: 0; }

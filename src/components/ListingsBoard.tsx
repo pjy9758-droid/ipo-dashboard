@@ -107,6 +107,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
       {view === 'review' ? <ReviewTable rows={review} /> : <>
       <MonthlyChart rows={rows} note={year === 'recent' ? `${label} 합계` : undefined} />
 
+      <div data-box="">
       <div className={s.avgs}>
         <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b></div>
         <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b></div>
@@ -127,8 +128,9 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
         </div>
       )}
 
+      </div>
       {rows.length === 0 ? <p className={s.empty}>조건에 맞는 상장 없음</p> : (
-        <div className={s.scroll}>
+        <div data-box=""><div className={s.scroll}>
           <table className={s.table}>
             <thead>
               <tr>
@@ -156,7 +158,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
               ))}
             </tbody>
           </table>
-        </div>
+        </div></div>
       )}
       </>}
       <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -177,7 +179,7 @@ function MonthlyChart({ rows, note }: { rows: IpoRecord[]; note?: string }) {
   const max = Math.max(1, ...months.map(m => m.count));
   const eokTxt = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
   return (
-    <section className={s.monthly} data-testid="monthly" aria-label="월별 상장">
+    <section data-box="" className={s.monthly} data-testid="monthly" aria-label="월별 상장">
       <div className={s.monthlyHead}><span>월별 상장{note && ` (${note})`}</span><small>막대 높이는 상장 건수, 색은 확정공모가의 밴드 위치, 아래는 공모금액과 상단 이상 비율</small>
         <span className={s.legend}>{LEGEND.map(([k, l]) => <span key={k}><i className={s[`seg_${k}`]} />{l}</span>)}</span></div>
       <div className={s.bars}>
@@ -205,7 +207,7 @@ const KIND_CLASS: Record<ReviewRow['kind'], string> = { rejected: 'kRejected', w
 function ReviewTable({ rows }: { rows: ReviewRow[] }) {
   if (rows.length === 0) return <p className={s.empty}>조건에 맞는 미승인·철회 없음</p>;
   return (
-    <div className={s.scroll}>
+    <div data-box=""><div className={s.scroll}>
       <table className={s.table}>
         <thead>
           <tr>
@@ -229,6 +231,6 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </div></div>
   );
 }

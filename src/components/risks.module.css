@@ -123,7 +123,7 @@
   .phHide { display: none; }
   .sortBtn.phOnly { display: inline-flex; margin-left: 10px; }
   .phMeta { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; font-size: 12px; color: var(--g500); white-space: normal; }
-  .est tr > :first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .est tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--cell, #fff); }
   .est thead tr > :first-child { z-index: 3; }   /* 왼쪽 위 머리 칸: 아래로 내려도 회사 이름이 덮지 않게 */
   .est .sub > :first-child { background: var(--g50, #f9fafb); }
 }

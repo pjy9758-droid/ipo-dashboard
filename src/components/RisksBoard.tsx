@@ -87,14 +87,14 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
       )}
       {mismatch && <p className={k.warn} data-testid="risk-mismatch">{josa(anchor!.name, '은/는')} {useTheme} 회사가 아닙니다. 위 테마·업종을 누르면 같은 업종끼리 비교합니다.</p>}
       {!started && (
-        <section className={k.start} data-testid="risk-start">
-          <div>
+        <section data-boxrow="" className={k.start} data-testid="risk-start">
+          <div data-box="">
             <h2>우리 회사 신고서 점검</h2>
             <p>위 기준 회사 칸에 회사 이름을 넣으면, 같은 테마 회사들이 흔히 쓴 위험 중 그 회사 신고서에 빠진 것과 그 회사만 쓴 위험을 보여 줍니다.</p>
             <p className={k.recentLabel}>최근 신고서를 낸 회사</p>
             <div className={k.themeBtns}>{recent.map(r => <button key={r.id} type="button" onClick={() => pickAnchor(r.name)}>{r.name}</button>)}</div>
           </div>
-          <div>
+          <div data-box="">
             <h2>테마별 위험 사례 보기</h2>
             <p>테마를 고르면 그 테마 회사들의 위험 제목과 요약, 많이 쓴 위험 유형을 보여 줍니다.</p>
             <div className={k.themeBtns}>{topThemes.map(([t, n]) => <button key={t} type="button" onClick={() => { setQ(t); setShown(10); }}>{t} <small>{n}곳</small></button>)}</div>
@@ -103,7 +103,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
       {!started && chartRows.length > 0 && (
-        <section className={k.chart} data-testid="risk-chart">
+        <section data-box="" className={k.chart} data-testid="risk-chart">
           <h2 className={k.h2}>많이 쓴 위험 유형 <small>신고서를 읽은 {allBench.companies.toLocaleString()}곳 중 그 유형 제목을 하나라도 쓴 회사 비율</small></h2>
           <ol>{chartRows.map(x => (
             <li key={x.category} data-testid="risk-bar">
@@ -117,7 +117,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
       )}
 
       {anchor && (
-        <section className={k.gap} data-testid="risk-gap">
+        <section data-box="" className={k.gap} data-testid="risk-gap">
           <h2>{anchor.name} 신고서에 없는 흔한 위험 <small>{josa(anchor.name, '을/를')} 뺀 {useTheme ? `${useTheme} ` : ''}회사 {peerBench.companies}곳 중 30% 이상이 쓴 유형</small></h2>
           {gap.length === 0 ? <p className={k.none}>빠진 흔한 유형이 없습니다.</p> : (
             <ul>{gap.map(x => <li key={x.category}><b>{x.category}</b> <span>{pct(x.share)}가 씀 ({peerBench.companies}곳 중 {x.count}곳)</span>
@@ -126,14 +126,14 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
       {anchor && own.length > 0 && (
-        <section className={k.gap} data-testid="risk-own">
+        <section data-box="" className={k.gap} data-testid="risk-own">
           <h2>{anchor.name}만 쓴 위험 <small>비교 회사 10% 미만이 쓴 유형, 회사 고유 위험인지 확인용</small></h2>
           <ul>{own.map(t => <li key={t}><b>{t}</b> <small className={k.cat}>{riskCategory(t)}</small></li>)}</ul>
         </section>
       )}
 
       {useTheme && (
-        <section data-testid="risk-companies" className={k.cards}>
+        <section data-box="" data-testid="risk-companies" className={k.cards}>
           <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
           {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
           {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
@@ -142,7 +142,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
 
       {started && <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>}
       {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
-        <div className={s.scroll}>
+        <div data-box=""><div className={s.scroll}>
           <table className={`${s.table} ${k.t}`}>
             <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>2025년 이후 상장</small></th></tr></thead>
             <tbody>{tableRows.map(x => (
@@ -154,11 +154,11 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
               </tr>))}
             </tbody>
           </table>
-        </div>
+        </div></div>
       )}
 
       {useTheme && (
-        <section data-testid="theme-titles">
+        <section data-box="" data-testid="theme-titles">
           <h2 className={k.h2}>{useTheme} 회사들이 많이 쓴 제목 <small>같은 뜻의 제목을 묶어 2곳 이상이 쓴 것만</small></h2>
           {titles.length === 0 ? <p className={k.none}>2곳 이상이 같이 쓴 제목이 없습니다.</p> : (
             <div className={s.scroll}>

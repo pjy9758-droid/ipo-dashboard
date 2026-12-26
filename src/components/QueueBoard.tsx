@@ -26,7 +26,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
       </header>
       <label className={s.check}><input type="checkbox" checked={spac} onChange={e => setSpac(e.target.checked)} />스팩 포함</label>
       {rows.length ? (
-        <ol className={s.list}>{rows.map((r, i) => {
+        <ol data-box="" className={s.list}>{rows.map((r, i) => {
           const ratio = r.benchmark ? Math.min(r.days / r.benchmark, 1.6) : 0;
           return (
             <li key={r.id} data-testid="q-row" className={(r.over ?? 0) > 0 ? s.late : ''}>

@@ -3,7 +3,7 @@
 .wrap p, .wrap li { font-size: var(--t-item); line-height: 1.7; color: var(--g800); word-break: keep-all; }
 .wrap .sub { margin-top: 12px; color: var(--g600); }
 .wrap section { margin-top: 48px; }
-.wrap h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; padding-bottom: 12px; border-bottom: 1px solid var(--g900); }
+.wrap h2 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; padding-bottom: 12px; border-bottom: 1px solid var(--g200); }
 .wrap h3 { font-size: var(--t-item); font-weight: 700; letter-spacing: -.02em; }
 .wrap .note { margin-top: 14px; font-size: var(--t-label); color: var(--g600); }
 .note a, .points a, .step a { font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }

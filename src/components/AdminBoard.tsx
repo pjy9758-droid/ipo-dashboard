@@ -53,7 +53,7 @@ function ReportsBox({ pw }: { pw: string }) {
     if (r.ok) setList({ ...list, unread: 0 });
   };
   return (
-    <section className={s.sec} data-testid="admin-reports">
+    <section data-box="" className={s.sec} data-testid="admin-reports">
       <h2>오류 제보·건의사항 {list && list !== 'err' && <small>{list.items.length}건, 안 읽음 {list.unread}건</small>}
         {list && list !== 'err' && list.unread > 0 && <button type="button" className={s.readAll} onClick={readAll}>모두 읽음</button>}</h2>
       {list === null ? <p className={s.muted}>불러오는 중</p> : list === 'err' ? <p className={s.muted}>제보를 불러오지 못했습니다. 채팅 서버 배포와 ADMIN_PASSWORD를 확인하십시오.</p>
@@ -80,7 +80,7 @@ function SayBox({ pw }: { pw: string }) {
     catch { setNote('내리지 못했습니다. 잠시 뒤 다시 눌러 주십시오.'); }
   };
   return (
-    <section className={s.sec} data-testid="admin-say">
+    <section data-box="" className={s.sec} data-testid="admin-say">
       <h2>시바 게임 1위 한마디</h2>
       {say && <p>“{say}”<button type="button" className={s.readAll} onClick={clear}>내리기</button></p>}
       {(note || !say) && <p className={s.muted}>{note || '오늘은 아직 없음'}</p>}
@@ -146,7 +146,7 @@ export function AdminBoard() {
       <ReportsBox pw={pw} />
       <SayBox pw={pw} />
 
-      <section className={s.sec} data-testid="chat-usage">
+      <section data-box="" className={s.sec} data-testid="chat-usage">
         <h2>AI에게 묻기 {c && <small>{c.month}</small>}</h2>
         {!c ? <p className={s.muted}>{chat && 'error' in chat ? `불러오지 못함: ${chat.error}` : '아직 기록 없음'}</p> : <>
           <dl className={s.kpis}>
@@ -160,7 +160,7 @@ export function AdminBoard() {
         </>}
       </section>
 
-      <section className={s.sec} data-testid="visitors">
+      <section data-box="" className={s.sec} data-testid="visitors">
         <h2>방문자 {counted && <small>{md(counted.daily[0].date)}부터 한 건씩 센 값, 지금 기준</small>}</h2>
         {!v ? <p className={s.muted}>{visitors && 'error' in visitors ? `불러오지 못함: ${visitors.error}` : '방문자 통계 설정 전 (Cloudflare 웹 애널리틱스)'}</p> : <>
           <div className={s.kpis}>
@@ -200,7 +200,7 @@ export function AdminBoard() {
         </>}
       </section>
 
-      <section className={s.sec}>
+      <section data-box="" className={s.sec}>
         <h2>데이터 채움 <small>2016년 이후 일반·스팩합병 상장 {stats.listed.toLocaleString()}곳</small></h2>
         <ul className={s.cov}>
           {stats.coverage.map(c => {
@@ -211,14 +211,14 @@ export function AdminBoard() {
         <p className={s.muted}>전체 {stats.total.toLocaleString()}건, {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${TYPE[k] ?? k} ${n}`).join(', ')}</p>
       </section>
 
-      <section className={s.sec} data-testid="runs">
+      <section data-box="" className={s.sec} data-testid="runs">
         <h2>수집 이력 <small>최근 {runs.length}번</small></h2>
         {runs.length === 0 ? <p className={s.muted}>이력 없음</p> :
           <table className={s.table}><thead><tr><th>시작</th><th>종류</th><th>결과</th><th>걸린 시간</th></tr></thead>
             <tbody>{runs.map(r => <tr key={r.createdAt}><td className={s.when}>{kst(r.createdAt)}</td><td>{EVENT[r.event] ?? r.event}</td><td data-result={result(r)}>{result(r)}</td><td>{r.minutes != null ? `${r.minutes}분` : '-'}</td></tr>)}</tbody></table>}
       </section>
 
-      <section className={s.sec}>
+      <section data-box="" className={s.sec}>
         <h2>빈칸이 많은 회사 <small>최근 2년 일반 상장 중 핵심 칸 2개 이상 빔, {stats.gaps.length}곳</small></h2>
         {stats.gaps.length === 0 ? <p className={s.muted}>없음</p> :
           <table className={s.table}><thead><tr><th>회사</th><th>상장일</th><th>빈 칸</th></tr></thead>

@@ -486,13 +486,13 @@ describe('회색 글씨는 읽힌다', () => {
   it('no text uses the paler greys', () => { for (const f of readdirSync('src/components').filter(x => x.endsWith('.css') && !/^shiba/.test(x))) expect(readFileSync(`src/components/${f}`, 'utf-8')).not.toMatch(/[ {;]color: var\(--g400\)/); expect(g).not.toMatch(/[ {;]color: var\(--g400\)/); });
 });
 
-describe('메인과 기업 상세: 회색 바탕에 떠 있는 부드러운 상자', () => {
+describe('모든 화면: 흰 바탕에 떠 있는 부드러운 회색 상자', () => {
   const read = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf-8'), g = readFileSync('src/app/globals.css', 'utf-8');
   const css = read('dashboard'), co = read('company');
   it('one set of tokens holds the ground, the box and its soft edge; phones get a smaller side margin', () => {
-    expect(g).toMatch(/--ground: #f5f5f5; --box: #fff; --box-r: 24px; --box-gap: 22px; --box-side: -24px; --box-pad: 22px 24px;/);
-    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --box-r: 22px; --box-gap: 16px; --box-side: -8px; --box-pad: 20px 16px; --box-shade: [^;]+; \} \}/);
-    expect(g).toMatch(/body:has\(\[data-boxes\]\) \{ background: var\(--ground\); --g50: #f9f9f9; \}/);
+    expect(g).toMatch(/--ground: #fff; --box: #f6f7f9; --box-r: 24px; --box-gap: 22px; --box-side: -24px; --box-pad: 22px 24px;/);
+    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --box-r: 22px; --box-gap: 16px; --box-side: -12px; --box-pad: 20px 12px; --box-shade: [^;]+; \} \}/);
+    expect(g).not.toMatch(/body:has/); expect(g).toMatch(/:is\(\[data-box\], \[data-boxes\]\) \{ --cell: var\(--box\); --g50: #[0-9a-f]{6}; --g100: #[0-9a-f]{6}; --g200: #[0-9a-f]{6}; \}/);
     for (const f of ['Dashboard', 'CompanyDetail']) expect(readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('data-boxes=""');
   });
   it('the edge melts: no line, a wide shadow that falls below the box and never reaches the box above it', () => {
@@ -501,7 +501,20 @@ describe('메인과 기업 상세: 회색 바탕에 떠 있는 부드러운 상�
   });
   it('every box on both pages uses the tokens', () => {
     for (const [f, n] of [['dashboard', 3], ['homepricing', 1], ['homeextras', 1], ['company', 1]] as const) expect((read(f).match(/border-radius: var\(--box-r\); background: var\(--box-fill\); box-shadow: var\(--box-shade\);/g) ?? []).length, f).toBe(n);
-    expect(css).toMatch(/\.listhead \{[^}]*background: var\(--box, #fff\);/);
+    expect(css).toMatch(/\.listhead \{[^}]*background: var\(--cell, #fff\);/);
+  });
+  it('every other page marks its blocks with data-box, and one rule draws them', () => {
+    expect(g).toMatch(/\[data-box\]\[data-box\] \{ margin: var\(--box-gap\) var\(--box-side\) 0; padding: var\(--box-pad\); border: 0; border-radius: var\(--box-r\); background: var\(--box-fill\); box-shadow: var\(--box-shade\); \}/);
+    expect(g).toMatch(/@media print \{ \[data-box\]\[data-box\][^}]*box-shadow: none/);
+    const boards = readdirSync('src/components').filter(f => /Board\.tsx$/.test(f)).concat('DisclosureSearch.tsx', 'PerformanceSection.tsx', 'YearCompare.tsx');
+    expect(boards.filter(f => !/data-box=""/.test(readFileSync(`src/components/${f}`, 'utf-8')) )).toEqual([]);
+  });
+  it('boxes side by side keep the same gap as stacked ones', () => {
+    expect(g).toMatch(/\[data-boxrow\]\[data-boxrow\] \{ gap: var\(--box-gap\); margin: var\(--box-gap\) var\(--box-side\) 0; \} \[data-boxrow\] > \[data-box\]\[data-box\] \{ margin: 0; \}/);
+    for (const f of ['Risks', 'Deals', 'Policy']) expect(readFileSync(`src/components/${f}Board.tsx`, 'utf-8'), f).toContain('data-boxrow=""');
+  });
+  it('sticky heads and first columns inside a box take its colour, not white', () => {
+    for (const [f, re] of [['brokers', /\.table thead \{[^}]*background: var\(--cell, #fff\)/], ['league', /\.listhead \{[^}]*background: var\(--cell, #fff\)/], ['listings', /\.table thead th \{ position: sticky[^}]*background: var\(--cell, #fff\)/], ['calendar', /\.dow \{[^}]*background: var\(--cell, #fff\)/], ['stats', /\.wide th:first-child[^}]*background: var\(--cell, #fff\)/], ['risks', /first-child \{ position: sticky[^}]*background: var\(--cell, #fff\)/]] as const) expect(read(f), f).toMatch(re);
   });
   it('the red bar stays inside the summary box only', () => { expect(co).toMatch(/\.boxes > \.ai:not\(\.noBar\)::before, \.boxes > \.summary::before \{[^}]*background: var\(--accent\)/); });
 });
@@ -516,3 +529,16 @@ describe('메인 맨 위 문장', () => {
 });
 
 it('목록의 순위 숫자는 두 자리여도 한 줄로', () => { expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.rank \{[^}]*white-space: nowrap;/); });
+
+it('휴대폰의 상장 유형 고르기는 양 끝으로 벌리지 않고 왼쪽부터 붙인다 (사용자 결정, 2026-12-26)', () => {
+  for (const [f, c] of [['stats', 'typePick'], ['league', 'types'], ['brokers', 'types'], ['listings', 'typeRow']] as const) {
+    const css = readFileSync(`src/components/${f}.module.css`, 'utf-8'), rules = [...css.matchAll(new RegExp(`\\.${c} \\{([^}]*)\\}`, 'g'))].map(m => m[1]).join(' ');
+    expect(rules, f).not.toContain('space-between'); expect(rules, f).toContain('gap: var(--type-gap)');
+  }
+  expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/--type-gap: clamp\(4px, calc\(\(100vw - 320px\) \* \.114 \+ 4px\), 12px\);/);
+});
+
+it('심사 청구 순위의 두 줄 머리 사이로 아랫줄이 비치지 않고, 폰의 월별 막대 아래에 빈자리가 없다', () => {
+  expect(readFileSync('src/components/brokers.module.css', 'utf-8')).toMatch(/\.table \{[^}]*border-collapse: separate; border-spacing: 0;/);
+  expect(readFileSync('src/components/listings.module.css', 'utf-8')).toMatch(/@media \(max-width: 720px\) \{ \.bars \{ gap: 3px; height: 118px; \} \.barCol \{ grid-template-rows: 18px 1fr 18px; \}/);
+});

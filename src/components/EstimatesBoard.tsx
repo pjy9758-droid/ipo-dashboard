@@ -72,7 +72,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       </header>
       <p className={k.count} data-testid="scope-note">대상은 기술특례 상장사가 대부분: 일반 상장은 지난 실적으로 공모가를 정해 신고서에 추정 실적이 없음</p>
 
-      <div className={k.sum}>
+      <div data-box="" className={k.sum}>
         <div><span>대조한 회사</span><b>{rows.length}곳</b></div>
         <div><span>매출 달성률 중간값</span><b>{pct(medianOf(rev))}</b></div>
         <div data-testid="es-hit"><span>추정 순이익 달성</span><b>{pct(net.length ? net.filter(v => v >= 1).length / net.length : null)}</b></div>
@@ -102,7 +102,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       {track && <p className={k.count} data-testid="track-note">트랙을 확인한 회사만: 신고서 위험요소를 읽은 회사(2021년 말 이후 상장)와 신고서에 특례 문구가 있는 회사</p>}
 
       {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
-        <div className={s.scroll}>
+        <div data-box=""><div className={s.scroll}>
           <table className={`${s.table} ${k.est}`}>
             <thead><tr>{th('name', '회사')}{th('listing', '상장일', '상장일', false, k.phHide)}{th('broker', '대표주관', '대표주관', false, k.phHide)}{th('track', '트랙', '트랙', false, k.phHide)}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
             <tbody>{rows.map(x => {
@@ -138,11 +138,11 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
             })}
             </tbody>
           </table>
-        </div>
+        </div></div>
       )}
 
       {brokers.length > 0 && (
-        <section>
+        <section data-box="">
           <h2 className={k.h2}>대표주관별 추정 정확도 <small>3건 이상, 공동 대표주관은 각각 셈</small></h2>
           <div className={s.scroll}>
             <table className={s.table}>

@@ -30,8 +30,8 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
         <FitLine>제도 변화 {issues.length}건, 시행 중 {live}건</FitLine>
         <FitLine as="p" className={s.sub} min={11}>금융위·금감원·거래소 발표를 쟁점별로 요약, 원문은 각 출처에서</FitLine>
       </header>
-      <div className={s.main}>
-        <ol className={s.issues}>
+      <div data-boxrow="" className={s.main}>
+        <ol data-box="" className={s.issues}>
           {shown.map(i => { const pf = pressFile(i.press, press); return (
             <li key={i.id} className={s.issue} data-testid={`issue-${i.id}`} data-targets={i.targets.join(',')}>
               <div className={s.when}>
@@ -55,7 +55,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
             </li>
           ); })}
         </ol>
-        <aside className={s.side} data-testid="policy-news">
+        <aside data-box="" className={s.side} data-testid="policy-news">
           <h3>최근 관련 보도</h3>
           {news.length === 0
             ? <p className={s.empty}>최근 30일 관련 보도 없음. 다음 수집 때 새로 채움</p>

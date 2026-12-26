@@ -80,7 +80,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
           <a href="https://dart.fss.or.kr/" target="_blank" rel="noopener noreferrer">DART에서 검색 ↗</a>
         </p>
       ) : (
-        <ul className={s.list}>
+        <ul data-box="" className={s.list}>
           {list.slice(0, limit).map(d => (
             <li key={d.rceptNo} data-testid="disclosure-row">
               <time dateTime={d.date}>{fmtYMD(d.date)}</time>

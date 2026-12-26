@@ -116,7 +116,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
         </FilterGroup>
       </FilterBar>
 
-      <div className={`${s.avgs} ${d.six}`}>
+      <div data-box="" className={`${s.avgs} ${d.six}`}>
         <div data-testid="sum-count"><span>딜 수</span><b>{sum.count}건</b></div>
         <div data-testid="sum-discount"><span>할인율 중간값</span><b>{pctPt(sum.medianDiscount)}</b></div>
         <div><span>기관경쟁률 중간값</span><b>{fmtComp(sum.medianComp)}</b></div>
@@ -125,8 +125,8 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
         <div title="지금 주가가 공모가보다 낮은 딜의 비율"><span>현재가 공모가 미만</span><b>{fmtPct(sum.belowOffer, 0)}</b></div>
       </div>
 
-      <div className={d.two}>
-        <section data-testid="models">
+      <div data-boxrow="" className={d.two}>
+        <section data-box="" data-testid="models">
           <h2 className={d.h2}>밸류에이션 방법별 배수·할인율 <small>중간값</small></h2>
           {models.length === 0 ? <p className={s.note}>공모가 산정 요약표를 읽은 딜이 없습니다. 수집이 끝나면 채워집니다.</p> : (
             <table className={s.table}>
@@ -141,7 +141,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
             </table>)}
         </section>
 
-        <section data-testid="broker-compare">
+        <section data-box="" data-testid="broker-compare">
           <h2 className={d.h2}>증권사 비교 <small>위 조건의 딜에서 대표주관 건수 상위 {TOP}곳, 공동 대표주관은 각각 셈</small></h2>
           <div className={`${s.scroll} ${d.flush}`}>
             <table className={`${s.table} ${d.cmpT}`}>
@@ -159,7 +159,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
       </div>
 
       {byGrade.length > 0 && (
-        <section className={d.gradeSec} data-testid="grades">
+        <section data-box="" className={d.gradeSec} data-testid="grades">
           <h2 className={d.h2}>기술평가 등급별 비교 <small>등급을 누르면 그 딜만 봄</small></h2>
           <table className={`${s.table} ${d.gradeT}`}>
             <thead><tr><th>등급</th><th className={s.r}>딜</th><th className={s.r}>할인율</th><th className={s.r}>기관경쟁률</th><th className={s.r}>상단 이상</th><th className={s.r}>첫날</th><th className={s.r}>공모가 미만</th></tr></thead>
@@ -173,6 +173,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           </table>
         </section>)}
 
+      <div data-box="">
       <h2 className={d.h2}>딜 목록 {!anchor && !named && <small>최근 상장 순</small>}</h2>
       {named && (
         <div className={d.likeHead} data-testid="name-head">
@@ -229,6 +230,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
             <li key={x.name} data-testid="like-listed-item"><b>{x.name}</b><span className={d.llMeta}>{MARKET_LABEL[x.market]}{x.industry ? `, ${x.industry}` : ''}</span><span className={d.llWhy}>{reasonWithoutName(x.reason, x.name)}</span></li>
           ))}</ul>
         </section>)}
+      </div>
       <p className={s.note}>할인율은 실제 적용 할인율(1 − 확정공모가 ÷ 주당 평가가액). 수익률은 확정공모가(수정 공모가) 대비. 테마와 사업 요약은 첫 증권신고서의 사업의 개요에서 뽑은 것이고, 회색 글씨는 KIND 업종입니다.</p>
     </main>
   );
