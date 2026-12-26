@@ -94,8 +94,8 @@ describe('비교회사 칸 여백', () => {
 describe('유통물량의 자리', () => {
   it('comes right under the similar deals, before the other company facts', () => {
     const src = readFileSync('src/components/CompanyDetail.tsx', 'utf8');
-    const peers = src.indexOf('<PeersBox id='), float = src.indexOf('<FloatBox entry='), grid = src.indexOf('className={s.grid}');
-    expect(peers).toBeGreaterThan(0); expect(float).toBeGreaterThan(peers); expect(float).toBeLessThan(grid);
+    const peers = src.indexOf('<PeersBox id='), float = src.indexOf('<FloatBox entry='), facts = src.indexOf('&& facts}', peers);
+    expect(peers).toBeGreaterThan(0); expect(float).toBeGreaterThan(peers); expect(float).toBeLessThan(facts);
     expect(src.slice(src.indexOf('\n', peers), float)).not.toMatch(/<section|<[A-Z]\w+ /);
   });
 });

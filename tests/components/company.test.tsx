@@ -48,7 +48,7 @@ describe('CompanyDetail', () => {
   it('is laid out in our own order: key figures, then the IPO steps, then the company', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     const heads = screen.getAllByRole('heading', { level: 2 }).map(h => h.firstChild?.textContent?.trim());
-    expect(heads.slice(0, 7)).toEqual(['유통가능물량과 보호예수', '공모가 산정', '수요예측·청약', '인수단', '상장 후 성과', '회사 정보', '재무 요약']);
+    expect(heads.slice(0, 7)).toEqual(['상장 후 성과', '회사 정보', '재무 요약', '공모가 산정', '수요예측·청약', '인수단', '유통가능물량과 보호예수']);
     const kf = screen.getByTestId('keyfacts');
     expect(within(kf).getAllByRole('term').map(t => t.textContent)).toEqual(['확정공모가', '공모금액', '공모 시총', '기관경쟁률', '일반경쟁률', '첫날 수익률']);
     for (const old of ['기업 개요', '공모 정보', '청약 일정', '주간사', '총 공모 주식 수', '진행 상황', '본점 소재지', '기관투자자 등'])
@@ -331,5 +331,21 @@ describe('시가총액', () => {
   it('says so when it is not known, and says when the price will be set', () => {
     render(<CompanyDetail record={co({ profile: undefined })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총미확인'); cleanup();
     render(<CompanyDetail record={co({ dates: {}, offer: { underwriters: [] }, prices: {} })} today="2026-12-24" />); expect(screen.getByTestId('cap').textContent).toBe('공모 시총수요예측 후 확정');
+  });
+});
+
+describe('기업 상세 순서', () => {
+  const heads = (r: ReturnType<typeof rec>, today = '2026-12-24') => {
+    const { container } = render(<CompanyDetail record={r} today={today} issues={{ no: '20261201000001', list: [{ t: '중복상장', a: '배당 정책 공시', d: true }] } as never}
+      peers={{ at: '2026-12-01', peers: ['가나'], similar: [] } as never} news={[{ url: 'https://a.b/c', title: '기사', source: '연합뉴스', published: '2026-12-01T00:00:00Z' }] as never}
+      disclosures={[{ rceptNo: '1', title: '증권신고서(지분증권)', date: '2026-12-01' }] as never} />);
+    return [...container.querySelectorAll('main h2')].map(h => h.childNodes[0].textContent!.trim());
+  };
+  const base = { id: 'o', name: '순서', listingType: 'general', links: { dart: 'https://dart.fss.or.kr/x' } } as const;
+  it('before listing: issues, price, comparison, float, facts, then news, filings, originals', () => {
+    expect(heads(rec({ ...base, dates: { registrationFiled: '2026-12-01' } }))).toEqual(['상장 과정의 이슈와 조치', '공모가 산정', '수요예측·청약', '인수단', '비교회사', '유통가능물량과 보호예수', '상장 후 성과', '회사 정보', '재무 요약', '최근 기사', 'DART 공시', '원문']);
+  });
+  it('after listing: performance, company and financials come first', () => {
+    expect(heads(rec({ ...base, dates: { listing: '2026-12-22' } })).slice(0, 5)).toEqual(['상장 후 성과', '회사 정보', '재무 요약', '상장 과정의 이슈와 조치', '공모가 산정']);
   });
 });

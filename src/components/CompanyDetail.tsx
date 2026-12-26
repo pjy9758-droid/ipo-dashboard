@@ -120,6 +120,93 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
   const soon = pending(r, today);
   /** 아직 없는 값: 언제 나오는지 (상장 전), 아니면 줄표 */
   const wait = (step: Step): ReactNode => { const t = soon(step); return t ? <span className={s.wait}>{t[0]}{t[1] && <> <span>({t[1]})</span></>}</span> : DASH; };
+  const listed = !isMerger && r.dates.listing != null && r.dates.listing <= today;
+  const offering = (
+        <div className={s.grid} data-testid="offering">
+          <section>
+            <h2>공모가 산정</h2>
+            <dl className={s.dl} data-testid="offer">
+              <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : wait('filing')}</dd>
+              <dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : wait('price')} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
+              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : wait('filing')}</dd>
+              <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : wait('filing')}</dd>
+              <dt>공모주식수</dt><dd>{offeredShares(r) != null ? shares(offeredShares(r)) : wait('filing')}</dd>
+              <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : wait('filing')}</dd>
+              <dt>액면가</dt><dd>{r.offer.faceValue != null ? fmtWon(r.offer.faceValue) : wait('filing')}</dd>
+            </dl>
+          </section>
+          <section>
+            <h2>수요예측·청약</h2>
+            <dl className={s.dl} data-testid="schedule">
+              <dt>확약 비율</dt><dd>{r.results.lockupRatio != null ? fmtPct(r.results.lockupRatio, 2) : wait('demand')}</dd>
+              <dt>기관 배정</dt><dd>{r.offer.allotment?.institution != null ? group(r.offer.allotment.institution) : wait('filing')}</dd>
+              <dt>일반 배정</dt><dd>{r.offer.allotment?.retail != null ? group(r.offer.allotment.retail) : wait('filing')}</dd>
+              <dt>우리사주 배정</dt><dd>{r.offer.allotment?.employee != null ? group(r.offer.allotment.employee) : wait('filing')}</dd>
+              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : wait('filing')}</dd>
+              <dt>배정 공고</dt><dd>{r.dates.allotmentNotice ? dot(r.dates.allotmentNotice) : wait('filing')}</dd>
+              <dt>납입·환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : r.dates.payment ?? r.dates.refund ? dot(r.dates.payment ?? r.dates.refund) : wait('filing')}</dd>
+            </dl>
+          </section>
+
+          <section>
+            <h2>인수단</h2>
+            {r.offer.syndicate?.length ? (
+              <table className={s.tbl} data-testid="syndicate">
+                <thead><tr><th>증권사</th><th>역할</th><th>인수 주식</th></tr></thead>
+                <tbody>{r.offer.syndicate.map(x => (
+                  <tr key={x.name}><td>{x.name}</td><td>{x.role ?? DASH}</td><td>{shares(x.shares)}</td></tr>
+                ))}</tbody>
+              </table>
+            ) : <dl className={s.dl}><dt>대표주관</dt><dd>{r.offer.underwriters.join(', ') || DASH}</dd></dl>}
+          </section>
+        </div>
+  );
+  const facts = (
+        <div className={s.grid} data-testid="facts">
+          <section>
+            <h2>상장 후 성과 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
+            <dl className={s.dl}>
+              {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
+              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
+              {LATER.map(([k, label]) => (
+                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} none={wait('list')} />
+              ))}
+              {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
+                const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
+                return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
+                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)})</small></> : DASH}</dd></Fragment>;
+              })}
+              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} none={wait('list')} />
+              {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
+                <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
+            </dl>
+          </section>
+          <section>
+            <h2>회사 정보</h2>
+            <dl className={s.dl} data-testid="profile">
+              <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
+              {trackLabel(r) && <><dt className={trackWhy && s.noLine}>상장 트랙</dt><dd className={trackWhy && s.noLine} data-testid="track-row">{trackLabel(r)}</dd></>}
+              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why">{r.links.dart ? <a href={r.links.dart} target="_blank" rel="noopener noreferrer" title={trackWhy.by}>근거</a> : '근거'}: {trackWhy.q}</dd>}
+              {grade?.a && <><dt>기술평가</dt><dd data-testid="tech-grade">{gradeLines(grade).map(t => <span key={t} className={s.gradeLine}>{t}</span>)}</dd></>}
+              <dt>대표이사</dt><dd>{p?.ceo ?? DASH}</dd>
+              <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>
+              <dt>소속부</dt><dd>{p?.companyType ?? DASH}</dd>
+              <dt>종목코드</dt><dd>{r.stockCode ?? DASH}</dd>
+              <dt>소재지</dt><dd>{p?.address ?? DASH}</dd>
+              <dt>홈페이지·전화</dt><dd>{[p?.homepage, p?.phone].some(Boolean) ? <MetaLine parts={[p?.homepage, p?.phone]} /> : DASH}</dd>
+            </dl>
+          </section>
+          <section>
+            <h2>재무 요약{r.dates.preReviewFiled ? ` (${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년)` : ''} <small className={s.unit}>예비심사 청구 때 낸 최근 사업연도 (연도는 추정)</small></h2>
+            <dl className={s.dl} data-testid="financials">
+              <dt>매출액</dt><dd>{fmtMil(r.financials?.revenue)}</dd>
+              <dt>세전이익</dt><dd className={signCls(r.financials?.pretaxIncome)}>{fmtMil(r.financials?.pretaxIncome)}</dd>
+              <dt>순이익</dt><dd className={signCls(r.financials?.netIncome)}>{fmtMil(r.financials?.netIncome)}</dd>
+              <dt>자기자본</dt><dd className={signCls(r.financials?.equity)}>{fmtMil(r.financials?.equity)}</dd>
+            </dl>
+          </section>
+        </div>
+  );
   return (
     <>
       <SiteNav current="company" />
@@ -157,103 +244,27 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
         <BidMix r={r} /></>}
 
         {brief ? <AiBriefBox b={brief} /> : <p className={s.summary} data-testid="summary">{companySummary(r, today)}</p>}
+        {/* 순서: 어떤 회사 → 문제는 없나 → 가격 근거 → 비교 → 물량 → 자세한 자료. 상장한 회사는 성과·회사 정보·재무를 요약 바로 아래로 (사용자 결정, 2026-12-26) */}
+        {listed && facts}
+        {issues && issues.list.length > 0 && <IssuesBox {...issues} />}
+        {isMerger ? <div className={s.grid}><MergerBox r={r} /><MergerCompany r={r} /></div> : offering}
         {peers && <PeersBox id={r.id} p={peers} recs={similarRecords} nowFin={nowFin} />}
         {r.listingType === 'general' && (float || r.links.dart) && <FloatBox entry={float} filing={r.links.dart} listing={r.dates.listing} today={today} />}
-
-        <div className={s.grid}>
-          {isMerger ? <MergerBox r={r} /> : <>
-          <section>
-            <h2>공모가 산정</h2>
-            <dl className={s.dl} data-testid="offer">
-              <dt>희망공모가</dt><dd>{r.offer.priceBandLow != null ? `${fmtWon(r.offer.priceBandLow)} ~ ${fmtWon(r.offer.priceBandHigh)}` : wait('filing')}</dd>
-              <dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : wait('price')} {bandPosition(r) && <small>{bandPosition(r)}</small>}</dd>
-              <dt>밸류에이션</dt><dd title={val?.title}>{val ? [val.main, val.sub.replace('\n', ', ')].filter(Boolean).join(' ') : wait('filing')}</dd>
-              <dt>비교회사</dt><dd data-testid="filing-peers">{peers?.peers.length ? peers.peers.join(', ') : wait('filing')}</dd>
-              <dt>공모주식수</dt><dd>{offeredShares(r) != null ? shares(offeredShares(r)) : wait('filing')}</dd>
-              <dt>신주·구주</dt><dd>{split ? <>{split.map(x => <span key={x} className={s.line}>{x}</span>)}</> : wait('filing')}</dd>
-              <dt>액면가</dt><dd>{r.offer.faceValue != null ? fmtWon(r.offer.faceValue) : wait('filing')}</dd>
-            </dl>
-          </section>
-          <section>
-            <h2>수요예측·청약</h2>
-            <dl className={s.dl} data-testid="schedule">
-              <dt>확약 비율</dt><dd>{r.results.lockupRatio != null ? fmtPct(r.results.lockupRatio, 2) : wait('demand')}</dd>
-              <dt>기관 배정</dt><dd>{r.offer.allotment?.institution != null ? group(r.offer.allotment.institution) : wait('filing')}</dd>
-              <dt>일반 배정</dt><dd>{r.offer.allotment?.retail != null ? group(r.offer.allotment.retail) : wait('filing')}</dd>
-              <dt>우리사주 배정</dt><dd>{r.offer.allotment?.employee != null ? group(r.offer.allotment.employee) : wait('filing')}</dd>
-              <dt>증거금률</dt><dd>{r.offer.depositRate ? `기관 ${r.offer.depositRate.institution ?? DASH}%, 일반 ${r.offer.depositRate.retail ?? DASH}%` : wait('filing')}</dd>
-              <dt>배정 공고</dt><dd>{r.dates.allotmentNotice ? dot(r.dates.allotmentNotice) : wait('filing')}</dd>
-              <dt>납입·환불</dt><dd>{r.dates.payment && r.dates.refund && r.dates.payment !== r.dates.refund ? `${dot(r.dates.payment)}, ${dot(r.dates.refund)}` : r.dates.payment ?? r.dates.refund ? dot(r.dates.payment ?? r.dates.refund) : wait('filing')}</dd>
-            </dl>
-          </section>
-
-          <section>
-            <h2>인수단</h2>
-            {r.offer.syndicate?.length ? (
-              <table className={s.tbl} data-testid="syndicate">
-                <thead><tr><th>증권사</th><th>역할</th><th>인수 주식</th></tr></thead>
-                <tbody>{r.offer.syndicate.map(x => (
-                  <tr key={x.name}><td>{x.name}</td><td>{x.role ?? DASH}</td><td>{shares(x.shares)}</td></tr>
-                ))}</tbody>
-              </table>
-            ) : <dl className={s.dl}><dt>대표주관</dt><dd>{r.offer.underwriters.join(', ') || DASH}</dd></dl>}
-          </section>
-          <section>
-            <h2>상장 후 성과 <small className={s.unit}>KIND 공모가 대비 주가 기준</small></h2>
-            <dl className={s.dl}>
-              {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
-              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
-              {LATER.map(([k, label]) => (
-                <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} none={wait('list')} />
-              ))}
-              {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
-                const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
-                return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
-                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)})</small></> : DASH}</dd></Fragment>;
-              })}
-              <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} none={wait('list')} />
-              {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
-                <dd data-testid="index-return" title="상장일 종가부터 최근 거래일 종가까지 (KRX)">{`${INDEX_LABEL[r.market]} ${fmtSignedPct(idxRet)}`}{curRet != null && Number.isFinite(curRet) ? ` (지수 대비 ${curRet - idxRet >= 0 ? '+' : ''}${((curRet - idxRet) * 100).toFixed(1)}%p)` : ''}</dd></>}
-            </dl>
-          </section>
-
-          </>}
-
-          {isMerger ? <MergerCompany r={r} /> : <>
-          <section>
-            <h2>회사 정보</h2>
-            <dl className={s.dl} data-testid="profile">
-              <dt>업종</dt><dd>{r.financials?.industry ?? DASH}</dd>
-              {trackLabel(r) && <><dt className={trackWhy && s.noLine}>상장 트랙</dt><dd className={trackWhy && s.noLine} data-testid="track-row">{trackLabel(r)}</dd></>}
-              {trackLabel(r) && trackWhy && <dd className={s.why} data-testid="track-why">{r.links.dart ? <a href={r.links.dart} target="_blank" rel="noopener noreferrer" title={trackWhy.by}>근거</a> : '근거'}: {trackWhy.q}</dd>}
-              {grade?.a && <><dt>기술평가</dt><dd data-testid="tech-grade">{gradeLines(grade).map(t => <span key={t} className={s.gradeLine}>{t}</span>)}</dd></>}
-              <dt>대표이사</dt><dd>{p?.ceo ?? DASH}</dd>
-              <dt>최대주주</dt><dd>{p?.largestHolder ? `${p.largestHolder}${p.largestHolderPct != null ? ` ${p.largestHolderPct}%` : ''}` : DASH}</dd>
-              <dt>소속부</dt><dd>{p?.companyType ?? DASH}</dd>
-              <dt>종목코드</dt><dd>{r.stockCode ?? DASH}</dd>
-              <dt>소재지</dt><dd>{p?.address ?? DASH}</dd>
-              <dt>홈페이지·전화</dt><dd>{[p?.homepage, p?.phone].some(Boolean) ? <MetaLine parts={[p?.homepage, p?.phone]} /> : DASH}</dd>
-            </dl>
-          </section>
-          <section>
-            <h2>재무 요약{r.dates.preReviewFiled ? ` (${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년)` : ''} <small className={s.unit}>예비심사 청구 때 낸 최근 사업연도 (연도는 추정)</small></h2>
-            <dl className={s.dl} data-testid="financials">
-              <dt>매출액</dt><dd>{fmtMil(r.financials?.revenue)}</dd>
-              <dt>세전이익</dt><dd className={signCls(r.financials?.pretaxIncome)}>{fmtMil(r.financials?.pretaxIncome)}</dd>
-              <dt>순이익</dt><dd className={signCls(r.financials?.netIncome)}>{fmtMil(r.financials?.netIncome)}</dd>
-              <dt>자기자본</dt><dd className={signCls(r.financials?.equity)}>{fmtMil(r.financials?.equity)}</dd>
-            </dl>
-          </section></>}
-        </div>
-        {issues && issues.list.length > 0 && <IssuesBox {...issues} />}
+        {!listed && !isMerger && facts}
         {history.length > 0 && <HistoryBox events={history} />}
-
-        <section className={s.links}>
-          <h2>원문</h2>
-          {r.links.dart ? <a href={r.links.dart} target="_blank" rel="noreferrer">DART 증권신고서 ↗</a> : !isMerger && <span>DART 증권신고서 {DASH}</span>}
-          {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : !isMerger && <span>KIND 예비심사 상세 {DASH}</span>}
-          <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
-        </section>
+        {news.length > 0 && (
+          <section className={s.full} data-testid="company-news">
+            <h2>최근 기사 <small className={s.unit}>주요 언론사, 최근 180일</small></h2>
+            <ul className={s.news}>
+              {news.map(n => (
+                <li key={n.url}>
+                  <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
+                  <MetaLine parts={[n.source, fmtYMD(toKstDate(n.published))]} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {disclosures.length > 0 && (
           <section className={s.full} data-testid="disclosures">
             <h2>DART 공시 <small className={s.unit}>최근 1년, 최신 30건</small></h2>
@@ -268,19 +279,12 @@ export function CompanyDetail({ record: r, today, news = [], disclosures = [], i
             </ul>
           </section>
         )}
-        {news.length > 0 && (
-          <section className={s.full} data-testid="company-news">
-            <h2>최근 기사 <small className={s.unit}>주요 언론사, 최근 180일</small></h2>
-            <ul className={s.news}>
-              {news.map(n => (
-                <li key={n.url}>
-                  <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a>
-                  <MetaLine parts={[n.source, fmtYMD(toKstDate(n.published))]} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        <section className={s.links}>
+          <h2>원문</h2>
+          {r.links.dart ? <a href={r.links.dart} target="_blank" rel="noreferrer">DART 증권신고서 ↗</a> : !isMerger && <span>DART 증권신고서 {DASH}</span>}
+          {r.links.kind ? <a href={r.links.kind} target="_blank" rel="noreferrer">KIND 예비심사 상세 ↗</a> : !isMerger && <span>KIND 예비심사 상세 {DASH}</span>}
+          <p className={s.note}>숫자는 DART 공시 원문과 KIND에서 자동으로 읽어 온 값. 투자 판단 전 원문 확인 필요.</p>
+        </section>
       </main>
     </>
   );
