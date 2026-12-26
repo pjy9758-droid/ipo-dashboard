@@ -486,30 +486,30 @@ describe('회색 글씨는 읽힌다', () => {
   it('no text uses the paler greys', () => { for (const f of readdirSync('src/components').filter(x => x.endsWith('.css') && !/^shiba/.test(x))) expect(readFileSync(`src/components/${f}`, 'utf-8')).not.toMatch(/[ {;]color: var\(--g400\)/); expect(g).not.toMatch(/[ {;]color: var\(--g400\)/); });
 });
 
-describe('메인: 회색 바탕에 흰 상자', () => {
-  const css = readFileSync('src/components/dashboard.module.css', 'utf-8'), hp = readFileSync('src/components/homepricing.module.css', 'utf-8'), hx = readFileSync('src/components/homeextras.module.css', 'utf-8');
-  it('the home and company pages have the grey ground', () => {
-    expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/body:has\(\[data-boxes\]\) \{ background: var\(--g100\); \}/); for (const f of ['Dashboard', 'CompanyDetail']) expect(readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('data-boxes=""');
+describe('메인과 기업 상세: 회색 바탕에 떠 있는 부드러운 상자', () => {
+  const read = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf-8'), g = readFileSync('src/app/globals.css', 'utf-8');
+  const css = read('dashboard'), co = read('company');
+  it('one set of tokens holds the ground, the box and its soft edge; phones get a smaller side margin', () => {
+    expect(g).toMatch(/--ground: #f5f5f5; --box: #fff; --box-r: 24px; --box-gap: 22px; --box-side: -24px; --box-pad: 22px 24px;/);
+    expect(g).toMatch(/@media \(max-width: 960px\) \{ :root \{ --box-r: 22px; --box-gap: 16px; --box-side: -8px; --box-pad: 20px 16px; --box-shade: [^;]+; \} \}/);
+    expect(g).toMatch(/body:has\(\[data-boxes\]\) \{ background: var\(--ground\); --g50: #f9f9f9; \}/);
+    for (const f of ['Dashboard', 'CompanyDetail']) expect(readFileSync(`src/components/${f}.tsx`, 'utf-8')).toContain('data-boxes=""');
   });
-  it('on the company page every block is a box of its own, edge to edge on phones; the red bar stays inside the summary box only', () => {
-    const co = readFileSync('src/components/company.module.css', 'utf-8');
-    expect(co).toMatch(/\.boxes > :not\(\.head, \.grid, \.postponedNote\), \.boxes > \.grid > \* \{ margin: 14px -24px 0; padding: 22px 24px; border: 0; border-radius: 14px; background: #fff; \}/);
-    expect(co).toMatch(/@media \(max-width: 860px\) \{\n  \.boxes > :not\(\.head, \.grid, \.postponedNote\), \.boxes > \.grid > \* \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/);
-    expect(co).toMatch(/@media \(min-width: 1200px\) \{ \.boxes > \.grid \{ gap: 12px; \} \.boxes > \.grid > \* \{ padding: 22px 20px; \} \}/);   // 세 칸으로 나눠도 안쪽 너비가 전과 같게
-    expect(co).toMatch(/\.boxes > \.ai:not\(\.noBar\)::before, \.boxes > \.summary::before \{[^}]*background: var\(--accent\)/);
+  it('the edge melts: no line, a wide shadow that falls below the box and never reaches the box above it', () => {
+    const all = [...g.matchAll(/--box-shade: ([^;]+);/g)].map(m => m[1]), gaps = [22, 16]; expect(all).toHaveLength(2);
+    all.forEach((e, i) => { const parts = [...e.matchAll(/0 (\d+)px (\d+)px (?:(-\d+)px )?rgba\(25, 31, 50/g)]; expect(parts.length).toBe(3); for (const [, y, blur, spread] of parts) expect(+blur + +(spread ?? 0) - +y, e).toBeLessThanOrEqual(gaps[i]); });
   });
-  it('boxes grow into the page margin, so nothing inside gets narrower; on phones they run edge to edge', () => {
-    expect(css).toMatch(/\.flow, \.weekTop, \.listAnchor, \.trend, \.facts \{ margin: 14px -24px 0; padding: 22px 24px; [^}]*background: #fff;/); expect(hp).toMatch(/^\.wrap \{ margin: 14px -24px 0; padding: 22px 24px; background: #fff;/m);
-    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop, \.listAnchor, \.facts, \.bottom \.news, \.bottom \.news \+ \.news \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/);
-    expect(hp).toMatch(/  \.wrap \{ margin: 10px -20px 0; padding: 20px; border-radius: 0; \}/); expect(hx).toMatch(/\[data-testid='allot'\] \{ order: 1; margin: 10px -20px 0; border-radius: 0; padding: 20px; \}/);
+  it('every box on both pages uses the tokens', () => {
+    for (const [f, n] of [['dashboard', 3], ['homepricing', 1], ['homeextras', 1], ['company', 1]] as const) expect((read(f).match(/border-radius: var\(--box-r\); background: var\(--box-fill\); box-shadow: var\(--box-shade\);/g) ?? []).length, f).toBe(n);
+    expect(css).toMatch(/\.listhead \{[^}]*background: var\(--box, #fff\);/);
   });
+  it('the red bar stays inside the summary box only', () => { expect(co).toMatch(/\.boxes > \.ai:not\(\.noBar\)::before, \.boxes > \.summary::before \{[^}]*background: var\(--accent\)/); });
 });
 
 describe('메인 맨 위 문장', () => {
   const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-  it('sits on white that runs edge to edge from the menu, without clipping the filter menus', () => {
-    expect(css).toMatch(/\.heroTop, \.hero \{ isolation: isolate; background: none; \}/);
-    expect(css).toMatch(/\.heroTop::before, \.hero::before \{[^}]*z-index: -1;[^}]*box-shadow: 0 0 0 100vmax #fff; clip-path: inset\(0 -100vmax\); \}/);
+  it('the bar that follows the scroll hides what passes under it from edge to edge, without clipping the filter menus', () => {
+    expect(css).toMatch(/\.heroTop::before \{[^}]*z-index: -1; background: var\(--ground\); box-shadow: 0 0 0 100vmax var\(--ground\); clip-path: inset\(0 -100vmax\); \}/);
     expect(css).not.toMatch(/\.heroTop \{[^}]*(clip-path|overflow)/);
   });
   it('is 40px on PC only; phones keep their size', () => { expect(css).toMatch(/@media \(min-width: 961px\) \{[^@]*\.hero h1 \{ font-size: var\(--t-num\);/); });

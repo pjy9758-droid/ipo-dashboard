@@ -183,7 +183,7 @@
 @media (max-width: 960px) { .qItem { grid-template-columns: 1fr 90px 90px; } .qItem > :nth-child(3) { display: none; } }
 
 /* 틀 고정: 목록 머리글 */
-.listhead { position: sticky; top: var(--stick); z-index: 2; background: #fff; border-bottom: 1px solid var(--g100); }
+.listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--box, #fff); border-bottom: 1px solid var(--g100); }
 
 /* 맨 위 문장 아래: 지금 수요예측·청약 중인 회사 */
 .heroNow { margin-top: 18px; display: flex; flex-direction: column; gap: 8px; }
@@ -569,17 +569,16 @@
 @media (min-width: 1241px) { .list.flList .col b { letter-spacing: -.045em; } .list.flList .col > span { letter-spacing: -.05em; } }
 @media (max-width: 340px) { .fact span { font-size: 13px; letter-spacing: -.03em; } .pcOnlyNote { font-size: 12px; } }
 
-/* 메인의 칸은 회색 바탕 위의 흰 상자. 상자를 바깥 여백 쪽으로 넓혀 안쪽 너비는 그대로 둔다 */
-.flow, .weekTop, .listAnchor, .trend, .facts { margin: 14px -24px 0; padding: 22px 24px; border: 0; border-radius: 14px; background: #fff; }
-.flow { padding: 0 24px; } .main { padding-top: 0; } .listAnchor > :first-child { margin-top: 0; }
-.watch, .bottom { gap: 14px; margin: 14px -24px 0; } .wCard { padding: 22px 24px; border-radius: 14px; background: #fff; }
-.bottom .news, .bottom .news + .news { margin: 0; padding: 22px 24px; border-radius: 14px; background: #fff; }
-@media (max-width: 960px) { .weekTop, .listAnchor, .facts, .bottom .news, .bottom .news + .news { margin: 10px -20px 0; padding: 20px; border-radius: 0; } .bottom { display: block; margin: 0; } }
-/* 맨 위 문장은 메뉴와 이어진 흰 바탕 위에. 흰색은 화면 끝까지 가되, 필터 메뉴가 잘리지 않게 뒤에 깐 층만 넓힌다 */
-.heroTop, .hero { isolation: isolate; background: none; } .hero { position: relative; display: flow-root; }
-.heroTop::before, .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); }
+/* 메인의 칸은 회색 바탕에 떠 있는 상자 (값은 globals.css). 바깥 여백 쪽으로 넓혀 PC에서는 안쪽 너비가 줄지 않는다 */
+.flow, .weekTop, .listAnchor, .trend, .facts { margin: var(--box-gap) var(--box-side) 0; padding: var(--box-pad); border: 0; border-radius: var(--box-r); background: var(--box-fill); box-shadow: var(--box-shade); }
+.flow { padding-top: 0; padding-bottom: 0; } .main { padding-top: 0; } .listAnchor > :first-child { margin-top: 0; }
+.watch, .bottom { gap: var(--box-gap); margin: var(--box-gap) var(--box-side) 0; } .wCard { padding: var(--box-pad); border-radius: var(--box-r); background: var(--box-fill); box-shadow: var(--box-shade); }
+.bottom .news, .bottom .news + .news { margin: 0; padding: var(--box-pad); border-radius: var(--box-r); background: var(--box-fill); box-shadow: var(--box-shade); }
+@media (max-width: 960px) { .bottom { display: block; margin-top: 0; } .bottom .news, .bottom .news + .news { margin-top: var(--box-gap); } }
+/* 맨 위 줄은 내려도 따라오므로, 밑으로 지나가는 내용을 화면 끝까지 가린다. 필터 메뉴가 잘리지 않게 뒤에 깐 층만 넓힌다 */
+.heroTop { isolation: isolate; background: none; }
+.heroTop::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 @media (min-width: 961px) {
-  .heroTop::before { top: -24px; }
-  .hero { padding-bottom: 34px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
+  .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
 }
-@media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 24px; } }
+@media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 12px; } }

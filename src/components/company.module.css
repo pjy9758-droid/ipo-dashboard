@@ -179,7 +179,7 @@
 
 /* 휴대폰: 값은 되도록 통째로 두고, 칸보다 긴 것(누리집 주소, 날짜 범위)만 칸 안에서 줄을 바꾼다 */
 @media (max-width: 640px) {
-  .dl dd b, .dl dd span { display: inline-block; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+  .dl dd b, .dl dd span { display: inline-block; max-width: 100%; text-wrap: balance; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
   .dl dd .gradeLine { display: block; }
   .keyfacts > div { min-width: 0; padding-right: 10px; }
   .keyfacts dd { white-space: normal; }
@@ -209,18 +209,16 @@
 .why details[open] summary { display: block; margin-bottom: 2px; }
 .why details[open] summary::after { margin-bottom: -1px; transform: rotate(-135deg); }
 
-/* 회색 바탕에 흰 상자: 칸마다 상자 하나. 바깥 여백 쪽으로 넓혀 안쪽 너비를 지킨다 (메인과 같은 모양) */
-.boxes > :not(.head, .grid, .postponedNote), .boxes > .grid > * { margin: 14px -24px 0; padding: 22px 24px; border: 0; border-radius: 14px; background: #fff; }
-.boxes > .grid { gap: 14px; margin: 14px -24px 0; } .boxes > .grid > * { margin: 0; min-width: 0; }
+/* 회색 바탕에 떠 있는 상자: 칸마다 하나 (메인과 같은 값, globals.css) */
+.boxes > :not(.head, .grid, .postponedNote), .boxes > .grid > * { margin: var(--box-gap) var(--box-side) 0; padding: var(--box-pad); border: 0; border-radius: var(--box-r); background: var(--box-fill); box-shadow: var(--box-shade); }
+.boxes > .grid { gap: var(--box-gap); margin: var(--box-gap) var(--box-side) 0; } .boxes > .grid > * { margin: 0; min-width: 0; }
 .boxes > .head { margin-bottom: 26px; }
-.boxes > .timeline, .boxes > .keyfacts { padding-top: 2px; padding-bottom: 2px; }
+.boxes > .timeline, .boxes > .keyfacts { padding-top: 4px; padding-bottom: 4px; }
 /* 한눈 요약의 빨간 줄은 상자 안쪽에 */
 .boxes > .ai:not(.noBar), .boxes > .summary { position: relative; padding-left: 49px; }
-.boxes > .ai:not(.noBar)::before, .boxes > .summary::before { content: ''; position: absolute; left: 24px; top: 22px; bottom: 22px; width: 3px; background: var(--accent); }
-@media (max-width: 860px) {
-  .boxes > :not(.head, .grid, .postponedNote), .boxes > .grid > * { margin: 10px -20px 0; padding: 20px; border-radius: 0; }
-  .boxes > .grid { gap: 10px; margin: 10px -20px 0; } .boxes > .grid > * { margin: 0; }
+.boxes > .ai:not(.noBar)::before, .boxes > .summary::before { content: ''; position: absolute; left: 24px; top: 24px; bottom: 24px; width: 3px; background: var(--accent); }
+@media (max-width: 960px) {
   .boxes > .head { margin-bottom: 20px; } .boxes > .timeline, .boxes > .keyfacts { padding-top: 6px; padding-bottom: 6px; }
-  .boxes > .ai:not(.noBar), .boxes > .summary { padding-left: 37px; } .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { left: 20px; top: 20px; bottom: 20px; }
+  .boxes > .ai:not(.noBar), .boxes > .summary { padding-left: 33px; } .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { left: 16px; top: 22px; bottom: 22px; }
 }
-@media (min-width: 1200px) { .boxes > .grid { gap: 12px; } .boxes > .grid > * { padding: 22px 20px; } }
+@media (min-width: 1200px) { .boxes > .grid > * { padding: 22px 18px; } }   /* 세 칸으로 나눠도 안쪽 너비가 줄지 않게 */

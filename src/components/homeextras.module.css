@@ -1,5 +1,5 @@
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px -24px 0; }
-.card { border-radius: 14px; padding: 22px 24px; background: #fff; min-width: 0; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--box-gap); margin: var(--box-gap) var(--box-side) 0; }
+.card { padding: var(--box-pad); border-radius: var(--box-r); background: var(--box-fill); box-shadow: var(--box-shade); min-width: 0; }
 .card h3 { margin: 0 0 12px; font-size: var(--t-sec); letter-spacing: -.03em; font-weight: 700; }
 .card h3 small { font-size: var(--t-help); color: var(--g500); font-weight: 500; margin-left: 6px; }
 .level { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--t-page); font-weight: 800; letter-spacing: -.02em; }
@@ -42,8 +42,8 @@
 @media (max-width: 960px) {
   .page[class] { display: flex; flex-direction: column; }
   .stack, .stack .row { display: contents; }
-  .stack [data-testid='temp'] { margin: 10px -20px 0; border-radius: 0; padding: 20px; }
-  .stack [data-testid='allot'] { order: 1; margin: 10px -20px 0; border-radius: 0; padding: 20px; }
+  .stack [data-testid='temp'] { margin: var(--box-gap) var(--box-side) 0; }
+  .stack [data-testid='allot'] { order: 1; margin: var(--box-gap) var(--box-side) 0; }
   .page > p { order: 2; }   /* PC 안내 문구는 계산기 아래 */
 }
 .parts { display: inline-block; font-size: var(--t-label); }
