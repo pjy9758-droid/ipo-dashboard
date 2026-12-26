@@ -68,3 +68,16 @@ describe('같은 제도를 다룬 비슷한 기사는 하나만', () => {
     expect(onePerTopic(xs)).toEqual(xs);
   });
 });
+
+import { isIpoTopic } from '@/lib/policy-filter';
+describe('공모와 상관없는 수요예측과 다시 퍼 온 기사', () => {
+  it('drops 수요예측 that means forecasting demand for goods or water', () => {
+    for (const t of ['부산항만공사, 신항 웅동하수처리수 살수차 용수로 재활용… AI 수요예측 도입', '임팩티브AI, 수요예측 솔루션 ‘딥플로우 포어캐스트’ 개편', '농식품부, 쌀 수요예측 제도 개선 추진', '코스닥 상장사 임팩티브, AI 수요예측 시스템 도입']) {
+      expect(isPolicyNews(t), t).toBe(false); expect(isIpoTopic(t), t).toBe(false);
+    }
+  });
+  it('keeps 수요예측 of an offering', () => {
+    for (const t of ['코너스톤·사전수요예측 본격 도입…자본시장법 시행령 의결', '금투협, 수요예측 참여 요건 강화', 'IPO 수요예측 제도 개편안 발표', '금융위, 기관 수요예측 허수 청약 규제 도입']) expect(isPolicyNews(t), t).toBe(true);
+  });
+  it('drops share pages that carry an old article under a new date', () => { expect(isPolicyNews('IPO 공모주 ‘단타’ 차단, 코너스톤 제도 13일부터 시행｜퍼가기')).toBe(false); expect(isPolicyNews('IPO 공모주 ‘단타’ 차단, 코너스톤 제도 13일부터 시행')).toBe(true); });
+});

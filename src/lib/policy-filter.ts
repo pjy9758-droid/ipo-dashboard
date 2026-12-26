@@ -12,13 +12,19 @@ const CHANGE = /제도|규정|개정|개편|완화|강화|도입|시행|의무�
 const BY_REGULATOR = /^(?:\[[^\]]*\]\s*)?(?:금융위|금감원|금융당국|금융감독원|금융위원회|한국거래소|거래소|코스닥시장본부|정부|국회|금투협|금융투자협회).*(?:확대|개선|추진|기준|규제|보완|책임)/;
 /** 회사 한 곳의 상장·주가·소송 이야기, 증시 코너 기사 */
 const COMPANY_STORY = /엑스레이|IPO\s?챗|시그널|특징주|리포트|\[[^\]]*\sIPO\]|몸값|수익성|접는다|판다|무산|돌입|돌파|시동|탄력|철회|소송|제재|승인|반토막|광고|급락주|上$|행사|세미나|표창|실종|피해|좌담/;
+/** '수요예측'은 물건·물·전력이 얼마나 쓰일지 내다본다는 뜻으로도 흔하다. 공모 이야기라는 다른 단서가 있을 때만 센다 */
+const OFFERING = /IPO|공모|상장(?!사)|코너스톤|주관사|증권|청약|기관|의무보유|확약|금융위|금감원|금투협|금융투자협회|금융당국|거래소/;
+const otherForecast = (t: string) => /수요\s?예측/.test(t) && (/(?:AI|인공지능)[^,…·]{0,6}수요\s?예측|수요\s?예측\s?(?:솔루션|시스템|모델|프로젝트)/.test(t) || !OFFERING.test(t));
+/** 언론사의 '퍼가기' 페이지: 지난 기사가 새 날짜로 다시 잡힌다 */
+const REPOST = /[|｜]\s*퍼가기\s*$/;
+const offTopic = (t: string) => NOT_IPO.test(t) || otherForecast(t) || REPOST.test(t);
 /** 정책 기사: 제도 이름과 '바뀐다'는 말이 함께 있고, 회사 한 곳의 이야기가 아닌 것 (기관 이름은 없어도 된다) */
 export function isPolicyNews(title: string): boolean {
-  return POLICY_TOPIC.test(title) && !NOT_IPO.test(title) && SUBJECT.test(title) && (CHANGE.test(title) || BY_REGULATOR.test(title)) && !COMPANY_STORY.test(title);
+  return POLICY_TOPIC.test(title) && !offTopic(title) && SUBJECT.test(title) && (CHANGE.test(title) || BY_REGULATOR.test(title)) && !COMPANY_STORY.test(title);
 }
 /** 기관이 낸 자료(보도자료)라 기관 이름이 제목에 없어도 되는 경우 */
 export function isIpoTopic(title: string): boolean {
-  return POLICY_TOPIC.test(title) && !NOT_IPO.test(title);
+  return POLICY_TOPIC.test(title) && !offTopic(title);
 }
 const CASE = /승인|미승인|소송|건\s*공개|적발|기념식|자료\s*받|정정요구|\d+%|점검|제재|과징금|검찰|고발/;
 export function isRegulationNews(title: string): boolean {
