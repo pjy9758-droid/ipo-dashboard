@@ -6,20 +6,17 @@ import { THEME_GROUPS } from '@/lib/themes';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
-import { ALL_TYPES, yearlyStats, pricingByPeriod, horizonReturns, HORIZONS, type YearStats, type PeriodUnit, type LongPrices } from '@/lib/yearly';
+import { ALL_TYPES, yearlyStats, horizonReturns, HORIZONS, type YearStats, type LongPrices } from '@/lib/yearly';
 import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD } from '@/lib/format';
 
 const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
-import { PricingGroups } from './PricingGroups';
-import { periodName } from '@/lib/pricing';
 import { YearCompare } from './YearCompare';
 import { PerformanceSection } from './PerformanceSection';
 import { useUrlState } from '@/lib/url-state';
 import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
-import h from './homepricing.module.css';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 
@@ -42,10 +39,6 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   const listedYears = years;
   const bench = useMemo(() => benchmarkByYear(records, index, today), [records, index, today]);
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
-  const [unit, setUnit] = useUrlState<PeriodUnit>('unit', 'year');
-  const [pYear, setPYear] = useUrlState('year', openYear(today), { ok: y => y >= 2016 && y <= Number(today.slice(0, 4)) });
-  const periods = useMemo(() => { const ps = pricingByPeriod(records, today, unit, pYear); return (unit === 'year' ? ps.reverse() : ps).map(p => ({ ...p, name: periodName(p.key), listed: p.general })); }, [records, today, unit, pYear]);
-  const ty = today.slice(0, 4), mm = today.slice(5, 7), nowKey = unit === 'year' ? ty : unit === 'quarter' ? `${ty}Q${Math.ceil(Number(mm) / 3)}` : `${ty}-${mm}`;
   const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
   const first = years.at(-1)!.year, last = years[0].year;
@@ -88,24 +81,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 </>}
 
       {show('pricing') && <>
-      <section className={s.sec} data-testid="pricing">
-        <header className={h.head}><h2>수요예측 성과</h2><small>경쟁률은 중간값, 확약과 첫날은 평균, 줄을 누르면 회사 목록</small></header>
-        <div className={s.filter} role="group" aria-label="기간 단위">
-          {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
-            <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>
-          ))}
-          <SlideLine pick />
-          {unit !== 'year' && (
-            <select className={s.sel} aria-label="연도" value={pYear} onChange={e => setPYear(Number(e.target.value))}>
-              {years.map(y => <option key={y.year} value={y.year}>{y.year}년</option>)}
-            </select>
-          )}
-        </div>
-        <PricingGroups key={`${unit}${pYear}`} items={periods} now={nowKey} bars={['band']} nums={{ title: '수요예측과 첫날 평균', cols: [
-          { label: '기관경쟁률', get: y => fmtComp(y.medianInst) }, { label: '확약', get: y => fmtPct(y.avgLockup, 1) }, { label: '첫날', get: y => signed(y.avgFirstDay) }] }} />
-      </section>
-
-      <section className={s.sec} data-testid="qpricing"><QuarterPricing rows={records} today={today} /></section>
+      <section className={s.sec} data-testid="pricing"><QuarterPricing rows={records} today={today} /></section>
 
 </>}
 

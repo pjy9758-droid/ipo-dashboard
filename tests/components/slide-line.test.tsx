@@ -52,7 +52,7 @@ describe('하나만 고르는 선택지의 빨간 줄', () => {
     cleanup(); const many = render(<div><button id="a" type="button" data-check="filter" aria-pressed="true">일반</button><SlideLine pick /></div>); expect(line(many.container).hidden).toBe(true);
   });
   it('every pick-one group carries the line', () => {
-    for (const [f, n] of [['CompeteBoard', 3], ['LeagueBoard', 1], ['ListingsBoard', 1], ['OverhangBoard', 1], ['PerformanceSection', 2], ['QuarterPricing', 1], ['StatsBoard', 3], ['YearCompare', 1], ['DisclosureSearch', 1], ['RisksBoard', 1]] as const)
+    for (const [f, n] of [['CompeteBoard', 3], ['LeagueBoard', 1], ['ListingsBoard', 1], ['OverhangBoard', 1], ['PerformanceSection', 2], ['QuarterPricing', 1], ['StatsBoard', 2], ['YearCompare', 1], ['DisclosureSearch', 1], ['RisksBoard', 1]] as const)
       expect([f, (readFileSync(`src/components/${f}.tsx`, 'utf8').match(/<SlideLine pick/g) ?? []).length]).toEqual([f, n]);
     expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/\[data-slid\]:has\(> \[data-slide="pick"\]\) button\[aria-pressed="true"\]:not\(\[data-check\]\) \{ border-bottom-color: transparent !important; \}/);
   });

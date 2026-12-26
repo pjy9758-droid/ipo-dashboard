@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { HomePricing } from '@/components/HomePricing';
-import { pricingGroups } from '@/lib/pricing';
 import { rec } from '../helpers/record';
 
 afterEach(cleanup);
@@ -44,5 +43,10 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
 describe('펼친 회사 목록 (휴대폰)', () => {
   it('names and underwriters wrap instead of being cut', () => {
     expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/@media \(max-width: 960px\) \{ \.panel li a > span:first-child :is\(b, span\) \{ white-space: normal; overflow: visible;/);
+  });
+});
+describe('통계의 네 묶음', () => {
+  it('sit two by two on narrow PC screens, with the period names shown again', () => {
+    expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{[^@]*\.four \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^@]*\.four \.ratios em \{ display: block;/);
   });
 });

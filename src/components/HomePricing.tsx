@@ -22,7 +22,7 @@ export function HomePricing({ rows, today, onPick }: { rows: IpoRecord[]; today:
         <Link href="/stats/pricing/">연도별·월별 보기</Link>
       </header>
       <PricingGroups items={qs} now={qs[qs.length - 1].key} bars={['band', 'first']} onPick={(k, q) => onPick(`${q.name} ${of[k][0]}`, q.records.filter(of[k][1]).map(r => r.id))}
-        nums={{ title: '경쟁률 중간값', cols: [{ label: '기관', id: 'hp-inst', get: q => fmtComp(q.medianComp) }, { label: '일반', id: 'hp-retail', get: q => fmtComp(q.medianRetail) }] }} />
+        nums={[{ id: 'comp', listed: true, title: '경쟁률 중간값', cols: [{ label: '기관', id: 'hp-inst', get: q => fmtComp(q.medianComp) }, { label: '일반', id: 'hp-retail', get: q => fmtComp(q.medianRetail) }] }]} />
     </section>
   );
 }

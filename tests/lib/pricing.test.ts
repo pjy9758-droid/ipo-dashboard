@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { quarterlyPricing, pricingGroups } from '@/lib/pricing';
+import { quarterlyPricing } from '@/lib/pricing';
 import { rec } from '../helpers/record';
 
 const L = (id: string, listing: string, p: number, comp?: number, close?: number, extra = {}) => rec({ id, name: id, dates: { listing },
@@ -24,21 +24,5 @@ describe('quarterlyPricing', () => {
   });
   it('limits to the last n quarters that have listings', () => {
     expect(quarterlyPricing(rows, '2026-12-15', 1).length).toBe(1);
-  });
-});
-
-describe('pricingGroups', () => {
-  it('by year: every year with listings, newest first', () => {
-    const more = [...rows, L('g', '2025-03-01', 12000, 300, 15000)];
-    expect(pricingGroups(more, '2026-12-15', 'year').map(x => [x.quarter, x.listed])).toEqual([['2026', 4], ['2025', 1]]);
-  });
-  it('by quarter: quarters of the chosen year', () => {
-    const more = [...rows, L('g', '2025-03-01', 12000, 300, 15000)];
-    expect(pricingGroups(more, '2026-12-15', 'quarter', 2026).map(x => x.quarter)).toEqual(['2026 4Q', '2026 3Q']);
-    expect(pricingGroups(more, '2026-12-15', 'quarter', 2025).map(x => x.quarter)).toEqual(['2025 1Q']);
-  });
-  it('by month: months of the chosen year', () => {
-    const g = pricingGroups(rows, '2026-12-15', 'month', 2026);
-    expect(g.map(x => [x.quarter, x.listed])).toEqual([['2026.12', 1], ['2026.11', 1], ['2026.10', 1], ['2026.08', 1]]);
   });
 });

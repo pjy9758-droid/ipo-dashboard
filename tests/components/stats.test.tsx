@@ -18,7 +18,7 @@ const rs = [
 ];
 
 /** 통계 칸(sec)에서 k 묶음의 key 기간 줄 */
-const row = (sec: string, k: 'band' | 'first' | 'nums', key: string) => screen.getByTestId(sec).querySelector(`[data-group="${k}"] [data-key="${key}"]`) as HTMLElement;
+const row = (sec: string, k: 'band' | 'first' | 'comp' | 'avg', key: string) => screen.getByTestId(sec).querySelector(`[data-group="${k}"] [data-key="${key}"]`) as HTMLElement;
 
 describe('StatsBoard', () => {
   it('page title is plain, without a summary sentence', () => {
@@ -28,7 +28,7 @@ describe('StatsBoard', () => {
   it('has the four sections', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     expect(screen.queryByRole('heading', { level: 2, name: /상장 트랙별 성과/ })).toBeNull();   // 트랙 확인이 덜 돼 삭제 (사용자 요청)
-    for (const h of ['연도별 상장', '수요예측 성과', '상장 후 성과', '예비심사'])
+    for (const h of ['연도별 상장', '확정공모가와 첫날 수익률', '상장 후 성과', '예비심사'])
       expect(screen.getByRole('heading', { level: 2, name: new RegExp(`^${h}`) })).toBeTruthy();
   });
   it('yearly rows show 2026 figures', () => {
@@ -38,22 +38,24 @@ describe('StatsBoard', () => {
     expect(listed.textContent).toContain('200억');
     const perf = within(screen.getByTestId('after')).getByTestId('y-2026');
     expect(perf.textContent).toContain('+56.3%');          // (+100% + 12.5%) / 2
-    expect(row('pricing', 'nums', '2026').textContent).toContain('500.0:1');      // 기관경쟁률 중간값
-    expect(row('pricing', 'nums', '2026').textContent).toContain('+56.3%');       // 첫날 평균 (+100% + 12.5%) / 2
+    fireEvent.click(within(screen.getByTestId('pricing')).getByRole('button', { name: '연도별' }));
+    expect(row('pricing', 'comp', '2026').textContent).toContain('500.0:1');      // 기관경쟁률 중간값
+    expect(row('pricing', 'avg', '2026').textContent).toContain('+56.3%');       // 첫날 평균 (+100% + 12.5%) / 2
     expect(row('pricing', 'band', '2026').textContent).toBe('2026년50%1/2곳');
   });
   it('years with no data show a dash instead of zeros', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
+    fireEvent.click(within(screen.getByTestId('pricing')).getByRole('button', { name: '연도별' }));
     expect(row('pricing', 'band', '2019').textContent).toBe('2019년—');
-    expect(row('pricing', 'nums', '2019').textContent).toContain('—');
+    expect(row('pricing', 'avg', '2019').textContent).toContain('—');
   });
-  it('switches 수요예측 성과 to quarters or months of a chosen year', () => {
+  it('switches 확정공모가와 첫날 수익률 to quarters or months of a chosen year', () => {
     render(<StatsBoard records={rs} today={T} asOf={T} />);
     const sec = screen.getByTestId('pricing');
     fireEvent.click(within(sec).getByRole('button', { name: '분기별' }));
     expect(row('pricing', 'band', '2026Q1').textContent).toBe('26년 1분기100%1/1곳');
-    expect(row('pricing', 'nums', '2026Q1').textContent).toContain('900.0:1');   // a 3.1 상장
-    expect(row('pricing', 'nums', '2026Q2').textContent).toContain('100.0:1');   // b 5.1 상장
+    expect(row('pricing', 'comp', '2026Q1').textContent).toContain('900.0:1');   // a 3.1 상장
+    expect(row('pricing', 'comp', '2026Q2').textContent).toContain('100.0:1');   // b 5.1 상장
     fireEvent.change(within(sec).getByLabelText('연도'), { target: { value: '2025' } });
     expect(row('pricing', 'band', '2025Q2')).toBeTruthy();
     fireEvent.click(within(sec).getByRole('button', { name: '월별' }));
@@ -65,38 +67,33 @@ describe('quarterly pricing (moved from home)', () => {
   const TODAY = '2026-12-15';
   const Q = (id: string, listing: string, p: number, extra = {}) => rec({ id, name: id, dates: { preReviewFiled: '2025-01-01', registrationFiled: '2025-06-01', listing },
     offer: { priceBandLow: 10000, priceBandHigh: 12000, finalPrice: p }, results: { institutionalCompetition: 800, retailCompetition: 900 }, prices: { firstDayClose: 25000 }, ...extra });
-  it('both blocks use the home layout: groups of rows with a bar, a share and a count, oldest first, the current period marked', () => {
+  it('is one block in the home layout: price position, first day, competition and averages, each once, oldest first', () => {
     render(<StatsBoard records={[Q('q0', '2026-02-02', 11000), Q('q1', '2026-11-02', 13000), Q('q2', '2026-10-02', 12000), Q('q3', '2026-10-05', 9000)]} today={TODAY} asOf={TODAY} view="pricing" />);
-    const heads = (id: string) => within(screen.getByTestId(id)).getAllByRole('heading', { level: 4 }).map(h => h.textContent);
-    expect(heads('pricing')).toEqual(['희망가 상단 이상 확정', '수요예측과 첫날 평균']); expect(heads('quarters')).toEqual(['희망가 상단 이상 확정', '첫날 공모가 위 마감', '경쟁률 중간값']);
-    expect(row('quarters', 'band', '2026 4Q').textContent).toBe('26년 4분기67%2/3곳'); expect(row('quarters', 'first', '2026 4Q').textContent).toBe('26년 4분기100%3/3곳');
-    expect(row('quarters', 'nums', '2026 4Q').textContent).toBe('26년 4분기800.0:1900.0:13곳');
-    expect([...screen.getByTestId('quarters').querySelectorAll('[data-group="band"] [data-key]')].map(x => (x as HTMLElement).dataset.key)).toEqual(['2026 1Q', '2026 4Q']);
-    expect(row('quarters', 'band', '2026 4Q').className).toMatch(/now/); expect(row('quarters', 'band', '2026 1Q').className).not.toMatch(/now/);
-    expect(screen.queryByRole('table')).toBeNull();
+    const sec = screen.getByTestId('pricing'); expect(screen.queryByTestId('quarters')).toBeNull(); expect(within(sec).getAllByRole('heading', { level: 2 }).map(h => h.textContent)).toEqual(['확정공모가와 첫날 수익률']);
+    expect(within(sec).getAllByRole('heading', { level: 4 }).map(h => h.textContent)).toEqual(['희망가 상단 이상 확정', '첫날 공모가 위 마감', '경쟁률 중간값', '평균']);
+    expect(row('pricing', 'band', '2026Q4').textContent).toBe('26년 4분기67%2/3곳'); expect(row('pricing', 'first', '2026Q4').textContent).toBe('26년 4분기100%3/3곳');
+    expect(row('pricing', 'comp', '2026Q4').textContent).toBe('26년 4분기800.0:1900.0:1'); expect(row('pricing', 'avg', '2026Q4').textContent).toMatch(/^26년 4분기—\+[\d.]+%3곳$/);
+    expect([...sec.querySelectorAll('[data-group="band"] [data-key]')].map(x => (x as HTMLElement).dataset.key)).toEqual(['2026Q1', '2026Q2', '2026Q3', '2026Q4']);
+    expect(row('pricing', 'band', '2026Q4').className).toMatch(/now/); expect(row('pricing', 'band', '2026Q1').className).not.toMatch(/now/); expect(screen.queryByRole('table')).toBeNull();
   });
   it('first-day averages keep the up and down colours; the phone note about a cut table is not on this tab', () => {
     render(<StatsBoard records={[Q('q1', '2026-11-02', 13000)]} today={TODAY} asOf={TODAY} view="pricing" />); expect(screen.queryByTestId('pc-note')).toBeNull();
-    expect(row('pricing', 'nums', '2026').querySelector('[class*="up"]')!.textContent).toBe('+92.3%');
+    expect(row('pricing', 'avg', '2026Q4').querySelector('[class*="up"]')!.textContent).toBe('+92.3%');
     expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/\.ratios b > b\[class\*="up"\] \{ color: var\(--up\)/);
     cleanup(); render(<StatsBoard records={[Q('q1', '2026-11-02', 13000)]} today={TODAY} asOf={TODAY} view="after" />); expect(screen.getByTestId('pc-note')).toBeTruthy();
   });
-  it('switches between years, quarters and months', () => {
-    render(<StatsBoard records={[Q('q1', '2026-11-02', 13000), Q('q2', '2026-10-02', 12000), Q('q3', '2025-10-05', 12000)]} today={TODAY} asOf={TODAY} />);
-    const sec = screen.getByTestId('quarters');
-    expect(within(sec).getByRole('button', { name: '분기별' }).getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(within(sec).getByRole('button', { name: '연도별' }));
-    expect(row('quarters', 'nums', '2026').textContent).toContain('2곳'); expect(row('quarters', 'nums', '2025').textContent).toContain('1곳');
-    fireEvent.click(within(sec).getByRole('button', { name: '월별' }));
-    expect(row('quarters', 'band', '2026.11').textContent).toContain('26년 11월');
-    fireEvent.change(within(sec).getByLabelText('연도'), { target: { value: '2025' } });
-    expect(row('quarters', 'band', '2025.10')).toBeTruthy(); expect(row('quarters', 'band', '2026.11')).toBeNull();
+  it('starts on quarters, and keeps the unit and year in the address', () => {
+    render(<StatsBoard records={[Q('q1', '2026-11-02', 13000), Q('q3', '2025-10-05', 12000)]} today={TODAY} asOf={TODAY} view="pricing" />);
+    const b = (name: string) => screen.getByRole('button', { name }); expect(b('분기별').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(b('월별')); expect(row('pricing', 'band', '2026-11').textContent).toContain('26년 11월'); expect(location.search).toContain('unit=month');
+    fireEvent.change(screen.getByLabelText('연도'), { target: { value: '2025' } }); expect(row('pricing', 'band', '2025-10').textContent).toContain('1/1곳'); expect(location.search).toContain('year=2025');
+    fireEvent.click(b('연도별')); expect(row('pricing', 'avg', '2026').textContent).toContain('1곳'); fireEvent.click(b('분기별')); fireEvent.change(screen.getByLabelText('연도'), { target: { value: '2026' } });
   });
-  it.each(['pricing', 'quarters'])('%s: a row opens every company of that period with the counts of each band, and closes again', id => {
+  it('a row opens every company of that period with the counts of each band, and closes again', () => {
     render(<StatsBoard records={[Q('분기회사가', '2026-11-02', 13000), Q('분기회사다', '2026-11-03', 9000), Q('분기회사나', '2026-08-02', 12000)]} today={TODAY} asOf={TODAY} />);
-    const sec = screen.getByTestId(id); if (id === 'pricing') fireEvent.click(within(sec).getByRole('button', { name: '분기별' }));
+    const sec = screen.getByTestId('pricing');
     expect(within(sec).queryByTestId('q-list')).toBeNull();
-    const btn = row(id, 'band', id === 'pricing' ? '2026Q4' : '2026 4Q'); expect(btn.getAttribute('aria-expanded')).toBe('false');
+    const btn = row('pricing', 'band', '2026Q4'); expect(btn.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(btn); expect(btn.getAttribute('aria-expanded')).toBe('true');
     const list = within(sec).getByTestId('q-list');
     expect(within(list).getByRole('link', { name: /분기회사가/ }).getAttribute('href')).toMatch(/^\/company\/분기회사가\/?$/);
@@ -290,7 +287,7 @@ describe('통계 탭별 페이지', () => {
   it('each tab shows only its own sections instead of one long page', () => {
     const one = (view: 'overview' | 'pricing' | 'after' | 'review' | 'sectors') => { cleanup(); render(<StatsBoard records={rs} today={T} asOf={T} view={view} />); return ids(); };
     expect(one('overview')).toEqual(['compare', 'listed']);
-    expect(one('pricing')).toEqual(['pricing', 'qpricing']);
+    expect(one('pricing')).toEqual(['pricing']);
     expect(one('after')).toEqual(['after', 'performance']);
     expect(one('review')).toEqual(['review']);
     expect(one('sectors')).toEqual(['sectors']);

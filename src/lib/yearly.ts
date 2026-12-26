@@ -1,5 +1,5 @@
 import type { IpoRecord } from './types';
-import { bandMix, firstDayMix, type FirstDayMix, type BandMix } from './pricing';
+import { median as medianOf, bandMix, firstDayMix, type FirstDayMix, type BandMix } from './pricing';
 import { avgReviewDays, medianInstitutionalCompetition } from './stats';
 import { returnOf } from './format';
 import { addMonths } from './dates';
@@ -59,13 +59,13 @@ export function yearlyStats(records: IpoRecord[], today: string, types: IpoRecor
 }
 
 export type PeriodUnit = 'year' | 'quarter' | 'month';
-export interface PeriodPricing { key: string; label: string; general: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix; medianInst: number | null; avgLockup: number | null; avgFirstDay: number | null }
+export interface PeriodPricing { key: string; label: string; general: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix; medianInst: number | null; medianRetail: number | null; avgLockup: number | null; avgFirstDay: number | null }
 
 /** 수요예측 성과(일반 상장, 오늘까지 상장한 회사)를 연도별, 또는 한 해의 분기별·월별로 */
 export function pricingByPeriod(records: IpoRecord[], today: string, unit: PeriodUnit, year = Number(today.slice(0, 4))): PeriodPricing[] {
   const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today);
   const row = (key: string, label: string, rs: IpoRecord[]): PeriodPricing => ({
-    key, label, general: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band: bandMix(rs), firstDay: firstDayMix(rs), medianInst: medianInstitutionalCompetition(rs),
+    key, label, general: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band: bandMix(rs), firstDay: firstDayMix(rs), medianInst: medianInstitutionalCompetition(rs), medianRetail: medianOf(nums(rs.map(r => r.results.retailCompetition))),
     avgLockup: mean(nums(rs.map(r => r.results.lockupRatio))),
     avgFirstDay: mean(nums(rs.map(r => ret(r, r.prices.firstDayClose))).filter(plausibleFirstDay)),
   });

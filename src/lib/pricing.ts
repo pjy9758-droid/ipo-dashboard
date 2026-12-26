@@ -10,7 +10,7 @@ export interface QuarterPricing {
   firstDay: FirstDayMix;
 }
 
-const median = (xs: number[]) => {
+export const median = (xs: number[]) => {
   if (!xs.length) return null;
   const s = [...xs].sort((a, b) => a - b), m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -19,15 +19,6 @@ const median = (xs: number[]) => {
 /** 분기별 확정공모가 위치와 첫날 수익률 구간. 상장일 기준, 일반 상장만, 최근 n개 분기 */
 export function quarterlyPricing(records: IpoRecord[], today: string, n = 8): QuarterPricing[] {
   return group(records, today, d => `${d.slice(0, 4)} ${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}Q`).slice(0, n);
-}
-
-/** 연도별(전체), 또는 고른 해의 분기별·월별. 최신이 먼저, 상장이 없는 기간은 뺀다 */
-export function pricingGroups(records: IpoRecord[], today: string, unit: 'year' | 'quarter' | 'month', year = Number(today.slice(0, 4))): QuarterPricing[] {
-  if (unit === 'year') return group(records, today, d => d.slice(0, 4));
-  const inYear = records.filter(r => r.dates.listing?.startsWith(String(year)));
-  return unit === 'quarter'
-    ? group(inYear, today, d => `${d.slice(0, 4)} ${Math.floor((Number(d.slice(5, 7)) - 1) / 3) + 1}Q`)
-    : group(inYear, today, d => `${d.slice(0, 4)}.${d.slice(5, 7)}`);
 }
 
 /** 오늘까지 상장한 회사(일반 상장만)를 key별로 묶어 확정가 위치·기관경쟁률·첫날 수익률을 센다 */

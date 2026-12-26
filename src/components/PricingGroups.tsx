@@ -17,6 +17,8 @@ const FIRST: { label: string; tone: Tone }[] = [{ label: '100% 이상', tone: 'u
 export interface Period { key: string; name: string; listed: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix }
 export type Kind = 'band' | 'first' | 'nums';
 interface Col<P> { label: string; get: (p: P) => ReactNode; id?: string }
+/** 숫자 묶음. listed: 마지막 칸에 상장 수 */
+export interface NumGroup<P> { id: string; title: string; cols: Col<P>[]; listed?: boolean }
 
 /** 묶음별로 기간의 막대 조각, 분자, 분모 */
 const barOf = (k: 'band' | 'first', p: Period) => {
@@ -27,7 +29,7 @@ const barOf = (k: 'band' | 'first', p: Period) => {
 
 /** 기간별 성적: 항목별로 묶어 기간끼리 위아래로 견준다 (오래된 기간이 위). PC는 묶음을 나란히, 휴대폰은 위아래로 쌓는다.
     onPick을 주지 않으면 줄을 눌렀을 때 그 기간의 회사 목록이 바로 아래에 펼쳐진다 */
-export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick }: { items: P[]; now?: string; bars: ('band' | 'first')[]; nums: { title: string; cols: Col<P>[] }; onPick?: (k: Kind, p: P) => void }) {
+export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick }: { items: P[]; now?: string; bars: ('band' | 'first')[]; nums: NumGroup<P>[]; onPick?: (k: Kind, p: P) => void }) {
   const [open, setOpen] = useState<{ k: Kind; key: string } | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   useEffect(() => { if (open) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, [open]);
@@ -38,7 +40,7 @@ export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick
   });
   const list = (k: Kind) => (shown && open.k === k ? <div className={s.panel} ref={panel}><PeriodList p={shown} /></div> : null);
   return (
-    <div className={`${s.pc} ${bars.length === 1 ? s.one : ''}`} data-testid="hp-pc">
+    <div className={`${s.pc} ${nums.length > 1 ? s.four : ''}`} data-testid="hp-pc">
       {bars.map(k => [
         <section key={k} data-group={k}>
           <h4>{k === 'band' ? '희망가 상단 이상 확정' : '첫날 공모가 위 마감'}</h4><StackLegend items={k === 'band' ? BAND : FIRST} />
@@ -46,17 +48,19 @@ export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick
             <button key={p.key} type="button" className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
               <em>{p.name}</em><StackBar live caption={false} parts={parts} /><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></button>); })}
         </section>, list(k)])}
-      <section className={s.comp} data-group="nums" data-cols={nums.cols.length}>
-        <h4>{nums.title}</h4>
-        <p className={s.cols}>{nums.cols.map(c => <span key={c.label}>{c.label}</span>)}<span>상장</span></p>
-        {items.map(p => (
-          <div key={p.key} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
-            <em data-testid="hp-quarter">{p.name}</em>
-            {nums.cols.map(c => <b key={c.label} data-testid={c.id}>{c.get(p)}</b>)}
-            <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}>{p.listed}곳</button>
-          </div>
-        ))}
-      </section>
+      {nums.map(g => (
+        <section key={g.id} className={s.comp} data-group={g.id} data-listed={g.listed ? '' : undefined}>
+          <h4>{g.title}</h4>
+          <p className={s.cols}>{g.cols.map(c => <span key={c.label}>{c.label}</span>)}{g.listed && <span>상장</span>}</p>
+          {items.map(p => (
+            <div key={p.key} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
+              <em data-testid="hp-quarter">{p.name}</em>
+              {g.cols.map(c => <b key={c.label} data-testid={c.id}>{c.get(p)}</b>)}
+              {g.listed && <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}>{p.listed}곳</button>}
+            </div>
+          ))}
+        </section>
+      ))}
       {list('nums')}
     </div>
   );

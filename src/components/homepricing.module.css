@@ -18,16 +18,22 @@
 .ratios b { font-size: var(--t-item); font-weight: 700; color: var(--g900); white-space: nowrap; }
 .ratios button { font: inherit; font-size: var(--t-label); padding: 0; text-align: right; color: var(--g700); background: none; border: 0; cursor: pointer; }
 .ratios button:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
-/* 통계: 막대 묶음 하나와 숫자 묶음 (수요예측 성과) */
-.one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.comp[data-cols="3"] :is(.cols, .ratios) { grid-template-columns: 1.2fr 1fr 1fr 56px; }
+/* 통계: 막대 두 묶음과 숫자 두 묶음 (경쟁률, 평균) */
+.four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 164px 202px; gap: 30px; }
+.comp:not([data-listed]) :is(.cols, .ratios) { grid-template-columns: 1fr 1fr; }
+.four .comp[data-listed] :is(.cols, .ratios) { grid-template-columns: 56px 1fr 38px; }
+.up { color: var(--up); } .down { color: var(--down); }
 .ratios b > b { font-size: inherit; } .ratios b > b[class*="up"] { color: var(--up); } .ratios b > b[class*="down"] { color: var(--down); }
 .row:disabled, .ratios button:disabled { cursor: default; } .row:disabled:hover { background: none; } .row:disabled b { color: var(--g500); font-weight: 500; }
 .row[aria-expanded="true"] { background: var(--g50); } .ratios button[aria-expanded="true"] { color: var(--g900); font-weight: 700; }
 .panel { order: 1; grid-column: 1 / -1; scroll-margin: 120px 0 24px; }
 .sum { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0 0 10px; font-size: var(--t-help); color: var(--g600); word-break: keep-all; }
 .sum b { font-size: var(--t-body); color: var(--g900); }
-@media (min-width: 961px) and (max-width: 1199px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; gap: 24px; } .row { grid-template-columns: 68px minmax(0, 1fr) 56px 48px; gap: 6px; } .cols, .ratios { grid-template-columns: 1fr 1fr 38px; gap: 6px; } .one { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .comp[data-cols="3"] :is(.cols, .ratios) { grid-template-columns: 1.2fr 1fr 1fr 48px; } .ratios b { font-size: 14px; } .pc section > p { gap: 4px 9px; letter-spacing: -.04em; } }
+@media (min-width: 961px) and (max-width: 1199px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; gap: 24px; } .row { grid-template-columns: 68px minmax(0, 1fr) 56px 48px; gap: 6px; } .cols, .ratios { grid-template-columns: 1fr 1fr 38px; gap: 6px; }
+  /* 통계의 네 묶음은 두 칸씩 두 줄: 막대 아래에 숫자, 기간 이름도 보인다 */
+  .four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 40px; } .four .row, .four .ratios { gap: 10px; } .four .comp:not([data-listed]) :is(.cols, .ratios) { grid-template-columns: 74px 1fr 1fr; } .four .comp[data-listed] :is(.cols, .ratios) { grid-template-columns: 74px 1fr 1fr 54px; }
+  .four .cols span:first-child { grid-column: 2; } .four .ratios em { display: block; font-style: normal; font-size: 14px; color: var(--g700); text-align: left; white-space: nowrap; } .four .ratios.now em { font-weight: 700; color: var(--accent); }
+  .ratios b { font-size: 14px; } .pc section > p { gap: 4px 9px; letter-spacing: -.04em; } }
 /* 경쟁률 줄의 분기 이름: PC는 왼쪽 묶음과 줄이 나란해 쓰지 않는다 */
 .ratios em { display: none; }
 @media (max-width: 960px) {
@@ -42,7 +48,7 @@
   .row small { font-size: 12px; }
   .ratios { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; height: 38px; }
   .comp .cols { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; }
-  .comp[data-cols="3"] :is(.cols, .ratios) { grid-template-columns: 66px 1.35fr 1fr 1.2fr 40px; gap: 6px; } .comp[data-cols="3"] .ratios b { font-size: 14px; letter-spacing: -.03em; }
+  .comp:not([data-listed]) :is(.cols, .ratios) { grid-template-columns: 68px 1fr 1fr; } .four .comp[data-listed] :is(.cols, .ratios) { grid-template-columns: 68px 1fr 1fr 50px; }
   .cols span:first-child { grid-column: 2; }
   .panel { padding: 14px 0 6px; }
   .ratios b { font-size: 15px; }
