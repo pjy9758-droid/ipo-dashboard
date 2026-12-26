@@ -142,14 +142,6 @@ describe('상장 리스트 표 머리 정렬', () => {
   });
 });
 
-describe('통계 수요예측 표 (휴대폰)', () => {
-  it('narrow count column and a full-width band bar on phones', () => {
-    const css = readFileSync('src/components/stats.module.css', 'utf-8');
-    expect(css).toMatch(/\.table\.prT:has\(\.wideCol\) \.r \{ padding-left: 6px/);
-    expect(css).toMatch(/\.prT \.wideCol \{ width: 100%/);
-  });
-});
-
 describe('예비심사 순위 표 (휴대폰)', () => {
   it('tints the newer year columns, separates the two years and drops the per-number underline', () => {
     const css = readFileSync('src/components/brokers.module.css', 'utf-8');

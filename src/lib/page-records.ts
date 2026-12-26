@@ -1,5 +1,6 @@
 import type { IpoRecord } from './types';
 import { openYear } from './dates';
+import { leadBrokers } from './brokers';
 import { approvalOf, currentStage } from './stage';
 
 /**
@@ -29,9 +30,10 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
 
 /** 통계: 탭마다 읽는 항목만. 회사 이름은 목록이 나오는 탭에만 */
 export function statsRecords(records: IpoRecord[], view: 'overview' | 'pricing' | 'after' | 'review' | 'sectors'): IpoRecord[] {
+  const lists = (r: IpoRecord) => view === 'pricing' && r.listingType === 'general';   // 수요예측 탭: 펼친 목록에 이름, 트랙, 대표주관을 쓴다
   return records.map(r => !r.dates.listing ? slim(r, {}) : slim(r, {
-    ...(view === 'after' || view === 'sectors' ? { name: r.name } : {}),
-    offer: { ...pick(r.offer, PRICED), ...(view === 'after' ? pick(r.offer, ['syndicate', 'valuation']) : {}), underwriters: view === 'after' ? r.offer.underwriters : [] },
+    ...(view === 'after' || view === 'sectors' || lists(r) ? { name: r.name } : {}), ...(lists(r) ? { track: r.track } : {}),
+    offer: { ...pick(r.offer, PRICED), ...(view === 'after' ? pick(r.offer, ['syndicate', 'valuation']) : {}), underwriters: view === 'after' ? r.offer.underwriters : lists(r) ? leadBrokers(r) : [] },
     results: pick(r.results, view === 'pricing' ? ['institutionalCompetition', 'lockupRatio', 'retailCompetition'] : ['institutionalCompetition', 'lockupRatio']),
     prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'month1', 'month3', 'month6', 'year1', 'latest']),
   }));

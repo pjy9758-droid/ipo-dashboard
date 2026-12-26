@@ -45,6 +45,8 @@ describe('통계: 줄여 보낸 기록', () => {
     const walk = () => { const out: string[] = [];
       for (const n of ['분기별', '월별', '테마별', '섹터별']) { click(n); out.push(html()); }
       screen.queryAllByTestId('sector-row').forEach(x => fireEvent.click(x)); out.push(html());
+      // 하나씩 펼쳐 목록까지 견준다 (모두 누르면 도로 닫혀 이름이 빠진 것을 놓친다)
+      for (const x of screen.queryAllByRole('button').filter(b => b.getAttribute('aria-expanded') === 'false' && !(b as HTMLButtonElement).disabled).slice(-6)) if (x.isConnected) { fireEvent.click(x); out.push(html()); }
       for (const b of screen.queryAllByRole('button').filter(x => !x.closest('[data-testid="stats-types"]'))) if (b.isConnected) fireEvent.click(b); out.push(html());
       for (const n of ['리츠', '스팩합병', '재상장']) { click(n); out.push(html()); }
       return out; };

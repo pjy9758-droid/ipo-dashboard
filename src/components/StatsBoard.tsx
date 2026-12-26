@@ -12,11 +12,14 @@ import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD } from '@/lib/f
 const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
+import { PricingGroups } from './PricingGroups';
+import { periodName } from '@/lib/pricing';
 import { YearCompare } from './YearCompare';
 import { PerformanceSection } from './PerformanceSection';
 import { useUrlState } from '@/lib/url-state';
 import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
+import h from './homepricing.module.css';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 
@@ -41,7 +44,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const [unit, setUnit] = useUrlState<PeriodUnit>('unit', 'year');
   const [pYear, setPYear] = useUrlState('year', openYear(today), { ok: y => y >= 2016 && y <= Number(today.slice(0, 4)) });
-  const periods = useMemo(() => pricingByPeriod(records, today, unit, pYear), [records, today, unit, pYear]);
+  const periods = useMemo(() => { const ps = pricingByPeriod(records, today, unit, pYear); return (unit === 'year' ? ps.reverse() : ps).map(p => ({ ...p, name: periodName(p.key), listed: p.general })); }, [records, today, unit, pYear]);
+  const ty = today.slice(0, 4), mm = today.slice(5, 7), nowKey = unit === 'year' ? ty : unit === 'quarter' ? `${ty}Q${Math.ceil(Number(mm) / 3)}` : `${ty}-${mm}`;
   const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
   const first = years.at(-1)!.year, last = years[0].year;
@@ -58,7 +62,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         </div>
         {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
       </header>
-      <PcNote />
+      {view !== 'pricing' && <PcNote />}
 
 {show('overview') && <>
       <YearCompare records={records} years={years} today={today} />
@@ -85,7 +89,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       {show('pricing') && <>
       <section className={s.sec} data-testid="pricing">
-        <h2>수요예측 성과 <small>희망공모가 범위 안 확정공모가 위치</small></h2>
+        <header className={h.head}><h2>수요예측 성과</h2><small>경쟁률은 중간값, 확약과 첫날은 평균, 줄을 누르면 회사 목록</small></header>
         <div className={s.filter} role="group" aria-label="기간 단위">
           {([['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const).map(([u, label]) => (
             <button key={u} type="button" aria-pressed={unit === u} className={`${s.chip} ${unit === u ? s.on : ''}`} onClick={() => setUnit(u)}>{label}</button>
@@ -97,26 +101,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
             </select>
           )}
         </div>
-        <StackLegend items={[{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }]} />
-        <table className={`${s.table} ${s.prT}`}>
-          <thead><tr><th>{unit === 'year' ? '연도' : unit === 'quarter' ? '분기' : '월'}</th><th className={s.r}>일반 상장</th><th className={s.wideCol}>밴드 위치</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>확약 비율 평균</th><th className={s.r}>첫날 평균</th></tr></thead>
-          <tbody>
-            {periods.map(y => { const n = y.band.above + y.band.top + y.band.within + y.band.bottom + y.band.below; return (
-              <tr key={y.key} data-testid={unit === 'year' ? `y-${y.key}` : `p-${y.key}`}>
-                <td className={s.yr}>{y.label}</td>
-                <td className={s.r}>{y.general || DASH}</td>
-                <td className={s.wideCol}>{n ? <StackBar live parts={[
-                  { label: '상단 초과', value: y.band.above, tone: 'up2' }, { label: '상단', value: y.band.top, tone: 'up1' },
-                  { label: '밴드 내', value: y.band.within, tone: 'mid' }, { label: '하단', value: y.band.bottom, tone: 'down1' },
-                  { label: '하단 미만', value: y.band.below, tone: 'down2' }]} /> : DASH}</td>
-                <td className={s.r}><b>{n ? `상단 이상 ${Math.round(((y.band.above + y.band.top) / n) * 100)}%` : DASH}</b></td>
-                <td className={s.r}>{fmtComp(y.medianInst)}</td>
-                <td className={s.r}>{fmtPct(y.avgLockup, 1)}</td>
-                <td className={s.r}>{signed(y.avgFirstDay)}</td>
-              </tr>
-            ); })}
-          </tbody>
-        </table>
+        <PricingGroups key={`${unit}${pYear}`} items={periods} now={nowKey} bars={['band']} nums={{ title: '수요예측과 첫날 평균', cols: [
+          { label: '기관경쟁률', get: y => fmtComp(y.medianInst) }, { label: '확약', get: y => fmtPct(y.avgLockup, 1) }, { label: '첫날', get: y => signed(y.avgFirstDay) }] }} />
       </section>
 
       <section className={s.sec} data-testid="qpricing"><QuarterPricing rows={records} today={today} /></section>

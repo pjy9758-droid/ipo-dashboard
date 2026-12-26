@@ -7,7 +7,7 @@ export interface QuarterPricing {
   records: IpoRecord[];
   band: { above: number; top: number; within: number; bottom: number; below: number };
   medianComp: number | null; compCount: number; medianRetail: number | null;
-  firstDay: { down: number; to50: number; to100: number; over100: number };
+  firstDay: FirstDayMix;
 }
 
 const median = (xs: number[]) => {
@@ -42,17 +42,25 @@ function group(records: IpoRecord[], today: string, keyOf: (listing: string) => 
   return [...by.keys()].sort().reverse().map(quarter => {
     const rs = by.get(quarter)!;
     const band = bandMix(rs);
-    const firstDay = { down: 0, to50: 0, to100: 0, over100: 0 };
-    for (const r of rs) {
-      const x = returnOf(r, r.prices.firstDayClose);
-      if (x !== undefined) {
-        firstDay[x < 0 ? 'down' : x < 0.5 ? 'to50' : x < 1 ? 'to100' : 'over100']++;
-      }
-    }
+    const firstDay = firstDayMix(rs);
     const comps = rs.map(r => r.results.institutionalCompetition).filter((x): x is number => x != null);
     const retail = rs.map(r => r.results.retailCompetition).filter((x): x is number => x != null);
     return { quarter, listed: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band, medianComp: median(comps), compCount: comps.length, medianRetail: median(retail), firstDay };
   });
+}
+
+export type FirstDayMix = { down: number; to50: number; to100: number; over100: number };
+/** 첫날 종가 수익률 구간별 건수 */
+export function firstDayMix(rs: IpoRecord[]): FirstDayMix {
+  const m: FirstDayMix = { down: 0, to50: 0, to100: 0, over100: 0 };
+  for (const r of rs) { const x = returnOf(r, r.prices.firstDayClose); if (x !== undefined) m[x < 0 ? 'down' : x < 0.5 ? 'to50' : x < 1 ? 'to100' : 'over100']++; }
+  return m;
+}
+
+/** 기간 이름: '2026' → 2026년, '2026 4Q' → 26년 4분기, '2026.03' → 26년 3월 */
+export function periodName(k: string): string {
+  const y = `${k.slice(2, 4)}년`, q = /Q/.test(k) && k.slice(4).match(/\d/), m = k.match(/^\d{4}[.-](\d\d)$/);
+  return q ? `${y} ${q[0]}분기` : m ? `${y} ${Number(m[1])}월` : `${k}년`;
 }
 
 export type BandMix = { above: number; top: number; within: number; bottom: number; below: number };

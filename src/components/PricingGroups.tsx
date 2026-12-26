@@ -1,0 +1,89 @@
+'use client';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import type { IpoRecord } from '@/lib/types';
+import type { BandMix, FirstDayMix } from '@/lib/pricing';
+import { leadBrokers } from '@/lib/brokers';
+import { DASH, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, bandPosition, returnOf } from '@/lib/format';
+import { MarketTag } from './MarketTag';
+import { StackBar, StackLegend, type Tone } from './StackBar';
+import d from './dashboard.module.css';
+import s from './homepricing.module.css';
+
+const BAND: { label: string; tone: Tone }[] = [{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }];
+const FIRST: { label: string; tone: Tone }[] = [{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }];
+
+/** 기간 하나 (연도, 분기, 월) */
+export interface Period { key: string; name: string; listed: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix }
+export type Kind = 'band' | 'first' | 'nums';
+interface Col<P> { label: string; get: (p: P) => ReactNode; id?: string }
+
+/** 묶음별로 기간의 막대 조각, 분자, 분모 */
+const barOf = (k: 'band' | 'first', p: Period) => {
+  const b = p.band, f = p.firstDay, v = k === 'band' ? [b.above, b.top, b.within, b.bottom, b.below] : [f.over100, f.to100, f.to50, f.down];
+  return { parts: (k === 'band' ? BAND : FIRST).map((l, i) => ({ ...l, value: v[i] })), n: v.reduce((x, y) => x + y, 0),
+    a: k === 'band' ? b.above + b.top : p.records.filter(r => (returnOf(r, r.prices.firstDayClose) ?? 0) > 0).length };
+};
+
+/** 기간별 성적: 항목별로 묶어 기간끼리 위아래로 견준다 (오래된 기간이 위). PC는 묶음을 나란히, 휴대폰은 위아래로 쌓는다.
+    onPick을 주지 않으면 줄을 눌렀을 때 그 기간의 회사 목록이 바로 아래에 펼쳐진다 */
+export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick }: { items: P[]; now?: string; bars: ('band' | 'first')[]; nums: { title: string; cols: Col<P>[] }; onPick?: (k: Kind, p: P) => void }) {
+  const [open, setOpen] = useState<{ k: Kind; key: string } | null>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (open) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, [open]);
+  const shown = open && items.find(p => p.key === open.key);
+  const press = (k: Kind, p: P) => ({
+    'data-cursor': '목록 보기', onClick: () => (onPick ? onPick(k, p) : setOpen(open?.k === k && open.key === p.key ? null : { k, key: p.key })),
+    ...(onPick ? {} : { 'aria-expanded': open?.k === k && open.key === p.key, disabled: !p.listed }),
+  });
+  const list = (k: Kind) => (shown && open.k === k ? <div className={s.panel} ref={panel}><PeriodList p={shown} /></div> : null);
+  return (
+    <div className={`${s.pc} ${bars.length === 1 ? s.one : ''}`} data-testid="hp-pc">
+      {bars.map(k => [
+        <section key={k} data-group={k}>
+          <h4>{k === 'band' ? '희망가 상단 이상 확정' : '첫날 공모가 위 마감'}</h4><StackLegend items={k === 'band' ? BAND : FIRST} />
+          {items.map(p => { const { parts, a, n } = barOf(k, p); return (
+            <button key={p.key} type="button" className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
+              <em>{p.name}</em><StackBar live caption={false} parts={parts} /><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></button>); })}
+        </section>, list(k)])}
+      <section className={s.comp} data-group="nums" data-cols={nums.cols.length}>
+        <h4>{nums.title}</h4>
+        <p className={s.cols}>{nums.cols.map(c => <span key={c.label}>{c.label}</span>)}<span>상장</span></p>
+        {items.map(p => (
+          <div key={p.key} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
+            <em data-testid="hp-quarter">{p.name}</em>
+            {nums.cols.map(c => <b key={c.label} data-testid={c.id}>{c.get(p)}</b>)}
+            <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}>{p.listed}곳</button>
+          </div>
+        ))}
+      </section>
+      {list('nums')}
+    </div>
+  );
+}
+
+/** 펼친 기간의 회사 목록: 위에 구간별 건수, 아래에 회사 */
+function PeriodList({ p }: { p: Period }) {
+  const mix = (k: 'band' | 'first') => barOf(k, p).parts.filter(x => x.value).map(x => `${x.label} ${x.value}`).join(', ') || DASH;
+  const comp = p.records.filter(r => r.results.institutionalCompetition != null).length;
+  return (
+    <div data-testid="q-list">
+      <p className={s.sum}><b>{p.name} 상장 {p.listed}곳</b><span>확정가 {mix('band')}</span><span>첫날 종가 {mix('first')}</span><span>기관경쟁률 확인 {comp}곳</span></p>
+      <ul className={d.qList}>
+        {p.records.map(r => {
+          const price = r.offer.finalPrice, fd = returnOf(r, r.prices.firstDayClose);
+          return (
+            <li key={r.id}>
+              <Link href={`/company/${r.id}/`} className={d.qItem}>
+                <span className={d.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(', ')}</span></span>
+                <span className={d.r}>{price != null ? fmtWon(price) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
+                <span className={d.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
+                <span className={`${d.r} ${fd == null ? '' : fd > 0 ? d.up : fd < 0 ? d.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

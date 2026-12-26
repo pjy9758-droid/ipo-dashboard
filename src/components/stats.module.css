@@ -151,12 +151,11 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 }
 /* 휴대폰: 수요예측·예비심사·섹터 표는 핵심 칸만 */
 @media (max-width: 640px) {
-  .prT th:nth-child(4), .prT td:nth-child(4), .prT th:nth-child(5), .prT td:nth-child(5), .prT th:nth-child(6), .prT td:nth-child(6) { display: none; }
   .rvT th:nth-child(5), .rvT td:nth-child(5) { display: none; }
   .secT th:nth-child(4), .secT td:nth-child(4), .secT th:nth-child(5), .secT td:nth-child(5), .secT th:nth-child(6), .secT td:nth-child(6) { display: none; }
-  .prT, .rvT, .secT, .hz, .perfT { width: 100%; min-width: 0; font-size: 13px; }
-  .prT th, .prT td, .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
-  .prT .wideCol, .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
+  .rvT, .secT, .hz, .perfT { width: 100%; min-width: 0; font-size: 13px; }
+  .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
+  .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
 }
 /* 테마별 표: 칸을 누르면 그 증권사 회사 목록 */
 .cellBtn { border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; padding: 0; width: 100%; text-align: inherit; }
@@ -179,13 +178,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .scope { background: none; border-radius: 0; padding: 0; color: var(--g600); font-weight: 500; display: block; word-break: keep-all; }
 .seg { background: none; padding: 0; border-radius: 0; gap: 0; }
 .seg button.on { background: none; box-shadow: none; }
-/* 휴대폰 수요예측 표: '일반 상장' 칸은 좁게, 밴드 막대 칸은 넓게 */
-@media (max-width: 640px) {
-  .table.prT:has(.wideCol) .r { padding-left: 6px; }
-  .prT th:first-child, .prT td:first-child { width: 1%; padding-right: 8px; }
-  .prT .wideCol { width: 100%; padding-left: 10px; }
-  .prT th.r:nth-child(2) { max-width: 2.6em; }
-}
 /* 기간 탭 바로 아래 범례·표가 붙지 않게 */
 .filter + * { margin-top: 16px; }
 
