@@ -5,7 +5,7 @@ import { CompanyDetail } from '@/components/CompanyDetail';
 import { rec } from '../helpers/record';
 
 afterEach(cleanup);
-const biz = { no: '20261211000519', at: '2026-12-26', list: [{ k: '냉장 샐러드', d: '저온살균 샐러드를 만든다.', s: '59.47%' }, { k: '젤리', d: '젤리를 만든다.' }] };
+const biz = { no: '20261211000519', at: '2026-12-26', list: [{ k: '냉장 샐러드', d: '저온살균 샐러드를 만든다.', s: '59.47%' }, { k: '젤리', d: '젤리를 만든다.', s: '0.0%' }] };
 const brief = { rcept: '1', at: '2026-12-19', model: 'm', summary: '식품 회사이다.', summaryOk: true, valuation: '', valuationOk: false, risks: [], themes: [], amendment: { changed: false, items: [], note: '' } };
 const r = rec({ id: 'm', name: '엠디에스' });
 describe('사업 내용 자세히', () => {
