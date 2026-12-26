@@ -27,8 +27,10 @@ const numbers = (t: string) => t.match(/\d[\d,.]*\d/g) ?? [];
 /** 근거 구절과 두 자리 이상 숫자가 모두 원문에 있는 것만. 매출 비중만 틀리면 비중만 뺀다 */
 export function checkBiz(raw: RawBiz[], source: string): Biz[] {
   const src = flat(source), has = (t: string) => numbers(t).every(n => src.includes(n));
-  return raw.filter(x => x.keyword && x.detail && flat(x.quote).length >= 8 && src.includes(flat(x.quote).replace(/\.$/, '')) && has(`${x.keyword} ${x.detail}`)).slice(0, 8)
+  const list: Biz[] = raw.filter(x => x.keyword && x.detail && flat(x.quote).length >= 8 && src.includes(flat(x.quote).replace(/\.$/, '')) && has(`${x.keyword} ${x.detail}`)).slice(0, 8)
     .map(x => ({ k: x.keyword, d: x.detail, ...(/^[\d.]+%$/.test(x.share) && src.includes(x.share.replace('%', '')) ? { s: x.share } : {}) }));
+  // 합이 100%를 넘으면 기준(제품·지역·기간)이 다른 비중이 섞인 것이라 모두 뺀다
+  return list.reduce((n, x) => n + parseFloat(x.s ?? '0'), 0) > 101 ? list.map(({ k, d }) => ({ k, d })) : list;
 }
 
 export const BIZ_SYSTEM = `증권신고서의 "사업의 내용"을 읽고, 회사가 하는 사업을 키워드별로 정리한다. 처음 보는 투자자가 이 회사가 무엇으로 돈을 버는지 알 수 있어야 한다.

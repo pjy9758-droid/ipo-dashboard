@@ -22,6 +22,12 @@ describe('checkBiz: 원문에 없는 말과 숫자는 버린다', () => {
     expect(checkBiz([ok, { ...ok, quote: '세계 1위 샐러드 회사입니다' }, { ...ok, detail: '공장 37곳에서 만든다.' }, { ...ok, share: '80%' }], src)).toEqual([{ k: ok.keyword, d: ok.detail, s: '59.47%' }, { k: ok.keyword, d: ok.detail }]);
   });
 });
+describe('매출 비중의 합이 100%를 넘으면', () => {
+  it('shares measured on different bases are all left out, the businesses stay', () => {
+    const src = '샐러드 매출 비중 60.0% 이고 젤리 매출 비중 55.5% 입니다', x = (keyword: string, share: string, quote: string) => ({ keyword, detail: '만든다.', share, quote });
+    expect(checkBiz([x('샐러드', '60.0%', '샐러드 매출 비중 60.0%'), x('젤리', '55.5%', '젤리 매출 비중 55.5%')], src)).toEqual([{ k: '샐러드', d: '만든다.' }, { k: '젤리', d: '만든다.' }]);
+  });
+});
 describe('updateBiz', () => {
   const g = (id: string, listing: string, x = {}) => rec({ id, name: id, dates: { listing }, ...x });
   const docs = { doc: (r: { id: string }) => (r.id === 'x' ? undefined : `no-${r.id}`), text: async () => body('당사') };
