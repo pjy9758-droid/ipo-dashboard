@@ -37,21 +37,26 @@ export function HomePricing({ rows, today, onPick }: { rows: IpoRecord[]; today:
         <h3>확정공모가와 첫날 수익률</h3><small>최근 4개 분기, 일반 상장</small>
         <Link href="/stats/pricing/">연도별·월별 보기</Link>
       </header>
-      <div className={s.grid}>
-        {qs.map((q, i) => (
-          <div key={q.quarter} className={`${s.q} ${i === nowAt ? s.now : ''}`} data-testid="hp-q">
-            <div className={s.qHead}><h4>{q.name}</h4>
-              <button type="button" data-testid="hp-listed" data-cursor="목록 보기" onClick={() => pick.listed(q)}>상장 {q.listed}곳</button></div>
-            <button type="button" className={s.num} data-testid="hp-band" data-cursor="목록 보기" onClick={() => pick.band(q)}>
-              <span>희망가 상단 이상 확정</span><b>{pct(q.top, q.bandN)}</b><small>{q.bandN}곳 중 {q.top}곳</small></button>
-            {q.bandBar}
-            <button type="button" className={s.num} data-testid="hp-first" data-cursor="목록 보기" onClick={() => pick.first(q)}>
-              <span>첫날 공모가 위 마감</span><b>{pct(q.up.length, q.firstN)}</b><small>{q.firstN}곳 중 {q.up.length}곳</small></button>
-            {q.firstBar}
-            <p className={s.comp} data-testid="hp-inst"><span>기관경쟁률 중간값</span><b>{fmtComp(q.medianComp)}</b></p>
-            <p className={s.comp} data-testid="hp-retail"><span>일반경쟁률 중간값</span><b>{fmtComp(q.medianRetail)}</b></p>
-          </div>
+      {/* PC: 항목별로 묶어 분기끼리 위아래로 견준다 */}
+      <div className={s.pc} data-testid="hp-pc">
+        {([['band', '희망가 상단 이상 확정', BAND], ['first', '첫날 공모가 위 마감', FIRST]] as const).map(([k, title, legend]) => (
+          <section key={k}>
+            <h4>{title}</h4><StackLegend items={[...legend]} />
+            {qs.map((q, i) => { const n = k === 'band' ? q.bandN : q.firstN, a = k === 'band' ? q.top : q.up.length; return (
+              <button key={q.quarter} type="button" className={`${s.row} ${i === nowAt ? s.now : ''}`} data-testid={`hp-${k}`} data-cursor="목록 보기" onClick={() => pick[k](q)}>
+                <em>{q.name}</em>{k === 'band' ? q.bandBar : q.firstBar}<b>{pct(a, n)}</b><small>{a}/{n}곳</small></button>); })}
+          </section>
         ))}
+        <section>
+          <h4>경쟁률 중간값</h4>
+          <p className={s.cols}><span>기관</span><span>일반</span><span>상장</span></p>
+          {qs.map(q => (
+            <div key={q.quarter} className={s.ratios}>
+              <b data-testid="hp-inst">{fmtComp(q.medianComp)}</b><b data-testid="hp-retail">{fmtComp(q.medianRetail)}</b>
+              <button type="button" data-testid="hp-listed" data-cursor="목록 보기" aria-label={`${q.name} 상장 ${q.listed}곳`} onClick={() => pick.listed(q)}>{q.listed}곳</button>
+            </div>
+          ))}
+        </section>
       </div>
       {/* 휴대폰: 분기를 옆으로 세운 표. 항목 이름은 한 번만, 색 설명은 막대 바로 아래 */}
       <table className={s.phone} data-testid="hp-phone">
@@ -75,10 +80,6 @@ export function HomePricing({ rows, today, onPick }: { rows: IpoRecord[]; today:
           <tr>{qs.map(q => <td key={q.quarter} className={s.ratio} data-testid="hpp-retail">{fmtComp(q.medianRetail)}</td>)}</tr>
         </tbody>
       </table>
-      <div className={s.legends}>
-        <div><em>확정가 위치</em><StackLegend items={BAND} /></div>
-        <div><em>첫날 수익률</em><StackLegend items={FIRST} /></div>
-      </div>
     </section>
   );
 }

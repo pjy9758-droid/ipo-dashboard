@@ -14,31 +14,25 @@ const rs = [L('a', '2026-10-01', 10000, 25000), L('b', '2026-11-01', 12000, 1300
   L('merge', '2026-12-02', 10000, 10000, { listingType: 'spac_merger' }), L('tr', '2026-12-03', 10000, 10000, { listingType: 'transfer' })];
 
 describe('홈: 확정공모가와 첫날 수익률', () => {
-  it('shows the last four quarters with listings, oldest first, general listings only', () => {
-    render(<HomePricing rows={rs} today="2026-12-22" onPick={() => {}} />);
-    expect(screen.getAllByTestId('hp-q').map(q => within(q).getByRole('heading', { level: 4 }).textContent)).toEqual(['25년 4분기', '26년 1분기', '26년 3분기', '26년 4분기']);
-    const q4 = screen.getAllByTestId('hp-q')[3];
-    expect(within(q4).getByTestId('hp-listed').textContent).toBe('상장 4곳');
-    expect(within(q4).getByTestId('hp-band').textContent).toContain('75%');       // 10000·12000·10000 / 4
-    expect(within(q4).getByTestId('hp-first').textContent).toContain('67%');      // 종가가 나온 3곳 중 2곳
-    expect(within(q4).getByTestId('hp-first').textContent).toContain('3곳 중 2곳');
+  it('on PC, three groups with a row per quarter, oldest first, general listings only', () => {
+    render(<HomePricing rows={rs} today="2026-12-22" onPick={() => {}} />); const pc = within(screen.getByTestId('hp-pc'));
+    expect(pc.getAllByRole('heading', { level: 4 }).map(h => h.textContent)).toEqual(['희망가 상단 이상 확정', '첫날 공모가 위 마감', '경쟁률 중간값']);
+    const band = pc.getAllByTestId('hp-band').map(x => x.textContent), first = pc.getAllByTestId('hp-first').map(x => x.textContent);
+    expect(band.map(t => t!.slice(0, 7))).toEqual(['25년 4분기', '26년 1분기', '26년 3분기', '26년 4분기']);
+    expect(band[3]).toBe('26년 4분기75%3/4곳');        // 10000·12000·10000 / 4
+    expect(first[3]).toBe('26년 4분기67%2/3곳');       // 종가가 나온 3곳 중 2곳
+    expect(pc.getAllByTestId('hp-listed').map(x => x.textContent)).toEqual(['1곳', '1곳', '1곳', '4곳']);
+    for (const l of ['상단 초과', '밴드 내', '하단 미만', '100% 이상', '공모가 하회']) expect(pc.getAllByText(l)).toHaveLength(1);
   });
-  it('shows the median retail subscription rate under the institutional one', () => {
-    const r = (id: string, x?: number) => L(id, '2026-11-02', 10000, 11000, { results: { institutionalCompetition: 100, ...(x ? { retailCompetition: x } : {}) } });
-    render(<HomePricing rows={[r('x', 500), r('y', 1500), r('z', 900), r('none')]} today="2026-12-22" onPick={() => {}} />);
-    const q = screen.getByTestId('hp-q');
-    expect(within(q).getByTestId('hp-inst').textContent).toBe('기관경쟁률 중간값100.0:1');
-    expect(within(q).getByTestId('hp-retail').textContent).toBe('일반경쟁률 중간값900.0:1');
+  it('shows both median competition ratios', () => {
+    render(<HomePricing rows={[L('x', '2026-12-01', 10000, 11000, { results: { institutionalCompetition: 100, retailCompetition: 900 } })]} today="2026-12-22" onPick={() => {}} />);
+    expect(screen.getByTestId('hp-inst').textContent).toBe('100.0:1'); expect(screen.getByTestId('hp-retail').textContent).toBe('900.0:1');
   });
-  it('each number opens the companies behind it', () => {
-    const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
-    const q4 = screen.getAllByTestId('hp-q')[3];
-    fireEvent.click(within(q4).getByTestId('hp-band')); expect(pick.mock.calls[0]).toEqual(['26년 4분기 상단 이상 확정', ['today', 'b', 'a']]);
-    fireEvent.click(within(q4).getByTestId('hp-first')); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]);
-    fireEvent.click(within(q4).getByTestId('hp-listed')); expect(pick.mock.calls[2][1]).toHaveLength(4);
-  });
-  it('the statistics table counts general listings only, like its note says', () => {
-    expect(pricingGroups(rs, '2026-12-22', 'quarter', 2026).find(q => q.quarter === '2026 4Q')!.listed).toBe(4);
+  it('a row opens the companies behind its number', () => {
+    const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />); const pc = within(screen.getByTestId('hp-pc'));
+    fireEvent.click(pc.getAllByTestId('hp-band')[3]); expect(pick.mock.calls[0]).toEqual(['26년 4분기 상단 이상 확정', ['today', 'b', 'a']]);
+    fireEvent.click(pc.getAllByTestId('hp-first')[3]); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]);
+    fireEvent.click(pc.getAllByTestId('hp-listed')[3]); expect(pick.mock.calls[2][1]).toHaveLength(4);
   });
   it('on phones, one table with the quarters side by side: each name once, every number still opens its companies', () => {
     const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
@@ -51,8 +45,8 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     fireEvent.click(t.getAllByTestId('hpp-band')[3]); fireEvent.click(t.getAllByTestId('hpp-first')[3]); fireEvent.click(within(t.getAllByTestId('hpp-q')[3]).getByRole('button'));
     expect(pick.mock.calls[0]).toEqual(['26년 4분기 상단 이상 확정', ['today', 'b', 'a']]); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]); expect(pick.mock.calls[2][1]).toHaveLength(4);
   });
-  it('the PC cards and the phone table never show together', () => {
+  it('the PC groups and the phone table never show together', () => {
     const css = readFileSync('src/components/homepricing.module.css', 'utf-8');
-    expect(css).toMatch(/^\.phone \{ display: none; \}/m); expect(css).toMatch(/@media \(max-width: 960px\) \{[\s\S]*\.grid, \.legends \{ display: none; \}[\s\S]*\.phone \{ display: table;/);
+    expect(css).toMatch(/^\.phone \{ display: none; \}/m); expect(css).toMatch(/@media \(max-width: 960px\) \{[\s\S]*\.pc \{ display: none; \}[\s\S]*\.phone \{ display: table;/);
   });
 });

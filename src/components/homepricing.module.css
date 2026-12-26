@@ -4,30 +4,25 @@
 .head small { font-size: var(--t-help); color: var(--g500); }
 .head a { margin-left: auto; font-size: var(--t-label); font-weight: 600; color: var(--g600); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--g300); }
 .head a:hover { color: var(--g900); }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--g200); }
-.q { padding: 18px 22px 16px; border-left: 1px solid var(--g200); min-width: 0; }
-.q:first-child { padding-left: 0; border-left: 0; }
-.q:last-child { padding-right: 0; }
-.qHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.qHead h4 { font-size: var(--t-body); font-weight: 700; color: var(--g700); white-space: nowrap; }
-.now .qHead h4 { color: var(--accent); }
-.qHead button { font: inherit; font-size: var(--t-help); color: var(--g600); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
-.qHead button:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
-.num { font: inherit; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; width: 100%; margin: 16px 0 8px; padding: 0; text-align: left; background: none; border: 0; cursor: pointer; color: inherit; }
-.num span { grid-column: 1 / -1; font-size: var(--t-label); color: var(--g600); }
-.num b { font-size: var(--t-page); font-weight: 700; letter-spacing: -.03em; color: var(--g900); font-variant-numeric: tabular-nums; }
-.num small { font-size: var(--t-help); color: var(--g500); white-space: nowrap; }
-.num:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.comp { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 16px; font-size: var(--t-label); color: var(--g600); }
-.comp + .comp { margin-top: 6px; }
-.comp b { font-size: var(--t-body); font-weight: 700; color: var(--g900); white-space: nowrap; }
-.legends { display: flex; flex-wrap: wrap; gap: 6px 36px; margin-top: 12px; }
-.legends div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.legends em { font-style: normal; font-size: var(--t-help); font-weight: 600; color: var(--g700); }
+.pc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 280px; gap: 44px; padding-top: 18px; }
+.pc h4 { margin-bottom: 6px; font-size: var(--t-body); font-weight: 700; color: var(--g900); }
+.pc section > p { min-height: 20px; margin-bottom: 4px; gap: 4px 12px; font-size: var(--t-help); color: var(--g600); }
+.row, .ratios { display: grid; align-items: center; height: 46px; border-bottom: 1px solid var(--g100); font-variant-numeric: tabular-nums; }
+.row { font: inherit; grid-template-columns: 74px minmax(0, 1fr) 58px 54px; gap: 10px; width: 100%; padding: 0; text-align: left; color: inherit; background: none; border-width: 0 0 1px; cursor: pointer; }
+.row em { font-style: normal; font-size: var(--t-label); color: var(--g700); white-space: nowrap; }
+.now em { font-weight: 700; color: var(--accent); }
+.row b { white-space: nowrap; font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; text-align: right; color: var(--g900); }
+.row small { font-size: var(--t-help); text-align: right; white-space: nowrap; color: var(--g600); }
+.row:hover { background: var(--g50); } .row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.cols, .ratios { display: grid; grid-template-columns: 1fr 1fr 56px; gap: 10px; text-align: right; }
+.ratios b { font-size: var(--t-item); font-weight: 700; color: var(--g900); white-space: nowrap; }
+.ratios button { font: inherit; font-size: var(--t-label); padding: 0; text-align: right; color: var(--g700); background: none; border: 0; cursor: pointer; }
+.ratios button:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 961px) and (max-width: 1199px) { .pc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 210px; gap: 24px; } .row { grid-template-columns: 68px minmax(0, 1fr) 56px 48px; gap: 6px; } .cols, .ratios { grid-template-columns: 1fr 1fr 38px; gap: 6px; } .ratios b { font-size: 14px; } .pc section > p { gap: 4px 9px; letter-spacing: -.04em; } }
 .phone { display: none; }
 @media (max-width: 960px) {
   .wrap { margin-top: 36px; }
-  .grid, .legends { display: none; }
+  .pc { display: none; }
   .phone { display: table; table-layout: fixed; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .phone th, .phone td { padding: 0 10px 0 0; text-align: left; vertical-align: top; font-weight: 400; }
   .phone [colspan] { padding-right: 0; }
