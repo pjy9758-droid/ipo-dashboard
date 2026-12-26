@@ -42,18 +42,6 @@
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250131000259"
  },
  {
-  "recordId": "01455410-20240507",
-  "company": "파인메딕스",
-  "listing": "2024-12-26",
-  "broker": "한투",
-  "kind": "obligation",
-  "shares": 27000,
-  "amountKrw": 270000000,
-  "pricePerShare": 10000,
-  "sellableFrom": "2025-03-26",
-  "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241213000142"
- },
- {
   "recordId": "01374717-20240510",
   "company": "미트박스",
   "listing": "2025-01-23",
