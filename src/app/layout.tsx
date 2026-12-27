@@ -7,7 +7,7 @@ import { CursorHint } from '@/components/CursorHint';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
 import { INTRO_SCRIPT } from '@/lib/app-intro';
-import { START_IMAGES } from '@/lib/start-images';
+import { ANDROID_MANIFEST_SCRIPT } from '@/lib/app-manifest';
 
 const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
 const SHARE_DESC = '공모 일정부터 IPO 분석까지';   // 카톡 등 공유 카드 아래 한 줄
@@ -19,8 +19,7 @@ export const metadata = {
   // 네이버 서치어드바이저 소유 확인. 지우면 등록이 풀린다
   verification: { other: { 'naver-site-verification': '28026b48313bc380347c1205d6b65c4ca476dbd0' } },
   title: 'ipoipoipo',
-  appleWebApp: { title: 'ipoipoipo', startupImage: START_IMAGES.map(({ w, h, dpr }) => ({ url: `${BASE}/start/${w * dpr}x${h * dpr}.png`, media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${dpr}) and (orientation: portrait)` })) },
-  other: { 'apple-mobile-web-app-capable': 'yes' },   // 아이폰이 시작 화면 그림을 쓰는 조건
+  appleWebApp: { title: 'ipoipoipo' },
   description: DESC,
   openGraph: {
     type: 'website', siteName: 'ipoipoipo', locale: 'ko_KR',   // og:url은 비워 둔다: 공유한 페이지 주소 그대로 열리게
@@ -41,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
+        <script dangerouslySetInnerHTML={{ __html: ANDROID_MANIFEST_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <div className="appIntro" aria-hidden="true"><span>{[...'ipoipoipo'].map((c, i) => <i key={i} data-red={i >= 3 && i < 6 ? '' : undefined} style={{ animationDelay: `${120 + i * 45}ms` }}>{c}</i>)}</span></div>
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />

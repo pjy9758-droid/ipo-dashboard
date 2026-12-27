@@ -5,7 +5,7 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { SiteFooter } from '@/components/SiteFooter';
 import { howToInstall } from '@/lib/install-help';
 import manifest from '@/app/manifest';
-import { START_IMAGES } from '@/lib/start-images';
+import { androidManifest, ANDROID_MANIFEST_SCRIPT } from '@/lib/app-manifest';
 
 afterEach(() => { cleanup(); delete (window as { __install?: unknown }).__install; });
 const UA = {
@@ -40,20 +40,24 @@ describe('홈 화면에 추가하기', () => {
     expect(css).toMatch(/@media \(hover: hover\) and \(pointer: fine\), \(display-mode: standalone\) \{ \.install \{ display: none; \}/);
   });
   it('catches the browser’s offer before the page is ready', () => { expect(readFileSync('src/app/layout.tsx', 'utf-8')).toMatch(/beforeinstallprompt/); });
+  const real = (icons: { src: string; sizes?: string }[]) => { for (const i of icons) { const b = readFileSync(`public/${i.src}`), n = +i.sizes!.split('x')[0]; expect([b.readUInt32BE(16), b.readUInt32BE(20)], i.src).toEqual([n, n]); } };
   it('the manifest names the site and has the icon files, relative to its own address', () => {
-    // name은 안드로이드 시작 화면 아래의 글씨, short_name은 홈 화면 아이콘 밑 이름
-    const m = manifest(); expect(m.name).toBe('국내 IPO 정보'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
-    for (const i of m.icons!) { const b = readFileSync(`public/${i.src}`), n = +i.sizes!.split('x')[0]; expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([n, n]); }
+    const m = manifest(); expect(m.name).toBe('ipoipoipo'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
+    real(m.icons!); expect(m.icons!.some(i => i.src.includes('blank'))).toBe(false);
   });
-  it('the home icon stays the red tile while the start screen gets the coloured logo', () => {
-    // 크롬: maskable 가운데 필요한 크기보다 큰 것 중 가장 작은 그림을 고른다. 아이콘 83dp, 시작 화면 128dp (4배 아이콘 332px, 2.625배 시작 화면 336px 사이가 경계)
-    const mask = manifest().icons!.filter(i => i.purpose === 'maskable').map(i => [+i.sizes!.split('x')[0], i.src] as const);
-    const pick = (px: number) => mask.filter(([n]) => n >= px).sort((x, y) => x[0] - y[0])[0]?.[1];
-    for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(83 * d), `아이콘 ${d}`).toBe('app-mask-334.png'); expect(pick(128 * d), `시작 화면 ${d}`).toBe('app-start-1024.png'); }
+  it('안드로이드: 같은 앱이지만 시작 화면의 글씨와 그림이 비고, 홈 아이콘과 그 이름은 그대로 (사용자 결정, 2026-12-27)', () => {
+    const m = androidManifest(), base = manifest(); expect([m.id, m.start_url, m.scope, m.display, m.short_name, m.background_color]).toEqual([base.id, base.start_url, base.scope, base.display, 'ipoipoipo', '#ffffff']);
+    expect(m.name).toBe('\u200b'); expect(m.name!.trim()).not.toBe('');   // 진짜 빈칸이면 브라우저가 short_name을 대신 쓴다
+    real(m.icons!);
+    // 크롬: 쓰임새(maskable, any)마다 필요한 크기 이상 가운데 가장 작은 그림을 고른다. 홈 아이콘 83dp(maskable)·48dp(any), 시작 화면 128dp
+    for (const [purpose, dp] of [['maskable', 83], ['any', 48]] as const) {
+      const l = m.icons!.filter(i => i.purpose === purpose).map(i => [+i.sizes!.split('x')[0], i.src] as const), pick = (px: number) => l.filter(([n]) => n >= px).sort((x, y) => x[0] - y[0])[0]?.[1];
+      for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(dp * d), `아이콘 ${purpose} ${d}`).not.toContain('blank'); expect(pick(128 * d), `시작 화면 ${purpose} ${d}`).toBe('app-blank-1024.png'); }
+    }
   });
-  it('iPhone gets start images too, one per screen size, each file the size it claims', () => {
-    expect(START_IMAGES.length).toBeGreaterThan(10);
-    for (const { w, h, dpr } of START_IMAGES) { const b = readFileSync(`public/start/${w * dpr}x${h * dpr}.png`); expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([w * dpr, h * dpr]); }
-    const l = readFileSync('src/app/layout.tsx', 'utf-8'); expect(l).toContain('startupImage'); expect(l).toContain('apple-mobile-web-app-capable');
+  it('안드로이드에서만 설정 파일을 바꿔 끼운다', () => {
+    const run = (ua: string) => { const link = { href: '/manifest.webmanifest' }; new Function('navigator', 'document', ANDROID_MANIFEST_SCRIPT)({ userAgent: ua }, { querySelector: () => link }); return link.href; };
+    expect(run(UA.samsung)).toBe('/manifest-android.webmanifest'); expect(run(UA.galaxy)).toBe('/manifest-android.webmanifest'); expect(run(UA.iphone)).toBe('/manifest.webmanifest'); expect(run('Mozilla/5.0 (Windows NT 10.0)')).toBe('/manifest.webmanifest');
+    expect(readFileSync('src/app/layout.tsx', 'utf-8')).toContain('ANDROID_MANIFEST_SCRIPT }');
   });
 });
