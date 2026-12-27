@@ -101,6 +101,7 @@ html[data-intro] .appIntro { display: grid; place-items: center; position: fixed
 .appIntro span { font-size: var(--t-num); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--g900); animation: introGrow .3s cubic-bezier(.23, 1, .32, 1) .1s both; }
 .appIntro b { color: var(--accent); font-weight: inherit; animation: introRed .2s ease-out .15s both; } .appIntro i { font-style: normal; }
 .appIntro i:first-child { animation: introPop 1ms linear .42s both; } .appIntro i:last-child { animation: introPop 1ms linear .54s both; }
+html[data-hold] .appIntro, html[data-hold] .appIntro * { animation-play-state: paused; }   /* 자리 재기 (HOLD_SCRIPT) */
 @keyframes introGrow { from { transform: scale(var(--intro-from)); } }
 @keyframes introRed { from { color: var(--g900); } }
 @keyframes introPop { from { visibility: hidden; } to { visibility: visible; } }
