@@ -40,7 +40,7 @@ describe('홈 화면에 추가하기', () => {
   });
   it('catches the browser’s offer before the page is ready', () => { expect(readFileSync('src/app/layout.tsx', 'utf-8')).toMatch(/beforeinstallprompt/); });
   it('설정 파일은 하나뿐이고 바꿔 끼우지 않는다: 삼성 인터넷에서 단추를 누르면 바로 설치 창이 뜨던 처음 구조 (사용자 결정, 2026-12-27)', () => {
-    const m = manifest(); expect([m.name, m.short_name, m.display, m.start_url, m.background_color]).toEqual(['ipoipoipo', 'ipoipoipo', 'standalone', './', '#ffffff']);
+    const m = manifest(); expect([m.name, m.short_name, m.display, m.start_url, m.background_color]).toEqual(['\u200b', 'ipoipoipo', 'standalone', './', '#ffffff']);   // 첫 화면 아래 글씨(name)는 비운다
     expect(m.icons!.map(i => `${i.sizes} ${i.purpose}`)).toEqual(['192x192 any', '512x512 any', '512x512 maskable']);
     for (const i of m.icons!) { const b = readFileSync(`public/${i.src}`), n = +i.sizes!.split('x')[0]; expect([b.readUInt32BE(16), b.readUInt32BE(20)], i.src).toEqual([n, n]); }
     expect(readFileSync('src/app/layout.tsx', 'utf-8')).not.toMatch(/MANIFEST/); for (const f of ['public/icon-test', 'src/app/manifest-android.webmanifest', 'src/app/manifest-samsung.webmanifest']) expect(existsSync(f), f).toBe(false);
