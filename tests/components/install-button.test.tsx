@@ -5,7 +5,7 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { SiteFooter } from '@/components/SiteFooter';
 import { howToInstall } from '@/lib/install-help';
 import manifest from '@/app/manifest';
-import { androidManifest, ANDROID_MANIFEST_SCRIPT } from '@/lib/app-manifest';
+import { androidManifest, samsungManifest, ANDROID_MANIFEST_SCRIPT } from '@/lib/app-manifest';
 
 afterEach(() => { cleanup(); delete (window as { __install?: unknown }).__install; });
 const UA = {
@@ -63,9 +63,14 @@ describe('홈 화면에 추가하기', () => {
     const slow = h.match(/<script>(.*?)<\/script>/)![1]; const wait = (app: boolean) => { let now = 0; new Function('matchMedia', 'Date', slow)(() => ({ matches: app }), { now: () => (now += 100) }); return now; };
     expect(wait(true)).toBeGreaterThanOrEqual(3000); expect(wait(false)).toBeLessThan(500); expect(h.indexOf('<script>')).toBeLessThan(h.indexOf('<body'));
   });
+  it('삼성 인터넷: 홈 아이콘이 쓰는 maskable만 빨갛고, any는 크기와 상관없이 빈 그림', () => {
+    const m = samsungManifest(), of = (p: string) => m.icons!.filter(i => i.purpose === p); expect([m.id, m.name, m.short_name]).toEqual([androidManifest().id, androidManifest().name, 'ipoipoipo']);
+    real(m.icons!); expect(of('any').length).toBeGreaterThan(1); for (const i of of('any')) expect(i.src).toContain('blank');
+    for (const n of ['192x192', '334x334']) expect(of('maskable').find(i => i.sizes === n)!.src).toContain('app-mask-');
+  });
   it('안드로이드에서만 설정 파일을 바꿔 끼운다', () => {
     const run = (ua: string) => { const link = { href: '/manifest.webmanifest' }; new Function('navigator', 'document', ANDROID_MANIFEST_SCRIPT)({ userAgent: ua }, { querySelector: () => link }); return link.href; };
-    expect(run(UA.samsung)).toBe('/manifest-android.webmanifest'); expect(run(UA.galaxy)).toBe('/manifest-android.webmanifest'); expect(run(UA.iphone)).toBe('/manifest.webmanifest'); expect(run('Mozilla/5.0 (Windows NT 10.0)')).toBe('/manifest.webmanifest');
+    expect(run(UA.samsung)).toBe('/manifest-samsung.webmanifest'); expect(run(UA.galaxy)).toBe('/manifest-android.webmanifest'); expect(run(UA.iphone)).toBe('/manifest.webmanifest'); expect(run('Mozilla/5.0 (Windows NT 10.0)')).toBe('/manifest.webmanifest');
     expect(readFileSync('src/app/layout.tsx', 'utf-8')).toContain('ANDROID_MANIFEST_SCRIPT }');
   });
 });

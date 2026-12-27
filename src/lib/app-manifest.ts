@@ -28,5 +28,15 @@ export const androidManifest = (): MetadataRoute.Manifest => ({
   ],
 });
 
+/** 삼성 인터넷용. 홈 아이콘은 maskable을 쓰는 것을 실제 갤럭시에서 확인했다 (2026-12-27, public/icon-test/). 시작 화면이 any를 쓴다면 빈 화면이 되도록 any는 모두 비운다 */
+export const samsungManifest = (): MetadataRoute.Manifest => ({
+  ...androidManifest(),
+  icons: [
+    ...([192, 512, 1024].map(n => ({ src: `app-blank-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any' as const }))),
+    ...([192, 334].map(n => ({ src: `app-mask-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'maskable' as const }))),
+    { src: 'app-blank-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
+  ],
+});
+
 /** 안드로이드면 설정 파일을 바꿔 끼운다. 설치 창이 뜨기 전, 본문보다 먼저 돈다 */
-export const ANDROID_MANIFEST_SCRIPT = "if(/Android/.test(navigator.userAgent)){var m=document.querySelector('link[rel=manifest]');if(m)m.href=m.href.replace('manifest.webmanifest','manifest-android.webmanifest')}";
+export const ANDROID_MANIFEST_SCRIPT = "if(/Android/.test(navigator.userAgent)){var m=document.querySelector('link[rel=manifest]');if(m)m.href=m.href.replace('manifest.webmanifest',/SamsungBrowser/.test(navigator.userAgent)?'manifest-samsung.webmanifest':'manifest-android.webmanifest')}";
