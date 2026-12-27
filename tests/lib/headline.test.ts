@@ -24,7 +24,7 @@ describe('weekSchedule', () => {
     for (const d of ['2026-12-12', '2026-12-13']) expect(weekSchedule(rs, d).map(x => x.date), d).toEqual(['2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11']);
     expect(weekSchedule(rs, '2026-12-14')[0].date).toBe('2026-12-14');
   });
-  it('on a weekend 다음 주 is the coming Monday, not the week after it', () => {
+  it('through Saturday 다음 주 is the coming Monday, not the week after it', () => {
     const l = [rec({ id: 'mon', name: '월상장', dates: { listing: '2026-12-28' } }), rec({ id: 'far', name: '다다음', dates: { listing: '2027-01-05' } })];
     for (const d of ['2026-12-25', '2026-12-26']) expect(nextWeek(l, d).find(x => x[0] === '상장')![1], d).toEqual(['mon']);
   });

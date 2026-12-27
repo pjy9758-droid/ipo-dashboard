@@ -6,6 +6,7 @@ import { FreshPage } from '@/components/FreshPage';
 import { CursorHint } from '@/components/CursorHint';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
+import { INTRO_SCRIPT } from '@/lib/app-intro';
 import { START_IMAGES } from '@/lib/start-images';
 
 const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
@@ -37,9 +38,11 @@ const INSTALL = "addEventListener('beforeinstallprompt',function(e){e.preventDef
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <div className="appIntro" aria-hidden="true"><span>ipo<b>ipo</b>ipo</span></div>
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>
