@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ipoipoipo 설치</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../app-ipo-192.png">
+<!-- 사이트 본문은 열릴 때 주소 기록을 고쳐 쓰는데, 그러면 설치 창을 넘겨주지 않는 브라우저가 있어 이 페이지만 따로 둔다 -->
+<style>
+body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; text-align: center; font-family: Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #191f28; background: #fff; word-break: keep-all; }
+h1 { margin: 0 0 10px; font-size: 40px; font-weight: 800; letter-spacing: -.04em; line-height: 1; } h1 b { color: #c8283e; }
+button { min-width: 220px; min-height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: #c8283e; color: #fff; font-family: inherit; font-size: 18px; font-weight: 700; } button:disabled { background: #e8eaee; color: #6b7684; }
+p { margin: 0; max-width: 300px; min-height: 66px; font-size: 15px; line-height: 1.5; color: #4e5968; text-wrap: balance; } a { font-size: 15px; color: #4e5968; }
+</style>
+</head>
+<body>
+<h1>ipo<b>ipo</b>ipo</h1>
+<button id="go" type="button" disabled>준비 중</button>
+<p id="msg" role="status"></p>
+<a href="../">사이트로 돌아가기</a>
+<script>
+var offer, go = document.getElementById('go'), msg = document.getElementById('msg'), done = false;
+addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault(); offer = e; go.textContent = '설치하기'; go.disabled = false; msg.textContent = '';
+  go.onclick = async function () {
+    await offer.prompt(); var r = await offer.userChoice;
+    if (r.outcome === 'accepted') { done = true; go.disabled = true; go.textContent = '설치 완료'; msg.textContent = '설치했습니다. 홈 화면에서 ipoipoipo를 여십시오.'; }
+    else msg.textContent = '설치를 취소했습니다. 새로고침하면 다시 설치할 수 있습니다.';
+  };
+});
+setTimeout(function () {
+  if (offer) return;
+  if (/SamsungBrowser|EdgA|OPR|Whale|Firefox/.test(navigator.userAgent)) {
+    go.disabled = false; go.textContent = '크롬에서 설치하기'; msg.textContent = '이 브라우저는 설치 창을 띄워 주지 않습니다. 크롬이 열리면 설치하기를 한 번 더 누르십시오.';
+    go.onclick = function () { location.href = 'intent://ipoipoipo.com/install/#Intent;scheme=https;package=com.android.chrome;end'; };
+  } else { go.textContent = '설치 창 없음'; msg.textContent = '이미 설치했다면 홈 화면에서 여십시오. 아니면 브라우저 메뉴에서 홈 화면에 추가를 고르십시오.'; }
+}, 3000);
+</script>
+</body>
+</html>

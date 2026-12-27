@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
 import { chatEndpoint } from '@/lib/chat-endpoint';
-import { howToInstall } from '@/lib/install-help';
+import { howToInstall, installPage } from '@/lib/install-help';
 import s from './sitefooter.module.css';
 
 /** 바닥글의 관리 링크: 안 읽은 오류 제보가 있으면 진한 검정 굵은 글씨 */
@@ -71,6 +71,7 @@ export function InstallButton() {
   const click = async () => {
     const w = window as { __install?: { prompt: () => Promise<unknown> } }, offer = w.__install;
     if (offer) { w.__install = undefined; setHelp(''); try { await offer.prompt(); return; } catch { /* 창을 못 띄우면 방법을 적는다 */ } }
+    const page = installPage(navigator.userAgent); if (page) { window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}${page}`); return; }
     setHelp(h => (h ? '' : howToInstall(navigator.userAgent, navigator.maxTouchPoints ?? 0)));
   };
   return (

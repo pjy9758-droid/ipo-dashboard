@@ -5,3 +5,8 @@ export function howToInstall(ua: string, touch: number): string {
   if (/SamsungBrowser/.test(ua)) return '브라우저 메뉴를 열어 현재 페이지 추가를 누른 뒤 홈 화면을 고르십시오.';
   return '브라우저 메뉴를 열어 홈 화면에 추가를 고르십시오.';
 }
+
+/** 설치 창을 넘겨받지 못한 안드로이드 브라우저를 보낼 설치 전용 페이지 (public/install/). 앱 안 브라우저와 아이폰, PC는 안내문을 쓴다 */
+export function installPage(ua: string): string | null {
+  return /Android/.test(ua) && !/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|\bLine\//i.test(ua) ? '/install/' : null;
+}
