@@ -13,16 +13,16 @@ export const baseManifest = (): MetadataRoute.Manifest => ({
 
 /** 안드로이드용. 앱을 켜면 브라우저가 name과 큰 아이콘으로 시작 화면을 꼭 한 번 띄우는데(끌 수 없다), 그것을 흰 빈 화면으로 만들어
     로고 애니메이션(app-intro.ts)이 바로 이어지게 한다 (사용자 결정, 2026-12-27).
-    삼성 인터넷은 큰 아이콘을 무시하고 홈 아이콘을 시작 화면에 그대로 띄우므로, 홈 아이콘도 빨간 네모 대신 흰 바탕에 ipo를 세 줄(검정, 빨강, 검정)로 쌓은 로고다.
+    삼성 인터넷은 이 큰 아이콘을 무시하고 빨간 아이콘을 띄운다. 어느 칸의 그림을 쓰는지 가리는 시험 페이지: public/icon-test/
     name은 보이지 않는 글자(진짜 빈칸이면 short_name이 대신 뜬다), 아이콘 밑 이름은 short_name.
     334는 두 기준 사이의 값: 크롬의 홈 아이콘 83dp는 4배 폰에서 332px, 시작 화면 128dp는 2.625배 폰에서 336px.
     PC에서는 name과 큰 아이콘이 앱 이름과 그림이 되므로 이 파일을 쓰지 않는다 */
 export const androidManifest = (): MetadataRoute.Manifest => ({
   ...baseManifest(), name: '\u200b',
   icons: [
-    { src: 'app-logo-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-    { src: 'app-logo-334.png', sizes: '334x334', type: 'image/png', purpose: 'any' },
-    { src: 'app-logo-mask-334.png', sizes: '334x334', type: 'image/png', purpose: 'maskable' },
+    { src: 'app-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'app-334.png', sizes: '334x334', type: 'image/png', purpose: 'any' },
+    { src: 'app-mask-334.png', sizes: '334x334', type: 'image/png', purpose: 'maskable' },
     { src: 'app-blank-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' },
     { src: 'app-blank-1024.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' },
   ],

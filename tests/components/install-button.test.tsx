@@ -45,15 +45,20 @@ describe('홈 화면에 추가하기', () => {
     const m = manifest(); expect(m.name).toBe('ipoipoipo'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
     real(m.icons!); expect(m.icons!.some(i => /blank|logo/.test(i.src))).toBe(false);
   });
-  it('안드로이드: 같은 앱이지만 시작 화면의 글씨가 비고, 홈 아이콘은 흰 바탕의 전체 로고 (켤 때 ipoipoipo만 보이게, 사용자 결정 2026-12-27)', () => {
+  it('안드로이드: 같은 앱이지만 시작 화면의 글씨가 비고, 홈 아이콘은 빨간 ipo 그대로 (흰 로고 아이콘은 써 보고 되돌림, 사용자 결정 2026-12-27)', () => {
     const m = androidManifest(), base = manifest(); expect([m.id, m.start_url, m.scope, m.display, m.short_name, m.background_color]).toEqual([base.id, base.start_url, base.scope, base.display, 'ipoipoipo', '#ffffff']);
     expect(m.name).toBe('\u200b'); expect(m.name!.trim()).not.toBe('');   // 진짜 빈칸이면 브라우저가 short_name을 대신 쓴다
     real(m.icons!);
     // 크롬: 쓰임새(maskable, any)마다 필요한 크기 이상 가운데 가장 작은 그림을 고른다. 홈 아이콘 83dp(maskable)·48dp(any), 시작 화면 128dp
     for (const [purpose, dp] of [['maskable', 83], ['any', 48]] as const) {
       const l = m.icons!.filter(i => i.purpose === purpose).map(i => [+i.sizes!.split('x')[0], i.src] as const), pick = (px: number) => l.filter(([n]) => n >= px).sort((x, y) => x[0] - y[0])[0]?.[1];
-      for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(dp * d), `아이콘 ${purpose} ${d}`).toMatch(/^app-logo-/); expect(pick(128 * d), `시작 화면 ${purpose} ${d}`).toBe('app-blank-1024.png'); }
+      for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(dp * d), `아이콘 ${purpose} ${d}`).toMatch(/^app-(mask-)?(192|334)\.png$/); expect(pick(128 * d), `시작 화면 ${purpose} ${d}`).toBe('app-blank-1024.png'); }
     }
+  });
+  it('아이콘 시험 페이지: 칸마다 번호가 다른 그림이고, 진짜 앱과 섞이지 않으며, 검색에 나오지 않는다', () => {
+    const m = JSON.parse(readFileSync('public/icon-test/manifest.webmanifest', 'utf-8')), h = readFileSync('public/icon-test/index.html', 'utf-8');
+    expect(new Set(m.icons.map((i: { src: string }) => i.src)).size).toBe(m.icons.length); real(m.icons.map((i: { src: string; sizes: string }) => ({ ...i, src: `icon-test/${i.src}` })));
+    expect([m.id, m.start_url, m.scope]).toEqual(['/icon-test/', '/icon-test/', '/icon-test/']); expect(h).toContain('noindex');
   });
   it('안드로이드에서만 설정 파일을 바꿔 끼운다', () => {
     const run = (ua: string) => { const link = { href: '/manifest.webmanifest' }; new Function('navigator', 'document', ANDROID_MANIFEST_SCRIPT)({ userAgent: ua }, { querySelector: () => link }); return link.href; };
