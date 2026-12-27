@@ -59,6 +59,9 @@ describe('홈 화면에 추가하기', () => {
     const m = JSON.parse(readFileSync('public/icon-test/manifest.webmanifest', 'utf-8')), h = readFileSync('public/icon-test/index.html', 'utf-8');
     expect(new Set(m.icons.map((i: { src: string }) => i.src)).size).toBe(m.icons.length); real(m.icons.map((i: { src: string; sizes: string }) => ({ ...i, src: `icon-test/${i.src}` })));
     expect([m.id, m.start_url, m.scope]).toEqual(['/icon-test/', '/icon-test/', '/icon-test/']); expect(h).toContain('noindex');
+    // 앱으로 켰을 때만 3초 붙잡아, 폰이 띄우는 첫 화면의 번호를 읽을 틈을 준다
+    const slow = h.match(/<script>(.*?)<\/script>/)![1]; const wait = (app: boolean) => { let now = 0; new Function('matchMedia', 'Date', slow)(() => ({ matches: app }), { now: () => (now += 100) }); return now; };
+    expect(wait(true)).toBeGreaterThanOrEqual(3000); expect(wait(false)).toBeLessThan(500); expect(h.indexOf('<script>')).toBeLessThan(h.indexOf('<body'));
   });
   it('안드로이드에서만 설정 파일을 바꿔 끼운다', () => {
     const run = (ua: string) => { const link = { href: '/manifest.webmanifest' }; new Function('navigator', 'document', ANDROID_MANIFEST_SCRIPT)({ userAgent: ua }, { querySelector: () => link }); return link.href; };
