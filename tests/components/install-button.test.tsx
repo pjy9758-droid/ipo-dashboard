@@ -5,6 +5,7 @@ import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/re
 import { SiteFooter } from '@/components/SiteFooter';
 import { howToInstall } from '@/lib/install-help';
 import manifest from '@/app/manifest';
+import { START_IMAGES } from '@/lib/start-images';
 
 afterEach(() => { cleanup(); delete (window as { __install?: unknown }).__install; });
 const UA = {
@@ -40,8 +41,19 @@ describe('홈 화면에 추가하기', () => {
   });
   it('catches the browser’s offer before the page is ready', () => { expect(readFileSync('src/app/layout.tsx', 'utf-8')).toMatch(/beforeinstallprompt/); });
   it('the manifest names the site and has the icon files, relative to its own address', () => {
-    const m = manifest(); expect(m.name).toBe('ipoipoipo'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
-    expect(m.icons!.map(i => `${i.sizes} ${i.purpose}`)).toEqual(['192x192 any', '512x512 any', '512x512 maskable']);
+    // name은 안드로이드 시작 화면 아래의 글씨, short_name은 홈 화면 아이콘 밑 이름
+    const m = manifest(); expect(m.name).toBe('국내 IPO 정보'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
     for (const i of m.icons!) { const b = readFileSync(`public/${i.src}`), n = +i.sizes!.split('x')[0]; expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([n, n]); }
+  });
+  it('the home icon stays the red tile while the start screen gets the coloured logo', () => {
+    // 크롬: maskable 가운데 필요한 크기보다 큰 것 중 가장 작은 그림을 고른다. 아이콘 83dp, 시작 화면 128dp (4배 아이콘 332px, 2.625배 시작 화면 336px 사이가 경계)
+    const mask = manifest().icons!.filter(i => i.purpose === 'maskable').map(i => [+i.sizes!.split('x')[0], i.src] as const);
+    const pick = (px: number) => mask.filter(([n]) => n >= px).sort((x, y) => x[0] - y[0])[0]?.[1];
+    for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(83 * d), `아이콘 ${d}`).toBe('app-mask-334.png'); expect(pick(128 * d), `시작 화면 ${d}`).toBe('app-start-1024.png'); }
+  });
+  it('iPhone gets start images too, one per screen size, each file the size it claims', () => {
+    expect(START_IMAGES.length).toBeGreaterThan(10);
+    for (const { w, h, dpr } of START_IMAGES) { const b = readFileSync(`public/start/${w * dpr}x${h * dpr}.png`); expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([w * dpr, h * dpr]); }
+    const l = readFileSync('src/app/layout.tsx', 'utf-8'); expect(l).toContain('startupImage'); expect(l).toContain('apple-mobile-web-app-capable');
   });
 });
