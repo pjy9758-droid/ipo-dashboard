@@ -83,8 +83,8 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
    상자가 줄줄이 붙어 있으므로 그림자는 아래로만 떨어져 윗 상자를 덮지 않는다 (번짐 + 퍼짐 - 내림이 상자 사이보다 작게) */
 :root { --ground: #fff; --box: #f6f7f9; --box-r: 24px; --box-gap: 22px; --box-side: -24px; --box-pad: 22px 24px;
   --box-fill: linear-gradient(180deg, #f8f9fa, #f6f7f9 90px, #f6f7f9 calc(100% - 140px), #f2f3f6);
-  --box-shade: 0 2px 6px rgba(25, 31, 50, .02), 0 6px 22px rgba(25, 31, 50, .03), 0 26px 56px -14px rgba(25, 31, 50, .085); }
-@media (max-width: 960px) { :root { --box-r: 22px; --box-gap: 16px; --box-side: -12px; --box-pad: 20px 12px; --box-shade: 0 2px 6px rgba(25, 31, 50, .02), 0 5px 18px rgba(25, 31, 50, .03), 0 20px 42px -12px rgba(25, 31, 50, .085); } }
+  --box-shade: 0 1px 4px rgba(25, 31, 50, .02), 0 4px 15px rgba(25, 31, 50, .03), 0 17px 37px -9px rgba(25, 31, 50, .085); }
+@media (max-width: 960px) { :root { --box-r: 22px; --box-gap: 16px; --box-side: -12px; --box-pad: 20px 12px; --box-shade: 0 1px 4px rgba(25, 31, 50, .02), 0 3px 12px rgba(25, 31, 50, .03), 0 13px 28px -8px rgba(25, 31, 50, .085); } }
 /* 상자 안에서는 선과 옅은 바탕을 한 단계 진하게 (상자가 회색이라 묻히지 않게). --cell은 따라다니는 표 머리와 첫 칸의 바탕 */
 :is([data-box], [data-boxes]) { --cell: var(--box); --g50: #eceef2; --g100: #e8eaee; --g200: #dfe2e6; }
 /* 화면마다 큰 칸에 data-box를 붙인다. 칸의 class가 정한 여백보다 앞서도록 두 번 쓴다 */

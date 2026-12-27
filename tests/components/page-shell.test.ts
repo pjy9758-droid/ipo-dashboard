@@ -558,3 +558,10 @@ describe('수요예측·청약 탭의 칸 너비 (가짜 자료로 확인, 2026-
     expect(cols('dfList')).toEqual([12, 13, 14]); expect(cols('sbList')).toEqual([13, 14, 16]);   // 961~1400, 1401~1440, 1441~
   });
 });
+
+describe('상자 그림자의 길이', () => {
+  it('늘어져 보이지 않게 처음보다 1/3 짧다 (사용자 결정, 2026-12-28)', () => {
+    const all = [...readFileSync('src/app/globals.css', 'utf-8').matchAll(/--box-shade: ([^;]+);/g)].map(m => m[1].split(/,(?![^(]*\))/).at(-1)!.match(/-?\d+(?=px)/g)!.map(Number));
+    expect(all).toEqual([[17, 37, -9], [13, 28, -8]]);   // 처음 값: 26 56 -14, 20 42 -12
+  });
+});
