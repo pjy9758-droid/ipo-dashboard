@@ -7,7 +7,6 @@ import { CursorHint } from '@/components/CursorHint';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
 import { INTRO_SCRIPT } from '@/lib/app-intro';
-import { ANDROID_MANIFEST_SCRIPT } from '@/lib/app-manifest';
 
 const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
 const SHARE_DESC = '공모 일정부터 IPO 분석까지';   // 카톡 등 공유 카드 아래 한 줄
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
-        <script dangerouslySetInnerHTML={{ __html: ANDROID_MANIFEST_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <div className="appIntro" aria-hidden="true"><span>{[...'ipoipoipo'].map((c, i) => <i key={i} data-red={i >= 3 && i < 6 ? '' : undefined} style={{ animationDelay: `${120 + i * 45}ms` }}>{c}</i>)}</span></div>
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />
