@@ -94,11 +94,15 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 [data-box] > :first-child:first-child { margin-top: 0; }
 @media print { [data-box][data-box] { margin: 16px 0 0; padding: 0; background: none; box-shadow: none; } }
 
-/* 홈 화면 앱으로 켤 때만: 빈 흰 화면에 색 로고가 왼쪽 글자부터 빠르게 하나씩 나타나고 메인으로 넘어간다 (lib/app-intro.ts) */
-.appIntro { display: none; }
-html[data-intro] .appIntro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; background: #fff; pointer-events: none; animation: introOut .18s ease-out .74s forwards; }
-.appIntro span { font-size: var(--t-num); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--g900); }
-.appIntro i { font-style: normal; animation: introPop 1ms linear both; } .appIntro i[data-red] { color: var(--accent); }
+/* 홈 화면 앱으로 켤 때만: 폰이 첫 화면에 띄운 작고 까만 ipo(앱 아이콘)를 그 자리에서 이어받아 커지며 빨개지고, 왼쪽과 오른쪽 ipo가 붙어 로고가 된다 (lib/app-intro.ts).
+   --intro-from은 폰이 띄운 ipo의 크기에 맞추는 값 (1이면 완성된 로고의 크기) */
+.appIntro { display: none; --intro-from: .6; }
+html[data-intro] .appIntro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; background: #fff; pointer-events: none; animation: introOut .18s ease-out .92s forwards; }
+.appIntro span { font-size: var(--t-num); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--g900); animation: introGrow .3s cubic-bezier(.23, 1, .32, 1) .1s both; }
+.appIntro b { color: var(--accent); font-weight: inherit; animation: introRed .2s ease-out .15s both; } .appIntro i { font-style: normal; }
+.appIntro i:first-child { animation: introPop 1ms linear .42s both; } .appIntro i:last-child { animation: introPop 1ms linear .54s both; }
+@keyframes introGrow { from { transform: scale(var(--intro-from)); } }
+@keyframes introRed { from { color: var(--g900); } }
 @keyframes introPop { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
 @media print { html .appIntro { display: none !important; } }
