@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
         <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
-        <div className="appIntro" aria-hidden="true"><span>ipo<b>ipo</b>ipo</span></div>
+        <div className="appIntro" aria-hidden="true"><span>{[...'ipoipoipo'].map((c, i) => <i key={i} data-red={i >= 3 && i < 6 ? '' : undefined} style={{ animationDelay: `${120 + i * 45}ms` }}>{c}</i>)}</span></div>
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
       </body>

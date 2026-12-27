@@ -94,13 +94,11 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 [data-box] > :first-child:first-child { margin-top: 0; }
 @media print { [data-box][data-box] { margin: 16px 0 0; padding: 0; background: none; box-shadow: none; } }
 
-/* 홈 화면 앱으로 켤 때만: 흰 바탕에 색 로고가 스윽 떠오르고 메인으로 넘어간다 (lib/app-intro.ts) */
+/* 홈 화면 앱으로 켤 때만: 빈 흰 화면에 색 로고가 왼쪽 글자부터 빠르게 하나씩 나타나고 메인으로 넘어간다 (lib/app-intro.ts) */
 .appIntro { display: none; }
-html[data-intro] .appIntro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; background: #fff; pointer-events: none; animation: introOut .22s ease-out .68s forwards; }
-.appIntro span { font-size: var(--t-num); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--g900); animation: introRise .5s cubic-bezier(.23, 1, .32, 1) both; }
-.appIntro b { color: var(--accent); font-weight: inherit; }
-@keyframes introRise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes introFade { from { opacity: 0; } }
+html[data-intro] .appIntro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 9999; background: #fff; pointer-events: none; animation: introOut .18s ease-out .74s forwards; }
+.appIntro span { font-size: var(--t-num); font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--g900); }
+.appIntro i { font-style: normal; animation: introPop 1ms linear both; } .appIntro i[data-red] { color: var(--accent); }
+@keyframes introPop { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes introOut { to { opacity: 0; visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { html[data-intro] .appIntro span { animation-name: introFade; } }
 @media print { html .appIntro { display: none !important; } }
