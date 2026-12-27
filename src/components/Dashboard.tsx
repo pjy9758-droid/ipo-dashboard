@@ -109,13 +109,14 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
   const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
   const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!approvalOf(r, today)).length;
-  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today), ended = isSunday(today) ? '지난주' : '이번 주';
+  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today), sunday = isSunday(today), ended = sunday ? '지난주' : '이번 주';
   // 월요일부터 오늘까지의 변화 (일요일에는 끝난 주라 '지난주'로 부른다)
   const monday = weekStartOf(today);
   const inWeek = (d?: string) => !!d && d >= monday && d <= today;
   const wkFiled = live.filter(r => inWeek(r.dates.preReviewFiled)).length;
   const wkApproved = live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).length;
   const wkOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).length;
+  const wkListed = live.filter(r => inWeek(r.dates.listing)).map(r => r.id);   // 평일에는 큰 제목이 이번 주 상장을 이미 말하므로 일요일에만 쓴다
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
 
   return (
@@ -138,7 +139,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             </div>
           )}
           <p data-testid="hero-week">
-            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: `${ended} 신규 청구`, ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>{ended} 신규 청구 {wkFiled}곳</button>,{' '}
+            {sunday && <><button type="button" className={s.link} onClick={() => open({ tab: 'listed', pick: { label: '지난주 상장', ids: wkListed } })}>지난주 상장 {wkListed.length}곳</button>,{' '}</>}
+            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: `${ended} 신규 청구`, ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>{sunday ? '청구' : '이번 주 신규 청구'} {wkFiled}곳</button>,{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 승인`, ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button>,{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 미승인·철회`, ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
           </p>

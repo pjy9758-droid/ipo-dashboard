@@ -1362,8 +1362,13 @@ describe('일요일의 메인', () => {
   const row = (id: string, dates: object) => rec({ id, name: id, reviewOutcome: 'approved', dates: { registrationFiled: '2026-11-01', ...dates } } as never);
   const go = (rs: ReturnType<typeof row>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-27" />); return screen.getByTestId('week'); };
   it('일정 칸은 다가오는 월~금을 이번 주로 부르고, 끝난 주의 심사 소식은 지난주로 부른다', () => {
-    const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('이번 주 공모주 일정'); expect(screen.getByTestId('hero-week').textContent).toBe('지난주 신규 청구 0곳, 승인 0곳, 미승인·철회 0곳'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('28월');
+    const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('이번 주 공모주 일정'); expect(screen.getByTestId('hero-week').textContent).toBe('지난주 상장 0곳, 청구 0곳, 승인 0곳, 미승인·철회 0곳'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('28월');
     fireEvent.click(screen.getByRole('button', { name: '1곳 상장' })); expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 상장');
+  });
+  it('지난주 상장 개수를 맨 앞에 두고, 누르면 그 회사들만 보인다 (사용자 결정, 2026-12-27)', () => {
+    go([row('마바', { listing: '2026-12-21' }), row('사아', { listing: '2026-12-24' }), row('자차', { listing: '2026-12-18' })]);
+    fireEvent.click(screen.getByRole('button', { name: '지난주 상장 2곳' })); expect(screen.getByTestId('focus-chip').textContent).toContain('지난주 상장');
+    const list = screen.getByTestId('company-list').textContent!; expect(list).toContain('마바'); expect(list).toContain('사아'); expect(list).not.toContain('자차');
   });
   it('이번 주가 비면 한 줄로, 그 뒤 첫 일정은 회사로 이어진다', () => {
     const el = go([row('다라', { demandForecastStart: '2027-01-04' })]); expect(within(el).getByTestId('week-none').textContent).toBe('일정 없음, 다음 일정은 27.1.4 다라 수요예측');
