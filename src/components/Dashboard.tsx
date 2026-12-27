@@ -24,7 +24,7 @@ import { SlideLine } from './SlideLine';
 import { useTween } from './useTween';
 import { RollNumber } from './RollNumber';
 import { approvalOf, currentStage } from '@/lib/stage';
-import { nextWeek, todayHeadline, weekSchedule } from '@/lib/headline';
+import { boardWeek, nextWeek, todayHeadline } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, breakName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
 import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
@@ -109,7 +109,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
   const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
   const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!approvalOf(r, today)).length;
-  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today);
+  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today), weekLabel = boardWeek(live, today).label;
   // 이번 주(월요일~오늘) 변화
   const monday = weekStartOf(today);
   const inWeek = (d?: string) => !!d && d >= monday && d <= today;
@@ -126,7 +126,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <section className={s.hero}>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
-            const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
+            const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : weekLabel} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
             return <span key={i}>{click ? <button type="button" className={s.headLink} data-cursor="목록 보기" onClick={click}>{inner}</button> : inner}{p.after}{p.after?.endsWith(',') && <br className={s.brPhone} data-phone-break="" />}</span>;
           })}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
@@ -642,12 +642,12 @@ function ChangedTag({ list }: { list?: ScheduleChange[] }) {
 }
 
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
-  const days = weekSchedule(rows, today);
+  const { label, days, later } = boardWeek(rows, today), empty = label === '다음 주' && days.every(d => d.events.length === 0);
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
     <div data-testid="week" className={s.weekTop}>
-      <h3 className={s.asideTitle}>이번 주 공모주 일정</h3>
-      <div className={s.sched}>
+      <h3 className={s.asideTitle}>{label} 공모주 일정</h3>
+      {empty ? <p className={s.weekNone} data-testid="week-none">일정 없음{later && <>, 다음 일정은 <Link href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></>}</p> : <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
@@ -658,7 +658,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
             </ul>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }

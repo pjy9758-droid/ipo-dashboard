@@ -1357,3 +1357,16 @@ describe('휴대폰: 시장과 주관사는 한 덩어리, 자리가 모자라�
     expect(css).toMatch(/\.list \.nm > \.whoLine \{ display: flex; flex-wrap: wrap;/); expect(css).toMatch(/\.who:not\(\[data-many\]\) \{ white-space: nowrap; \}/);
   });
 });
+
+describe('일요일의 메인', () => {
+  const row = (id: string, dates: object) => rec({ id, name: id, reviewOutcome: 'approved', dates: { registrationFiled: '2026-11-01', ...dates } } as never);
+  const go = (rs: ReturnType<typeof row>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-27" />); return screen.getByTestId('week'); };
+  it('일정 칸의 제목과 날짜가 다음 주이고, 숫자를 누르면 다음 주로 부른다', () => {
+    const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('다음 주 공모주 일정'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('28월');
+    fireEvent.click(screen.getByRole('button', { name: '1곳 상장' })); expect(screen.getByTestId('focus-chip').textContent).toContain('다음 주 상장');
+  });
+  it('다음 주가 비면 한 줄로, 그 뒤 첫 일정은 회사로 이어진다', () => {
+    const el = go([row('다라', { demandForecastStart: '2027-01-04' })]); expect(within(el).getByTestId('week-none').textContent).toBe('일정 없음, 다음 일정은 27.1.4 다라 수요예측');
+    expect(within(el).getByRole('link').getAttribute('href')).toContain('/company/다라');
+  });
+});

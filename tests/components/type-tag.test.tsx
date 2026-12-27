@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import { rec } from '../helpers/record';
@@ -10,6 +10,9 @@ const rs = [
   rec({ id: 'g', name: '일반사', track: 'general', dates: D }), rec({ id: 's', name: '스팩사', listingType: 'spac', dates: D })];
 
 describe('메인화면의 이전상장·재상장·리츠 꼬리표', () => {
+  // 화면은 실제 시계도 보므로(일요일이면 다음 주를 보여 준다) 날짜를 붙박는다
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-24T03:00:00Z')); });
+  afterEach(() => { vi.useRealTimers(); });
   it('marks transfers, relistings and REITs with a boxed tag in the list and the week, and nobody else', () => {
     render(<Dashboard records={rs} meta={{ updatedAt: '2026-12-24T00:00:00Z', sources: {} } as never} today="2026-12-24" />);
     const tags = (name: string) => within(screen.getAllByTestId('company-row').find(x => x.textContent!.includes(name))!).queryAllByTestId('type-tag').map(x => x.textContent);

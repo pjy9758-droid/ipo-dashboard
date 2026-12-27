@@ -582,3 +582,6 @@
   .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
 }
 @media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 12px; } }
+
+/* 일요일에 다음 주가 통째로 빈 때 */
+.weekNone { margin: 0; font-size: var(--t-body); color: var(--g600); word-break: keep-all; text-wrap: balance; } .weekNone a { color: var(--g900); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

@@ -26,9 +26,20 @@ export function weekSchedule(records: IpoRecord[], today: string): { date: strin
   return [0, 1, 2, 3, 4].map(i => addDays(start, i)).map(date => ({ date, events: all.filter(e => e.date === date).map(({ id, name, kind }) => ({ id, name, kind })) }));
 }
 
+const alive = (records: IpoRecord[], today: string) => records.filter(r => !['withdrawn', 'rejected'].includes(currentStage(r, today)));
+
+/** 메인의 큰 문장과 일정 칸이 보여 줄 주: 토요일까지는 이번 주, 일요일부터 다음 주 (사용자 결정, 2026-12-27).
+    later는 일요일에 다음 주가 통째로 비었을 때 그 뒤의 첫 일정 */
+export function boardWeek(records: IpoRecord[], today: string): { label: '이번 주' | '다음 주'; days: ReturnType<typeof weekSchedule>; later?: IpoEvent } {
+  const monday = addDays(today, 1);
+  if (weekStartOf(monday) !== monday) return { label: '이번 주', days: weekSchedule(records, today) };
+  const rows = alive(records, today), days = weekSchedule(rows, monday);
+  return { label: '다음 주', days, later: days.some(d => d.events.length) ? undefined : upcomingEvents(rows, monday)[0] };
+}
+
 /** 다음 주 월~금에 시작하는 수요예측·청약과 상장하는 회사 (철회·미승인은 뺀다) */
 export function nextWeek(records: IpoRecord[], today: string): [EventKind, string[]][] {
-  const all = weekSchedule(records.filter(r => !['withdrawn', 'rejected'].includes(currentStage(r, today))), addDays(today, 7)).flatMap(d => d.events);
+  const all = weekSchedule(alive(records, today), addDays(today, 7)).flatMap(d => d.events);
   return (['수요예측', '청약', '상장'] as const).map(k => [k, [...new Set(all.filter(e => e.kind === k).map(e => e.id))]]);
 }
 
@@ -43,8 +54,8 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
     ['청약', ids(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd))],
     ['상장', ids(r => r.dates.listing === today)],
   ];
-  // 이번 주는 월~금 전체(지난 날과 오늘 포함). 오늘 것뿐인 종류는 되풀이하지 않는다
-  const all = weekSchedule(records, today).flatMap(d => d.events);
+  // 그 주 월~금 전체(지난 날과 오늘 포함). 오늘 것뿐인 종류는 되풀이하지 않는다
+  const { label, days } = boardWeek(records, today), all = days.flatMap(d => d.events);
   const week: [EventKind, string[]][] = now.map(([k, cur]) => {
     const v = [...new Set(all.filter(e => e.kind === k).map(e => e.id))];
     return [k, v.every(id => cur.includes(id)) ? [] : v];
@@ -57,9 +68,9 @@ export function todayHeadline(records: IpoRecord[], today: string, waiting: numb
   const out: HeadPart[] = [];
   const a = list(now, true), b = list(week, false);
   if (a.length) out.push({ text: '오늘 ' }, ...a);
-  if (b.length) out.push({ text: `${a.length ? ', ' : ''}이번 주 ` }, ...b);
+  if (b.length) out.push({ text: `${a.length ? ', ' : ''}${label} ` }, ...b);
   const quiet = !a.length && !b.length;
-  if (quiet) out.push({ text: '이번 주 공모 일정은 없고' });
+  if (quiet) out.push({ text: `${label} 공모 일정은 없고` });
   if (waiting) out.push({ text: ', ' }, { text: `${waiting}곳은`, waiting: true }, { text: ' 공모를 기다리는 중' });
   else out.push({ text: `, 공모를 기다리는 곳${quiet ? '도' : '은'} 없음` });
   // 조각은 줄바꿈 없이 그려지므로, 맨 앞 쉼표는 앞 조각 끝으로 옮긴다

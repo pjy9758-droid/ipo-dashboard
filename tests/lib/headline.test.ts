@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { nextWeek, weekSchedule, upcomingEvents, todayHeadline } from '@/lib/headline';
+import { boardWeek, nextWeek, weekSchedule, upcomingEvents, todayHeadline } from '@/lib/headline';
 import { rec } from '../helpers/record';
 
 describe('weekSchedule', () => {
@@ -73,5 +73,24 @@ describe('일정이 없는 주', () => {
     const cut = (n: number) => todayHeadline([], '2027-01-04', n).map(p => p.text + (p.after ?? ''));
     expect(cut(11)).toEqual(['이번 주 공모 일정은 없고,', ' ', '11곳은', ' 공모를 기다리는 중']); expect(cut(0)).toEqual(['이번 주 공모 일정은 없고,', ' 공모를 기다리는 곳도 없음']);
     expect(todayHeadline([], '2027-01-04', 11).find(p => p.waiting)!.text).toBe('11곳은');
+  });
+});
+
+describe('일요일부터는 다음 주를 보여 준다 (사용자 결정, 2026-12-27)', () => {
+  const r = (id: string, dates: object, extra: object = {}) => ({ id, name: id, listingType: 'general', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-07-01', ...dates }, offer: {}, reviewOutcome: 'approved', prices: {}, results: {} , ...extra }) as unknown as Parameters<typeof boardWeek>[0][number];
+  const rs = [r('지난', { listing: '2026-12-24' }), r('올', { listing: '2026-12-29' }), r('철회', { subscriptionStart: '2026-12-30' }, { reviewOutcome: 'withdrawn' }), r('뒤', { demandForecastStart: '2027-01-04' })];
+  it('토요일까지는 이번 주, 일요일은 다음 주, 월요일은 다시 이번 주', () => {
+    expect(['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'].map(d => { const w = boardWeek(rs, d); return `${w.label} ${w.days[0].date}`; }))
+      .toEqual(['이번 주 2026-12-21', '이번 주 2026-12-21', '다음 주 2026-12-28', '이번 주 2026-12-28']);
+  });
+  it('일요일에는 철회한 회사를 빼고, 큰 문장도 다음 주로 말한다', () => {
+    expect(boardWeek(rs, '2026-12-27').days.flatMap(d => d.events.map(e => e.id))).toEqual(['올']);
+    const say = (l: typeof rs, d: string) => todayHeadline(l, d, 4).map(p => p.text + (p.after ?? '')).join('');
+    expect(say(rs, '2026-12-26')).toMatch(/^이번 주 1곳 상장, 4곳은/); expect(say(rs, '2026-12-27')).toMatch(/^다음 주 1곳 상장, 4곳은/);
+    expect(say([rs[3]], '2026-12-27')).toMatch(/^다음 주 공모 일정은 없고, 4곳은/);
+  });
+  it('일요일에 다음 주가 비면 그 뒤의 첫 일정을 알려 준다', () => {
+    expect(boardWeek([rs[0], rs[3]], '2026-12-27').later).toMatchObject({ id: '뒤', date: '2027-01-04', kind: '수요예측' });
+    expect(boardWeek(rs, '2026-12-27').later).toBeUndefined(); expect(boardWeek([rs[3]], '2026-12-28').later).toBeUndefined();
   });
 });
