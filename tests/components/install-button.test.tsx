@@ -43,16 +43,16 @@ describe('홈 화면에 추가하기', () => {
   const real = (icons: { src: string; sizes?: string }[]) => { for (const i of icons) { const b = readFileSync(`public/${i.src}`), n = +i.sizes!.split('x')[0]; expect([b.readUInt32BE(16), b.readUInt32BE(20)], i.src).toEqual([n, n]); } };
   it('the manifest names the site and has the icon files, relative to its own address', () => {
     const m = manifest(); expect(m.name).toBe('ipoipoipo'); expect(m.short_name).toBe('ipoipoipo'); expect(m.display).toBe('standalone'); expect(m.start_url).toBe('./');
-    real(m.icons!); expect(m.icons!.some(i => i.src.includes('blank'))).toBe(false);
+    real(m.icons!); expect(m.icons!.some(i => /blank|logo/.test(i.src))).toBe(false);
   });
-  it('안드로이드: 같은 앱이지만 시작 화면의 글씨와 그림이 비고, 홈 아이콘과 그 이름은 그대로 (사용자 결정, 2026-12-27)', () => {
+  it('안드로이드: 같은 앱이지만 시작 화면의 글씨가 비고, 홈 아이콘은 흰 바탕의 전체 로고 (켤 때 ipoipoipo만 보이게, 사용자 결정 2026-12-27)', () => {
     const m = androidManifest(), base = manifest(); expect([m.id, m.start_url, m.scope, m.display, m.short_name, m.background_color]).toEqual([base.id, base.start_url, base.scope, base.display, 'ipoipoipo', '#ffffff']);
     expect(m.name).toBe('\u200b'); expect(m.name!.trim()).not.toBe('');   // 진짜 빈칸이면 브라우저가 short_name을 대신 쓴다
     real(m.icons!);
     // 크롬: 쓰임새(maskable, any)마다 필요한 크기 이상 가운데 가장 작은 그림을 고른다. 홈 아이콘 83dp(maskable)·48dp(any), 시작 화면 128dp
     for (const [purpose, dp] of [['maskable', 83], ['any', 48]] as const) {
       const l = m.icons!.filter(i => i.purpose === purpose).map(i => [+i.sizes!.split('x')[0], i.src] as const), pick = (px: number) => l.filter(([n]) => n >= px).sort((x, y) => x[0] - y[0])[0]?.[1];
-      for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(dp * d), `아이콘 ${purpose} ${d}`).not.toContain('blank'); expect(pick(128 * d), `시작 화면 ${purpose} ${d}`).toBe('app-blank-1024.png'); }
+      for (const d of [2.625, 2.8, 3, 3.5, 4]) { expect(pick(dp * d), `아이콘 ${purpose} ${d}`).toMatch(/^app-logo-/); expect(pick(128 * d), `시작 화면 ${purpose} ${d}`).toBe('app-blank-1024.png'); }
     }
   });
   it('안드로이드에서만 설정 파일을 바꿔 끼운다', () => {
