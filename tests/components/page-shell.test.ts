@@ -550,3 +550,11 @@ describe('신고서 제출 탭의 칸 너비', () => {
     expect(wide.at(-1)).toBeGreaterThanOrEqual(150); expect(narrow.at(-1)).toBeGreaterThanOrEqual(132); expect(narrow[2]).toBeGreaterThanOrEqual(65);
   });
 });
+
+describe('수요예측·청약 탭의 칸 너비 (가짜 자료로 확인, 2026-12-27)', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+  it('칸을 똑같이 나누지 않고 내용 길이만큼 나눈다: 넓은 화면까지 폭마다 칸 수가 맞는다', () => {
+    const cols = (k: string) => css.split(`.listhead.${k}, .list.${k} .row {`).slice(1).map(x => x.match(/grid-template-columns: ([^;]+);/)![1].match(/minmax|var\(--(no|tr)\)/g)!.length);
+    expect(cols('dfList')).toEqual([12, 13, 14]); expect(cols('sbList')).toEqual([13, 14, 16]);   // 961~1400, 1401~1440, 1441~
+  });
+});

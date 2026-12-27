@@ -463,7 +463,7 @@
 .planK { font-size: var(--t-note); font-weight: 500; color: var(--g500); letter-spacing: -.04em; }
 /* 좁은 PC 화면(폰에서 PC 화면 보기 포함): 칸을 숨기지 않고 글씨와 간격을 줄여 모두 넣는다 */
 @media (min-width: 961px) and (max-width: 1240px) {
-  .listhead, .list .row { grid-template-columns: 20px minmax(124px, 1.5fr) 56px; gap: 6px; }
+  .listhead, .list .row { grid-template-columns: 20px minmax(124px, 1.5fr) 68px; gap: 6px; }
   .listhead { font-size: 12px; }
   .listhead small { font-size: 11px; letter-spacing: -.05em; }
   .list .nm b { font-size: 15px; white-space: normal; overflow: visible; word-break: keep-all; line-height: 1.3; }
@@ -495,7 +495,7 @@
 
 /* 신고서를 낸 뒤의 탭은 칸이 하나 더 많아 좁은 PC 화면에서 간격과 작은 글씨를 조금 더 줄인다 (숨기지 않는다) */
 @media (min-width: 961px) and (max-width: 1100px) {
-  .listhead.ffList, .list.ffList .row { grid-template-columns: 18px minmax(100px, 1.2fr) 50px; gap: 5px; }
+  .listhead.ffList, .list.ffList .row { grid-template-columns: 18px minmax(100px, 1.2fr) 66px; gap: 5px; }
   .listhead.ffList { font-size: 12px; letter-spacing: -.04em; }
   .list.ffList .col b { font-size: 13px; letter-spacing: -.05em; }
   .list.ffList .col > span { font-size: 11px; letter-spacing: -.05em; }
@@ -585,3 +585,24 @@
 
 /* 일요일에 새 주가 통째로 빈 때 */
 .weekNone { margin: 0; font-size: var(--t-body); color: var(--g600); word-break: keep-all; text-wrap: balance; } .weekNone a { color: var(--g900); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* 수요예측·청약 탭: 칸을 똑같이 나누면 단계 칸은 비고 매출과 날짜는 잘린다. 내용 길이만큼 나눈다 (가짜 자료로 확인, 2026-12-27).
+   칸 순서는 표 머리와 같다: 번호, 회사, 트랙, 매출, (공모금액·시총), 기관경쟁률, ... 1401px부터 밸류에이션, 1441px부터 공모금액과 희망공모가가 더해진다 */
+@media (min-width: 961px) { .listhead, .list { --no: 22px; --tr: 74px; --nmMin: 132px; } .list.ffList .finCol > span { letter-spacing: -.05em; } }
+@media (min-width: 1441px) { .listhead.dtList, .list.dtList { --no: 20px; } }
+@media (min-width: 961px) and (max-width: 1240px) { .listhead, .list { --no: 20px; --tr: 68px; --nmMin: 112px; } }
+@media (min-width: 961px) and (max-width: 1100px) { .listhead, .list { --no: 18px; --tr: 66px; --nmMin: 104px; } }
+@media (min-width: 961px) {
+  .listhead.dfList, .list.dfList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 118fr) var(--tr) minmax(0, 80fr) minmax(0, 58fr) minmax(0, 64fr) minmax(0, 70fr) minmax(0, 80fr) minmax(0, 78fr) minmax(0, 56fr) minmax(0, 52fr) minmax(0, 64fr); }
+  .listhead.sbList, .list.sbList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 112fr) var(--tr) minmax(0, 80fr) minmax(0, 60fr) minmax(0, 58fr) minmax(0, 62fr) minmax(0, 62fr) minmax(0, 70fr) minmax(0, 84fr) minmax(0, 54fr) minmax(0, 52fr) minmax(0, 46fr); }
+}
+@media (min-width: 1401px) {
+  .listhead.dfList, .list.dfList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 130fr) var(--tr) minmax(0, 80fr) minmax(0, 58fr) minmax(0, 90fr) minmax(0, 64fr) minmax(0, 70fr) minmax(0, 80fr) minmax(0, 78fr) minmax(0, 56fr) minmax(0, 52fr) minmax(0, 64fr); }
+  .listhead.sbList, .list.sbList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 118fr) var(--tr) minmax(0, 80fr) minmax(0, 60fr) minmax(0, 58fr) minmax(0, 62fr) minmax(0, 62fr) minmax(0, 82fr) minmax(0, 70fr) minmax(0, 84fr) minmax(0, 54fr) minmax(0, 52fr) minmax(0, 46fr); }
+}
+@media (min-width: 1441px) {
+  .listhead.dfList, .list.dfList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 136fr) var(--tr) minmax(0, 88fr) minmax(0, 112fr) minmax(0, 62fr) minmax(0, 90fr) minmax(0, 64fr) minmax(0, 72fr) minmax(0, 84fr) minmax(0, 80fr) minmax(0, 60fr) minmax(0, 56fr) minmax(0, 64fr); }
+  .listhead.sbList, .list.sbList .row { grid-template-columns: var(--no) minmax(var(--nmMin), 128fr) var(--tr) minmax(0, 86fr) minmax(0, 88fr) minmax(0, 68fr) minmax(0, 66fr) minmax(0, 72fr) minmax(0, 72fr) minmax(0, 84fr) minmax(0, 70fr) minmax(0, 74fr) minmax(0, 90fr) minmax(0, 58fr) minmax(0, 56fr) minmax(0, 46fr); }
+}
+/* 1조가 넘는 공모금액 범위처럼 아주 긴 값은 자르지 않고 줄을 바꾼다 */
+@media (min-width: 961px) { .list.ffList .col b, .list.ffList .col > span { white-space: normal; overflow: visible; word-break: keep-all; } }
