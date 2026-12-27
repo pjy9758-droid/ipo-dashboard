@@ -6,7 +6,7 @@ import { FreshPage } from '@/components/FreshPage';
 import { CursorHint } from '@/components/CursorHint';
 import { VisitPing } from '@/components/VisitPing';
 import { loadMeta } from '@/lib/data';
-import { HOLD_SCRIPT, INTRO_SCRIPT } from '@/lib/app-intro';
+import { INTRO_SCRIPT } from '@/lib/app-intro';
 
 const DESC = '국내 IPO 한눈에 — 예비심사부터 공모 일정, 수요예측·청약 경쟁률, 상장 후 수익률, 주관사 순위까지';
 const SHARE_DESC = '공모 일정부터 IPO 분석까지';   // 카톡 등 공유 카드 아래 한 줄
@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="ko" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: INSTALL }} />
-        <script dangerouslySetInnerHTML={{ __html: HOLD_SCRIPT }} /><script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <div className="appIntro" aria-hidden="true"><span><i>ipo</i><b>ipo</b><i>ipo</i></span></div>
         {children}<SiteFooter updatedAt={loadMeta().updatedAt} /><VisitPing /><FreshPage /><CursorHint />
         {BEACON && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: BEACON })} />}
