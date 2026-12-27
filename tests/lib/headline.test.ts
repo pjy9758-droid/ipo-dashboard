@@ -26,7 +26,7 @@ describe('weekSchedule', () => {
   });
   it('on a weekend 다음 주 is the coming Monday, not the week after it', () => {
     const l = [rec({ id: 'mon', name: '월상장', dates: { listing: '2026-12-28' } }), rec({ id: 'far', name: '다다음', dates: { listing: '2027-01-05' } })];
-    for (const d of ['2026-12-25', '2026-12-26', '2026-12-27']) expect(nextWeek(l, d).find(x => x[0] === '상장')![1], d).toEqual(['mon']);
+    for (const d of ['2026-12-25', '2026-12-26']) expect(nextWeek(l, d).find(x => x[0] === '상장')![1], d).toEqual(['mon']);
   });
   it('upcoming events after today, sorted', () => {
     expect(upcomingEvents(rs, '2026-12-17')[0]).toEqual({ date: '2026-12-17', id: 'na', name: '나', kind: '청약' });
@@ -76,20 +76,21 @@ describe('일정이 없는 주', () => {
   });
 });
 
-describe('일요일부터는 다음 주를 보여 준다 (사용자 결정, 2026-12-27)', () => {
+describe('한 주는 일요일에 시작한다: 일요일의 이번 주는 다가오는 월~금 (사용자 결정, 2026-12-27)', () => {
   const r = (id: string, dates: object, extra: object = {}) => ({ id, name: id, listingType: 'general', dates: { preReviewFiled: '2026-05-01', reviewResult: '2026-07-01', ...dates }, offer: {}, reviewOutcome: 'approved', prices: {}, results: {} , ...extra }) as unknown as Parameters<typeof boardWeek>[0][number];
   const rs = [r('지난', { listing: '2026-12-24' }), r('올', { listing: '2026-12-29' }), r('철회', { subscriptionStart: '2026-12-30' }, { reviewOutcome: 'withdrawn' }), r('뒤', { demandForecastStart: '2027-01-04' })];
-  it('토요일까지는 이번 주, 일요일은 다음 주, 월요일은 다시 이번 주', () => {
-    expect(['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'].map(d => { const w = boardWeek(rs, d); return `${w.label} ${w.days[0].date}`; }))
-      .toEqual(['이번 주 2026-12-21', '이번 주 2026-12-21', '다음 주 2026-12-28', '이번 주 2026-12-28']);
+  it('토요일까지는 끝나는 주, 일요일부터 새 주', () => {
+    expect(['2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28'].map(d => { return boardWeek(rs, d).days[0].date; }))
+      .toEqual(['2026-12-21', '2026-12-21', '2026-12-28', '2026-12-28']);
   });
-  it('일요일에는 철회한 회사를 빼고, 큰 문장도 다음 주로 말한다', () => {
+  it('일요일에는 철회한 회사를 빼고, 큰 문장도 새 주로 말한다', () => {
     expect(boardWeek(rs, '2026-12-27').days.flatMap(d => d.events.map(e => e.id))).toEqual(['올']);
     const say = (l: typeof rs, d: string) => todayHeadline(l, d, 4).map(p => p.text + (p.after ?? '')).join('');
-    expect(say(rs, '2026-12-26')).toMatch(/^이번 주 1곳 상장, 4곳은/); expect(say(rs, '2026-12-27')).toMatch(/^다음 주 1곳 상장, 4곳은/);
-    expect(say([rs[3]], '2026-12-27')).toMatch(/^다음 주 공모 일정은 없고, 4곳은/);
+    expect(say(rs, '2026-12-26')).toMatch(/^이번 주 1곳 상장, 4곳은/); expect(say(rs, '2026-12-27')).toMatch(/^이번 주 1곳 상장, 4곳은/); expect(todayHeadline(rs, '2026-12-27', 4).find(p => p.ids)!.ids).toEqual(['올']);
+    expect(say([rs[3]], '2026-12-27')).toMatch(/^이번 주 공모 일정은 없고, 4곳은/);
+    expect(nextWeek(rs, '2026-12-27').find(x => x[0] === '수요예측')![1]).toEqual(['뒤']); expect(nextWeek(rs, '2026-12-26').find(x => x[0] === '상장')![1]).toEqual(['올']);
   });
-  it('일요일에 다음 주가 비면 그 뒤의 첫 일정을 알려 준다', () => {
+  it('일요일에 새 주가 비면 그 뒤의 첫 일정을 알려 준다', () => {
     expect(boardWeek([rs[0], rs[3]], '2026-12-27').later).toMatchObject({ id: '뒤', date: '2027-01-04', kind: '수요예측' });
     expect(boardWeek(rs, '2026-12-27').later).toBeUndefined(); expect(boardWeek([rs[3]], '2026-12-28').later).toBeUndefined();
   });
