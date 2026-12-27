@@ -542,3 +542,11 @@ it('심사 청구 순위의 두 줄 머리 사이로 아랫줄이 비치지 않�
   expect(readFileSync('src/components/brokers.module.css', 'utf-8')).toMatch(/\.table \{[^}]*border-collapse: separate; border-spacing: 0;/);
   expect(readFileSync('src/components/listings.module.css', 'utf-8')).toMatch(/@media \(max-width: 720px\) \{ \.bars \{ gap: 3px; height: 118px; \} \.barCol \{ grid-template-rows: 18px 1fr 18px; \}/);
 });
+
+describe('신고서 제출 탭의 칸 너비', () => {
+  it('공모금액 범위(1,984~2,436억)와 사업모델 특례가 잘리지 않을 만큼 넓다', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf-8'), last = (sel: string) => css.split(sel).slice(1).map(x => x.match(/grid-template-columns: ([^;]+);/)![1]);
+    const px = (cols: string) => cols.match(/\d+px/g)!.map(x => parseInt(x)), wide = px(last('.listhead.flList, .list.flList .row')[0]), narrow = px(last('.listhead.ffList.flList, .list.ffList.flList .row')[0]);
+    expect(wide.at(-1)).toBeGreaterThanOrEqual(150); expect(narrow.at(-1)).toBeGreaterThanOrEqual(132); expect(narrow[2]).toBeGreaterThanOrEqual(65);
+  });
+});
