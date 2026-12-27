@@ -31,11 +31,10 @@ const alive = (records: IpoRecord[], today: string) => records.filter(r => !['wi
 /** 한 주는 일요일에 시작한다 (사용자 결정, 2026-12-27): 일요일의 '이번 주'는 다가오는 월~금, 그날 나온 심사 소식은 '지난주' 것 */
 export const isSunday = (today: string): boolean => weekStartOf(addDays(today, 1)) !== weekStartOf(today);
 
-/** 메인의 큰 문장과 일정 칸이 보여 줄 이번 주 월~금. later는 일요일에 새 주가 통째로 비었을 때 그 뒤의 첫 일정 */
+/** 메인의 큰 문장과 일정 칸이 보여 줄 이번 주 월~금. later는 그 주가 통째로 비었을 때 그 뒤의 첫 일정 */
 export function boardWeek(records: IpoRecord[], today: string): { days: ReturnType<typeof weekSchedule>; later?: IpoEvent } {
-  if (!isSunday(today)) return { days: weekSchedule(records, today) };
-  const monday = addDays(today, 1), rows = alive(records, today), days = weekSchedule(rows, monday);
-  return { days, later: days.some(d => d.events.length) ? undefined : upcomingEvents(rows, monday)[0] };
+  const sunday = isSunday(today), rows = alive(records, today), days = sunday ? weekSchedule(rows, addDays(today, 1)) : weekSchedule(records, today);
+  return { days, later: days.some(d => d.events.length) ? undefined : upcomingEvents(rows, addDays(days[4].date, 1))[0] };
 }
 
 /** 다음 주 월~금에 시작하는 수요예측·청약과 상장하는 회사 (철회·미승인은 뺀다) */

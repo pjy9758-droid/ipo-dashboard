@@ -109,7 +109,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const inDemand = live.filter(r => within(r.dates.demandForecastStart, r.dates.demandForecastEnd));
   const inSub = live.filter(r => within(r.dates.subscriptionStart, r.dates.subscriptionEnd));
   const waiting = live.filter(r => currentStage(r, today) === 'approved' && !!approvalOf(r, today)).length;
-  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today), sunday = isSunday(today), ended = sunday ? '지난주' : '이번 주';
+  const head = todayHeadline(live, today, waiting), next = nextWeek(live, today), { later } = boardWeek(live, today), sunday = isSunday(today), ended = sunday ? '지난주' : '이번 주';
   // 월요일부터 오늘까지의 변화 (일요일에는 끝난 주라 '지난주'로 부른다)
   const monday = weekStartOf(today);
   const inWeek = (d?: string) => !!d && d >= monday && d <= today;
@@ -127,7 +127,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
         <section className={s.hero}>
           <FitLine min={20}>{head.map((p, i) => {
             const inner = p.em ? <em>{p.text}</em> : p.text;
-            const click = p.ids ? () => open({ pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
+            const click = p.ids ? () => open({ tab: /수요예측/.test(p.text) ? 'demand_forecast' : /청약/.test(p.text) ? 'subscription' : undefined, pick: { label: `${p.em ? '오늘' : '이번 주'} ${p.text.replace(/^\d+곳 /, '')}`, ids: p.ids! } }) : p.waiting ? () => open({ tab: 'waiting' }) : undefined;
             return <span key={i}>{click ? <button type="button" className={s.headLink} data-cursor="목록 보기" onClick={click}>{inner}</button> : inner}{p.after}{p.after?.endsWith(',') && <br className={s.brPhone} data-phone-break="" />}</span>;
           })}</FitLine>
           {(inDemand.length > 0 || inSub.length > 0) && (
@@ -144,8 +144,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 승인`, ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button>,{' '}
             <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 미승인·철회`, ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
           </p>
-          <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
-            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} onClick={() => open({ pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>
+          {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
+            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
         </section>
         <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />
@@ -180,6 +180,8 @@ function LastUpdated({ meta }: { meta: Meta }) {
   );
 }
 
+/** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
+const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { tab?: string; pick?: { label: string; ids: string[] } };
 
@@ -644,12 +646,13 @@ function ChangedTag({ list }: { list?: ScheduleChange[] }) {
 }
 
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
-  const { days, later } = boardWeek(rows, today), empty = isSunday(today) && days.every(d => d.events.length === 0);
+  const { days } = boardWeek(rows, today);
+  if (days.every(d => d.events.length === 0)) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
     <div data-testid="week" className={s.weekTop}>
       <h3 className={s.asideTitle}>이번 주 공모주 일정</h3>
-      {empty ? <p className={s.weekNone} data-testid="week-none">일정 없음{later && <>, 다음 일정은 <Link href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></>}</p> : <div className={s.sched}>
+      <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
             <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
@@ -660,7 +663,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
             </ul>
           </div>
         ))}
-      </div>}
+      </div>
     </div>
   );
 }

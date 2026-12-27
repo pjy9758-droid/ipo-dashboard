@@ -90,8 +90,8 @@ describe('한 주는 일요일에 시작한다: 일요일의 이번 주는 다�
     expect(say([rs[3]], '2026-12-27')).toMatch(/^이번 주 공모 일정은 없고, 4곳은/);
     expect(nextWeek(rs, '2026-12-27').find(x => x[0] === '수요예측')![1]).toEqual(['뒤']); expect(nextWeek(rs, '2026-12-26').find(x => x[0] === '상장')![1]).toEqual(['올']);
   });
-  it('일요일에 새 주가 비면 그 뒤의 첫 일정을 알려 준다', () => {
+  it('그 주가 비면 그 뒤의 첫 일정을 알려 준다', () => {
     expect(boardWeek([rs[0], rs[3]], '2026-12-27').later).toMatchObject({ id: '뒤', date: '2027-01-04', kind: '수요예측' });
-    expect(boardWeek(rs, '2026-12-27').later).toBeUndefined(); expect(boardWeek([rs[3]], '2026-12-28').later).toBeUndefined();
+    expect(boardWeek(rs, '2026-12-27').later).toBeUndefined(); expect(boardWeek([rs[3]], '2026-12-28').later).toMatchObject({ id: '뒤' });
   });
 });

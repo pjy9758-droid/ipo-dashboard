@@ -261,7 +261,7 @@ describe('Dashboard', () => {
     expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
   });
   it('home layout: week schedule on top, full-width list, news below; quarterly pricing moved to 통계', () => {
-    render(<Dashboard records={records} meta={okMeta} today={TODAY} news={[{ title: '공모주 뉴스', url: 'https://e.com/1', source: '연합뉴스', published: '2026-12-15T00:00:00Z' }]} />);
+    render(<Dashboard records={[...records, rec({ id: 'wk', name: '그주청약', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-01', subscriptionStart: TODAY, subscriptionEnd: TODAY } } as never)]} meta={okMeta} today={TODAY} news={[{ title: '공모주 뉴스', url: 'https://e.com/1', source: '연합뉴스', published: '2026-12-15T00:00:00Z' }]} />);
     expect(screen.queryByTestId('pricing')).toBeNull();
     const week = screen.getByTestId('week'), list = screen.getByTestId('company-list'), news = screen.getByTestId('news');
     expect(week.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -636,7 +636,7 @@ describe('오늘은 자정(KST)에 바로 넘어감', () => {
   it('a page left open rolls the week highlight to the next day at KST midnight', async () => {
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
     vi.setSystemTime(new Date('2026-12-15T14:59:00Z'));          // KST 12.15 23:59
-    render(<Dashboard records={records} meta={okMeta} today="2026-12-15" />);
+    render(<Dashboard records={[...records, rec({ id: 'wk', name: '그주청약', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-01', subscriptionStart: '2026-12-17', subscriptionEnd: '2026-12-18' } } as never)]} meta={okMeta} today="2026-12-15" />);
     const day = () => screen.getByTestId('week').querySelector('[data-today]')?.textContent ?? '';
     expect(day()).toContain('15');
     await vi.advanceTimersByTimeAsync(2 * 60 * 1000);             // KST 12.16 00:01
@@ -1360,7 +1360,7 @@ describe('휴대폰: 시장과 주관사는 한 덩어리, 자리가 모자라�
 
 describe('일요일의 메인', () => {
   const row = (id: string, dates: object) => rec({ id, name: id, reviewOutcome: 'approved', dates: { registrationFiled: '2026-11-01', ...dates } } as never);
-  const go = (rs: ReturnType<typeof row>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-27" />); return screen.getByTestId('week'); };
+  const go = (rs: ReturnType<typeof row>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-27" />); return screen.queryByTestId('week')!; };
   it('일정 칸은 다가오는 월~금을 이번 주로 부르고, 끝난 주의 심사 소식은 지난주로 부른다', () => {
     const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('이번 주 공모주 일정'); expect(screen.getByTestId('hero-week').textContent).toBe('지난주 상장 0곳, 청구 0곳, 승인 0곳, 미승인·철회 0곳'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('28월');
     fireEvent.click(screen.getByRole('button', { name: '1곳 상장' })); expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 상장');
@@ -1370,8 +1370,19 @@ describe('일요일의 메인', () => {
     fireEvent.click(screen.getByRole('button', { name: '지난주 상장 2곳' })); expect(screen.getByTestId('focus-chip').textContent).toContain('지난주 상장');
     const list = screen.getByTestId('company-list').textContent!; expect(list).toContain('마바'); expect(list).toContain('사아'); expect(list).not.toContain('자차');
   });
-  it('이번 주가 비면 한 줄로, 그 뒤 첫 일정은 회사로 이어진다', () => {
-    const el = go([row('다라', { demandForecastStart: '2027-01-04' })]); expect(within(el).getByTestId('week-none').textContent).toBe('일정 없음, 다음 일정은 27.1.4 다라 수요예측');
-    expect(within(el).getByRole('link').getAttribute('href')).toContain('/company/다라');
+  it('이번 주가 비면 일정 상자를 되풀이하지 않는다: 큰 제목이 이미 말한다. 평일도 같다 (사용자 결정, 2026-12-27)', () => {
+    for (const day of ['2026-12-27', '2026-12-28']) {
+      cleanup(); render(<Dashboard records={[row('다라', { demandForecastStart: '2027-01-04' })]} meta={okMeta} today={day} />);
+      expect(screen.queryByTestId('week')).toBeNull(); expect(document.querySelector('h1')!.textContent).toContain('이번 주 공모 일정은 없고'); expect(screen.getByTestId('hero-next').textContent).toBe('다음 주 수요예측 1곳, 청약 0곳, 상장 예정 0곳');
+    }
+  });
+  it('다음 주까지 비면 그 줄에 다음 일정의 날짜와 회사를 적어, 언제인지는 잃지 않는다', () => {
+    render(<Dashboard records={[row('마바', { demandForecastStart: '2027-01-20' })]} meta={okMeta} today="2026-12-27" />);
+    const el = screen.getByTestId('hero-next'); expect(el.textContent).toBe('다음 일정은 27.1.20 마바 수요예측'); expect(within(el).getByRole('link').getAttribute('href')).toContain('/company/마바');
+  });
+  it('다음 주 수요예측을 누른 목록은 공모 진행 틀로 보인다: 상장 뒤에나 있는 수익률 자리(—)가 나오지 않는다', () => {
+    render(<Dashboard records={[row('상장곳', { listing: '2026-12-01' }), { ...row('사아', { demandForecastStart: '2027-01-04', demandForecastEnd: '2027-01-08', subscriptionStart: '2027-01-13', subscriptionEnd: '2027-01-14' }), offer: { underwriters: ['가증권'], priceBandLow: 21000, priceBandHigh: 26000 } } as never]} meta={okMeta} today="2026-12-27" />);
+    fireEvent.click(screen.getByRole('button', { name: '수요예측 1곳' })); expect(screen.getByTestId('focus-chip').textContent).toContain('다음 주 수요예측');
+    expect(screen.getByTestId('m-key').textContent).toContain('21,000~26,000원'); expect(screen.queryByTestId('price-basis')).toBeNull();
   });
 });
