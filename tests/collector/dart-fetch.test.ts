@@ -82,7 +82,7 @@ describe('fetchDartData', () => {
     });
     const out = await fetchDartData('2026-11-01', '2026-12-15', 'k');
     const o = out.offerings[0];
-    expect(asked).toEqual(['20261211000512', '20261117000221', '20261211000519']);   // 밴드 문서에 요약표가 없어 처음 신고서도 읽음
+    expect(asked).toEqual(['20261211000512', '20261211000519', '20261117000221']);   // 밴드 문서에 희망가 범위가 없어 투자설명서를, 요약표가 없어 처음 신고서도 읽음. 같은 문서는 한 번만
     expect(o).toMatchObject({ faceValue: 500, paymentDate: '2026-12-17', refundDate: '2026-12-17', secondaryShares: 250000,
       syndicate: [{ name: '미래에셋증권', role: '대표', shares: 2250000, amount: 21375000000, fee: 770568750 }], depositRate: { institution: 0, retail: 50 },
       allotment: { institution: { pct: [75, 75] } } });

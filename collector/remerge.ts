@@ -2,10 +2,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { mergeSources } from './merge';
 import { loadCorpFill } from './sources/corp-fill';
+import { loadBandFill } from './sources/band-fill';
 import { moveIds } from './sources/id-moves';
 
 const json = (v: unknown) => JSON.stringify(v, null, 1) + '\n';
-const { records, unmatched, moves } = mergeSources(JSON.parse(readFileSync('data/raw.json', 'utf-8')), loadCorpFill());
+const { records, unmatched, moves } = mergeSources(JSON.parse(readFileSync('data/raw.json', 'utf-8')), loadCorpFill(), loadBandFill());
 const was = readFileSync('data/ipo.json', 'utf-8'), now = json(records);
 if (moves && Object.keys(moves).length) moveIds(moves);
 writeFileSync('data/ipo.json', now); writeFileSync('data/unmatched.json', json(unmatched));

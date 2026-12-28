@@ -25,6 +25,7 @@
    "finalPrice": 15100,
    "amountKrw": 88033000000,
    "priceBandLow": 12300,
+   "priceBandHigh": 15100,
    "shares": 5830000,
    "faceValue": 500,
    "secondaryShares": 2125160,
@@ -877,7 +878,9 @@
     "유안타증권(주)"
    ],
    "finalPrice": 3500,
-   "amountKrw": 27667000000
+   "amountKrw": 27667000000,
+   "priceBandLow": 3200,
+   "priceBandHigh": 4200
   },
   "results": {},
   "prices": {
@@ -2899,7 +2902,9 @@
     "유진투자증권(주)"
    ],
    "finalPrice": 4000,
-   "amountKrw": 57200000000
+   "amountKrw": 57200000000,
+   "priceBandLow": 3200,
+   "priceBandHigh": 3700
   },
   "results": {},
   "prices": {
@@ -3044,6 +3049,7 @@
    "finalPrice": 25000,
    "amountKrw": 41617000000,
    "priceBandLow": 30000,
+   "priceBandHigh": 35000,
    "shares": 1664670,
    "faceValue": 500,
    "secondaryShares": 536660,
@@ -3481,7 +3487,9 @@
     "하나증권주식회사"
    ],
    "finalPrice": 11000,
-   "amountKrw": 49280000000
+   "amountKrw": 49280000000,
+   "priceBandLow": 20000,
+   "priceBandHigh": 23000
   },
   "results": {},
   "prices": {
@@ -4024,6 +4032,7 @@
    "finalPrice": 8000,
    "amountKrw": 35200000000,
    "priceBandLow": 7400,
+   "priceBandHigh": 9400,
    "shares": 4650000,
    "faceValue": 100,
    "secondaryShares": 150000,
@@ -4223,6 +4232,7 @@
    "finalPrice": 54000,
    "amountKrw": 72360000000,
    "priceBandLow": 48000,
+   "priceBandHigh": 54000,
    "shares": 1340000,
    "faceValue": 500,
    "syndicate": [
@@ -6176,6 +6186,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 1450,
+   "priceBandHigh": 1550,
    "shares": 5700000,
    "faceValue": 500,
    "secondaryShares": 650000,
@@ -6826,6 +6837,7 @@
    "finalPrice": 6000,
    "amountKrw": 19200000000,
    "priceBandLow": 6000,
+   "priceBandHigh": 6800,
    "shares": 3200000,
    "faceValue": 500,
    "syndicate": [
@@ -7033,7 +7045,8 @@
     "엔에이치투자증권(주)",
     "제이피모간증권회사 서울지점"
    ],
-   "priceBandLow": 157000,
+   "priceBandLow": 121000,
+   "priceBandHigh": 157000,
    "shares": 16953612,
    "faceValue": 100,
    "syndicate": [
@@ -7765,6 +7778,7 @@
    "finalPrice": 26000,
    "amountKrw": 26000000000,
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 1000000,
    "faceValue": 500,
    "syndicate": [
@@ -7880,6 +7894,7 @@
    "finalPrice": 14000,
    "amountKrw": 14000000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 1000000,
    "faceValue": 500,
    "syndicate": [
@@ -8470,6 +8485,8 @@
    ],
    "finalPrice": 21000,
    "amountKrw": 11815000000,
+   "priceBandLow": 16500,
+   "priceBandHigh": 18500,
    "allotment": {
     "employee": {
      "pct": [
@@ -8604,6 +8621,7 @@
    "finalPrice": 12000,
    "amountKrw": 23280000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 1940000,
    "faceValue": 500,
    "syndicate": [
@@ -9032,6 +9050,7 @@
    "finalPrice": 48000,
    "amountKrw": 55680000000,
    "priceBandLow": 41000,
+   "priceBandHigh": 48000,
    "shares": 1160000,
    "faceValue": 500,
    "syndicate": [
@@ -9517,6 +9536,7 @@
    "finalPrice": 3800,
    "amountKrw": 53200000000,
    "priceBandLow": 3800,
+   "priceBandHigh": 5800,
    "shares": 14000000,
    "syndicate": [
     {
@@ -9825,6 +9845,7 @@
    "finalPrice": 20000,
    "amountKrw": 16000000000,
    "priceBandLow": 15500,
+   "priceBandHigh": 18800,
    "shares": 800000,
    "faceValue": 500,
    "syndicate": [
@@ -10003,6 +10024,7 @@
    "finalPrice": 17700,
    "amountKrw": 32373000000,
    "priceBandLow": 15200,
+   "priceBandHigh": 17700,
    "shares": 1829000,
    "faceValue": 500,
    "secondaryShares": 366000,
@@ -10303,7 +10325,8 @@
     "신한투자증권 주식회사",
     "KB증권(주)"
    ],
-   "priceBandLow": 21700,
+   "priceBandLow": 20700,
+   "priceBandHigh": 22700,
    "shares": 20381000,
    "faceValue": 100,
    "syndicate": [
@@ -10485,6 +10508,7 @@
    "finalPrice": 23500,
    "amountKrw": 54050000000,
    "priceBandLow": 23500,
+   "priceBandHigh": 26500,
    "shares": 2300000,
    "faceValue": 500,
    "secondaryShares": 600000,
@@ -10616,6 +10640,7 @@
    "finalPrice": 7500,
    "amountKrw": 11400000000,
    "priceBandLow": 7500,
+   "priceBandHigh": 10000,
    "shares": 1520000,
    "faceValue": 500,
    "secondaryShares": 120000,
@@ -10757,6 +10782,7 @@
    "finalPrice": 13500,
    "amountKrw": 11205000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 13500,
    "shares": 830000,
    "faceValue": 500,
    "syndicate": [
@@ -11540,6 +11566,7 @@
    "finalPrice": 6000,
    "amountKrw": 14628000000,
    "priceBandLow": 5250,
+   "priceBandHigh": 6000,
    "shares": 2438000,
    "faceValue": 500,
    "syndicate": [
@@ -11743,6 +11770,7 @@
    "finalPrice": 15500,
    "amountKrw": 38750000000,
    "priceBandLow": 13500,
+   "priceBandHigh": 15500,
    "shares": 2500000,
    "faceValue": 500,
    "secondaryShares": 1000000,
@@ -12298,6 +12326,7 @@
    "finalPrice": 16000,
    "amountKrw": 33106000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 14500,
    "shares": 2069120,
    "faceValue": 500,
    "secondaryShares": 150000,
@@ -12662,6 +12691,7 @@
     "대신증권(주)"
    ],
    "priceBandLow": 4300,
+   "priceBandHigh": 5100,
    "shares": 2000000,
    "faceValue": 500,
    "syndicate": [
@@ -13205,7 +13235,10 @@
   "offer": {
    "underwriters": [
     "엔에이치투자증권(주)"
-   ]
+   ],
+   "priceBandLow": 16000,
+   "priceBandHigh": 27000,
+   "finalPrice": 27000
   },
   "results": {},
   "prices": {
@@ -14630,6 +14663,7 @@
    "finalPrice": 26000,
    "amountKrw": 119482000000,
    "priceBandLow": 26000,
+   "priceBandHigh": 30000,
    "shares": 4595450,
    "faceValue": 5000,
    "secondaryShares": 4595450,
@@ -14743,6 +14777,7 @@
    "finalPrice": 9000,
    "amountKrw": 17082000000,
    "priceBandLow": 8100,
+   "priceBandHigh": 9000,
    "shares": 1898000,
    "faceValue": 500,
    "syndicate": [
@@ -15191,6 +15226,7 @@
    "finalPrice": 6000,
    "amountKrw": 18795000000,
    "priceBandLow": 6300,
+   "priceBandHigh": 7200,
    "shares": 3132530,
    "faceValue": 100,
    "secondaryShares": 626506,
@@ -15441,6 +15477,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 15500,
+   "priceBandHigh": 17500,
    "shares": 1750000,
    "faceValue": 500,
    "secondaryShares": 150000,
@@ -15909,7 +15946,9 @@
     "신한투자증권 주식회사"
    ],
    "finalPrice": 16000,
-   "amountKrw": 20608000000
+   "amountKrw": 20608000000,
+   "priceBandLow": 16000,
+   "priceBandHigh": 20000
   },
   "results": {},
   "prices": {
@@ -17028,6 +17067,7 @@
     "한화투자증권(주)"
    ],
    "priceBandLow": 6000,
+   "priceBandHigh": 8500,
    "shares": 1340000,
    "faceValue": 500,
    "secondaryShares": 340000,
@@ -17523,6 +17563,7 @@
    "finalPrice": 6500,
    "amountKrw": 23210000000,
    "priceBandLow": 5500,
+   "priceBandHigh": 6500,
    "shares": 3570748,
    "faceValue": 1000,
    "secondaryShares": 1785374,
@@ -17617,7 +17658,8 @@
    ],
    "finalPrice": 6600,
    "amountKrw": 10073000000,
-   "priceBandLow": 6600,
+   "priceBandLow": 5700,
+   "priceBandHigh": 6600,
    "shares": 1526180,
    "faceValue": 500,
    "syndicate": [
@@ -18846,6 +18888,7 @@
    "finalPrice": 10000,
    "amountKrw": 13905000000,
    "priceBandLow": 8700,
+   "priceBandHigh": 10000,
    "shares": 1390530,
    "faceValue": 500,
    "secondaryShares": 200000,
@@ -18942,6 +18985,7 @@
    "finalPrice": 10000,
    "amountKrw": 37575000000,
    "priceBandLow": 9400,
+   "priceBandHigh": 10400,
    "shares": 3757500,
    "faceValue": 100,
    "syndicate": [
@@ -19365,6 +19409,7 @@
    "finalPrice": 18000,
    "amountKrw": 27000000000,
    "priceBandLow": 13500,
+   "priceBandHigh": 16000,
    "shares": 1500000,
    "faceValue": 500,
    "syndicate": [
@@ -20428,6 +20473,7 @@
    "finalPrice": 20000,
    "amountKrw": 24000000000,
    "priceBandLow": 20000,
+   "priceBandHigh": 24000,
    "shares": 1200000,
    "faceValue": 500,
    "syndicate": [
@@ -21626,6 +21672,7 @@
    "finalPrice": 10000,
    "amountKrw": 29459000000,
    "priceBandLow": 10000,
+   "priceBandHigh": 12000,
    "shares": 2945890,
    "faceValue": 500,
    "secondaryShares": 745890,
@@ -23035,6 +23082,7 @@
    "finalPrice": 31000,
    "amountKrw": 25420000000,
    "priceBandLow": 22500,
+   "priceBandHigh": 25500,
    "shares": 820000,
    "faceValue": 500,
    "secondaryShares": 220000,
@@ -24338,7 +24386,9 @@
     "엔에이치투자증권(주)"
    ],
    "finalPrice": 40400,
-   "amountKrw": 169680000000
+   "amountKrw": 169680000000,
+   "priceBandLow": 30800,
+   "priceBandHigh": 40400
   },
   "results": {},
   "prices": {
@@ -24893,6 +24943,7 @@
    "finalPrice": 7400,
    "amountKrw": 14944000000,
    "priceBandLow": 6000,
+   "priceBandHigh": 7400,
    "shares": 2019400,
    "faceValue": 500,
    "syndicate": [
@@ -25152,6 +25203,7 @@
    "finalPrice": 20000,
    "amountKrw": 20000000000,
    "priceBandLow": 15500,
+   "priceBandHigh": 19000,
    "shares": 1000000,
    "faceValue": 500,
    "secondaryShares": 264350,
@@ -25616,6 +25668,7 @@
    "finalPrice": 3600,
    "amountKrw": 18745000000,
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 5207000,
    "faceValue": 1000,
    "secondaryShares": 3137000,
@@ -25912,6 +25965,8 @@
    ],
    "finalPrice": 50000,
    "amountKrw": 36350000000,
+   "priceBandLow": 38000,
+   "priceBandHigh": 50000,
    "allotment": {
     "employee": {
      "pct": [
@@ -28020,6 +28075,7 @@
    "finalPrice": 30000,
    "amountKrw": 65400000000,
    "priceBandLow": 21000,
+   "priceBandHigh": 25000,
    "shares": 2180000,
    "faceValue": 500,
    "syndicate": [
@@ -29050,6 +29106,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 23000,
+   "priceBandHigh": 27000,
    "shares": 864000,
    "faceValue": 500,
    "secondaryShares": 224000,
@@ -29750,7 +29807,8 @@
    ],
    "finalPrice": 43000,
    "amountKrw": 38579000000,
-   "priceBandLow": 43000,
+   "priceBandLow": 30000,
+   "priceBandHigh": 43000,
    "shares": 897188,
    "faceValue": 500,
    "secondaryShares": 179438,
@@ -30061,6 +30119,7 @@
    "finalPrice": 11000,
    "amountKrw": 121000000000,
    "priceBandLow": 8500,
+   "priceBandHigh": 10500,
    "shares": 11000000,
    "faceValue": 500,
    "secondaryShares": 5000000,
@@ -30795,6 +30854,7 @@
    "finalPrice": 19000,
    "amountKrw": 76864000000,
    "priceBandLow": 17000,
+   "priceBandHigh": 19000,
    "shares": 4061847,
    "faceValue": 500,
    "secondaryShares": 840670,
@@ -32351,6 +32411,7 @@
    "finalPrice": 11300,
    "amountKrw": 50850000000,
    "priceBandLow": 9400,
+   "priceBandHigh": 11300,
    "shares": 4500000,
    "faceValue": 500,
    "syndicate": [
@@ -32614,6 +32675,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 24000,
+   "priceBandHigh": 28000,
    "shares": 4000000,
    "faceValue": 5000,
    "syndicate": [
@@ -32997,6 +33059,7 @@
    "finalPrice": 15100,
    "amountKrw": 10570000000,
    "priceBandLow": 13300,
+   "priceBandHigh": 15100,
    "shares": 700000,
    "faceValue": 500,
    "syndicate": [
@@ -33120,7 +33183,9 @@
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 14000,
-   "amountKrw": 28330000000
+   "amountKrw": 28330000000,
+   "priceBandLow": 14000,
+   "priceBandHigh": 17000
   },
   "results": {},
   "prices": {
@@ -34214,7 +34279,10 @@
   "offer": {
    "underwriters": [
     "미래에셋증권 주식회사"
-   ]
+   ],
+   "priceBandLow": 21000,
+   "priceBandHigh": 27000,
+   "finalPrice": 27000
   },
   "results": {},
   "prices": {
@@ -34258,6 +34326,8 @@
    "underwriters": [
     "한국투자증권(주)"
    ],
+   "priceBandLow": 5000,
+   "priceBandHigh": 6000,
    "valuation": {
     "model": "PER",
     "perShare": 7319,
@@ -34815,6 +34885,7 @@
    "finalPrice": 40000,
    "amountKrw": 60440000000,
    "priceBandLow": 34000,
+   "priceBandHigh": 43000,
    "shares": 1511000,
    "faceValue": 500,
    "syndicate": [
@@ -35522,6 +35593,7 @@
     "KB증권(주)"
    ],
    "priceBandLow": 70000,
+   "priceBandHigh": 80000,
    "shares": 700000,
    "faceValue": 500,
    "syndicate": [
@@ -35646,6 +35718,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 63000,
+   "priceBandHigh": 78000,
    "shares": 430000,
    "faceValue": 500,
    "syndicate": [
@@ -35767,6 +35840,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 11000,
+   "priceBandHigh": 14500,
    "shares": 2000000,
    "faceValue": 100,
    "syndicate": [
@@ -36054,6 +36128,7 @@
     "한국투자증권(주)"
    ],
    "priceBandLow": 10500,
+   "priceBandHigh": 13000,
    "shares": 700000,
    "faceValue": 500,
    "syndicate": [
@@ -37415,6 +37490,7 @@
    "finalPrice": 3100,
    "amountKrw": 10850000000,
    "priceBandLow": 2700,
+   "priceBandHigh": 3100,
    "shares": 3500000,
    "faceValue": 500,
    "syndicate": [
@@ -37607,6 +37683,7 @@
    "finalPrice": 10000,
    "amountKrw": 13140000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 15000,
    "shares": 1572330,
    "faceValue": 500,
    "secondaryShares": 258330,
@@ -37700,6 +37777,7 @@
    "finalPrice": 7500,
    "amountKrw": 15000000000,
    "priceBandLow": 6500,
+   "priceBandHigh": 7500,
    "shares": 2000000,
    "faceValue": 500,
    "syndicate": [
@@ -40581,6 +40659,7 @@
    "finalPrice": 25500,
    "amountKrw": 43529000000,
    "priceBandLow": 19700,
+   "priceBandHigh": 25500,
    "shares": 1707000,
    "faceValue": 500,
    "syndicate": [
@@ -42930,7 +43009,10 @@
   "offer": {
    "underwriters": [
     "삼성증권(주)"
-   ]
+   ],
+   "priceBandLow": 25000,
+   "priceBandHigh": 32000,
+   "finalPrice": 32000
   },
   "results": {},
   "prices": {
@@ -46597,6 +46679,7 @@
    "finalPrice": 38000,
    "amountKrw": 38000000000,
    "priceBandLow": 33200,
+   "priceBandHigh": 38000,
    "shares": 1000000,
    "faceValue": 500,
    "secondaryShares": 110000,
@@ -51480,6 +51563,7 @@
     "하나증권주식회사"
    ],
    "priceBandLow": 11000,
+   "priceBandHigh": 13000,
    "shares": 1000000,
    "faceValue": 500,
    "syndicate": [
@@ -52725,6 +52809,7 @@
    "finalPrice": 35000,
    "amountKrw": 25550000000,
    "priceBandLow": 28000,
+   "priceBandHigh": 35000,
    "shares": 730000,
    "faceValue": 500,
    "secondaryShares": 24832,
@@ -53020,7 +53105,9 @@
     "KB증권(주)"
    ],
    "finalPrice": 21000,
-   "amountKrw": 90930000000
+   "amountKrw": 90930000000,
+   "priceBandLow": 21000,
+   "priceBandHigh": 24000
   },
   "results": {},
   "prices": {
@@ -54280,6 +54367,7 @@
    "finalPrice": 59000,
    "amountKrw": 596903000000,
    "priceBandLow": 50000,
+   "priceBandHigh": 59000,
    "shares": 10117000,
    "faceValue": 500,
    "secondaryShares": 4336000,
@@ -54563,6 +54651,7 @@
     "미래에셋증권 주식회사"
    ],
    "priceBandLow": 52000,
+   "priceBandHigh": 60000,
    "shares": 18000000,
    "faceValue": 5000,
    "syndicate": [
@@ -55125,6 +55214,7 @@
    "finalPrice": 12500,
    "amountKrw": 12500000000,
    "priceBandLow": 11000,
+   "priceBandHigh": 12500,
    "shares": 1000000,
    "faceValue": 100,
    "secondaryShares": 100000,
@@ -55563,6 +55653,7 @@
    "finalPrice": 59000,
    "amountKrw": 850898000000,
    "priceBandLow": 47000,
+   "priceBandHigh": 59000,
    "shares": 14422000,
    "faceValue": 5000,
    "secondaryShares": 7210937,
@@ -63622,7 +63713,9 @@
     "한국투자증권(주)"
    ],
    "finalPrice": 13000,
-   "amountKrw": 15600000000
+   "amountKrw": 15600000000,
+   "priceBandLow": 10000,
+   "priceBandHigh": 13000
   },
   "results": {},
   "prices": {
@@ -66594,6 +66687,7 @@
    "finalPrice": 35000,
    "amountKrw": 37450000000,
    "priceBandLow": 25000,
+   "priceBandHigh": 30000,
    "shares": 1070000,
    "faceValue": 500,
    "secondaryShares": 170000,
@@ -70134,6 +70228,7 @@
    "finalPrice": 5100,
    "amountKrw": 23552000000,
    "priceBandLow": 4400,
+   "priceBandHigh": 5100,
    "shares": 4618047,
    "faceValue": 1000,
    "secondaryShares": 1539349,
@@ -85520,6 +85615,7 @@
    "finalPrice": 13000,
    "amountKrw": 15600000000,
    "priceBandLow": 9100,
+   "priceBandHigh": 11000,
    "shares": 1200000,
    "faceValue": 500,
    "syndicate": [
@@ -86183,6 +86279,7 @@
    "finalPrice": 19000,
    "amountKrw": 26600000000,
    "priceBandLow": 15000,
+   "priceBandHigh": 19000,
    "shares": 1400000,
    "faceValue": 100,
    "syndicate": [
@@ -86630,6 +86727,7 @@
    "finalPrice": 11000,
    "amountKrw": 36850000000,
    "priceBandLow": 8000,
+   "priceBandHigh": 9500,
    "shares": 3350000,
    "faceValue": 100,
    "syndicate": [
@@ -89232,6 +89330,7 @@
    "finalPrice": 3400,
    "amountKrw": 22668000000,
    "priceBandLow": 2400,
+   "priceBandHigh": 2800,
    "shares": 6667000,
    "faceValue": 500,
    "syndicate": [
@@ -98649,6 +98748,7 @@
    "finalPrice": 18000,
    "amountKrw": 45000000000,
    "priceBandLow": 12000,
+   "priceBandHigh": 14000,
    "shares": 2500000,
    "faceValue": 500,
    "syndicate": [
@@ -102256,6 +102356,7 @@
    "finalPrice": 10000,
    "amountKrw": 19500000000,
    "priceBandLow": 13000,
+   "priceBandHigh": 14600,
    "shares": 1950000,
    "faceValue": 500,
    "syndicate": [
@@ -132900,7 +133001,9 @@
     "KB증권(주)"
    ],
    "finalPrice": 9700,
-   "amountKrw": 31603000000
+   "amountKrw": 31603000000,
+   "priceBandLow": 8700,
+   "priceBandHigh": 9700
   },
   "results": {},
   "prices": {},
@@ -133280,7 +133383,9 @@
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 27700,
-   "amountKrw": 123436000000
+   "amountKrw": 123436000000,
+   "priceBandLow": 23500,
+   "priceBandHigh": 27700
   },
   "results": {},
   "prices": {},
@@ -133545,7 +133650,9 @@
     "미래에셋증권 주식회사"
    ],
    "finalPrice": 7000,
-   "amountKrw": 93632000000
+   "amountKrw": 93632000000,
+   "priceBandLow": 8100,
+   "priceBandHigh": 9200
   },
   "results": {},
   "prices": {},
@@ -133604,6 +133711,7 @@
    "finalPrice": 3200,
    "amountKrw": 96000000000,
    "priceBandLow": 2100,
+   "priceBandHigh": 3200,
    "shares": 30000000,
    "syndicate": [
     {
@@ -133661,6 +133769,7 @@
    "finalPrice": 3600,
    "amountKrw": 72000000000,
    "priceBandLow": 3400,
+   "priceBandHigh": 5300,
    "shares": 20000000,
    "syndicate": [
     {
@@ -133711,7 +133820,9 @@
     "키움증권(주)"
    ],
    "finalPrice": 15000,
-   "amountKrw": 18000000000
+   "amountKrw": 18000000000,
+   "priceBandLow": 11000,
+   "priceBandHigh": 15000
   },
   "results": {},
   "prices": {},
@@ -134014,6 +134125,7 @@
    "finalPrice": 19000,
    "amountKrw": 27550000000,
    "priceBandLow": 18000,
+   "priceBandHigh": 20500,
    "shares": 1450000,
    "faceValue": 500,
    "syndicate": [
@@ -134104,6 +134216,7 @@
    "finalPrice": 5000,
    "amountKrw": 86875000000,
    "priceBandLow": 4000,
+   "priceBandHigh": 6000,
    "shares": 16875000,
    "syndicate": [
     {
@@ -134157,7 +134270,9 @@
     "신한투자증권 주식회사"
    ],
    "finalPrice": 25500,
-   "amountKrw": 18056000000
+   "amountKrw": 18056000000,
+   "priceBandLow": 22200,
+   "priceBandHigh": 25500
   },
   "results": {},
   "prices": {},
@@ -134588,7 +134703,9 @@
     "모간스탠리인터내셔날증권회사 서울지점"
    ],
    "finalPrice": 33000,
-   "amountKrw": 1105500000000
+   "amountKrw": 1105500000000,
+   "priceBandLow": 31500,
+   "priceBandHigh": 40000
   },
   "results": {},
   "prices": {},
@@ -136171,6 +136288,7 @@
    "finalPrice": 4500,
    "amountKrw": 18000000000,
    "priceBandLow": 3600,
+   "priceBandHigh": 4000,
    "shares": 4000000,
    "faceValue": 500,
    "syndicate": [
@@ -138140,7 +138258,9 @@
     "KB증권(주)"
    ],
    "finalPrice": 14000,
-   "amountKrw": 84000000000
+   "amountKrw": 84000000000,
+   "priceBandLow": 12000,
+   "priceBandHigh": 14000
   },
   "results": {},
   "prices": {},
@@ -138293,7 +138413,9 @@
     "한국투자증권(주)"
    ],
    "finalPrice": 7500,
-   "amountKrw": 7500000000
+   "amountKrw": 7500000000,
+   "priceBandLow": 7500,
+   "priceBandHigh": 8500
   },
   "results": {},
   "prices": {},

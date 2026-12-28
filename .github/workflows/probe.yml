@@ -11,31 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - name: 희망공모가를 못 읽은 회사의 신고서에서 그 대목만 모은다
-        env: { K: '${{ secrets.DART_API_KEY }}' }
-        run: |
-          mkdir -p out
-          cat > .p.ts <<'EOF'
-          import { readFileSync, writeFileSync } from 'node:fs'; import { unzipSync, strFromU8 } from 'fflate';
-          import { loadRecords } from './src/lib/data'; import { fetchDocument } from './collector/sources/dart';
-          const K = process.env.K!, raw = JSON.parse(readFileSync('data/raw.json', 'utf8'));
-          const zip = unzipSync(new Uint8Array(await (await fetch(`https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=${K}`)).arrayBuffer())), xml = strFromU8(Object.values(zip)[0]);
-          const names = [...xml.matchAll(/<list>([\s\S]*?)<\/list>/g)].map(m => { const g = (t: string) => (m[1].match(new RegExp(`<${t}>([^<]*)<`)) ?? [])[1]?.trim() ?? ''; return { c: g('corp_code'), n: g('corp_name'), s: g('stock_code') }; });
-          const Q: [string, RegExp, string, string][] = [['티슈진', /티슈진|TissueGene/i, '20170601', '20171110'], ['LB루셈', /루셈/, '20210101', '20210620'], ['미투젠', /미투젠|me2zen/i, '20190701', '20200825'], ['골든센츄리', /골든센츄리|Golden Century/i, '20160101', '20161025'], ['피비파마', /프레스티지바이오파마|Prestige Biopharma/i, '20200501', '20210210']];
-          const out: any = {};
-          for (const [n, re, a, b] of Q) {
-            const e: any = out[n] = { cand: names.filter(m => re.test(m.n)), docs: [], list: [] };
-            for (const { c } of e.cand.slice(0, 5)) { const j: any = await (await fetch(`https://opendart.fss.or.kr/api/list.json?crtfc_key=${K}&corp_code=${c}&bgn_de=${a}&end_de=${b}&page_count=100`)).json(); e.list.push(...(j.list ?? []).map((d: any) => [d.rcept_no, d.report_nm.trim(), d.corp_name])); }
-            const own = e.list.filter((d: any) => /증권신고서|투자설명서|발행실적/.test(d[1])).sort((x: any, y: any) => y[0].localeCompare(x[0]));
-            for (const [no] of own.slice(0, 5)) { let d: string | undefined; try { d = await fetchDocument(no, K); } catch { } if (!d) { e.docs.push({ no, none: 1 }); continue; } const t = d.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' '); const hits: string[] = []; let end = -1;
-              for (const m of t.matchAll(/(희망|제시)\s*(공모)?\s*(가|금액)|공모\s*희망\s*가|확정\s*공모가|공모가격|공모\s*확정가|모집\s*\(?매출\)?\s*가액/g)) { if (m.index! < end) continue; const h = t.slice(Math.max(0, m.index! - 60), m.index! + 200); end = m.index! + 200; if (/\d{1,3},\d{3}|\d{3,}\s*원/.test(h)) hits.push(h); if (hits.length >= 14) break; } e.docs.push({ no, hits }); }
-          }
-          writeFileSync('out/band.json', JSON.stringify(out)); console.log(Object.keys(out).length);
-          EOF
-          npx tsx .p.ts
+      - name: 쉬는 중 (조회할 것이 있을 때만 고쳐 쓴다)
+        run: mkdir -p out && echo idle > out/idle.txt
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true

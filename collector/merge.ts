@@ -1,4 +1,5 @@
 import type { CorpFill } from './sources/corp-fill';
+import { applyBandFill, type BandFill } from './sources/band-fill';
 import type { IpoRecord } from '../src/lib/types';
 import { daysBetween } from '../src/lib/dates';
 import { anchorDate } from '../src/lib/stats';
@@ -34,7 +35,7 @@ function findRecord(byName: Map<string, IpoRecord[]>, name: string, date: string
   return best;
 }
 
-export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { records: IpoRecord[]; unmatched: Unmatched[]; moves: Record<string, string> } {
+export function mergeSources(input: MergeInput, corpFill: CorpFill = {}, bandFill: BandFill = {}): { records: IpoRecord[]; unmatched: Unmatched[]; moves: Record<string, string> } {
   const records: IpoRecord[] = [];
   const byName = new Map<string, IpoRecord[]>();
   const add = (r: IpoRecord) => {
@@ -144,7 +145,7 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
     const r = kept.find(x => x.corpCode === d.corpCode && x.links.dart?.endsWith(d.rceptNo));
     if (r?.dates.preReviewFiled && !r.dates.registrationFiled) Object.assign(r.dates, { registrationFiled: d.registrationFiled, ...(d.demandForecastStart ? { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd } : {}) });
   }
-  return { records: kept, unmatched, moves };
+  return { records: applyBandFill(kept, bandFill), unmatched, moves };
 }
 
 /** DART 값이 상장 뒤 다른 공모(유상증자)의 것이면 그 값들을 뺀다: 청약일이 신고서 1년 뒤이거나 실제 상장일보다 늦다 */

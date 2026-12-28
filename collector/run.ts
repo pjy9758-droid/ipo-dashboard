@@ -1,4 +1,5 @@
 import { loadCorpFill } from './sources/corp-fill';
+import { loadBandFill } from './sources/band-fill';
 import { moveIds } from './sources/id-moves';
 import type { IpoRecord, Meta } from '../src/lib/types';
 import { todayKst, addDays } from '../src/lib/dates';
@@ -148,7 +149,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       financials: await collectFinancials(preReviews, prev.financials ?? {}, addDays(today, -730), deps.fetch.kindDetail),
     };
     const corpFill = loadCorpFill();
-    const { records, unmatched, moves } = mergeSources(raw, corpFill);
+    const { records, unmatched, moves } = mergeSources(raw, corpFill, loadBandFill());
     validateRecords(records, mergeSources(prev, corpFill).records);
     const meta: Meta = {
       updatedAt: now.toISOString(),

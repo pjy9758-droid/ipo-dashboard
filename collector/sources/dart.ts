@@ -102,7 +102,7 @@ export function parsePostponement(doc: string): import('../../src/lib/types').Po
 }
 
 export function parsePriceBand(text: string): { low?: number; high?: number } {
-  const m = /(?:희망공모가액|공모희망가액)\s*(?:인|은|:)?\s*([\d,]+)\s*원\s*~\s*([\d,]+)\s*원/.exec(text);
+  const m = /(?:희망\s*공모\s*(?:가액|가격|가)|공모\s*희망\s*(?:가액|가격|가))\s*(?:밴드)?\s*(?:인|은|:|：|\()?\s*([\d,]{3,})\s*원?\s*[~∼～〜]\s*([\d,]{3,})\s*원/.exec(text);
   return m ? { low: parseNumber(m[1]), high: parseNumber(m[2]) } : {};
 }
 
@@ -475,7 +475,11 @@ export async function fetchDartData(from: string, to: string, key: string,
         ?? (g.prospectus && g.prospectus.filed >= bandFiled ? await fetchDocument(g.prospectus.rceptNo, key) : undefined);
       const bandDoc = rawDoc && correctedBody(rawDoc);
       const bandText = bandDoc ? bandDoc.replace(/<[^>]+>/g, ' ') : '';
-      const band = bandDoc ? parsePriceBand(bandText) : {};
+      let band = bandDoc ? parsePriceBand(bandText) : {};
+      // 확정 문서에 범위가 안 적힌 곳(정정표에만 있는 양식)은 마지막 투자설명서, 없으면 최초 신고서에서
+      const fullNo = (g.prospectus ?? g.initial).rceptNo;
+      const fullDoc = bandDoc && band.high === undefined && fullNo !== bandRceptNo ? { d: await fetchDocument(fullNo, key) } : undefined;
+      if (fullDoc?.d) { const d = fullDoc.d; band = parsePriceBand(correctedBody(d).replace(/<[^>]+>/g, ' ')); }
       const demand = parseDemandDates(bandText);
       // 일정 연기는 그 뒤 정정 문서에서는 안 보일 수 있어, 앞서 읽은 값을 이어 쓴다
       const postponed = (rawDoc && parsePostponement(rawDoc)) || prev.dart.find(o => o.rceptNo === g.initial!.rceptNo)?.postponed;
@@ -488,9 +492,8 @@ export async function fetchDartData(from: string, to: string, key: string,
       }
       // 요약재무정보는 제2부(회사에 관한 사항)에 있다. 발행조건확정 문서에는 없으므로 최근 투자설명서(없으면 최초 신고서)를 읽는다
       let statements = bandDoc ? parseSummaryFinancials(bandDoc, { interim: true }) : undefined;
-      const fullNo = (g.prospectus ?? g.initial).rceptNo;
       if (!statements && fullNo !== bandRceptNo) {
-        const full = await fetchDocument(fullNo, key);
+        const full = fullDoc ? fullDoc.d : await fetchDocument(fullNo, key);
         statements = full ? parseSummaryFinancials(full, { interim: true }) : undefined;
       }
       const { shares, underwriters, priceAtFiling, ...estkMore } = estk;

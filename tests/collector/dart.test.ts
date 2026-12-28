@@ -44,6 +44,7 @@ describe('parseDartDemandResult on a 2016 prospectus', () => {
 describe('parsePriceBand', () => {
   it('reads 희망공모가액 range', () =>
     expect(parsePriceBand('공모희망가액인 9,500원 ~ 11,500원 중 최저가액')).toEqual({ low: 9500, high: 11500 }));
+  it.each(['주당 희망 공모가액 12,000 ~ 14,500원', '협의하여 제시한 공모희망가액(12,000원~14,500원) 중', '희망 공모가액 밴드인 12,000원 ～ 14,500원', '제시한 공모희망가 12,000원 ~ 14,500원중 최저가액'])('띄어쓰기, 괄호, 밴드, 빠진 원: %s', t => expect(parsePriceBand(t)).toEqual({ low: 12000, high: 14500 }));
   it('none → {}', () => expect(parsePriceBand('없음')).toEqual({}));
 });
 
