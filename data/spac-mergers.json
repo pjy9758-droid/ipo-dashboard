@@ -5992,7 +5992,13 @@
    "stockCode": "0010F0",
    "close": 2315,
    "closeDate": "2026-12-24",
-   "shares": 11143601
+   "shares": 11143601,
+   "listing": "2026-04-03",
+   "last": {
+    "revenue": 39728,
+    "netIncome": 1667,
+    "equity": 5842
+   }
   },
   {
    "co": "케이피항공산업",
@@ -6028,7 +6034,13 @@
    "stockCode": "288180",
    "close": 6990,
    "closeDate": "2026-12-24",
-   "shares": 7393262
+   "shares": 7393262,
+   "listing": "2026-05-19",
+   "last": {
+    "revenue": 49651,
+    "netIncome": 3018,
+    "equity": 15901
+   }
   },
   {
    "co": "세미티에스",
@@ -6057,7 +6069,13 @@
    "stockCode": "0017J0",
    "close": 2355,
    "closeDate": "2026-12-24",
-   "shares": 30151041
+   "shares": 30151041,
+   "listing": "2026-06-10",
+   "last": {
+    "revenue": 19227,
+    "netIncome": 5287,
+    "equity": 33571
+   }
   },
   {
    "co": "솔리스",
@@ -6074,7 +6092,13 @@
    "meeting": "2026-11-26",
    "merged": "2026-12-29",
    "auditor": "한미회계법인",
-   "filed": "2026-09-29"
+   "filed": "2026-09-29",
+   "listing": "2027-01-13",
+   "last": {
+    "revenue": 72406,
+    "netIncome": 5897,
+    "equity": 15381
+   }
   },
   {
    "co": "셀트릭스",
@@ -6091,7 +6115,13 @@
    "meeting": "2026-11-17",
    "merged": "2026-12-18",
    "auditor": "회계법인 현",
-   "filed": "2026-09-29"
+   "filed": "2026-09-29",
+   "listing": "2027-01-06",
+   "last": {
+    "revenue": 16976,
+    "netIncome": 4545,
+    "equity": 21568
+   }
   },
   {
    "co": "럭스코",
@@ -6108,7 +6138,13 @@
    "meeting": "2026-11-20",
    "merged": "2026-12-22",
    "auditor": "삼도회계법인",
-   "filed": "2026-10-06"
+   "filed": "2026-10-06",
+   "listing": "2027-01-07",
+   "last": {
+    "revenue": 67976,
+    "netIncome": 6893,
+    "equity": 11165
+   }
   }
  ],
  "kind": {
