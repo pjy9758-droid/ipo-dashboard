@@ -16,3 +16,4 @@
 @media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } }
 @media (max-width: 640px) { .years button { grid-template-columns: 38px 36px minmax(0, 1fr) 40px; gap: 0 8px; } .list { grid-template-columns: 1fr 1fr; gap: 10px 14px; } }
 .box { padding: 0 4px; }
+.res .every.every { margin: 0 0 0 auto; font-size: var(--t-help); font-weight: 500; color: var(--g600) !important; text-decoration: underline !important; text-underline-offset: 3px; }
