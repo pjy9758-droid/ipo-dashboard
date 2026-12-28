@@ -8,7 +8,7 @@
 .year { appearance: none; border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-weight: 600; color: var(--g900); cursor: pointer; }
 .year:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
-.scroll { overflow-x: auto; margin-top: 16px; }
+.scroll { margin-top: 16px; }
 .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--t-body); min-width: 960px; }
 .table th, .table td { padding: 14px 8px; text-align: right; vertical-align: middle; }
 .table thead th { vertical-align: bottom; }
@@ -53,10 +53,7 @@ tr.home .rate.now b { color: var(--accent); }
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
-@media (min-width: 1200px) { .scroll { overflow-x: visible; } }
 .table thead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); box-shadow: inset 0 -1px 0 var(--g200); }
-/* 좁은 화면: 표가 옆으로 넘치므로 표 상자 안에서 스크롤하고, 머리글은 상자 위쪽에 붙는다 */
-@media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .table thead, .table thead th { top: 0; } }
 
 /* 숫자를 누르면 그 종목 목록 */
 .countBtn { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
@@ -126,3 +123,4 @@ tr.home .rate.now b { color: var(--accent); }
 @media (max-width: 640px) { .legendRow { display: none; } }
 /* 휴대폰은 칸이 좁아 화살표를 옆에 두면 옆 칸 이름에 닿는다: 이름 위에 띄운다 */
 @media (max-width: 960px) { .arrow { right: auto; left: 50%; top: auto; bottom: 100%; transform: translateX(-50%); margin: 0; line-height: 1; } .cols th { padding-top: 16px; } }
+@media (max-width: 340px) { .table { font-size: 13px; } .table .cols th { font-size: 12px; letter-spacing: -.04em; } .cols th:not(.resultH), .table td.num, .first, .table th.broker { padding-left: 2px !important; padding-right: 2px !important; } }

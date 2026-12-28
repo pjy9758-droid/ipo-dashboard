@@ -1,0 +1,5 @@
+/* 긴 표의 상자. 세로 스크롤은 만들지 않는다. 표가 상자보다 넓을 때만 옆으로 민다 */
+.box[data-wide] { overflow-x: auto; overflow-y: hidden; }
+/* 옆으로 미는 상자 안에서는 sticky가 듣지 않아, 머리를 스크롤만큼 내려 준다 (TableBox.tsx) */
+.box[data-wide] :is(thead, thead th, [data-head]) { position: relative; top: 0; }
+.box[data-wide] :is(thead, [data-head]) { z-index: 3; will-change: transform; }

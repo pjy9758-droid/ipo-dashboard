@@ -19,6 +19,7 @@ import { FitLine } from './FitLine';
 import { BrokerHistory } from './BrokerHistory';
 import h from './brokerhistory.module.css';
 import { XlsxButton } from './XlsxButton';
+import { TableBox } from './TableBox';
 import { Roll } from './RollNumber';
 import { brokerSheets, typesText } from '@/lib/work-sheets';
 
@@ -174,7 +175,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
       </div>
-      <div className={s.scroll}>
+      <TableBox className={s.scroll}>
         <table className={s.table}>
           <thead>
             <tr className={s.years}>
@@ -228,7 +229,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             {showSmall ? '접기' : `청구 1건 이하 증권사 ${folded.length}곳 더 보기`}
           </button>
         )}
-      </div>
+      </TableBox>
       </div>
       <p className={s.note}>
         KIND 상장예비심사기업 기준({fmtYMD(asOf)}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·

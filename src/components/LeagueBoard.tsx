@@ -8,6 +8,7 @@ import h from './brokerhistory.module.css';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
+import { TableBox } from './TableBox';
 import { leagueSheets, typesText } from '@/lib/work-sheets';
 import Link from 'next/link';
 import type { IpoRecord, ListingType } from '@/lib/types';
@@ -95,9 +96,9 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
       </div>
 
       {t.rows.length === 0 ? <p className={s.empty}>{types.length ? '이 해에 인수 정보가 있는 상장 없음' : '상장 유형을 하나 이상 고르면 순위가 나옵니다'}</p> : (
-        <div className={s.scroll}>
+        <TableBox className={s.scroll}>
           <div className={s.list}>
-            <div className={s.listhead}>
+            <div className={s.listhead} data-head="">
               <span /><span>증권사</span><span className={s.r}>인수금액</span><span className={s.r}>대표주관</span>
               <span className={s.r}>대표 딜 평균</span><span className={s.r}>인수수수료</span><span>최근 대표주관</span>
             </div>
@@ -139,7 +140,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
               </Fragment>
             ))}
           </div>
-        </div>
+        </TableBox>
       )}
       </div>
       <p className={s.note}>

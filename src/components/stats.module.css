@@ -231,7 +231,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 예비심사: 연도를 누르면 증권사별 줄 */
 .yearBtn { padding: 4px 6px; margin: -4px -6px; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; cursor: pointer; }
 .yearBtn[aria-expanded="true"] { text-decoration-color: var(--accent); }
-.subRow td { background: var(--g50); }
+.table .subRow td { background: var(--g50); padding-top: 3px; padding-bottom: 3px; line-height: 1.35; }
 .subRow a { color: var(--g900); font-weight: 600; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; white-space: nowrap; }
 .subRow a:hover { color: var(--accent); }
 .subMeta { margin-left: 10px; font-size: var(--t-note); color: var(--g600); }
@@ -239,3 +239,4 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .moreCell { text-align: center; }
 .moreBtn { padding: 6px 14px; border: 1px solid var(--g200); border-radius: 8px; background: #fff; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g700); cursor: pointer; }
 @media (max-width: 640px) { .subPhone { display: block; margin-top: 3px; font-size: var(--t-note); color: var(--g600); } }
+.subRow .wideCol > span { gap: 2px; }

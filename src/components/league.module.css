@@ -14,7 +14,7 @@
 .legendRow { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
 .legendNote { font-size: var(--t-help); color: var(--g500); }
 
-.scroll { overflow-x: auto; margin-top: 16px; }
+.scroll { margin-top: 16px; }
 .list { min-width: 980px; }
 .listhead, .row { display: grid; grid-template-columns: 36px minmax(200px, 1.5fr) 120px 100px 170px 120px minmax(200px, 1fr); gap: 16px; align-items: center; }
 .recent, .listhead > span:last-child { padding-left: 28px; }   /* 인수수수료 숫자와 붙지 않게 */
@@ -37,9 +37,7 @@
 @media (max-width: 960px) { .wrap { padding: 40px 20px 80px; } }
 
 /* 틀 고정. 넓은 화면에서는 가로 스크롤 상자를 풀어야 머리글이 창 기준으로 붙는다 */
-@media (min-width: 1200px) { .scroll { overflow-x: visible; } }
 .listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); padding-top: 10px; }
-@media (max-width: 1199px) { .scroll { max-height: calc(100vh - var(--stick) - 16px); overflow: auto; } .listhead { top: 0; } }
 
 /* 건수를 누르면 참여 상장 목록 */
 .countBtn { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
@@ -65,8 +63,6 @@
   .row > :nth-child(3) { grid-column: 2; grid-row: 2; display: flex; align-items: baseline; gap: 6px; margin-top: 6px; text-align: left; }
   .row > :nth-child(3) b { font-size: 15px; }
   .row > :nth-child(3) small { margin-top: 0; }
-  .scroll { max-height: none; overflow: visible; }
-  .listhead { top: var(--stick); }
   .row small { white-space: nowrap; font-size: 12px; }
   .row > :nth-child(4) small { white-space: normal; word-break: keep-all; }   /* '공동 1, 인수 1'은 두 줄로 */
   .dealsBox { padding-left: 16px; }

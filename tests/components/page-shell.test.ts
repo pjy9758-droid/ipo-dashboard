@@ -586,7 +586,7 @@ describe('다른 화면의 표 스타일에 기대는 칸', () => {
 
 describe('잘리던 두 화면', () => {
   it('보유 물량은 1280에서 비고 칸을 좁히고, 주간 리포트의 긴 회사 이름은 줄을 넘긴다', () => {
-    expect(readFileSync('src/components/holdings.module.css', 'utf-8')).toMatch(/min-width: 961px\) and \(max-width: 1439px\) \{[^\n]*\.memo \{ min-width: 108px; \}/);
+    expect(readFileSync('src/components/holdings.module.css', 'utf-8')).toMatch(/min-width: 961px\) and \(max-width: 1439px\) \{[^\n]*\.memo \{ min-width: 140px; \}/);
     expect(readFileSync('src/components/weekly.module.css', 'utf-8')).toMatch(/\.next li a \{[^}]*overflow-wrap: anywhere/);
   });
 });
@@ -608,4 +608,7 @@ describe('메인의 IPO 뉴스와 정책 뉴스', () => {
 
 describe('굴러가는 숫자가 가짜 스크롤을 만들지 않는다', () => {
   it('숫자띠는 overflow: clip으로 자른다 (clip-path는 눈에만 안 보일 뿐 스크롤 길이에 들어간다)', () => { const css = readFileSync('src/components/rollnumber.module.css', 'utf-8'); expect(css).toContain('overflow: clip'); expect(css).not.toContain('clip-path: inset'); });
+});
+describe('눌러 펼친 줄은 촘촘하다', () => {
+  it('통계의 증권사, 회사 줄과 수요예측 회사 목록', () => { expect(readFileSync('src/components/stats.module.css', 'utf-8')).toMatch(/\.table \.subRow td \{[^}]*padding-top: 3px; padding-bottom: 3px;/); expect(readFileSync('src/components/homepricing.module.css', 'utf-8')).toMatch(/^\.item \{ padding: 5px 0;/m); });
 });

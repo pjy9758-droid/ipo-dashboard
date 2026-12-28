@@ -20,6 +20,7 @@ import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 import { RollNumber } from './RollNumber';
 import { XlsxButton } from './XlsxButton';
+import { TableBox } from './TableBox';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -131,7 +132,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
 
       </div>
       {rows.length === 0 ? <p className={s.empty}>조건에 맞는 상장 없음</p> : (
-        <div data-box=""><div className={s.scroll}>
+        <div data-box=""><TableBox className={s.scroll}>
           <table className={s.table}>
             <thead>
               <tr>
@@ -159,7 +160,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
               ))}
             </tbody>
           </table>
-        </div></div>
+        </TableBox></div>
       )}
       </>}
       <PcNote>휴대폰에서는 공모금액·첫날·현재 수익률만 보여 줍니다. 전체 항목은 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -208,7 +209,7 @@ const KIND_CLASS: Record<ReviewRow['kind'], string> = { rejected: 'kRejected', w
 function ReviewTable({ rows }: { rows: ReviewRow[] }) {
   if (rows.length === 0) return <p className={s.empty}>조건에 맞는 미승인·철회 없음</p>;
   return (
-    <div data-box=""><div className={s.scroll}>
+    <div data-box=""><TableBox className={s.scroll}>
       <table className={s.table}>
         <thead>
           <tr>
@@ -232,6 +233,6 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
           ))}
         </tbody>
       </table>
-    </div></div>
+    </TableBox></div>
   );
 }

@@ -13,6 +13,7 @@ import s from './overhang.module.css';
 import { FitLine } from './FitLine';
 import { Roll } from './RollNumber';
 import { XlsxButton } from './XlsxButton';
+import { TableBox } from './TableBox';
 
 const WINDOWS = [30, 60, 90];
 const key = (x: string) => x.replace(/\s/g, '').toLowerCase();
@@ -49,7 +50,7 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
         <label className={s.check}><input type="checkbox" checked={above} onChange={e => setAbove(e.target.checked)} />공모가보다 높은 종목만</label>
       </div>
       {rows.length ? (
-        <div data-box=""><div className={s.scroll}>
+        <div data-box=""><TableBox className={s.scroll}>
           <table className={s.table}>
             <thead><tr><th>해제일</th><th>회사</th><th>대표주관</th><th>풀리는 물량</th><th className={s.r}>규모</th><th className={s.r}>공모가</th><th className={s.r}>현재가</th><th className={s.r}>공모가 대비</th></tr></thead>
             <tbody>{rows.map(r => (
@@ -67,7 +68,7 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
               </tr>
             ))}</tbody>
           </table>
-        </div></div>
+        </TableBox></div>
       ) : <p className={s.empty}>{key(q) ? `‘${q.trim()}’ 검색 결과가 없습니다. ${days}일 안에 물량이 풀리는 회사만 나옵니다.` : `${days}일 안에 풀리는 물량이 없습니다.`}</p>}
       <p className={s.note} data-testid="oh-note">
         주식 수는 증권신고서의 유통가능물량·보호예수 표, 기관 확약은 증권발행실적보고서의 실제 배정 수량 기준. 표를 읽지 못한 회사는 확약 비율만 표시. 비율은 상장예정주식 대비이며 상장 뒤 증자·분할은 미반영.
