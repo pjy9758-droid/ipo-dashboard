@@ -50,7 +50,7 @@ describe('LeagueBoard', () => {
     const row = screen.getByTestId('league-유진');
     fireEvent.click(within(row).getByRole('button', { name: '유진 상장 2건 보기' }));
     const list = screen.getByTestId('deals-유진');
-    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['다라', '가나']);
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['가나', '다라']);   // 1월부터 (사용자 요청, 2026-12-28)
     expect(list.textContent).toContain('대표');
     expect(list.textContent).toContain('인수');
     fireEvent.click(within(row).getByRole('button', { name: '유진 상장 2건 보기' }));

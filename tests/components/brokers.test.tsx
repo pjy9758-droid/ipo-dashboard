@@ -58,7 +58,7 @@ describe('BrokerBoard', () => {
     const row = screen.getByTestId('row-유진');
     fireEvent.click(within(row).getByRole('button', { name: '25년 청구 2건 종목 보기' }));
     const list = screen.getByTestId('picks-유진');
-    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['나', '가']);
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['가', '나']);   // 1월부터 (사용자 요청, 2026-12-28)
     expect(within(list).getByRole('link', { name: '가' }).getAttribute('href')).toMatch(/\/company\/가\/?$/);
     expect(list.textContent).toContain('철회');
     fireEvent.click(within(row).getByRole('button', { name: '25년 승인 1건 종목 보기' }));

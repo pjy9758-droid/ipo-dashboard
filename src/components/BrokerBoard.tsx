@@ -190,7 +190,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
             {brokers.map((b, i) => {
               const op = pick?.broker === b ? pick : null;
               const opRow = op ? find(op.side === 0 ? prev : cur, b) : undefined;
-              const picked = (opRow?.companies ?? []).filter(c => op?.kind === 'filed' || c.bucket === 'approved');
+              const picked = (opRow?.companies ?? []).filter(c => op?.kind === 'filed' || c.bucket === 'approved').reverse();   // 1월부터
               return (
                 <Fragment key={b}>
                   <tr data-testid={`row-${b}`} className={b === focus ? s.home : ''}>
