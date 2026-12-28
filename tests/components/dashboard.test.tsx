@@ -111,9 +111,9 @@ describe('Dashboard', () => {
     expect(screen.queryByText('옛철회')).toBeNull();
     expect(listRow('철회사').querySelector('[data-testid="filed"]')).toBeTruthy();
   });
-  it('승인·미승인·철회 goes by the result date: filed last year, approved this year → this year; approved last year → not', () => {
-    const rs = [rec({ id: 'x1', name: '해넘이승인', dates: { preReviewFiled: '2025-11-20', reviewResult: '2026-02-10' }, reviewOutcome: 'approved' }),
-      rec({ id: 'x2', name: '작년승인', dates: { preReviewFiled: '2025-03-01', reviewResult: '2025-09-01' }, reviewOutcome: 'approved' })];
+  it('승인·미승인·철회 goes by the result date: results of the last three months, whenever filed', () => {
+    const rs = [rec({ id: 'x1', name: '해넘이승인', dates: { preReviewFiled: '2025-11-20', reviewResult: '2026-10-10' }, reviewOutcome: 'approved' }),
+      rec({ id: 'x2', name: '작년승인', dates: { preReviewFiled: '2026-03-01', reviewResult: '2026-09-01' }, reviewOutcome: 'approved' })];
     render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ }));
     expect(screen.getByText('해넘이승인')).toBeTruthy();
@@ -147,7 +147,7 @@ describe('Dashboard', () => {
   });
   it('the results tab is called 심사 결과', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
-    expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('승인·미승인·철회');
+    expect(screen.getByRole('tab', { name: /^심사 결과/ }).getAttribute('title')).toBe('최근 3개월 안에 나온 승인·미승인·철회');
   });
   it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and with no listing yet 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
@@ -1013,9 +1013,9 @@ describe('공모가 대비: 가격 기준일과 지연', () => {
 
 describe('심사 탭: 해가 다른 날짜', () => {
   it('writes the year, so a filing from last year is not taken for this year', () => {
-    render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-04-30' } })]} meta={okMeta} today="2026-12-23" />);
+    render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-10-30' } })]} meta={okMeta} today="2026-12-23" />);
     fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); const row = within(listRow('작년청구') as HTMLElement);
-    expect(row.getByTestId('filed').textContent).toBe('25.11.13결과까지 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13');
+    expect(row.getByTestId('filed').textContent).toBe('25.11.13결과까지 351일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.10.30청구 25.11.13');
   });
 });
 

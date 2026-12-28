@@ -17,6 +17,12 @@ export function currentStage(r: IpoRecord, today: string): Stage {
   return 'pre_review';
 }
 
+/** 최근 3개월 안에 심사 결과(승인·미승인·철회)가 나온 회사. 그 뒤 신고서를 냈거나 상장했어도 든다 */
+export function recentResult(r: IpoRecord, today: string): boolean {
+  const d = r.dates.reviewResult;
+  return !!r.reviewOutcome && !!d && d <= today && d >= addMonths(today, -3);
+}
+
 export interface Approval { until: string; state: 'valid' | 'checking' | 'extended' }
 /**
  * 심사 승인이 아직 살아 있는지. 효력은 통지일부터 6개월, 거래소가 연장을 승인하면 최대 1년.

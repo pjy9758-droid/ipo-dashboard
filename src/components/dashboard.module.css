@@ -609,3 +609,4 @@
 .hero { position: relative; }
 
 .reviewNote { padding: 14px 8px 0; font-size: var(--t-help); line-height: 1.6; color: var(--g500); word-break: keep-all; }
+.pill .since { display: block; white-space: nowrap; }

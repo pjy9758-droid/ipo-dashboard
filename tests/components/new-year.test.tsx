@@ -31,16 +31,15 @@ describe('메인 목록', () => {
     expect(screen.queryByTestId('year-none')).toBeNull(); const list = screen.getByTestId('company-list'); expect([...list.children].map(x => (x as HTMLElement).dataset.testid)).toEqual(['company-row', 'year-divider', 'company-row', 'company-row']);
     expect(screen.getAllByTestId('company-row').map(r => r.querySelector('span')!.textContent)).toEqual(['1', '1', '2']);
   });
-  it('does the same for 심사 결과', () => { show(old); fireEvent.click(tab(/^심사 결과\s*0/)); expect(names()).toEqual(['작년철회']); expect(screen.getByTestId('year-divider').textContent).toBe('2026년 심사 결과 1곳'); expect(screen.getByTestId('year-none').textContent).toBe('2027년에 나온 심사 결과 아직 없음'); });
+  it('심사 결과 counts the last three months, so it needs no last-year part', () => { show(old); fireEvent.click(tab(/^심사 결과\s*1/)); expect(names()).toEqual(['작년철회']); expect(screen.queryByTestId('year-divider')).toBeNull(); expect(screen.queryByTestId('year-none')).toBeNull(); });
   it('위 숫자 줄: while this year is still 0, last year’s count sits under it and opens just those companies', () => {
     show(old); const cell = (k: string) => screen.getByTestId(`stage-${k}`).parentElement!, last = (k: string) => within(cell(k)).queryByTestId('last-year');
-    expect(cell('listed').textContent).toBe('상장0곳2026년 2곳'); expect(cell('result').textContent).toBe('심사 결과0곳2026년 1곳');   // '1월 0곳'은 되풀이라 자리를 내준다
-    expect(last('review')).toBeNull(); expect(last('listed')!.tagName).toBe('BUTTON');
-    fireEvent.click(last('result')!); expect(names()).toEqual(['작년철회']); expect(document.body.textContent).toContain('2026년 심사 결과 1곳'); expect(screen.queryByTestId('year-none')).toBeNull();
-    fireEvent.click(last('listed')!); expect(names()).toEqual(['작년하나', '작년둘']);
+    expect(cell('listed').textContent).toBe('상장0곳2026년 2곳'); expect(cell('result').textContent).toBe('심사 결과1곳최근\u00a03개월, 승인\u00a00곳');   // '1월 0곳'은 되풀이라 자리를 내준다
+    expect(last('review')).toBeNull(); expect(last('result')).toBeNull(); expect(last('listed')!.tagName).toBe('BUTTON');
+    fireEvent.click(last('listed')!); expect(names()).toEqual(['작년하나', '작년둘']); expect(document.body.textContent).toContain('2026년 상장 2곳'); expect(screen.queryByTestId('year-none')).toBeNull();
   });
   it('위 숫자 줄: gone once this year has one, and from April', () => {
-    show([...old, L('올해하나', '2027-01-04')]); expect(screen.getByTestId('stage-listed').textContent).toBe('상장1곳1월 1곳'); expect(screen.getAllByTestId('last-year')).toHaveLength(1); cleanup();
+    show([...old, L('올해하나', '2027-01-04')]); expect(screen.getByTestId('stage-listed').textContent).toBe('상장1곳1월 1곳'); expect(screen.queryByTestId('last-year')).toBeNull(); cleanup();
     show(old, '2027-04-01'); expect(screen.queryByTestId('last-year')).toBeNull(); expect(screen.getByTestId('stage-listed').textContent).toBe('상장0곳4월 0곳');
   });
   it('stops at the end of March, and other tabs never go back a year', () => {

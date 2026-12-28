@@ -16,14 +16,14 @@ import type { RankedNews } from '@/lib/news-rank';
 import { useFold } from './useFold';
 import { offerMarketCap } from '@/lib/market-cap';
 import { floatNow, manShares, type DayOneFloat } from '@/lib/float';
-import { mobileKey, offerSteps, spanYMD } from '@/lib/mobile-key';
+import { mobileKey, offerSteps, sinceApproval, spanYMD } from '@/lib/mobile-key';
 import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
   aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
 import { onePerTopic } from '@/lib/policy-filter';
 import { SlideLine } from './SlideLine';
 import { useTween } from './useTween';
 import { Roll, RollNumber } from './RollNumber';
-import { approvalOf, currentStage } from '@/lib/stage';
+import { approvalOf, currentStage, recentResult } from '@/lib/stage';
 import { boardWeek, isSunday, nextWeek, todayHeadline } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
 import { DASH, MARKET_LABEL, TYPE_LABEL, breakName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText, shortDates } from '@/lib/format';
@@ -190,7 +190,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
   const sub = (key: string, xs: IpoRecord[]): string => {
     const last = (ds: (string | undefined)[]) => { const e = ds.filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; };
     switch (key) {
-      case 'result': { const n = xs.filter(r => currentStage(r, today) === 'approved').length; return xs.length ? `승인 ${n}곳` : ''; }
+      case 'result': return xs.length ? `최근\u00a03개월, 승인\u00a0${xs.filter(r => r.reviewOutcome === 'approved').length}곳` : '최근 3개월';
       case 'demand_forecast': return last(xs.map(r => r.dates.demandForecastEnd));
       case 'subscription': return last(xs.map(r => r.dates.subscriptionEnd));
       case 'listing_scheduled': { const d = xs.map(r => r.dates.listing).filter((x): x is string => !!x && x >= today).sort()[0]; return d ? `${fmtMD(d)} 첫 상장` : ''; }
@@ -251,20 +251,20 @@ const nextDay = (r: IpoRecord) => r.dates.subscriptionStart ?? r.dates.demandFor
 const NOW: Stage[] = ['filed', 'demand_forecast', 'subscription', 'listing_scheduled'];
 const TABS: Tab[] = [
   { key: 'review', label: '예비심사 중', stages: ['pre_review'], sort: r => r.dates.preReviewFiled ?? '' },
-  { key: 'result', label: '심사 결과', hint: '승인·미승인·철회', stages: ['approved', 'rejected', 'withdrawn'], inYear: r => r.dates.reviewResult, sort: r => r.dates.reviewResult ?? '' },
+  { key: 'result', label: '심사 결과', hint: '최근 3개월 안에 나온 승인·미승인·철회', stages: Object.keys(STAGE_LABEL) as Stage[], keep: recentResult, sort: r => r.dates.reviewResult ?? '' },
   { key: 'waiting', label: '공모 대기', hint: '승인 후 신고서 전 (승인 효력 6개월, 연장 포함)', stages: ['approved'], keep: (r, today) => !!approvalOf(r, today), sort: r => r.dates.reviewResult ?? '' },
   { key: 'now', label: '공모 진행', hint: '신고서 제출부터 상장 전까지', only: 'phone', stages: NOW, sort: nextDay, asc: true },
   ...NOW.map((st): Tab => ({ key: st, label: STAGE_LABEL[st], only: 'pc', stages: [st], sort: st === 'listing_scheduled' ? r => r.dates.listing ?? '' : nextDay, asc: true })),
   { key: 'listed', label: '상장', stages: ['listed'], inYear: r => r.dates.listing, sort: r => r.dates.listing ?? '' },
 ];
-/** 한 항목에 드는 회사. 심사 결과·상장은 그 일이 올해 일어난 것만 (작년 청구·올해 승인/상장은 올해에) */
+/** 한 항목에 드는 회사. 상장은 올해 것만, 심사 결과는 지금 단계와 상관없이 최근 3개월 것 (해가 바뀌어도 비지 않는다) */
 const tabRows = (t: Tab, rows: IpoRecord[], today: string) => rows.filter(r => {
   if (!t.stages.includes(currentStage(r, today)) || (t.keep && !t.keep(r, today))) return false;
   const d = t.inYear?.(r);
   return !t.inYear || (!!d && d >= yearStart(today) && d <= today);
 });
 
-/** 3월까지는 올해 상장과 심사 결과가 적으니 작년 회사를 목록에 이어 보인다. 건수는 올해 것만 센다 */
+/** 3월까지는 올해 상장이 적으니 작년 회사를 목록에 이어 보인다. 건수는 올해 것만 센다 */
 const lastYearRows = (t: Tab, rows: IpoRecord[], today: string) => {
   const y = openYear(today);
   return t.inYear && `${y}` < today.slice(0, 4) ? rows.filter(r => t.stages.includes(currentStage(r, today)) && !!t.inYear!(r)?.startsWith(`${y}-`)) : [];
@@ -364,7 +364,7 @@ function PhoneBar({ r, vt, today, usual }: { r: IpoRecord; vt: string; today: st
   }
   if (vt === 'result' || vt === 'waiting') {
     const a = approvalOf(r, today), d = r.dates.reviewResult;
-    return a && d ? <BarLine id="approval-bar" name="승인 효력" at={daysBetween(d, today) / daysBetween(d, a.until)} tone="ok" end={approvalText(r, today)} /> : null;
+    return a && d && currentStage(r, today) === 'approved' ? <BarLine id="approval-bar" name="승인 효력" at={daysBetween(d, today) / daysBetween(d, a.until)} tone="ok" end={approvalText(r, today)} /> : null;
   }
   const steps = vt === 'now' ? offerSteps(r, today) : undefined;
   return <>{steps && <div className={s.stepBar} data-testid="step-bar">{steps.map(x => <span key={x.label} data-state={x.state}><b>{x.label}</b>{x.when}</span>)}</div>}<BidPhone r={r} /></>;
@@ -469,16 +469,17 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
         ))}
         <SlideLine />
       </div>
-      {note && <span className={s.yearNote}>{note}</span>}
+      {note && <span className={s.yearNote}>{tab === 'result' && !pk ? '최근 3개월 기준' : note}</span>}
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
       {vt === 'review' && list.some(r => usualReview[reviewKey(r)]) && <p className={s.basisPhone} data-testid="usual-note">보통 심사 기간은 최근 1년 승인된 같은 유형의 가운데 값</p>}
       <div data-testid="list-head" className={`${s.listhead} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${df ? s.dfList : ''} ${sb ? s.sbList : ''} ${ff ? s.ffList : ''}`}><span /><span>회사</span>{!hd && <span className={s.trackCol}>트랙</span>}<span className={`${s.r} ${s.finCol}`}>매출·순이익</span>{!fl && <span className={pl ? s.indCol : `${s.r} ${s.wide}`}>{pl ? '업종' : cf ? <>시가총액<small className={s.basis}>공모가 기준</small></> : '공모금액'}</span>}<span className={hd ? s.prodCol : s.r}>{hd ? '주요 제품' : pl ? '공모 예정' : '기관경쟁률'}</span>{!pl && !df && <span className={`${s.r} ${s.retailCol}`}>일반경쟁률</span>}{!pl && !df && <span className={`${s.r} ${s.bidCol}`}>기관 신청가격</span>}{!rv && <span className={`${s.r} ${s.valCol}`}>밸류에이션</span>}{!pl && <span className={`${s.r} ${s.priceCol}`}>확정공모가</span>}<span className={`${s.r} ${rv ? '' : vt === 'now' ? (fl || df ? '' : s.wide) : s.retCol}`}>{vt === 'waiting' ? '승인, 효력 만료' : vt === 'now' ? '희망공모가' : rv ? '청구일' : <>공모가 대비{priceDay && <small className={s.basis}>{fmtYMD(priceDay)} 종가<br />최대 1거래일 지연</small>}</>}</span>{(fl || df) && <><span className={s.r}>수요예측일</span><span className={s.r}>청약일</span></>}{sb && <span className={s.r}>청약일</span>}{ls && <span className={s.r}>상장예정일</span>}{ff && <span className={s.r}>첫날<br />유통물량</span>}<span className={s.c} data-align="center">단계</span></div>
       {list.length === 0 && <p className={s.empty}>해당 회사 없음</p>}
-      {past.length > 0 && cur.length === 0 && <p className={s.yearNone} data-testid="year-none">{today.slice(0, 4)}년에 {tab === 'listed' ? '상장한 회사' : '나온 심사 결과'} 아직 없음</p>}
+      {past.length > 0 && cur.length === 0 && <p className={s.yearNone} data-testid="year-none">{today.slice(0, 4)}년에 상장한 회사 아직 없음</p>}
       <ul className={`${s.list} ${pl ? s.rvList : ''} ${hd ? s.hdList : ''} ${fl ? s.flList : ''} ${df || sb ? s.dtList : ''} ${df ? s.dfList : ''} ${sb ? s.sbList : ''} ${ff ? s.ffList : ''}`} data-testid="company-list">
         {list.slice(0, limit).map((r, i) => {
-          const st = currentStage(r, today);
+          // 심사 결과 탭의 배지는 지금 단계가 아니라 심사 결과를 보인다. 그 뒤에 달라진 것은 배지 아래에
+          const now = currentStage(r, today), rs = vt === 'result', st: Stage = rs ? r.reviewOutcome ?? now : now, since = rs ? sinceApproval(r, today) : undefined;
           const band = r.offer.priceBandLow != null && r.offer.priceBandHigh != null ? `밴드 ${r.offer.priceBandLow.toLocaleString('ko-KR')}~${r.offer.priceBandHigh.toLocaleString('ko-KR')}` : '';
           // 심사 결과: 승인 초록, 미승인 빨강, 철회 회색
           const tone = st === 'listed' || st === 'listing_scheduled' || st === 'approved' ? 'green' : st === 'rejected' ? 'red'
@@ -516,7 +517,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                       <span>{approvalText(r, today)}</span></div>
                   : (vt === 'review' || vt === 'result')
                   ? <div className={s.col} data-testid="filed"><b>{fmtYMD(r.dates.preReviewFiled)}</b>
-                      <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `결과까지 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
+                      <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `결과까지 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{now === 'approved' && approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
                   : vt === 'now'
                   ? <div className={`${s.col} ${fl || df ? '' : s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
                       ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : r.listingType === 'spac' && r.offer.priceBandLow != null ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span> </span></> : <><b>{DASH}</b><span> </span></>}</div>
@@ -528,9 +529,9 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                 {(() => { const k = mobileKey(r, vt, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}>{k.label ? <p><small>{k.label}</small> <b>{k.main}</b></p> : <b>{k.main}</b>}{k.sub && <span>{k.sub}{tab === 'listed' && r.offer.finalPrice != null && !bandPosition(r) && <span data-testid="m-cap">, 시총 {capText(r)}</span>}</span>}{k.more && <span>{k.more}</span>}{vt === 'now' && <PhoneCap r={r} />}{ff && vt !== 'now' && r.listingType === 'general' && <span>{tab === 'listed' && bandPosition(r) && <span data-testid="m-cap">시총 {capText(r)}, </span>}<span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span></span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
-                  {STAGE_LABEL[st]}<ChangedTag list={changes[r.id]} />{r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
+                  {STAGE_LABEL[st]}{!rs && <ChangedTag list={changes[r.id]} />}{!rs && r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">청구 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일 만에</small>
-                    : when && <small>{when.trim()}</small>}</span>
+                    : when && <small>{when.trim()}</small>}{since && <small className={s.since}>{since}</small>}</span>
                 <PhoneBar r={r} vt={vt} today={today} usual={usualReview[reviewKey(r)]} />
               </Link>
             </li>
