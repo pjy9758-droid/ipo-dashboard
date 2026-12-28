@@ -5,10 +5,27 @@ import { daysBetween } from './dates';
 const key = (s: string) => s.normalize('NFKC').replace(/\(주\)|주식회사/g, '').replace(/[\s.·,]/g, '').toLowerCase();
 const drop = <T extends object>(o: T, ...ks: (keyof T)[]): T => { const c = { ...o }; for (const k of ks) delete c[k]; return c; };
 
+/** 리츠는 공모를 먼저 하고 거래소 심사를 나중에 받는다. KIND의 심사 기록과 공모 기록이 따로 생겨 한 회사가 두 번 세어지므로 공모 기록에 합친다 */
+function joinReits(records: IpoRecord[]): IpoRecord[] {
+  const reviews = records.filter(r => r.listingType === 'reit' && r.dates.preReviewFiled && !r.dates.registrationFiled && r.offer.finalPrice == null);
+  const gone = new Set<string>(), joined = new Map<string, IpoRecord>();
+  for (const v of reviews) {
+    const o = records.find(r => r !== v && r.listingType === 'reit' && key(r.name) === key(v.name) && r.dates.registrationFiled && !r.dates.preReviewFiled && r.dates.registrationFiled <= v.dates.preReviewFiled! && daysBetween(r.dates.registrationFiled, v.dates.preReviewFiled!) <= 365);
+    if (!o) continue;
+    gone.add(v.id);
+    const has = <T extends object>(x: T) => Object.fromEntries(Object.entries(x).filter(([, y]) => y != null)) as T;
+    joined.set(o.id, { ...v, ...has(o), dates: { ...v.dates, ...has(o.dates) }, links: { ...v.links, ...o.links }, prices: { ...v.prices, ...o.prices }, results: { ...v.results, ...o.results } });
+  }
+  return gone.size ? records.filter(r => !gone.has(r.id)).map(r => joined.get(r.id) ?? r) : records;
+}
+
+/** 거래소 원자료로 확인한 수정 공모가 (KIND 주가는 무상증자를 반영했는데 공모가는 그대로인 곳). 큐리오시스 첫날 종가: KRX 88,000원, KIND 44,017원 */
+const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.round(22000 * 44017 / 88000) };
+
 /** 출처 원문의 오타와 잘못 붙은 값을 화면·통계에 쓰기 전에 바로잡는다. 확실한 것만 고치고, 믿을 수 없는 값은 비운다 */
 export function cleanRecords(records: IpoRecord[], corps: { name: string; listed: string }[] = []): IpoRecord[] {
   const listed = new Map(corps.map(c => [key(c.name), c.listed]));
-  return records.map(src => {
+  return joinReits(records).map(src => {
     let r = { ...src, dates: { ...src.dates }, offer: { ...src.offer }, results: { ...src.results } };
     const o = r.offer, d = r.dates;
     // KIND는 합병한 스팩의 상장 기록도 지금 회사 이름으로 준다. 공모가 2,000원에 희망가 상단이 없으면 스팩이다
@@ -32,8 +49,17 @@ export function cleanRecords(records: IpoRecord[], corps: { name: string; listed
     if (r.results.lockupRatio === 1) delete r.results.lockupRatio;   // 모든 기관이 확약하는 일은 없다: 표의 합계 줄을 잘못 읽은 값
     const { priceBandLow: lo, priceBandHigh: hi, finalPrice: p } = o;
     if (lo != null && hi != null) {
-      if (lo > hi) delete o.priceBandLow;
+      if (lo > hi && p === lo / 10) o.priceBandLow = lo / 10;   // 하단에만 0이 하나 더 붙은 오타
+      else if (lo > hi) delete o.priceBandLow;
       else if (p != null && p >= lo / 10 && p <= hi / 10) { o.priceBandLow = lo / 10; o.priceBandHigh = hi / 10; }   // 0이 하나 더 붙은 오타
+    }
+    // 공모금액이 천원 단위로 적혔거나(1억 미만) 상장까지 했는데 비어 있으면 주식수 × 공모가
+    if (p != null && o.shares && (o.amountKrw == null ? !!d.listing : o.amountKrw < 1e8)) o.amountKrw = o.shares * p;
+    if (ADJUSTED[`${r.name}|${d.listing}`] && r.prices.adjOfferPrice == null) r = { ...r, prices: { ...r.prices, adjOfferPrice: ADJUSTED[`${r.name}|${d.listing}`] } };
+    // 인수단 한 곳의 금액만 단가가 다르면(원문 오타) 금액 대신 인수 주식수로 나눈다
+    if (o.syndicate && o.syndicate.length > 1 && o.syndicate.every(m => m.amount && m.shares)) {
+      const u = o.syndicate.map(m => m.amount! / m.shares!), lo = Math.min(...u);
+      if (Math.max(...u) > lo * 5) o.syndicate = o.syndicate.map(m => ({ ...m, amount: m.shares! * lo }));
     }
     // 인수금액: 신고서 표는 수요예측 전 가격이라, 확정 공모금액을 신고서의 인수 비율대로 나눈다
     if (o.syndicate?.length && o.finalPrice && o.amountKrw && o.syndicate.every(m => m.amount)) {

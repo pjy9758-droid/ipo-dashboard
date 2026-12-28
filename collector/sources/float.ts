@@ -239,7 +239,7 @@ export async function updateFloat(records: IpoRecord[], prev: FloatFile, disc: R
     const { filings, report } = filingsFor(r, disc[r.id] ?? [], known(r), first(r));
     if (!filings.length) continue;
     let e = out[r.id];
-    const old = !!r.dates.listing && addMonths(r.dates.listing, 2) < today;   // 상장 뒤 두 달이 지난 곳은 다시 볼 것이 없다
+    const old = !process.env.FLOAT_ALL && !!r.dates.listing && addMonths(r.dates.listing, 2) < today;   // 상장 뒤 두 달이 지난 곳은 다시 볼 것이 없다
     const fresh = !e || (!old && filings[0] > (e.seen ?? ''));
     const wantInst = !!report && !!e && !('none' in e) && !e.inst;
     if (!fresh && !wantInst) continue;

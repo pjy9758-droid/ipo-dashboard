@@ -79,17 +79,24 @@ export function detectTrack(text: string): ListingTrack | undefined {
   return TRACKS.find(([, re]) => re.test(text))?.[0] ?? (/공모|상장/.test(text) ? 'general' : undefined);
 }
 
-const GROUP = /(우리사주조합|기관투자자[^:]{0,40}|일반청약자)\s*:\s*총\s*공모주식의\s*([\d.]+)\s*%\s*(?:~\s*([\d.]+)\s*%)?\s*\(\s*([\d,]+)\s*주\s*(?:~\s*([\d,]+)\s*주)?\s*\)/g;
+const GROUP = /(우리사주조합|기관투자자(?:(?!일반(?:청약자|투자자)|우리사주)[^:]){0,60}|일반(?:청약자|투자자))\s*:\s*총\s*공모주식의\s*([\d.]+)\s*%\s*(?:~\s*([\d.]+)\s*%)?\s*\(\s*([\d,]+)\s*주\s*(?:~\s*([\d,]+)\s*주)?\s*\)/g;
+
+/** '청약대상자 유형별 공모대상 주식수' 표의 줄: 기관투자자 1,220,000주 69.32% */
+const GROUP_ROW = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\([^)]{0,60}\)\s*)?([\d,]+)\s*주\s*\|?\s*([\d.]+)\s*%/g;
+const groupOf = (s: string) => (s.startsWith('우리사주') ? 'employee' : s.startsWith('기관') ? 'institution' : 'retail') as keyof Allotment;
 
 /** 증권신고서·투자설명서 본문의 그룹별 배정, 청약증거금률, 환불일. 정정 전·후가 함께 실리면 마지막(정정 후)을 쓴다 */
 export function parseOfferingTerms(xml: string): OfferingTerms {
   const t = plain(xml);
   const allotment: Allotment = {};
   for (const m of t.matchAll(GROUP)) {
-    const key = m[1].startsWith('우리사주') ? 'employee' : m[1].startsWith('기관') ? 'institution' : 'retail';
+    const key = groupOf(m[1]);
     const g: AllotmentGroup = { pct: [Number(m[2]), Number(m[3] ?? m[2])], shares: [num(m[4])!, num(m[5] ?? m[4])!] };
     allotment[key] = g;
   }
+  const row: Allotment = {};
+  for (const m of t.matchAll(GROUP_ROW)) row[groupOf(m[1])] = { pct: [Number(m[3]), Number(m[3])], shares: [num(m[2])!, num(m[2])!] };
+  for (const k of ['employee', 'institution', 'retail'] as const) if (!allotment[k] && row[k]) allotment[k] = row[k];   // 문장으로 못 읽은 몫만 표에서
   const dep = last([...t.matchAll(/청약증거금\S*\s*기관투자자\s*([\d.]+)\s*%\s*일반청약자\s*([\d.]+)\s*%/g)]);
   const ref = last([...t.matchAll(/환불[^.]{0,40}?(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/g)]);
   const out: OfferingTerms = {};

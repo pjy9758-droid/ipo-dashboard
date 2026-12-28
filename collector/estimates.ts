@@ -5,6 +5,7 @@ import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import type { IpoRecord } from '../src/lib/types';
 import { todayKst } from '../src/lib/dates';
 import { applyRiskTracks } from '../src/lib/risks';   // 사이트와 같은 트랙
+import { finalDocs } from './final-docs';
 import { fetchDocument } from './sources/dart';
 import { fetchText } from './http';
 import { plain } from './sources/dart-terms';
@@ -22,12 +23,13 @@ const file = 'data/estimates.json';
 const records: IpoRecord[] = JSON.parse(readFileSync('data/ipo.json', 'utf-8'));
 const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as { dart: { corpCode: string; rceptNo: string }[] };
 const first = new Map(raw.dart.map(d => [d.corpCode, d.rceptNo]));   // AI 비용이 드는 작업은 보충 목록을 쓰지 않는다
+const docs = finalDocs(records, first, todayKst());   // 새로 읽는 회사는 마지막 문서로
 const prev: EstimatesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: ESTIMATES_V, byId: {} };
 const byId = prev.v === ESTIMATES_V ? { ...prev.byId } : {};
 const today = todayKst();
 
 // EST_COUNT=1: 아직 안 읽은 대상 회사 수만 출력 (일괄 읽기가 언제 멈출지 정할 때)
-if (process.env.EST_COUNT) { console.log(estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, 1e9).length); process.exit(0); }
+if (process.env.EST_COUNT) { console.log(estimateTargets(records, { v: ESTIMATES_V, byId }, docs.of, today, 1e9).length); process.exit(0); }
 
 // EST_RETRY_TECH=1: '추정 없음'으로 적힌 기술특례 회사를 다시 읽는다 (발췌 규칙을 고친 뒤 한 번)
 const retry = new Set(process.env.EST_RETRY_TECH ? applyRiskTracks(records, existsSync('data/risks.json') ? JSON.parse(readFileSync('data/risks.json', 'utf-8')).byId ?? {} : {}, existsSync('data/track-basis.json') ? JSON.parse(readFileSync('data/track-basis.json', 'utf-8')).byId : {}).filter(r => r.track === 'tech' && byId[r.id] && 'none' in byId[r.id]).map(r => r.id) : []);
@@ -37,7 +39,7 @@ if (retry.size) console.log(`다시 읽을 기술특례 회사: ${retry.size}곳
 let cost = 0, made = 0, none = 0;
 if (process.env.ANTHROPIC_API_KEY) {
   const client = new Anthropic();
-  for (const { r, rcept } of estimateTargets(records, { v: ESTIMATES_V, byId }, c => first.get(c), today, LIMIT, retry)) {
+  for (const { r, rcept } of estimateTargets(records, { v: ESTIMATES_V, byId }, docs.of, today, LIMIT, retry)) {
     try {
       const doc = await fetchDocument(rcept, KEY);
       if (!doc) continue;

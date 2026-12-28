@@ -1,0 +1,36 @@
+name: final-docs-backfill
+# 처음 신고서로 읽던 자료를 마지막 문서로 한 번에 다시 읽는다 (DART 무료 API, AI 없음). 평소에는 update.yml이 이어서 갱신한다
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/final-docs-backfill.yml']
+permissions:
+  actions: write
+  contents: write
+concurrency: { group: data-writer, cancel-in-progress: false }
+jobs:
+  reread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Reread (서로 다른 파일을 쓰므로 함께 돌린다)
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '3000', FLOAT_ALL: '1', FLOAT_LIMIT: '2000', TRACK_LIMIT: '2000', HISTORY_LIMIT: '2000', GRADES_LIMIT: '2000', THEMES_LIMIT: '2000', RISKS_LIMIT: '2000' }
+        run: |
+          fail=0; pids=""
+          for k in final history themes tracks grades float; do (npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log; tail -1 /tmp/$k.log | grep -q "exit 0") & pids="$pids $!"; done
+          for p in $pids; do wait $p || fail=1; done
+          for k in final history themes tracks grades float; do echo "== $k"; tail -6 /tmp/$k.log; done
+          npm run -s remerge; exit $fail
+      - name: Commit data and deploy
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data; git diff --cached --quiet && exit 0
+          git commit -qm "data: reread every company from its final filing"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

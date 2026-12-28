@@ -101,6 +101,8 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}): { reco
       delete r.dates.listing;
     }
     else if (d.subscriptionStart && !r.dates.subscriptionStart && !d.withdrawn) Object.assign(r.dates, { subscriptionStart: d.subscriptionStart, subscriptionEnd: d.subscriptionEnd });
+    // KIND가 마지막 정정일을 신고서 제출일로 적은 곳: 수요예측보다 늦으면 DART의 최초 제출일을 쓴다
+    if (r.dates.registrationFiled && r.dates.demandForecastStart && r.dates.registrationFiled > r.dates.demandForecastStart && d.registrationFiled <= r.dates.demandForecastStart) r.dates.registrationFiled = d.registrationFiled;
     if (d.postponed && !d.withdrawn) r.postponed = d.postponed;
     set(r.dates, 'payment', d.paymentDate); set(r.dates, 'refund', d.refundDate); set(r.dates, 'allotmentNotice', d.allotmentNoticeDate);
     if (d.statements?.length) r.statements = d.statements;

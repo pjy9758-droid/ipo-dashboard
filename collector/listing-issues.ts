@@ -4,6 +4,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { jsonSchemaOutputFormat } from '@anthropic-ai/sdk/helpers/json-schema';
 import type { IpoRecord } from '../src/lib/types';
 import { fetchDocument } from './sources/dart';
+import { finalDocs } from './final-docs';
+import { todayKst } from '../src/lib/dates';
 import { riskSectionLines } from './sources/risks';
 import { costUsd } from './sources/ai-brief';
 import { ISSUES_SYSTEM, ISSUES_V, issuesSchema, looksLikeIssue, updateIssues, type IssuesFile, type RawIssue } from './sources/listing-issues';
@@ -18,7 +20,7 @@ const write = (f: IssuesFile) => writeFileSync(file, JSON.stringify({ v: f.v, by
 // 신고서 원문을 받는 데 1분씩 걸리는 날이 있다: 받아 둔 위험 요약(data/risk-text)에 해당 글이 보이는 회사부터 읽는다
 const likely = (r: IpoRecord) => { const f = `data/risk-text/${r.id}.json`; return existsSync(f) && looksLikeIssue(readFileSync(f, 'utf-8')); };
 const records = (json('data/ipo.json') as IpoRecord[]).map(r => [r, likely(r) ? 0 : 1] as const).sort((a, b) => a[1] - b[1]).map(x => x[0]);
-const out = await updateIssues(records, existsSync(file) ? json(file) as IssuesFile : { v: ISSUES_V, byId: {} }, c => first.get(c),
+const out = await updateIssues(records, existsSync(file) ? json(file) as IssuesFile : { v: ISSUES_V, byId: {} }, finalDocs(records, first, todayKst()).of,
   async no => { const xml = await fetchDocument(no, KEY); return xml ? riskSectionLines(xml) : undefined; },
   async (r, ex) => {
     const res = await client.beta.messages.create({
