@@ -590,3 +590,12 @@ describe('잘리던 두 화면', () => {
     expect(readFileSync('src/components/weekly.module.css', 'utf-8')).toMatch(/\.next li a \{[^}]*overflow-wrap: anywhere/);
   });
 });
+
+describe('굴러가는 숫자의 높이', () => {
+  it('멈춰 있으면 진짜 글자를 보인다: 띠를 소수 px로 옮기면 자리마다 높이가 어긋났다', () => {
+    const css = readFileSync('src/components/rollnumber.module.css', 'utf-8');
+    expect(css).toMatch(/--gap: min\(1, max\(var\(--d\) - var\(--e\), var\(--e\) - var\(--d\)\) \* 1000\)/);   // 두 값은 구르는 동안에만 다르다
+    expect(css).toMatch(/\.d::before \{[^}]*opacity: var\(--gap\)/);
+    expect(css).not.toMatch(/text-fill-color: transparent/);
+  });
+});

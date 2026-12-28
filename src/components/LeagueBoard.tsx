@@ -2,7 +2,9 @@
 import { pickFrom } from '@/lib/pick';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { LeagueHistory, ROLE_LABEL, eok } from './LeagueHistory';
+import h from './brokerhistory.module.css';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
@@ -20,14 +22,10 @@ import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { Roll } from './RollNumber';
 
-const ROLE_LABEL = { lead: '대표', co: '공동', under: '인수' } as const;
-
 const FIRST_YEAR = 2016;
 const KEYS: { key: LeagueKey; label: string }[] = [
   { key: 'amount', label: '인수금액' }, { key: 'lead', label: '대표주관 건수' }, { key: 'fee', label: '인수수수료' },
 ];
-const n0 = new Intl.NumberFormat('ko-KR');
-const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(2)}조` : `${n0.format(Math.round(x / 1e8))}억`);
 const pct = (x: number) => `${(x * 100).toFixed(x >= 0.1 ? 1 : 2)}%`;
 const dot = (d: string) => fmtYMD(d);
 
@@ -36,7 +34,12 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const thisYear = Number(today.slice(0, 4));
   const [year, setYear] = useUrlState<number | null>('year', openYear(today), { ok: y => y === null || (y >= FIRST_YEAR && y <= thisYear) });
   const [key, setKey] = useUrlState<LeagueKey>('sort', 'amount', { keep: true, ok: v => KEYS.some(k => k.key === v) });
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(null), [hist, setHist] = useState<string | null>(null);   // 건수 목록과 증권사 이력은 하나만 펼친다
+  useEffect(() => {
+    if (!open && !hist) return;
+    const close = (e: MouseEvent) => { if (!(e.target as Element).closest?.('a, button, select, input, label, [data-detail]') && !window.getSelection()?.toString()) { setOpen(null); setHist(null); } };
+    document.addEventListener('click', close); return () => document.removeEventListener('click', close);
+  }, [open, hist]);
   const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => ALL_TYPES.includes(t)) });
   const t = leagueTable(records, year, key, today, types);
   const top = t.rows[0];
@@ -103,7 +106,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
               <Roll><div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === focus ? s.home : ''}`}>
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
-                  <b>{r.broker}</b>
+                  <b><button type="button" className={h.name} aria-label={`${r.broker} 연도별 이력 보기`} aria-expanded={hist === r.broker} data-cursor="연도별 이력 보기" onClick={() => { setOpen(null); setHist(hist === r.broker ? null : r.broker); }}>{r.broker}</button></b>
                   <StackBar live caption={false} scale={r.amount / maxV} parts={[
                     { label: '대표', value: r.byRole.lead, tone: r.broker === focus ? 'home' : 'strong' },
                     { label: '공동', value: r.byRole.co, tone: 'mid' },
@@ -112,15 +115,16 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 </span>
                 <span className={s.r} data-hit={hit('amount')}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
                 <span className={s.r} data-hit={hit('lead')}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
-                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => setOpen(o => (o === r.broker ? null : r.broker))}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동\u00a0${r.deals.co}`, r.deals.under && `인수\u00a0${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => { setHist(null); setOpen(open === r.broker ? null : r.broker); }}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동\u00a0${r.deals.co}`, r.deals.under && `인수\u00a0${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
                   {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {r.recentLead.amount ? eok(r.recentLead.amount) : '스팩합병'}</small></> : <small>–</small>}
                 </span>
               </div></Roll>
+              {hist === r.broker && <LeagueHistory records={records} broker={r.broker} types={types} from={FIRST_YEAR} to={thisYear} today={today} />}
               {open === r.broker && (
-                <div className={s.dealsBox} data-testid={`deals-${r.broker}`}>
+                <div className={s.dealsBox} data-detail="" data-testid={`deals-${r.broker}`}>
                   <p className={s.dealsHead}>{r.broker}, {label} 상장 참여 {r.dealList.length}건</p>
                   <ul className={s.deals}>
                     {r.dealList.map(d => (

@@ -8,7 +8,7 @@ export function RollNumber({ children: t }: { children: string }) {
   const words = t.split(/(\s+)/);
   // 숫자가 든 낱말은 묶어서 좁은 칸에서도 숫자 중간에 줄이 바뀌지 않게 한다
   return <>{words.map((w, j) => { const at = words.length - j; return /\d/.test(w)
-    ? <bdi key={`w${at}`} data-word="" className={s.w}>{[...w].map((c, i) => { const k = w.length - i; return /\d/.test(c) ? <bdi key={`d${k}`} data-digit="" className={s.d} style={{ '--d': c } as CSSProperties}>{c}</bdi> : <Fragment key={`c${k}`}>{c}</Fragment>; })}</bdi>
+    ? <bdi key={`w${at}`} data-word="" className={s.w}>{[...w].map((c, i) => { const k = w.length - i; return /\d/.test(c) ? <bdi key={`d${k}`} data-digit="" className={s.d} style={{ '--n': c } as CSSProperties}>{c}</bdi> : <Fragment key={`c${k}`}>{c}</Fragment>; })}</bdi>
     : <Fragment key={`w${at}`}>{w}</Fragment>; })}</>;
 }
 

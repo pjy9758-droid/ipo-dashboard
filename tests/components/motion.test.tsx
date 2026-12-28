@@ -19,8 +19,8 @@ const css = (f: string) => readFileSync(`src/${f}`, 'utf8');
 describe('RollNumber', () => {
   it('reads as the plain text, and keeps the same digit column while its number changes', () => {
     const { container, rerender } = render(<RollNumber>+60.5%</RollNumber>); expect(container.textContent).toBe('+60.5%');
-    const col = () => [...container.querySelectorAll<HTMLElement>('[data-digit]')]; const last = col().at(-1)!; expect(col().map(e => e.style.getPropertyValue('--d'))).toEqual(['6', '0', '5']);
-    rerender(<RollNumber>+103.2%</RollNumber>); expect(container.textContent).toBe('+103.2%'); expect(col().at(-1)).toBe(last); expect(last.style.getPropertyValue('--d')).toBe('2');
+    const col = () => [...container.querySelectorAll<HTMLElement>('[data-digit]')]; const last = col().at(-1)!; expect(col().map(e => e.style.getPropertyValue('--n'))).toEqual(['6', '0', '5']);
+    rerender(<RollNumber>+103.2%</RollNumber>); expect(container.textContent).toBe('+103.2%'); expect(col().at(-1)).toBe(last); expect(last.style.getPropertyValue('--n')).toBe('2');
     expect(container.querySelectorAll('span:not([data-digit])')).toHaveLength(0);   // 기호를 span으로 싸면 '이름표 span' 글자 크기 규칙이 먹어 작아진다
     rerender(<RollNumber>—</RollNumber>); expect(container.textContent).toBe('—');
   });

@@ -81,3 +81,5 @@
 }
 .types { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
 @media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
+.hYears button { grid-template-columns: 44px 62px minmax(0, 1fr) 40px; align-items: center; } .hYears button:disabled { color: var(--g500); cursor: default; }
+@media (max-width: 640px) { .hYears button { grid-template-columns: 38px 56px minmax(0, 1fr) 34px; } }

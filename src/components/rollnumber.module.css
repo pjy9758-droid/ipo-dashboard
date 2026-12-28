@@ -1,4 +1,9 @@
-/* 진짜 글자는 자리만 차지하고(투명), 보이는 것은 0~9 띠다. overflow 대신 clip-path라 글자 밑줄이 옆 글자와 맞는다 */
-.d.d { position: relative; display: inline-block; height: 1.2em; line-height: 1.2; font: inherit; color: inherit; line-height: 1.2; letter-spacing: inherit; font-variant-numeric: tabular-nums; clip-path: inset(0); -webkit-text-fill-color: transparent; }
-.d::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / ""; position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentColor; transform: translateY(calc(var(--d) * -1.2em)); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+/* 멈춰 있을 때 보이는 것은 진짜 글자, 구르는 동안만 0~9 띠다. 띠를 늘 보이면 한 칸 높이(1.2em)가 소수 px라 자리마다 글자 높이가 1px씩 어긋난다.
+   --d는 먼저 빨라지고 --e는 고르게 움직여, 구르는 동안에만 둘이 달라진다(--gap 1). @property를 모르는 브라우저는 구르지 않고 바로 바뀐다 */
+@property --d { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --e { syntax: '<number>'; inherits: true; initial-value: 0; }
+.d.d { --d: var(--n); --e: var(--n); --gap: min(1, max(var(--d) - var(--e), var(--e) - var(--d)) * 1000); transition: --d .6s cubic-bezier(.2, .8, .2, 1), --e .6s linear;
+  position: relative; display: inline-block; height: 1.2em; font: inherit; color: inherit; line-height: 1.2; letter-spacing: inherit; font-variant-numeric: tabular-nums; clip-path: inset(0);
+  -webkit-text-fill-color: color-mix(in srgb, currentColor calc((1 - var(--gap)) * 100%), transparent); }
+.d::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / ""; position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentColor; opacity: var(--gap); transform: translateY(calc(var(--d) * -1.2em)); }
 .w.w { font: inherit; color: inherit; letter-spacing: inherit; white-space: nowrap; }
