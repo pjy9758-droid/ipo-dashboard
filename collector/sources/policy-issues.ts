@@ -1,9 +1,11 @@
+import * as cheerio from 'cheerio';
 import type { NewsItem, PressRelease } from '../../src/lib/types';
 import type { PolicyIssue, PolicyUpdate, Target } from '../../src/lib/policy-issues';
 
 /** 정책·규제 자동 갱신 (사용자 요청, 2026-12-28): 아침 수집 때 새 보도자료와 제도 기사의 원문을 읽고, 쟁점을 더하거나 고친다.
     AI가 쓴 문장은 근거 문장과 숫자가 원문에 있을 때만 싣는다. 손으로 적은 쟁점은 지우지 않고 항목만 덧붙인다 */
-export interface PolicyFile { checked?: string; seen: string[]; added: PolicyIssue[]; updates: Record<string, PolicyUpdate> }
+export interface PolicyFile { checked?: string; seen: string[]; added: PolicyIssue[]; updates: Record<string, PolicyUpdate>; /** 언론 한 곳만 보도해 미뤄 둔 자료 */ wait?: Lead[] }
+export interface Lead { date: string; label: string; official: boolean; title: string; url: string }
 export interface Doc { id: string; date: string; label: string; official: boolean; title: string; url: string; text: string }
 export interface RawChange { action: 'add' | 'update'; issue: string; date: string; agency: string; status: PolicyIssue['status']; title: string; impact: string; targets: Target[]; points: { text: string; doc: string; quote: string }[] }
 
@@ -12,10 +14,18 @@ const flat = (t: string) => t.replace(/[\s"'“”‘’「」｢｣,]/g, '');
 const back = (d: string, n: number) => new Date(Date.parse(d) - n * 86_400_000).toISOString().slice(0, 10);
 
 /** 아직 안 읽은 최근 자료: 금융위 보도자료 먼저, 그다음 제도 기사 */
-export function unread(press: PressRelease[], news: NewsItem[], seen: string[], today: string): (Omit<Doc, 'text' | 'id'>)[] {
+export function unread(press: PressRelease[], news: NewsItem[], seen: string[], today: string, wait: Lead[] = []): Lead[] {
   const from = back(today, DAYS), old = new Set(seen);
   return [...press.map(p => ({ date: p.date, label: `${p.org} 보도자료`, official: true, title: p.title, url: p.url })), ...news.map(n => ({ date: n.published.slice(0, 10), label: n.source ?? '언론 보도', official: false, title: n.title, url: n.url }))]
-    .filter(d => d.date >= from && !old.has(d.url)).slice(0, DOCS);
+    .filter(d => d.date >= from && !old.has(d.url) && !wait.some(w => w.url === d.url)).reduce<Lead[]>((a, d) => (a.some(x => x.url === d.url) ? a : [...a, d]), wait.filter(w => w.date >= back(today, 3))).slice(0, DOCS);
+}
+const OUTLETS: [RegExp, string][] = [[/newsis/, '뉴시스'], [/yna\.co/, '연합뉴스'], [/hankyung/, '한국경제'], [/edaily/, '이데일리'], [/mt\.co/, '머니투데이'], [/etoday/, '이투데이'], [/sedaily/, '서울경제'], [/etnews/, '전자신문'], [/einfomax/, '연합인포맥스'], [/bloter/, '블로터'], [/newspim/, '뉴스핌'], [/asiae/, '아시아경제'], [/fnnews/, '파이낸셜뉴스'], [/donga/, '동아일보'], [/khan/, '경향신문'], [/chosun/, '조선일보']];
+const MARKET = /상장|공모주|공모가|IPO|증권신고서|수요예측|코너스톤|의무보유|주관사|스팩/, CHANGE = /제도|도입|개정|개편|강화|완화|시행|요건|기준|규정|방안|의무화|맞춤형|로드맵|차등|신설|손질|손본다|가이드|법안|입법/, OTHER = /코인|가상자산|ETF|ETN|채권|토큰|나스닥|뉴욕|홍콩|美|中|日/;
+/** 언론사 RSS에서 상장·공모 제도 기사만. 구글 뉴스는 중간 주소만 줘서 본문을 읽을 수 없다 */
+export function ruleNews(xml: string, feed: string): NewsItem[] {
+  const $ = cheerio.load(xml, { xml: true }), source = OUTLETS.find(([re]) => re.test(feed))?.[1] ?? '언론 보도';
+  return $('item').toArray().flatMap(it => { const f = (n: string) => $(it).children(n).text().trim(), title = f('title'), url = f('link'), at = new Date(f('pubDate') || f('dc\\:date'));
+    return MARKET.test(title) && CHANGE.test(title) && !OTHER.test(title) && /^https?:\/\//.test(url) && !Number.isNaN(+at) ? [{ title, url, source, published: at.toISOString() }] : []; });
 }
 export const pageText = (html: string) => html.replace(/<(script|style|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&(amp|quot|#39|lt|gt);/g, m => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>' })[m]!).replace(/\s+/g, ' ').trim();
 /** 본문만: 제목이 처음 나오는 곳부터 */
@@ -40,7 +50,7 @@ export function checkPoints(points: RawChange['points'], docs: Doc[]): { text: s
 
 /** AI의 답을 검사해 파일에 반영한다. 새 쟁점은 정부·거래소 원자료 1건이거나 서로 다른 언론사 2곳이 뒷받침할 때만. 버린 것은 까닭을 돌려준다 */
 export function applyChanges(f: PolicyFile, base: PolicyIssue[], raw: RawChange[], docs: Doc[], today: string): { file: PolicyFile; log: string[] } {
-  const file: PolicyFile = { ...f, added: [...f.added], updates: { ...f.updates } }, log: string[] = [];
+  const file: PolicyFile = { ...f, added: [...f.added], updates: { ...f.updates }, wait: [] as Lead[] }, log: string[] = [];
   for (const c of raw) {
     const ok = checkPoints(c.points, docs), used = [...new Map(ok.map(x => [x.doc.url, x.doc])).values()], sources = used.map(d => ({ label: d.label, url: d.url }));
     if (!ok.length) { log.push(`버림 (근거 문장이 원문에 없음): ${c.title}`); continue; }
@@ -51,7 +61,7 @@ export function applyChanges(f: PolicyFile, base: PolicyIssue[], raw: RawChange[
       file.updates[i.id] = { points: [...u.points, ...points], sources: [...u.sources, ...sources.filter(s => ![...i.sources, ...u.sources].some(o => o.url === s.url))], status: c.status === '발표' ? u.status : c.status, at: today };
       log.push(`고침: ${i.title} (+${points.length})`); continue;
     }
-    if (!used.some(d => d.official) && new Set(used.map(d => d.label)).size < 2) { log.push(`버림 (언론 한 곳뿐): ${c.title}`); continue; }
+    if (!used.some(d => d.official) && new Set(used.map(d => d.label)).size < 2) { file.wait!.push(...used.map(({ date, label, official, title, url }) => ({ date, label, official, title, url })).filter(d => !file.wait!.some(w => w.url === d.url))); log.push(`미룸 (언론 한 곳뿐): ${c.title}`); continue; }
     if (!/^20\d{2}-\d{2}-\d{2}$/.test(c.date) || !c.title || !c.impact) { log.push(`버림 (빠진 항목): ${c.title}`); continue; }
     if ([...file.added, ...base].some(x => flat(x.title) === flat(c.title))) continue;
     file.added.push({ id: `auto-${today}-${file.added.length + 1}`, date: c.date, agency: c.agency, status: c.status, title: c.title, points: ok.map(x => x.text), impact: c.impact, targets: c.targets, sources, press: used.flatMap(d => d.url.match(/fsc\.go\.kr\/no010101\/(\d+)/)?.[1] ?? []), auto: true });

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { applyChanges, bodyOf, isMorning, unread, type Doc, type PolicyFile, type RawChange } from '../../collector/sources/policy-issues';
+import { applyChanges, bodyOf, isMorning, ruleNews, unread, type Doc, type PolicyFile, type RawChange } from '../../collector/sources/policy-issues';
 import { POLICY_ISSUES, mergePolicy } from '@/lib/policy-issues';
 
 const T = '2026-12-28', none: PolicyFile = { seen: [], added: [], updates: {} };
@@ -15,6 +15,15 @@ describe('정책·규제 자동 갱신 (사용자 요청, 2026-12-28)', () => {
   it('언론 한 곳뿐이면 싣지 않고, 두 곳이면 싣는다', () => {
     expect(applyChanges(none, [], [add()], [doc('1')], T).file.added).toEqual([]);
     const two = add({ points: [...add().points, { text: '반도체 기업에 맞춤형 기준 적용', doc: '2', quote: '맞춤형 심사 기준을 내년 3월부터 적용한다고' }] }); expect(applyChanges(none, [], [two], [doc('1'), doc('2')], T).file.added[0].sources).toHaveLength(2);
+  });
+  it('한 곳만 보도한 것은 3일 동안 두었다가 다른 언론이 나오면 함께 다시 본다', () => {
+    const { file } = applyChanges(none, [], [add()], [doc('1')], T); expect(file.wait?.map(x => x.url)).toEqual(['https://n/1']);
+    expect(unread([], [{ title: 't', url: 'z', published: `${T}T00:00:00Z` }], ['https://n/1'], T, file.wait).map(x => x.url)).toEqual(['https://n/1', 'z']); expect(unread([], [], [], '2027-01-02', file.wait)).toEqual([]);
+  });
+  it('언론사 RSS에서 제도 기사만 고른다', () => {
+    const rss = (t: string) => `<item><title><![CDATA[${t}]]></title><link>https://a/${t.length}</link><pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate></item>`;
+    const xml = `<rss><channel><title>연합뉴스 증권</title>${['반도체·방산·원전 코스닥 상장 지원…맞춤형 심사 도입', '비트코인 ETF 상장 기준 완화', '가나다, 코스닥 상장 첫날 급등', '금융위, 공모주 배정 기준 개정'].map(rss).join('')}</channel></rss>`;
+    const r = ruleNews(xml, 'https://www.yna.co.kr/rss/market.xml'); expect(r.map(x => x.title)).toEqual(['반도체·방산·원전 코스닥 상장 지원…맞춤형 심사 도입', '금융위, 공모주 배정 기준 개정']); expect(r[0]).toMatchObject({ source: '연합뉴스', published: '2026-12-28T00:00:00.000Z' });
   });
   it('원문에 없는 문장이나 숫자는 버린다', () => {
     const o = [doc('1', { official: true })];
