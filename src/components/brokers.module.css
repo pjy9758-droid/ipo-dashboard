@@ -17,7 +17,7 @@
 .years th.cur { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); }
 .cols th { font-size: var(--t-help); padding: 10px 8px; border-bottom: 1px solid var(--g200); }
 .table tbody tr > * { border-bottom: 1px solid var(--g100); }
-.table tbody tr:hover > * { background: var(--g50); }
+@media (hover: hover) and (min-width: 961px) { .table tbody tr:not([aria-expanded="true"], :has([aria-expanded="true"])):hover > * { background: var(--g50); } }
 
 .idx { width: 36px; text-align: left !important; color: var(--g500); font-size: var(--t-label); font-weight: 600; font-variant-numeric: tabular-nums; padding-left: 10px !important; }
 .broker { text-align: left !important; font-weight: 700; white-space: nowrap; color: var(--g900); }

@@ -20,7 +20,7 @@
 .recent, .listhead > span:last-child { padding-left: 28px; }   /* 인수수수료 숫자와 붙지 않게 */
 .listhead { font-size: var(--t-help); font-weight: 600; color: var(--g500); padding: 0 0 10px; border-bottom: 1px solid var(--g200); }
 .row { padding: 16px 0; border-bottom: 1px solid var(--g100); }
-.row:hover { background: var(--g50); }
+@media (hover: hover) and (min-width: 961px) { .row:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g50); } }
 .r { text-align: right; }
 .row b { display: block; font-size: var(--t-item); font-weight: 700; font-variant-numeric: tabular-nums; }
 .row small { display: block; font-size: var(--t-note); color: var(--g500); margin-top: 3px; letter-spacing: -.045em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

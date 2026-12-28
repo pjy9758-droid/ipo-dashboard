@@ -13,7 +13,7 @@
 .now em { font-weight: 700; color: var(--accent); }
 .row b { white-space: nowrap; font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; text-align: right; color: var(--g900); }
 .row small { font-size: var(--t-help); text-align: right; white-space: nowrap; color: var(--g600); }
-.row:hover { background: var(--g50); } .row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (min-width: 961px) { .row:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g50); } } .row:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .cols, .ratios { display: grid; grid-template-columns: 1fr 1fr 56px; gap: 10px; text-align: right; }
 .ratios b { font-size: var(--t-item); font-weight: 700; color: var(--g900); white-space: nowrap; }
 .ratios button { font: inherit; font-size: var(--t-label); padding: 0; text-align: right; color: var(--g700); background: none; border: 0; cursor: pointer; }

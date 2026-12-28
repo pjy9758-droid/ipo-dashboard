@@ -1345,7 +1345,7 @@ describe('휴대폰 심사와 공모 진행 막대', () => {
 
 describe('회사 줄의 마우스 바탕색', () => {
   it('only where there is a mouse, so a tap leaves no grey row on phones', () => {
-    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/@media \(hover: hover\) \{ \.row:hover \{/);
+    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/@media \(hover: hover\) and \(min-width: 961px\) \{ \.row/);
   });
 });
 
@@ -1451,4 +1451,14 @@ describe('위쪽 문장의 나머지 항목도 맞는 탭의 양식으로 연다
     ['오늘 상장', /1곳 상장/, '상장', r({ ...base, listing: '2026-12-28' })],
     ['이번 주 상장, 아직 전', /1곳 상장/, '상장 예정', r({ ...base, listing: '2026-12-30' })],
   ])('%s', (_, btn, tab, x) => { const [head, n] = open([x], btn, tab); expect(n).toBe(1); expect(head).toBe(open([x], null, tab === '상장' ? '상장 1' : tab)[0]); });
+});
+
+describe('회사가 없는 탭의 표 머리', () => {
+  it('칸 이름은 그대로 두고, 값이 없을 때만 같은 간격으로 놓는다', () => {
+    render(<Dashboard records={[{ ...rec({ name: '가나다' }), dates: { preReviewFiled: '2026-12-01' }, reviewOutcome: undefined } as never]} meta={okMeta} today="2026-12-28" />);
+    const tab = (x: string) => fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(x))!), head = () => screen.getByTestId('list-head');
+    tab('청약'); expect(head().hasAttribute('data-empty')).toBe(true); expect(head().textContent).toContain('상장예정일');
+    tab('예비심사 중'); expect(head().hasAttribute('data-empty')).toBe(false);
+    expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.listhead\[data-empty\] \{ display: flex; justify-content: space-between;/);
+  });
 });

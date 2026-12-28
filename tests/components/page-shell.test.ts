@@ -612,3 +612,12 @@ describe('굴러가는 숫자가 가짜 스크롤을 만들지 않는다', () =>
 describe('눌러 펼친 줄은 촘촘하다', () => {
   it('통계의 증권사, 회사 줄', () => { expect(readFileSync('src/components/stats.module.css', 'utf-8')).toMatch(/\.table \.subRow td \{[^}]*padding-top: 3px; padding-bottom: 3px;/); });
 });
+
+describe('줄에 마우스를 올린 색', () => {
+  const rows: [string, string][] = [['homepricing', '.row'], ['league', '.row'], ['dashboard', '.row'], ['dashboard', '.pRow'], ['listings', '.table tbody tr'], ['brokers', '.table tbody tr'], ['stats', '.clickRow'], ['ratio', '.table tbody tr']];
+  it.each(rows)('%s %s: 휴대폰에서는 누른 줄에 회색이 남지 않고, 펼친 줄은 PC에서도 바탕 그대로', (f, sel) => {
+    const css = readFileSync(`src/components/${f}.module.css`, 'utf-8'), open = ':not([aria-expanded="true"], :has([aria-expanded="true"]))';
+    expect(css).toContain(`@media (hover: hover) and (min-width: 961px) { ${sel}${open}:hover`);
+    const esc = sel.replace(/[.]/g, '\\.'); expect(css).not.toMatch(new RegExp(`(^|\\} |\\{ )${esc}:hover( td| > \\*)? \\{ background: var`, 'm'));
+  });
+});

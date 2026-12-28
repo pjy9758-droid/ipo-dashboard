@@ -23,7 +23,7 @@
 .table { width: 100%; border-collapse: collapse; font-size: var(--t-label); }
 .table th { font-size: var(--t-help); font-weight: 600; color: var(--g500); text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--g200); white-space: nowrap; }
 .table td { padding: 13px 10px; border-bottom: 1px solid var(--g100); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--g800); }
-.table tbody tr:hover td { background: var(--g50); }
+@media (hover: hover) and (min-width: 961px) { .table tbody tr:not([aria-expanded="true"], :has([aria-expanded="true"])):hover td { background: var(--g50); } }
 .r { text-align: right !important; }
 .sortBtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 th[aria-sort] .sortBtn { color: var(--g900); }

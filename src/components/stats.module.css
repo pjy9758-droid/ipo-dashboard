@@ -75,7 +75,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .scope { display: inline-block; margin: 8px 0 0; padding: 6px 12px; border-radius: 8px; background: var(--g100); color: var(--g700); font-size: var(--t-help); font-weight: 600; }
 /* 섹터별 상장 */
 .clickRow { cursor: pointer; }
-.clickRow:hover td { background: var(--g50); }
+@media (hover: hover) and (min-width: 961px) { .clickRow:not([aria-expanded="true"], :has([aria-expanded="true"])):hover td { background: var(--g50); } }
 .sectorBar { display: block; height: 10px; border-radius: 3px; background: var(--accent); min-width: 2px; }
 .pickRow { margin: 4px 0 12px; } .pickRow .sel { margin-left: 0; }
 
