@@ -54,7 +54,7 @@ describe('통계: 줄여 보낸 기록', () => {
     same(page(all), page(statsRecords(all, view)), view);
   }, 60_000);
   it('every stats tab sends each company once, and only what that tab reads', () => {
-    for (const p of ['', 'pricing/', 'after/', 'review/', 'sectors/']) { const x = readFileSync(`src/app/stats/${p}page.tsx`, 'utf-8'); expect(x).toMatch(/records=\{statsRecords\(loadRecords\(\), '/); expect(x).not.toContain('allRecords'); if (p !== 'sectors/') expect(x).not.toContain('loadThemes'); if (p !== 'after/') expect(x).not.toContain('loadLongPrices'); }
+    for (const p of ['', 'pricing/', 'after/', 'review/', 'sectors/']) { const x = readFileSync(`src/app/stats/${p}page.tsx`, 'utf-8'); expect(x).toMatch(/records=\{statsRecords\(loadRecords\(\), '/); expect(x).not.toContain('allRecords'); if (!['sectors/', 'after/'].includes(p)) expect(x).not.toContain('loadThemes'); if (p === 'after/') expect(x).toContain('themes={pickIds(loadThemes(), '); if (p !== 'after/') expect(x).not.toContain('loadLongPrices'); }
     expect(readFileSync('src/app/page.tsx', 'utf-8')).toContain('homeRecords(');
   });
 });

@@ -7,8 +7,8 @@ import { THEME_GROUPS } from '@/lib/themes';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { benchmarkByYear, type IndexData } from '@/lib/benchmark';
-import { ALL_TYPES, yearlyStats, horizonReturns, HORIZONS, type YearStats, type LongPrices } from '@/lib/yearly';
-import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD } from '@/lib/format';
+import { ALL_TYPES, reviewByBroker, yearlyStats, horizonReturns, HORIZONS, type YearStats, type LongPrices } from '@/lib/yearly';
+import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD, returnOf } from '@/lib/format';
 
 const TYPES_KEY = 'stats-types';
 import { StackBar, StackLegend } from './StackBar';
@@ -19,10 +19,13 @@ import { useUrlState } from '@/lib/url-state';
 import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
+import { MarketTag } from './MarketTag';
 import { FitLine } from './FitLine';
 import { Roll, RollNumber } from './RollNumber';
 import { XlsxButton } from './XlsxButton';
 
+const eokOf = (x: number) => `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`;
+const SHOWN = 20;   // 섹터를 눌러 펼칠 때 처음 보이는 회사 수
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
 const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}><RollNumber>{fmtSignedPct(x)}</RollNumber></b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
@@ -44,6 +47,14 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   const horizons = useMemo(() => horizonReturns(records, today, long), [records, today, long]);
   const maxListed = Math.max(1, ...listedYears.map(y => y.listed));
   const maxFiled = Math.max(1, ...years.map(y => y.filed));
+  // 예비심사: 누른 연도를 증권사별로 펼친다. 표 밖을 누르면 접힌다
+  const [rvYear, setRvYear] = useUrlState('filed', 0, { ok: y => y >= 2016 });
+  useEffect(() => {
+    if (!rvYear) return;
+    const close = (e: MouseEvent) => { if (!(e.target as Element).closest?.('a, button, select, input, label, [data-detail]') && !window.getSelection()?.toString()) setRvYear(0); };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [rvYear, setRvYear]);
   const first = years.at(-1)!.year, last = years[0].year;
 
   return (
@@ -115,7 +126,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${fmtYMD(index.latest)})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
       </section>
 
-      <PerformanceSection records={records} today={today} long={long} />
+      <PerformanceSection records={records} today={today} long={long} industry={industry} themes={themes} />
 
 </>}
 
@@ -131,19 +142,21 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <table className={`${s.table} ${s.rvT}`}>
           <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인률</th><th className={s.r}>평균 심사 기간</th></tr></thead>
           <tbody><Roll>
-            {years.map(y => { const decided = y.approved + y.rejected + y.withdrawn; return (
-              <tr key={y.year} data-testid={`y-${y.year}`}>
-                <td className={s.yr}>{y.year}</td>
-                <td className={s.r}>{y.filed || DASH}</td>
-                <td className={s.wideCol}>{y.filed ? <StackBar live scale={y.filed / maxFiled} parts={[
-                  { label: '승인', value: y.approved, tone: 'ok' }, { label: '미승인', value: y.rejected, tone: 'alert' },
-                  { label: '철회', value: y.withdrawn, tone: 'mid' }, { label: '대기', value: y.filed - decided, tone: 'light' }]} /> : DASH}</td>
-                <td className={s.r}>{decided ? fmtPct(y.approved / decided, 0) : DASH}</td>
-                <td className={s.r}>{y.avgReviewDays != null ? `${Math.round(y.avgReviewDays)}일` : DASH}</td>
+            {years.map(y => <Fragment key={y.year}>
+              <tr data-testid={`y-${y.year}`} data-detail="" className={y.filed ? s.clickRow : undefined} onClick={() => y.filed && setRvYear(rvYear === y.year ? 0 : y.year)}>
+                <td className={s.yr}>{y.filed ? <button type="button" className={s.yearBtn} aria-label={`${y.year}년 증권사별 보기`} aria-expanded={rvYear === y.year} data-cursor={rvYear === y.year ? '접기' : '증권사별 보기'}>{y.year}</button> : y.year}</td>
+                <ReviewCells v={y} max={maxFiled} />
               </tr>
-            ); })}
+              {rvYear === y.year && reviewByBroker(records, y.year, today).map((b, i, all) => (
+                <tr key={b.broker} data-testid="review-broker" data-detail="" className={s.subRow}>
+                  <td><Link href={`/brokers/?y2=${y.year}&broker=${encodeURIComponent(b.broker)}`} data-cursor="심사 이력 보기">{b.broker}</Link></td>
+                  <ReviewCells v={b} max={all[0].filed} />
+                </tr>
+              ))}
+            </Fragment>)}
           </Roll></tbody>
         </table>
+        <p className={s.secNote}>연도를 누르면 증권사별로 펼칩니다. 공동주관은 증권사마다 한 건씩 세어, 더하면 그해 청구 건수보다 많습니다.</p>
       </section>
       </>}
 
@@ -158,11 +171,25 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   );
 }
 
+/** 예비심사 표의 청구, 심사 결과 막대, 승인률, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
+function ReviewCells({ v, max }: { v: Pick<YearStats, 'filed' | 'approved' | 'rejected' | 'withdrawn' | 'avgReviewDays'>; max: number }) {
+  const decided = v.approved + v.rejected + v.withdrawn;
+  return <>
+    <td className={s.r}>{v.filed || DASH}</td>
+    <td className={s.wideCol}>{v.filed ? <StackBar live scale={v.filed / max} parts={[
+      { label: '승인', value: v.approved, tone: 'ok' }, { label: '미승인', value: v.rejected, tone: 'alert' },
+      { label: '철회', value: v.withdrawn, tone: 'mid' }, { label: '대기', value: v.filed - decided, tone: 'light' }]} /> : DASH}</td>
+    <td className={s.r}>{decided ? fmtPct(v.approved / decided, 0) : DASH}</td>
+    <td className={s.r}>{v.avgReviewDays != null ? `${Math.round(v.avgReviewDays)}일` : DASH}</td>
+  </>;
+}
+
 /** 섹터별 상장 (DART 기업개황의 표준산업분류 코드를 섹터로 묶음) 또는 테마별 상장 (증권신고서 사업 내용). 줄을 누르면 회사 목록 */
 function SectorSection({ records, industry, themes, today, years }: { records: IpoRecord[]; industry: Record<string, string>; themes: Record<string, string[]>; today: string; years: number[] }) {
   const [year, setYear] = useState<number | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [by, setBy] = useState<'sector' | 'theme'>('sector');
+  const [all, setAll] = useState(false);   // 펼친 회사를 모두 볼지
   const [group, setGroup] = useState('전체');
   const sectors = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
   const theme = useMemo(() => themeStats(records, themes, year, today), [records, themes, year, today]);
@@ -196,7 +223,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
           <tbody>
             {rows.map(r => (
               <Fragment key={r.key}>
-                <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.key ? null : r.key)} aria-expanded={open === r.key}>
+                <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => { setOpen(open === r.key ? null : r.key); setAll(false); }} aria-expanded={open === r.key}>
                   <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
                   <td className={s.wideCol}><span className={s.sectorBar} data-anim="w" style={{ width: `${(r.count / max) * 100}%` }} /></td>
@@ -205,9 +232,17 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
                 </tr></Roll>
-                {open === r.key && <tr><td colSpan={7} className={s.sectorList}>
-                  {r.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}<small>{c.dates.listing!.slice(2, 7).replace('-', '.')}</small></Link>)}
-                </td></tr>}
+                {open === r.key && r.companies.slice(0, all ? undefined : SHOWN).map(c => (
+                  <tr key={c.id} data-testid="sector-co" className={s.subRow}>
+                    <td colSpan={3}><Link href={`/company/${c.id}/`}>{c.name}</Link><small className={s.subMeta}>{fmtYMD(c.dates.listing!)} 상장 <MarketTag market={c.market} /></small>
+                      <small className={s.subPhone}>{c.offer.amountKrw ? `공모 ${eokOf(c.offer.amountKrw)}` : '공모금액 미확인'}, 기관 {c.results.institutionalCompetition != null ? fmtComp(c.results.institutionalCompetition) : '미확인'}, 첫날 {fmtSignedPct(returnOf(c, c.prices.firstDayClose))}</small></td>
+                    <td className={`${s.r} ${s.pcCell}`}>{c.offer.amountKrw ? eokOf(c.offer.amountKrw) : DASH}</td>
+                    <td className={`${s.r} ${s.pcCell}`}>{fmtComp(c.results.institutionalCompetition)}</td>
+                    <td className={`${s.r} ${s.pcCell}`}>{signed(returnOf(c, c.prices.firstDayClose) ?? null)}</td>
+                    <td className={s.r}>{signed(returnOf(c, c.prices.latest) ?? null)}</td>
+                  </tr>
+                ))}
+                {open === r.key && !all && r.companies.length > SHOWN && <tr className={s.subRow}><td colSpan={7} className={s.moreCell}><button type="button" className={s.moreBtn} onClick={() => setAll(true)}>더 보기 ({r.companies.length - SHOWN}곳 더)</button></td></tr>}
               </Fragment>
             ))}
           </tbody>

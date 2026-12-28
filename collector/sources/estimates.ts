@@ -119,9 +119,17 @@ export function sameFigures(before?: string, after?: string): boolean {
   const a = nums(before), b = nums(after);
   return a.size > 0 && [...a].every(x => b.has(x));
 }
+/** 다시 읽은 추정이 옛것보다 모자란가: 있던 값이 빈칸이 됐거나, 뒤 연도가 사라졌거나, 남은 연도는 그대로인데 앞 연도만 빠졌다.
+    최종 신고서에 순이익 한 해만 다시 적힌 회사가 많아, 그대로 받으면 매출과 다른 연도가 지워진다 */
+function shrinks(old: EstimateEntry['est'], next: EstimateEntry['est']): boolean {
+  const M = ['rev', 'op', 'net'] as const, first = Object.keys(next).sort()[0], both = Object.keys(old).filter(y => next[y]), gone = Object.keys(old).filter(y => !next[y]);
+  if (both.some(y => M.some(k => old[y][k] != null && next[y][k] == null))) return true;
+  const same = both.every(y => M.every(k => Math.abs((old[y][k] ?? 0) - (next[y][k] ?? 0)) <= 1));
+  return gone.length > 0 && (same || gone.some(y => y > first));
+}
 /** 최종 신고서로 다시 읽은 값. 확인되지 않은 값이면 undefined (옛 값을 지킨다). 실제 실적은 같은 재무제표일 때만 이어 쓴다 */
 export function reread(old: EstimateEntry, next?: EstimateEntry): EstimateEntry | undefined {
-  return next?.ok ? { ...next, actual: next.statement === old.statement ? old.actual : {} } : undefined;
+  return next?.ok && !shrinks(old.est, next.est) ? { ...next, actual: next.statement === old.statement ? old.actual : {} } : undefined;
 }
 /** 추정치를 마지막 문서로 읽지 않은 회사 */
 export function finalTargets(records: IpoRecord[], byId: EstimatesFile['byId'], rceptOf: (corpCode: string) => string | undefined) {

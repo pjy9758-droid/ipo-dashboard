@@ -77,10 +77,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .clickRow { cursor: pointer; }
 .clickRow:hover td { background: var(--g50); }
 .sectorBar { display: block; height: 10px; border-radius: 3px; background: var(--accent); min-width: 2px; }
-.sectorList { background: var(--g50); padding: 12px 16px !important; line-height: 2; }
-.sectorList a { display: inline-block; margin-right: 14px; color: var(--g900); text-decoration: none; font-weight: 600; white-space: nowrap; }
-.sectorList a:hover { color: var(--accent); }
-.sectorList a small { margin-left: 4px; color: var(--g500); font-weight: 500; }
 .pickRow { margin: 4px 0 12px; } .pickRow .sel { margin-left: 0; }
 
 /* 딜 성과 분석 */
@@ -152,7 +148,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 휴대폰: 수요예측·예비심사·섹터 표는 핵심 칸만 */
 @media (max-width: 640px) {
   .rvT th:nth-child(5), .rvT td:nth-child(5) { display: none; }
-  .secT th:nth-child(4), .secT td:nth-child(4), .secT th:nth-child(5), .secT td:nth-child(5), .secT th:nth-child(6), .secT td:nth-child(6) { display: none; }
+  .secT th:nth-child(n+4):nth-child(-n+6), .secT tr:not(.subRow) td:nth-child(n+4):nth-child(-n+6), .secT .pcCell { display: none; }
   .rvT, .secT, .hz, .perfT { width: 100%; min-width: 0; font-size: 13px; }
   .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
   .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
@@ -232,3 +228,14 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 인쇄하기와 엑셀로 받기: 상장 유형 고르기 바로 뒤에 */
 .head > :last-child { position: static; align-self: center; } .head .scope { order: 1; }
 @media (max-width: 960px) { .head > :last-child { margin-top: 8px; } }
+/* 예비심사: 연도를 누르면 증권사별 줄 */
+.yearBtn { padding: 4px 6px; margin: -4px -6px; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; cursor: pointer; }
+.yearBtn[aria-expanded="true"] { text-decoration-color: var(--accent); }
+.subRow td { background: var(--g50); }
+.subRow a { color: var(--g900); font-weight: 600; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; white-space: nowrap; }
+.subRow a:hover { color: var(--accent); }
+.subMeta { margin-left: 10px; font-size: var(--t-note); color: var(--g600); }
+.subPhone { display: none; }
+.moreCell { text-align: center; }
+.moreBtn { padding: 6px 14px; border: 1px solid var(--g200); border-radius: 8px; background: #fff; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g700); cursor: pointer; }
+@media (max-width: 640px) { .subPhone { display: block; margin-top: 3px; font-size: var(--t-note); color: var(--g600); } }

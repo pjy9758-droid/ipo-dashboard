@@ -11,14 +11,14 @@ import { Roll } from './RollNumber';
 const FIRST = 2016;
 const signed = (x: number | null) => (x == null ? DASH : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
 
-/** 요인(기관경쟁률·밴드 위치·확약 비율·공모 규모·할인율·대표주관)별 상장 후 수익률 비교 */
-export function PerformanceSection({ records, today, long }: { records: IpoRecord[]; today: string; long?: LongPrices }) {
+/** 요인(기관경쟁률·밴드 위치·확약 비율·공모 규모·할인율·대표주관·섹터·테마)별 상장 후 수익률 비교 */
+export function PerformanceSection({ records, today, long, industry, themes }: { records: IpoRecord[]; today: string; long?: LongPrices; industry?: Record<string, string>; themes?: Record<string, string[]> }) {
   const thisYear = Number(today.slice(0, 4));
   const [factor, setFactor] = useState<Factor>('inst');
   const [stat, setStat] = useState<'avg' | 'median'>('avg');
   const [from, setFrom] = useState(FIRST);
   const [to, setTo] = useState(thisYear);
-  const groups = useMemo(() => performanceBy(records, factor, { from, to, today, long }), [records, factor, from, to, today, long]);
+  const groups = useMemo(() => performanceBy(records, factor, { from, to, today, long, industry, themes }), [records, factor, from, to, today, long, industry, themes]);
   const f = FACTORS.find(x => x.key === factor)!;
   const years = Array.from({ length: thisYear - FIRST + 1 }, (_, i) => thisYear - i);
   return (
@@ -52,7 +52,7 @@ export function PerformanceSection({ records, today, long }: { records: IpoRecor
           </Roll></tbody>
         </table>
       </div>
-      <p className={s.secNote}>1개월~3년은 그 기간이 지난 회사만 셉니다. 2·3년은 KRX 종가 기준입니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.</p>
+      <p className={s.secNote}>1개월~3년은 그 기간이 지난 회사만 셉니다. 2·3년은 KRX 종가 기준입니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.{factor === 'sector' ? ' 섹터는 표준산업분류(DART 기업개황)로 묶었고, 미분류는 업종 코드를 아직 받지 못한 회사입니다.' : factor === 'theme' ? ' 테마는 증권신고서 사업 내용으로 나눴고, 건수가 적은 테마는 한두 회사가 평균을 크게 움직입니다.' : ''}</p>
     </section>
   );
 }

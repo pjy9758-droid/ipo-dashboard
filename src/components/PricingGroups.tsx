@@ -7,7 +7,6 @@ import { leadBrokers } from '@/lib/brokers';
 import { DASH, trackLabel, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, bandPosition, returnOf } from '@/lib/format';
 import { MarketTag } from './MarketTag';
 import { StackBar, StackLegend, type Tone } from './StackBar';
-import d from './dashboard.module.css';
 import s from './homepricing.module.css';
 import { Roll } from './RollNumber';
 
@@ -15,7 +14,7 @@ const BAND: { label: string; tone: Tone }[] = [{ label: '상단 초과', tone: '
 const FIRST: { label: string; tone: Tone }[] = [{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }];
 
 /** 기간 하나 (연도, 분기, 월) */
-export interface Period { key: string; name: string; listed: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix }
+export interface Period { key: string; name: string; listed: number; records: IpoRecord[]; band: BandMix; firstDay: FirstDayMix; medianInst?: number | null; medianRetail?: number | null; avgLockup?: number | null; avgFirstDay?: number | null }
 export type Kind = 'band' | 'first' | 'nums';
 interface Col<P> { label: string; get: (p: P) => ReactNode; id?: string }
 /** 숫자 묶음. listed: 마지막 칸에 상장 수 */
@@ -67,23 +66,34 @@ export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick
   );
 }
 
-/** 펼친 기간의 회사 목록: 위에 구간별 건수, 아래에 회사 */
+const HEADS = ['확정공모가', '공모가 위치', '기관경쟁률', '일반경쟁률', '확약', '첫날 구간', '첫날 종가'];
+const firstBand = (x: number) => FIRST[x >= 1 ? 0 : x >= 0.5 ? 1 : x >= 0 ? 2 : 3].label;
+const NONE = <i className={s.none}>미확인</i>;
+const signed = (x: number | null | undefined) => (x == null ? NONE : <span className={x > 0 ? s.up : x < 0 ? s.down : ''}>{fmtSignedPct(x)}</span>);
+/** 회사 줄과 기간 전체 줄의 숫자 칸. PC는 표 머리 아래 한 줄로, 휴대폰은 칸마다 이름을 붙여 두 줄로 */
+const Cells = ({ v }: { v: ReactNode[] }) => <>{HEADS.map((x, i) => <span key={x} data-label={x} className={s.cell}>{v[i] ?? NONE}</span>)}</>;
+
+/** 펼친 기간의 회사 목록: 위에 구간별 건수, 그 기간 전체의 값, 아래에 회사. 위 표에 있는 값은 회사마다 모두 보인다 */
 function PeriodList({ p }: { p: Period }) {
   const mix = (k: 'band' | 'first') => barOf(k, p).parts.filter(x => x.value).map(x => `${x.label} ${x.value}`).join(', ') || DASH;
+  const share = (k: 'band' | 'first') => { const { a, n } = barOf(k, p); return n ? `${Math.round((a / n) * 100)}%` : DASH; };
   const comp = p.records.filter(r => r.results.institutionalCompetition != null).length;
   return (
     <div data-testid="q-list">
       <p className={s.sum}><b>{p.name} 상장 {p.listed}곳</b><span>확정가 {mix('band')}</span><span>첫날 종가 {mix('first')}</span><span>기관경쟁률 확인 {comp}곳</span></p>
-      <ul className={d.qList}>
+      <ul className={s.list}>
+        <li className={s.listHead} aria-hidden="true"><span>회사</span>{HEADS.map(x => <span key={x}>{x}</span>)}</li>
+        {p.medianInst !== undefined && <li className={`${s.item} ${s.all}`} data-testid="q-all">
+          <span className={s.who}><b>{p.name} 전체</b><span>경쟁률은 중간값, 확약과 첫날은 평균</span></span>
+          <Cells v={[DASH, `상단 이상 ${share('band')}`, p.medianInst != null ? fmtComp(p.medianInst) : null, p.medianRetail != null ? fmtComp(p.medianRetail) : null, p.avgLockup != null ? fmtPct(p.avgLockup, 1) : null, `공모가 위 ${share('first')}`, signed(p.avgFirstDay)]} />
+        </li>}
         {p.records.map(r => {
-          const price = r.offer.finalPrice, fd = returnOf(r, r.prices.firstDayClose);
+          const { finalPrice: price } = r.offer, { institutionalCompetition: inst, retailCompetition: retail, lockupRatio: lock } = r.results, fd = returnOf(r, r.prices.firstDayClose);
           return (
             <li key={r.id}>
-              <Link href={`/company/${r.id}/`} className={d.qItem}>
-                <span className={d.nm}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(', ')}</span></span>
-                <span className={d.r}>{price != null ? fmtWon(price) : DASH}<small>{bandPosition(r)?.replace('밴드 ', '') ?? ' '}</small></span>
-                <span className={d.r}>{fmtComp(r.results.institutionalCompetition)}<small>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : ' '}</small></span>
-                <span className={`${d.r} ${fd == null ? '' : fd > 0 ? d.up : fd < 0 ? d.down : ''}`}>{fmtSignedPct(fd)}<small>첫날 종가</small></span>
+              <Link href={`/company/${r.id}/`} className={s.item} data-testid="q-co">
+                <span className={s.who}><b>{r.name}</b><span>{fmtMD(r.dates.listing)} 상장 <MarketTag market={r.market} /> {[trackLabel(r), leadBrokers(r).join(', ')].filter(Boolean).join(', ')}</span></span>
+                <Cells v={[price != null ? fmtWon(price) : null, bandPosition(r)?.replace('밴드 ', ''), inst != null ? fmtComp(inst) : null, retail != null ? fmtComp(retail) : null, lock != null ? fmtPct(lock, 1) : null, fd != null ? firstBand(fd) : null, signed(fd)]} />
               </Link>
             </li>
           );

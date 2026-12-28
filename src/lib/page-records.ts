@@ -34,7 +34,10 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
 /** 통계: 탭마다 읽는 항목만. 회사 이름은 목록이 나오는 탭에만 */
 export function statsRecords(records: IpoRecord[], view: 'overview' | 'pricing' | 'after' | 'review' | 'sectors'): IpoRecord[] {
   const lists = (r: IpoRecord) => view === 'pricing' && r.listingType === 'general';   // 수요예측 탭: 펼친 목록에 이름, 트랙, 대표주관을 쓴다
-  return records.map(r => !r.dates.listing ? slim(r, {}) : slim(r, {
+  // 예비심사 탭: 연도를 누르면 증권사별로 펼치므로 주관사만 더 보낸다
+  const spon = (r: IpoRecord) => view === 'review' && r.preReview ? { preReview: { sponsors: r.preReview.sponsors } as IpoRecord['preReview'] } : {};
+  return records.map(r => !r.dates.listing ? slim(r, spon(r)) : slim(r, {
+    ...spon(r),
     ...(view === 'after' || view === 'sectors' || lists(r) ? { name: r.name } : {}), ...(lists(r) ? { track: r.track } : {}),
     offer: { ...pick(r.offer, PRICED), ...(view === 'after' ? pick(r.offer, ['syndicate', 'valuation']) : {}), underwriters: view === 'after' ? r.offer.underwriters : lists(r) ? leadBrokers(r) : [] },
     results: pick(r.results, view === 'pricing' ? ['institutionalCompetition', 'lockupRatio', 'retailCompetition'] : ['institutionalCompetition', 'lockupRatio']),

@@ -605,3 +605,7 @@ describe('메인의 IPO 뉴스와 정책 뉴스', () => {
   it('두 상자는 너비와 높이가 같다', () => { const b = css.match(/^\.bottom \{[^}]*\}/m)![0]; expect(b).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))'); expect(b).toContain('align-items: stretch'); });
   it('언론사와 날짜는 한 줄이다: 모든 span을 block으로 만드는 규칙이 없다', () => { expect(css).not.toMatch(/^\.news span \{/m); expect(css).toMatch(/^\.news li > span \{ display: flex;/m); });
 });
+
+describe('굴러가는 숫자가 가짜 스크롤을 만들지 않는다', () => {
+  it('숫자띠는 overflow: clip으로 자른다 (clip-path는 눈에만 안 보일 뿐 스크롤 길이에 들어간다)', () => { const css = readFileSync('src/components/rollnumber.module.css', 'utf-8'); expect(css).toContain('overflow: clip'); expect(css).not.toContain('clip-path: inset'); });
+});

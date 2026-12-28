@@ -8,7 +8,7 @@ const L = (id: string, p: Parameters<typeof rec>[0] = {}) => rec({ id, name: id,
 
 describe('performanceBy', () => {
   it('has the factors the team asked about', () => {
-    expect(FACTORS.map(f => f.label)).toEqual(['기관경쟁률', '밴드 위치', '확약 비율', '공모 규모', '할인율', '대표주관']);
+    expect(FACTORS.map(f => f.label)).toEqual(['기관경쟁률', '밴드 위치', '확약 비율', '공모 규모', '할인율', '대표주관', '섹터', '테마']);
   });
 
   it('기관경쟁률 1,000:1 이상 vs 미만: average and median returns per horizon, and how many beat the offer price', () => {
@@ -69,5 +69,15 @@ describe('performanceBy 2·3년', () => {
   it('lists the horizons in order with 2년 and 3년 after 1년', async () => {
     const { METRICS } = await import('@/lib/performance');
     expect(METRICS.map(m => m.label)).toEqual(['첫날', '1개월', '3개월', '6개월', '1년', '2년', '3년', '현재']);
+  });
+});
+
+describe('섹터별, 테마별 성과', () => {
+  const rs = [L('a', {}), L('b', {}), L('c', {})], o = { from: 2016, to: 2026, today: T };
+  it('테마는 딜이 많은 순서로 모두, 테마를 모르는 회사는 세지 않는다', () => {
+    expect(performanceBy(rs, 'theme', { ...o, themes: { a: ['로봇'], b: ['로봇'], c: [] } }).map(g => [g.label, g.n])).toEqual([['로봇', 2]]);
+  });
+  it('섹터는 업종 코드로 묶고, 코드가 없으면 미분류로 맨 아래', () => {
+    const g = performanceBy(rs, 'sector', { ...o, industry: { a: '21102' } }); expect(g.map(x => [x.label, x.n])).toEqual([['바이오·헬스케어', 1], ['미분류', 2]]);
   });
 });

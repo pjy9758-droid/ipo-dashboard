@@ -330,3 +330,42 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('false');
   });
 });
+
+describe('예비심사: 연도를 누르면 증권사별', () => {
+  const mk = (id: string, sponsors: string[], o: 'approved' | 'withdrawn' | undefined, extra: object = {}) => ({ id, name: id, market: 'KOSDAQ', listingType: 'general', reviewOutcome: o, preReview: { sponsors, type: '신규상장' }, dates: { preReviewFiled: '2025-03-02', ...(o ? { reviewResult: '2025-05-01' } : {}) }, offer: { underwriters: [] }, results: {}, prices: {}, ...extra }) as unknown as Parameters<typeof StatsBoard>[0]['records'][number];
+  const rs = [mk('a', ['한국투자증권'], 'approved'), mk('b', ['한국투자증권', '삼성증권'], 'withdrawn'), mk('c', ['삼성증권'], undefined), mk('d', ['한국투자증권'], 'approved', { listingType: 'spac' })];
+  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="review" />); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); };
+  const texts = () => screen.getAllByTestId('review-broker').map(r => [...r.querySelectorAll('th, td')].map(c => c.textContent));
+  it('청구가 많은 증권사부터, 공동주관은 각각 세고 승인률까지 보인다', () => {
+    open(); const t = texts(); expect(t.map(x => [x[0], x[1], x[3]])).toEqual([['한투', '3', '67%'], ['삼성', '2', '0%']]);
+    expect(t[0][2]).toContain('승인 2'); expect(t[1][2]).toContain('대기 1'); expect(screen.getByTestId('review').textContent).toContain('공동주관');
+  });
+  it('이름을 누르면 그 증권사의 심사 이력으로 간다', () => { open(); expect(screen.getByRole('link', { name: '한투' }).getAttribute('href')).toMatch(new RegExp(`^/brokers/?\\?y2=2025&broker=${encodeURIComponent('한투')}$`)); });
+  it('다시 누르거나 표 밖을 누르면 닫힌다', () => {
+    open(); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
+    fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); fireEvent.click(document.body); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
+  });
+  it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
+});
+
+describe('수요예측: 펼친 회사 목록은 위 표의 값을 모두 보인다', () => {
+  const co = (id: string, o: object) => ({ id, name: id, market: 'KOSDAQ', listingType: 'general', dates: { listing: '2025-03-02' }, offer: { underwriters: [], finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000 }, results: {}, prices: {}, ...o }) as unknown as Parameters<typeof StatsBoard>[0]['records'][number];
+  const rs = [co('갑', { results: { institutionalCompetition: 900.5, retailCompetition: 1200.25, lockupRatio: 0.123 }, prices: { firstDayClose: 16000 } }), co('을', { prices: {} })];
+  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2025년 상장 2곳' })); return within(screen.getByTestId('q-list')); };
+  it('칸 이름과 함께 공모가 위치, 첫날 구간, 두 경쟁률, 확약, 첫날 수익률', () => {
+    const t = open().getAllByTestId('q-co')[0]; const v = Object.fromEntries([...t.querySelectorAll('[data-label]')].map(x => [x.getAttribute('data-label'), x.textContent]));
+    expect(v).toEqual({ 확정공모가: '10,000원', '공모가 위치': '상단', 기관경쟁률: '900.5:1', 일반경쟁률: '1,200.3:1', 확약: '12.3%', '첫날 구간': '50~100%', '첫날 종가': '+60.0%' });
+  });
+  it('모르는 값은 미확인이라고 적는다', () => { const t = open().getAllByTestId('q-co')[1]; expect(t.querySelector('[data-label="일반경쟁률"]')!.textContent).toBe('미확인'); expect(t.querySelector('[data-label="첫날 종가"]')!.textContent).toBe('미확인'); });
+  it('맨 위 줄에 그 기간 전체의 값이 있다', () => { const a = open().getByTestId('q-all').textContent!; for (const x of ['2025년 전체', '상단 이상 100%', '900.5:1', '1,200.3:1', '12.3%', '+60.0%']) expect(a).toContain(x); });
+});
+
+describe('섹터별: 누르면 나오는 회사 목록', () => {
+  const co = (i: number) => ({ id: `s${i}`, name: `회사${i}`, market: 'KOSDAQ', listingType: 'general', dates: { listing: `2025-03-${String(28 - (i % 28)).padStart(2, '0')}` }, offer: { underwriters: [], finalPrice: 10000, amountKrw: 12_000_000_000 }, results: { institutionalCompetition: 900.5 }, prices: { firstDayClose: 16000, latest: 7000 } }) as unknown as Parameters<typeof StatsBoard>[0]['records'][number];
+  const open = (n: number) => { render(<StatsBoard records={Array.from({ length: n }, (_, i) => co(i))} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); return screen.getAllByTestId('sector-co'); };
+  it('회사마다 한 줄, 위 표와 같은 칸에 공모금액, 기관경쟁률, 첫날, 현재', () => {
+    const r = open(2); expect(r).toHaveLength(2); expect(r[0].children[0].getAttribute('colspan')).toBe('3');
+    expect(r[0].children[0].textContent).toContain('25.3.28 상장'); expect([...r[0].children].slice(1).map(x => x.textContent)).toEqual(['120억', '900.5:1', '+60.0%', '-30.0%']);
+  });
+  it('스무 곳까지 보이고 나머지는 더 보기로', () => { expect(open(45)).toHaveLength(20); fireEvent.click(screen.getByRole('button', { name: '더 보기 (25곳 더)' })); expect(screen.getAllByTestId('sector-co')).toHaveLength(45); });
+});

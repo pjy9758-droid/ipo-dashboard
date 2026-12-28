@@ -1,9 +1,10 @@
 import type { IpoRecord } from './types';
 import { appliedDiscount, returnOf } from './format';
 import { leadBrokers } from './brokers';
+import { sectorOf } from './sector';
 import { longReturn, type LongPrices } from './yearly';
 
-export type Factor = 'inst' | 'band' | 'lockup' | 'size' | 'discount' | 'broker';
+export type Factor = 'inst' | 'band' | 'lockup' | 'size' | 'discount' | 'broker' | 'sector' | 'theme';
 export const FACTORS: { key: Factor; label: string; question: string }[] = [
   { key: 'inst', label: '기관경쟁률', question: '기관경쟁률이 높으면 상장 후 성과가 좋은가' },
   { key: 'band', label: '밴드 위치', question: '밴드 상단 이상으로 확정된 기업의 성과는' },
@@ -11,6 +12,8 @@ export const FACTORS: { key: Factor; label: string; question: string }[] = [
   { key: 'size', label: '공모 규모', question: '작은 딜과 큰 딜의 차이는' },
   { key: 'discount', label: '할인율', question: '공모가를 많이 할인한 딜의 성과는' },
   { key: 'broker', label: '대표주관', question: '주관사별 할인율과 상장 후 성과' },
+  { key: 'sector', label: '섹터', question: '섹터별 상장 후 성과' },
+  { key: 'theme', label: '테마', question: '테마별 상장 후 성과, 회사마다 대표 테마 하나' },
 ];
 export type MetricKey = 'firstDay' | 'month1' | 'month3' | 'month6' | 'year1' | 'year2' | 'year3' | 'current';
 export const METRICS: { key: MetricKey; label: string }[] = [
@@ -29,7 +32,7 @@ const bandOf = (r: IpoRecord) => {
   return p > hi ? 'above' : p === hi ? 'top' : p > lo ? 'within' : p === lo ? 'bottom' : 'below';
 };
 const disc = (r: IpoRecord) => { const d = appliedDiscount(r.offer.finalPrice, r.offer.valuation, r.offer); return d == null ? undefined : d / 100; };
-const BUCKETS: Record<Exclude<Factor, 'broker'>, Bucket[]> = {
+const BUCKETS: Record<Exclude<Factor, 'broker' | 'sector' | 'theme'>, Bucket[]> = {
   inst: between(r => r.results.institutionalCompetition, [['lt100', '100:1 미만', 0, 100], ['100', '100~500:1', 100, 500], ['500', '500~1,000:1', 500, 1000], ['1000', '1,000:1 이상', 1000, Infinity]]),
   band: (['above', 'top', 'within', 'bottom', 'below'] as const).map((k, i) => ({ key: k, label: ['상단 초과', '상단', '밴드 내', '하단', '하단 미만'][i], test: r => bandOf(r) === k })),
   lockup: between(r => r.results.lockupRatio, [['lt5', '5% 미만', 0, 0.05], ['5', '5~15%', 0.05, 0.15], ['15', '15~30%', 0.15, 0.3], ['30', '30% 이상', 0.3, Infinity]]),
@@ -61,10 +64,15 @@ function summarize(key: string, label: string, rs: IpoRecord[], long?: LongPrice
   return { key, label, n: rs.length, metrics, avgDiscount: mean(rs.map(disc).filter((x): x is number => x != null)) };
 }
 
-/** 일반 상장을 고른 요인으로 나눠 구간별 상장 후 수익률(확정공모가 대비)을 낸다. 대표주관은 딜이 많은 10곳 */
-export function performanceBy(records: IpoRecord[], factor: Factor, o: { from: number; to: number; today: string; long?: LongPrices }): PerfGroup[] {
+/** 일반 상장을 고른 요인으로 나눠 구간별 상장 후 수익률(확정공모가 대비)을 낸다. 대표주관은 딜이 많은 10곳, 섹터와 테마는 모두 */
+export function performanceBy(records: IpoRecord[], factor: Factor, o: { from: number; to: number; today: string; long?: LongPrices; industry?: Record<string, string>; themes?: Record<string, string[]> }): PerfGroup[] {
   const rs = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= o.today
     && Number(r.dates.listing.slice(0, 4)) >= o.from && Number(r.dates.listing.slice(0, 4)) <= o.to);
+  if (factor === 'sector' || factor === 'theme') {
+    const by = new Map<string, IpoRecord[]>();
+    for (const r of rs) for (const k of factor === 'theme' ? o.themes?.[r.id] ?? [] : [sectorOf(o.industry?.[r.id]) ?? '미분류']) by.set(k, [...(by.get(k) ?? []), r]);
+    return [...by].sort((a, b) => Number(a[0] === '미분류') - Number(b[0] === '미분류') || b[1].length - a[1].length || a[0].localeCompare(b[0], 'ko')).map(([k, xs]) => summarize(k, k, xs, o.long));
+  }
   if (factor !== 'broker') return BUCKETS[factor].map(b => summarize(b.key, b.label, rs.filter(b.test), o.long));
   const by = new Map<string, IpoRecord[]>();
   for (const r of rs) for (const b of leadBrokers(r)) by.set(b, [...(by.get(b) ?? []), r]);

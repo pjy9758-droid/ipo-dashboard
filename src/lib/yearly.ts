@@ -1,5 +1,6 @@
 import type { IpoRecord } from './types';
 import { median as medianOf, bandMix, firstDayMix, type FirstDayMix, type BandMix } from './pricing';
+import { brokerShort } from './brokers';
 import { avgReviewDays, medianInstitutionalCompetition } from './stats';
 import { returnOf } from './format';
 import { addMonths } from './dates';
@@ -28,6 +29,16 @@ export const plausibleFirstDay = (x: number) => x >= -0.4 && x <= 3;
 export const COUNTED: IpoRecord['listingType'][] = ['general', 'spac_merger'];
 /** 화면에서 유형을 고를 때의 처음 값: 전체 (사용자 요청) */
 export const ALL_TYPES: IpoRecord['listingType'][] = ['general', 'spac_merger', 'spac', 'reit', 'transfer', 'relisting'];
+
+/** 그해 예비심사를 청구한 회사를 주관 증권사별로. 공동주관은 증권사마다 한 건씩. 결과를 세는 기준은 연도 표와 같다 */
+export function reviewByBroker(records: IpoRecord[], year: number, today: string) {
+  const by = new Map<string, IpoRecord[]>();
+  for (const r of records) if (r.dates.preReviewFiled?.startsWith(String(year)) && r.dates.preReviewFiled <= today) for (const b of new Set((r.preReview?.sponsors ?? []).map(brokerShort))) by.set(b, [...(by.get(b) ?? []), r]);
+  return [...by].map(([broker, rs]) => {
+    const decided = rs.filter(r => r.dates.reviewResult && r.dates.reviewResult <= today), n = (o: string) => decided.filter(r => r.reviewOutcome === o).length;
+    return { broker, filed: rs.length, approved: n('approved'), rejected: n('rejected'), withdrawn: n('withdrawn'), avgReviewDays: avgReviewDays(decided) };
+  }).sort((a, b) => b.filed - a.filed || b.approved - a.approved || a.broker.localeCompare(b.broker, 'ko'));
+}
 
 export function yearlyStats(records: IpoRecord[], today: string, types: IpoRecord['listingType'][] = COUNTED): YearStats[] {
   const out: YearStats[] = [];
