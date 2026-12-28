@@ -5,6 +5,7 @@
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .ex { white-space: normal !important; min-width: 320px; line-height: 1.5; font-size: var(--t-label); color: var(--g700); }
 .ex span { display: block; }
+.exMore { display: inline-block; padding: 6px 0; border: 0; background: none; font: inherit; font-size: var(--t-help); font-weight: 600; color: var(--g600); text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 4px; cursor: pointer; }
 .ex a { font-weight: 600; color: var(--g900); margin-right: 4px; }
 .gap { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--g200); border-radius: 10px; }
 .gap h2 { font-size: var(--t-sec); font-weight: 700; margin-bottom: 10px; }
@@ -30,7 +31,7 @@
 .ttl b { font-weight: 600; color: var(--g900); display: block; }
 .ttl span { font-size: var(--t-note); color: var(--g500); }
 .cos { white-space: normal !important; min-width: 220px; line-height: 1.7; font-size: var(--t-label); }
-.cos a { color: var(--g700); margin-right: 10px; white-space: nowrap; }
+.cos a { display: inline-block; color: var(--g700); margin-right: 10px; white-space: nowrap; }
 .cos a:hover { color: var(--accent); }
 @media (max-width: 600px) { .ttl { min-width: 200px; } .cos { min-width: 160px; } }
 .noEx { font-style: normal; color: var(--g500); font-size: var(--t-help); }

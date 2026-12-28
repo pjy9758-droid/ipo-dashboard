@@ -15,6 +15,8 @@ import s from './brokers.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { brokerSheets, typesText } from '@/lib/work-sheets';
 
 const n = (x: number) => (x ? String(x) : '–');
 const rankText = (r: { rank: number; tied: boolean }) => `${r.tied ? '공동 ' : ''}${r.rank}위`;
@@ -130,6 +132,8 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <span key={i} className={s.yearPart} data-testid={i ? 'home-badge' : undefined}><span className={i ? s.hl : undefined}>{yy(y as number)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? `(${rankText(r.approvedRank)})` : ''}{i ? '' : ', '}</span>
         ); })}</FitLine>
         <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, {sortText} (칸 이름을 누르면 정렬)</FitLine>
+        <XlsxButton title="심사 청구 순위" asOf={asOf} note={[['비교 연도', `${yearA}년, ${year}년`], ['상장 유형', typesText(types)], ['정렬', sortText]]}
+          sheets={() => brokerSheets({ names: sorted, years: [{ year: yearA, rows: prev }, { year, rows: cur }] })} />
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>
       <FilterBar>

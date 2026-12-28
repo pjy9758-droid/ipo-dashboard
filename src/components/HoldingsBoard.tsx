@@ -9,6 +9,8 @@ import s from './holdings.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { holdingSheets } from '@/lib/work-sheets';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
 /** 평가손익은 억 단위로 통일. 1억 이상은 소수 1자리, 그 아래는 2자리, 0.01억 미만은 3자리 */
@@ -71,6 +73,7 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
         <FitLine>주관사 보유 물량</FitLine>
         <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${fmtYMD(asOf)} 기준`}</FitLine>
         {soon ? <p><span className={s.badge}>30일 안에 풀림 {soon}건</span></p> : null}
+        <XlsxButton title="보유 물량" asOf={asOf} note={[['주관사', broker || '전체'], ['취득 미확인 물량', showUnconfirmed ? '포함' : '제외']]} sheets={() => holdingSheets(rows, prices)} />
       </header>
       <PcNote>기업을 누르면 수량·취득가·평가손익 같은 세부 정보가 보입니다.</PcNote>
       <FilterBar>

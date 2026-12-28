@@ -113,10 +113,14 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   // 월요일부터 오늘까지의 변화 (일요일에는 끝난 주라 '지난주'로 부른다)
   const monday = weekStartOf(today);
   const inWeek = (d?: string) => !!d && d >= monday && d <= today;
-  const wkFiled = live.filter(r => inWeek(r.dates.preReviewFiled)).length;
-  const wkApproved = live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).length;
-  const wkOut = live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).length;
-  const wkListed = live.filter(r => inWeek(r.dates.listing)).map(r => r.id);   // 평일에는 큰 제목이 이번 주 상장을 이미 말하므로 일요일에만 쓴다
+  const pickOf = (f: (r: IpoRecord) => boolean) => live.filter(f).map(r => r.id);
+  // 평일에는 큰 제목이 이번 주 상장을 이미 말하므로 상장은 일요일에만 쓴다
+  const week: [string, Focus['tab'], string, string[]][] = [
+    ...(sunday ? [['지난주 상장', 'listed', '상장', pickOf(r => inWeek(r.dates.listing))] as [string, Focus['tab'], string, string[]]] : []),
+    [sunday ? '청구' : '이번 주 신규 청구', 'review', '신규 청구', pickOf(r => inWeek(r.dates.preReviewFiled))],
+    ['승인', 'result', '승인', pickOf(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult))],
+    ['미승인·철회', 'result', '미승인·철회', pickOf(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult))],
+  ];
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
 
   return (
@@ -138,14 +142,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
                 <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
             </div>
           )}
-          <p data-testid="hero-week">
-            {sunday && <><button type="button" className={s.link} onClick={() => open({ tab: 'listed', pick: { label: '지난주 상장', ids: wkListed } })}>지난주 상장 {wkListed.length}곳</button>,{' '}</>}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'review', pick: { label: `${ended} 신규 청구`, ids: live.filter(r => inWeek(r.dates.preReviewFiled)).map(r => r.id) } })}>{sunday ? '청구' : '이번 주 신규 청구'} {wkFiled}곳</button>,{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 승인`, ids: live.filter(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>승인 {wkApproved}곳</button>,{' '}
-            <button type="button" className={s.link} onClick={() => open({ tab: 'result', pick: { label: `${ended} 미승인·철회`, ids: live.filter(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult)).map(r => r.id) } })}>미승인·철회 {wkOut}곳</button>
-          </p>
+          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab, pick: { label: `${ended} ${label}`, ids } })}>{text} {ids.length}곳</button> : `${text} 0곳`}</Fragment>)}</p>
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
-            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
+            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
         </section>
         <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />

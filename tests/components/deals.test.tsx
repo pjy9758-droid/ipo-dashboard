@@ -234,6 +234,12 @@ describe('유사 딜: 기술평가 등급', () => {
 });
 
 describe('회사명으로 검색하면 비슷한 회사들을 보여 준다', () => {
+  it('기술평가 등급에 걸려 0곳이 되면, 못 찾았다고 하지 않고 등급 때문이라고 쓴다', () => {
+    render(<DealsBoard records={all} today={T} asOf={T} grades={{ [all[1].id]: { g: ['A', 'BBB'] } }} />);
+    fireEvent.change(screen.getByLabelText('회사명·업종·제품 검색'), { target: { value: '엠디에스코리아' } });
+    fireEvent.change(screen.getByLabelText('기술평가 등급'), { target: { value: 'AA 포함' } });
+    expect(screen.getByTestId('name-head').textContent).toContain("비슷한 딜 1곳 가운데 기술평가 등급이 'AA 포함'인 곳이 없습니다");
+  });
   const all = [D('엠디에스코리아', '2026-12-10', { financials: { industry: '기타 식품 제조업' } }), D('옛식품', '2018-05-02', { financials: { industry: '기타 식품 제조업' } }), D('상관없음', '2026-01-02')];
   it('lists the company first, then same theme or industry, and says how they were found', () => {
     render(<DealsBoard records={all} today={T} asOf={T} />);

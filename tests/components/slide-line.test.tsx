@@ -39,8 +39,8 @@ describe('SlideLine', () => {
     unmount(); expect(document.querySelector('[data-press]')).toBeTruthy(); ends.forEach(e => e()); expect(document.querySelector('[data-press]')).toBeNull();
   });
   it('the logo does not light up', () => { const { container } = render(<nav><a data-no-press="" id="b">로고</a><div><a id="c">일정</a><SlideLine /></div></nav>); fireEvent.click(container.querySelector('#b')!); expect(document.querySelector('[data-press]')).toBeNull(); });
-  it('only jumps when the reader asked for less motion', () => {
-    vi.stubGlobal('matchMedia', () => ({ matches: true })); const { container, rerender } = render(<Tabs on="a" />); rerender(<Tabs on="b" />); expect(line(container).style.left).toBe('100px'); expect(moves).toHaveLength(0);
+  it('윈도우에서 애니메이션 효과를 끈 PC에서도 미끄러진다 (사용자 요청, 2026-12-28)', () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true })); const { container, rerender } = render(<Tabs on="a" />); rerender(<Tabs on="b" />); expect(line(container).style.left).toBe('100px'); expect(moves).toHaveLength(1);
   });
 });
 

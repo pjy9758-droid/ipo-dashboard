@@ -127,16 +127,30 @@ describe('테마 회사들이 많이 쓴 제목', () => {
   it('the example column says it shows recent filings only', () => {
     render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />);
     fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
-    expect(screen.getByRole('columnheader', { name: /예시 제목/ }).textContent).toContain('2025년 이후 상장');
+    expect(screen.getByRole('columnheader', { name: /예시 제목/ }).textContent).toContain('2016년 이후 상장');
   });
+  it('네 개까지 보이고, 더 보기를 누르면 2016년 상장사 예시까지 스무 개씩 나온다', () => {
+    const many = Array.from({ length: 30 }, (_, i) => rec({ id: `m${i}`, name: `회사${i}`, dates: { listing: `${2026 - Math.min(10, i)}-03-01` } }));
+    render(<RisksBoard records={many} risks={Object.fromEntries(many.map((r, i) => [r.id, { b: [`${String.fromCharCode(0xac00 + i * 28)} 통화 환율 변동 위험`], c: [], e: [] }]))} themes={{}} asOf="2026-12-21" />);
+    fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
+    const box = () => within(screen.getByTestId('rk-환율')), n = () => box().getAllByRole('link').length; expect(n()).toBe(4);
+    fireEvent.click(box().getByRole('button', { name: '26개 더 보기' })); expect(n()).toBe(24);
+    fireEvent.click(box().getByRole('button', { name: '6개 더 보기' })); expect(n()).toBe(30); fireEvent.click(box().getByRole('button', { name: '접기' })); expect(n()).toBe(4);
+  });
+  it('위험 유형 표가 먼저, 회사별 목록이 그 아래 (사용자 요청, 2026-12-28)', () => {
+    render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />); fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
+    const table = screen.getByRole('columnheader', { name: /예시 제목/ }); expect(table.compareDocumentPosition(screen.getByTestId('risk-companies')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('risk-companies').compareDocumentPosition(screen.getByTestId('theme-titles')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+  it('회사 이름이 많아도 칸 안에서 줄이 바뀐다 (이름 사이에 띄어쓰기가 없어 inline-block이어야 한다)', () => { expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/\.cos a \{ display: inline-block;/); });
 });
 
 describe('예시가 없는 유형', () => {
   it('says there is no recent example instead of leaving the cell blank', () => {
-    const old = [rec({ id: 'x', name: '옛회사', dates: { listing: '2022-01-01' } })];
+    const old = [rec({ id: 'x', name: '옛회사', dates: { listing: '2015-12-31' } })];
     render(<RisksBoard records={old} risks={{ x: { b: ['환율 변동 위험'], c: [], e: [] } }} themes={{}} asOf="2026-12-21" />);
     fireEvent.click(screen.getByRole('button', { name: '전체 회사로 보기' }));
-    expect(screen.getByTestId('rk-환율').textContent).toContain('2025년 이후 상장사 예시 없음');
+    expect(screen.getByTestId('rk-환율').textContent).toContain('2016년 이후 상장사 예시 없음');
   });
 });
 

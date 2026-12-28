@@ -43,7 +43,7 @@ describe('riskBenchmark', () => {
 
 import { riskKey, themeTitles } from '@/lib/risks';
 
-describe('riskBenchmark 예시는 최근 2년 상장사, 공통 문구 제외', () => {
+describe('riskBenchmark 예시는 정한 날 뒤 상장사, 공통 문구 제외', () => {
   const rs = [
     rec({ id: 'o', name: '옛회사', dates: { listing: '2023-05-01' } }),
     rec({ id: 'n1', name: '새회사일', dates: { listing: '2025-03-01' } }),
@@ -56,13 +56,14 @@ describe('riskBenchmark 예시는 최근 2년 상장사, 공통 문구 제외', 
     n2: { b: ['시장 내 경쟁심화 관련 위험'], c: [], e: [] },
     n3: { b: ['시장 내 경쟁 심화 위험'], c: [], e: [] },
   };
-  it('takes examples only from 2025 and later listings, newest first', () => {
-    const row = riskBenchmark(rs, risks).rows.find(r => r.category === '경쟁 심화')!;
+  it('takes examples only from listings since the given day, newest first', () => {
+    expect(riskBenchmark(rs, risks, '2022-01-01').rows.find(r => r.category === '경쟁 심화')!.examples.map(e => e.name)).toEqual(['새회사일', '옛회사']);
+    const row = riskBenchmark(rs, risks, '2025-01-01').rows.find(r => r.category === '경쟁 심화')!;
     expect(row.count).toBe(4);
     expect(row.examples.some(e => e.name === '옛회사')).toBe(false);
   });
   it('drops a title that three or more companies wrote the same way', () => {
-    const row = riskBenchmark(rs, risks).rows.find(r => r.category === '경쟁 심화')!;
+    const row = riskBenchmark(rs, risks, '2025-01-01').rows.find(r => r.category === '경쟁 심화')!;
     expect(row.examples.map(e => e.title)).toEqual(['경쟁사 저가 공세로 인한 점유율 하락 위험']);
   });
 });

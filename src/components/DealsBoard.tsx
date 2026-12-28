@@ -15,6 +15,8 @@ import s from './listings.module.css';
 import d from './deals.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { dealSheets } from '@/lib/work-sheets';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -74,6 +76,8 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
       <header className={s.head}>
         <FitLine>유사 딜 찾기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${fmtYMD(asOf)} 수집`}</FitLine>
+        <XlsxButton title="유사 딜 찾기" asOf={asOf} note={[anchor || named ? ['기준 회사', (anchor ? byId.get(like)?.name : named?.name) ?? ''] : ['검색어', q || '없음'], ...(anchor ? [] : [...(named ? [] : [['기간', `${from}년부터`]]), ['공모금액', minA || maxA ? `${minA || 0}억 ~ ${maxA ? `${maxA}억` : ''}` : '전체'], ['시장', markets.map(m => MARKET_LABEL[m]).join(', ') || '전체'], ['테마', theme || '전체'], ['기술평가', grade || '전체']] as [string, string][])]}
+          sheets={() => dealSheets({ rows: shown, themes, grades, why, models, brokers: cmp, byGrade })} />
       </header>
       <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
       <PcNote>휴대폰에서는 딜 목록을 회사·업종·테마·밸류에이션만, 증권사 비교를 딜·상단 이상·첫날만 보여 줍니다. 전체는 PC 화면에서 볼 수 있습니다.</PcNote>
@@ -177,7 +181,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
       <h2 className={d.h2}>딜 목록 {!anchor && !named && <small>최근 상장 순</small>}</h2>
       {named && (
         <div className={d.likeHead} data-testid="name-head">
-          <p><b>{named.name}</b>{gwaWa(named.name)} 비슷한 딜 {rows.length}곳. {rows.length > 0 ? '2016년 이후 상장에서 AI 추천, 같은 테마, 같은 업종(적으면 같은 분야까지) 순으로 찾았고 위 숫자에는 이 회사를 넣지 않았습니다.' : '같은 테마나 업종으로 상장한 회사를 찾지 못했습니다.'}</p>
+          <p><b>{named.name}</b>{gwaWa(named.name)} 비슷한 딜 {rows.length}곳. {rows.length > 0 ? '2016년 이후 상장에서 AI 추천, 같은 테마, 같은 업종(적으면 같은 분야까지) 순으로 찾았고 위 숫자에는 이 회사를 넣지 않았습니다.' : found.length > 0 ? `비슷한 딜 ${found.length}곳 가운데 기술평가 등급이 '${grade}'인 곳이 없습니다.` : '같은 테마나 업종으로 상장한 회사를 찾지 못했습니다.'}</p>
         </div>
       )}
       {anchor && (

@@ -6,6 +6,8 @@ import type { IpoRecord } from '@/lib/types';
 import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figures, type EstimateRow } from '@/lib/estimates';
 import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { estimateSheets } from '@/lib/work-sheets';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { useUrlState, sortParam } from '@/lib/url-state';
 import s from './listings.module.css';
@@ -69,6 +71,8 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       <header className={s.head}>
         <FitLine>추정 실적 검증</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`증권신고서 추정 손익계산서(AI가 읽음)와 상장 뒤 사업보고서 실적(DART), 단위 억원, ${fmtYMD(asOf)} 수집`}</FitLine>
+        <XlsxButton title="추정 실적 검증" asOf={asOf} note={[['기간', from ? `${from}년 상장부터` : '전체'], ['상장 트랙', track === 'general' ? '일반' : track ? '기술특례 등 특례' : '전체'], ['대표주관', broker || '전체']]}
+          sheets={() => estimateSheets({ rows, trackOf: trackText, brokers })} />
       </header>
       <p className={k.count} data-testid="scope-note">대상은 기술특례 상장사가 대부분: 일반 상장은 지난 실적으로 공모가를 정해 신고서에 추정 실적이 없음</p>
 

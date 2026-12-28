@@ -48,7 +48,9 @@ describe('그래프', () => {
     const { rerender } = render(<L v={[0, 10, null]} />); expect(seen).toEqual([0, 10, null]); rerender(<L v={[100, 10, 5]} />); const run = (t: number) => act(() => { q.shift()!(t); });
     run(0); run(50); expect(seen[0]).toBeGreaterThan(0); expect(seen[0]).toBeLessThan(100); run(100); expect(seen).toEqual([100, 10, 5]);
   });
-  it('is off for readers who asked for less motion', () => { expect(css('app/globals.css')).toMatch(/prefers-reduced-motion: reduce\) \{ \[data-anim\] \{ transition: none/); expect(css('components/rollnumber.module.css')).toMatch(/prefers-reduced-motion: reduce/); });
+  it('윈도우에서 애니메이션 효과를 끈 PC에서도 그래프와 숫자는 이어져 움직인다 (사용자 요청, 2026-12-28)', () => {
+    expect(css('app/globals.css')).not.toMatch(/prefers-reduced-motion: reduce\) \{ \[data-anim\]/); expect(css('components/rollnumber.module.css')).not.toContain('prefers-reduced-motion'); expect(css('components/useTween.ts')).not.toContain('prefers-reduced-motion');
+  });
 });
 describe('상장기업 리스트', () => {
   const r = (id: string, listing: string, x: object = {}) => rec({ id, name: id, listingType: 'general', dates: { listing }, offer: { finalPrice: 100, priceBandLow: 80, priceBandHigh: 100 }, prices: { firstDayClose: 150, latest: 90 }, ...x } as never);

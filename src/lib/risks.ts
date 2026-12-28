@@ -66,7 +66,7 @@ function keyCounts(es: Entry[]): Map<string, number> {
 
 /** 회사들이 신고서에 쓴 위험(사업·회사위험)을 유형별로: 쓴 회사 비율 순.
  *  예시는 since 이후 상장사에서 최근 순으로, 3곳 이상이 똑같이 쓴 공통 문구는 뺀다 */
-export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEntry>, maxExamples = 4, since = '2025-01-01'): { companies: number; rows: RiskRow[] } {
+export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEntry>, since = '', maxExamples = Infinity): { companies: number; rows: RiskRow[] } {
   const es = entries(records, risks);
   const common = keyCounts(es);
   const by = new Map<string, Set<string>>();

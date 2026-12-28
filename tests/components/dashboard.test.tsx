@@ -297,9 +297,10 @@ describe('Dashboard', () => {
     expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 대기 1');
   });
   it('the 이번 주 신규 청구 number in the summary line opens a list of just those filings', () => {
-    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
+    render(<Dashboard records={[...records, rec({ id: 'wk', name: '이번주청구', dates: { preReviewFiled: TODAY } })]} meta={okMeta} today={TODAY} />);
     fireEvent.click(screen.getByRole('button', { name: /이번 주 신규 청구/ }));
     expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 신규 청구');
+    expect(within(screen.getByTestId('company-list')).getAllByText('이번주청구').length).toBeGreaterThan(0);
     expect(within(screen.getByTestId('company-list')).queryByText('심사중테크')).toBeNull();   // 이번 주 청구가 아님
   });
   it('이번 주 일정 items link to the company page', () => {
@@ -1355,6 +1356,16 @@ describe('휴대폰: 시장과 주관사는 한 덩어리, 자리가 모자라�
     expect(w.nextElementSibling!.getAttribute('data-testid')).toBe('track-inline');
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
     expect(css).toMatch(/\.list \.nm > \.whoLine \{ display: flex; flex-wrap: wrap;/); expect(css).toMatch(/\.who:not\(\[data-many\]\) \{ white-space: nowrap; \}/);
+  });
+});
+
+describe('맨 위 두 줄의 숫자', () => {
+  it('누를 수 있는 숫자에는 커서 꼬리표(목록 보기)가 붙고, 0곳은 빈 목록이라 누르지 못한다', () => {
+    render(<Dashboard records={[rec({ id: 'c1', name: '청구곳', dates: { preReviewFiled: '2026-12-29' } } as never), rec({ id: 'n1', name: '다음곳', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-08-01', registrationFiled: '2026-11-01', demandForecastStart: '2027-01-05' } } as never)]} meta={okMeta} today="2026-12-30" />);
+    for (const [id, names] of [['hero-week', ['이번 주 신규 청구 1곳']], ['hero-next', ['수요예측 1곳']]] as const) {
+      const bs = within(screen.getByTestId(id)).getAllByRole('button'); expect(bs.map(b => b.textContent)).toEqual(names); for (const b of bs) expect(b.getAttribute('data-cursor')).toBe('목록 보기');
+    }
+    expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 1곳, 승인 0곳, 미승인·철회 0곳');
   });
 });
 

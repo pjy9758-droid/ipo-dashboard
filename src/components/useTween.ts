@@ -10,7 +10,7 @@ export function useTween(target: (number | null)[], ms = 500): (number | null)[]
     const from = now.current, to = goal.current; let id = 0, t0 = -1;
     if (from.join() === key) return;
     const put = (v: (number | null)[]) => { now.current = v; setShown(v); };
-    const still = typeof window.matchMedia !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const still = typeof window.matchMedia !== 'function';   // 시험 환경에서만 바로 바꾼다
     if (still) { put(to); return; }
     const step = (t: number) => {
       if (t0 < 0) t0 = t;

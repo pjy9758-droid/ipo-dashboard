@@ -35,7 +35,7 @@ export function SlideLine({ memo, pick, on = pick ? '[aria-pressed="true"]:not([
     prev.current = { el, spot: to };
     const css = (p: Spot) => ({ left: `${p.x}px`, top: `${p.y}px`, width: `${p.w}px` });
     Object.assign(bar.style, css(to));
-    if (old && to.w && typeof bar.animate === 'function' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) bar.animate([css(old), css(to)], { duration: 280, easing: 'cubic-bezier(.25, .8, .25, 1)' });
+    if (old && to.w && typeof bar.animate === 'function') bar.animate([css(old), css(to)], { duration: 280, easing: 'cubic-bezier(.25, .8, .25, 1)' });
   };
   useLayout(place);   // 건수가 바뀌어 탭이 밀려도 따라가도록 그릴 때마다 잰다
   useLayout(() => {

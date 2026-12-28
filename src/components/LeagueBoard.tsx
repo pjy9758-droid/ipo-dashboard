@@ -4,6 +4,8 @@ import { MetaLine } from './MetaLine';
 import { Fragment, useState } from 'react';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { leagueSheets, typesText } from '@/lib/work-sheets';
 import Link from 'next/link';
 import type { IpoRecord, ListingType } from '@/lib/types';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -52,6 +54,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
           {label} 상장 {t.deals}건, 증권사 {t.rows.length}곳, 인수 총액 {eok(t.total)}
           {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}
         </p>
+        <XlsxButton title="리그테이블" asOf={asOf} note={[['상장 연도', label], ['순위 기준', keyLabel], ['상장 유형', typesText(types)]]} sheets={() => leagueSheets(t.rows)} />
       </header>
       <PcNote>휴대폰에서는 대표 딜 평균·최근 딜을 뺍니다. PC 화면에서 볼 수 있습니다.</PcNote>
 

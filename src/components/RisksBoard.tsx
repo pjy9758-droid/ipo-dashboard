@@ -7,10 +7,14 @@ import type { IpoRecord } from '@/lib/types';
 import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
 import { THEME_GROUPS } from '@/lib/themes';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
+import { riskSheets } from '@/lib/work-sheets';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { SlideLine } from './SlideLine';
 import s from './listings.module.css';
 import k from './risks.module.css';
+
+const FIRST_YEAR = 2016, SINCE = `${FIRST_YEAR}-01-01`;   // 예시는 신고서를 모은 2016년 상장사부터
 
 /** 투자위험요소 벤치마크: 같은 테마 회사들이 신고서에 쓴 위험을 유형별로, 고른 회사에 빠진 흔한 위험 */
 export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecord[]; risks: Record<string, RiskEntry>; themes: Record<string, { t: string[] }>; asOf: string }) {
@@ -31,9 +35,9 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   const pool = useMemo(() => useTheme ? withRisks.filter(r => (themes[r.id]?.t ?? []).some(t => t.includes(useTheme)) || (r.financials?.industry ?? '').includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
   const newest = useMemo(() => [...pool].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')), [pool]);
   const industries = useMemo(() => [...new Set(withRisks.map(r => r.financials?.industry).filter((x): x is string => !!x))].sort(), [withRisks]);
-  const bench = useMemo(() => riskBenchmark(pool, risks), [pool, risks]);
+  const bench = useMemo(() => riskBenchmark(pool, risks, SINCE), [pool, risks]);
   const peers = useMemo(() => (anchor ? pool.filter(r => r.id !== anchor.id) : pool), [pool, anchor]);   // 기준 회사는 비교 대상에서 뺀다
-  const peerBench = useMemo(() => riskBenchmark(peers, risks), [peers, risks]);
+  const peerBench = useMemo(() => riskBenchmark(peers, risks, SINCE), [peers, risks]);
   const mismatch = anchor && useTheme && !anchorTerms.some(t => t.includes(useTheme));
   const titles = useMemo(() => useTheme ? themeTitles(pool, risks) : [], [useTheme, pool, risks]);
   const anchorCats = useMemo(() => {
@@ -66,6 +70,8 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
       <header className={s.head}>
         <FitLine>투자위험 비교</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`최초 증권신고서의 사업위험·회사위험 제목을 유형으로 묶음, 기타위험(공통 문구)은 뺌, ${fmtYMD(asOf)} 수집`}</FitLine>
+        <XlsxButton title="투자위험 비교" asOf={asOf} note={[['기준 회사', anchor?.name ?? '없음'], ['테마·업종', useTheme || '전체']]}
+          sheets={() => riskSheets({ rows: tableRows, titles, pool: newest, risks, anchor: anchor?.name, gap, own })} />
       </header>
 
       <FilterBar>
@@ -132,29 +138,29 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
 
+      {started && <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>}
+      {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
+        <div data-box=""><div className={s.scroll}>
+          <table className={`${s.table} ${k.t}`}>
+            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>{FIRST_YEAR}년 이후 상장</small></th></tr></thead>
+            <tbody>{tableRows.map(x => (
+              <tr key={x.category} data-testid={`rk-${x.category}`}>
+                <td><b>{x.category}</b></td>
+                <td className={s.r}>{x.count}곳</td>
+                <td><span className={k.bar}><i style={{ width: pct(x.share) }} /></span> {pct(x.share)}</td>
+                <td className={k.ex}>{x.examples.length ? <Examples list={x.examples} /> : <i className={k.noEx}>{FIRST_YEAR}년 이후 상장사 예시 없음</i>}</td>
+              </tr>))}
+            </tbody>
+          </table>
+        </div></div>
+      )}
+
       {useTheme && (
         <section data-box="" data-testid="risk-companies" className={k.cards}>
           <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
           {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
           {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
         </section>
-      )}
-
-      {started && <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>}
-      {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
-        <div data-box=""><div className={s.scroll}>
-          <table className={`${s.table} ${k.t}`}>
-            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>2025년 이후 상장</small></th></tr></thead>
-            <tbody>{tableRows.map(x => (
-              <tr key={x.category} data-testid={`rk-${x.category}`}>
-                <td><b>{x.category}</b></td>
-                <td className={s.r}>{x.count}곳</td>
-                <td><span className={k.bar}><i style={{ width: pct(x.share) }} /></span> {pct(x.share)}</td>
-                <td className={k.ex}>{x.examples.length ? x.examples.map(e => <span key={e.id + e.title}><Link href={`/company/${e.id}/`}>{e.name}</Link> {e.title}</span>) : <i className={k.noEx}>2025년 이후 상장사 예시 없음</i>}</td>
-              </tr>))}
-            </tbody>
-          </table>
-        </div></div>
       )}
 
       {useTheme && (
@@ -184,6 +190,13 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const GROUPS = [['b', '사업위험'], ['c', '회사위험'], ['e', '기타위험']] as const;
 type Item = { t: string; s: string };
 type Detail = { b: Item[]; c: Item[]; e: Item[] };
+
+/** 예시 제목: 최근 상장부터 네 개, 누를 때마다 스무 개씩 더 */
+function Examples({ list }: { list: { id: string; name: string; title: string }[] }) {
+  const [n, setN] = useState(4), left = list.length - n;
+  return <>{list.slice(0, n).map(e => <span key={e.id + e.title}><Link href={`/company/${e.id}/`}>{e.name}</Link> {e.title}</span>)}
+    {list.length > 4 && <button type="button" className={k.exMore} onClick={() => setN(left > 0 ? n + 20 : 4)}>{left > 0 ? `${left}개 더 보기` : '접기'}</button>}</>;
+}
 
 /** 회사 하나의 위험 제목과 요약. 요약은 회사마다 따로 받는다 (없으면 제목만) */
 function RiskCard({ r, titles }: { r: IpoRecord; titles: RiskEntry }) {
