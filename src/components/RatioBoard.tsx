@@ -62,7 +62,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
         </Roll></div>
         <div className={s.years} data-testid="ratio-years">
           <p><b>연도별 신주모집과 구주매출 비율</b><span>신주모집</span><span>구주매출</span></p>
-          <div>{byYear.map(({ y, f }) => <button key={y} type="button" aria-current={!find && y === year ? 'true' : undefined} aria-label={`${y}년 ${f == null ? '공모 없음' : `신주모집 ${pct(f)}, 구주매출 ${pct(1 - f)}`}, 이 연도 보기`} onClick={() => { setQ(''); setYear(y); }}>
+          <div>{byYear.map(({ y, f }) => <button key={y} type="button" data-cursor="이 연도 보기" aria-current={!find && y === year ? 'true' : undefined} aria-label={`${y}년 ${f == null ? '공모 없음' : `신주모집 ${pct(f)}, 구주매출 ${pct(1 - f)}`}, 이 연도 보기`} onClick={() => { setQ(''); setYear(y); }}>
             <small>{f == null ? '–' : <><span data-full="">{pct(1 - f)}</span><span data-round="">{Math.round((1 - f) * 100)}<i>%</i></span></>}</small><span aria-hidden="true">{f != null && <><i data-anim="h" style={{ height: `${(1 - f) * 100}%` }} /><b hidden={f < .3}><span data-full="">{pct(f)}</span><span data-round="">{100 - Math.round((1 - f) * 100)}<i>%</i></span></b></>}</span><em><i>{y.slice(0, 2)}</i>{y.slice(2)}</em></button>)}</div>
         </div>
       </div>

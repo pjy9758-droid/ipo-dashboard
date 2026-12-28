@@ -23,4 +23,10 @@ describe('커서 꼬리표 (PC)', () => {
     expect(readFileSync('src/components/cursorhint.module.css', 'utf8')).toMatch(/pointer-events: none/);
     expect(readFileSync('src/app/layout.tsx', 'utf8')).toContain('<CursorHint />');
   });
+  it('정렬 단추와 펼침 단추에는 따로 적지 않아도 뜬다. 글자가 이미 보기·접기라고 말하는 단추는 되풀이하지 않는다', () => {
+    const text = (el: Element) => { fireEvent.pointerMove(el, { clientX: 10, clientY: 10 }); return screen.queryByTestId('cursor-hint')?.textContent ?? ''; };
+    render(<><table><thead><tr><th><button>공모금액</button></th></tr></thead></table><button aria-expanded="false">12건</button><button aria-expanded="true">9건</button><button aria-expanded="false">8건 모두 보기</button><input aria-expanded="false" aria-label="찾기" /><button data-cursor="이 연도 보기">2025</button><CursorHint /></>);
+    expect(['공모금액', '12건', '9건', '8건 모두 보기', '2025'].map(n => text(screen.getByRole('button', { name: n })))).toEqual(['정렬하기', '목록 보기 →', '접기', '', '이 연도 보기 →']);
+    expect(text(screen.getByLabelText('찾기'))).toBe('');
+  });
 });

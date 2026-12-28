@@ -88,7 +88,7 @@ export function TempMini({ records, today }: { records: IpoRecord[]; today: stri
   if (!t) return null;
   return (
     <>
-      <button type="button" className={`${s.mini} ${s[t.level]}`} data-testid="temp-mini" aria-expanded={open} aria-label={`IPO 온도 ${t.score}점, ${LEVEL[t.level].text}, 자세히 보기`} onClick={() => setOpen(o => !o)}><ThermoIcon score={t.score} />{t.score}점</button>
+      <button type="button" className={`${s.mini} ${s[t.level]}`} data-testid="temp-mini" data-cursor="자세히 보기" aria-expanded={open} aria-label={`IPO 온도 ${t.score}점, ${LEVEL[t.level].text}, 자세히 보기`} onClick={() => setOpen(o => !o)}><ThermoIcon score={t.score} />{t.score}점</button>
       {open && <div className={s.miniCard}><TempCard records={records} today={today} /></div>}
     </>
   );

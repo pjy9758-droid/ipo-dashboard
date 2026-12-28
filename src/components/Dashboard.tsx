@@ -231,7 +231,7 @@ function FilterBar({ filter, onChange }: { filter: Filter; onChange: (f: Filter)
   const tyText = offTypes.length === 0 ? '전체' : filter.types.length === 0 ? '없음' : filter.types.length <= 2 ? names(filter.types.map(t => TYPE_LABEL[t])) : `${names(offTypes.map(t => TYPE_LABEL[t]))} 제외`;
   const drop = (key: 'market' | 'type', label: string, text: string, changed: boolean, body: ReactNode) => (
     <div className={s.dd}>
-      <button type="button" aria-expanded={open === key} data-changed={changed ? '' : undefined} onClick={() => setOpen(open === key ? '' : key)}><em>{label}</em>{text}</button>
+      <button type="button" data-cursor="고르기" aria-expanded={open === key} data-changed={changed ? '' : undefined} onClick={() => setOpen(open === key ? '' : key)}><em>{label}</em>{text}</button>
       {open === key && <div className={s.ddMenu} role="group" aria-label={label} data-list="">{body}<p className={s.ddFoot}>여러 개 고를 수 있습니다</p></div>}
     </div>
   );
