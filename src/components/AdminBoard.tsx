@@ -14,7 +14,7 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 interface Run { createdAt: string; event: string; status: string; conclusion: string; minutes?: number }
 interface Visitors { daily: { date: string; views: number; visits: number; exact?: true }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[]; since?: string }
-interface ChatUsage { month: string; questions: number; costUsd: number; avgUsd: number; refused: number; refusals: { day: string; kind: string; q: string }[] }
+interface ChatUsage { month: string; questions: number; costUsd: number; avgUsd: number; refused: number; refusals: { day: string; kind: string }[] }
 interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string }; chat?: ChatUsage | { error: string } }
 const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투자 권유', offtopic: 'IPO 무관' };
 
@@ -155,8 +155,8 @@ export function AdminBoard() {
             <div><dt>질문당 평균</dt><dd>{c.questions ? `$${c.avgUsd.toFixed(3)}` : '–'}</dd></div>
             <div><dt>거절</dt><dd>{c.refused.toLocaleString()}건</dd></div>
           </dl>
-          {c.refusals.length > 0 && <table className={s.table}><thead><tr><th>날짜</th><th>종류</th><th>질문 앞부분</th></tr></thead>
-            <tbody>{c.refusals.slice(0, 30).map((x, i) => <tr key={i}><td>{md(x.day)}</td><td>{KIND_LABEL[x.kind] ?? x.kind}</td><td>{x.q}</td></tr>)}</tbody></table>}
+          {c.refusals.length > 0 && <table className={s.table}><thead><tr><th>날짜</th><th>종류</th></tr></thead>
+            <tbody>{c.refusals.slice(0, 30).map((x, i) => <tr key={i}><td>{md(x.day)}</td><td>{KIND_LABEL[x.kind] ?? x.kind}</td></tr>)}</tbody></table>}
         </>}
       </section>
 

@@ -97,3 +97,16 @@ describe('AI 질문 거절과 설정', () => {
     expect(r.status).toBe(503); expect(n.calls).toBe(0);
   });
 });
+
+describe('AI 질문: 억울하게 줄지 않고, 질문 내용은 남기지 않는다', () => {
+  it('답을 못 만든 오류는 횟수에서 도로 뺀다', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: Date.now() + 22 * 60_000 }); const s = site();
+    claude({ data: 500 }); for (let i = 0; i < 4; i++) expect((await s.ask('r1', undefined, 'browser-r1')).status).toBe(502);
+    claude({ output: 0 }); expect(await (await s.ask('r1', undefined, 'browser-r1')).json()).toMatchObject({ left: 2 });
+  });
+  it('전에 저장한 질문 앞부분을 지우고, 새 거절에도 적지 않는다', async () => {
+    claude(); const s = site({ [`refusals:${month()}`]: JSON.stringify([{ day: '2026-12-21', kind: 'dev', q: '홈페이지 메뉴 바꿔줘' }]) });
+    await s.ask('p1', '파이썬 코드 짜줘'); const r = JSON.stringify(await s.stats());
+    expect(r).toContain('2026-12-21'); expect(r).not.toContain('홈페이지'); expect(r).not.toContain('파이썬'); expect(JSON.stringify([...s.kv.m])).not.toContain('홈페이지');
+  });
+});

@@ -3,8 +3,12 @@ import type { ChatCompany } from '../../src/lib/chat-data';
 
 export interface Kv { get(key: string): Promise<string | null>; put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void> }
 
-export interface Limits { perIp: number; perDay: number; monthCapUsd: number }
-export const DEFAULT_LIMITS: Limits = { perIp: 3, perDay: 30, monthCapUsd: 20 };
+/** perIp는 한 사람(브라우저), perNet은 한 인터넷 주소의 하루 횟수. 사무실이나 와이파이는 여럿이 주소 하나를 쓴다 */
+export interface Limits { perIp: number; perNet?: number; perDay: number; monthCapUsd: number }
+export const DEFAULT_LIMITS: Limits = { perIp: 3, perNet: 15, perDay: 30, monthCapUsd: 20 };
+const NET_STRIKES = 9;   // 한 인터넷 주소에서 하루에 이만큼 거절되면 그 주소를 막는다
+/** 횟수를 세는 자리: 사람(브라우저 기록, 없으면 주소)과 인터넷 주소 */
+const countersOf = (day: string, ip: string, cid?: string) => ({ me: `${day}:c:${cid ?? `ip-${ip}`}`, net: `${day}:${ip}` });
 /** 질문 하나를 받을 때 미리 잡아 두는 돈: 다섯 번 부르고 매번 길게 답했을 때를 넉넉히 본 값. 끝나면 풀고 실제 쓴 돈만 남긴다 */
 export const RESERVE_USD = 1;
 const HOLD_MS = 15 * 60_000;   // 답하다 끊겨 풀리지 않은 것은 15분 뒤 없는 것으로 본다
@@ -26,18 +30,27 @@ export async function takeQuota(kv: Kv, ip: string, now: Date, lim: Limits = DEF
   if (spent + (holds.length + 1) * RESERVE_USD > lim.monthCapUsd) return { ok: false, reason: '지금 답하는 질문이 많습니다. 잠시 뒤 다시 시도해 주세요.' };
   const total = Number(await kv.get(`day:${day}`) ?? 0);
   if (total >= lim.perDay) return { ok: false, reason: '오늘 전체 질문 수가 다 찼습니다. 내일 다시 이용해 주세요.' };
-  // IP와 브라우저 기록을 둘 다 센다: IP만 바꾸거나 브라우저만 바꿔서는 다시 묻지 못한다
-  const who = [`${day}:${ip}`, ...(cid ? [`${day}:c:${cid}`] : [])];
-  for (const w of who) if (Number(await kv.get(`strike:${w}`) ?? 0) >= STRIKES) return { ok: false, reason: '거절된 질문이 많아 오늘은 더 이용할 수 없습니다. 내일 다시 이용해 주세요.' };
-  const counts = await Promise.all(who.map(async w => Number(await kv.get(`ip:${w}`) ?? 0)));
-  const mine = Math.max(...counts);
+  // 사람마다 세되, 브라우저 기록을 바꿔 가며 묻는 것은 인터넷 주소의 넉넉한 한도로 막는다
+  const { me, net } = countersOf(day, ip, cid), n = async (k: string) => Number(await kv.get(k) ?? 0), perNet = lim.perNet ?? lim.perIp;
+  if (await n(`strike:${me}`) >= STRIKES || await n(`strike:${net}`) >= NET_STRIKES) return { ok: false, reason: '거절된 질문이 많아 오늘은 더 이용할 수 없습니다. 내일 다시 이용해 주세요.' };
+  const mine = await n(`ip:${me}`), ours = await n(`ip:${net}`);
   if (mine >= lim.perIp) return { ok: false, reason: `질문은 하루 ${lim.perIp}번까지입니다. 내일 다시 이용해 주세요.` };
+  if (ours >= perNet) return { ok: false, reason: `같은 인터넷(사무실, 와이파이)에서 하루에 물을 수 있는 ${perNet}번을 다 썼습니다. 내일 다시 이용해 주세요.` };
   await kv.put(`day:${day}`, String(total + 1), { expirationTtl: 3 * 86400 });
-  for (let i = 0; i < who.length; i++) await kv.put(`ip:${who[i]}`, String(counts[i] + 1), { expirationTtl: 2 * 86400 });
+  await kv.put(`ip:${me}`, String(mine + 1), { expirationTtl: 2 * 86400 }); await kv.put(`ip:${net}`, String(ours + 1), { expirationTtl: 2 * 86400 });
   const hold = crypto.randomUUID();
   await kv.put('holds', JSON.stringify([...holds, { id: hold, until: now.getTime() + HOLD_MS }]));
-  return { ok: true, left: lim.perIp - mine - 1, hold };
+  return { ok: true, left: Math.min(lim.perIp - mine, perNet - ours) - 1, hold };
 }
+
+/** 오류로 답을 못 만들었으면 센 횟수를 도로 뺀다 */
+export async function giveBack(kv: Kv, ip: string, now: Date, cid?: string): Promise<void> {
+  const { day } = kstStamp(now), { me, net } = countersOf(day, ip, cid);
+  for (const k of [`ip:${me}`, `ip:${net}`, `day:${day}`]) await kv.put(k, String(Math.max(0, Number(await kv.get(k) ?? 0) - 1)), { expirationTtl: 3 * 86400 });
+}
+
+/** 전에 저장한 거절 기록에서 질문 앞부분을 지운다 (질문 내용은 남기지 않는다) */
+export const withoutText = (list: string): string => JSON.stringify((JSON.parse(list) as { day: string; kind: string }[]).map(({ day, kind }) => ({ day, kind })));
 
 /** 쓴 비용을 이달 합계에 더한다 (백만분의 1달러 단위) */
 export async function addCost(kv: Kv, now: Date, usd: number): Promise<void> {
@@ -110,14 +123,15 @@ export const isRefusalAnswer = (a: string) => a.trim().startsWith(REFUSAL_TEXT) 
 export const STRIKES = 3;
 export type RefusalKind = 'dev' | 'advice' | 'offtopic';
 
-/** 거절 기록: 그 사람의 오늘 거절 수 +1, 이달 목록에 날짜·종류·질문 앞 30자 (IP는 남기지 않음) */
-export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: RefusalKind, q: string, cid?: string): Promise<void> {
+/** 거절 기록: 그 사람의 오늘 거절 수 +1, 이달 목록에 날짜와 종류만 (질문 내용과 IP는 남기지 않음) */
+export async function recordRefusal(kv: Kv, ip: string, now: Date, kind: RefusalKind, cid?: string): Promise<void> {
   const { day, month } = kstStamp(now);
-  for (const sk of [`strike:${day}:${ip}`, ...(cid ? [`strike:${day}:c:${cid}`] : [])])
+  const { me, net } = countersOf(day, ip, cid);
+  for (const sk of [`strike:${me}`, `strike:${net}`])
     await kv.put(sk, String(Number(await kv.get(sk) ?? 0) + 1), { expirationTtl: 2 * 86400 });
   const lk = `refusals:${month}`;
-  const list = JSON.parse(await kv.get(lk) ?? '[]') as { day: string; kind: RefusalKind; q: string }[];
-  list.unshift({ day, kind, q: [...q.replace(/\s+/g, ' ').trim()].slice(0, 30).join('') });
+  const list = JSON.parse(await kv.get(lk) ?? '[]') as { day: string; kind: RefusalKind }[];
+  list.unshift({ day, kind });
   await kv.put(lk, JSON.stringify(list.slice(0, 200)), { expirationTtl: 62 * 86400 });
   const ck = `refused:${month}`;
   await kv.put(ck, String(Number(await kv.get(ck) ?? 0) + 1), { expirationTtl: 62 * 86400 });
@@ -138,7 +152,7 @@ export async function monthStats(kv: Kv, now: Date) {
   const costUsd = Number(await kv.get(`cost:${month}`) ?? 0) / 1e6;
   return { month, questions, costUsd, avgUsd: questions ? costUsd / questions : 0,
     refused: Number(await kv.get(`refused:${month}`) ?? 0),
-    refusals: JSON.parse(await kv.get(`refusals:${month}`) ?? '[]') as { day: string; kind: RefusalKind; q: string }[] };
+    refusals: JSON.parse(await kv.get(`refusals:${month}`) ?? '[]') as { day: string; kind: RefusalKind }[] };
 }
 
 /** Cloudflare Turnstile(봇 확인) 토큰 검사 */

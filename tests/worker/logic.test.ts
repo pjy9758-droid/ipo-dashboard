@@ -130,21 +130,21 @@ describe('refusals and stats', () => {
   });
   it('blocks a visitor for the day after 3 refusals, without touching others', async () => {
     const kv = memKv();
-    for (let i = 0; i < 3; i++) await recordRefusal(kv, '9.9.9.9', now, 'dev', `코드 짜줘 ${i}`);
+    for (let i = 0; i < 3; i++) await recordRefusal(kv, '9.9.9.9', now, 'dev');
     const r = await takeQuota(kv, '9.9.9.9', now);
     expect(r.ok).toBe(false);
     expect(r.ok ? '' : r.reason).toContain('거절');
     expect((await takeQuota(kv, '8.8.8.8', now)).ok).toBe(true);
   });
-  it('keeps the month count, cost and refusals (question cut to 30 chars, no IP)', async () => {
+  it('keeps the month count, cost and refusals (no question text, no IP)', async () => {
     const kv = memKv();
     await recordQuestion(kv, now, 0.2); await recordQuestion(kv, now, 0.1);
-    await recordRefusal(kv, '1.2.3.4', now, 'offtopic', '가'.repeat(50));
+    await recordRefusal(kv, '1.2.3.4', now, 'offtopic');
     const s = await monthStats(kv, now);
     expect(s).toMatchObject({ month: '2026-12', questions: 2, refused: 1 });
     expect(s.costUsd).toBeCloseTo(0.3);
     expect(s.avgUsd).toBeCloseTo(0.15);
-    expect(s.refusals[0]).toEqual({ day: '2026-12-21', kind: 'offtopic', q: '가'.repeat(30) });
+    expect(s.refusals[0]).toEqual({ day: '2026-12-21', kind: 'offtopic' });
     expect(JSON.stringify(s)).not.toContain('1.2.3.4');
   });
 });
@@ -161,7 +161,7 @@ describe('browser id quota', () => {
   });
   it('strikes follow the browser too', async () => {
     const kv = memKv();
-    for (let i = 0; i < 3; i++) await recordRefusal(kv, `ip${i}`, now, 'dev', 'x', 'b9');
+    for (let i = 0; i < 3; i++) await recordRefusal(kv, `ip${i}`, now, 'dev', 'b9');
     expect((await takeQuota(kv, 'ip-new', now, undefined, 'b9')).ok).toBe(false);
   });
   it('the site-wide limit is 30 a day', () => {
@@ -178,5 +178,21 @@ describe('verifyTurnstile', () => {
     const bad = async () => new Response(JSON.stringify({ success: false }));
     expect(await verifyTurnstile(bad as typeof fetch, 'sec', 'tok', '1.1.1.1')).toBe(false);
     expect(await verifyTurnstile(ok as typeof fetch, 'sec', '', '1.1.1.1')).toBe(false);   // 토큰 없음
+  });
+});
+
+describe('같은 사무실, 같은 와이파이(IP 하나)를 여럿이 쓸 때', () => {
+  const lim = { perIp: 3, perNet: 5, perDay: 30, monthCapUsd: 20 };
+  it('동료가 쓴 횟수가 내 횟수에서 빠지지 않는다', async () => {
+    const kv = memKv(); for (let i = 0; i < 3; i++) await takeQuota(kv, 'office', now, lim, 'browser-a');
+    expect((await takeQuota(kv, 'office', now, lim, 'browser-a')).ok).toBe(false); expect(await takeQuota(kv, 'office', now, lim, 'browser-b')).toMatchObject({ ok: true, left: 1 });   // 3번 중 남은 2번이지만 이 인터넷에 1번만 남음
+  });
+  it('브라우저 기록을 바꿔 가며 물어도 한 인터넷에서는 정해 둔 만큼만', async () => {
+    const kv = memKv(), r = []; for (let i = 0; i < 6; i++) r.push(await takeQuota(kv, 'office', now, lim, `browser-${i}`)); expect(r.map(x => x.ok)).toEqual([true, true, true, true, true, false]); expect((r[5] as { reason: string }).reason).toContain('같은 인터넷');
+  });
+  it('기본값은 한 사람 3번, 한 인터넷 15번', () => { expect(DEFAULT_LIMITS).toMatchObject({ perIp: 3, perNet: 15 }); });
+  it('동료의 거절 3번으로 나까지 막히지 않는다', async () => {
+    const kv = memKv(); for (let i = 0; i < 3; i++) await recordRefusal(kv, 'office', now, 'dev', 'browser-a');
+    expect((await takeQuota(kv, 'office', now, lim, 'browser-a')).ok).toBe(false); expect((await takeQuota(kv, 'office', now, lim, 'browser-b')).ok).toBe(true);
   });
 });

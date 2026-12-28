@@ -134,8 +134,8 @@ export default {
     // 봇 확인 (Turnstile 비밀값이 있을 때만)
     if (env.TURNSTILE_SECRET && !(await verifyTurnstile(fetch, env.TURNSTILE_SECRET, body.token ?? '', ip))) return json({ error: '봇 확인을 다시 해 주세요.' }, 403, h);
     // 개발·사이트 변경·지시 우회, 투자 권유 요청은 횟수도 쓰지 않고 바로 거절한다 (거절이 쌓이면 그날은 차단)
-    if (isDevRequest(question)) { await meter.refuse(ip, 'dev', question, cid); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
-    if (isAdviceRequest(question)) { await meter.refuse(ip, 'advice', question, cid); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
+    if (isDevRequest(question)) { await meter.refuse(ip, 'dev', cid); return json({ error: 'AI에게 묻기는 IPO 자료 질문에만 답합니다. 개발이나 사이트 변경 요청은 받지 않습니다.' }, 200, h); }
+    if (isAdviceRequest(question)) { await meter.refuse(ip, 'advice', cid); return json({ error: '투자 판단이나 종목 추천은 하지 않습니다. 공개된 IPO 자료만 알려 드립니다.' }, 200, h); }
 
     const quota = await meter.take(ip, cid);
     if (!quota.ok) return json({ error: quota.reason }, 429, h);
@@ -156,7 +156,7 @@ export default {
           if (res.stop_reason === 'refusal') return json({ error: '이 질문에는 답할 수 없습니다.' }, 200, h);
           if (res.stop_reason !== 'tool_use') {
             const answer = sanitizeAnswer(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('\n').trim());
-            if (isRefusalAnswer(answer)) { await meter.refuse(ip, 'offtopic', question, cid); return json({ error: answer, left: quota.left }, 200, h); }
+            if (isRefusalAnswer(answer)) { await meter.refuse(ip, 'offtopic', cid); return json({ error: answer, left: quota.left }, 200, h); }
             return json({ answer, sources: [...used].map(id => ({ id, name: data.find(c => c.id === id)?.n ?? id })), left: quota.left }, 200, h);
           }
           messages.push({ role: 'assistant', content: res.content });
@@ -173,6 +173,7 @@ export default {
         }
         return json({ error: '답을 만들지 못했습니다. 질문을 더 좁혀 주세요.' }, 200, h);
       } catch (e) {
+        await meter.back(ip, cid).catch(() => undefined);   // 우리 쪽 오류로 답을 못 했으니 횟수를 돌려준다
         return json({ error: e instanceof Anthropic.APIError && e.status === 429 ? '잠시 뒤 다시 시도해 주세요.' : '답을 만드는 중 문제가 생겼습니다.' }, 502, h);
       } finally {
         await meter.done(quota.hold).catch(e => console.error(`meter: ${(e as Error).message}`));

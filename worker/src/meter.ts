@@ -1,9 +1,9 @@
-import { takeQuota, addCost, recordQuestion, recordRefusal, monthStats, type Kv, type RefusalKind } from './logic';
+import { takeQuota, giveBack, kstStamp, withoutText, addCost, recordQuestion, recordRefusal, monthStats, type Kv, type RefusalKind } from './logic';
 
 interface Sql { exec(q: string, ...a: unknown[]): { toArray(): unknown[] } }
 type Quota = Awaited<ReturnType<typeof takeQuota>>;
 type Op = { op: 'take'; ip: string; cid?: string } | { op: 'cost'; usd: number } | { op: 'done'; hold: string }
-  | { op: 'refuse'; ip: string; kind: RefusalKind; q: string; cid?: string } | { op: 'stats' };
+  | { op: 'refuse'; ip: string; kind: RefusalKind; cid?: string } | { op: 'back'; ip: string; cid?: string } | { op: 'stats' };
 
 /** AI 질문 계수기 (Durable Object 하나): 질문 수, 비용, 거절을 한 번에 하나씩 처리한다.
  *  KV는 읽고 쓰는 사이에 다른 요청이 끼어들어, 한꺼번에 물으면 한도를 넘길 수 있었다 */
@@ -26,13 +26,26 @@ export class ChatMeter {
     this.last = run.catch(() => undefined);
     return Response.json(await run ?? null);
   }
+  /** 예전에 저장한 질문 앞부분을 한 번 지운다 (계수기와 옮기기 전 KV 모두) */
+  private async dropTexts(now: Date) {
+    if (await this.kv.get('no-texts')) return;
+    const m = kstStamp(now).month, before = new Date(Date.UTC(Number(m.slice(0, 4)), Number(m.slice(5)) - 2, 1)).toISOString().slice(0, 7);
+    for (const k of [`refusals:${m}`, `refusals:${before}`]) {
+      const own = await this.kv.get(k), old = await this.env.CHAT_KV.get(k);
+      if (own) await this.kv.put(k, withoutText(own), { expirationTtl: 62 * 86400 });
+      if (old) await this.env.CHAT_KV.put(k, withoutText(old), { expirationTtl: 62 * 86400 });
+    }
+    await this.kv.put('no-texts', '1');
+  }
   private async run(b: Op, now: Date): Promise<unknown> {
     this.ctx.storage.sql.exec('DELETE FROM kv WHERE exp < ?', Date.now());
+    await this.dropTexts(now);
     switch (b.op) {
       case 'take': return takeQuota(this.kv, b.ip, now, undefined, b.cid);
       case 'cost': return addCost(this.kv, now, b.usd);
       case 'done': return recordQuestion(this.kv, now, 0, b.hold);
-      case 'refuse': return recordRefusal(this.kv, b.ip, now, b.kind, b.q, b.cid);
+      case 'refuse': return recordRefusal(this.kv, b.ip, now, b.kind, b.cid);
+      case 'back': return giveBack(this.kv, b.ip, now, b.cid);
       case 'stats': return monthStats(this.kv, now);
     }
   }
@@ -50,7 +63,8 @@ export function meterOf(ns: MeterNs, now: Date) {
     take: (ip: string, cid?: string) => call<Quota>({ op: 'take', ip, cid }),
     cost: (usd: number) => call<null>({ op: 'cost', usd }),
     done: (hold: string) => call<null>({ op: 'done', hold }),
-    refuse: (ip: string, kind: RefusalKind, q: string, cid?: string) => call<null>({ op: 'refuse', ip, kind, q, cid }),
+    refuse: (ip: string, kind: RefusalKind, cid?: string) => call<null>({ op: 'refuse', ip, kind, cid }),
+    back: (ip: string, cid?: string) => call<null>({ op: 'back', ip, cid }),
     stats: () => call<Awaited<ReturnType<typeof monthStats>>>({ op: 'stats' }),
   };
 }

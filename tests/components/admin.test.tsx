@@ -112,7 +112,7 @@ describe('방문자 그래프', () => {
 describe('관리자: AI에게 묻기 사용 현황', () => {
   it('shows questions, cost, average per question and refused questions', async () => {
     const chat = { month: '2026-12', questions: 4, costUsd: 0.6, avgUsd: 0.15, refused: 2,
-      refusals: [{ day: '2026-12-21', kind: 'dev', q: '파이썬 코드 짜줘' }, { day: '2026-12-21', kind: 'advice', q: '지금 사도 돼?' }] };
+      refusals: [{ day: '2026-12-21', kind: 'dev' }, { day: '2026-12-21', kind: 'advice' }] };
     const pack = await encryptJson({ ...payload, chat }, 'right');
     vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(pack), { status: 200 })));
     render(<AdminBoard />); login('right');
@@ -122,7 +122,7 @@ describe('관리자: AI에게 묻기 사용 현황', () => {
     expect(box.textContent).toContain('$0.150');
     expect(box.textContent).toContain('거절2건');
     expect(box.textContent).toContain('개발 요청');
-    expect(box.textContent).toContain('파이썬 코드 짜줘');
+    expect(box.textContent).toContain('개발 요청'); expect(box.textContent).not.toContain('질문 앞부분');
     expect(box.textContent).toContain('투자 권유');
   });
 });
