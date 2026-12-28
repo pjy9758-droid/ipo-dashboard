@@ -270,3 +270,11 @@ describe('KIND 공모기업 목록에 없는 신고서', () => {
   });
   it('a withdrawn filing leaves the company waiting, without a filing date', () => { expect(mergeSources(input({ withdrawn: true })).records[0].dates.registrationFiled).toBeUndefined(); });
 });
+
+describe('표기만 다른 스팩은 하나로 (사용자가 찾은 오류, 2026-12-28)', () => {
+  it('케이비제34호스팩의 심사와 KB제34호스팩의 상장이 한 기록이 된다', () => {
+    const { records, moves } = mergeSources({ ...empty, preReviews: [pr('케이비제34호스팩', '2026-06-12', 'approved'), pr('케이비제35호스팩', '2026-06-20', 'approved')], offerings: [off('KB제34호스팩', '2026-08-13', { listing: '2026-09-22' })] });
+    expect(records.map(r => r.name)).toEqual(['KB제34호스팩', '케이비제35호스팩']); expect(records[0].dates).toMatchObject({ preReviewFiled: '2026-06-12', listing: '2026-09-22' }); expect(records[0].formerNames).toBeUndefined(); expect(Object.values(moves)).toEqual([records[0].id]);
+  });
+  it('회사나 번호가 다르면 합치지 않는다', () => { for (const [a, b] of [['한국제4호스팩', '한국14호스팩'], ['신한제5호스팩', '신영5호스팩'], ['케이비전자', 'KB전자']]) expect(mergeSources({ ...empty, preReviews: [pr(a, '2026-06-12', 'approved')], offerings: [off(b, '2026-08-13')] }).records).toHaveLength(2); });
+});

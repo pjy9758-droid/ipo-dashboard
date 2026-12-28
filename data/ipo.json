@@ -1889,22 +1889,56 @@
  },
  {
   "id": "nbf136732-20160407",
-  "name": "한국제4호스팩",
+  "name": "한국4호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
    "preReviewFiled": "2016-04-07",
-   "reviewResult": "2016-04-29"
+   "reviewResult": "2016-04-29",
+   "registrationFiled": "2016-05-13",
+   "demandForecastStart": "2016-06-07",
+   "demandForecastEnd": "2016-06-08",
+   "subscriptionStart": "2016-06-13",
+   "subscriptionEnd": "2016-06-14",
+   "listing": "2016-06-22",
+   "payment": "2016-06-16",
+   "allotmentNotice": "2016-06-16"
   },
   "offer": {
    "underwriters": [
     "한국투자증권(주)"
+   ],
+   "finalPrice": 2000,
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "한국투자증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 300000000
+    }
    ]
   },
-  "results": {},
-  "prices": {},
+  "results": {
+   "retailCompetition": 0.37427
+  },
+  "prices": {
+   "firstDayClose": 1870,
+   "adjOfferPrice": 1938,
+   "month1": 1953,
+   "month3": 1987,
+   "month6": 1933,
+   "year1": 1933,
+   "latest": 2055,
+   "latestDate": "2026-12-21"
+  },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160406000044"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20160406000044",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160513002601"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -1913,7 +1947,8 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "corpCode": "01130937"
  },
  {
   "id": "01084364-20160408",
@@ -28399,22 +28434,56 @@
  },
  {
   "id": "n5c63caf2-20190123",
-  "name": "케이비제17호스팩",
+  "name": "케이비17호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
    "preReviewFiled": "2019-01-23",
-   "reviewResult": "2019-02-15"
+   "reviewResult": "2019-02-15",
+   "registrationFiled": "2019-02-18",
+   "demandForecastStart": "2019-03-13",
+   "demandForecastEnd": "2019-03-14",
+   "subscriptionStart": "2019-03-18",
+   "subscriptionEnd": "2019-03-19",
+   "listing": "2019-03-27",
+   "payment": "2019-03-21",
+   "allotmentNotice": "2019-03-21"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
+   ],
+   "finalPrice": 2000,
+   "amountKrw": 10000000000,
+   "priceBandLow": 2000,
+   "shares": 5000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 5000000,
+     "amount": 10000000000,
+     "fee": 350000000
+    }
    ]
   },
-  "results": {},
-  "prices": {},
+  "results": {
+   "institutionalCompetition": 1.95,
+   "retailCompetition": 1.49171
+  },
+  "prices": {
+   "firstDayClose": 2000,
+   "month1": 2025,
+   "month3": 2145,
+   "month6": 2120,
+   "year1": 2020,
+   "latest": 2040,
+   "latestDate": "2026-12-21"
+  },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190121000073"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190121000073",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190218000849"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -28423,7 +28492,24 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "statements": [
+   {
+    "year": 2019,
+    "assets": 19908329211991,
+    "liabilities": 12073446182200000000,
+    "equity": 7.83488303461e+26,
+    "revenue": -7.759240775924011e+22
+   },
+   {
+    "year": 2019,
+    "assets": 461070000461,
+    "liabilities": 16982402,
+    "equity": 45937176046100000000
+   }
+  ],
+  "track": "general",
+  "corpCode": "01351114"
  },
  {
   "id": "01351822-20190130",
@@ -127092,22 +127178,63 @@
  },
  {
   "id": "n80fd204d-20260612",
-  "name": "케이비제34호스팩",
+  "name": "KB제34호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
    "preReviewFiled": "2026-06-12",
-   "reviewResult": "2026-07-29"
+   "reviewResult": "2026-07-29",
+   "registrationFiled": "2026-08-13",
+   "demandForecastStart": "2026-09-04",
+   "demandForecastEnd": "2026-09-07",
+   "subscriptionStart": "2026-09-10",
+   "subscriptionEnd": "2026-09-11",
+   "listing": "2026-09-22",
+   "payment": "2026-09-15",
+   "refund": "2026-09-15",
+   "allotmentNotice": "2026-09-15"
   },
   "offer": {
    "underwriters": [
     "KB증권(주)"
+   ],
+   "finalPrice": 2000,
+   "amountKrw": 14000000000,
+   "priceBandLow": 2000,
+   "shares": 7000000,
+   "faceValue": 100,
+   "syndicate": [
+    {
+     "name": "케이비증권",
+     "role": "대표",
+     "shares": 7000000,
+     "amount": 14000000000,
+     "fee": 490000000
+    }
    ]
   },
-  "results": {},
-  "prices": {},
+  "results": {
+   "institutionalCompetition": 1232.51,
+   "lockupRatio": 0.00007804408238858783,
+   "bids": {
+    "above": 0,
+    "top": 0,
+    "within": 1978,
+    "bottom": 0,
+    "below": 0
+   },
+   "retailCompetition": 397.32881142857144
+  },
+  "prices": {
+   "firstDayClose": 1914,
+   "month1": 1900,
+   "month3": 1889,
+   "latest": 1887,
+   "latestDate": "2026-12-24"
+  },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260605000248"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20260605000248",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001038"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -127133,7 +127260,9 @@
    "auditor": "삼덕회계법인",
    "listingShares": 7210000,
    "offerShares": 7000000
-  }
+  },
+  "track": "general",
+  "corpCode": "02032155"
  },
  {
   "id": "02029258-20260612",
@@ -133510,58 +133639,6 @@
   "track": "general"
  },
  {
-  "id": "01130937-20160513",
-  "name": "한국4호스팩",
-  "market": "KOSDAQ",
-  "listingType": "spac",
-  "dates": {
-   "registrationFiled": "2016-05-13",
-   "demandForecastStart": "2016-06-07",
-   "demandForecastEnd": "2016-06-08",
-   "subscriptionStart": "2016-06-13",
-   "subscriptionEnd": "2016-06-14",
-   "listing": "2016-06-22",
-   "payment": "2016-06-16",
-   "allotmentNotice": "2016-06-16"
-  },
-  "offer": {
-   "underwriters": [
-    "한국투자증권(주)"
-   ],
-   "finalPrice": 2000,
-   "amountKrw": 10000000000,
-   "priceBandLow": 2000,
-   "shares": 5000000,
-   "faceValue": 100,
-   "syndicate": [
-    {
-     "name": "한국투자증권",
-     "role": "대표",
-     "shares": 5000000,
-     "amount": 10000000000,
-     "fee": 300000000
-    }
-   ]
-  },
-  "results": {
-   "retailCompetition": 0.37427
-  },
-  "prices": {
-   "firstDayClose": 1870,
-   "adjOfferPrice": 1938,
-   "month1": 1953,
-   "month3": 1987,
-   "month6": 1933,
-   "year1": 1933,
-   "latest": 2055,
-   "latestDate": "2026-12-21"
-  },
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160513002601"
-  },
-  "corpCode": "01130937"
- },
- {
   "id": "01160512-20160601",
   "name": "헝셩그룹",
   "market": "KOSDAQ",
@@ -135940,74 +136017,6 @@
     "assets": 420000000420,
     "liabilities": 19478002,
     "equity": 41805220042000000000
-   }
-  ],
-  "track": "general"
- },
- {
-  "id": "01351114-20190218",
-  "name": "케이비17호스팩",
-  "market": "KOSDAQ",
-  "listingType": "spac",
-  "dates": {
-   "registrationFiled": "2019-02-18",
-   "demandForecastStart": "2019-03-13",
-   "demandForecastEnd": "2019-03-14",
-   "subscriptionStart": "2019-03-18",
-   "subscriptionEnd": "2019-03-19",
-   "listing": "2019-03-27",
-   "payment": "2019-03-21",
-   "allotmentNotice": "2019-03-21"
-  },
-  "offer": {
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "finalPrice": 2000,
-   "amountKrw": 10000000000,
-   "priceBandLow": 2000,
-   "shares": 5000000,
-   "faceValue": 100,
-   "syndicate": [
-    {
-     "name": "케이비증권",
-     "role": "대표",
-     "shares": 5000000,
-     "amount": 10000000000,
-     "fee": 350000000
-    }
-   ]
-  },
-  "results": {
-   "institutionalCompetition": 1.95,
-   "retailCompetition": 1.49171
-  },
-  "prices": {
-   "firstDayClose": 2000,
-   "month1": 2025,
-   "month3": 2145,
-   "month6": 2120,
-   "year1": 2020,
-   "latest": 2040,
-   "latestDate": "2026-12-21"
-  },
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190218000849"
-  },
-  "corpCode": "01351114",
-  "statements": [
-   {
-    "year": 2019,
-    "assets": 19908329211991,
-    "liabilities": 12073446182200000000,
-    "equity": 7.83488303461e+26,
-    "revenue": -7.759240775924011e+22
-   },
-   {
-    "year": 2019,
-    "assets": 461070000461,
-    "liabilities": 16982402,
-    "equity": 45937176046100000000
    }
   ],
   "track": "general"
@@ -138775,65 +138784,5 @@
   "results": {},
   "prices": {},
   "links": {}
- },
- {
-  "id": "02032155-20260813",
-  "name": "KB제34호스팩",
-  "market": "KOSDAQ",
-  "listingType": "spac",
-  "dates": {
-   "registrationFiled": "2026-08-13",
-   "demandForecastStart": "2026-09-04",
-   "demandForecastEnd": "2026-09-07",
-   "subscriptionStart": "2026-09-10",
-   "subscriptionEnd": "2026-09-11",
-   "listing": "2026-09-22",
-   "payment": "2026-09-15",
-   "refund": "2026-09-15",
-   "allotmentNotice": "2026-09-15"
-  },
-  "offer": {
-   "underwriters": [
-    "KB증권(주)"
-   ],
-   "finalPrice": 2000,
-   "amountKrw": 14000000000,
-   "priceBandLow": 2000,
-   "shares": 7000000,
-   "faceValue": 100,
-   "syndicate": [
-    {
-     "name": "케이비증권",
-     "role": "대표",
-     "shares": 7000000,
-     "amount": 14000000000,
-     "fee": 490000000
-    }
-   ]
-  },
-  "results": {
-   "institutionalCompetition": 1232.51,
-   "lockupRatio": 0.00007804408238858783,
-   "bids": {
-    "above": 0,
-    "top": 0,
-    "within": 1978,
-    "bottom": 0,
-    "below": 0
-   },
-   "retailCompetition": 397.32881142857144
-  },
-  "prices": {
-   "firstDayClose": 1914,
-   "month1": 1900,
-   "month3": 1889,
-   "latest": 1887,
-   "latestDate": "2026-12-24"
-  },
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260813001038"
-  },
-  "corpCode": "02032155",
-  "track": "general"
  }
 ]

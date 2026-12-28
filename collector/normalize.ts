@@ -11,6 +11,12 @@ export function normalizeName(name: string): string {
     .toLowerCase();
 }
 
+/** 스팩 이름의 표기 차이(케이비/KB, 제34호/34호)를 없앤 키. 번호가 있는 스팩이 아니면 undefined */
+export function spacKey(name: string): string | undefined {
+  const n = normalizeName(name); if (!/스팩|spac/.test(n) || !/\d/.test(n)) return undefined;
+  return n.replace(/케이비/g, 'kb').replace(/엔에이치/g, 'nh').replace(/spac/g, '스팩').replace(/제(?=\d)/g, '');
+}
+
 /** KIND 상장유형 원문(hint)을 우선하고, 없으면 회사명으로 분류한다. */
 export function classifyListingType(name: string, hint?: string): ListingType {
   const h = (hint ?? '').replace(/\s/g, '');

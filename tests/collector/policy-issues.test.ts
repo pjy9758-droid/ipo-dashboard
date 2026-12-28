@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { applyChanges, bodyOf, isMorning, ruleNews, unread, type Doc, type PolicyFile, type RawChange } from '../../collector/sources/policy-issues';
+import { applyChanges, bodyOf, fssPress, isMorning, ruleNews, unread, type Doc, type PolicyFile, type RawChange } from '../../collector/sources/policy-issues';
 import { POLICY_ISSUES, mergePolicy } from '@/lib/policy-issues';
 
 const T = '2026-12-28', none: PolicyFile = { seen: [], added: [], updates: {} };
@@ -24,6 +24,11 @@ describe('정책·규제 자동 갱신 (사용자 요청, 2026-12-28)', () => {
     const rss = (t: string) => `<item><title><![CDATA[${t}]]></title><link>https://a/${t.length}</link><pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate></item>`;
     const xml = `<rss><channel><title>연합뉴스 증권</title>${['반도체·방산·원전 코스닥 상장 지원…맞춤형 심사 도입', '비트코인 ETF 상장 기준 완화', '가나다, 코스닥 상장 첫날 급등', '제논, 코스닥 상장…AI 플랫폼 공급 확대·수익성 강화', '금융위, 공모주 배정 기준 개정'].map(rss).join('')}</channel></rss>`;
     const r = ruleNews(xml, 'https://www.yna.co.kr/rss/market.xml'); expect(r.map(x => x.title)).toEqual(['반도체·방산·원전 코스닥 상장 지원…맞춤형 심사 도입', '금융위, 공모주 배정 기준 개정']); expect(r[0]).toMatchObject({ source: '연합뉴스', published: '2026-12-28T00:00:00.000Z' });
+  });
+  it('금감원 보도자료 목록에서 공모·상장 관련 글만 고른다', () => {
+    const tr = (id: number, t: string, d: string) => `<tr> <td class="num"> 1 </td> <td class="title"><a href="/fss/bbs/B0000188/view.do?nttId=${id}&menuNo=200218&pageIndex=1">${t}</a></td> <td>공시심사국</td> <td> ${d} </td> <td><a href="/fss/cmmn/file/fileDown.do?x=1">첨부</a></td></tr>`;
+    const r = fssPress(`<table><tbody>${tr(1, '생명보험 가입 유의사항', '2026-12-27')}${tr(2, 'IPO 증권신고서 심사 개선 방안', '2026-12-26')}</tbody></table>`);
+    expect(r).toEqual([{ org: '금감원', title: 'IPO 증권신고서 심사 개선 방안', url: 'https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=2&menuNo=200218', date: '2026-12-26', files: [] }]); expect(() => fssPress('<html></html>')).toThrow();
   });
   it('원문에 없는 문장이나 숫자는 버린다', () => {
     const o = [doc('1', { official: true })];

@@ -34,7 +34,6 @@ const RETURN: RC[] = [[['첫날 종가(원)', 'int', 13], r => r.prices.firstDay
 const sheet = (name: string, rows: IpoRecord[], cols: RC[]): Sheet => ({ name, cols: cols.map(c => c[0]), rows: rows.map(r => cols.map(c => c[1](r))) });
 const FULL: RC[] = [...BASE, [['트랙', 'text', 20], r => trackLabel(r)], LEAD, ...DATES, ...DEAL, ...RESULT, ...RETURN, [['업종', 'text', 28], r => r.financials?.industry]];
 
-export const homeSheets = (tabs: [string, IpoRecord[]][]): Sheet[] => tabs.map(([n, rs]) => sheet(n, rs, FULL));
 export const listingSheets = (rows: IpoRecord[], review: ReviewRow[]): Sheet[] => [sheet('상장', rows, FULL),
   { name: '미승인·철회', cols: [['회사', 'text', 22], ['시장'], ['상장 유형'], ['구분'], ['날짜', 'date'], ['예비심사 청구', 'date'], ['걸린 날(일)', 'int'], ['주관', 'text', 24]], rows: review.map(({ r, kind, date, days }) => [r.name, MARKET_LABEL[r.market], TYPE_LABEL[r.listingType], REVIEW_KIND_LABEL[kind], date, r.dates.preReviewFiled, days, r.offer.underwriters.join(', ')]) }];
 

@@ -2,7 +2,7 @@ import type { CorpFill } from './sources/corp-fill';
 import type { IpoRecord } from '../src/lib/types';
 import { daysBetween } from '../src/lib/dates';
 import { anchorDate } from '../src/lib/stats';
-import { normalizeName, classifyListingType, makeRecordId, nameKey } from './normalize';
+import { normalizeName, spacKey, classifyListingType, makeRecordId, nameKey } from './normalize';
 import type { KindPreReview, KindOffering, KindPriceResult, DartOffering, DartDemandResult, KindFinancials } from './sources/types';
 
 export interface MergeInput {
@@ -160,10 +160,11 @@ export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: R
   const moves: Record<string, string> = {};
   const gone = new Set<IpoRecord>();
   for (const n of records) {
-    if (n.dates.preReviewFiled || !n.dates.registrationFiled || !n.corpCode) continue;
+    if (n.dates.preReviewFiled || !n.dates.registrationFiled) continue;
+    const spac = spacKey(n.name); if (!n.corpCode && !spac) continue;
     let best: IpoRecord | undefined;
     for (const k of records) {
-      if (k === n || gone.has(k) || k.corpCode !== n.corpCode || !k.dates.preReviewFiled || k.dates.registrationFiled) continue;
+      if (k === n || gone.has(k) || !((n.corpCode && k.corpCode === n.corpCode) || (spac && !k.corpCode && spacKey(k.name) === spac)) || !k.dates.preReviewFiled || k.dates.registrationFiled) continue;
       if (k.dates.preReviewFiled > n.dates.registrationFiled || daysBetween(k.dates.preReviewFiled, n.dates.registrationFiled) > MAX_GAP_DAYS) continue;
       if (normalizeName(k.name) === normalizeName(n.name)) continue;
       if (!best || k.dates.preReviewFiled > best.dates.preReviewFiled!) best = k;
@@ -181,7 +182,8 @@ export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: R
     k.links = { ...k.links, ...n.links };
     for (const key of ['statements', 'track', 'postponed', 'offerWithdrawn'] as const) if (n[key] !== undefined) (k as unknown as Record<string, unknown>)[key] = n[key];
     if (n.market) k.market = n.market;
-    k.formerNames = [...new Set([...(k.formerNames ?? []), k.name])];
+    if (!spac || spacKey(k.name) !== spac) k.formerNames = [...new Set([...(k.formerNames ?? []), k.name])];
+    k.corpCode ??= n.corpCode;
     k.name = n.name;
     moves[n.id] = k.id;
     gone.add(n);

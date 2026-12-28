@@ -27,6 +27,13 @@ export function ruleNews(xml: string, feed: string): NewsItem[] {
   return $('item').toArray().flatMap(it => { const f = (n: string) => $(it).children(n).text().trim(), title = f('title'), url = f('link'), at = new Date(f('pubDate') || f('dc\\:date'));
     return MARKET.test(title) && CHANGE.test(title) && !OTHER.test(title) && /^https?:\/\//.test(url) && !Number.isNaN(+at) ? [{ title, url, source, published: at.toISOString() }] : []; });
 }
+const FSS = 'https://www.fss.or.kr/fss/bbs/B0000188/', FSS_TOPIC = /IPO|공모(?!전)|기업공개|증권신고서|수요예측|주관사|코너스톤|상장(?!지수)/;
+export const FSS_LISTS = [1, 2].map(p => `${FSS}list.do?menuNo=200218&pageIndex=${p}`);
+/** 금감원 보도자료 목록에서 공모·상장 관련 글. 거래소 보도자료는 자동 접속을 막아 두어 언론 기사로 받는다 */
+export function fssPress(html: string): PressRelease[] {
+  const $ = cheerio.load(html), rows = $('td.title a[href*="view.do"]').toArray(); if (!rows.length) throw new Error('fss layout changed');
+  return rows.flatMap(a => { const title = $(a).text().replace(/\s+/g, ' ').trim(), id = /nttId=(\d+)/.exec($(a).attr('href') ?? '')?.[1], date = /20\d\d-\d\d-\d\d/.exec($(a).closest('tr').children('td').map((_, t) => $(t).text()).get().slice(2).join(' '))?.[0]; return id && date && FSS_TOPIC.test(title) ? [{ org: '금감원' as const, title, url: `${FSS}view.do?nttId=${id}&menuNo=200218`, date, files: [] }] : []; });
+}
 export const pageText = (html: string) => html.replace(/<(script|style|nav|footer|header)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&(amp|quot|#39|lt|gt);/g, m => ({ '&amp;': '&', '&quot;': '"', '&#39;': "'", '&lt;': '<', '&gt;': '>' })[m]!).replace(/\s+/g, ' ').trim();
 /** 본문만: 제목이 처음 나오는 곳부터 */
 export function bodyOf(html: string, title: string): string { const t = pageText(html), i = t.lastIndexOf(title.slice(0, 14)); return t.slice(i > 0 && t.length - i > 600 ? i : 0).slice(0, TEXT); }

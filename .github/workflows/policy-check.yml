@@ -13,13 +13,3 @@ jobs:
       - run: npm ci
       - run: npm run policy
         env: { POLICY_DRY: '1' }
-      - name: 금감원·거래소 보도자료 목록이 열리는지
-        timeout-minutes: 3
-        run: |
-          cat > p.py <<'PY'
-          import re, subprocess
-          for u in ['https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218', 'https://open.krx.co.kr/', 'https://global.krx.co.kr/', 'https://rule.krx.co.kr/', 'https://www.korea.kr/rss/dept_fsc.xml', 'https://www.korea.kr/rss/pressrelease.xml']:
-              r = subprocess.run(['curl', '-sL', '-m', '15', '-A', 'Mozilla/5.0', '-w', '\n%{http_code} %{url_effective}', u], capture_output=True).stdout.decode('utf-8', 'replace'); b, _, st = r.rpartition('\n')
-              i = max(b.find('<tbody'), b.find('<item>'), 0); print('==', u, st, len(b)); print(re.sub(r'\s+', ' ', b[i:i + 1500]))
-          PY
-          python3 p.py

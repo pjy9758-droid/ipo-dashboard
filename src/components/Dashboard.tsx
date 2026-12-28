@@ -33,7 +33,6 @@ import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import { useUrlState } from '@/lib/url-state';
 import s from './dashboard.module.css';
 import x from './homeextras.module.css';
-import { XlsxButton } from './XlsxButton';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
@@ -122,7 +121,6 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     ['승인', 'result', '승인', pickOf(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult))],
     ['미승인·철회', 'result', '미승인·철회', pickOf(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult))],
   ];
-  const tools = <XlsxButton title="공모주 현황" asOf={toKstDate(meta.updatedAt || `${today}T00:00:00Z`)} note={[['시장', filter.markets.map(x => MARKET_LABEL[x]).join(', ') || '없음'], ['상장 유형', filter.types.map(x => TYPE_LABEL[x]).join(', ') || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).homeSheets(TABS.filter(t => t.only !== 'phone').map(t => [t.label, tabRows(t, live, today)]))} />;
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
 
   return (
@@ -147,12 +145,11 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab, pick: { label: `${ended} ${label}`, ids } })}>{text} {ids.length}곳</button> : `${text} 0곳`}</Fragment>)}</p>
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
             <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
-          <div className={s.toolsPc}>{tools}</div>
         </section>
         <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /><div className={s.toolsPhone}>{tools}</div></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />

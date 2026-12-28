@@ -53,7 +53,7 @@ describe('모든 화면에 인쇄하기와 엑셀로 받기 (사용자 요청, 2
   const meta = { updatedAt: `${T}T01:00:00Z`, sources: { dart: { ok: true, count: 1 }, kind: { ok: true, count: 1 } } };
   const issue = { id: 'x', date: '2026-08-03', agency: '금융위원회', status: '시행' as const, title: '가나다 제도', points: ['쟁점'], impact: '영향', targets: ['발행사' as const], sources: [{ label: '원문', url: 'https://a.b' }] };
   const all: [string, ReactElement][] = [
-    ['공모주 현황', <Dashboard key="h" records={live} meta={meta} today={T} />], ['상장기업', <ListingsBoard key="l" records={live} today={T} asOf={T} />], ['공모 캘린더', <CalendarBoard key="c" records={live} today={T} asOf={T} />], ['청약 한눈에 보기', <SubscriptionBoard key="s" records={live} today={T} asOf={T} />],
+    ['상장기업', <ListingsBoard key="l" records={live} today={T} asOf={T} />], ['공모 캘린더', <CalendarBoard key="c" records={live} today={T} asOf={T} />], ['청약 한눈에 보기', <SubscriptionBoard key="s" records={live} today={T} asOf={T} />],
     ['주간 리포트', <WeeklyBoard key="w" records={live} today={T} asOf={T} />], ['심사 대기', <QueueBoard key="q" records={live} today={T} asOf={T} />], ['오버행', <OverhangBoard key="o" records={live} today={T} asOf={T} holdings={[{ recordId: 'a', company: '가나다', broker: 'KB', kind: 'obligation', shares: 10, listing: '2026-08-03', sellableFrom: '2027-01-03', source: 'u' }]} />],
     ['공시 검색', <DisclosureSearch key="d" asOf={T} companies={1} rows={[{ recordId: 'a', company: '가나다', rceptNo: '20261201000001', date: '2026-12-01', title: '증권신고서' }]} />], ['정책·규제', <PolicyBoard key="p" issues={[issue]} news={[]} asOf={T} />], ['공모주 청약 방법', <GuideBoard key="g" records={live} today={T} asOf={T} />],
     ['가나다', <CompanyDetail key="co" record={rs[0]} today={T} asOf={T} />], ...(['overview', 'pricing', 'after', 'sectors', 'review'] as const).map((v): [string, ReactElement] => [{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[v], <StatsBoard key={v} records={live} today={T} asOf={T} view={v} />]),
@@ -66,5 +66,6 @@ describe('모든 화면에 인쇄하기와 엑셀로 받기 (사용자 요청, 2
     expect(new Set(sheets.map(x => x.name)).size).toBe(sheets.length);
   });
   it('AI에게 묻기는 답이 나온 뒤에 받을 수 있다', () => { vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false }))); render(<AskBoard filings={1} asOf={T} />); expect((screen.getByRole('button', { name: '엑셀로 받기' }) as HTMLButtonElement).disabled).toBe(true); vi.unstubAllGlobals(); });
-  it('빠진 화면이 없다', () => { for (const f of readdirSync('src/components').filter(f => /Board\.tsx$|^(Dashboard|CompanyDetail|DisclosureSearch)\.tsx$/.test(f) && f !== 'AdminBoard.tsx')) expect(readFileSync(`src/components/${f}`, 'utf8'), f).toContain('<XlsxButton'); });
+  it('메인에는 두 단추를 두지 않는다 (사용자 요청, 2026-12-28)', () => { render(<Dashboard records={live} meta={meta} today={T} />); for (const n of ['인쇄하기', '엑셀로 받기']) expect(screen.queryAllByRole('button', { name: n })).toEqual([]); });
+  it('빠진 화면이 없다', () => { for (const f of readdirSync('src/components').filter(f => /Board\.tsx$|^(CompanyDetail|DisclosureSearch)\.tsx$/.test(f) && f !== 'AdminBoard.tsx')) expect(readFileSync(`src/components/${f}`, 'utf8'), f).toContain('<XlsxButton'); });
 });
