@@ -1,0 +1,15 @@
+name: policy-check
+# 정책·규제 자동 갱신이 새 자료를 제대로 읽어 오는지 본다. AI를 부르지 않고 읽은 글의 앞부분만 기록에 남긴다 (비용 0, 데이터는 바꾸지 않음)
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run policy
+        env: { POLICY_DRY: '1' }

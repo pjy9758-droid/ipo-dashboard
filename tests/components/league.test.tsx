@@ -4,6 +4,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { LeagueBoard } from '@/components/LeagueBoard';
 import { rec } from '../helpers/record';
+import { rolled } from '../helpers/rolled';
 
 afterEach(cleanup);
 const E = 1e8;
@@ -21,8 +22,8 @@ describe('LeagueBoard', () => {
     render(<LeagueBoard records={records} today={T} asOf={T} />);
     const rows = screen.getAllByTestId(/^league-/);
     expect(rows.map(r => r.dataset.testid)).toEqual(['league-삼성', 'league-유진']);
-    expect(within(rows[0]).getByText('300억')).toBeTruthy();
-    expect(within(rows[0]).getByText('점유율 66.7%')).toBeTruthy();
+    expect(rolled('300억', rows[0])).not.toEqual([]);
+    expect(rolled('점유율 66.7%', rows[0])).not.toEqual([]);
     expect(within(rows[0]).getByText('가나')).toBeTruthy();   // 최근 대표주관
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('삼성');
   });

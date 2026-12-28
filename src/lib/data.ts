@@ -19,6 +19,7 @@ import { join } from 'node:path';
 import type { IpoRecord, Meta, NewsItem, PressRelease, Disclosure } from './types';
 import type { Holding } from './holdings';
 import { applyLive, type LivePrices } from './live-prices';
+import { POLICY_ISSUES, mergePolicy, type PolicyIssue, type PolicyUpdate } from './policy-issues';
 
 // 빌드 시에만 쓰인다 (정적 내보내기). 저장소의 data/ 폴더를 읽는다
 const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), 'data', f), 'utf-8')) as T;
@@ -49,6 +50,11 @@ export const loadCompanyNews = (): Record<string, NewsItem[]> =>
 export const loadDisclosures = (): Record<string, Disclosure[]> =>
   existsSync(join(process.cwd(), 'data', 'disclosures.json')) ? read<Record<string, Disclosure[]>>('disclosures.json') : {};
 /** 금융위·금감원·거래소 IPO 관련 보도. 첫 수집 전에는 파일이 없다 */
+/** 정책·규제 쟁점: 손으로 적은 것에 아침 수집이 더하고 고친 것을 합친다. checked: 마지막으로 새 자료를 확인한 날 */
+export function loadPolicyIssues(): { issues: PolicyIssue[]; checked?: string } {
+  const p = 'data/policy-issues.json', f = existsSync(p) ? JSON.parse(readFileSync(p, 'utf-8')) as { checked?: string; added: PolicyIssue[]; updates: Record<string, PolicyUpdate> } : { added: [], updates: {} };
+  return { issues: mergePolicy(POLICY_ISSUES, f), checked: 'checked' in f ? f.checked : undefined };
+}
 export const loadPress = (): PressRelease[] =>
   existsSync(join(process.cwd(), 'data', 'press.json')) ? read<PressRelease[]>('press.json') : [];
 /** 금융당국·거래소 소식 (정책·규제 기사가 없을 때만 홈에 대신 보여 준다). 공모와 상관없는 기사는 여기서도 뺀다 */

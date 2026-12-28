@@ -1,8 +1,8 @@
 import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { SubscriptionBoard } from '@/components/SubscriptionBoard';
-import { loadRecords } from '@/lib/data';
-import { addDays, todayKst } from '@/lib/dates';
+import { loadMeta, loadRecords } from '@/lib/data';
+import { addDays, todayKst, toKstDate } from '@/lib/dates';
 
 export const metadata = pageMeta('/subscriptions/');
 
@@ -13,5 +13,5 @@ export default function SubscriptionsPage() {
     dates: { subscriptionStart: dates.subscriptionStart, subscriptionEnd: dates.subscriptionEnd, refund: dates.refund, payment: dates.payment, listing: dates.listing },
     offer: { finalPrice: offer.finalPrice, priceBandLow: offer.priceBandLow, priceBandHigh: offer.priceBandHigh, underwriters: offer.underwriters, syndicate: offer.syndicate },
   }));
-  return <><SiteNav current="subscriptions" /><SubscriptionBoard records={records} today={today} /></>;
+  return <><SiteNav current="subscriptions" /><SubscriptionBoard asOf={toKstDate(loadMeta().updatedAt)} records={records} today={today} /></>;
 }

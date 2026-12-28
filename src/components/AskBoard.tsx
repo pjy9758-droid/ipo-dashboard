@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { FitLine } from './FitLine';
 import s from './listings.module.css';
 import k from './ask.module.css';
+import { XlsxButton } from './XlsxButton';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 const EXAMPLES = ['2025년 이후 로봇 테마 IPO의 기관경쟁률과 첫날 수익률을 비교해 줘', '2차전지 테마 IPO 신고서에 자주 나오는 투자위험은?', '기술특례 딜 중 추정 순이익을 달성한 곳은?'];
@@ -20,9 +21,10 @@ function browserId(): string {
 }
 
 /** AI에게 묻기: 질문을 Worker로 보내고, Claude가 사이트의 공개 데이터에서 찾은 답을 보여 준다 */
-export function AskBoard({ filings, years }: { filings: number; years?: [number, number] }) {
+export function AskBoard({ filings, years, asOf = '' }: { asOf?: string; filings: number; years?: [number, number] }) {
   const [endpoint, setEndpoint] = useState<string | null | undefined>(undefined);
   const [q, setQ] = useState('');
+  const [asked, setAsked] = useState('');   // 지금 답의 질문 (답이 나온 뒤 입력칸을 고쳐도 엑셀에는 물은 것이 담기게)
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<{ answer?: string; sources?: { id: string; name: string }[]; left?: number; error?: string }>({});
 
@@ -50,7 +52,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
 
   async function ask(question: string) {
     if (question.trim().length < 2) return;
-    setBusy(true); setRes({});
+    setBusy(true); setRes({}); setAsked(question);
     try {
       const url = endpoint ?? (await loading.current);
       if (!url) { setRes({ error: '아직 준비 중입니다.' }); setBusy(false); return; }
@@ -66,6 +68,7 @@ export function AskBoard({ filings, years }: { filings: number; years?: [number,
       <header className={s.head}>
         <FitLine>AI에게 묻기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>사이트에 모은 증권신고서·DART·KIND 자료에서 AI가 찾아 답합니다</FitLine>
+        <XlsxButton title="AI에게 묻기" asOf={asOf} note={[]} disabled={!res.answer} sheets={async () => (await import('@/lib/page-sheets')).askSheets(asked, res.answer ?? '', (res.sources ?? []).map(x => x.name))} />
       </header>
       <p className={k.note} data-testid="ask-note">미리 수집한 {years ? `${years[0]}~${years[1]}년 ` : ''}증권신고서 {filings.toLocaleString('ko-KR')}건의 데이터를 확인해서 답변을 작성합니다. AI(Claude)가 공개 자료만 근거로 답하며, 틀릴 수 있으니 원문을 확인하세요. 투자 권유 아님. 질문은 한 사람당 하루 3번까지입니다.</p>
 

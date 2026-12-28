@@ -229,3 +229,6 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 상장 후 성과: 작은 휴대폰에서 '하회 39/72'가 갈라지거나 표가 넘치지 않게 */
 @media (max-width: 400px) { .perfT th, .perfT td { padding-left: 2px; padding-right: 2px; letter-spacing: -.045em; } .perfT .excl { white-space: nowrap; letter-spacing: -.09em; } }
 @media (max-width: 340px) { .hz th, .hz td { padding-left: 2px; padding-right: 2px; } .hz .excl { white-space: nowrap; letter-spacing: -.09em; } }
+/* 인쇄하기와 엑셀로 받기: 상장 유형 고르기 바로 뒤에 */
+.head > :last-child { position: static; align-self: center; } .head .scope { order: 1; }
+@media (max-width: 960px) { .head > :last-child { margin-top: 8px; } }

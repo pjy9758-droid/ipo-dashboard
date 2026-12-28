@@ -6,6 +6,7 @@ import type { LongPrices } from '@/lib/yearly';
 import { DASH } from '@/lib/format';
 import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
+import { Roll } from './RollNumber';
 
 const FIRST = 2016;
 const signed = (x: number | null) => (x == null ? DASH : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
@@ -37,7 +38,7 @@ export function PerformanceSection({ records, today, long }: { records: IpoRecor
       <div className={s.scroll}>
         <table className={`${s.table} ${s.perfT}`} data-testid="perf-table">
           <thead><tr><th>구간</th><th className={s.r}>건수</th>{METRICS.map(m => <th key={m.key} className={s.r}>{m.label}</th>)}{factor === 'broker' && <th className={s.r}>평균 할인율</th>}</tr></thead>
-          <tbody>
+          <tbody><Roll>
             {groups.map(g => (
               <tr key={g.key}>
                 <td className={s.yr}>{g.label}</td>
@@ -48,7 +49,7 @@ export function PerformanceSection({ records, today, long }: { records: IpoRecor
                 {factor === 'broker' && <td className={s.r}>{g.avgDiscount != null ? `${(g.avgDiscount * 100).toFixed(1)}%` : DASH}</td>}
               </tr>
             ))}
-          </tbody>
+          </Roll></tbody>
         </table>
       </div>
       <p className={s.secNote}>1개월~3년은 그 기간이 지난 회사만 셉니다. 2·3년은 KRX 종가 기준입니다. 첫날 수익률이 공모가의 60~400% 밖이면 분할·병합으로 고친 값이라 뺍니다. 할인율은 1 − 확정공모가 ÷ 주당 평가가액.</p>

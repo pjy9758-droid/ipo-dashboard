@@ -18,6 +18,7 @@ import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 import { RollNumber } from './RollNumber';
+import { XlsxButton } from './XlsxButton';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
@@ -71,6 +72,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           <FitLine>{label} 미승인·철회 {review.length}곳</FitLine>
           <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length}, 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length}, 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length}, 결과일(공모 철회는 신고서 제출일) 기준`}</FitLine>
         </>}
+        <XlsxButton title="상장기업" asOf={asOf} note={[['상장 연도', label], ['시장', markets.map(x => MARKET_LABEL[x]).join(', ') || '전체'], ['상장 유형', types.map(x => TYPE_LABEL[x]).join(', ') || '없음'], ['대표주관', broker || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).listingSheets(rows, review)} />
       </header>
       <div className={s.views} role="group" aria-label="보기">
         <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>

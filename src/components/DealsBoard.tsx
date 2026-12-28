@@ -16,6 +16,7 @@ import d from './deals.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
+import { Roll } from './RollNumber';
 import { dealSheets } from '@/lib/work-sheets';
 
 const FIRST_YEAR = 2016;
@@ -119,13 +120,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
         </FilterGroup>
       </FilterBar>
 
-      <div data-box="" className={`${s.avgs} ${d.six}`}>
+      <div data-box="" className={`${s.avgs} ${d.six}`}><Roll>
         <div data-testid="sum-count"><span>딜 수</span><b>{sum.count}건</b></div>
         <div data-testid="sum-discount"><span>할인율 중간값</span><b>{pctPt(sum.medianDiscount)}</b></div>
         <div><span>기관경쟁률 중간값</span><b>{fmtComp(sum.medianComp)}</b></div>
         <div><span>첫날 수익률 평균</span><b className={tone(sum.avgFirstDay)}>{fmtSignedPct(sum.avgFirstDay)}</b></div>
         <div><span>밴드 상단 이상</span><b>{fmtPct(sum.aboveBand, 0)}</b></div>
-        <div title="지금 주가가 공모가보다 낮은 딜의 비율"><span>현재가 공모가 미만</span><b>{fmtPct(sum.belowOffer, 0)}</b></div>
+        <div title="지금 주가가 공모가보다 낮은 딜의 비율"><span>현재가 공모가 미만</span><b>{fmtPct(sum.belowOffer, 0)}</b></div></Roll>
       </div>
 
       <div data-boxrow="" className={d.two}>
@@ -134,13 +135,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           {models.length === 0 ? <p className={s.note}>공모가 산정 요약표를 읽은 딜이 없습니다. 수집이 끝나면 채워집니다.</p> : (
             <table className={s.table}>
               <thead><tr><th>밸류에이션 방법</th><th className={s.r}>건수</th><th className={s.r}>배수</th><th className={s.r}>할인율</th></tr></thead>
-              <tbody>{models.map(m => (
+              <tbody><Roll>{models.map(m => (
                 <tr key={m.model} data-testid={`m-${m.model}`}>
                   <td>{m.model}</td><td className={s.r}>{m.count}건</td>
                   <td className={s.r}>{m.medianMultiple == null ? DASH : `${m.medianMultiple.toFixed(1)}배`}</td>
                   <td className={s.r}>{pctPt(m.medianDiscount)}</td>
                 </tr>))}
-              </tbody>
+              </Roll></tbody>
             </table>)}
         </section>
 
@@ -149,13 +150,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           <div className={`${s.scroll} ${d.flush}`}>
             <table className={`${s.table} ${d.cmpT}`}>
               <thead><tr><th>증권사</th><th className={s.r}>딜</th><th className={s.r}>공모금액</th><th className={s.r}>상단 이상</th><th className={s.r}>기관경쟁률</th><th className={s.r}>첫날</th><th className={s.r} title="지금 주가가 공모가보다 낮은 딜의 비율">공모가 미만</th></tr></thead>
-              <tbody>{cmp.map(b => (
+              <tbody><Roll>{cmp.map(b => (
                 <tr key={b.broker} data-testid={`b-${b.broker}`} className={b.broker === DEFAULT_FOCUS ? d.focus : ''}>
                   <td><b>{b.broker}</b></td><td className={s.r}>{b.count}건</td><td className={s.r}>{eok(b.amount)}</td>
                   <td className={s.r}>{fmtPct(b.aboveBand, 0)}</td><td className={s.r}>{fmtComp(b.medianComp)}</td>
                   <td className={`${s.r} ${tone(b.avgFirstDay)}`}>{fmtSignedPct(b.avgFirstDay)}</td><td className={s.r}>{fmtPct(b.belowOffer, 0)}</td>
                 </tr>))}
-              </tbody>
+              </Roll></tbody>
             </table>
           </div>
         </section>
@@ -166,13 +167,13 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           <h2 className={d.h2}>기술평가 등급별 비교 <small>등급을 누르면 그 딜만 봄</small></h2>
           <table className={`${s.table} ${d.gradeT}`}>
             <thead><tr><th>등급</th><th className={s.r}>딜</th><th className={s.r}>할인율</th><th className={s.r}>기관경쟁률</th><th className={s.r}>상단 이상</th><th className={s.r}>첫날</th><th className={s.r}>공모가 미만</th></tr></thead>
-            <tbody>{byGrade.map(g => (
+            <tbody><Roll>{byGrade.map(g => (
               <tr key={g.group}>
                 <td><button type="button" className={d.gradeBtn} aria-pressed={grade === g.group} onClick={() => { setLike(''); setGrade(grade === g.group ? '' : g.group); }}>{g.group}</button></td>
                 <td className={s.r}>{g.count}건</td><td className={s.r}>{pctPt(g.medianDiscount)}</td><td className={s.r}>{fmtComp(g.medianComp)}</td><td className={s.r}>{fmtPct(g.aboveBand, 0)}</td>
                 <td className={`${s.r} ${tone(g.avgFirstDay)}`}>{fmtSignedPct(g.avgFirstDay)}</td><td className={s.r}>{fmtPct(g.belowOffer, 0)}</td>
               </tr>))}
-            </tbody>
+            </Roll></tbody>
           </table>
         </section>)}
 

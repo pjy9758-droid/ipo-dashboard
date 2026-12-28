@@ -12,6 +12,7 @@ import { HScroll } from './HScroll';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
+import { Roll } from './RollNumber';
 import { competeSheets } from '@/lib/work-sheets';
 
 const FIRST = 2016;
@@ -79,7 +80,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
             {/* 섹터 칸은 남은 너비를 똑같이 나눠 화면을 꽉 채운다 */}
             <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{sector.sectors.map(x => <col key={x} data-sector="" />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 섹터</th>{sector.sectors.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
-            <tbody>
+            <tbody><Roll>
               {[{ broker: '전체', total: sector.totals.total, top: sector.sectors[0], companies: sector.totals.companies }, ...sector.rows].map(r => (
               <Fragment key={r.broker}>
               <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'sector-total' : undefined}>
@@ -92,7 +93,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
               )}
               </Fragment>
             ))}
-            </tbody>
+            </Roll></tbody>
           </table>
         </HScroll>
         </div>
@@ -105,7 +106,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
           <table className={`${s.table} ${s.fixed} ${s.wide} ${s.narrow}`}>
             <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{tm.cols.map(x => <col key={x} style={{ width: 70 }} />)}</colgroup>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
-            <tbody>
+            <tbody><Roll>
               {[{ broker: '전체', total: tm.totals.total, top: tm.cols[0], cells: tm.totals.companies }, ...tm.rows].map(r => (
               <Fragment key={r.broker}>
               <tr className={r.broker === '전체' ? s.allRow : undefined} data-testid={r.broker === '전체' ? 'theme-total' : undefined}>
@@ -118,7 +119,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
               )}
               </Fragment>
             ))}
-            </tbody>
+            </Roll></tbody>
           </table>
         </HScroll>
           ) : <p className={s.secNote}>{tm.covered ? '이 분야 상장 없음' : '테마 수집 중 (몇 번의 수집에 걸쳐 채워짐)'}</p>}
@@ -138,14 +139,14 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
             const max = Math.max(...list.map(x => (sizeBy === 'n' ? x.share : x.amountShare)), 0.0001);
             return (
               <div key={b.key} data-testid={`band-${b.key}`}>
-                <h3>{b.label} <small>{b.deals}건, {eok(b.amount)}</small></h3>
+                <h3>{b.label} <small><Roll>{b.deals}건, {eok(b.amount)}</Roll></small></h3>
                 <p className={s.bandSub}>공모금액 중간값 {b.median == null ? DASH : eok(b.median)}</p>
                 {list.length ? <ol>{list.map(x => {
                   const v = sizeBy === 'n' ? x.share : x.amountShare;
                   return (
                     <li key={x.broker}>
-                      <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i data-anim="" style={{ width: `${(v / max) * 100}%` }} />
-                      <b>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)}, {pct(v)}</b>
+                      <em>{ranked.indexOf(x) + 1}</em><span>{x.broker}</span><i data-anim="w" style={{ width: `${(v / max) * 100}%` }} />
+                      <b><Roll>{sizeBy === 'n' ? `${x.n}건` : eok(x.amount)}, {pct(v)}</Roll></b>
                     </li>
                   );
                 })}</ol> : <p className={s.secNote}>딜 없음</p>}
@@ -161,7 +162,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         <div className={s.scroll}>
           <table className={`${s.table} ${s.rateT} ${s.rateNarrow}`}>
             <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.mixTh}>구성 <small className={s.mixKey}><i className={s.mixOk} />승인 <i className={s.mixNo} />미승인 <i className={s.mixOut} />철회</small></th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
-            <tbody>{approval.map(r => (
+            <tbody><Roll>{approval.map(r => (
               <tr key={r.broker}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>
                 <td className={s.r}>{r.rejected ? <b className={s.down}>{r.rejected}</b> : 0}</td><td className={s.r}>{r.withdrawn}</td>
@@ -169,7 +170,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
                   <i data-anim="" className={s.mixOk} style={{ flexGrow: r.approved }} /><i data-anim="" className={s.mixNo} style={{ flexGrow: r.rejected }} /><i data-anim="" className={s.mixOut} style={{ flexGrow: r.withdrawn }} /></span></td>
                 <td className={s.r}><b>{pct(r.approvalRate)}</b></td><td className={s.r}>{pct(r.withdrawalRate)}</td>
               </tr>
-            ))}</tbody>
+            ))}</Roll></tbody>
           </table>
         </div>
         </div>
@@ -180,12 +181,12 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
         <div className={s.scroll}>
           <table className={`${s.table} ${s.durT}`}>
             <thead><tr><th>증권사</th><th className={s.r}>상장</th><th className={s.r}>청구 → 심사 결과</th><th className={s.r}>결과 → 신고서</th><th className={s.r}>신고서 → 상장</th><th className={s.r}>청구 → 상장</th></tr></thead>
-            <tbody>{dur.map(r => (
+            <tbody><Roll>{dur.map(r => (
               <tr key={r.broker} className={r.broker === '전체' ? s.allRow : ''}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.n}</td><td className={s.r}>{days(r.review)}</td>
                 <td className={s.r}>{days(r.toFiling)}</td><td className={s.r}>{days(r.toListing)}</td><td className={s.r}><b>{days(r.total)}</b></td>
               </tr>
-            ))}</tbody>
+            ))}</Roll></tbody>
           </table>
         </div>
         <p className={s.secNote}>중간값이라 일부 오래 걸린 딜에 덜 끌려갑니다. 날짜가 빠진 단계는 그 회사만 뺍니다.</p>
@@ -201,7 +202,7 @@ function CountCell({ list, total, label, on, onPick, grey = false }: { list?: Pi
   const n = list?.length ?? 0, share = total ? n / total : 0;
   if (!n) return <td className={`${s.r} ${s.heat}`}><span className={s.zero}>·</span></td>;
   return <td className={`${s.r} ${s.heat}`} data-share={String(Math.round(share * 1000) / 1000)} style={{ backgroundColor: (grey ? heatGrey : heat)(share) }}>
-    <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${label} ${n}곳`} onClick={() => onPick(on)}>{n}<small className={s.excl}>{pct(share)}</small></button></td>;
+    <button type="button" className={s.cellBtn} aria-expanded={on} aria-label={`${label} ${n}곳`} onClick={() => onPick(on)}><Roll>{n}<small className={s.excl}>{pct(share)}</small></Roll></button></td>;
 }
 
 /** 누른 칸의 회사: 이름(상세 링크) · 시장 · 대표주관 */

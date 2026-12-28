@@ -14,8 +14,8 @@ export function StackBar({ parts, scale = 1, caption = true, percent = false, br
   return (
     <span className={s.wrap}>
       <span className={s.track} aria-hidden>
-        <span data-fill data-anim={live ? '' : undefined} className={`${s.fill}${live ? ` ${s.live}` : ''}`} style={{ width: pct(scale) }}>
-          {(live ? parts : shown).map(p => <i key={p.label} data-seg={p.value > 0 ? p.label : undefined} data-anim={live ? '' : undefined} data-tone={p.tone} className={s[p.tone]} style={{ width: pct(p.value / total) }} />)}
+        <span data-fill data-anim="w" className={`${s.fill}${live ? ` ${s.live}` : ''}`} style={{ width: pct(scale) }}>
+          {(live ? parts : shown).map(p => <i key={p.label} data-seg={p.value > 0 ? p.label : undefined} data-anim="w" data-tone={p.tone} className={s[p.tone]} style={{ width: pct(p.value / total) }} />)}
         </span>
       </span>
       {caption && (() => {

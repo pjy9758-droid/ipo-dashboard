@@ -4,6 +4,7 @@ import type { PolicyIssue } from '@/lib/policy-issues';
 import type { NewsItem, PressRelease } from '@/lib/types';
 import s from './policy.module.css';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
 
 const fmtDate = (d: string) => fmtYMD(d);
 const FSC_PAGE = (no: string) => `https://www.fsc.go.kr/no010101/${no}`;
@@ -21,7 +22,7 @@ function pressFile(ids: string[] | undefined, press: PressRelease[]) {
 const fileKind = (name: string) => /\.pdf$/i.test(name) ? 'PDF' : /\.hwpx?$/i.test(name) ? 'HWP' : (name.split('.').pop() ?? '파일').toUpperCase();
 
 /** 금융위·금감원·거래소 제도 변화와 쟁점 요약, 최근 관련 보도 */
-export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[]; news: NewsItem[]; press?: PressRelease[] }) {
+export function PolicyBoard({ issues, news, press = [], asOf = '', checked = '2026-12-15' }: { asOf?: string; /** 새 발표를 마지막으로 확인한 날 */ checked?: string; issues: PolicyIssue[]; news: NewsItem[]; press?: PressRelease[] }) {
   const shown = issues;
   const live = issues.filter(i => i.status !== '발표').length;
   return (
@@ -29,6 +30,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
       <header className={s.head}>
         <FitLine>제도 변화 {issues.length}건, 시행 중 {live}건</FitLine>
         <FitLine as="p" className={s.sub} min={11}>금융위·금감원·거래소 발표를 쟁점별로 요약, 원문은 각 출처에서</FitLine>
+        <XlsxButton title="정책·규제" asOf={asOf} note={[]} sheets={async () => (await import('@/lib/page-sheets')).policySheets(issues, press, news)} />
       </header>
       <div data-boxrow="" className={s.main}>
         <ol data-box="" className={s.issues}>
@@ -68,7 +70,7 @@ export function PolicyBoard({ issues, news, press = [] }: { issues: PolicyIssue[
           <p className={s.note}>제목에 금융위·금감원·거래소와 IPO 관련 단어가 함께 있는 기사만 모음 (코인·ETF·채권 상장 기사 제외)</p>
         </aside>
       </div>
-      <p className={s.foot}>26.12.15 기준으로 정리. 쟁점 요약은 금융위 보도자료, 언론 보도, 법률사무소 자료를 근거로 함</p>
+      <p className={s.foot}>{fmtYMD(checked)} 기준. 쟁점 요약은 금융위 보도자료, 언론 보도, 법률사무소 자료를 근거로 하고, 매일 아침 새로 나온 자료를 AI가 읽고 더함</p>
     </main>
   );
 }

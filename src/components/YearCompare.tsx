@@ -1,6 +1,6 @@
 'use client';
 import { useTween } from './useTween';
-import { RollNumber } from './RollNumber';
+import { Roll, RollNumber } from './RollNumber';
 import { openYear } from '@/lib/dates';
 import { useState } from "react";
 import type { IpoRecord } from '@/lib/types';
@@ -85,7 +85,7 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
             <li key={m.key} data-testid={`cmp-${m.key}`}>
               <span className={s.cardLab}>{m.label}</span>
               <div className={s.cardVals}><span><RollNumber>{value(m.kind, va)}</RollNumber></span><b><RollNumber>{value(m.kind, vb)}</RollNumber></b></div>
-              <em data-testid="delta" className={d.sign > 0 ? s.up : d.sign < 0 ? s.down : ''}>{d.txt}</em>
+              <em data-testid="delta" className={d.sign > 0 ? s.up : d.sign < 0 ? s.down : ''}><Roll>{d.txt}</Roll></em>
             </li>
           );
         })}
@@ -109,9 +109,9 @@ function Cumulative({ records, a, b, thisYear, mmdd, md }: { records: IpoRecord[
     <div className={s.cum} data-testid="cumulative">
       <div className={s.cumHead}>
         <span>누적 상장</span>
-        <span className={s.cumB} data-testid={`end-${b}`}>{b} {last(lb)}곳</span>
-        <span className={s.cumA} data-testid={`end-${a}`}>{a} {last(la)}곳</span>
-        <span className={s.muted} data-testid={`same-${a}`}>{a}년 같은 시점 {md} {sameA}곳</span>
+        <span className={s.cumB} data-testid={`end-${b}`}><Roll>{b} {last(lb)}곳</Roll></span>
+        <span className={s.cumA} data-testid={`end-${a}`}><Roll>{a} {last(la)}곳</Roll></span>
+        <span className={s.muted} data-testid={`same-${a}`}><Roll>{a}년 같은 시점 {md} {sameA}곳</Roll></span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${a}년과 ${b}년 월별 누적 상장`}>
         {Array.from({ length: 12 }, (_, i) => <text key={i} x={X(i)} y={H - 6} textAnchor="middle" className={s.cumTick}>{i + 1}월</text>)}

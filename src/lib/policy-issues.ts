@@ -1,7 +1,7 @@
 /**
  * IPO 시장에 영향을 주는 금융위·금감원·거래소 제도 변화 (손으로 정리, 2026-12-15 기준).
  * 정부 원문 사이트는 수집 환경에서 열리지 않아 언론 보도와 법률사무소 자료로 정리했다.
- * 새 발표가 나오면 맨 앞에 추가한다 (날짜 내림차순).
+ * 새 발표가 나오면 맨 앞에 추가한다 (날짜 내림차순). 매일 아침 수집이 더하거나 고친 것은 data/policy-issues.json 에 따로 쌓여 화면에서 합쳐진다.
  */
 export type Target = '발행사' | '주관사' | '기관투자자' | '일반투자자';
 export interface PolicySource { label: string; url: string }
@@ -15,7 +15,15 @@ export interface PolicyIssue {
   impact: string;        // IPO 실무 영향
   targets: Target[];
   sources: PolicySource[];
+  auto?: boolean;        // 아침 수집에서 AI가 원문을 읽고 더한 쟁점
   press?: string[];      // 금융위 보도자료 글번호 (fsc.go.kr/no010101/<번호>), 앞쪽 우선
+}
+
+/** 이미 실린 쟁점에 자동으로 덧붙인 것 */
+export interface PolicyUpdate { points: string[]; sources: PolicySource[]; status?: PolicyIssue['status']; at?: string }
+/** 손으로 적은 쟁점에 자동으로 더하거나 고친 것을 합친다 (최신순) */
+export function mergePolicy(base: PolicyIssue[], f: { added: PolicyIssue[]; updates: Record<string, PolicyUpdate> }): PolicyIssue[] {
+  return [...base, ...f.added].map(i => { const u = f.updates[i.id]; return u ? { ...i, status: u.status ?? i.status, points: [...i.points, ...u.points], sources: [...i.sources, ...u.sources] } : i; }).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const POLICY_ISSUES: PolicyIssue[] = [

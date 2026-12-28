@@ -24,7 +24,7 @@ export function FloatBox({ entry, filing, listing, today }: { entry?: FloatEntry
             <th scope="row">{r.label}</th>
             <td className={s.date}>{r.date ? fmtYMD(r.date) : '상장일 미정'}{r.dday != null && r.dday > 0 && <em>D-{r.dday.toLocaleString('ko-KR').replace(/,/g, '')}</em>}</td>
             <td className={s.add}>{n(r.added)}</td>
-            <td className={s.cum}><span className={s.bar} aria-hidden="true"><i style={{ width: `${Math.min(100, r.pct * 100).toFixed(1)}%` }} /></span><b>{(r.pct * 100).toFixed(1)}%</b><small>{n(r.cum)}</small></td>
+            <td className={s.cum}><span className={s.bar} aria-hidden="true"><i data-anim="w" style={{ width: `${Math.min(100, r.pct * 100).toFixed(1)}%` }} /></span><b>{(r.pct * 100).toFixed(1)}%</b><small>{n(r.cum)}</small></td>
             <td className={s.who}>{r.m === 0 ? '바로 팔 수 있는 주식' : r.who.join(', ') || '미확인'}</td>
           </tr>))}</tbody>
       </table>

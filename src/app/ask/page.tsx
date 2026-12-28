@@ -1,7 +1,8 @@
 import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { AskBoard } from '@/components/AskBoard';
-import { loadRecords, loadRisks, loadEstimates, loadThemeInfo } from '@/lib/data';
+import { toKstDate } from '@/lib/dates';
+import { loadMeta, loadRecords, loadRisks, loadEstimates, loadThemeInfo } from '@/lib/data';
 import { buildChatData } from '@/lib/chat-data';
 
 export const metadata = pageMeta('/ask/');
@@ -13,7 +14,7 @@ export default function AskPage() {
   return (
     <>
       <SiteNav current="ask" />
-      <AskBoard filings={filings} years={years} />
+      <AskBoard asOf={toKstDate(loadMeta().updatedAt)} filings={filings} years={years} />
     </>
   );
 }

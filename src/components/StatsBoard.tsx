@@ -19,9 +19,11 @@ import { SlideLine } from './SlideLine';
 import s from './stats.module.css';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
+import { Roll, RollNumber } from './RollNumber';
+import { XlsxButton } from './XlsxButton';
 
 const eok = (x: number) => (x >= 1e12 ? `${(x / 1e12).toFixed(1)}조` : `${Math.round(x / 1e8).toLocaleString('ko-KR')}억`);
-const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}>{fmtSignedPct(x)}</b>;
+const signed = (x: number | null) => <b className={x == null ? '' : x >= 0 ? s.up : s.down}><RollNumber>{fmtSignedPct(x)}</RollNumber></b>;
 /** 2016년 이후 연도별 IPO 시장 통계 */
 export type StatsView = 'overview' | 'pricing' | 'after' | 'review' | 'sectors';
 
@@ -54,6 +56,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
             onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}
         </div>
         {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
+        <XlsxButton title={{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[view ?? 'overview']} asOf={asOf} note={[['상장 유형', types.map(t => TYPE_LABEL[t]).join(', ') || '없음'], ['수요예측·주가 성과', '고른 유형 중 일반 상장만']]} sheets={async () => (await import('@/lib/page-sheets')).statsSheets({ view, records, today, years, bench, horizons, long, industry, themes })} />
       </header>
       {view !== 'pricing' && <PcNote />}
 
@@ -70,9 +73,9 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
               <StackBar live scale={y.listed / maxListed} caption={false} parts={[
                 { label: '코스피', value: y.kospi, tone: 'strong' }, { label: '코스닥', value: y.kosdaq, tone: 'mid' },
                 { label: '코넥스 등', value: y.listed - y.kospi - y.kosdaq, tone: 'light' }]} />
-              <b>{y.listed}곳</b>
+              <Roll><b>{y.listed}곳</b>
               <span className={s.muted}>코스피 {y.kospi}, 코스닥 {y.kosdaq}</span>
-              <b className={s.amt}>{y.amount ? eok(y.amount) : DASH}</b>
+              <b className={s.amt}>{y.amount ? eok(y.amount) : DASH}</b></Roll>
             </li>
           ))}
         </ul>
@@ -91,7 +94,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <div className={s.scroll}>
         <table className={`${s.table} ${s.hz}`} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
-          <tbody>
+          <tbody><Roll>
             {years.map(y => { const hz = horizons.find(h => h.year === y.year); const bm = bench.find(b => b.year === y.year); return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
@@ -105,7 +108,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
                 <td className={s.r} data-col="excess">{bm?.excess != null ? <b className={bm.excess >= 0 ? s.up : s.down}>{`${bm.excess >= 0 ? '+' : ''}${(bm.excess * 100).toFixed(1)}%p`}</b> : DASH}</td>
               </tr>
             ); })}
-          </tbody>
+          </Roll></tbody>
         </table>
         </div>
         <p className={s.secNote}>같은 기간 지수는 상장일 종가 대비 최근 거래일{index?.latest ? `(${fmtYMD(index.latest)})` : ''} 종가 기준 코스피·코스닥 지수 수익률(KRX)입니다. 1개월~1년은 KIND 값이고, 2년·3년은 KRX 일별 종가로 계산했습니다(분할·무상증자는 상장주식수 변화로 맞춤). 상장폐지 등으로 그날 시세가 없는 회사는 빠집니다.</p>
@@ -126,7 +129,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
         <table className={`${s.table} ${s.rvT}`}>
           <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인률</th><th className={s.r}>평균 심사 기간</th></tr></thead>
-          <tbody>
+          <tbody><Roll>
             {years.map(y => { const decided = y.approved + y.rejected + y.withdrawn; return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
@@ -138,7 +141,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
                 <td className={s.r}>{y.avgReviewDays != null ? `${Math.round(y.avgReviewDays)}일` : DASH}</td>
               </tr>
             ); })}
-          </tbody>
+          </Roll></tbody>
         </table>
       </section>
       </>}
@@ -192,15 +195,15 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
           <tbody>
             {rows.map(r => (
               <Fragment key={r.key}>
-                <tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.key ? null : r.key)} aria-expanded={open === r.key}>
+                <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => setOpen(open === r.key ? null : r.key)} aria-expanded={open === r.key}>
                   <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
-                  <td className={s.wideCol}><span className={s.sectorBar} data-anim="" style={{ width: `${(r.count / max) * 100}%` }} /></td>
+                  <td className={s.wideCol}><span className={s.sectorBar} data-anim="w" style={{ width: `${(r.count / max) * 100}%` }} /></td>
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
                   <td className={s.r}>{fmtComp(r.medianInst)}</td>
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
-                </tr>
+                </tr></Roll>
                 {open === r.key && <tr><td colSpan={7} className={s.sectorList}>
                   {r.companies.map(c => <Link key={c.id} href={`/company/${c.id}/`}>{c.name}<small>{c.dates.listing!.slice(2, 7).replace('-', '.')}</small></Link>)}
                 </td></tr>}

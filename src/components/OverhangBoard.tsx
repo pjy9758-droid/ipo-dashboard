@@ -11,6 +11,8 @@ import { useUrlState } from '@/lib/url-state';
 import { SlideLine } from './SlideLine';
 import s from './overhang.module.css';
 import { FitLine } from './FitLine';
+import { Roll } from './RollNumber';
+import { XlsxButton } from './XlsxButton';
 
 const WINDOWS = [30, 60, 90];
 const key = (x: string) => x.replace(/\s/g, '').toLowerCase();
@@ -35,7 +37,8 @@ export function OverhangBoard({ records, holdings, float, today, asOf }: { recor
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>앞으로 {days}일 물량 해제 {rows.length}건</FitLine>
-        <p>{companies}개 회사, 기준 {fmtYMD(asOf)}</p>
+        <p><Roll>{companies}개 회사</Roll>, 기준 {fmtYMD(asOf)}</p>
+        <XlsxButton title="오버행" asOf={asOf} note={[['기간', `앞으로 ${days}일`], ['검색어', q || '없음'], ['공모가 위만', above ? '예' : '아니오']]} sheets={async () => (await import('@/lib/page-sheets')).overhangSheets(rows, byId)} />
       </header>
       <div className={s.bar}>
         <input type="search" aria-label="기업명 검색" className={s.search} placeholder="기업명 검색" value={q} onChange={e => search(e.target.value)} />

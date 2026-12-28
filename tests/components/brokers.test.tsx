@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { BrokerBoard } from '@/components/BrokerBoard';
 import { rec } from '../helpers/record';
+import { rolled } from '../helpers/rolled';
 
 afterEach(cleanup);
 const pr = (name: string, filed: string, sponsors: string[], result: string) =>
@@ -152,9 +153,9 @@ describe('정렬 표시와 칸 눌러 정렬', () => {
   });
   it('승인율 and 증권사 headers sort too, and the subtitle names the current sort', () => {
     render(<BrokerBoard records={records} today="2026-12-15" asOf="2026-12-15" />);
-    expect(screen.getByText(/25년 승인 많은 순/)).toBeTruthy();
+    expect(rolled(/25년 승인 많은 순/)).not.toEqual([]);
     fireEvent.click(within(screen.getAllByRole('columnheader', { name: /승인율/ })[0]).getByRole('button'));
-    expect(screen.getByText(/25년 승인율 높은 순/)).toBeTruthy();
+    expect(rolled(/25년 승인율 높은 순/)).not.toEqual([]);
     fireEvent.click(within(screen.getByRole('columnheader', { name: /증권사/ })).getByRole('button'));
     expect(screen.getByText(/증권사 가나다 순/)).toBeTruthy();
   });

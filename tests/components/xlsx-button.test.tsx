@@ -5,6 +5,10 @@ import type { ReactElement } from 'react';
 import type { Sheet } from '@/lib/xlsx';
 import { DealsBoard } from '@/components/DealsBoard'; import { RisksBoard } from '@/components/RisksBoard'; import { EstimatesBoard } from '@/components/EstimatesBoard';
 import { BrokerBoard } from '@/components/BrokerBoard'; import { LeagueBoard } from '@/components/LeagueBoard'; import { CompeteBoard } from '@/components/CompeteBoard'; import { HoldingsBoard } from '@/components/HoldingsBoard';
+import { Dashboard } from '@/components/Dashboard'; import { ListingsBoard } from '@/components/ListingsBoard'; import { CalendarBoard } from '@/components/CalendarBoard'; import { SubscriptionBoard } from '@/components/SubscriptionBoard'; import { WeeklyBoard } from '@/components/WeeklyBoard';
+import { QueueBoard } from '@/components/QueueBoard'; import { OverhangBoard } from '@/components/OverhangBoard'; import { DisclosureSearch } from '@/components/DisclosureSearch'; import { StatsBoard } from '@/components/StatsBoard'; import { PolicyBoard } from '@/components/PolicyBoard';
+import { GuideBoard } from '@/components/GuideBoard'; import { CompanyDetail } from '@/components/CompanyDetail'; import { AskBoard } from '@/components/AskBoard';
+import { readFileSync, readdirSync } from 'node:fs';
 import { rec } from '../helpers/record';
 
 const save = vi.hoisted(() => vi.fn(async (_f: string, _s: Sheet[]) => {}));
@@ -41,4 +45,25 @@ describe('인쇄하기와 엑셀로 받기는 제목 줄 오른쪽에 나란히 
     const print = vi.fn(); vi.stubGlobal('print', print); render(boards[0][1]); const a = screen.getByRole('button', { name: '인쇄하기' }); expect(a.nextElementSibling).toBe(screen.getByRole('button', { name: '엑셀로 받기' }));
     fireEvent.click(a); expect(print).toHaveBeenCalled(); vi.unstubAllGlobals();
   });
+});
+
+describe('모든 화면에 인쇄하기와 엑셀로 받기 (사용자 요청, 2026-12-28)', () => {
+  const live = [...rs, rec({ id: 'b', name: '라마바', market: 'KOSDAQ', dates: { preReviewFiled: '2026-11-02' } }), rec({ id: 'c', name: '사아자', market: 'KOSPI', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-02', reviewResult: '2026-11-01', registrationFiled: '2026-12-01', subscriptionStart: '2026-12-29', subscriptionEnd: '2026-12-30', listing: '2027-01-08' }, offer: { underwriters: ['KB증권'], priceBandLow: 9000, priceBandHigh: 11000 } })];
+  const meta = { updatedAt: `${T}T01:00:00Z`, sources: { dart: { ok: true, count: 1 }, kind: { ok: true, count: 1 } } };
+  const issue = { id: 'x', date: '2026-08-03', agency: '금융위원회', status: '시행' as const, title: '가나다 제도', points: ['쟁점'], impact: '영향', targets: ['발행사' as const], sources: [{ label: '원문', url: 'https://a.b' }] };
+  const all: [string, ReactElement][] = [
+    ['공모주 현황', <Dashboard key="h" records={live} meta={meta} today={T} />], ['상장기업', <ListingsBoard key="l" records={live} today={T} asOf={T} />], ['공모 캘린더', <CalendarBoard key="c" records={live} today={T} asOf={T} />], ['청약 한눈에 보기', <SubscriptionBoard key="s" records={live} today={T} asOf={T} />],
+    ['주간 리포트', <WeeklyBoard key="w" records={live} today={T} asOf={T} />], ['심사 대기', <QueueBoard key="q" records={live} today={T} asOf={T} />], ['오버행', <OverhangBoard key="o" records={live} today={T} asOf={T} holdings={[{ recordId: 'a', company: '가나다', broker: 'KB', kind: 'obligation', shares: 10, listing: '2026-08-03', sellableFrom: '2027-01-03', source: 'u' }]} />],
+    ['공시 검색', <DisclosureSearch key="d" asOf={T} companies={1} rows={[{ recordId: 'a', company: '가나다', rceptNo: '20261201000001', date: '2026-12-01', title: '증권신고서' }]} />], ['정책·규제', <PolicyBoard key="p" issues={[issue]} news={[]} asOf={T} />], ['공모주 청약 방법', <GuideBoard key="g" records={live} today={T} asOf={T} />],
+    ['가나다', <CompanyDetail key="co" record={rs[0]} today={T} asOf={T} />], ...(['overview', 'pricing', 'after', 'sectors', 'review'] as const).map((v): [string, ReactElement] => [{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[v], <StatsBoard key={v} records={live} today={T} asOf={T} view={v} />]),
+  ];
+  for (const [title, el] of all) it(title, async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(`${T}T03:00:00Z`) }); render(el); const b = screen.getAllByRole('button', { name: '엑셀로 받기' }); expect(screen.getAllByRole('button', { name: '인쇄하기' }).length).toBeGreaterThan(0); fireEvent.click(b[0]);
+    await waitFor(() => expect(save).toHaveBeenCalled()); vi.useRealTimers();
+    const [file, sheets] = save.mock.calls[0]; expect(file).toBe(`ipoipoipo ${title.replace(/·/g, ' ')} 261228`); expect(sheets.at(-1)!.name).toBe('안내'); expect(sheets.slice(0, -1).some(x => x.rows.length > 0)).toBe(true);
+    for (const x of sheets) for (const r of x.rows) expect(r, x.name).toHaveLength(x.cols.length);
+    expect(new Set(sheets.map(x => x.name)).size).toBe(sheets.length);
+  });
+  it('AI에게 묻기는 답이 나온 뒤에 받을 수 있다', () => { vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false }))); render(<AskBoard filings={1} asOf={T} />); expect((screen.getByRole('button', { name: '엑셀로 받기' }) as HTMLButtonElement).disabled).toBe(true); vi.unstubAllGlobals(); });
+  it('빠진 화면이 없다', () => { for (const f of readdirSync('src/components').filter(f => /Board\.tsx$|^(Dashboard|CompanyDetail|DisclosureSearch)\.tsx$/.test(f) && f !== 'AdminBoard.tsx')) expect(readFileSync(`src/components/${f}`, 'utf8'), f).toContain('<XlsxButton'); });
 });

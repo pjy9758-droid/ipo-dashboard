@@ -605,3 +605,10 @@
 }
 /* 1조가 넘는 공모금액 범위처럼 아주 긴 값은 자르지 않고 줄을 바꾼다 */
 @media (min-width: 961px) { .list.ffList .col b, .list.ffList .col > span { white-space: normal; overflow: visible; word-break: keep-all; } }
+
+/* 인쇄하기와 엑셀로 받기: PC는 제목 아래 줄의 오른쪽 끝, 휴대폰은 맨 위를 비워 두고 목록 끝에 */
+.hero { position: relative; }
+.toolsPc { position: absolute; right: 0; bottom: 10px; height: 0; }
+.toolsPc > div { top: auto; bottom: 0; }
+.toolsPhone { display: none; }
+@media (max-width: 960px) { .toolsPc { display: none; } .toolsPhone { display: block; } }

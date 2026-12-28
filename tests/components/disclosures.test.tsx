@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { DisclosureSearch } from '@/components/DisclosureSearch';
 import { SiteNav } from '@/components/SiteNav';
+import { rolled } from '../helpers/rolled';
 
 afterEach(cleanup);
 const rows = [
@@ -70,7 +71,7 @@ describe('회사별 10년 공시', () => {
 describe('공시 검색 범위 안내', () => {
   it('says IPO companies have 10 years and other listed companies 5 years', () => {
     render(<DisclosureSearch rows={[]} asOf="2026-12-21" companies={48} history={[{ id: 'a', name: '가', n: 1 }, { id: 'c1', name: '나', n: 1 }]} />);
-    expect(screen.getByText(/상장사 2곳은 검색하면 과거 공시\(IPO 회사 10년, 그 밖 5년\)/)).toBeTruthy();
+    expect(rolled(/상장사 2곳은 검색하면 과거 공시\(IPO 회사 10년, 그 밖 5년\)/)).not.toEqual([]);
   });
 });
 

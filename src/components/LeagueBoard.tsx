@@ -17,6 +17,7 @@ import { SlideLine } from './SlideLine';
 import s from './league.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
+import { Roll } from './RollNumber';
 
 const ROLE_LABEL = { lead: '대표', co: '공동', under: '인수' } as const;
 
@@ -51,8 +52,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
       <header className={s.head}>
         <FitLine>{top ? <>{label} {keyLabel} 1위는 {top.broker}, {key === 'lead' ? `대표주관 ${top.deals.lead}건` : eok(key === 'fee' ? top.fee : top.amount)}</> : <>{label} 리그테이블</>}</FitLine>
         <p className={s.sub}>
-          {label} 상장 {t.deals}건, 증권사 {t.rows.length}곳, 인수 총액 {eok(t.total)}
-          {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}
+          <Roll>{label} 상장 {t.deals}건, 증권사 {t.rows.length}곳, 인수 총액 {eok(t.total)}
+          {home && <>, <b data-testid="home-rank" className={s.homeTxt}>{focus} {homeIdx + 1}위, {eok(home.amount)}</b></>}</Roll>
         </p>
         <XlsxButton title="리그테이블" asOf={asOf} note={[['상장 연도', label], ['순위 기준', keyLabel], ['상장 유형', typesText(types)]]} sheets={() => leagueSheets(t.rows)} />
       </header>
@@ -98,7 +99,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
             </div>
             {t.rows.map((r, i) => (
               <Fragment key={r.broker}>
-              <div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === focus ? s.home : ''}`}>
+              <Roll><div data-testid={`league-${r.broker}`} className={`${s.row} ${r.broker === focus ? s.home : ''}`}>
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
                   <b>{r.broker}</b>
@@ -116,7 +117,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <span className={s.recent}>
                   {r.recentLead ? <><Link href={`/company/${r.recentLead.id}/`}>{r.recentLead.name}</Link><small>{dot(r.recentLead.date)}, {r.recentLead.amount ? eok(r.recentLead.amount) : '스팩합병'}</small></> : <small>–</small>}
                 </span>
-              </div>
+              </div></Roll>
               {open === r.broker && (
                 <div className={s.dealsBox} data-testid={`deals-${r.broker}`}>
                   <p className={s.dealsHead}>{r.broker}, {label} 상장 참여 {r.dealList.length}건</p>

@@ -25,9 +25,11 @@ import type { ListingIssues } from '@/lib/listing-issues';
 import type { BizEntry } from '@/lib/business';
 import { BusinessMore } from './BusinessMore';
 import { FloatBox } from './FloatBox';
+import { XlsxButton } from './XlsxButton';
 import { currentMarketCap, offerMarketCap } from '@/lib/market-cap';
 import { companySummary } from '@/lib/company-summary';
 import type { FloatEntry } from '@/lib/float';
+import { companySheets } from '@/lib/page-sheets';
 
 const signCls = (x?: number) => (x != null && x < 0 ? s.down : undefined);
 const shares = (x?: number) => (x != null ? `${x.toLocaleString('ko-KR')}주` : DASH);
@@ -84,7 +86,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, biz, today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
@@ -221,6 +223,7 @@ export function CompanyDetail({ record: r, biz, today, news = [], disclosures = 
           <FitLine>{r.name}</FitLine>
           {r.formerNames?.length ? <p className={s.former} data-testid="former-names">옛 이름 {r.formerNames.join(', ')}</p> : null}
           <p><MetaLine parts={[<MarketTag key="m" market={r.market} />, ...sub]} /></p>
+          <XlsxButton title={r.name} asOf={asOf} note={[]} sheets={companySheets({ r, today, float, disclosures, history, similar: similarRecords.map(x => ({ r: x })), issues: issues?.list })} />
         </header>
 
         {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}

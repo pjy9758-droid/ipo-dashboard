@@ -8,6 +8,7 @@ import { MARKET_LABEL, fmtYMD } from '@/lib/format';
 import { useUrlState } from '@/lib/url-state';
 import s from './queue.module.css';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
 
 const ymd = (d: string) => fmtYMD(d);
 
@@ -23,6 +24,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
         <FitLine>예비심사 대기 {rows.length}곳</FitLine>
         <FitLine as="p" min={11}>{`오래 기다린 순, 중간값보다 긴 곳 ${late}곳, ${fmtYMD(asOf)} 기준`}</FitLine>
         <p className={s.bench} data-testid="q-bench">최근 1년 승인까지 걸린 날 중간값: {q.benchmarks.map(b => `${b.key} ${b.median}일(${b.n}건)`).join(', ') || '기준 없음'}</p>
+        <XlsxButton title="심사 대기" asOf={asOf} note={[['스팩', spac ? '포함' : '제외']]} sheets={async () => (await import('@/lib/page-sheets')).queueSheets(rows, q.benchmarks)} />
       </header>
       <label className={s.check}><input type="checkbox" checked={spac} onChange={e => setSpac(e.target.checked)} />스팩 포함</label>
       {rows.length ? (
@@ -37,7 +39,7 @@ export function QueueBoard({ records, today, asOf }: { records: IpoRecord[]; tod
               </div>
               <div className={s.when}><b>{r.days}일째</b><small>청구 {ymd(r.filed)}</small></div>
               <div className={s.bar}>
-                <span className={s.fill} style={{ width: `${(ratio / 1.6) * 100}%` }} />
+                <span className={s.fill} data-anim="w" style={{ width: `${(ratio / 1.6) * 100}%` }} />
                 {r.benchmark && <i className={s.mark} style={{ left: `${(1 / 1.6) * 100}%` }} title={`중간값 ${r.benchmark}일`} />}
               </div>
               <div className={s.cmp}>{r.over == null ? <span>기준 없음</span>

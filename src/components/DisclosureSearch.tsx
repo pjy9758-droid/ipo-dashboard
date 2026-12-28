@@ -7,6 +7,7 @@ import { useUrlState } from '@/lib/url-state';
 import { SlideLine } from './SlideLine';
 import s from './disclosures.module.css';
 import { FitLine } from './FitLine';
+import { XlsxButton } from './XlsxButton';
 
 /** DART 공시통합검색처럼: 회사명 검색 + 공시 종류 체크. 이 사이트가 모으는 IPO 회사의 최근 1년 공시 */
 export interface HistoryCompany { id: string; name: string; n: number }
@@ -41,6 +42,7 @@ export function DisclosureSearch({ rows, asOf, companies, history = [] }: { rows
       <header className={s.head}>
         <FitLine>공시 검색</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`IPO 회사 ${companies}곳 최근 1년 공시, 상장사 ${history.length.toLocaleString('ko-KR')}곳은 검색하면 과거 공시(IPO 회사 10년, 그 밖 5년)`}</FitLine>
+        <XlsxButton title="공시 검색" asOf={asOf} note={[['회사', picked?.name ?? (q || '전체')], ['공시 종류', kinds.join(', ') || '전체'], ['연도', year]]} sheets={async () => (await import('@/lib/page-sheets')).disclosureSheets(list)} />
       </header>
       <section className={s.box} aria-label="공시 검색">
         <input type="search" aria-label="회사명" className={s.search} placeholder="회사명을 입력하세요" value={q}

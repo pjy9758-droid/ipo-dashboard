@@ -82,6 +82,12 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: npm run news:links
+      - name: Policy changes from new press releases and articles (정책·규제, 아침 수집에서만)
+        id: policy
+        timeout-minutes: 8
+        continue-on-error: true
+        env: { ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: npm run policy
       - name: Business sections for themes (테마)
         id: themes
         timeout-minutes: 90

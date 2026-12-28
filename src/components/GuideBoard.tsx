@@ -7,6 +7,7 @@ import { fmtComp } from '@/lib/format';
 import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 import s from './guide.module.css';
+import { XlsxButton } from './XlsxButton';
 
 // 규정 문구를 확인한 원문 (화면에는 적지 않는다): 증거금·배정·환불·중복청약 = DART 20260119000297 덕양에너젠, 계좌·최소 청약 = 20261109000163 하나에어로다이내믹스,
 // 균등 추첨 = 20260324000387 리센스메디컬 발행실적보고서, 첫날 가격 범위 60~400% = YTN 2023.6.26
@@ -14,13 +15,14 @@ import s from './guide.module.css';
 const Step = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => <li className={s.step}><span className={s.no} aria-hidden>{n}</span><div><h3>{title}</h3>{children}</div></li>;
 
 /** 공모주 청약 안내: 순서와 배정 방식 (일정은 청약 한눈에 보기와 캘린더에). 규정은 증권신고서 문구, 숫자는 올해 자료로 적는다 */
-export function GuideBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
+export function GuideBoard({ records, today: buildToday, asOf = buildToday }: { records: IpoRecord[]; today: string; asOf?: string }) {
   const today = useKstToday(buildToday), st = guideStats(records, today);
   return (
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>공모주 청약 방법</FitLine>
         <p className={s.sub}>공모주는 회사가 증시에 상장하면서 일반에 파는 주식입니다. 정해진 청약일에 증권사에서 신청하고, 배정받은 주식은 상장일부터 팔 수 있습니다.</p>
+        <XlsxButton title="공모주 청약 방법" asOf={asOf} note={[]} sheets={async () => (await import('@/lib/page-sheets')).textSheets(document.querySelector('main'))} />
       </header>
 
       <section data-box="">

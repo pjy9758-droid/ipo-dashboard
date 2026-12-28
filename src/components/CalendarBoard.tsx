@@ -12,6 +12,8 @@ import s from './calendar.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
+import { Roll } from './RollNumber';
+import { XlsxButton } from './XlsxButton';
 
 const LANES = 4;
 /** 휴대폰 점과 그날 목록의 순서: 청약과 상장 먼저 */
@@ -19,7 +21,7 @@ const ORDER: CalKind[] = ['subscription', 'listing', 'demand', 'payment', 'filin
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 
-export function CalendarBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
+export function CalendarBoard({ records, today: buildToday, asOf = buildToday }: { records: IpoRecord[]; today: string; asOf?: string }) {
   const today = useKstToday(buildToday);
   const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { keep: true, write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
   const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', [], { ok: v => v.every(k => ORDER.includes(k)) });
@@ -52,9 +54,10 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
       <header className={s.head}>
         <FitLine>{ym.y}년 {ym.m}월 공모 일정 {inMonth.length}건</FitLine>
         <p className={s.sub}>
-          <span data-testid="cal-now" className={s.now}>진행 중 <b>{nowN}</b></span>
-          <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b>{nextN}</b></span>
+          <span data-testid="cal-now" className={s.now}>진행 중 <b><Roll>{nowN}</Roll></b></span>
+          <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b><Roll>{nextN}</Roll></b></span>
         </p>
+        <XlsxButton title="공모 캘린더" asOf={asOf} note={[['달', `${ym.y}년 ${ym.m}월`], ['일정', kinds.map(x => CAL_KINDS.find(z => z.key === x)!.label).join(', ') || '전체'], ['시장', markets.map(x => MARKET_LABEL[x]).join(', ') || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).calendarSheets(inMonth, events)} />
       </header>
       <FilterBar>
         <FilterGroup label="월" aria="달 고르기" testId="cal-month">

@@ -9,6 +9,7 @@ import { MarketTag } from './MarketTag';
 import { StackBar, StackLegend, type Tone } from './StackBar';
 import d from './dashboard.module.css';
 import s from './homepricing.module.css';
+import { Roll } from './RollNumber';
 
 const BAND: { label: string; tone: Tone }[] = [{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }];
 const FIRST: { label: string; tone: Tone }[] = [{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }];
@@ -44,19 +45,19 @@ export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick
       {bars.map(k => [
         <section key={k} data-group={k}>
           <h4>{k === 'band' ? '희망가 상단 이상 확정' : '첫날 공모가 위 마감'}</h4><StackLegend items={k === 'band' ? BAND : FIRST} />
-          {items.map(p => { const { parts, a, n } = barOf(k, p); return (
-            <button key={p.key} type="button" className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
-              <em>{p.name}</em><StackBar live caption={false} parts={parts} /><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></button>); })}
+          {items.map((p, i) => { const { parts, a, n } = barOf(k, p); return (
+            <button key={i} type="button" className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
+              <em>{p.name}</em><StackBar live caption={false} parts={parts} /><Roll><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></Roll></button>); })}
         </section>, list(k)])}
       {nums.map(g => (
         <section key={g.id} className={s.comp} data-group={g.id} data-listed={g.listed ? '' : undefined}>
           <h4>{g.title}</h4>
           <p className={s.cols}>{g.cols.map(c => <span key={c.label}>{c.label}</span>)}{g.listed && <span>상장</span>}</p>
-          {items.map(p => (
-            <div key={p.key} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
+          {items.map((p, i) => (
+            <div key={i} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
               <em data-testid="hp-quarter">{p.name}</em>
-              {g.cols.map(c => <b key={c.label} data-testid={c.id}>{c.get(p)}</b>)}
-              {g.listed && <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}>{p.listed}곳</button>}
+              {g.cols.map(c => <b key={c.label} data-testid={c.id}><Roll>{c.get(p)}</Roll></b>)}
+              {g.listed && <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}><Roll>{p.listed}곳</Roll></button>}
             </div>
           ))}
         </section>

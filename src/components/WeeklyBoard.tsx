@@ -11,6 +11,8 @@ import { DASH, MARKET_LABEL, STAGE_LABEL, bandPosition, fmtComp, fmtSignedPct, r
 import { useUrlState } from '@/lib/url-state';
 import s from './weekly.module.css';
 import { FitLine } from './FitLine';
+import { Roll } from './RollNumber';
+import { XlsxButton } from './XlsxButton';
 
 const md = (d?: string) => (d ? `${Number(d.slice(5, 7))}.${Number(d.slice(8))}` : DASH);
 const won = (x?: number) => (x == null ? DASH : `${x.toLocaleString('ko-KR')}원`);
@@ -25,7 +27,7 @@ function Name({ r }: { r: IpoRecord }) {
 function Section({ id, title, rows, head, children }: { id: string; title: string; rows: number; head: string[]; children: ReactNode }) {
   return (
     <section data-box="" className={s.sec} data-testid={id}>
-      <h2>{title} <small>{rows}곳</small></h2>
+      <h2>{title} <small><Roll>{rows}곳</Roll></small></h2>
       {rows ? (
         <div className={s.scroll}><table className={s.table}>
           <thead><tr>{head.map((h, i) => <th key={h} className={i > 1 ? s.r : ''}>{h}</th>)}</tr></thead>
@@ -61,11 +63,11 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
           <button type="button" onClick={() => setStart(addDays(start, -7))}>지난 주</button>
           <button type="button" className={start === thisWeek ? s.on : ''} onClick={() => setStart(thisWeek)}>이번 주</button>
           <button type="button" onClick={() => setStart(addDays(start, 7))} disabled={start >= addDays(thisWeek, 28)}>다음 주</button>
-          <button type="button" className={s.print} onClick={() => window.print()}>인쇄</button>
         </div>
-        <p className={s.summary} data-testid="wk-summary">{parts.flatMap((x, i) => [...(i ? [' '] : []), <span key={x}>{x}{i < parts.length - 1 ? ',' : ''}</span>])}</p>
+        <p className={s.summary} data-testid="wk-summary"><Roll>{parts.flatMap((x, i) => [...(i ? [' '] : []), <span key={i}>{x}{i < parts.length - 1 ? ',' : ''}</span>])}</Roll></p>
         <FitLine as="p" className={s.asOf} min={10}>{`${fmtYMD(asOf)} 기준, 수요예측·청약은 그 주에 끝난 공모`}</FitLine>
         {start > thisWeek && <p className={s.planned} data-testid="wk-planned">앞으로의 주: 지금까지 잡힌 일정 기준 예정이며, 결과(경쟁률·수익률)는 아직 없음</p>}
+        <XlsxButton title="주간 리포트" asOf={asOf} note={[['기간', `${fmtYMD(w.start)} ~ ${fmtYMD(w.end)}`]]} sheets={async () => (await import('@/lib/page-sheets')).weeklySheets(w)} />
       </header>
 
       <Section id="wk-demand" title="수요예측 결과" rows={w.demand.length} head={['종료일', '회사', '희망공모가', '확정공모가', '밴드 위치', '기관경쟁률', '확약 비율']}>

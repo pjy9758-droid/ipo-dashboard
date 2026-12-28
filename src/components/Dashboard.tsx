@@ -22,7 +22,7 @@ import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetitio
 import { onePerTopic } from '@/lib/policy-filter';
 import { SlideLine } from './SlideLine';
 import { useTween } from './useTween';
-import { RollNumber } from './RollNumber';
+import { Roll, RollNumber } from './RollNumber';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { boardWeek, isSunday, nextWeek, todayHeadline } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
@@ -33,6 +33,7 @@ import { changeText, type ScheduleChange } from '@/lib/schedule-changes';
 import { useUrlState } from '@/lib/url-state';
 import s from './dashboard.module.css';
 import x from './homeextras.module.css';
+import { XlsxButton } from './XlsxButton';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
 const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
@@ -121,6 +122,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     ['승인', 'result', '승인', pickOf(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult))],
     ['미승인·철회', 'result', '미승인·철회', pickOf(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult))],
   ];
+  const tools = <XlsxButton title="공모주 현황" asOf={toKstDate(meta.updatedAt || `${today}T00:00:00Z`)} note={[['시장', filter.markets.map(x => MARKET_LABEL[x]).join(', ') || '없음'], ['상장 유형', filter.types.map(x => TYPE_LABEL[x]).join(', ') || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).homeSheets(TABS.filter(t => t.only !== 'phone').map(t => [t.label, tabRows(t, live, today)]))} />;
   const range = (a?: string, b?: string) => (a ? `${fmtMD(a)}${b && b !== a ? `~${fmtMD(b)}` : ''}` : '');
 
   return (
@@ -145,11 +147,12 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab, pick: { label: `${ended} ${label}`, ids } })}>{text} {ids.length}곳</button> : `${text} 0곳`}</Fragment>)}</p>
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
             <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
+          <div className={s.toolsPc}>{tools}</div>
         </section>
         <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />
         <section className={`${s.main} ${x.page}`}>
-          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /></div>
+          <div ref={listRef} className={s.listAnchor}><CompanyList note={`${today.slice(0, 4)}년 기준`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /><div className={s.toolsPhone}>{tools}</div></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
@@ -352,7 +355,7 @@ function BidPhone({ r }: { r: IpoRecord }) {
 
 /** 이름, 막대, 값 한 줄. at(0~1)이 없으면 견줄 것이 없어 막대를 뺀다 */
 function BarLine({ id, name, at, tone, end }: { id: string; name: string; at?: number; tone?: 'gray' | 'over' | 'ok'; end?: string }) {
-  return <div className={s.bidPhone} data-testid={id}><span>{name}</span>{at != null && <><span className={s.prog} aria-hidden><i data-tone={tone} style={{ width: `${Math.round(Math.min(1, at) * 100)}%` }} /></span><span>{end}</span></>}</div>;
+  return <div className={s.bidPhone} data-testid={id}><span>{name}</span>{at != null && <><span className={s.prog} aria-hidden><i data-tone={tone} data-anim="w" style={{ width: `${Math.round(Math.min(1, at) * 100)}%` }} /></span><span>{end}</span></>}</div>;
 }
 
 /** 휴대폰 목록 맨 아래 막대: 심사 중은 보통 기간과 견준 날수, 승인 뒤는 승인 효력, 공모 중은 일정, 수요예측이 끝나면 기관 신청가격 */
@@ -571,7 +574,7 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
             <div className={s.pairBars}>
               {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
                 <div key={k} className={s.pairCol}>
-                  <em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}>{n || ''}</em>
+                  <em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}><Roll>{n || ''}</Roll></em>
                   <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
                 </div>
               ))}
@@ -732,7 +735,7 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
   return (
     <div className={s.facts} data-testid="facts">
       <h3 className={s.asideTitle}>시장 숫자 <small>{period}</small></h3>
-      <div className={s.factGrid}>
+      <div className={s.factGrid}><Roll>
         {f('예비심사 청구', filed, '곳')}
         {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
         {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
@@ -744,7 +747,7 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
         {f('공모금액 합계', fmtKrwBig(totalOfferAmount(listed)))}
         {f('상장', listed.length, '곳')}
         {f('상장 첫날 평균 (종가)', fmtSignedPct(ret), undefined, ret != null && ret >= 0 ? s.up : s.down)}
-        {f('첫날 공모가 아래 마감', firsts.length ? fmtPct(firsts.filter(x => x < 0).length / firsts.length) : DASH, firsts.length ? `${firsts.length}곳 중` : undefined)}
+        {f('첫날 공모가 아래 마감', firsts.length ? fmtPct(firsts.filter(x => x < 0).length / firsts.length) : DASH, firsts.length ? `${firsts.length}곳 중` : undefined)}</Roll>
       </div>
       <p className={s.note}>위 필터(시장·유형·기간)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다. 경쟁률·확약·밴드·첫날 숫자는 일반 상장만.</p>
     </div>

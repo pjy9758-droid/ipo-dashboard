@@ -14,6 +14,7 @@ import { FilterBar, FilterGroup } from './FilterGroup';
 import { SlideLine } from './SlideLine';
 import s from './listings.module.css';
 import k from './risks.module.css';
+import { Roll } from './RollNumber';
 
 const FIRST_YEAR = 2016, SINCE = `${FIRST_YEAR}-01-01`;   // 예시는 신고서를 모은 2016년 상장사부터
 
@@ -115,7 +116,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
           <ol>{chartRows.map(x => (
             <li key={x.category} data-testid="risk-bar">
               <span>{x.category}</span>
-              <i><b style={{ width: `${Math.round(x.share * 100)}%` }} /></i>
+              <i><b data-anim="w" style={{ width: `${Math.round(x.share * 100)}%` }} /></i>
               <em>{Math.round(x.share * 100)}%</em>
               <small>{x.count.toLocaleString()}곳</small>
             </li>
@@ -141,18 +142,18 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
 
       {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
         <div data-box="" data-testid="risk-types">
-          <h2 className={k.h2}>{useTheme ? `${useTheme} 회사들이 많이 쓴 위험 유형` : '많이 쓴 위험 유형'} <small>{bench.companies.toLocaleString()}곳의 신고서 기준</small></h2>
+          <h2 className={k.h2}>{useTheme ? `${useTheme} 회사들이 많이 쓴 위험 유형` : '많이 쓴 위험 유형'} <small><Roll>{bench.companies.toLocaleString()}곳의 신고서 기준</Roll></small></h2>
           <div className={s.scroll}>
           <table className={`${s.table} ${k.t}`}>
             <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th className={k.exH}>예시 제목 <small className={k.thNote}>{FIRST_YEAR}년 이후 상장</small></th></tr></thead>
-            <tbody>{tableRows.map(x => (
+            <tbody><Roll>{tableRows.map(x => (
               <tr key={x.category} data-testid={`rk-${x.category}`}>
                 <td><b>{x.category}</b></td>
                 <td className={s.r}>{x.count}곳</td>
-                <td><span className={k.bar}><i style={{ width: pct(x.share) }} /></span> {pct(x.share)}</td>
+                <td><span className={k.bar}><i data-anim="w" style={{ width: pct(x.share) }} /></span> {pct(x.share)}</td>
                 <td className={k.ex}>{x.examples.length ? <Examples list={x.examples} /> : <i className={k.noEx}>{FIRST_YEAR}년 이후 상장사 예시 없음</i>}</td>
               </tr>))}
-            </tbody>
+            </Roll></tbody>
           </table>
         </div></div>
       )}
@@ -179,7 +180,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
 
       {useTheme && (
         <section data-box="" data-testid="risk-companies" className={k.cards}>
-          <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
+          <h2 className={k.h2}>{useTheme} 회사 <Roll>{newest.length}곳</Roll>의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
           {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
           {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
         </section>

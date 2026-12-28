@@ -12,6 +12,7 @@ import { FilterBar, FilterGroup } from './FilterGroup';
 import { useUrlState, sortParam } from '@/lib/url-state';
 import s from './listings.module.css';
 import k from './risks.module.css';
+import { Roll } from './RollNumber';
 
 const eok = (mil: number | null) => (mil == null ? '—' : `${Math.round(mil / 100).toLocaleString('ko-KR')}억`);
 const pct = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)}%`);
@@ -76,10 +77,10 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       </header>
       <p className={k.count} data-testid="scope-note">대상은 기술특례 상장사가 대부분: 일반 상장은 지난 실적으로 공모가를 정해 신고서에 추정 실적이 없음</p>
 
-      <div data-box="" className={k.sum}>
+      <div data-box="" className={k.sum}><Roll>
         <div><span>대조한 회사</span><b>{rows.length}곳</b></div>
         <div><span>매출 달성률 중간값</span><b>{pct(medianOf(rev))}</b></div>
-        <div data-testid="es-hit"><span>추정 순이익 달성</span><b>{pct(net.length ? net.filter(v => v >= 1).length / net.length : null)}</b></div>
+        <div data-testid="es-hit"><span>추정 순이익 달성</span><b>{pct(net.length ? net.filter(v => v >= 1).length / net.length : null)}</b></div></Roll>
       </div>
 
       <FilterBar>
@@ -151,9 +152,9 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
           <div className={s.scroll}>
             <table className={s.table}>
               <thead><tr><th>대표주관</th><th className={s.r}>회사</th><th className={s.r}>매출 달성률 중간값</th><th className={s.r}>순이익 달성률 중간값</th><th className={s.r}>순이익 달성 비율</th></tr></thead>
-              <tbody>{brokers.map(b => (
+              <tbody><Roll>{brokers.map(b => (
                 <tr key={b.broker}><td><b>{b.broker}</b></td><td className={s.r}>{b.count}곳</td><td className={s.r}>{pct(b.revMedian)}</td><td className={s.r} title={lossText(b.netMedian) ? '회사의 절반 이상이 흑자를 추정하고 적자를 냄' : undefined}>{lossText(b.netMedian) ?? pct(b.netMedian)}</td><td className={s.r}>{pct(b.hit)}</td></tr>))}
-              </tbody>
+              </Roll></tbody>
             </table>
           </div>
         </section>

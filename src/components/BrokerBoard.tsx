@@ -16,6 +16,7 @@ import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
+import { Roll } from './RollNumber';
 import { brokerSheets, typesText } from '@/lib/work-sheets';
 
 const n = (x: number) => (x ? String(x) : '–');
@@ -29,7 +30,7 @@ function Count({ value, label, open, onClick }: { value: number; label: string; 
   if (!value) return <>{n(0)}</>;
   return (
     <button type="button" className={`${s.countBtn} ${open ? s.countOn : ''}`} aria-expanded={open} aria-label={`${label} ${value}건 종목 보기`} onClick={onClick}>
-      {n(value)}
+      <Roll>{n(value)}</Roll>
     </button>
   );
 }
@@ -56,7 +57,7 @@ function YearCells({ row, home, now, label, open, onPick }: {
       </td>
       <td className={`${s.rate} ${now ? s.now : ''}`}>
         {r?.approvalRate != null ? (
-<b data-testid="rate">{Math.round(r.approvalRate * 100)}%</b>
+<b data-testid="rate"><Roll>{Math.round(r.approvalRate * 100)}%</Roll></b>
         ) : <b data-testid="rate" className={s.zero}>–</b>}
       </td>
     </>

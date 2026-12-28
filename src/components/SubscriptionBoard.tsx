@@ -9,6 +9,7 @@ import { FitLine } from './FitLine';
 import { useKstToday } from './useKstToday';
 import { useUrlState } from '@/lib/url-state';
 import s from './subscriptions.module.css';
+import { XlsxButton } from './XlsxButton';
 
 const day = (d?: string) => (d ? fmtYMD(d) : '미정');
 const span = (a: string, b?: string) => { const x = fmtYMD(a); if (!b || b === a) return x; const y = fmtYMD(b); return `${x}~${a.slice(0, 7) === b.slice(0, 7) ? y.split('.')[2] : y.slice(3)}`; };
@@ -22,7 +23,7 @@ function price({ listingType, offer: o }: IpoRecord): [string, string] {
 }
 
 /** 청약 한눈에 보기: 한 달에 청약하는 회사를 회사마다 한 줄로 */
-export function SubscriptionBoard({ records, today: built }: { records: IpoRecord[]; today: string }) {
+export function SubscriptionBoard({ records, today: built, asOf = built }: { records: IpoRecord[]; today: string; asOf?: string }) {
   const today = useKstToday(built);
   const months = useMemo(() => subscriptionMonths(records), [records]);
   const now = today.slice(0, 7), next = [...months.values()].flat().find(r => (r.dates.subscriptionEnd ?? r.dates.subscriptionStart!) >= today);
@@ -40,6 +41,7 @@ export function SubscriptionBoard({ records, today: built }: { records: IpoRecor
           <button type="button" aria-label="다음 달" disabled={i >= keys.length - 1} onClick={() => setPicked(keys[i + 1])}>›</button>
         </div>
         {over && <p className={s.left} data-testid="sub-left">{+m.slice(5)}월에 남은 청약 일정이 없습니다.{next && <> 다음 청약은 <button type="button" onClick={() => setPicked(next.dates.subscriptionStart!.slice(0, 7))}>{fmtYMD(next.dates.subscriptionStart!)} {next.name}</button></>}</p>}
+        <XlsxButton title="청약 한눈에 보기" asOf={asOf} note={[['고른 달', label(m)]]} sheets={async () => (await import('@/lib/page-sheets')).subscriptionSheets(rows, [...months.keys()].sort().flatMap(k => months.get(k)!))} />
       </header>
       {rows.length ? (
         <div data-box="" className={s.list}>

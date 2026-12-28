@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, act, screen, fireEvent } from '@testing-library/react';
-import { readFileSync } from 'node:fs';
-import { RollNumber } from '@/components/RollNumber';
+import { readFileSync, readdirSync } from 'node:fs';
+import { Roll, RollNumber } from '@/components/RollNumber';
 import { StackBar } from '@/components/StackBar';
 import { useTween } from '@/components/useTween';
 import { Dashboard } from '@/components/Dashboard';
@@ -60,4 +60,25 @@ describe('상장기업 리스트', () => {
     fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2025' } }); expect(bar()).toBe(b0); expect(dig()).toBe(d0); expect(screen.getByTestId('m-3').querySelectorAll('[data-part]')).toHaveLength(1);
   });
   it('유형 choices sit on one line on phones', () => { expect(css('components/listings.module.css')).toMatch(/\.typeRow \{[^}]*flex-wrap: nowrap/); });
+});
+describe('사이트 전체 (사용자 요청, 2026-12-28)', () => {
+  it('Roll은 구역 안의 숫자를 모두 굴리고, 링크와 고르기 칸은 그대로 둔다', () => {
+    const { container } = render(<Roll><p>딜 {12}건 <b>{'3.5%'}</b></p><a href="/">제34호스팩</a><select aria-label="해"><option>2026년</option></select></Roll>);
+    expect(container.querySelector('p')!.textContent).toBe('딜 12건 3.5%'); expect(container.querySelectorAll('p [data-digit]')).toHaveLength(4); expect(container.querySelectorAll('a [data-digit], option [data-digit]')).toHaveLength(0);
+  });
+  it('값이 바뀌어도 같은 자리의 숫자가 이어진다', () => {
+    const V = (n: number) => <Roll><p>딜 {n}건</p></Roll>; const { container, rerender } = render(V(9)), last = () => [...container.querySelectorAll('[data-digit]')].at(-1)!, d = last(); rerender(V(120)); expect(last()).toBe(d); expect(container.textContent).toBe('딜 120건');
+  });
+  it('좁은 칸에서도 숫자가 중간에 끊기지 않게 낱말마다 묶는다', () => {
+    const { container } = render(<Roll><p>상장 {1234}곳, 26.12.28 기준</p></Roll>); const w = [...container.querySelectorAll('[data-word]')]; expect(w.map(e => e.textContent)).toEqual(['1234곳,', '26.12.28']); expect(container.textContent).toBe('상장 1234곳, 26.12.28 기준'); expect(css('components/rollnumber.module.css')).toMatch(/\.w \{[^}]*white-space: nowrap/);
+  });
+  it('고르는 기준이 있는 화면은 모두 숫자가 굴러간다', () => {
+    for (const f of ['Overhang', 'Queue', 'Subscription', 'Weekly', 'Calendar', 'Stats', 'League', 'Compete', 'Holdings', 'Broker', 'Estimates', 'Deals', 'Risks', 'Listings']) expect(css(`components/${f}Board.tsx`), f).toMatch(/<Roll(Number)?>|<FitLine/);
+    for (const f of ['Dashboard', 'PerformanceSection', 'PricingGroups', 'YearCompare', 'FitLine']) expect(css(`components/${f}.tsx`), f).toMatch(/<Roll(Number)?>/);
+  });
+  it('너비로 크기를 보이는 막대는 모두 움직이고, 새로 나타날 때도 0에서 자라난다', () => {
+    const bad = readdirSync('src/components').filter(f => f.endsWith('.tsx') && !/Admin|HScroll/.test(f)).flatMap(f => css(`components/${f}`).split('\n').filter(l => /style=\{\{ (width|height|flexGrow): [^}]*(\* 100|share|r\.)/.test(l) && !l.includes('data-anim')).map(l => `${f}: ${l.trim().slice(0, 80)}`));
+    expect(bad).toEqual([]); expect(css('app/globals.css')).toMatch(/@starting-style \{ \[data-anim\]/);
+  });
+  it('통계의 기간별 막대는 연도를 바꿔도 같은 막대가 이어진다', () => { expect(css('components/QuarterPricing.tsx')).not.toContain('key={`${unit}${year}`}'); });
 });

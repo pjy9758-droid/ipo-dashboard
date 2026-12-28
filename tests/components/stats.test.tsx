@@ -5,6 +5,7 @@ import { render, screen, cleanup, within, fireEvent } from '@testing-library/rea
 import { StatsBoard } from '@/components/StatsBoard';
 import { SiteNav } from '@/components/SiteNav';
 import { rec } from '../helpers/record';
+import { rolled } from '../helpers/rolled';
 
 afterEach(() => { cleanup(); sessionStorage.clear(); });
 const T = '2026-12-15';
@@ -217,7 +218,7 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
     for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 모두 끈다
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
-    expect(within(screen.getAllByTestId('y-2026')[0]).getByText('2곳')).toBeTruthy();
+    expect(rolled('2곳', screen.getAllByTestId('y-2026')[0])).not.toEqual([]);
   });
 });
 
@@ -225,7 +226,7 @@ describe('스팩합병 포함', () => {
   it('SPAC-merger listings and their pre-reviews are counted; the note says so', () => {
     const more = [...rs, rec({ id: 'mg', listingType: 'spac_merger', dates: { preReviewFiled: '2026-01-10', reviewResult: '2026-03-01', listing: '2026-06-01' }, reviewOutcome: 'approved' })];
     render(<StatsBoard records={more} today={T} asOf={T} />);
-    expect(within(screen.getAllByTestId('y-2026')[0]).getByText('3곳')).toBeTruthy();
+    expect(rolled('3곳', screen.getAllByTestId('y-2026')[0])).not.toEqual([]);
     expect(screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent).toBe('2');
     expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩합병' }).getAttribute('aria-pressed')).toBe('true');
   });
@@ -235,7 +236,7 @@ describe('지수 대비 성과', () => {
   it('shows the same-period index return and the gap next to the current return', () => {
     const idx = { latest: '2026-12-15', KOSPI: { '2026-03-01': 5000, '2026-12-15': 5500 }, KOSDAQ: { '2026-05-01': 800, '2026-12-15': 720 } };
     render(<StatsBoard records={rs} today={T} asOf={T} index={idx} />);
-    const row = within(screen.getByTestId('horizons')).getByText('2026').closest('tr')!;
+    const row = rolled('2026', screen.getByTestId('horizons'))[0].closest('tr')!;
     // a: 공모가 대비 +20%, 같은 기간 코스피 +10% (b는 현재가가 없어 빠짐)
     expect(row.querySelector('[data-col="index"]')!.textContent).toBe('+10.0%');
     expect(row.querySelector('[data-col="excess"]')!.textContent).toBe('+10.0%p');
