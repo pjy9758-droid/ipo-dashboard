@@ -23,7 +23,7 @@ jobs:
           (async () => { await Promise.all([0, 1, 2, 3].map(async () => { for (let n; (n = Q.shift());) {
             const d = await fetchDocument(n, process.env.DART_API_KEY!); if (!d) continue; const b = correctedBody(d);
             const st = [...b.matchAll(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</g)].map(m => m.index!); if (!st.length) { writeFileSync(`out/${n}.none`, ''); continue; }
-            const seg = st.map((at, i) => { const r = b.slice(at, st[i + 1] ?? at + 3000000), e = r.search(/인수인의\s*의견[^<]*<\/TITLE>/); return e >= 0 ? r.slice(0, e + 60) : r; }).reduce((x, y) => (y.length > x.length ? y : x));
+            const ends = [...b.matchAll(/인수인의\s*의견[^<]*<\/TITLE>/g)].map(m => m.index!), seg = b.slice(st[0], (ends.at(-1) ?? st.at(-1)! + 2000000) + 80);
             writeFileSync(`out/${n}.xml.gz`, gzipSync(seg));
           } })); })();
           EOT
