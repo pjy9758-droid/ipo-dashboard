@@ -148,7 +148,7 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 /* 휴대폰: 수요예측·예비심사·섹터 표는 핵심 칸만 */
 @media (max-width: 640px) {
   .rvT th:nth-child(5), .rvT td:nth-child(5) { display: none; }
-  .secT th:nth-child(n+4):nth-child(-n+6), .secT tr:not(.subRow) td:nth-child(n+4):nth-child(-n+6), .secT .pcCell { display: none; }
+  .secT th:nth-child(n+4):nth-child(-n+7), .secT tr:not(.subRow) td:nth-child(n+4):nth-child(-n+7) { display: none; }
   .rvT, .secT, .hz, .perfT { width: 100%; min-width: 0; font-size: 13px; }
   .rvT th, .rvT td, .secT th, .secT td, .hz th, .hz td, .perfT th, .perfT td { padding: 9px 4px; white-space: normal; word-break: keep-all; }
   .rvT .wideCol, .secT .wideCol { min-width: 0; width: auto; }
@@ -235,8 +235,16 @@ a.yr:hover { color: var(--blue); text-decoration: underline; }
 .subRow a { color: var(--g900); font-weight: 600; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; white-space: nowrap; }
 .subRow a:hover { color: var(--accent); }
 .subMeta { margin-left: 10px; font-size: var(--t-note); color: var(--g600); }
-.subPhone { display: none; }
 .moreCell { text-align: center; }
 .moreBtn { padding: 6px 14px; border: 1px solid var(--g200); border-radius: 8px; background: #fff; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g700); cursor: pointer; }
-@media (max-width: 640px) { .subPhone { display: block; margin-top: 3px; font-size: var(--t-note); color: var(--g600); } }
 .subRow .wideCol > span { gap: 2px; }
+
+/* 섹터·테마 표 머리: 펼친 회사를 정렬한다. 화살표 자리는 늘 비워 두어 칸이 움직이지 않는다 */
+.headSort { all: unset; white-space: nowrap; }
+button.headSort { cursor: pointer; }
+button.headSort:focus-visible { outline: 2px solid var(--g900); outline-offset: 3px; border-radius: 2px; }
+.headSort i { display: inline-block; width: 12px; font-style: normal; font-size: var(--t-tag); text-align: right; color: var(--g500); }
+th[aria-sort] .headSort { color: var(--g900); font-weight: 700; } th[aria-sort] .headSort i { color: var(--accent); }
+@media (max-width: 640px) { .headSort i { display: none; } }
+@media (min-width: 641px) and (max-width: 960px) { .secT th, .secT td { padding-left: 6px; padding-right: 6px; } .table.secT .r { padding-left: 10px; } .secT .wideCol { min-width: 60px; } }
+@media (min-width: 961px) and (max-width: 1099px) { .secT th, .secT td { padding-left: 8px; padding-right: 8px; } .table.secT .r { padding-left: 14px; } .secT .wideCol { min-width: 110px; } }

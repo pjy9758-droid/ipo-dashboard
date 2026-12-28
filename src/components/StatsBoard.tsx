@@ -11,7 +11,7 @@ import { ALL_TYPES, reviewByBroker, yearlyStats, horizonReturns, HORIZONS, type 
 import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD, returnOf } from '@/lib/format';
 
 const TYPES_KEY = 'stats-types';
-import { SectorPhone, type CoSort } from './SectorPhone';
+import { SectorPhone, nextSort, sortCos, type CoSort } from './SectorPhone';
 import { usePhone } from './usePhone';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
@@ -200,6 +200,10 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
     by === 'sector' ? sectors.map(r => ({ ...r, key: r.sector, label: r.sector }))
       : theme.rows.filter(r => group === '전체' || r.group === group).map(r => ({ ...r, key: r.theme, label: r.theme, sub: r.group }));
   const max = Math.max(1, ...rows.map(r => r.count));
+  // 표 머리: 회사 목록을 펼쳤을 때만 누를 수 있고, 펼친 회사의 순서를 바꾼다 (섹터 순서는 그대로)
+  const head = (label: string, key: CoSort['key']) => { const on = coSort.key === key, live = open != null && !phone; return (
+    <th className={s.r} aria-sort={live && on ? (coSort.desc ? 'descending' : 'ascending') : undefined}>{live
+      ? <button type="button" className={s.headSort} data-cursor="정렬하기" title="펼친 회사 정렬" onClick={() => setCoSort(nextSort(coSort, key))}>{label}<i aria-hidden>{on ? (coSort.desc ? '▼' : '▲') : '↕'}</i></button> : <span className={s.headSort}>{label}<i aria-hidden /></span>}</th>); };
   return (
     <section data-box="" className={s.sec} data-testid="sectors">
       <h2>{by === 'sector' ? '섹터별 상장' : '테마별 상장'} <small>{by === 'sector' ? '표준산업분류(DART 기업개황)를 섹터로 묶음' : '증권신고서 사업 내용으로 나눈 테마, 회사마다 대표 테마 하나'}, 줄을 누르면 회사 목록</small></h2>
@@ -222,7 +226,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
       {by === 'theme' && !theme.covered ? <p className={s.secNote}>테마 수집 중입니다. 수집이 끝나면 테마별 상장이 채워집니다.</p> : (
       <div className={s.scroll}>
         <table className={`${s.table} ${s.secT}`}>
-          <thead><tr><th>{by === 'sector' ? '섹터' : '테마'}</th><th className={s.r}>상장</th><th className={s.wideCol} /><th className={s.r}>공모금액</th><th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th><th className={s.r}>현재 평균</th></tr></thead>
+          <thead><tr><th>{by === 'sector' ? '섹터' : '테마'}</th><th className={s.r}>상장</th><th className={s.wideCol} />{head('상장일', 'date')}{head('공모금액', 'amount')}<th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th>{head('현재 평균', 'ret')}</tr></thead>
           <tbody>
             {rows.map(r => (
               <Fragment key={r.key}>
@@ -230,23 +234,24 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                   <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
                   <td className={s.wideCol}><span className={s.sectorBar} data-anim="w" style={{ width: `${(r.count / max) * 100}%` }} /></td>
+                  <td className={s.r} />
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
                   <td className={s.r}>{fmtComp(r.medianInst)}</td>
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
                 </tr></Roll>
-                {open === r.key && phone && <tr className={s.subRow}><td colSpan={7}><SectorPhone list={r.companies} sort={coSort} onSort={setCoSort} /></td></tr>}
-                {open === r.key && !phone && [...r.companies].sort((x, y) => (y.offer.amountKrw ?? 0) - (x.offer.amountKrw ?? 0)).slice(0, all ? undefined : SHOWN).map(c => (
+                {open === r.key && phone && <tr className={s.subRow}><td colSpan={8}><SectorPhone list={r.companies} sort={coSort} onSort={setCoSort} /></td></tr>}
+                {open === r.key && !phone && sortCos(r.companies, coSort).slice(0, all ? undefined : SHOWN).map(c => (
                   <tr key={c.id} data-testid="sector-co" className={s.subRow}>
-                    <td colSpan={3}><Link href={`/company/${c.id}/`}>{c.name}</Link><small className={s.subMeta}>{fmtYMD(c.dates.listing!)} 상장 <MarketTag market={c.market} /></small>
-                      <small className={s.subPhone}>{c.offer.amountKrw ? `공모 ${eokOf(c.offer.amountKrw)}` : '공모금액 미확인'}, 기관 {c.results.institutionalCompetition != null ? fmtComp(c.results.institutionalCompetition) : '미확인'}, 첫날 {fmtSignedPct(returnOf(c, c.prices.firstDayClose))}</small></td>
-                    <td className={`${s.r} ${s.pcCell}`}>{c.offer.amountKrw ? eokOf(c.offer.amountKrw) : DASH}</td>
-                    <td className={`${s.r} ${s.pcCell}`}>{fmtComp(c.results.institutionalCompetition)}</td>
-                    <td className={`${s.r} ${s.pcCell}`}>{signed(returnOf(c, c.prices.firstDayClose) ?? null)}</td>
+                    <td colSpan={3}><Link href={`/company/${c.id}/`}>{c.name}</Link><small className={s.subMeta}><MarketTag market={c.market} /></small></td>
+                    <td className={s.r}>{fmtYMD(c.dates.listing)}</td>
+                    <td className={s.r}>{c.offer.amountKrw ? eokOf(c.offer.amountKrw) : DASH}</td>
+                    <td className={s.r}>{fmtComp(c.results.institutionalCompetition)}</td>
+                    <td className={s.r}>{signed(returnOf(c, c.prices.firstDayClose) ?? null)}</td>
                     <td className={s.r}>{signed(returnOf(c, c.prices.latest) ?? null)}</td>
                   </tr>
                 ))}
-                {open === r.key && !phone && !all && r.companies.length > SHOWN && <tr className={s.subRow}><td colSpan={7} className={s.moreCell}><button type="button" className={s.moreBtn} onClick={() => setAll(true)}>더 보기 ({r.companies.length - SHOWN}곳 더)</button></td></tr>}
+                {open === r.key && !phone && !all && r.companies.length > SHOWN && <tr className={s.subRow}><td colSpan={8} className={s.moreCell}><button type="button" className={s.moreBtn} onClick={() => setAll(true)}>더 보기 ({r.companies.length - SHOWN}곳 더)</button></td></tr>}
               </Fragment>
             ))}
           </tbody>

@@ -372,11 +372,20 @@ describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 �
 describe('섹터별: 누르면 나오는 회사 목록', () => {
   const co = (i: number) => ({ id: `s${i}`, name: `회사${i}`, market: 'KOSDAQ', listingType: 'general', dates: { listing: `2025-03-${String(28 - (i % 28)).padStart(2, '0')}` }, offer: { underwriters: [], finalPrice: 10000, amountKrw: 12_000_000_000 }, results: { institutionalCompetition: 900.5 }, prices: { firstDayClose: 16000, latest: 7000 } }) as unknown as Parameters<typeof StatsBoard>[0]['records'][number];
   const open = (n: number) => { render(<StatsBoard records={Array.from({ length: n }, (_, i) => co(i))} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); return screen.getAllByTestId('sector-co'); };
-  it('회사마다 한 줄, 위 표와 같은 칸에 공모금액, 기관경쟁률, 첫날, 현재', () => {
+  it('회사마다 한 줄, 위 표와 같은 칸에 상장일, 공모금액, 기관경쟁률, 첫날, 현재', () => {
     const r = open(2); expect(r).toHaveLength(2); expect(r[0].children[0].getAttribute('colspan')).toBe('3');
-    expect(r[0].children[0].textContent).toContain('25.3.28 상장'); expect([...r[0].children].slice(1).map(x => x.textContent)).toEqual(['120억', '900.5:1', '+60.0%', '-30.0%']);
+    expect(r[0].children[0].textContent).not.toContain('상장'); expect([...r[0].children].slice(1).map(x => x.textContent)).toEqual(['25.3.28', '120억', '900.5:1', '+60.0%', '-30.0%']);
   });
   it('공모금액이 큰 곳부터', () => { const big = { ...co(9), id: 'big', name: '큰회사', offer: { ...co(9).offer, amountKrw: 90_000_000_000 } }; render(<StatsBoard records={[co(1), big, co(2)]} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(screen.getAllByTestId('sector-co')[0].textContent).toContain('큰회사'); });
+  it('표 머리를 눌러 펼친 회사의 순서를 바꾼다. 섹터 순서는 그대로이고, 펼친 것이 없으면 누를 것도 없다', () => {
+    const mk = (i: number, day: string, amt: number, last?: number) => ({ ...co(i), dates: { listing: day }, offer: { ...co(i).offer, amountKrw: amt * 1e8 }, prices: last ? { latest: last } : {} }) as ReturnType<typeof co>;
+    render(<StatsBoard records={[mk(1, '2025-01-02', 300, 9000), mk(2, '2026-01-02', 100, 20000), mk(3, '2024-01-02', 200)]} today="2026-12-28" asOf="2026-12-28" view="sectors" />);
+    const sec = screen.getByTestId('sectors'), head = (x: string) => within(sec).getByRole('button', { name: new RegExp(`^${x}`) }), names = () => screen.getAllByTestId('sector-co').map(x => x.querySelector('a')!.textContent), dir = (x: string) => head(x).closest('th')!.getAttribute('aria-sort');
+    expect(sec.querySelector('thead')!.textContent).toContain('상장일'); expect(sec.querySelector('thead button')).toBeNull();
+    fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(names()).toEqual(['회사1', '회사3', '회사2']); expect(dir('공모금액')).toBe('descending');
+    fireEvent.click(head('현재 평균')); expect(names()).toEqual(['회사2', '회사1', '회사3']); fireEvent.click(head('현재 평균')); expect(names()).toEqual(['회사1', '회사2', '회사3']); expect(dir('현재 평균')).toBe('ascending');
+    fireEvent.click(head('상장일')); expect(names()).toEqual(['회사2', '회사1', '회사3']); expect(head('상장일').dataset.cursor).toBe('정렬하기');
+  });
   it('스무 곳까지 보이고 나머지는 더 보기로', () => { expect(open(45)).toHaveLength(20); fireEvent.click(screen.getByRole('button', { name: '더 보기 (25곳 더)' })); expect(screen.getAllByTestId('sector-co')).toHaveLength(45); });
 });
 
