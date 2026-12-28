@@ -190,7 +190,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
   const sub = (key: string, xs: IpoRecord[]): string => {
     const last = (ds: (string | undefined)[]) => { const e = ds.filter(Boolean).sort().at(-1); return e ? `~${fmtMD(e)}` : ''; };
     switch (key) {
-      case 'result': { const n = xs.filter(r => r.reviewOutcome === 'approved').length; return xs.length ? `승인 ${n}곳` : ''; }
+      case 'result': { const n = xs.filter(r => currentStage(r, today) === 'approved').length; return xs.length ? `승인 ${n}곳` : ''; }
       case 'demand_forecast': return last(xs.map(r => r.dates.demandForecastEnd));
       case 'subscription': return last(xs.map(r => r.dates.subscriptionEnd));
       case 'listing_scheduled': { const d = xs.map(r => r.dates.listing).filter((x): x is string => !!x && x >= today).sort()[0]; return d ? `${fmtMD(d)} 첫 상장` : ''; }
@@ -539,6 +539,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
         })}
       </ul>
       {list.length > limit && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
+      {tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
     </div>
   );
 }

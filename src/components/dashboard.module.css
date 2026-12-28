@@ -607,3 +607,5 @@
 @media (min-width: 961px) { .list.ffList .col b, .list.ffList .col > span { white-space: normal; overflow: visible; word-break: keep-all; } }
 
 .hero { position: relative; }
+
+.reviewNote { padding: 14px 8px 0; font-size: var(--t-help); line-height: 1.6; color: var(--g500); word-break: keep-all; }
