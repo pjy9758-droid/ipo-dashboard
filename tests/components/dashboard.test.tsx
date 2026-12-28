@@ -1462,3 +1462,16 @@ describe('회사가 없는 탭의 표 머리', () => {
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.listhead\[data-empty\] \{ display: flex; justify-content: space-between;/);
   });
 });
+
+describe('메인의 분기 성적에서 연 목록 (사용자 요청, 2026-12-29)', () => {
+  const co = rec({ id: 'fd', name: '첫날사', listingType: 'general', dates: { listing: '2026-11-03' }, offer: { priceBandLow: 8000, priceBandHigh: 10000, finalPrice: 10000 }, prices: { firstDayClose: 16770, latest: 3390, latestDate: '2026-12-28' }, results: { institutionalCompetition: 1108.9, retailCompetition: 1899.3 } });
+  const show = () => render(<Dashboard records={[co]} meta={{ updatedAt: '2026-12-28T09:00:00Z', sources: {} } as never} today="2026-12-28" />);
+  it.each(['hp-band', 'hp-first', 'hp-inst'])('%s: 휴대폰 줄에 첫날과 현재 수익률, 공모가, 기관과 일반 경쟁률. 시총과 첫날 유통은 뺀다', id => {
+    show(); const all = screen.getAllByTestId(id); fireEvent.click(all[all.length - 1]);
+    const k = screen.getByTestId('m-key'); expect(k.textContent).toBe('첫날 +67.7% 현재 -66.1%공모가 10,000원 (상단)기관 1,108.9:1, 일반 1,899.3:1');
+    expect(screen.getByTestId('price-basis').textContent).toBe('공모가 대비 수익률, 현재는 26.12.28 종가 기준');
+  });
+  it('상장 탭의 목록은 그대로다', () => {
+    show(); fireEvent.click(screen.getAllByRole('tab', { name: /^상장/ }).at(-1)!); expect(screen.getByTestId('m-key').textContent).toContain('공모가 대비'); expect(screen.getByTestId('m-key').textContent).toContain('첫날 유통');
+  });
+});

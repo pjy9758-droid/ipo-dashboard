@@ -143,7 +143,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           <div ref={listRef} className={s.listAnchor}><CompanyList note={`${fmtYMD(today)} 현재`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
-            <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids } })} />
+            <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids, deal: true } })} />
           </div>
           <Trend rows={live} today={today} />
           <Facts rows={live} filter={openYear(today) < Number(today.slice(0, 4)) ? { ...filter, from: `${openYear(today)}-01-01`, to: `${openYear(today)}-12-31` } : filter} today={today} />
@@ -173,7 +173,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
-type Focus = { tab?: string; pick?: { label: string; ids: string[] } };
+type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean } };   // deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
 
 /** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다.
     연초에 올해 것이 아직 0곳이면 밑에 작년 숫자를 적고, 누르면 작년 회사만 연다 */
@@ -310,9 +310,9 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       </div>
       {note && <span className={s.yearNote} data-testid="tab-basis">{!pk && tab === 'listed' ? `${[...new Set([openYear(today), Number(today.slice(0, 4))])].join('~')}년에 상장한 곳` : !pk && tab === 'result' ? '최근 3개월에 나온 결과' : note}</span>}
       </div>
-      {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">공모가 대비는 {fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연</p>}
+      {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">{pk?.deal ? `공모가 대비 수익률, 현재는 ${fmtYMD(priceDay)} 종가 기준` : `공모가 대비는 ${fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연`}</p>}
       {vt === 'review' && list.some(r => usualReview[reviewKey(r)]) && <p className={s.basisPhone} data-testid="usual-note">보통 심사 기간은 최근 1년 승인된 같은 유형의 가운데 값</p>}
-      <CompanyRows list={list} curN={cur.length} pastLabel={t.label} limit={limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} />
+      <CompanyRows list={list} curN={cur.length} pastLabel={t.label} limit={limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} deal={pk?.deal} />
       {list.length > limit && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
       {tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
     </div>

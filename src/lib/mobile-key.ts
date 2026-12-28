@@ -12,7 +12,7 @@ const span = (a?: string, b?: string) => (!a ? '—' : !b || b === a ? md(a) : a
 export const spanYMD = (a?: string, b?: string) => (a ? `${a.slice(2, 4)}.${span(a, b)}` : '');
 
 /** '공모가 8,000원 (하단 미만)': 괄호는 희망공모가 안에서 정해진 자리 */
-function priceText(r: IpoRecord): string {
+export function priceText(r: IpoRecord): string {
   const pos = bandPosition(r);
   return `공모가 ${r.offer.finalPrice!.toLocaleString('ko-KR')}원${pos ? ` (${pos === '밴드 내' ? pos : pos.replace('밴드 ', '')})` : ''}`;
 }

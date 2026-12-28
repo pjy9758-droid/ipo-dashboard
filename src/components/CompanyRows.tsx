@@ -10,7 +10,7 @@ import { leadBrokers } from '@/lib/brokers';
 import type { IpoRecord, Stage } from '@/lib/types';
 import { offerMarketCap } from '@/lib/market-cap';
 import { floatNow, manShares, type DayOneFloat } from '@/lib/float';
-import { mobileKey, offerSteps, sinceApproval, spanYMD } from '@/lib/mobile-key';
+import { priceText, mobileKey, offerSteps, sinceApproval, spanYMD } from '@/lib/mobile-key';
 import { approvalOf, currentStage } from '@/lib/stage';
 import { DASH, breakName, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMD, fmtYMD, fmtKrwBig, fmtMil, bandPosition, returnOf, valuationText, postponedText } from '@/lib/format';
 import { daysBetween, openYear } from '@/lib/dates';
@@ -132,6 +132,17 @@ function PhoneBar({ r, vt, today, usual }: { r: IpoRecord; vt: string; today: st
 }
 
 /** 휴대폰 공모 진행 줄: 시총. 공모가가 정해지기 전에는 예상 시총 */
+/** 휴대폰, 분기 성적에서 연 목록: 그 상자의 세 항목(공모가 위치, 첫날 수익률, 경쟁률)이 모두 보이는 한 가지 모양 */
+function DealKey({ r }: { r: IpoRecord }) {
+  const ret = (label: string, v: number | undefined) => <><small>{label}</small> <b className={v == null || v === 0 ? '' : v > 0 ? s.keyUp : s.keyDown}>{fmtSignedPct(v)}</b></>;
+  return (
+    <div className={`${s.mKey} ${s.dealKey}`} data-testid="m-key">
+      <p>{ret('첫날', returnOf(r, r.prices.firstDayClose))} {ret('현재', returnOf(r, r.prices.latest ?? r.prices.firstDayClose))}</p>
+      <span>{r.offer.finalPrice != null ? priceText(r) : '공모가 미확인'}</span>
+      <span>기관 {fmtComp(r.results.institutionalCompetition)}, 일반 {fmtComp(r.results.retailCompetition)}</span>
+    </div>);
+}
+
 function PhoneCap({ r }: { r: IpoRecord }) {
   if (r.listingType === 'spac_merger') return null;
   const cap = r.offer.finalPrice != null ? `시총 ${capText(r, true)}` : expectedCap(r) ? `예상 시총 ${expectedCap(r)}` : undefined;
@@ -182,8 +193,8 @@ export function ChangedTag({ list }: { list?: ScheduleChange[] }) {
 }
 
 export interface RowsProps { list: IpoRecord[]; /** 앞에서 몇 곳이 올해인지. 그 뒤는 작년 회사로 구분 줄 아래에 잇는다 */ curN?: number; pastLabel?: string; limit: number; tab: string; vt: string; today: string; priceDay: string;
-  themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]>; floats?: Record<string, DayOneFloat>; usualReview?: Record<string, number> }
-export function CompanyRows({ list, curN = list.length, pastLabel = '', limit, tab, vt, today, priceDay, themes = {}, changes = {}, floats = {}, usualReview = {} }: RowsProps) {
+  themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]>; floats?: Record<string, DayOneFloat>; usualReview?: Record<string, number>; /** 메인의 분기 성적에서 연 목록 */ deal?: boolean }
+export function CompanyRows({ list, curN = list.length, pastLabel = '', limit, tab, vt, today, priceDay, themes = {}, changes = {}, floats = {}, usualReview = {}, deal }: RowsProps) {
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
   const fl = tab === 'filed';   // 신고서 제출: 경쟁률·신청가격·확정가는 아직 있을 수 없어 공모 예정과 두 일정을 보인다
   const pl = rv || fl;
@@ -248,7 +259,7 @@ export function CompanyRows({ list, curN = list.length, pastLabel = '', limit, t
                 {sb && <WhenCell r={r} kind="sub" refund />}
                 {ls && <div className={`${s.col} ${s.when}`} data-testid="when-listing"><b>{r.dates.listing ? fmtYMD(r.dates.listing) : '미정'}</b><span>{r.dates.listing ? `D-${daysBetween(today, r.dates.listing)}` : '\u00a0'}</span></div>}
                 {ff && <FloatCell r={r} f={floats[r.id]} today={today} />}
-                {(() => { const k = mobileKey(r, vt, today); return (
+                {deal ? <DealKey r={r} /> : (() => { const k = mobileKey(r, vt, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}>{k.label ? <p><small>{k.label}</small> <b>{k.main}</b></p> : <b>{k.main}</b>}{k.sub && <span>{k.sub}{tab === 'listed' && r.offer.finalPrice != null && !bandPosition(r) && <span data-testid="m-cap">, 시총 {capText(r)}</span>}</span>}{k.more && <span>{k.more}</span>}{vt === 'now' && <PhoneCap r={r} />}{ff && vt !== 'now' && r.listingType === 'general' && <span>{tab === 'listed' && bandPosition(r) && <span data-testid="m-cap">시총 {capText(r)}, </span>}<span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span></span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
                   {STAGE_LABEL[st]}{!rs && <ChangedTag list={changes[r.id]} />}{!rs && r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult

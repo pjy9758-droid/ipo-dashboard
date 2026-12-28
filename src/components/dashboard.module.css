@@ -615,3 +615,7 @@
 /* 회사가 없는 탭: 아래에 값이 없으면 칸 너비가 다른 것이 어긋나 보이니 칸 이름을 같은 간격으로 놓는다 */
 .listhead[data-empty] { display: flex; justify-content: space-between; }
 .listhead[data-empty] > span:empty { display: none; }
+
+/* 휴대폰, 분기 성적에서 연 목록: 첫날과 현재 수익률을 나란히. 왼쪽의 주관사와 트랙이 한 줄에 들어가게 조금 좁게 쓴다 */
+.dealKey .keyUp { color: var(--up); } .dealKey .keyDown { color: var(--down); }
+@media (max-width: 640px) { .dealKey p b { font-size: 15px; letter-spacing: -.04em; } .dealKey p b + small { margin-left: 5px; } .dealKey p small { margin-right: 0; } .dealKey span { font-size: 12px; letter-spacing: -.02em; } }
