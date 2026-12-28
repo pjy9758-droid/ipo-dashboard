@@ -56,16 +56,19 @@ export function estimateSheets(x: { rows: EstimateRow[]; trackOf: (id: string) =
   ];
 }
 
+/** 엑셀의 회사 목록은 오래된 날부터. 화면의 목록은 최신순으로 정렬돼 있어 뒤집은 사본을 쓴다 */
+const oldestFirst = <T,>(list: T[]): T[] => [...list].reverse();
+
 const BUCKET: Record<Bucket, string> = { approved: '승인', rejected: '미승인', withdrawn: '철회', pending: '대기' };
 export function brokerSheets(x: { names: string[]; years: { year: number; rows: BrokerRow[] }[]; /** 이름을 눌러 펼친 증권사의 여러 해 이력 */ history?: { broker: string } & ReturnType<typeof brokerHistory> }): Sheet[] {
   const ys = x.years.filter((y, i, a) => a.findIndex(z => z.year === y.year) === i);
   return [
     { name: '심사 청구 순위', cols: [['순위', 'int', 7], ['증권사'], ...ys.flatMap(({ year }) => (['청구', '승인', '미승인', '철회', '대기'].map(k => [`${year}년 ${k}`, 'int', 13]) as Sheet['cols']).concat([[`${year}년 승인율`, 'pct', 14]]))],
       rows: x.names.map((b, i) => [i + 1, b, ...ys.flatMap(({ rows }) => { const r = rows.find(z => z.broker === b); return [r?.filed ?? 0, r?.approved ?? 0, r?.rejected ?? 0, r?.withdrawn ?? 0, r?.pending ?? 0, r?.approvalRate]; })]) },
-    { name: '청구 회사', cols: [['증권사'], ['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]], rows: ys.flatMap(({ rows }) => x.names.flatMap(b => (rows.find(r => r.broker === b)?.companies ?? []).map(c => [b, c.name, c.market, c.filed, BUCKET[c.bucket], c.track]))) },
+    { name: '청구 회사', cols: [['증권사'], ['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]], rows: ys.flatMap(({ rows }) => x.names.flatMap(b => oldestFirst(rows.find(r => r.broker === b)?.companies ?? []).map(c => [b, c.name, c.market, c.filed, BUCKET[c.bucket], c.track]))) },
     ...(x.history ? [
       { name: `${x.history.broker} 연도별`, cols: [['연도', 'int', 8], ...['청구', '승인', '미승인', '철회', '대기'].map(k => [k, 'int', 9]), ['승인율', 'pct', 12]] as Sheet['cols'], rows: x.history.years.map(y => [y.year, y.filed, y.approved, y.rejected, y.withdrawn, y.pending, y.approvalRate]) },
-      { name: `${x.history.broker} 회사`, cols: [['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]] as Sheet['cols'], rows: x.history.years.flatMap(y => y.companies.map(c => [c.name, c.market, c.filed, BUCKET[c.bucket], c.track])) }] : []),
+      { name: `${x.history.broker} 회사`, cols: [['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]] as Sheet['cols'], rows: oldestFirst(x.history.years).flatMap(y => oldestFirst(y.companies).map(c => [c.name, c.market, c.filed, BUCKET[c.bucket], c.track])) }] : []),
   ];
 }
 
@@ -74,7 +77,7 @@ export function leagueSheets(rows: ReturnType<typeof leagueTable>['rows']): Shee
   return [
     { name: '리그테이블', cols: [['순위', 'int', 7], ['증권사'], ['인수금액(억원)', 'num', 14], ['점유율', 'pct'], ['대표주관 몫(억원)', 'num', 16], ['공동주관 몫(억원)', 'num', 16], ['인수단 몫(억원)', 'num', 16], ['대표주관(건)', 'int'], ['공동주관(건)', 'int'], ['인수단(건)', 'int'], ['대표 딜 평균(억원)', 'num', 17], ['최대 대표 딜', 'text', 22], ['최대 딜 금액(억원)', 'num', 17], ['인수수수료(억원)', 'num', 16], ['수수료율', 'pct'], ['최근 대표주관', 'text', 22], ['최근 상장일', 'date']],
       rows: rows.map((r, i) => [i + 1, r.broker, eok(r.amount), r.share, eok(r.byRole.lead), eok(r.byRole.co), eok(r.byRole.under), r.deals.lead, r.deals.co, r.deals.under, eok(r.avgLeadDeal), r.largestLead?.name, eok(r.largestLead?.amount), r.fee ? eok(r.fee) : null, r.feeRate, r.recentLead?.name, r.recentLead?.date]) },
-    { name: '참여한 상장', cols: [['증권사'], ['회사', 'text', 24], ['상장일', 'date'], ['역할'], ['인수금액(억원)', 'num', 14], ['트랙', 'text', 20]], rows: rows.flatMap(r => r.dealList.map(d => [r.broker, d.name, d.date, ROLE[d.role], d.amount ? eok(d.amount) : null, d.track])) },
+    { name: '참여한 상장', cols: [['증권사'], ['회사', 'text', 24], ['상장일', 'date'], ['역할'], ['인수금액(억원)', 'num', 14], ['트랙', 'text', 20]], rows: rows.flatMap(r => oldestFirst(r.dealList).map(d => [r.broker, d.name, d.date, ROLE[d.role], d.amount ? eok(d.amount) : null, d.track])) },
   ];
 }
 
