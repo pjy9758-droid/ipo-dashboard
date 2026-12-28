@@ -16,8 +16,8 @@ describe('증권사 이름을 누르면 과거 심사 결과 (사용자 요청, 
     expect(h.getByRole('button', { name: '2019년 2건 보기' }).textContent).toContain('승인 1, 미승인 1'); expect(names(h)).toEqual(['마마', '나나', '가가', '라라', '다다']);
   });
   it('연도와 결과를 누르면 그 회사만, 다시 누르면 전체', () => {
-    const h = open(); fireEvent.click(h.getByRole('button', { name: '2019년 2건 보기' })); expect(names(h)).toEqual(['라라', '다다']);
-    fireEvent.click(h.getByRole('button', { name: '미승인 1' })); expect(names(h)).toEqual(['다다']); fireEvent.click(h.getByRole('button', { name: '모든 연도 보기' })); expect(names(h)).toHaveLength(5); expect(h.queryByRole('button', { name: '모든 연도 보기' })).toBeNull();
+    const h = open(); fireEvent.click(h.getByRole('button', { name: '2019년 2건 보기' })); expect(names(h)).toEqual(['다다', '라라']);   // 연도를 고르면 1월부터 (사용자 요청, 2026-12-28)
+    fireEvent.click(h.getByRole('button', { name: '미승인 1' })); expect(names(h)).toEqual(['다다']); fireEvent.click(h.getByRole('button', { name: '모든 연도 보기' })); expect(names(h)).toEqual(['마마', '나나', '가가', '라라', '다다']); expect(h.queryByRole('button', { name: '모든 연도 보기' })).toBeNull();
   });
   it('연도를 고르면 전체 숫자도 그 해 건수다 (사용자가 찾은 오류, 2026-12-28)', () => {
     const h = open(), res = () => within(h.getByRole('group', { name: '심사 결과' })).getAllByRole('button').map(b => b.getAttribute('aria-label') ?? b.textContent); expect(res()).toEqual(['전체 5', '승인 2', '미승인 1', '철회 1', '대기 1']);

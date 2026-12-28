@@ -23,7 +23,8 @@ export function LeagueHistory({ records, broker, types, from, to, today }: { rec
     return { year, row: rows[i], rank: rows[i]?.amount ? i + 1 : null };
   }), [records, broker, types, from, to, today]);
   const [year, setYear] = useState<number | null>(null), [role, setRole] = useState<Role | null>(null), [n, setN] = useState(FIRST);
-  const all = years.flatMap(y => y.row?.dealList ?? []), inYear = year == null ? all : years.find(y => y.year === year)?.row?.dealList ?? [], list = inYear.filter(d => !role || d.role === role);
+  // 모든 연도는 최신순, 한 해를 고르면 1월부터
+  const all = years.flatMap(y => y.row?.dealList ?? []), inYear = year == null ? all : [...years.find(y => y.year === year)?.row?.dealList ?? []].reverse(), list = inYear.filter(d => !role || d.role === role);
   const max = Math.max(1, ...years.map(y => y.row?.amount ?? 0)), pick = (r: Role | null) => { setRole(r); setN(FIRST); };
   return (
     <div className={s.dealsBox} data-testid={`history-${broker}`} data-detail="">

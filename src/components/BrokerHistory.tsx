@@ -17,7 +17,8 @@ const FIRST = 24;
 export function BrokerHistory({ records, broker, types, from, to }: { records: IpoRecord[]; broker: string; types: ListingType[]; from: number; to: number }) {
   const { years, total } = useMemo(() => brokerHistory(records, broker, from, to, types), [records, broker, from, to, types]);
   const [year, setYear] = useState<number | null>(null), [res, setRes] = useState<Bucket | null>(null), [n, setN] = useState(FIRST);
-  const inYear = years.filter(y => year == null || y.year === year).flatMap(y => y.companies), list = inYear.filter(c => !res || c.bucket === res);
+  // 모든 연도는 최신순, 한 해를 고르면 1월부터
+  const inYear = year == null ? years.flatMap(y => y.companies) : [...years.find(y => y.year === year)?.companies ?? []].reverse(), list = inYear.filter(c => !res || c.bucket === res);
   const max = Math.max(1, ...years.map(y => y.filed)), rate = (x: number | null) => (x == null ? '–' : `${Math.round(x * 100)}%`);
   const pick = (r: Bucket | null) => { setRes(r); setN(FIRST); };
   return (

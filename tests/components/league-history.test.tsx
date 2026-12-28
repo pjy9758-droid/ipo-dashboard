@@ -23,9 +23,9 @@ describe('리그테이블에서 증권사 이름을 누르면', () => {
     expect(years[1].textContent).toContain('50억'); expect(years[1].textContent).toContain('2위'); expect((years[2] as HTMLButtonElement).disabled).toBe(true);
   });
   it('연도와 역할로 좁힌다. 위의 상장 유형을 따른다', () => {
-    const b = open(); fireEvent.click(b.getByRole('button', { name: /^2016년/ })); expect(names(b)).toEqual(['사아', '마바']);
+    const b = open(); fireEvent.click(b.getByRole('button', { name: /^2016년/ })); expect(names(b)).toEqual(['마바', '사아']);
     fireEvent.click(b.getByRole('button', { name: '공동 1' })); expect(names(b)).toEqual(['마바']);
-    fireEvent.click(b.getByRole('button', { name: '모든 연도 보기' })); expect(names(b)).toHaveLength(4);
+    fireEvent.click(b.getByRole('button', { name: '모든 연도 보기' })); expect(names(b)).toEqual(['가나', '다라', '사아', '마바']);
     fireEvent.click(screen.getByRole('button', { name: '일반' })); expect(names(within(screen.getByTestId('history-삼성')))).toEqual(['가나', '다라', '마바']);
   });
   it('건수를 누르면 이력은 닫히고, 빈 곳을 눌러도 닫힌다', () => {
