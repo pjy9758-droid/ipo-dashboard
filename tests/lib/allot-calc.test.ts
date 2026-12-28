@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { estimateAllotment } from '@/lib/allot-calc';
+import { usualAccounts, estimateAllotment } from '@/lib/allot-calc';
 
 describe('estimateAllotment (청약 배정 계산기)', () => {
   // 공모가 10,000원, 일반 배정 100만 주, 경쟁률 1,000:1, 청약 건수 50만 건, 증거금 100만 원(증거금률 50%)
@@ -50,5 +50,15 @@ describe('경쟁률과 청약 건수가 서로 맞는지', () => {
   it('a real result passes (리센스메디컬 KB증권), and so does a missing value', () => {
     expect(oddAccounts({ price: 11000, retailShares: 175_000, competition: 401_581_030 / 175_000, accounts: 251_427, deposit: 1e6 })).toBeNull();
     expect(oddAccounts(x)).toBeNull(); expect(oddAccounts({ ...x, competition: 0, accounts: 5 })).toBeNull();
+  });
+});
+
+describe('청약 건수를 모를 때', () => {
+  it('경쟁률이 비슷했던 공모의 실제 건수 중간값을 쓴다. 경쟁률이 높을수록 많다', () => {
+    expect([10, 100, 1000, 2000, 3000].map(usualAccounts)).toEqual([20_000, 60_000, 230_000, 330_000, 410_000]);
+  });
+  it('제이앤티지 1천만원, 1,000:1: 비례 0.38주만이 아니라 균등 약 2.1주를 더한다', () => {
+    const e = estimateAllotment({ price: 26000, retailShares: 965_000, competition: 1000, accounts: usualAccounts(1000), deposit: 10_000_000 });
+    expect(e.proRata).toBeCloseTo(0.38); expect(e.equal).toBeCloseTo(2.098, 2); expect(e.total).toBeCloseTo(2.478, 2);
   });
 });

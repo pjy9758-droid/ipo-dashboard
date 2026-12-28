@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { marketTemperature } from '@/lib/temperature';
-import { estimateAllotment, oddAccounts } from '@/lib/allot-calc';
+import { usualAccounts, estimateAllotment, oddAccounts } from '@/lib/allot-calc';
 import { fmtMD, fmtSignedPct, fmtPct } from '@/lib/format';
 
 const comp0 = (x: number) => `${Math.round(x).toLocaleString('ko-KR')}:1`;
@@ -115,8 +115,9 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
   const [own, setOwn] = useState({ price: '', retail: '', rate: '50' });
   const known = co?.results.retailCompetition, comp = compIn ?? String(known ?? 1000);
   const price = co ? priceOf(co)! : Number(own.price), retail = co ? retailOf(co)! : Number(own.retail), rate = co ? co.offer.depositRate?.retail ?? 50 : Number(own.rate);
-  const input = { price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || undefined, deposit: Number(deposit) || 0, depositRate: rate / 100 };
-  const e = price > 0 ? estimateAllotment(input) : null, odd = price > 0 ? oddAccounts(input) : null;
+  const usual = usualAccounts(Number(comp)), guess = !Number(accounts) && Number(comp) > 1 && retail > 0;   // 건수를 모르면 비슷한 경쟁률의 실제 건수로
+  const input = { price, retailShares: retail, competition: Number(comp) || 0, accounts: Number(accounts) || (Number(comp) > 1 ? usual : undefined), deposit: Number(deposit) || 0, depositRate: rate / 100 };
+  const e = price > 0 ? estimateAllotment(input) : null, odd = price > 0 && !guess ? oddAccounts(input) : null;
   const num = (label: string, v: string, set: (v: string) => void, unit: string, hint?: string) =>
     <label>{label}<input inputMode="numeric" aria-label={label} placeholder={hint} value={v ? Number(v).toLocaleString('ko-KR') : ''} onChange={ev => set(ev.target.value.replace(/\D/g, '').slice(0, 13))} /><em>{unit}</em></label>;
   const eqText = (x: number) => (x < 1 ? `균등 ${sh(x)}(${Math.round(x * 100)}% 확률로 1주)` : `균등 ${sh(x)}`);
@@ -134,7 +135,7 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
         </>}
         {num('증거금', deposit, setDeposit, '원')}
         <label>경쟁률<input inputMode="decimal" aria-label="경쟁률" value={comp} onChange={ev => setCompIn(ev.target.value.replace(/[^\d.]/g, ''))} /><em>:1</em></label>
-        {num('청약 건수', accounts, setAccounts, '건', '모르면 비움')}
+        {num('청약 건수', accounts, setAccounts, '건', Number(comp) > 1 ? `비우면 ${usual / 10000}만` : '모르면 비움')}
       </div>
       <p className={s.result} data-testid="allot-result">
         {!e ? '공모가를 넣으면 계산합니다.'
@@ -150,7 +151,7 @@ export function AllotCalc({ records, today }: { records: IpoRecord[]; today: str
       </p>}
       <p className={s.note}>
         {co && <><Link href={`/company/${co.id}/`}>{co.name}</Link> 공모가 {price.toLocaleString('ko-KR')}원{co.offer.finalPrice ? '' : '(희망 상단)'}, 일반 배정 {retail.toLocaleString('ko-KR')}주, 증거금률 {rate}% 기준. </>}
-        일반 물량을 균등과 비례로 절반씩 나눈다고 본 예상치입니다. {compIn == null && known == null && '경쟁률 1,000:1은 예시 값입니다. '}균등은 {co ? '' : '일반 배정 주수와 '}청약 건수를 넣어야 계산됩니다. 증권사가 여러 곳이면 청약할 증권사의 값을 넣어야 정확합니다. 증권사별 청약 한도는 반영하지 않습니다.
+        일반 물량을 균등과 비례로 절반씩 나눈다고 본 예상치입니다. {compIn == null && known == null && '경쟁률 1,000:1은 예시 값입니다. '}{guess ? `청약 건수를 비우면 경쟁률이 비슷했던 2024년 이후 공모의 중간값 ${usual / 10000}만 건으로 셈합니다.` : !(retail > 0) ? '균등은 일반 배정 주수를 넣어야 계산됩니다.' : ''} 증권사가 여러 곳이면 청약할 증권사의 값을 넣어야 정확합니다. 증권사별 청약 한도는 반영하지 않습니다.
       </p>
     </section>
   );

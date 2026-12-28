@@ -15,6 +15,9 @@ export function estimateAllotment(x: AllotInput): AllotEstimate {
   return { applied, equal, proRata, total: Math.min(applied, (equal ?? 0) + (proRata ?? 0)), belowMin: false };
 }
 
+/** 청약 건수를 모를 때 쓰는 값: 2024년 1월~2026년 12월 상장한 211곳의 발행실적보고서에서 경쟁률 구간별 청약 건수의 중간값 */
+export const usualAccounts = (competition: number): number => ([[50, 20_000], [300, 60_000], [1500, 230_000], [2500, 330_000]] as const).find(([to]) => competition < to)?.[1] ?? 410_000;
+
 /** 경쟁률과 청약 건수가 서로 맞지 않는 값인지: 한 건당 평균 증거금이 1억원을 넘거나(few, 원), 평균 청약이 최소 10주보다 적으면(many, 주) 알린다 */
 export function oddAccounts(x: AllotInput): { few: number } | { many: number } | null {
   if (!x.accounts || !(x.competition > 1) || !(x.retailShares > 0)) return null;
