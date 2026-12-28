@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useState, type CSSProperties, type ReactNode } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import type { BandMix, FirstDayMix } from '@/lib/pricing';
 import { DASH, returnOf } from '@/lib/format';
@@ -7,6 +7,7 @@ import { PeriodRows } from './ListedRows';
 import { StackBar, StackLegend, type Tone } from './StackBar';
 import s from './homepricing.module.css';
 import { Roll } from './RollNumber';
+import { useStay } from './useStay';
 
 const BAND: { label: string; tone: Tone }[] = [{ label: '상단 초과', tone: 'up2' }, { label: '상단', tone: 'up1' }, { label: '밴드 내', tone: 'mid' }, { label: '하단', tone: 'down1' }, { label: '하단 미만', tone: 'down2' }];
 const FIRST: { label: string; tone: Tone }[] = [{ label: '100% 이상', tone: 'up2' }, { label: '50~100%', tone: 'up1' }, { label: '0~50%', tone: 'up0' }, { label: '공모가 하회', tone: 'down2' }];
@@ -30,22 +31,14 @@ const barOf = (k: 'band' | 'first', p: Period) => {
     PC는 모든 묶음이 한 격자를 나눠 쓴다: 목록이 전체 폭으로 들어가면 옆 묶음의 같은 기간도 함께 벌어져 줄이 어긋나지 않는다 */
 export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick, today = '' }: { today?: string; items: P[]; now?: string; bars: ('band' | 'first')[]; nums: NumGroup<P>[]; onPick?: (k: Kind, p: P) => void }) {
   const [open, setOpen] = useState<{ k: Kind; key: string } | null>(null);
-  const pressed = useRef<{ el: HTMLElement; top: number } | null>(null);
-  // 위에 열려 있던 목록이 접혀도 누른 줄은 화면의 제자리에 있고, 목록이 화면 아래에 가리면 조금 올린다
-  useLayoutEffect(() => {
-    const was = pressed.current; if (!was) return;
-    pressed.current = null;
-    const r = was.el.getBoundingClientRect(), moved = Math.round(r.top - was.top), hidden = Math.min(was.top - 160, was.top + r.height + 420 - window.innerHeight);
-    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
-    if (open && r.height && hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' });
-  }, [open]);
+  const stay = useStay(open, !!open);
   const at = open ? items.findIndex(p => p.key === open.key) : -1, shown = items[at];
   // 격자의 자리. 넓은 PC는 묶음이 모두 한 줄(--r), 좁은 PC의 네 묶음은 두 칸씩 두 줄(--m)이라 열린 짝만 벌어진다
   const under = (k: Kind) => (k === 'nums' ? items.length + 3 : 0), pair = (k: Kind) => (k === 'nums') === (open?.k === 'nums');
   const group = (c: number, k: Kind) => ({ '--c': c, '--c2': ((c - 1) % 2) + 1, '--h2': under(k) + 1, '--p2': under(k) + 2 }) as CSSProperties;
   const line = (k: Kind, i: number) => ({ '--r': i + 3 + (at >= 0 && i > at ? 1 : 0), '--m': under(k) + i + 3 + (at >= 0 && pair(k) && i > at ? 1 : 0) }) as CSSProperties;
   const press = (k: Kind, p: P) => ({
-    'data-cursor': '목록 보기', onClick: (e: { currentTarget: HTMLElement }) => { if (onPick) return onPick(k, p); pressed.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }; setOpen(open?.k === k && open.key === p.key ? null : { k, key: p.key }); },
+    'data-cursor': '목록 보기', onClick: (e: { currentTarget: HTMLElement }) => { if (onPick) return onPick(k, p); stay(e.currentTarget); setOpen(open?.k === k && open.key === p.key ? null : { k, key: p.key }); },
     ...(onPick ? {} : { 'aria-expanded': open?.k === k && open.key === p.key, disabled: !p.listed }),
   });
   const list = (k: Kind, i: number) => (shown && open?.k === k && i === at ? <div className={s.panel} style={{ '--r': at + 4, '--m': under(k) + at + 4 } as CSSProperties}><PeriodList p={shown} today={today} /></div> : null);

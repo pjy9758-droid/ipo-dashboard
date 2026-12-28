@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, ListingType } from '@/lib/types';
 import { leagueTable } from '@/lib/league';
@@ -7,6 +7,8 @@ import { fmtYMD } from '@/lib/format';
 import { MetaLine } from './MetaLine';
 import { StackBar } from './StackBar';
 import { Roll } from './RollNumber';
+import { useNarrow } from './usePhone';
+import { useStay } from './useStay';
 import b from './brokers.module.css';
 import h from './brokerhistory.module.css';
 import s from './league.module.css';
@@ -26,25 +28,30 @@ export function LeagueHistory({ records, broker, types, from, to, today }: { rec
   // 모든 연도는 최신순, 한 해를 고르면 1월부터
   const all = years.flatMap(y => y.row?.dealList ?? []), inYear = year == null ? all : [...years.find(y => y.year === year)?.row?.dealList ?? []].reverse(), list = inYear.filter(d => !role || d.role === role);
   const max = Math.max(1, ...years.map(y => y.row?.amount ?? 0)), pick = (r: Role | null) => { setRole(r); setN(FIRST); };
+  // 폰은 두 칸이 위아래로 쌓인다: 회사를 누른 연도 바로 밑에 넣는다
+  const narrow = useNarrow(), under = narrow && year != null, stay = useStay(year, year != null);
+  const detail = (
+    <div className={under ? h.under : undefined}>
+      <div className={h.res} role="group" aria-label="맡은 역할">
+        {([[null, year && !under ? `${year}년 전체` : '전체'], ...Object.entries(ROLE_LABEL)] as [Role | null, string][]).map(([k, l]) => { const c = k ? inYear.filter(d => d.role === k).length : inYear.length; return <button key={k ?? 'all'} type="button" aria-label={`${l} ${c}`} aria-pressed={role === k} disabled={!!k && !c} onClick={() => pick(k)}>{l} <small><Roll>{c}</Roll></small></button>; })}
+        {year != null && !under && <button type="button" data-check="" className={h.every} onClick={() => { setYear(null); pick(null); }}>모든 연도 보기</button>}
+      </div>
+      <ul className={`${b.picks} ${h.list}`}>{list.slice(0, n).map(d => (
+        <li key={d.id}><Link href={`/company/${d.id}/`}>{d.name}</Link><MetaLine parts={[fmtYMD(d.date), ROLE_LABEL[d.role], d.track, d.amount > 0 && `인수 ${eok(d.amount)}`]} /></li>))}</ul>
+      {list.length > n && <button type="button" className={b.more} onClick={() => setN(n + 60)}>더 보기 ({list.length - n}곳 남음)</button>}
+    </div>
+  );
   return (
     <div className={s.dealsBox} data-testid={`history-${broker}`} data-detail="">
       <p className={s.dealsHead}><Roll>{broker}, {from}년 이후 인수금액 {eok(years.reduce((a, y) => a + (y.row?.amount ?? 0), 0))}, 상장 {all.length}건</Roll></p>
       <div className={h.two}>
         <div className={`${h.years} ${s.hYears}`}>{years.map(({ year: y, row, rank }) => (
-          <button key={y} type="button" disabled={!row} aria-label={row ? `${y}년 ${eok(row.amount)}${rank ? ` ${rank}위` : ''} ${row.dealList.length}건 보기` : `${y}년 없음`} aria-expanded={year === y} onClick={() => { setYear(year === y ? null : y); pick(null); }}>
+          <Fragment key={y}><button type="button" disabled={!row} aria-label={row ? `${y}년 ${eok(row.amount)}${rank ? ` ${rank}위` : ''} ${row.dealList.length}건 보기` : `${y}년 없음`} aria-expanded={year === y} onClick={e => { if (narrow) stay(e.currentTarget); setYear(year === y ? null : y); pick(null); }}>
             <b>{y}</b><span>{row?.amount ? eok(row.amount) : '–'}</span>
             <StackBar caption={false} scale={(row?.amount ?? 0) / max} parts={[{ label: '대표', value: row?.byRole.lead ?? 0, tone: 'strong' }, { label: '공동', value: row?.byRole.co ?? 0, tone: 'mid' }, { label: '인수', value: row?.byRole.under ?? 0, tone: 'light' }]} />
             <em>{rank ? `${rank}위` : '–'}</em>
-          </button>))}</div>
-        <div>
-          <div className={h.res} role="group" aria-label="맡은 역할">
-            {([[null, year ? `${year}년 전체` : '전체'], ...Object.entries(ROLE_LABEL)] as [Role | null, string][]).map(([k, l]) => { const c = k ? inYear.filter(d => d.role === k).length : inYear.length; return <button key={k ?? 'all'} type="button" aria-label={`${l} ${c}`} aria-pressed={role === k} disabled={!!k && !c} onClick={() => pick(k)}>{l} <small><Roll>{c}</Roll></small></button>; })}
-            {year != null && <button type="button" data-check="" className={h.every} onClick={() => { setYear(null); pick(null); }}>모든 연도 보기</button>}
-          </div>
-          <ul className={`${b.picks} ${h.list}`}>{list.slice(0, n).map(d => (
-            <li key={d.id}><Link href={`/company/${d.id}/`}>{d.name}</Link><MetaLine parts={[fmtYMD(d.date), ROLE_LABEL[d.role], d.track, d.amount > 0 && `인수 ${eok(d.amount)}`]} /></li>))}</ul>
-          {list.length > n && <button type="button" className={b.more} onClick={() => setN(n + 60)}>더 보기 ({list.length - n}곳 남음)</button>}
-        </div>
+          </button>{under && year === y && detail}</Fragment>))}</div>
+        {!under && detail}
       </div>
     </div>
   );

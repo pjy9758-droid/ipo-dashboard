@@ -248,3 +248,5 @@ th[aria-sort] .headSort { color: var(--g900); font-weight: 700; } th[aria-sort] 
 @media (max-width: 640px) { .headSort i { display: none; } }
 @media (min-width: 641px) and (max-width: 960px) { .secT th, .secT td { padding-left: 6px; padding-right: 6px; } .table.secT .r { padding-left: 10px; } .secT .wideCol { min-width: 60px; } }
 @media (min-width: 961px) and (max-width: 1099px) { .secT th, .secT td { padding-left: 8px; padding-right: 8px; } .table.secT .r { padding-left: 14px; } .secT .wideCol { min-width: 110px; } }
+/* 단추 이름에서 폰에 빼는 부분 (한 줄로) */
+@media (max-width: 640px) { .part { display: none; } }

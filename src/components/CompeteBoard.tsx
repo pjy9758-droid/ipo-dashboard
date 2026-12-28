@@ -17,9 +17,10 @@ import { competeSheets } from '@/lib/work-sheets';
 
 const FIRST = 2016;
 type View = 'sector' | 'sizes' | 'approval' | 'durations';
-const VIEWS: { key: View; label: string }[] = [
-  { key: 'sector', label: '업종 전문성' }, { key: 'sizes', label: '규모별 점유율' },
-  { key: 'approval', label: '예비심사 승인율' }, { key: 'durations', label: '청구→상장 기간' },
+/** 폰에서는 앞뒤 말(pre, post)을 빼 네 단추를 한 줄에 둔다 */
+const VIEWS: { key: View; pre?: string; label: string; post?: string }[] = [
+  { key: 'sector', label: '업종', post: ' 전문성' }, { key: 'sizes', label: '규모별', post: ' 점유율' },
+  { key: 'approval', pre: '예비', label: '심사 승인율' }, { key: 'durations', label: '청구→상장', post: ' 기간' },
 ];
 const pct = (x: number | null) => (x == null ? DASH : `${(x * 100).toFixed(0)}%`);
 /** 비율이 클수록 진한 빨강 (글씨가 읽히게 최대 0.55) */
@@ -57,7 +58,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       <section className={s.sec}>
       <FilterBar>
       <FilterGroup label="보기" aria="경쟁력 보기" testId="compete-tabs">
-        {VIEWS.map(v => <button key={v.key} type="button" className={`${s.chip} ${v.key === view ? s.on : ''}`} aria-pressed={v.key === view} onClick={() => setView(v.key)}>{v.label}</button>)}
+        {VIEWS.map(v => <button key={v.key} type="button" className={`${s.chip} ${v.key === view ? s.on : ''}`} aria-label={`${v.pre ?? ''}${v.label}${v.post ?? ''}`} aria-pressed={v.key === view} onClick={() => setView(v.key)}>{v.pre && <span className={s.part}>{v.pre}</span>}{v.label}{v.post && <span className={s.part}>{v.post}</span>}</button>)}
         <SlideLine pick />
       </FilterGroup>
       <FilterGroup label="기간" aria="기간 고르기">

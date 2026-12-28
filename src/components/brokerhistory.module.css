@@ -1,10 +1,10 @@
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 36px; align-items: start; }
 .years { display: flex; flex-direction: column; }
-.years button { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 46px; gap: 0 10px; align-items: start; padding: 8px 8px 7px; margin: 0 -8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--t-label); text-align: left; color: var(--g700); cursor: pointer; }
-.years button + button { box-shadow: 0 -1px 0 var(--g200); }
-.years b { color: var(--g900); font-weight: 700; } .years em { font-style: normal; text-align: right; font-weight: 600; color: var(--g800); }
-.years button[aria-expanded="true"] { background: var(--accent-weak); }
-@media (hover: hover) and (pointer: fine) { .years button:not([aria-expanded="true"]):hover { background: var(--g100); } }
+.years > button { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 46px; gap: 0 10px; align-items: start; padding: 8px 8px 7px; margin: 0 -8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--t-label); text-align: left; color: var(--g700); cursor: pointer; }
+.years > * + button { box-shadow: 0 -1px 0 var(--g200); }
+.years > button > b { color: var(--g900); font-weight: 700; } .years > button > em { font-style: normal; text-align: right; font-weight: 600; color: var(--g800); }
+.years > button[aria-expanded="true"] { background: var(--accent-weak); }
+@media (hover: hover) and (pointer: fine) { .years > button:not([aria-expanded="true"]):hover { background: var(--g100); } }
 .res { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 14px; }
 .res button { padding: 4px 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g600); cursor: pointer; white-space: nowrap; }
 .res small { font-size: var(--t-help); font-weight: 500; }
@@ -15,7 +15,14 @@
 .name { padding: 4px 6px; margin: -4px -6px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; cursor: pointer; }
 .name[aria-expanded="true"] { text-decoration-color: var(--accent); }
 @media (hover: hover) and (pointer: fine) { .name:hover { background: var(--g100); } }
-@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } }
-@media (max-width: 640px) { .years button { grid-template-columns: 38px 36px minmax(0, 1fr) 40px; gap: 0 8px; } .list { grid-template-columns: 1fr 1fr; gap: 10px 14px; } }
+/* 폰: 회사는 누른 연도 바로 밑, 결과 단추는 언제나 한 줄 */
+.under { padding: 10px 0 22px; }
+@media (max-width: 960px) {
+  .two { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+  .res { flex-wrap: nowrap; gap: 0 clamp(4px, calc((100vw - 316px) * .2), 24px); } .res.res button { margin-right: 0 !important; letter-spacing: -.03em; }
+}
+@media (max-width: 340px) { .res.res button { padding-inline: 0 !important; font-size: 13px !important; letter-spacing: -.05em; } }
+@media (min-width: 961px) and (max-width: 1099px) { .res { gap: 4px 6px; } }
+@media (max-width: 640px) { .years > button { grid-template-columns: 38px 36px minmax(0, 1fr) 40px; gap: 0 8px; } .list { grid-template-columns: 1fr 1fr; gap: 10px 14px; } }
 .box { padding: 0 4px; }
 .res .every.every { margin: 0 0 0 auto; font-size: var(--t-help); font-weight: 500; color: var(--g600) !important; text-decoration: underline !important; text-underline-offset: 3px; }

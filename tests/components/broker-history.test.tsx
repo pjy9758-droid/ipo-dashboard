@@ -12,7 +12,7 @@ const names = (h: ReturnType<typeof open>) => h.getAllByRole('link').map(a => a.
 
 describe('증권사 이름을 누르면 과거 심사 결과 (사용자 요청, 2026-12-28)', () => {
   it('모든 해를 모은 합계와 연도별 줄, 회사 목록을 보인다', () => {
-    const h = open(); expect(screen.getByTestId('history-미래').textContent).toContain('2016년 이후 청구 5건, 승인 2, 미승인 1, 철회 1, 대기 1, 승인율 50%');
+    const h = open(); expect(screen.getByTestId('history-미래').textContent!.replace(/\u00a0/g, ' ')).toContain('2016년 이후 청구 5건, 승인 2, 미승인 1, 철회 1, 대기 1, 승인율 50%');
     expect(h.getByRole('button', { name: '2019년 2건 보기' }).textContent).toContain('승인 1, 미승인 1'); expect(names(h)).toEqual(['가가', '라라', '나나', '다다', '마마']);
   });
   it('연도와 결과를 누르면 그 회사만, 다시 누르면 전체', () => {
