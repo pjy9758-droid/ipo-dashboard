@@ -30,7 +30,7 @@
 .sep { width: 1px; height: 18px; background: var(--g200); margin: 0 8px; }
 
 .main { display: block; padding: 32px 0 96px; }
-.bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; margin-top: 56px; align-items: start; }
+.bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 56px; align-items: stretch; }
 .bottom > * { min-width: 0; }
 .bottom .news, .bottom .facts { margin-top: 0; }
 .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--g200); }
@@ -138,7 +138,7 @@
 .news li { padding: 12px 0; border-top: 1px solid var(--g200); }
 .news a { display: block; font-size: var(--t-label); font-weight: 600; line-height: 1.45; color: var(--g800, #333d4b); }
 .news a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.news span { display: block; margin-top: 4px; font-size: var(--t-note); color: var(--g500); }
+.news li > span { display: flex; margin-top: 4px; font-size: var(--t-note); color: var(--g500); }
 
 .listAnchor { scroll-margin-top: 80px; }
 .main > * { min-width: 0; }

@@ -599,3 +599,9 @@ describe('굴러가는 숫자의 높이', () => {
     expect(css).not.toMatch(/text-fill-color: transparent/);
   });
 });
+
+describe('메인의 IPO 뉴스와 정책 뉴스', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
+  it('두 상자는 너비와 높이가 같다', () => { const b = css.match(/^\.bottom \{[^}]*\}/m)![0]; expect(b).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))'); expect(b).toContain('align-items: stretch'); });
+  it('언론사와 날짜는 한 줄이다: 모든 span을 block으로 만드는 규칙이 없다', () => { expect(css).not.toMatch(/^\.news span \{/m); expect(css).toMatch(/^\.news li > span \{ display: flex;/m); });
+});
