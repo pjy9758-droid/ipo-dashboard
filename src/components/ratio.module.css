@@ -19,7 +19,7 @@
 .table th button { position: relative; } .table th button > span[aria-hidden] { position: absolute; left: 100%; }
 .table .l { text-align: left; } .table b { font-weight: 600; }
 .table th:first-child, .table td:first-child { padding-left: 0; } .table th:last-child, .table td:last-child { padding-right: 0; }
-.table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + small { margin-left: 7px; font-size: var(--t-tag); color: var(--g500); }
+.table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + span, .who a + span { margin-left: 7px; }
 .table .barTh { text-align: left; padding-left: 28px; } .table .barTd { width: 22%; padding-left: 28px; }
 .none { color: var(--g500); } .red { color: var(--accent); }
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }

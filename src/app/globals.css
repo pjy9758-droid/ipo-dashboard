@@ -24,6 +24,7 @@ thead th { vertical-align: bottom; }   /* 머리글 길이가 달라도 아랫�
 
 /* ── 덜 템플릿스러운 공통 모양 (2026.12) ── */
 /* 하나만 고르는 버튼: 회색 알약 대신 밑줄 글자 탭 */
+:where(button[aria-pressed]:not([data-check])) { font: inherit; font-size: var(--t-body); font-weight: 600; }   /* 화면별 크기 지정이 이긴다 */
 button[aria-pressed]:not([data-check]) {
   background: none !important; border-radius: 0 !important; box-shadow: none !important;
   color: var(--g500) !important; border: 0 !important; border-bottom: 2px solid transparent !important;

@@ -18,10 +18,11 @@ function unzip(b: Uint8Array): Record<string, string> {
 describe('엑셀 파일', () => {
   const sheet = { name: '딜/목록', cols: [['회사'], ['상장일', 'date'], ['금액', 'num'], ['수익률', 'pct']] as never, rows: [['가<나>&"다"', '2026-12-23', 1234.5, 0.123], ['=1+1', undefined, null, NaN]] };
   it('묶은 것을 풀면 넣은 그대로 나온다', async () => { expect(unzip(await buildXlsx([sheet]))).toEqual(xlsxParts([sheet])); });
-  it('소수점은 끝자리까지 보이고, 그만큼 칸이 넓어진다 (사용자 요청, 2026-12-28)', () => {
-    const long = { name: '가', cols: [['값', 'num'], ['비율', 'pct']] as never, rows: [[123.8805454545, 0.262766162377]] }, p = xlsxParts([long]);
-    expect(p['xl/styles.xml']).toContain('formatCode="#,##0.0#########"'); expect(p['xl/styles.xml']).toContain('formatCode="0.0#########%"');
-    const w = [...p['xl/worksheets/sheet1.xml'].matchAll(/ width="([\d.]+)"/g)].map(m => Number(m[1])); expect(w[0]).toBeGreaterThanOrEqual('123.8805454545'.length + 1); expect(w[1]).toBeGreaterThanOrEqual('26.2766162377%'.length + 1);
+  it('값은 끝자리까지 담고, 보이는 것은 소수점 첫째 자리까지 (사용자 요청, 2026-12-28)', () => {
+    const p = xlsxParts([{ name: '가', cols: [['값', 'num'], ['비율', 'pct']] as never, rows: [[123.8805454545, 0.262766162377], ['미확인', '미확인'], [12345678901.5, 1]] }]), x = p['xl/worksheets/sheet1.xml'];
+    expect(x).toContain('<v>123.8805454545</v>'); expect(x).toContain('<v>0.262766162377</v>'); expect(p['xl/styles.xml']).toContain('formatCode="#,##0.0"'); expect(p['xl/styles.xml']).toContain('formatCode="0.0%"');
+    const w = [...x.matchAll(/ width="([\d.]+)"/g)].map(m => Number(m[1])); expect(w[0]).toBeGreaterThanOrEqual('12,345,678,901.5'.length + 1); expect(w[1]).toBe(12);
+    expect(x).toContain('<c r="A3" s="6" t="inlineStr">'); expect(p['xl/styles.xml']).toContain('cellXfs count="7"');   // 숫자 칸에 든 글자는 오른쪽으로 맞춘다
   });
   it('유사 딜의 배수와 할인율은 반올림한 글자가 아니라 숫자로 담는다', () => {
     const r = rec({ id: 'a', name: '가', dates: { listing: '2026-01-02' }, offer: { finalPrice: 19000, valuation: { model: 'PER', multiple: 17.97, perShare: 31286 } as never } });

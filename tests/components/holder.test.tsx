@@ -36,7 +36,7 @@ describe('심사 단계의 최대주주 칸', () => {
   });
   it('PC: sales take only what they need, and 주요 제품 gets the most room, then 업종', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf-8');
-    expect(css).toMatch(/@media \(min-width: 961px\) \{\s*\.listhead\.hdList, \.list\.hdList \.row \{ grid-template-columns: 22px minmax\(128px, 1\.1fr\) 106px minmax\(0, 1\.25fr\) minmax\(0, 2fr\) 112px 78px;/);
+    expect(css).toMatch(/@media \(min-width: 961px\) \{\s*\.listhead\.hdList, \.list\.hdList \.row \{ grid-template-columns: 22px minmax\(128px, 1\.1fr\) 106px minmax\(0, 1\.25fr\) minmax\(0, 2fr\) 112px 98px;/);
     expect(css).toMatch(/\.list\.hdList \.nm > \.whoLine \{ display: flex; flex-wrap: wrap;/);   // 증권사 이름은 시장 옆에, 자리가 모자라면 트랙만 아래로
   });
 });

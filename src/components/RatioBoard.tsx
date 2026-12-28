@@ -8,6 +8,7 @@ import { ratioSheets } from '@/lib/work-sheets';
 import { sortParam, useUrlState } from '@/lib/url-state';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { FitLine } from './FitLine';
+import { MarketTag } from './MarketTag';
 import { Roll } from './RollNumber';
 import { XlsxButton } from './XlsxButton';
 import l from './listings.module.css';
@@ -32,7 +33,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
   const th = (key: Key, label: string, left = false, unit = false) => { const on = sort.key === key; return <th className={left ? s.l : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}><button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button></th>; };
   const bar = (f: number | null) => <span className={s.bar} aria-hidden="true">{f != null && <><i data-anim="w" style={{ width: `${f * 100}%` }} /><i data-anim="w" style={{ width: `${(1 - f) * 100}%` }} /></>}</span>;
-  const mk = (x: OfferSplit) => x.market && <small>{MARKET_LABEL[x.market]}</small>;
+  const mk = (x: OfferSplit) => x.market && <MarketTag market={x.market} />;
   return (
     <main className={l.wrap}>
       <header className={s.head}>
@@ -61,7 +62,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
             <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
               <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.old == null ? none : x.old ? <b className={s.red}>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(freshPct(x))}</td></tr>)}</tbody>
           </table>
-          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><Link href={`/company/${x.id}/`}>{x.name}</Link><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(freshPct(x))}
+          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(freshPct(x))}
             <p>{x.fresh == null ? <span>신주·구주 미확인</span> : <><span>신주 {eok(x.fresh)}억, {pct(x.fresh / x.amount)}</span><span>{x.old ? `구주 ${eok(x.old)}억, ${pct(x.old / x.amount)}` : '구주매출 없음'}</span></>}</p></li>)}</ul>
         </>}
       </div>

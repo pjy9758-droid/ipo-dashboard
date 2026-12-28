@@ -557,7 +557,7 @@
 }
 /* 심사 세 탭 (PC): 매출은 숫자만큼만, 남는 자리는 주요 제품과 업종에 */
 @media (min-width: 961px) {
-  .listhead.hdList, .list.hdList .row { grid-template-columns: 22px minmax(128px, 1.1fr) 106px minmax(0, 1.25fr) minmax(0, 2fr) 112px 78px; gap: 8px; }
+  .listhead.hdList, .list.hdList .row { grid-template-columns: 22px minmax(128px, 1.1fr) 106px minmax(0, 1.25fr) minmax(0, 2fr) 112px 98px; gap: 8px; }
   .list.hdList .nm > .whoLine { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; margin-left: -13px; clip-path: inset(0 0 0 13px); }
   .hdList .who { margin-left: 13px; min-width: 0; } .hdList .who:not([data-many]) { white-space: nowrap; } .hdList .whoLine .trackTag { padding-left: 7px; }
   .hdList .indCol, .hdList .prodCol { grid-column: auto; } .hdList .indCol { padding-left: 20px; }

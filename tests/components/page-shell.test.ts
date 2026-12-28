@@ -566,3 +566,7 @@ describe('상자 그림자의 길이', () => {
     all.forEach((e, i) => { for (const part of e.split(/,(?![^(]*\))/)) { const [y, blur, spread = 0] = part.match(/-?\d+(?=px)/g)!.map(Number); expect(y + blur + spread, part).toBeLessThanOrEqual(gaps[i]); } });
   });
 });
+
+describe('고르기 단추의 글씨 크기는 어느 화면이나 본문과 같다 (사용자 요청, 2026-12-28)', () => {
+  it('브라우저 기본 크기(13.3px)로 남는 단추가 없다', () => { expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/:where\(button\[aria-pressed\]:not\(\[data-check\]\)\) \{ font: inherit; font-size: var\(--t-body\); font-weight: 600; \}/); });
+});

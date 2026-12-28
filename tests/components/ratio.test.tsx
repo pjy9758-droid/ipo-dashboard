@@ -45,5 +45,8 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25]);
     expect(x[1].rows).toHaveLength(4); expect(x.at(-1)!.name).toBe('안내');
   });
+  it('코스피와 코스닥은 다른 화면과 같은 색 꼬리표로 구분한다 (사용자 요청, 2026-12-28)', () => {
+    show(); const tag = (n: string) => line(n).querySelector('[data-market]'); expect(tag('나')?.getAttribute('data-market')).toBe('KOSPI'); expect(tag('가')?.getAttribute('data-market')).toBe('KOSDAQ'); expect(document.querySelectorAll('ul [data-market]')).toHaveLength(3);
+  });
   it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모비율' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); });
 });
