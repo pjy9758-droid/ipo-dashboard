@@ -607,3 +607,6 @@
 
 /* 스팩합병 줄에서 원래 없는 칸: 아랫줄 없이 가운데 높이에 */
 .row .col .noOffer { font-size: var(--t-help); font-weight: 500; color: var(--g500); } .row .col:has(> .noOffer) { align-self: center; } .row .col:has(> .noOffer) > span { display: none; }
+
+/* 통계에서 펼친 목록: 위에 붙는 필터 줄이 없으니 머리가 메뉴 바로 아래에 붙는다 */
+.plainRows .listhead { top: var(--stick); }

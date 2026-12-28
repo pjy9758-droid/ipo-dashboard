@@ -37,7 +37,7 @@ export const PAGES = [
 ];
 
 /** 메인을 공유할 때만 보이는 한 줄. 카톡은 35자쯤에서 자른다. 검색 결과에는 쓰지 않는다 */
-const HOME_SHARE = '증권사 실무자가 만든 국내 IPO 정보, 청약 일정과 경쟁률';
+const HOME_SHARE = '국내 IPO 정보, 청약 일정과 경쟁률';
 
 const meta = (path: string, title: string, description: string, share = description) => ({
   title, description, alternates: { canonical: path },

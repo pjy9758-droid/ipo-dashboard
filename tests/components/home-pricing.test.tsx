@@ -40,11 +40,6 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     const css = readFileSync('src/components/homepricing.module.css', 'utf8'); expect(css).toMatch(/@media \(max-width: 960px\) \{[^@]*\.pc \{ display: block;/); expect(css).not.toContain('.phone');
   });
 });
-describe('펼친 회사 목록 (휴대폰)', () => {
-  it('names and underwriters wrap instead of being cut', () => {
-    const css = readFileSync('src/components/homepricing.module.css', 'utf8'); expect(css).toMatch(/\.who b \{[^}]*word-break: keep-all/); expect(css).not.toMatch(/\.who[^{]*\{[^}]*(ellipsis|nowrap)/);
-  });
-});
 describe('통계의 네 묶음', () => {
   it('sit two by two on narrow PC screens, with the period names shown again', () => {
     expect(readFileSync('src/components/homepricing.module.css', 'utf8')).toMatch(/@media \(min-width: 961px\) and \(max-width: 1199px\) \{[^@]*\.four \{ grid-template-columns: minmax\(0, 1fr\) minmax\(0, 1fr\);[^@]*\.four \.ratios em \{ display: block;/);

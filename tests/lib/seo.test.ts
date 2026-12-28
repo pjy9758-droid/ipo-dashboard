@@ -63,9 +63,9 @@ describe('검색엔진 소유 확인', () => {
 });
 
 describe('메인 공유 미리보기 문구', () => {
-  it('says who made it, short enough not to be cut in KakaoTalk; search results and other pages stay as they are', () => {
-    const m = pageMeta('/'), t = '증권사 실무자가 만든 국내 IPO 정보, 청약 일정과 경쟁률';
+  it('is short enough not to be cut in KakaoTalk; search results and other pages stay as they are', () => {
+    const m = pageMeta('/'), t = '국내 IPO 정보, 청약 일정과 경쟁률';
     expect(m.openGraph.description).toBe(t); expect(m.twitter.description).toBe(t); expect(t.length).toBeLessThanOrEqual(35);
-    expect(m.description).not.toContain('실무자'); const c = pageMeta('/calendar/'); expect(c.openGraph.description).toBe(c.description);
+    expect(JSON.stringify(m)).not.toContain('실무자'); const c = pageMeta('/calendar/'); expect(c.openGraph.description).toBe(c.description);
   });
 });

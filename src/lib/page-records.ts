@@ -1,6 +1,7 @@
 import type { IpoRecord } from './types';
 import { openYear } from './dates';
 import { leadBrokers } from './brokers';
+import { dayOneFloat, type DayOneFloat, type FloatEntry } from './float';
 import { approvalOf, currentStage } from './stage';
 
 /**
@@ -13,6 +14,17 @@ const HEAD = ['id', 'market', 'listingType', 'reviewOutcome', 'offerWithdrawn'] 
 const PRICED = ['finalPrice', 'priceBandLow', 'priceBandHigh', 'amountKrw'] as const;
 const slim = (r: IpoRecord, x: Partial<IpoRecord>): IpoRecord => ({ name: '', dates: pick(r.dates, ['listing', 'preReviewFiled', 'reviewResult']), offer: { underwriters: [] }, results: {}, prices: {}, ...pick(r, HEAD), ...x }) as IpoRecord;
 
+/** 회사 목록의 줄(CompanyRows)이 읽는 것 */
+const detail = (r: IpoRecord): IpoRecord => {
+  const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
+  return { ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'mainProducts', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord;
+};
+/** 통계에서 기간을 눌러 펼친 회사 목록: 그해 상장한 일반 기업과 첫날 유통물량 */
+export function listedDetail(records: IpoRecord[], float: Record<string, FloatEntry>, year: string, today: string): { records: IpoRecord[]; floats: Record<string, DayOneFloat> } {
+  const rs = records.filter(r => r.listingType === 'general' && r.dates.listing?.startsWith(year) && r.dates.listing <= today);
+  return { records: rs.map(detail), floats: Object.fromEntries(rs.filter(r => float[r.id]).map(r => [r.id, dayOneFloat(float[r.id], r.dates.listing)])) };
+}
+
 /** 메인: 진행 중이거나 올해 움직인 회사는 자세히, 작년부터 상장한 회사는 성적만(온도계·분기 성적), 그 앞 3년은 월별 그래프에 셀 날짜만 */
 export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
   const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`, from = `${openYear(today)}-01-01`;   // 3월까지는 작년 상장과 심사 결과도 목록에 이어 보인다
@@ -23,8 +35,7 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
     const d = r.dates, st = currentStage(r, today);
     const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
     if (open || [d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0)) || [d.listing, d.reviewResult].some(x => x && x >= from)) {
-      const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
-      return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'mainProducts', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
+      return [detail(r)];
     }
     if (d.listing && d.listing >= jan(1) || keep.has(r.id)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];
     return [d.preReviewFiled, d.reviewResult].some(x => x && x >= jan(4)) ? [slim(r, {})] : [];

@@ -34,7 +34,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
           </select>
         )}
       </div>
-      <PricingGroups items={items} now={now} bars={['band', 'first']} nums={[
+      <PricingGroups items={items} now={now} today={today} bars={['band', 'first']} nums={[
         { id: 'comp', title: '경쟁률 중간값', cols: [{ label: '기관', get: p => fmtComp(p.medianInst) }, { label: '일반', get: p => fmtComp(p.medianRetail) }] },
         { id: 'avg', listed: true, title: '평균', cols: [{ label: '확약', get: p => fmtPct(p.avgLockup, 1) }, { label: '첫날', get: p => <b className={p.avgFirstDay == null ? '' : p.avgFirstDay >= 0 ? h.up : h.down}>{fmtSignedPct(p.avgFirstDay)}</b> }] },
       ]} />

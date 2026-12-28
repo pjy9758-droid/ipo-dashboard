@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { StatsBoard } from '@/components/StatsBoard';
@@ -97,9 +97,7 @@ describe('quarterly pricing (moved from home)', () => {
     const btn = row('pricing', 'band', '2026Q4'); expect(btn.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(btn); expect(btn.getAttribute('aria-expanded')).toBe('true');
     const list = within(sec).getByTestId('q-list');
-    expect(within(list).getByRole('link', { name: /분기회사가/ }).getAttribute('href')).toMatch(/^\/company\/분기회사가\/?$/);
     expect(list.textContent).toContain('26년 4분기 상장 2곳'); expect(list.textContent).toContain('상단 초과 1, 하단 미만 1'); expect(list.textContent).toContain('100% 이상 1, 50~100% 1');
-    expect(list.textContent).toContain('+92.3%'); expect(within(list).queryByText('분기회사나')).toBeNull();
     fireEvent.click(btn); expect(within(sec).queryByTestId('q-list')).toBeNull();
   });
 });
@@ -348,16 +346,21 @@ describe('예비심사: 연도를 누르면 증권사별', () => {
   it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
 });
 
-describe('수요예측: 펼친 회사 목록은 위 표의 값을 모두 보인다', () => {
-  const co = (id: string, o: object) => ({ id, name: id, market: 'KOSDAQ', listingType: 'general', dates: { listing: '2025-03-02' }, offer: { underwriters: [], finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000 }, results: {}, prices: {}, ...o }) as unknown as Parameters<typeof StatsBoard>[0]['records'][number];
-  const rs = [co('갑', { results: { institutionalCompetition: 900.5, retailCompetition: 1200.25, lockupRatio: 0.123 }, prices: { firstDayClose: 16000 } }), co('을', { prices: {} })];
-  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2025년 상장 2곳' })); return within(screen.getByTestId('q-list')); };
-  it('칸 이름과 함께 공모가 위치, 첫날 구간, 두 경쟁률, 확약, 첫날 수익률', () => {
-    const t = open().getAllByTestId('q-co')[0]; const v = Object.fromEntries([...t.querySelectorAll('[data-label]')].map(x => [x.getAttribute('data-label'), x.textContent]));
-    expect(v).toEqual({ 확정공모가: '10,000원', '공모가 위치': '상단', 기관경쟁률: '900.5:1', 일반경쟁률: '1,200.3:1', 확약: '12.3%', '첫날 구간': '50~100%', '첫날 종가': '+60.0%' });
+describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 양식', () => {
+  type R = Parameters<typeof StatsBoard>[0]['records'][number];
+  const co = (id: string, o: object = {}) => ({ id, name: id, market: 'KOSDAQ', listingType: 'general', dates: { listing: '2025-03-02' }, offer: { underwriters: ['한국투자증권'], finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000, amountKrw: 14_100_000_000 }, results: { institutionalCompetition: 900.5, retailCompetition: 1200.25, lockupRatio: 0.123 }, prices: { firstDayClose: 16000, latest: 12000, latestDate: '2026-12-24' }, ...o }) as unknown as R;
+  const rs = [co('갑'), co('을', { dates: { listing: '2025-04-02' } })];
+  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2025년 상장 2곳' })); };
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it('그해 자료를 받아 메인과 같은 머리와 줄로 그린다', async () => {
+    const get = vi.fn(async () => Response.json({ records: [...rs, co('다른 분기 회사', { dates: { listing: '2025-09-01' } })], floats: { 갑: { n: 2680000, pct: 0.268 } } })); vi.stubGlobal('fetch', get);
+    open(); const rows = await screen.findAllByTestId('company-row'); expect(get).toHaveBeenCalledWith('/listed/2025.json'); expect(rows).toHaveLength(2);   // 누른 기간의 회사만
+    const head = screen.getByTestId('list-head').textContent!; for (const x of ['트랙', '매출·순이익', '시가총액', '기관경쟁률', '일반경쟁률', '기관 신청가격', '밸류에이션', '확정공모가', '공모가 대비', '유통물량', '단계']) expect(head).toContain(x);
+    expect(rows.map(r => r.querySelector('a')!.getAttribute('href')!.split('/')[2])).toContain('갑'); expect(rows[0].textContent).toContain('900.5:1');
   });
-  it('모르는 값은 미확인이라고 적는다', () => { const t = open().getAllByTestId('q-co')[1]; expect(t.querySelector('[data-label="일반경쟁률"]')!.textContent).toBe('미확인'); expect(t.querySelector('[data-label="첫날 종가"]')!.textContent).toBe('미확인'); });
-  it('맨 위 줄에 그 기간 전체의 값이 있다', () => { const a = open().getByTestId('q-all').textContent!; for (const x of ['2025년 전체', '상단 이상 100%', '900.5:1', '1,200.3:1', '12.3%', '+60.0%']) expect(a).toContain(x); });
+  it('받지 못하면 까닭과 다시 받기를 보인다', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('x'); })); render(<StatsBoard records={[co('병', { dates: { listing: '2024-03-02' } })]} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2024년 상장 1곳' })); expect(await screen.findByRole('button', { name: '다시 받기' })).toBeTruthy();
+  });
 });
 
 describe('섹터별: 누르면 나오는 회사 목록', () => {
@@ -367,5 +370,6 @@ describe('섹터별: 누르면 나오는 회사 목록', () => {
     const r = open(2); expect(r).toHaveLength(2); expect(r[0].children[0].getAttribute('colspan')).toBe('3');
     expect(r[0].children[0].textContent).toContain('25.3.28 상장'); expect([...r[0].children].slice(1).map(x => x.textContent)).toEqual(['120억', '900.5:1', '+60.0%', '-30.0%']);
   });
+  it('공모금액이 큰 곳부터', () => { const big = { ...co(9), id: 'big', name: '큰회사', offer: { ...co(9).offer, amountKrw: 90_000_000_000 } }; render(<StatsBoard records={[co(1), big, co(2)]} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(screen.getAllByTestId('sector-co')[0].textContent).toContain('큰회사'); });
   it('스무 곳까지 보이고 나머지는 더 보기로', () => { expect(open(45)).toHaveLength(20); fireEvent.click(screen.getByRole('button', { name: '더 보기 (25곳 더)' })); expect(screen.getAllByTestId('sector-co')).toHaveLength(45); });
 });

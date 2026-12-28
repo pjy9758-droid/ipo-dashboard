@@ -232,7 +232,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
                 </tr></Roll>
-                {open === r.key && r.companies.slice(0, all ? undefined : SHOWN).map(c => (
+                {open === r.key && [...r.companies].sort((x, y) => (y.offer.amountKrw ?? 0) - (x.offer.amountKrw ?? 0)).slice(0, all ? undefined : SHOWN).map(c => (
                   <tr key={c.id} data-testid="sector-co" className={s.subRow}>
                     <td colSpan={3}><Link href={`/company/${c.id}/`}>{c.name}</Link><small className={s.subMeta}>{fmtYMD(c.dates.listing!)} 상장 <MarketTag market={c.market} /></small>
                       <small className={s.subPhone}>{c.offer.amountKrw ? `공모 ${eokOf(c.offer.amountKrw)}` : '공모금액 미확인'}, 기관 {c.results.institutionalCompetition != null ? fmtComp(c.results.institutionalCompetition) : '미확인'}, 첫날 {fmtSignedPct(returnOf(c, c.prices.firstDayClose))}</small></td>

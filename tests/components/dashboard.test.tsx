@@ -1421,3 +1421,34 @@ describe('스팩합병 회사 줄: 있는 값은 채우고 원래 없는 칸은 
   });
   it('실적을 모르면 줄표 대신 미확인', () => { expect(cell(row(/^상장 예정/, { financials: {} }), 'fin')).toContain('미확인'); });
 });
+
+describe('위쪽 문장에서 누른 목록은 그 단계 탭과 같은 양식', () => {
+  it.each([['수요예측', 'filed', { demandForecastStart: '2027-01-05', demandForecastEnd: '2027-01-06' }], ['청약', 'demand_forecast', { demandForecastStart: '2026-12-21', subscriptionStart: '2027-01-05', subscriptionEnd: '2027-01-06' }]])('다음 주 %s', (k, tab, dates) => {
+    const r = { ...rec({ name: '가나다' }), dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-12-01', ...dates } } as Parameters<typeof Dashboard>[0]['records'][number];
+    const go = (f: () => void) => { render(<Dashboard records={[r]} meta={okMeta} today="2026-12-28" />); f(); const h = screen.getByTestId('list-head').textContent; cleanup(); window.history.replaceState(null, '', '/'); return h; };
+    const picked = go(() => fireEvent.click(screen.getByRole('button', { name: `${k} 1곳` }))), own = go(() => fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(tab === 'filed' ? '신고서 제출' : '수요예측'))!));
+    expect(own).toContain('희망공모가'); expect(own).toContain('청약일'); expect(picked).toBe(own);
+  });
+});
+
+describe('위쪽 문장의 나머지 항목도 맞는 탭의 양식으로 연다', () => {
+  type R = Parameters<typeof Dashboard>[0]['records'][number];
+  const base = { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-11-01', demandForecastStart: '2026-12-01', subscriptionStart: '2026-12-08', subscriptionEnd: '2026-12-09' };
+  const r = (dates: object, o: object = {}) => ({ ...rec({ name: '가나다' }), dates, ...o }) as unknown as R;
+  const open = (rs: R[], btn: RegExp | null, tab: string) => {
+    render(<Dashboard records={rs} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(btn ? '예비심사 중' : tab))!);   // 다른 탭을 보던 중이어도 맞는 탭으로 간다
+    if (btn) fireEvent.click(screen.getAllByRole('button', { name: btn })[0]);
+    const h = screen.getByTestId('list-head').textContent!, n = screen.getAllByTestId('company-row').length; cleanup(); window.history.replaceState(null, '', '/'); return [h, n];
+  };
+  it.each<[string, RegExp, string, R]>([
+    ['신규 청구', /신규 청구 1곳/, '예비심사 중', r({ preReviewFiled: '2026-12-28' }, { reviewOutcome: undefined })],
+    ['승인', /^승인 1곳/, '심사 결과', r({ preReviewFiled: '2026-08-01', reviewResult: '2026-12-28' }, { reviewOutcome: 'approved' })],
+    ['미승인·철회', /미승인·철회 1곳/, '심사 결과', r({ preReviewFiled: '2026-08-01', reviewResult: '2026-12-28' }, { reviewOutcome: 'withdrawn' })],
+    ['다음 주 상장 예정', /상장 예정 1곳/, '상장 예정', r({ ...base, listing: '2027-01-05' })],
+    ['이번 주 수요예측', /1곳 수요예측/, '수요예측', r({ ...base, demandForecastStart: '2026-12-28', demandForecastEnd: '2026-12-29', subscriptionStart: '2027-01-12', subscriptionEnd: '2027-01-13' })],
+    ['이번 주 청약', /1곳 청약/, '청약', r({ ...base, subscriptionStart: '2026-12-28', subscriptionEnd: '2026-12-29' })],
+    ['오늘 상장', /1곳 상장/, '상장', r({ ...base, listing: '2026-12-28' })],
+    ['이번 주 상장, 아직 전', /1곳 상장/, '상장 예정', r({ ...base, listing: '2026-12-30' })],
+  ])('%s', (_, btn, tab, x) => { const [head, n] = open([x], btn, tab); expect(n).toBe(1); expect(head).toBe(open([x], null, tab === '상장' ? '상장 1' : tab)[0]); });
+});

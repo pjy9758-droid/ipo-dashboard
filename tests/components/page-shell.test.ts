@@ -445,7 +445,7 @@ describe('좁은 PC 화면(폰에서 PC 화면 보기 포함)의 상장 목록',
     expect(css).toMatch(/@media \(max-width: 960px\) \{ \.bidCol, \.retCol \{ display: none !important; \} \}/); expect(css).not.toMatch(/max-width: 1240px\) \{ \.bidCol/);
     const mid = css.match(/@media \(min-width: 961px\) and \(max-width: 1240px\) \{\n([\s\S]*?)\n\}/)![1];
     expect(mid).not.toMatch(/display: none/); expect(css).not.toMatch(/1440px\) \{ \.rvList \.finCol/);
-    const x = readFileSync('src/components/Dashboard.tsx', 'utf-8'); expect(x.match(/\$\{s\.col\} \$\{s\.retCol\}`\} data-testid="return"/g)).toHaveLength(2);
+    const x = readFileSync('src/components/CompanyRows.tsx', 'utf-8'); expect(x.match(/\$\{s\.col\} \$\{s\.retCol\}`\} data-testid="return"/g)).toHaveLength(2);
   });
 });
 
@@ -610,5 +610,5 @@ describe('굴러가는 숫자가 가짜 스크롤을 만들지 않는다', () =>
   it('숫자띠는 overflow: clip으로 자른다 (clip-path는 눈에만 안 보일 뿐 스크롤 길이에 들어간다)', () => { const css = readFileSync('src/components/rollnumber.module.css', 'utf-8'); expect(css).toContain('overflow: clip'); expect(css).not.toContain('clip-path: inset'); });
 });
 describe('눌러 펼친 줄은 촘촘하다', () => {
-  it('통계의 증권사, 회사 줄과 수요예측 회사 목록', () => { expect(readFileSync('src/components/stats.module.css', 'utf-8')).toMatch(/\.table \.subRow td \{[^}]*padding-top: 3px; padding-bottom: 3px;/); expect(readFileSync('src/components/homepricing.module.css', 'utf-8')).toMatch(/^\.item \{ padding: 5px 0;/m); });
+  it('통계의 증권사, 회사 줄', () => { expect(readFileSync('src/components/stats.module.css', 'utf-8')).toMatch(/\.table \.subRow td \{[^}]*padding-top: 3px; padding-bottom: 3px;/); });
 });
