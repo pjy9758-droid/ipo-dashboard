@@ -37,7 +37,7 @@
 .cos td { text-align: right; padding: 5px 0 5px 10px; border-bottom: 1px solid var(--g100); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .cos th:first-child, .cos td:first-child { text-align: left; }
 .cos td:first-child, .cos th:first-child { padding-left: 0; } .cos td:first-child { white-space: normal; word-break: keep-all; padding-right: 8px; }
-.cos a { color: var(--g900); text-decoration: none; } .cos a:hover { text-decoration: underline; }
+.cos a { color: var(--g900); text-decoration: none; } @media (hover: hover) and (min-width: 961px) { .cos a:hover { text-decoration: underline; } }
 /* 휴대폰 순서: 온도계, 확정공모가와 첫날 수익률, 나머지, 맨 아래에 계산기 (PC는 온도계와 계산기가 나란히) */
 @media (max-width: 960px) {
   .page[class] { display: flex; flex-direction: column; }

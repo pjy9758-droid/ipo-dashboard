@@ -29,7 +29,7 @@
 .name b { font-size: var(--t-item); }
 .recent { padding-left: 28px; }
 .recent a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; }
-.recent a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .recent a:hover { text-decoration: underline; } }
 .row.home { background: #fdf5f6; box-shadow: inset 3px 0 0 var(--accent); }
 .row.home .idx, .row.home .name b { color: var(--accent); }
 .empty { margin-top: 40px; font-size: var(--t-item); color: var(--g500); }
@@ -40,6 +40,7 @@
 .listhead { position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); padding-top: 10px; }
 
 /* 건수를 누르면 참여 상장 목록 */
+.countBtn b { text-decoration: inherit; }   /* 굴림 숫자까지 밑줄이 이어지게 */
 .countBtn { font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; }
 .countBtn:hover { background: var(--g100); }
 .countBtn:focus-visible { outline: 2px solid var(--g900); outline-offset: 1px; }
@@ -49,7 +50,7 @@
 .deals { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
 .deals li { display: flex; flex-direction: column; gap: 2px; }
 .deals a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: var(--t-label); }
-.deals a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .deals a:hover { text-decoration: underline; } }
 .deals span { font-size: var(--t-note); color: var(--g500); }
 /* 휴대폰: 순위, 증권사(막대와 그 아래 인수금액), 대표주관, 인수수수료 (평균·최근 딜은 PC에서) */
 @media (max-width: 640px) {

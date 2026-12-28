@@ -126,18 +126,19 @@
 .stageBtn b { width: fit-content; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 2px no-repeat; }   /* 밑줄: 굴러가는 숫자 밑에는 text-decoration이 그려지지 않는다 */
 .stageBtn:hover b, .stageBtn:focus-visible b { background-size: 100% 2px; }
 .link { all: unset; cursor: pointer; }
-.link:hover, .link:focus-visible { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (min-width: 961px) { .link:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; } }
 .focus { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .focus b { font-size: var(--t-sec); font-weight: 700; }
 .focus button { font: inherit; font-size: var(--t-help); font-weight: 600; border: 0; border-radius: 8px; background: var(--g100); color: var(--g700); padding: 6px 10px; cursor: pointer; }
 
 .evLink { color: inherit; }
-.evLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (min-width: 961px) { .evLink:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .news { margin-top: 40px; }
 .news ul { list-style: none; padding: 0; margin: 0; }
 .news li { padding: 12px 0; border-top: 1px solid var(--g200); }
 .news a { display: block; font-size: var(--t-label); font-weight: 600; line-height: 1.45; color: var(--g800, #333d4b); }
-.news a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (min-width: 961px) { .news a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .news li > span { display: flex; margin-top: 4px; font-size: var(--t-note); color: var(--g500); }
 
 .listAnchor { scroll-margin-top: 80px; }
@@ -275,7 +276,7 @@
 .wCard li:first-child { border-top: 0; }
 .wCard li > * { white-space: nowrap; }
 .wName { font-weight: 600; color: var(--g900); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.wName:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .wName:hover { text-decoration: underline; } }
 .wDim { color: var(--g500); font-size: var(--t-note); }
 .wCard li b { font-weight: 600; min-width: 52px; text-align: right; }
 .wWarn { color: var(--accent); }
@@ -387,7 +388,7 @@
 /* 이번 주 일정: 종류 꼬리표 + 굵은 회사 이름 + 한 줄 정보 */
 .weekTop .day ul { gap: 12px; }
 .weekTop .evLink { display: inline-flex; align-items: center; gap: 6px; min-width: 0; color: var(--g900); text-decoration: none; }
-.weekTop .evLink:hover b { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) and (min-width: 961px) { .weekTop .evLink:hover b { text-decoration: underline; text-underline-offset: 3px; } }
 .weekTop .evLink b { font-size: var(--t-body); font-weight: 700; letter-spacing: -.02em; word-break: keep-all; }
 .evKind { flex: none; font-style: normal; font-size: var(--t-tag); font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 5px; color: var(--g700); background: var(--g100); }
 .evKind[data-kind='상장'] { color: #0a7a4b; background: #e3f5ec; }

@@ -351,7 +351,7 @@ describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 �
   type R = Parameters<typeof StatsBoard>[0]['records'][number];
   const co = (id: string, o: object = {}) => ({ id, name: id, market: 'KOSDAQ', listingType: 'general', dates: { listing: '2025-03-02' }, offer: { underwriters: ['한국투자증권'], finalPrice: 10000, priceBandLow: 8000, priceBandHigh: 10000, amountKrw: 14_100_000_000 }, results: { institutionalCompetition: 900.5, retailCompetition: 1200.25, lockupRatio: 0.123 }, prices: { firstDayClose: 16000, latest: 12000, latestDate: '2026-12-24' }, ...o }) as unknown as R;
   const rs = [co('갑'), co('을', { dates: { listing: '2025-04-02' } })];
-  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2025년 상장 2곳' })); };
+  const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getAllByTestId('hp-listed').find(x => x.parentElement!.textContent!.startsWith('2025년'))!); };
   afterEach(() => { vi.unstubAllGlobals(); });
   it('그해 자료를 받아 메인과 같은 머리와 줄로 그린다', async () => {
     const get = vi.fn(async () => Response.json({ records: [...rs, co('다른 분기 회사', { dates: { listing: '2025-09-01' } })], floats: { 갑: { n: 2680000, pct: 0.268 } } })); vi.stubGlobal('fetch', get);
@@ -366,7 +366,7 @@ describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 �
     const tag = a.querySelector('em')!; expect(tag.textContent).toBe('상단'); expect(tag.dataset.tone).toBe('up1'); expect(a.textContent).not.toMatch(/경쟁률|:1/);
   });
   it('받지 못하면 까닭과 다시 받기를 보인다', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('x'); })); render(<StatsBoard records={[co('병', { dates: { listing: '2024-03-02' } })]} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2024년 상장 1곳' })); expect(await screen.findByRole('button', { name: '다시 받기' })).toBeTruthy();
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('x'); })); render(<StatsBoard records={[co('병', { dates: { listing: '2024-03-02' } })]} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getAllByTestId('hp-listed').find(x => x.parentElement!.textContent!.startsWith('2024년'))!); expect(await screen.findByRole('button', { name: '다시 받기' })).toBeTruthy();
   });
 });
 
@@ -422,6 +422,9 @@ describe('수요예측 통계에서 펼친 회사 목록의 자리 (사용자 �
     expect(row.nextElementSibling?.contains(screen.getByTestId('q-list'))).toBe(true);
     const n = within(pc).getAllByTestId('hp-listed')[0]; fireEvent.click(n);
     expect(screen.getAllByTestId('q-list')).toHaveLength(1); expect(n.parentElement?.nextElementSibling?.contains(screen.getByTestId('q-list'))).toBe(true);
+  });
+  it('경쟁률과 평균도 줄 전체를 누르고, 목록은 누른 묶음의 줄 밑에 열린다 (2026-12-29)', () => {
+    const pc = show(); for (const g of ['comp', 'avg']) { const row = pc.querySelectorAll(`[data-group=${g}] > button`)[1]; fireEvent.click(row); expect(row.getAttribute('aria-expanded')).toBe('true'); expect(row.nextElementSibling?.contains(screen.getByTestId('q-list'))).toBe(true); expect(pc.querySelectorAll('[aria-expanded=true]')).toHaveLength(1); }
   });
   it('PC는 옆 묶음의 같은 기간도 함께 밀려 줄이 나란하다', () => {
     const pc = show(); fireEvent.click(within(pc).getAllByTestId('hp-band')[1]);

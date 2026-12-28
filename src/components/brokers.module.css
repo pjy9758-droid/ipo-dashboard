@@ -65,7 +65,7 @@ tr.home .rate.now b { color: var(--accent); }
 .picks { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 24px; }
 .picks li { display: flex; flex-direction: column; gap: 2px; }
 .picks a { font-weight: 700; color: var(--g900); text-decoration: none; font-size: var(--t-label); }
-.picks a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .picks a:hover { text-decoration: underline; } }
 .picks span { font-size: var(--t-note); color: var(--g500); }
 .picks em { font-style: normal; font-weight: 600; }
 .b_approved { color: var(--ok); }

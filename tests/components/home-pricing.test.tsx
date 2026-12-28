@@ -33,6 +33,11 @@ describe('홈: 확정공모가와 첫날 수익률', () => {
     fireEvent.click(pc.getAllByTestId('hp-first')[3]); expect(pick.mock.calls[1]).toEqual(['26년 4분기 첫날 공모가 위 마감', ['b', 'a']]);
     fireEvent.click(pc.getAllByTestId('hp-listed')[3]); expect(pick.mock.calls[2][1]).toHaveLength(4);
   });
+  it('경쟁률도 옆 묶음처럼 줄 전체를 누른다 (사용자 요청, 2026-12-29)', () => {
+    const pick = vi.fn(); render(<HomePricing rows={rs} today="2026-12-22" onPick={pick} />);
+    const row = screen.getAllByTestId('hp-inst')[3].closest('button')!; expect(row.textContent).toContain('26년 4분기'); expect(row.textContent).toContain('4곳'); expect(row.querySelector('button')).toBeNull();
+    fireEvent.click(screen.getAllByTestId('hp-inst')[3]); expect(pick.mock.calls[0][0]).toBe('26년 4분기 상장'); expect(pick.mock.calls[0][1]).toHaveLength(4);
+  });
   it('phones use the same three groups: every quarter is a row with its bar, share and count', () => {
     render(<HomePricing rows={rs} today="2026-12-22" onPick={() => {}} />); expect(screen.queryByTestId('hp-phone')).toBeNull();
     const n = screen.getAllByTestId('hp-band').length; expect(screen.getAllByTestId('hp-quarter')).toHaveLength(n);

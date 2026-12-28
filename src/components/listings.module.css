@@ -29,7 +29,7 @@
 th[aria-sort] .sortBtn { color: var(--g900); }
 .idx { width: 36px; color: var(--g500); font-weight: 600; font-size: var(--t-help); }
 .name a { font-weight: 700; color: var(--g900); text-decoration: none; }
-.name a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .name a:hover { text-decoration: underline; } }
 .up { color: var(--up) !important; }
 .down { color: var(--down) !important; }
 .empty { margin-top: 40px; font-size: var(--t-item); color: var(--g500); }

@@ -621,3 +621,24 @@ describe('줄에 마우스를 올린 색', () => {
     const esc = sel.replace(/[.]/g, '\\.'); expect(css).not.toMatch(new RegExp(`(^|\\} |\\{ )${esc}:hover( td| > \\*)? \\{ background: var`, 'm'));
   });
 });
+
+describe('마우스를 올렸을 때의 밑줄은 PC에서만 (사용자가 찾은 오류, 2026-12-29: 폰에서 누르면 % 밑에 줄이 남음)', () => {
+  it('폰은 누른 뒤에도 :hover가 남는다: 밑줄 규칙은 모두 넓은 화면의 마우스에만 건다. 삼성 인터넷은 폰도 hover: hover라고 답해 너비도 본다', async () => {
+    const { readFileSync, readdirSync } = await import('node:fs'); const bad: string[] = [];
+    for (const f of readdirSync('src/components').filter(x => x.endsWith('.css'))) {
+      const s = readFileSync(`src/components/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''), stack: string[] = []; let buf = '';
+      for (const ch of s) {
+        if (ch === '{') { stack.push(buf.trim()); buf = ''; } else if (ch === '}') { const sel = stack.pop() ?? ''; if (sel.includes(':hover') && buf.includes('underline') && !stack.some(m => m.includes('hover: hover') && m.includes('min-width: 961px'))) bad.push(`${f} ${sel}`); buf = ''; } else buf += ch;
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(readFileSync('src/components/homepricing.module.css', 'utf8')).not.toMatch(/\.row:hover b/);   // 굴러가는 숫자에는 밑줄이 그려지지 않아 %에만 생긴다
+  });
+});
+
+describe('밑줄이 있는 굴림 숫자 (2026-12-29: "8건"에서 "건"에만 줄이 그어짐)', () => {
+  it('숫자 칸은 글자처럼 이어지지 않아, 감싼 글의 밑줄을 물려받아 그린다', async () => {
+    const s = (await import('node:fs')).readFileSync('src/components/rollnumber.module.css', 'utf8');
+    expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.d\.d \{[^}]*overflow-clip-margin: \.25em;/);
+  });
+});

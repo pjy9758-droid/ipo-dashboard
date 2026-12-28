@@ -17,7 +17,7 @@
 .sub, .price, .refund, .listing { white-space: nowrap; }
 .name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; word-break: keep-all; }
 .name a { font-size: var(--t-item); font-weight: 700; color: var(--g900); }
-.name a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .name a:hover { text-decoration: underline; } }
 .name small { white-space: nowrap; }
 .name small span { margin-left: 6px; }
 .note, .none { margin-top: 16px; font-size: var(--t-label); color: var(--g600); word-break: keep-all; }

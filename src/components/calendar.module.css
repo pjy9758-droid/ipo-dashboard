@@ -38,7 +38,7 @@
 .moreBox ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 20px; }
 .moreBox li { display: flex; align-items: baseline; gap: 10px; min-width: 0; font-size: var(--t-label); }
 .moreBox li span { white-space: nowrap; }
-.moreBox li a { color: var(--g900); font-weight: 600; text-decoration: none; word-break: keep-all; } .moreBox li a:hover { text-decoration: underline; }
+.moreBox li a { color: var(--g900); font-weight: 600; text-decoration: none; word-break: keep-all; } @media (hover: hover) and (min-width: 961px) { .moreBox li a:hover { text-decoration: underline; } }
 .bar { position: relative; z-index: 1; margin: 0 4px; min-height: 24px; line-height: 1.3; padding: 4px 8px; border-radius: 6px; font-size: var(--t-note); letter-spacing: -.04em; font-weight: 600;
   background: var(--t); color: var(--c); white-space: normal; overflow-wrap: anywhere; word-break: keep-all; }
 .bar span { font-weight: 500; color: var(--k, inherit); margin-right: 6px; white-space: nowrap; }   /* "해제 3개월" 꼬리표는 한 줄로 */

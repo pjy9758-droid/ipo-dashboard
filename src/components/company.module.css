@@ -58,7 +58,7 @@
 .news { list-style: none; border-top: 1px solid var(--g200); }
 .news li { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--g100); }
 .news a { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
-.news a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .news a:hover { text-decoration: underline; } }
 .news span { font-size: var(--t-help); color: var(--g500); white-space: nowrap; }
 @media (max-width: 960px) { .news li { flex-direction: column; gap: 4px; } }
 

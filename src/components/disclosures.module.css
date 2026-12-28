@@ -13,7 +13,7 @@
 .list li { display: grid; grid-template-columns: 84px 84px 180px minmax(0, 1fr); gap: 16px; align-items: center; padding: 13px 4px; border-bottom: 1px solid var(--g100); font-size: var(--t-body); }
 .list time { color: var(--g500); font-variant-numeric: tabular-nums; font-size: var(--t-label); }
 .co { color: var(--g900); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; word-break: keep-all; }
-.co:hover, .title:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .co:hover, .title:hover { text-decoration: underline; } }
 .title { color: var(--g800); text-decoration: none; overflow-wrap: anywhere; line-height: 1.45; }
 .kind { font-size: var(--t-label); color: var(--g600); white-space: nowrap; }
 .empty { padding: 28px 0; color: var(--g600); }

@@ -37,7 +37,8 @@
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p { margin-top: 5px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
 .note { margin-top: 16px; font-size: var(--t-note); line-height: 1.6; color: var(--g500); word-break: keep-all; }
-@media (hover: hover) and (pointer: fine) { .table a:hover, .cards a:hover { text-decoration: underline; } .years button:hover { color: var(--g900); } .years button:not([aria-current]):hover > span { background: #b7c0cf; } .years [aria-current]:hover > span { opacity: 1; } }
+@media (hover: hover) and (min-width: 961px) { .table a:hover, .cards a:hover { text-decoration: underline; } }
+@media (hover: hover) and (pointer: fine) { .years button:hover { color: var(--g900); } .years button:not([aria-current]):hover > span { background: #b7c0cf; } .years [aria-current]:hover > span { opacity: 1; } }
 @media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 20%; } }
 @media (max-width: 960px) { .table { display: none; } .cards { display: block; } .cards .mix { margin-top: 7px; } .cards .mix + p { margin-top: 6px; } }
 @media (max-width: 640px) { .head > :last-child { position: static; margin-top: 12px; } .four { grid-template-columns: 1fr 1fr; row-gap: 14px; } .four > div:nth-child(3) { padding-left: 0; border-left: 0; } .four b, .four b span { font-size: 22px; } }

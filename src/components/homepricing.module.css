@@ -8,24 +8,24 @@
 .pc h4 { margin-bottom: 6px; font-size: var(--t-body); font-weight: 700; color: var(--g900); }
 .pc section > p { min-height: 20px; margin-bottom: 4px; gap: 4px 12px; font-size: var(--t-help); color: var(--g600); }
 .row, .ratios { display: grid; align-items: center; height: 46px; border-bottom: 1px solid var(--g100); font-variant-numeric: tabular-nums; }
-.row { font: inherit; grid-template-columns: 74px minmax(0, 1fr) 58px 54px; gap: 10px; width: 100%; padding: 0; text-align: left; color: inherit; background: none; border-width: 0 0 1px; cursor: pointer; }
+.row, .ratios { font: inherit; width: 100%; padding: 0; color: inherit; background: none; border-width: 0 0 1px; cursor: pointer; }
+.row { grid-template-columns: 74px minmax(0, 1fr) 58px 54px; gap: 10px; text-align: left; }
 .row em { font-style: normal; font-size: var(--t-label); color: var(--g700); white-space: nowrap; }
 .now em { font-weight: 700; color: var(--accent); }
 .row b { white-space: nowrap; font-size: var(--t-sec); font-weight: 700; letter-spacing: -.03em; text-align: right; color: var(--g900); }
-.row small { font-size: var(--t-help); text-align: right; white-space: nowrap; color: var(--g600); }
-@media (hover: hover) and (min-width: 961px) { .row:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g50); } } .row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.row small, .ratios small { font-size: var(--t-help); text-align: right; white-space: nowrap; color: var(--g600); }
+@media (hover: hover) and (min-width: 961px) { .row:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g50); } }
+@media (hover: hover) and (min-width: 961px) { .ratios:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g50); } }
 .cols, .ratios { display: grid; grid-template-columns: 1fr 1fr 56px; gap: 10px; text-align: right; }
 .ratios b { font-size: var(--t-item); font-weight: 700; color: var(--g900); white-space: nowrap; }
-.ratios button { font: inherit; font-size: var(--t-label); padding: 0; text-align: right; color: var(--g700); background: none; border: 0; cursor: pointer; }
-.ratios button:hover { color: var(--g900); text-decoration: underline; text-underline-offset: 3px; }
 /* 통계: 막대 두 묶음과 숫자 두 묶음 (경쟁률, 평균) */
 .four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 164px 202px; gap: 0 30px; }
 .comp:not([data-listed]) :is(.cols, .ratios) { grid-template-columns: 1fr 1fr; }
 .four .comp[data-listed] :is(.cols, .ratios) { grid-template-columns: 56px 1fr 38px; }
 .up { color: var(--up); } .down { color: var(--down); }
 .ratios b > b { font-size: inherit; } .ratios b > b[class*="up"] { color: var(--up); } .ratios b > b[class*="down"] { color: var(--down); }
-.row:disabled, .ratios button:disabled { cursor: default; } .row:disabled:hover { background: none; } .row:disabled b { color: var(--g500); font-weight: 500; }
-.row[aria-expanded="true"] { background: var(--g50); } .ratios button[aria-expanded="true"] { color: var(--g900); font-weight: 700; }
+:is(.row, .ratios):disabled { cursor: default; } :is(.row, .ratios):disabled:hover { background: none; } .row:disabled b { color: var(--g500); font-weight: 500; }
+:is(.row, .ratios)[aria-expanded="true"] { background: var(--g50); }
 .panel { padding: 16px 0 30px; border-bottom: 1px solid var(--g300); }
 /* 묶음은 상자를 만들지 않고 줄마다 바깥 격자에 놓인다: 펼친 목록이 누른 줄 밑에 전체 폭으로 들어가고 옆 묶음도 같은 자리에서 벌어진다 */
 @media (min-width: 961px) {
@@ -53,14 +53,13 @@
   .row em, .ratios em { display: block; font-style: normal; font-size: 13px; color: var(--g700); white-space: nowrap; text-align: left; }
   .row.now em, .ratios.now em { font-weight: 700; color: var(--accent); }
   .row b { font-size: 18px; }
-  .row small { font-size: 12px; }
+  .row small, .ratios small { font-size: 12px; }
   .ratios { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; height: 38px; }
   .comp .cols { grid-template-columns: 68px 1fr 1fr 50px; gap: 8px; }
   .comp:not([data-listed]) :is(.cols, .ratios) { grid-template-columns: 68px 1fr 1fr; } .four .comp[data-listed] :is(.cols, .ratios) { grid-template-columns: 68px 1fr 1fr 50px; }
   .cols span:first-child { grid-column: 2; }
   .panel { padding: 14px 0 20px; }
   .ratios b { font-size: 15px; }
-  .ratios button { height: 100%; font-size: 13px; }
 }
 @media (max-width: 380px) { .pc section > p { gap: 4px 8px; letter-spacing: -.03em; } .row, .ratios, .comp .cols { gap: 6px; } .ratios b { font-size: 14px; } }
 @media (max-width: 340px) { .pc section > p { gap: 4px 6px; letter-spacing: -.05em; } .pc section > p i { margin-right: 3px; } .row { grid-template-columns: 62px minmax(0, 1fr) 50px 44px; } .row em, .ratios em { letter-spacing: -.05em; } }

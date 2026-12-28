@@ -25,7 +25,7 @@
 .side ul { list-style: none; margin: 12px 0 0; padding: 0; }
 .side li { padding: 12px 0; border-bottom: 1px solid var(--g100); }
 .side li a { display: block; font-size: var(--t-body); font-weight: 600; color: var(--g900); line-height: 1.45; text-decoration: none; }
-.side li a:hover { text-decoration: underline; }
+@media (hover: hover) and (min-width: 961px) { .side li a:hover { text-decoration: underline; } }
 .side li span { font-size: var(--t-note); color: var(--g500); }
 .empty { font-size: var(--t-label); color: var(--g600); margin-top: 12px; }
 .note, .foot { font-size: var(--t-note); color: var(--g500); margin-top: 12px; }
