@@ -8,29 +8,31 @@ on:
 permissions:
   actions: write
   contents: write
-concurrency: { group: data-writer, cancel-in-progress: false }
+concurrency: { group: final-docs-backfill, cancel-in-progress: false }   # main이 아니라 reread-data 가지에만 쓰므로 정기 수집을 막지 않는다
 jobs:
   reread:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Reread (서로 다른 파일을 쓰므로 함께 돌린다)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '3000', FLOAT_ALL: '1', FLOAT_LIMIT: '2000', TRACK_LIMIT: '2000', HISTORY_LIMIT: '2000', GRADES_LIMIT: '2000', THEMES_LIMIT: '2000', RISKS_LIMIT: '2000' }
-        run: |
-          fail=0; pids=""
-          for k in final history themes tracks grades float; do (npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log; tail -1 /tmp/$k.log | grep -q "exit 0") & pids="$pids $!"; done
-          for p in $pids; do wait $p || fail=1; done
-          for k in final history themes tracks grades float; do echo "== $k"; tail -6 /tmp/$k.log; done
-          npm run -s remerge; exit $fail
-      - name: Commit data and deploy
-        env: { GH_TOKEN: '${{ github.token }}' }
+      - name: Reread in rounds, saving each round to the reread-data branch
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '120', RISKS_LIMIT: '120' }
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data; git diff --cached --quiet && exit 0
-          git commit -qm "data: reread every company from its final filing"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git switch -c reread-data
+          end=$(( $(date +%s) + 285 * 60 )); round=0
+          (FLOAT_ALL=1 FLOAT_LIMIT=2000 npm run -s float > /tmp/float.log 2>&1; echo "exit $?" >> /tmp/float.log) & floatpid=$!
+          while [ "$(date +%s)" -lt "$end" ]; do
+            round=$((round + 1)); pids=""
+            for k in final history themes tracks grades; do (timeout 45m npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log) & pids="$pids $!"; done
+            wait $pids || true
+            echo "== round $round $(date -u +%T)"; for k in final history themes tracks grades; do echo "$k: $(tail -2 /tmp/$k.log | tr '\n' ' ')"; done
+            git add -A data; git diff --cached --quiet && break
+            git commit -qm "data: reread round $round"; git push -q origin HEAD:reread-data
+          done
+          wait $floatpid || true; tail -3 /tmp/float.log
+          git add -A data; git diff --cached --quiet || { git commit -qm "data: reread float"; git push -q origin HEAD:reread-data; }
