@@ -11,8 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 쉬는 중 (조회할 것이 있을 때만 고쳐 쓴다)
-        run: mkdir -p out && echo idle > out/idle.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: 위험 제목이 빠지는 까닭 보기
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: |
+          mkdir -p out && cat > p.ts <<'EOT'
+          import { writeFileSync } from 'node:fs'; import { fetchDocument, correctedBody } from './collector/sources/dart'; import { riskSectionLines } from './collector/sources/risks';
+          (async () => { await Promise.all(['20240807000169','20200207000125','20191209000250','20181126000391','20241015000376','20241105000121','20191007000371'].map(async n => {
+            const d = await fetchDocument(n, process.env.DART_API_KEY!); if (!d) { writeFileSync(`out/${n}.txt`, 'none'); return; }
+            const b = correctedBody(d); const l = riskSectionLines(b);
+            writeFileSync(`out/${n}.txt`, `doc ${d.length} body ${b.length} heads ${[...d.matchAll(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</g)].map(m => m.index)}\n` + l.map(x => x.slice(0, 160)).join('\n'));
+            const i = b.lastIndexOf('기타위험') < 0 ? b.search(/기타\s*위험/) : b.lastIndexOf('기타위험'); writeFileSync(`out/${n}.xml`, b.slice(Math.max(0, i - 500), i + 60000));
+          })); })();
+          EOT
+          npx tsx p.ts
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
