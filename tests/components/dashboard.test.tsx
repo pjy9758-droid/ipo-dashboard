@@ -1407,3 +1407,17 @@ describe('합병을 마치고 상장을 기다리는 스팩합병 회사', () =>
     expect(rows[1].querySelector('[data-testid=stage]')!.textContent).toBe('상장 예정합병 12.10');
   });
 });
+
+describe('스팩합병 회사 줄: 있는 값은 채우고 원래 없는 칸은 공모 없음', () => {
+  const co = (x: object = {}) => rec({ id: 'mg', name: '합병사', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-19', registrationFiled: '2026-10-06' }, financials: { revenue: 29336, netIncome: 1993, equity: 11585 }, merger: { merged: '2026-12-10', coPrice: 7696, value: 93_141_694_256 }, ...x } as never);
+  const row = (tab: RegExp, x?: object) => { render(<Dashboard records={[co(x)]} meta={okMeta} today="2026-12-14" />); fireEvent.click(screen.getByRole('tab', { name: tab })); return screen.getByTestId('company-row'); };
+  const cell = (r: HTMLElement, id: string) => r.querySelector(`[data-testid=${id}]`)!.textContent;
+  it('상장 예정: 회사 가치, 합병가액, 매출이 나오고 줄표만 있는 칸이 없다', () => {
+    const r = row(/^상장 예정/); expect(cell(r, 'amount')).toBe('931억회사 가치'); expect(cell(r, 'final-price')).toBe('7,696원합병가액'); expect(cell(r, 'fin')).toContain('293억');
+    expect([...r.querySelectorAll('b')].filter(b => /^[—–-]$/.test(b.textContent!.trim()))).toEqual([]); expect(r.textContent).toContain('공모 없음');
+  });
+  it('신고서 제출: 공모 예정 칸에 회사 가치를 덧붙인다', () => {
+    expect(cell(row(/^신고서 제출/, { merger: { merged: '2027-01-20', value: 93_141_694_256 } }), 'offer-plan')).toBe('공모 없음회사 가치 931억');
+  });
+  it('실적을 모르면 줄표 대신 미확인', () => { expect(cell(row(/^상장 예정/, { financials: {} }), 'fin')).toContain('미확인'); });
+});

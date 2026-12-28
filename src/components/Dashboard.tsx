@@ -273,7 +273,7 @@ const lastYearRows = (t: Tab, rows: IpoRecord[], today: string) => {
 /** 기관 신청가격 분포 (참여 건수): 통계 화면과 같은 누적 막대 + 건수 설명 */
 function BidCell({ r }: { r: IpoRecord }) {
   const x = bidsOf(r);
-  if (!x) return <div className={`${s.col} ${s.bidCol}`}><b>{DASH}</b><span> </span></div>;
+  if (!x) return <div className={`${s.col} ${s.bidCol}`}>{merging(r) ? NO_OFFER : <b>{DASH}</b>}<span> </span></div>;
   const { b, n } = x;
   return (
     <div className={`${s.col} ${s.bidCol}`} data-testid="bid-bar" title={`기관 신청가격 (참여 건수), 상단 이상 ${Math.round(((b.above + b.top) / n) * 100)}%`}>
@@ -300,10 +300,15 @@ function expectedCap(r: IpoRecord): string | undefined {
   return v ? `약 ${v}억` : undefined;
 }
 
+/** 스팩합병은 공모 절차가 없다 */
+const NO_OFFER = <b className={s.noOffer}>공모 없음</b>, merging = (r: IpoRecord) => r.listingType === 'spac_merger';
+/** 합병 신고서의 회사 가치 (합병가액 × 회사 발행주식수) */
+const mergerValue = (r: IpoRecord) => (r.merger?.value ? fmtKrwBig(r.merger.value).replace(/원$/, '') : undefined);
+
 /** 공모 예정: 공모금액, 예상 시총과 상장예정 주식 대비 비율 (공모주수는 적지 않는다). 희망공모가가 나오기 전이면 금액 대신 자기자본을 적는다 */
 function PlanCell({ r }: { r: IpoRecord }) {
   const n = r.profile?.offerShares ?? r.offer.shares, all = r.profile?.listingShares;
-  if (!n) return <div className={s.col} data-testid="offer-plan"><b>{r.listingType === 'spac_merger' ? '공모 없음' : DASH}</b></div>;
+  if (!n) return <div className={s.col} data-testid="offer-plan"><b>{merging(r) ? '공모 없음' : DASH}</b>{merging(r) && mergerValue(r) && <span title="합병가액 × 회사 발행주식수">회사 가치 {mergerValue(r)}</span>}</div>;
   const amount = expectedAmount(r) ?? (r.listingType === 'spac' ? `약 ${Math.round(n * SPAC_PRICE / 1e8).toLocaleString('ko-KR')}억` : undefined);
   if (!amount && all) return <div className={s.col} data-testid="offer-plan"><b><small className={s.planK}>상장예정의 </small>{fmtPct(n / all, 1)}</b><span>자기자본 {r.financials?.equity != null ? fmtMil(r.financials.equity) : '미확인'}</span></div>;
   const cap = expectedCap(r);
@@ -338,7 +343,8 @@ const amountText = (r: IpoRecord): ReactNode => (r.offer.amountKrw ? fmtKrwBig(r
 
 /** 시가총액(공모가 기준)이 먼저, 공모금액은 아래. 상장 전에는 주식 수가 예정치라 '약'을 붙인다 */
 function CapFirst({ r, listed }: { r: IpoRecord; listed: boolean }) {
-  if (r.listingType === 'spac_merger' || (listed && r.offer.finalPrice == null)) return <b>{amountText(r) ?? DASH}</b>;
+  if (merging(r)) return mergerValue(r) ? <><b title="합병가액 × 회사 발행주식수">{mergerValue(r)}</b><span>회사 가치</span></> : <b className={s.noOffer}>미확인</b>;
+  if (listed && r.offer.finalPrice == null) return <b>{amountText(r) ?? DASH}</b>;
   return <><b title="공모가 × 상장주식수">{r.offer.finalPrice == null ? '미정' : offerMarketCap(r) ? capText(r, !listed) : '시총 미확인'}</b><span>공모금액 {amountText(r) ?? '미확인'}</span></>;
 }
 
@@ -386,14 +392,14 @@ function CapLine({ r, listed }: { r: IpoRecord; listed: boolean }) {
 /** 상장일에 바로 팔 수 있는 주식의 비율 (상장예정주식 대비, 기관 확약분 제외). 신고서 표를 읽지 못한 회사는 미확인 */
 function FloatCell({ r, f, today }: { r: IpoRecord; f?: DayOneFloat; today: string }) {
   const listed = !!r.dates.listing && r.dates.listing <= today;
-  if (r.listingType !== 'general') return <div className={s.col} data-testid="float" title="일반 상장만 집계"><b>{DASH}</b><span>{'\u00a0'}</span></div>;
+  if (r.listingType !== 'general') return <div className={s.col} data-testid="float" title="일반 상장만 집계">{merging(r) ? <b className={s.noOffer}>미집계</b> : <b>{DASH}</b>}<span>{'\u00a0'}</span></div>;
   return <div className={s.col} data-testid="float" title={`상장예정주식 가운데 상장 첫날 바로 팔 수 있는 주식${f ? ` ${f.n.toLocaleString('ko-KR')}주` : ''}${f && listed ? '. 현재는 신고서의 보호예수 해제 일정대로 풀렸다고 본 비율' : ''}`}><b>{f ? fmtPct(f.pct, 1) : '미확인'}</b><span>{f ? (listed ? `현재 ${fmtPct(floatNow(f, today), 1)}` : f.before ? '확약 반영 전' : manShares(f.n)) : '\u00a0'}</span></div>;
 }
 
 /** 공모가 산정 방법과 배수, 할인율 (증권신고서 요약표) */
 function ValCell({ r }: { r: IpoRecord }) {
   const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
-  if (!v) return <div className={`${s.col} ${s.valCol}`}><b>{DASH}</b><span> </span></div>;
+  if (!v) return <div className={`${s.col} ${s.valCol}`}>{merging(r) ? NO_OFFER : <b>{DASH}</b>}<span> </span></div>;
   return <div className={`${s.col} ${s.valCol}`} data-testid="valuation" title={v.title}><b>{v.main}</b><span>{v.sub}</span></div>;
 }
 
@@ -496,7 +502,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                 <span className={s.rank}>{i < cur.length ? i + 1 : i - cur.length + 1}</span>
                 <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span className={s.whoLine}><span className={s.who} data-testid="who" data-many={leadBrokers(r).length > 2 ? '' : undefined}><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}</span>{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{vt === 'now' && r.results.retailCompetition != null && <span className={s.listedPhone} data-testid="retail-phone">일반경쟁률 {fmtComp(r.results.retailCompetition)}</span>}{vt === 'listed' && r.dates.listing && <span className={s.listedPhone} data-testid="listed-phone">상장 {fmtYMD(r.dates.listing)}</span>}</div>
                 {!hd && <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
-                <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{fmtMil(fin?.revenue)}</b>
+                <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b className={!fin && merging(r) ? s.noOffer : undefined}>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{!fin && merging(r) ? '미확인' : fmtMil(fin?.revenue)}</b>
                   <span className={fin?.netIncome != null && fin.netIncome < 0 ? s.neg : undefined}>{fin?.netIncome != null ? `순이익 ${fmtMil(fin.netIncome)}` : ' '}</span>{hd && r.financials?.equity != null && r.listingType !== 'spac' && <span>자기자본 {fmtMil(r.financials.equity)}</span>}</div>
                 {pl ? <>
                   {!fl && <div className={`${s.col} ${s.indCol}`} data-testid="industry"><b className={s.clip} title={r.financials?.industry}>{r.financials?.industry ?? DASH}</b>{themes[r.id]?.length ? <span className={s.themes} data-testid="themes">{themes[r.id].join(', ')}</span> : <span> </span>}</div>}
@@ -504,14 +510,14 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                   {fl && <ValCell r={r} />}
                 </> : <>
                   <div className={`${s.col} ${s.wide} ${s.when}`} data-testid="amount">{cf ? <CapFirst r={r} listed={tab === 'listed'} /> : <b>{amountText(r) ?? DASH}</b>}</div>
-                  <div className={s.col}><b>{fmtComp(r.results.institutionalCompetition)}</b>
+                  <div className={s.col}>{merging(r) ? NO_OFFER : <b>{fmtComp(r.results.institutionalCompetition)}</b>}
                   <span>{r.results.lockupRatio != null ? `확약 ${fmtPct(r.results.lockupRatio, 2)}` : r.dates.demandForecastStart ? `${fmtMD(r.dates.demandForecastStart)} 시작` : ' '}</span></div>
-                  {!df && <div className={`${s.col} ${s.retailCol}`} data-testid="retail"><b>{fmtComp(r.results.retailCompetition)}</b>
+                  {!df && <div className={`${s.col} ${s.retailCol}`} data-testid="retail">{merging(r) ? NO_OFFER : <b>{fmtComp(r.results.retailCompetition)}</b>}
                   <span>{r.dates.subscriptionStart && !r.results.retailCompetition ? `${fmtMD(r.dates.subscriptionStart)} 청약` : ' '}</span></div>}
                   {!df && <BidCell r={r} />}
                   <ValCell r={r} />
                 </>}
-                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price"><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}{cf && <CapLine r={r} listed={tab === 'listed'} />}</div>}
+                {!pl && <div className={`${s.col} ${s.priceCol}`} data-testid="final-price">{merging(r) ? (r.merger?.coPrice ? <><b>{fmtWon(r.merger.coPrice)}</b><span>합병가액</span></> : NO_OFFER) : <><b>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : df ? '미정' : DASH}</b>{!(df && r.offer.finalPrice == null) && <span>{bandPosition(r) ?? (r.offer.finalPrice == null && r.dates.demandForecastStart && r.dates.demandForecastStart >= today ? '수요예측 후 확정' : vt === 'now' ? ' ' : band || ' ')}</span>}{cf && <CapLine r={r} listed={tab === 'listed'} />}</>}</div>}
                 {vt === 'waiting'
                   ? <div className={s.col} data-testid="approved-at"><b>승인 {fmtYMD(r.dates.reviewResult)}</b>
                       <span>{approvalText(r, today)}</span></div>
@@ -520,7 +526,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
                       <span>{!r.dates.preReviewFiled ? ' ' : r.dates.reviewResult ? `결과까지 ${daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일` : `청구 후 ${daysBetween(r.dates.preReviewFiled, today)}일`}</span>{now === 'approved' && approvalOf(r, today) && <span data-testid="expiry">{approvalText(r, today)}</span>}</div>
                   : vt === 'now'
                   ? <div className={`${s.col} ${fl || df ? '' : s.wide}`} data-testid="band">{r.offer.priceBandLow != null && r.offer.priceBandHigh != null
-                      ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : r.listingType === 'spac' && r.offer.priceBandLow != null ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span> </span></> : <><b>{DASH}</b><span> </span></>}</div>
+                      ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span>~{fmtWon(r.offer.priceBandHigh)}</span></> : r.listingType === 'spac' && r.offer.priceBandLow != null ? <><b>{fmtWon(r.offer.priceBandLow)}</b><span> </span></> : merging(r) ? NO_OFFER : <><b>{DASH}</b><span> </span></>}</div>
                   : <ReturnCell r={r} today={today} />}
                 {(fl || df) && <><WhenCell r={r} kind="forecast" /><WhenCell r={r} kind="sub" /></>}
                 {sb && <WhenCell r={r} kind="sub" refund />}

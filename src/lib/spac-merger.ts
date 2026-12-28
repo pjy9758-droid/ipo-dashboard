@@ -12,6 +12,7 @@ export interface Merger {
   /** 최근 종가와 상장주식수 (KRX) */ close?: number; closeDate?: string; shares?: number;
   /** 회사 개요 (DART 기업개황) */ info?: { ceo?: string; address?: string; homepage?: string; phone?: string; industry?: string; products?: string };
   /** 최근 사업보고서 실적, 백만원 */ fin?: NowFin;
+  /** 합병 결정 공시에 적힌 회사의 최근 사업연도 실적, 백만원 */ last?: { revenue?: number; netIncome?: number; equity?: number };
 }
 
 /** KIND 예비심사 상세에서 읽은 상장일과 회사 개요 (청구 때 기준) */
@@ -42,7 +43,9 @@ export function applyMergers(records: IpoRecord[], mergers: Merger[], today: str
     const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept))[0];
     if (!m) return r;
     const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? r.dates.listing ?? ok;
-    return { ...r, merger: tidy(m), corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
+    // KIND에 실적이 없으면 합병 결정 공시의 것으로
+    const financials = m.last && r.financials?.revenue == null && r.financials?.netIncome == null ? { ...r.financials, ...m.last } : r.financials;
+    return { ...r, merger: tidy(m), ...(financials ? { financials } : {}), corpCode: m.corpCode, ...(m.stockCode ? { stockCode: m.stockCode } : {}), links: { ...r.links, dart: `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${m.rcept}` },
       dates: { ...r.dates, ...(listing ? { listing } : {}), registrationFiled: r.dates.registrationFiled ?? m.filed },
       ...(m.close && r.prices.latest == null && listing && listing <= today ? { prices: { ...r.prices, latest: m.close, latestDate: m.closeDate } } : {}) };
   });

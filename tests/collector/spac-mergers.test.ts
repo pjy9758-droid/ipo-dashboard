@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { parseMergers, listingDay } from '../../collector/sources/spac-mergers';
+import { parseMergers, listingDay, partnerDecision } from '../../collector/sources/spac-mergers';
 const F = JSON.parse(readFileSync('tests/fixtures/dart/spac-mergers.json', 'utf-8'));
 const one = (n: string) => parseMergers(F[n].corp, F[n].mg)[0];
 
@@ -57,5 +57,19 @@ describe('원문에서 옮긴 유니맥스정보시스템', () => {
   it('price, ratio, new shares and value agree with each other', () => {
     const m = READ_BY_HAND[0]; expect(m.co).toBe('유니맥스정보시스템');
     expect(m.coPrice! / m.spacPrice!).toBeCloseTo(m.ratio!, 6); expect(Math.floor((m.value! / m.coPrice!) * m.ratio!)).toBe(m.newShares);
+  });
+});
+
+describe('partnerDecision: 합병 결정 공시의 상대 회사 실적과 신주 상장일', () => {
+  const D = JSON.parse(readFileSync('tests/fixtures/dart/spac-merger-decisions.json', 'utf-8')), all = (Array.isArray(D) ? D : Object.values(D)).flat() as Record<string, string>[];
+  it('매출, 순이익, 자기자본을 백만원으로, 상장일과 함께 읽는다. 정정본이 있으면 최신 것', () => {
+    const x = all.find(y => /예선테크/.test(y.mgptncmp_cmpnm))!;
+    expect(partnerDecision('예선테크', [x])).toEqual({ listing: '2019-09-11', last: { revenue: 29336, netIncome: 1993, equity: 11585 } });
+    expect(partnerDecision('예선테크', [x, { ...x, rcept_no: '20190701000001', mgsc_nstklstprd: '2019년 09월 20일' }])!.listing).toBe('2019-09-20');
+  });
+  it('적자는 음수, 적지 않은 값은 비운다. 다른 회사의 결정은 쓰지 않는다', () => {
+    const x = { rcept_no: '1', mgptncmp_cmpnm: '주식회사 가나', rbsnfdtl_sl: '1,000,000,000', rbsnfdtl_nic: '(2,500,000,000)', rbsnfdtl_teqt: '-', mgsc_nstklstprd: '-' };
+    expect(partnerDecision('가나', [x])).toEqual({ last: { revenue: 1000, netIncome: -2500 } }); expect(partnerDecision('가나', [{ ...x, rbsnfdtl_nic: '-2,500,000,000' }])!.last!.netIncome).toBe(-2500);
+    expect(partnerDecision('다라', [x])).toBeUndefined();
   });
 });

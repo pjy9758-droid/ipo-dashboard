@@ -247,7 +247,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
           {r.prices.latest != null && <div><dt>현재가</dt><dd>{fmtWon(r.prices.latest)}{r.prices.latestDate && <small> {dot(r.prices.latestDate)} 종가</small>}</dd></div>}
         </dl> : <>
         <dl className={`${s.keyfacts} ${s.six}`} data-testid="keyfacts">
-          <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : wait('price')}</dd></div>
+          <div><dt>확정공모가</dt><dd>{r.offer.finalPrice != null ? fmtWon(r.offer.finalPrice) : r.offer.priceBandLow != null ? <small>희망 {fmtWon(r.offer.priceBandLow)}~{fmtWon(r.offer.priceBandHigh)}</small> : wait('price')}</dd>{bandPosition(r) && <small className={s.liveAt} data-testid="band-pos">{bandPosition(r)}</small>}</div>
           <div><dt>공모금액</dt><dd>{r.offer.amountKrw != null ? fmtKrwBig(r.offer.amountKrw) : wait('price')}</dd></div>
           <div data-testid="cap"><dt>공모 시총</dt><dd>{cap ? <><small>약 </small>{fmtKrwBig(cap)}</> : r.offer.finalPrice != null ? <small>미확인</small> : wait('price')}</dd>{capNow && <small className={s.liveAt} title={`${dot(r.prices.latestDate!)} 종가 × 거래소 상장주식수`}>현재 {fmtKrwBig(capNow)}</small>}</div>
           <div><dt>기관경쟁률</dt><dd data-testid="competition">{r.results.institutionalCompetition != null ? fmtComp(r.results.institutionalCompetition) : wait('demand')}</dd></div>

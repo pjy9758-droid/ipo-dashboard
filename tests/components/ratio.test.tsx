@@ -31,9 +31,9 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     const x = offerSplits(rs, {}, '2026-12-28', { 다: { f: 500_000, o: 200_000, t: 2_800_000, no: '1' }, 나: { f: 2_000_000, o: 1_000_000, no: '2' }, 가: { none: true, no: '3' } });
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
-  it('칸 순서: 구주매출액 다음 구주매출비율, 막대는 맨 끝', () => {
-    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '공모비율', '신주모집액', '신주모집비율', '구주매출액', '구주매출비율', '상장주식 100%기존 주주신주구주']);
-    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');
+  it('칸 순서: 금액 둘 다음 비율 둘, 막대는 맨 끝', () => {
+    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '공모비율', '신주모집액', '구주매출액', '신주모집비율', '구주매출비율', '상장주식 100%기존 주주신주구주']);
+    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '25.0%', '75.0', '25.0', '75.0%', '25.0%']); expect(line('다').textContent).toContain('미확인');
   });
   it('회사별 막대는 상장주식 전체에서 신주와 구주가 차지하는 만큼이라 회사마다 다르다', () => {
     show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child [data-anim]')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%']); expect(w('다')).toEqual([]);
@@ -91,9 +91,14 @@ it('회사를 검색하는 동안에는 연도별 막대를 숨기고, 지우면
 
 it('검색해서 한 곳만 나오면 중간값이 아니라 공모비율이라고 쓴다', () => {
   render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); const sum = () => screen.getByTestId('ratio-sum').textContent!; expect(sum()).toContain('공모비율 중간값');
-  fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '가' } }); expect(sum()).not.toContain('중간값'); expect(sum()).toContain('공모비율25.0%');
+  fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '가' } }); expect(sum()).not.toContain('공모비율 중간값'); expect(sum()).toContain('공모비율25.0%');
 });
 it('휴대폰 카드: 구주매출뿐인 회사는 0.0억 대신 신주모집 없음', () => {
   render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '라' } });
   expect(screen.getByRole('listitem').textContent).toContain('신주모집 없음'); expect(screen.getByRole('listitem').textContent).not.toContain('신주 0.0억');
+});
+
+it('한 곳만 찾으면 위쪽 요약을 그해 상장한 회사들과 견준다', () => {
+  render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '가' } }); const t = plain(screen.getByTestId('ratio-sum'));
+  expect(t).toContain('2026년 3곳 중 2번째'); expect(t).toContain('2026년 전체 93.8%'); expect(t).toContain('2026년 전체 6.3%'); expect(t).toContain('2026년 중간값 27.5%');
 });

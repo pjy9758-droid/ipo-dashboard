@@ -107,7 +107,7 @@ describe('CompanyDetail', () => {
     expect(screen.getByText('879.9:1')).toBeTruthy();
     expect(screen.getByText('1.07%')).toBeTruthy();
     expect(screen.getByText('523.6:1')).toBeTruthy();
-    expect(screen.getByText('밴드 상단')).toBeTruthy();
+    expect(screen.getAllByText('밴드 상단')[0]).toBeTruthy();
   });
   it('missing values before listing say when they come', () => {
     render(<CompanyDetail record={rec({ name: '빈회사', dates: { preReviewFiled: '2026-11-01' } })} today="2026-12-24" />);
@@ -376,5 +376,14 @@ describe('합병을 마친 스팩합병 회사', () => {
   it('신고서 단계가 아니라 상장을 기다린다고 적고, 날짜 미정인 상장 칸이 지금 자리다', () => {
     render(<CompanyDetail record={rec({ id: 'mw', name: '합병마친사', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-30', reviewResult: '2026-09-28', registrationFiled: '2026-09-29' }, merger: { spac: '가나스팩1호', meeting: '2026-11-17', merged: '2026-12-18' } } as never)} today="2026-12-28" />);
     expect(screen.getByText('합병 완료, 상장 대기')).toBeTruthy(); const last = [...screen.getByTestId('timeline').children].at(-1)!; expect(last.textContent).toBe('상장날짜 미정'); expect(last.className).toMatch(/cur/);
+  });
+});
+
+describe('확정공모가 아래 밴드 위치', () => {
+  const show = (offer: object) => { render(<CompanyDetail record={rec({ id: 'bd', name: '밴드사', dates: { registrationFiled: '2026-10-07', listing: '2026-12-24' }, offer: { underwriters: [], ...offer } } as never)} today="2026-12-28" />); return document.querySelector('[data-testid=band-pos]')?.textContent; };
+  it('확정공모가가 희망공모가 밴드의 어디인지 적고, 밴드를 모르면 적지 않는다', () => {
+    expect(show({ priceBandLow: 8000, priceBandHigh: 10000, finalPrice: 8000 })).toBe('밴드 하단'); cleanup();
+    expect(show({ priceBandLow: 8000, priceBandHigh: 10000, finalPrice: 11000 })).toBe('밴드 상단 초과'); cleanup();
+    expect(show({ finalPrice: 8000 })).toBeUndefined();
   });
 });

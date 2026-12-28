@@ -6,7 +6,7 @@ import type { IpoRecord } from '../src/lib/types';
 import { addDays, todayKst } from '../src/lib/dates';
 import { fetchText } from './http';
 import { fetchDartCorpCodes } from './sources/dart';
-import { listingDay, parseDecision, parseKindMerger, parseMergers, READ_BY_HAND, type MgRs } from './sources/spac-mergers';
+import { listingDay, parseDecision, partnerDecision, parseKindMerger, parseMergers, READ_BY_HAND, type MgRs } from './sources/spac-mergers';
 import { parseStockRows } from './sources/krx';
 import { expectedYear, parseAccounts } from './sources/now-fin';
 import type { NowFin } from '../src/lib/now-multiples';
@@ -37,7 +37,7 @@ for (const [corp, days] of filed) {
     const k = `${corp} ${m.co}`, old = list.get(k), first = days.filter(d => d <= m.rcept.slice(0, 8) && d >= d8(addDays(`${m.rcept.slice(0, 4)}-${m.rcept.slice(4, 6)}-${m.rcept.slice(6, 8)}`, -300))).sort()[0];
     const listing = m.keep === 'spac' ? listingDay(m.co, (await api('cmpMgDecsn', `corp_code=${corp}&bgn_de=20150701&end_de=${d8(today)}`)).list ?? []) : undefined;
     const f = [first && `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}`, old?.filed].filter((x): x is string => !!x).sort()[0];
-    list.set(k, { ...m, ...(old?.info ? { info: old.info } : {}), ...(old?.fin ? { fin: old.fin } : {}), ...(listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
+    list.set(k, { ...m, ...(old?.info ? { info: old.info } : {}), ...(old?.fin ? { fin: old.fin } : {}), ...(old?.last ? { last: old.last } : {}), ...(old?.listing ? { listing: old.listing } : {}), ...(listing ? { listing } : {}), ...(f ? { filed: f } : {}) });
   }
 }
 // 증권신고서 주요정보가 비어 있는 곳: 회사합병 결정에서 읽는다 [결정을 낸 회사, 지금 상장사, 합병 전 회사의 주식 수(신고서 20240902000436)]
@@ -49,6 +49,21 @@ for (const [filer, corp, shares] of DECIDED) {
   const first = (await api('list', `corp_code=${corp}&bgn_de=20150701&end_de=${d8(today)}&pblntf_detail_ty=C004&page_count=100`)).list?.filter((y: Record<string, string>) => /증권신고서/.test(y.report_nm)).map((y: Record<string, string>) => y.rcept_dt).sort()[0] as string | undefined;
   if (m) list.set(`${corp} ${m.co}`, { ...m, ...(shares && m.coPrice ? { value: shares * m.coPrice } : {}), ...(first ? { filed: `${first.slice(0, 4)}-${first.slice(4, 6)}-${first.slice(6, 8)}` } : {}) });
 }
+// 아직 상장 전인 합병: 회사합병 결정의 상대 회사 실적과 신주 상장예정일. 결정은 스팩이 내므로, 이사회 무렵 결정을 낸 스팩들 가운데 상대가 이 회사인 것을 찾는다 (스팩 이름은 표기가 제각각이라 쓰지 않는다)
+let decided = 0;
+for (const [k, m] of list) {
+  if (!m.board || m.board < addDays(today, -500) || (m.last && m.listing && m.listing < today)) continue;
+  try {
+    const near: Record<string, string>[] = [];
+    for (let page = 1, last = 1; page <= last; page++) { const j = await api('list', `bgn_de=${d8(m.board)}&end_de=${d8(addDays(m.board, 5))}&pblntf_detail_ty=B001&page_no=${page}&page_count=100`); near.push(...(j.list ?? [])); last = Number(j.total_page ?? 1); }
+    const spacs = [...new Set(near.filter(x => /합병/.test(x.report_nm) && /스팩|기업인수목적/.test(x.corp_name)).map(x => x.corp_code))];
+    for (const c of spacs) {
+      const d = partnerDecision(m.co, (await api('cmpMgDecsn', `corp_code=${c}&bgn_de=${d8(m.board)}&end_de=${d8(today)}`)).list ?? []);
+      if (d) { list.set(k, { ...m, ...d }); decided++; break; }
+    }
+  } catch (e) { console.log(`합병 결정 ${m.co}: ${String(e).slice(0, 80)}`); }
+}
+console.log(`합병 결정에서 채움 ${decided}곳`);
 // 최근 거래일 종가와 상장주식수
 let rows = new Map<string, { close: number; shares: number }>(), day = today;
 if (process.env.KRX_API_KEY) for (let i = 0; i < 10 && !rows.size; i++) {

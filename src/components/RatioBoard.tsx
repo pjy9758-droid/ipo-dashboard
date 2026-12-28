@@ -35,6 +35,8 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
     const p = val(a, sort.key), q = val(b, sort.key); if (p == null || q == null) return p == null && q == null ? 0 : p == null ? 1 : -1;
     const c = typeof p === 'number' && typeof q === 'number' ? p - q : String(p).localeCompare(String(q), 'ko'); return (sort.dir === 'asc' ? c : -c) || b.amount - a.amount;
   });
+  // 한 곳만 찾았을 때는 그 회사 숫자가 바로 아래 표에 있으니, 요약은 그해 상장한 회사들과 견준다
+  const solo = find && rows.length === 1 ? rows[0] : null, soloYear = solo?.listing.slice(0, 4), peers = solo ? all.filter(x => x.listing.startsWith(soloYear!)) : [], whole = splitSum(peers);
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
   const th = (key: Key, label: string, left = false, unit = false) => { const on = sort.key === key; return <th className={left ? s.l : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}><button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button></th>; };
   /** 막대 전체가 상장주식 100%: 기존 주주, 신주, 구주. 칸이 좁아 숫자가 안 들어가면 바로 왼쪽 회색 안에 적는다 (어느 쪽을 보일지는 막대 너비에 따라 CSS가 정한다) */
@@ -63,10 +65,10 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       </FilterBar>
       <div data-box="" data-testid="ratio-sum">
         <div className={s.four}><Roll>
-          <div><span>공모금액</span><b>{eok(t.amount, 0)}억</b><small>{rows.length}곳</small></div>
-          <div><span>신주모집</span><b>{t.freshPct == null ? '–' : pct(t.freshPct)}</b><small>{eok(t.fresh, 0)}억, {t.issuers}곳</small></div>
-          <div><span>구주매출</span><b>{t.freshPct == null ? '–' : pct(1 - t.freshPct)}</b><small>{eok(t.old, 0)}억, {t.sellers}곳</small></div>
-          <div><span>{rows.length === 1 ? '공모비율' : '공모비율 중간값'}</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장주식수 대비</small></div>
+          <div><span>공모금액</span><b>{eok(t.amount, 0)}억</b><small>{solo ? `${soloYear}년 ${peers.length}곳 중 ${peers.filter(x => x.amount > solo.amount).length + 1}번째` : `${rows.length}곳`}</small></div>
+          <div><span>신주모집</span><b>{t.freshPct == null ? '–' : pct(t.freshPct)}</b><small>{solo ? whole.freshPct != null && `${soloYear}년 전체 ${pct(whole.freshPct)}` : `${eok(t.fresh, 0)}억, ${t.issuers}곳`}</small></div>
+          <div><span>구주매출</span><b>{t.freshPct == null ? '–' : pct(1 - t.freshPct)}</b><small>{solo ? whole.freshPct != null && `${soloYear}년 전체 ${pct(1 - whole.freshPct)}` : `${eok(t.old, 0)}억, ${t.sellers}곳`}</small></div>
+          <div><span>{solo ? '공모비율' : '공모비율 중간값'}</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>{solo ? whole.median != null && `${soloYear}년 중간값 ${pct(whole.median)}` : '상장주식수 대비'}</small></div>
         </Roll></div>
         {!find && <div className={s.years} data-testid="ratio-years">
           <p><b>연도별 신주모집과 구주매출 비율</b><span>신주모집</span><span>구주매출</span></p>
@@ -77,9 +79,9 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <div data-box="">
         {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 2016년 이후 일반·이전 상장한 회사만 나옵니다.` : '고른 조건에 맞는 회사가 없습니다.'}</p> : <>
           <table className={s.table} data-testid="ratio-table">
-            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('freshPct', '신주모집비율')}{th('old', '구주매출액')}{th('oldPct', '구주매출비율')}<th className={s.barTh}><span className={s.barHead}><span>상장주식 100%</span>{legend}</span></th></tr></thead>
+            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('old', '구주매출액')}{th('freshPct', '신주모집비율')}{th('oldPct', '구주매출비율')}<th className={s.barTh}><span className={s.barHead}><span>상장주식 100%</span>{legend}</span></th></tr></thead>
             <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
-              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.old == null ? none : x.old ? <b>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(x)}</td></tr>)}</tbody>
+              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? <b>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(x)}</td></tr>)}</tbody>
           </table>
           <p className={s.cardLegend}><span>막대는 상장주식 100%</span>{legend}</p>
           <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{x.cap != null && `시총 ${eok(x.cap, 0)}억, `}공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(x)}

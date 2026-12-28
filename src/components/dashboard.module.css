@@ -610,3 +610,6 @@
 
 .reviewNote { padding: 14px 8px 0; font-size: var(--t-help); line-height: 1.6; color: var(--g500); word-break: keep-all; }
 .pill .since { display: block; white-space: nowrap; }
+
+/* 스팩합병 줄에서 원래 없는 칸: 아랫줄 없이 가운데 높이에 */
+.row .col .noOffer { font-size: var(--t-help); font-weight: 500; color: var(--g500); } .row .col:has(> .noOffer) { align-self: center; } .row .col:has(> .noOffer) > span { display: none; }

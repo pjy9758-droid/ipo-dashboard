@@ -52,6 +52,16 @@ export function listingDay(co: string, decisions: Row[]): string | undefined {
   return decisions.filter(x => clean(x.mgptncmp_cmpnm) === co).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)).map(x => day(x.mgsc_nstklstprd)).find(Boolean);
 }
 
+/** 회사합병 결정에 적힌 상대 회사의 최근 사업연도 실적(백만원)과 합병 신주 상장예정일. 정정본이 있으면 최신 것 */
+export function partnerDecision(co: string, decisions: Row[]): Pick<Merger, 'listing' | 'last'> | undefined {
+  const x = decisions.filter(y => clean(y.mgptncmp_cmpnm) === co).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no))[0];
+  if (!x) return undefined;
+  const mil = (t = '') => { const d = t.replace(/[^\d]/g, ''); return d ? Math.round(Number(d) / 1e6) * (/^\s*[(\-△▲]/.test(t) ? -1 : 1) : undefined; };
+  const keep = <T extends object>(o: T) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
+  const last = keep({ revenue: mil(x.rbsnfdtl_sl), netIncome: mil(x.rbsnfdtl_nic), equity: mil(x.rbsnfdtl_teqt) });
+  return keep({ listing: day(x.mgsc_nstklstprd), last: Object.keys(last).length ? last : undefined });
+}
+
 /** KIND 예비심사 상세(스팩합병): 합병 신주 상장일과 합병 대상 회사 개요. 화면 앞쪽은 스팩, 뒤쪽이 회사라 뒤의 값을 쓴다 */
 export function parseKindMerger(html: string): KindMerger {
   const $ = cheerio.load(html), f = new Map<string, string>();
