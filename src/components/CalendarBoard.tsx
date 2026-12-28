@@ -72,7 +72,7 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
         <FilterGroup label="구분" aria="일정 구분">
           {CAL_KINDS.map(k => (
             <button key={k.key} type="button" data-check="filter" aria-pressed={isPicked(kinds, k.key)} onClick={() => setKinds(pickOrNone([...ORDER], kinds, k.key))}>
-              <i className={`${s.dot} ${s[k.key]}`} />{k.label}
+              {k.label}
             </button>
           ))}
         </FilterGroup>

@@ -158,3 +158,10 @@ describe('PC 달력의 +N', () => {
     fireEvent.click(within(screen.getByTestId('cal-more')).getByRole('button', { name: '닫기' })); expect(screen.queryByTestId('cal-more')).toBeNull();
   });
 });
+
+describe('구분 고르기의 글자 앞 (사용자가 찾은 오류, 2026-12-29: 납입 앞 네모, 밑줄이 글자보다 앞에서 시작)', () => {
+  it('글자만 있다: 색 없는 빈칸이 밑줄을 앞으로 늘리지 않는다', () => {
+    render(<CalendarBoard records={[]} today="2026-12-29" />);
+    for (const t of ['신고서제출', '수요예측', '납입', '승인 만료']) expect(screen.getByRole('button', { name: t }).children).toHaveLength(0);
+  });
+});

@@ -333,7 +333,6 @@ describe('달력 색은 차분하게 (C안: 회색 계열 + 중요한 것만 색
     expect(css).toMatch(/\.listing\s*\{[^}]*--t:\s*#333d4b/);
     expect(css).toMatch(/\.demand\s*\{[^}]*--t:\s*#e4e9f0/);
     for (const k of ['filing', 'unlock', 'expiry']) expect(css).toMatch(new RegExp(`\\.${k}\\s*\\{[^}]*--t:\\s*var\\(--g100\\)`));
-    expect(css).toMatch(/\.dot\s*\{[^}]*background:\s*var\(--d\)/);
     expect(css).toMatch(/\.bar span\s*\{[^}]*white-space:\s*nowrap/);
   });
 });

@@ -15,7 +15,6 @@
 .reset { font: inherit; font-size: var(--t-help); color: var(--g500); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .search { border: 0; border-radius: 8px; background: var(--g100); padding: 8px 14px; font: inherit; font-size: var(--t-label); width: 220px; color: var(--g900); }
 .chip:focus-visible, .search:focus-visible, .reset:focus-visible, .bar:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
-.dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; background: var(--d); }
 
 .cal { margin-top: 28px; border-top: 2px solid var(--g900); }
 .dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); position: sticky; top: var(--stick); z-index: 2; background: var(--cell, #fff); border-bottom: 1px solid var(--g200); }
@@ -45,14 +44,14 @@
 .bar:hover { filter: brightness(.97); }
 .cont { margin-left: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .goes { margin-right: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-/* 일정 종류별 색 (C안): 대부분 회색, 청약은 빨강, 상장은 검정, 수요예측은 옅은 남색. --t 바탕, --c 글자, --k 앞 꼬리표, --d 범례 점 */
-.filing { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
-.demand { --t: #e4e9f0; --c: #2f4566; --k: #4c6081; --d: #b9c6d8; }
-.subscription { --t: #c8283e; --c: #fff; --k: #fff; --d: #c8283e; }
-.payment { --t: #fff; --c: var(--g600); --k: var(--g500); --d: var(--g200); box-shadow: inset 0 0 0 1px var(--g300); }
-.listing { --t: #333d4b; --c: #fff; --k: #fff; --d: #333d4b; }
-.unlock { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
-.expiry { --t: var(--g100); --c: var(--g800); --k: var(--g500); --d: var(--g300); }
+/* 일정 종류별 색 (C안): 대부분 회색, 청약은 빨강, 상장은 검정, 수요예측은 옅은 남색. --t 바탕, --c 글자, --k 앞 꼬리표 */
+.filing { --t: var(--g100); --c: var(--g800); --k: var(--g500); }
+.demand { --t: #e4e9f0; --c: #2f4566; --k: #4c6081; }
+.subscription { --t: #c8283e; --c: #fff; --k: #fff; }
+.payment { --t: #fff; --c: var(--g600); --k: var(--g500); box-shadow: inset 0 0 0 1px var(--g300); }
+.listing { --t: #333d4b; --c: #fff; --k: #fff; }
+.unlock { --t: var(--g100); --c: var(--g800); --k: var(--g500); }
+.expiry { --t: var(--g100); --c: var(--g800); --k: var(--g500); }
 .note { font-size: var(--t-help); color: var(--g500); margin-top: 20px; }
 @media (max-width: 960px) {
   .wrap { padding: 40px 20px 80px; }
