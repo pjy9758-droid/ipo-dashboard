@@ -266,6 +266,15 @@ describe('상장 트랙 근거', () => {
 describe('스팩합병 상세', () => {
   const merger = { co: '휴럼', spac: '엔에이치기업인수목적16호', keep: 'spac' as const, corpCode: '1', rcept: '20210526000297', coPrice: 12300, spacPrice: 2000, ratio: 6.15, value: 54665812500, newShares: 27332536, board: '2021-01-27', meeting: '2021-06-10', merged: '2021-07-13', listing: '2021-07-27', auditor: '한미회계법인', filed: '2021-05-24' };
   const r = { ...rec({ id: 'h', name: '휴럼', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2021-01-29', reviewResult: '2021-05-06', registrationFiled: '2021-05-24', listing: '2021-07-27' } }), merger };
+  it('빨간 단계는 지금 하고 있는 일: 주주총회가 지나면 합병기일, 합병이 끝나면 상장', () => {
+    const now = { ...r, dates: { preReviewFiled: '2026-07-27', reviewResult: '2026-09-28', registrationFiled: '2026-09-29' }, merger: { ...merger, meeting: '2026-11-26', merged: '2026-12-29', listing: undefined } };
+    const at = (today: string) => { const { unmount } = render(<CompanyDetail record={now} today={today} />); const c = [...screen.getByTestId('timeline').querySelectorAll('[class*="cur"] span')].map(x => x.textContent).join(), p = document.querySelector('[class*="pill"]')!.textContent; unmount(); return [c, p]; };
+    expect(at('2026-11-20')).toEqual(['증권신고서 제출', '신고서 제출']);
+    expect(at('2026-11-26')).toEqual(['주주총회', '주주총회']);
+    expect(at('2026-12-28')).toEqual(['합병기일', '합병 예정']);
+    expect(at('2026-12-29')).toEqual(['합병기일', '합병 예정']);
+    expect(at('2026-12-30')).toEqual(['상장', '합병 완료, 상장 대기']);
+  });
   it('shows the merger terms and schedule in place of the offering boxes that a SPAC merger does not have', () => {
     render(<CompanyDetail record={r} today="2026-12-23" />);
     const t = screen.getByTestId('merger').textContent!;

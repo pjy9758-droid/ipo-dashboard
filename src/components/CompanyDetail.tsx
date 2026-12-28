@@ -93,7 +93,12 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
   const isMerger = r.listingType === 'spac_merger', m = r.merger;
-  const pay = r.dates.payment;
+  // 스팩합병은 수요예측·청약이 없어 주주총회와 합병기일로 지금 단계를 정한다
+  const merging = !isMerger || (st !== 'filed' && st !== 'listing_scheduled') ? undefined
+    : m?.merged && m.merged < today ? { stage: 'listed' as Stage, pill: '합병 완료, 상장 대기' }
+    : m?.meeting === today ? { stage: 'demand_forecast' as Stage, pill: '주주총회' }
+    : m?.meeting && m.meeting < today && m.merged ? { stage: 'subscription' as Stage, pill: '합병 예정' } : undefined;
+  const cur = merging?.stage ?? (st === 'listing_scheduled' ? 'listed' : st), pay = r.dates.payment;
   const all: { label: string; when: string; done: boolean; stage: Stage }[] = [
     { stage: 'pre_review', label: '예비심사 청구', when: dot(r.dates.preReviewFiled), done: !!r.dates.preReviewFiled },
     { stage: 'approved', label: r.reviewOutcome === 'rejected' ? '심사 미승인' : r.reviewOutcome === 'withdrawn' ? '철회' : '심사 결과',
@@ -219,7 +224,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
       <SiteNav current="company" />
       <main className={`${s.wrap} ${s.boxes}`} data-boxes="">
         <header className={s.head}>
-          <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{isMerger && st === 'listing_scheduled' && !!m?.merged && m.merged < today ? '합병 완료, 상장 대기' : STAGE_LABEL[st]}</span>
+          <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{merging?.pill ?? STAGE_LABEL[st]}</span>
           <FitLine>{r.name}</FitLine>
           {r.formerNames?.length ? <p className={s.former} data-testid="former-names">옛 이름 {r.formerNames.join(', ')}</p> : null}
           <p><MetaLine parts={[<MarketTag key="m" market={r.market} />, ...sub]} /></p>
@@ -229,7 +234,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
         {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}
         <section className={s.timeline} data-testid="timeline" data-n={steps.length}>
           {steps.map(x => (
-            <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && ORDER.indexOf(x.stage) === ORDER.indexOf(st === 'listing_scheduled' ? 'listed' : st) ? s.cur : ''}`}>
+            <div key={x.label} className={`${x.done ? s.done : ''} ${!stopped && x.stage === cur ? s.cur : ''}`}>
               <span>{x.label}</span><b>{x.when}</b>
             </div>
           ))}

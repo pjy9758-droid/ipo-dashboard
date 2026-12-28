@@ -11,12 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - name: 추정 손익표가 정정본에서 바뀐 회사 (AI 없음)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
-        run: npx tsx .github/probe-est.ts
+      - name: 쉬는 중 (조회할 것이 있을 때만 고쳐 쓴다)
+        run: mkdir -p out && echo idle > out/idle.txt
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
