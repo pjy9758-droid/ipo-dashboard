@@ -26,10 +26,18 @@ const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
 const NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 
+const decimals = new Intl.NumberFormat('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 10 });
+/** 숫자 칸은 가장 긴 값이 다 보이는 너비로 (좁으면 엑셀이 ####로 가린다) */
+function width(rows: Cell[][], i: number, kind: Kind, w = WIDTH[kind]): number {
+  if (kind === 'text' || kind === 'date') return w;
+  let n = w; for (const r of rows) { const v = r[i]; if (typeof v === 'number' && Number.isFinite(v)) n = Math.max(n, decimals.format(kind === 'pct' ? v * 100 : v).length + 3); }
+  return n;
+}
+
 function sheetXml({ cols, rows }: Sheet): string {
   const last = colName(cols.length - 1);
   return `${HEAD}<worksheet xmlns="${NS}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
-    + `<cols>${cols.map(([, k = 'text', w], i) => `<col min="${i + 1}" max="${i + 1}" width="${w ?? WIDTH[k]}" customWidth="1"/>`).join('')}</cols>`
+    + `<cols>${cols.map(([, k = 'text', w], i) => `<col min="${i + 1}" max="${i + 1}" width="${width(rows, i, k, w)}" customWidth="1"/>`).join('')}</cols>`
     + `<sheetData><row r="1">${cols.map(([t], i) => `<c r="${colName(i)}1" s="1" t="inlineStr"><is><t>${esc(t)}</t></is></c>`).join('')}</row>`
     + rows.map((r, y) => `<row r="${y + 2}">${cols.map(([, k = 'text'], x) => cell(r[x], k, `${colName(x)}${y + 2}`)).join('')}</row>`).join('')
     + `</sheetData><autoFilter ref="A1:${last}${rows.length + 1}"/></worksheet>`;
@@ -43,7 +51,7 @@ export function xlsxParts(sheets: Sheet[]): Record<string, string> {
     '_rels/.rels': `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
     'xl/workbook.xml': `${HEAD}<workbook xmlns="${NS}" xmlns:r="${REL}"><sheets>${sheets.map((x, i) => `<sheet name="${esc(sheetName(x.name))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`,
     'xl/_rels/workbook.xml.rels': `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${ids.map(i => `<Relationship Id="rId${i}" Type="${REL}/worksheet" Target="worksheets/sheet${i}.xml"/>`).join('')}<Relationship Id="rId${ids.length + 1}" Type="${REL}/styles" Target="styles.xml"/></Relationships>`,
-    'xl/styles.xml': `${HEAD}<styleSheet xmlns="${NS}"><numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.0"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="yy\\.mm\\.dd"/></numFmts>`
+    'xl/styles.xml': `${HEAD}<styleSheet xmlns="${NS}"><numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.0#########"/><numFmt numFmtId="165" formatCode="0.0#########%"/><numFmt numFmtId="166" formatCode="yy\\.mm\\.dd"/></numFmts>`
       + '<fonts count="2"><font><sz val="10"/><name val="맑은 고딕"/></font><font><b/><sz val="10"/><name val="맑은 고딕"/></font></fonts>'
       + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEF0F3"/><bgColor indexed="64"/></patternFill></fill></fills>'
       + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'

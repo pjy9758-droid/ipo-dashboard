@@ -21,13 +21,13 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 
 export function CalendarBoard({ records, today: buildToday }: { records: IpoRecord[]; today: string }) {
   const today = useKstToday(buildToday);
-  const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
+  const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { keep: true, write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
   const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', [], { ok: v => v.every(k => ORDER.includes(k)) });
   const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
   const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
   const [q, setQ] = useUrlState('q', '');
-  const [day, setDay] = useUrlState<string | undefined>('day', undefined, { ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v ?? '') });   // 휴대폰 달력에서 누른 날
-  const [more, setMore] = useUrlState('open', '');   // PC 달력에서 '+4'를 눌러 펼친 날
+  const [day, setDay] = useUrlState<string | undefined>('day', undefined, { keep: true, ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v ?? '') });   // 휴대폰 달력에서 누른 날
+  const [more, setMore] = useUrlState('open', '', { keep: true });   // PC 달력에서 '+4'를 눌러 펼친 날
   const all = useMemo(() => calendarEvents(records), [records]);
   const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
@@ -74,7 +74,7 @@ export function CalendarBoard({ records, today: buildToday }: { records: IpoReco
           ))}
         </FilterGroup>
         <FilterGroup label="검색">
-          <input className={s.search} aria-label="회사명·주관사 검색" placeholder="회사명·주관사" value={q} onChange={e => setQ(e.target.value)} />
+          <input type="search" className={s.search} aria-label="회사명·주관사 검색" placeholder="회사명·주관사" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
       </FilterBar>
 

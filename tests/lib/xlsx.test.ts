@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { inflateRawSync } from 'node:zlib';
 import { buildXlsx, xlsxParts } from '@/lib/xlsx';
-import { estimateSheets, holdingSheets } from '@/lib/work-sheets';
+import { dealSheets, estimateSheets, holdingSheets } from '@/lib/work-sheets';
 import { estimateRows } from '@/lib/estimates';
 import { rec } from '../helpers/record';
 
@@ -18,6 +18,16 @@ function unzip(b: Uint8Array): Record<string, string> {
 describe('엑셀 파일', () => {
   const sheet = { name: '딜/목록', cols: [['회사'], ['상장일', 'date'], ['금액', 'num'], ['수익률', 'pct']] as never, rows: [['가<나>&"다"', '2026-12-23', 1234.5, 0.123], ['=1+1', undefined, null, NaN]] };
   it('묶은 것을 풀면 넣은 그대로 나온다', async () => { expect(unzip(await buildXlsx([sheet]))).toEqual(xlsxParts([sheet])); });
+  it('소수점은 끝자리까지 보이고, 그만큼 칸이 넓어진다 (사용자 요청, 2026-12-28)', () => {
+    const long = { name: '가', cols: [['값', 'num'], ['비율', 'pct']] as never, rows: [[123.8805454545, 0.262766162377]] }, p = xlsxParts([long]);
+    expect(p['xl/styles.xml']).toContain('formatCode="#,##0.0#########"'); expect(p['xl/styles.xml']).toContain('formatCode="0.0#########%"');
+    const w = [...p['xl/worksheets/sheet1.xml'].matchAll(/ width="([\d.]+)"/g)].map(m => Number(m[1])); expect(w[0]).toBeGreaterThanOrEqual('123.8805454545'.length + 1); expect(w[1]).toBeGreaterThanOrEqual('26.2766162377%'.length + 1);
+  });
+  it('유사 딜의 배수와 할인율은 반올림한 글자가 아니라 숫자로 담는다', () => {
+    const r = rec({ id: 'a', name: '가', dates: { listing: '2026-01-02' }, offer: { finalPrice: 19000, valuation: { model: 'PER', multiple: 17.97, perShare: 31286 } as never } });
+    const [s] = dealSheets({ rows: [r], themes: {}, grades: {}, why: new Map(), models: [], brokers: [], byGrade: [] }), at = (t: string) => s.rows[0][s.cols.findIndex(c => c[0] === t)];
+    expect(at('밸류에이션')).toBe('PER'); expect(at('적용 배수')).toBe(17.97); expect(at('할인율')).toBeCloseTo(1 - 19000 / 31286, 12);
+  });
   it('숫자와 날짜는 글자가 아니라 값으로, 모르는 값은 빈칸으로 넣는다', () => {
     const x = xlsxParts([sheet])['xl/worksheets/sheet1.xml'];
     expect(x).toContain('<c r="B2" s="5"><v>46379</v></c>'); expect(x).toContain('<c r="C2" s="3"><v>1234.5</v></c>'); expect(x).toContain('<c r="D2" s="4"><v>0.123</v></c>');

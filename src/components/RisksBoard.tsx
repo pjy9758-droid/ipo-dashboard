@@ -6,6 +6,7 @@ import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { riskBenchmark, riskCategory, themeTitles, type RiskEntry } from '@/lib/risks';
 import { THEME_GROUPS } from '@/lib/themes';
+import { useUrlState } from '@/lib/url-state';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
 import { riskSheets } from '@/lib/work-sheets';
@@ -18,10 +19,10 @@ const FIRST_YEAR = 2016, SINCE = `${FIRST_YEAR}-01-01`;   // 예시는 신고서
 
 /** 투자위험요소 벤치마크: 같은 테마 회사들이 신고서에 쓴 위험을 유형별로, 고른 회사에 빠진 흔한 위험 */
 export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecord[]; risks: Record<string, RiskEntry>; themes: Record<string, { t: string[] }>; asOf: string }) {
-  const [q, setQ] = useState('');
-  const [likeName, setLikeName] = useState('');   // 기준 회사 칸에 쓴 이름
+  const [q, setQ] = useUrlState('theme', '');
+  const [likeName, setLikeName] = useUrlState('co', '');   // 기준 회사 칸에 쓴 이름
   const [shown, setShown] = useState(10);
-  const [all, setAll] = useState(false);   // 테마 없이 전체 회사 표
+  const [all, setAll] = useUrlState('all', false);   // 테마 없이 전체 회사 표
   const withRisks = useMemo(() => records.filter(r => risks[r.id] && !('none' in risks[r.id])), [records, risks]);
   const anchor = withRisks.find(r => r.name === likeName.trim());
   const anchorTerms = anchor ? [...(themes[anchor.id]?.t ?? []), ...(anchor.financials?.industry ? [anchor.financials.industry] : [])] : [];
@@ -74,15 +75,15 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
           sheets={() => riskSheets({ rows: tableRows, titles, pool: newest, risks, anchor: anchor?.name, gap, own })} />
       </header>
 
-      <FilterBar>
+      <FilterBar reset="처음 화면으로">
         <FilterGroup label="기준 회사" aria="기준 회사 고르기">
-          <input aria-label="기준 회사" className={`${s.sel} ${k.q}`} list="risk-co" value={likeName} placeholder="회사 이름" onChange={e => pickAnchor(e.target.value)} />
+          <input type="search" aria-label="기준 회사" className={`${s.sel} ${k.q}`} list="risk-co" value={likeName} placeholder="회사 이름" onChange={e => pickAnchor(e.target.value)} />
           <datalist id="risk-co">
             {[...withRisks].sort((a, b) => a.name.localeCompare(b.name, 'ko')).map(r => <option key={r.id} value={r.name} />)}
           </datalist>
         </FilterGroup>
         <FilterGroup label="테마·업종" aria="테마나 업종으로 찾기">
-          <input aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder="예: 로봇, 2차전지, 의약품" onChange={e => { setQ(e.target.value); setShown(10); }} />
+          <input type="search" aria-label="테마·업종 검색" className={`${s.sel} ${k.q}`} list="risk-q" value={q} placeholder="예: 로봇, 2차전지, 의약품" onChange={e => { setQ(e.target.value); setShown(10); }} />
           <datalist id="risk-q">
             {[...new Set([...THEME_GROUPS.flatMap(g => g.themes.map(t => t.name)), ...industries])].sort((a, b) => a.localeCompare(b, 'ko')).map(x => <option key={x} value={x} />)}
           </datalist>
@@ -138,11 +139,12 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
         </section>
       )}
 
-      {started && <p className={k.count}>{useTheme ? `${useTheme} ` : ''}{bench.companies}곳의 신고서 기준</p>}
       {!started ? null : bench.companies === 0 ? <p className={k.none}>위험요소를 읽은 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
-        <div data-box=""><div className={s.scroll}>
+        <div data-box="" data-testid="risk-types">
+          <h2 className={k.h2}>{useTheme ? `${useTheme} 회사들이 많이 쓴 위험 유형` : '많이 쓴 위험 유형'} <small>{bench.companies.toLocaleString()}곳의 신고서 기준</small></h2>
+          <div className={s.scroll}>
           <table className={`${s.table} ${k.t}`}>
-            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th>예시 제목 <small className={k.thNote}>{FIRST_YEAR}년 이후 상장</small></th></tr></thead>
+            <thead><tr><th>위험 유형</th><th className={s.r}>쓴 회사</th><th>비율</th><th className={k.exH}>예시 제목 <small className={k.thNote}>{FIRST_YEAR}년 이후 상장</small></th></tr></thead>
             <tbody>{tableRows.map(x => (
               <tr key={x.category} data-testid={`rk-${x.category}`}>
                 <td><b>{x.category}</b></td>
@@ -156,20 +158,12 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
       )}
 
       {useTheme && (
-        <section data-box="" data-testid="risk-companies" className={k.cards}>
-          <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
-          {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
-          {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
-        </section>
-      )}
-
-      {useTheme && (
         <section data-box="" data-testid="theme-titles">
           <h2 className={k.h2}>{useTheme} 회사들이 많이 쓴 제목 <small>같은 뜻의 제목을 묶어 2곳 이상이 쓴 것만</small></h2>
           {titles.length === 0 ? <p className={k.none}>2곳 이상이 같이 쓴 제목이 없습니다.</p> : (
             <div className={s.scroll}>
               <table className={`${s.table} ${k.t}`}>
-                <thead><tr><th>제목</th><th className={s.r}>쓴 회사</th><th>회사</th></tr></thead>
+                <thead><tr><th>제목</th><th className={s.r}>쓴 회사</th><th className={k.cosH}>회사</th></tr></thead>
                 <tbody>{titles.map(x => (
                   <tr key={x.title} data-testid="tt-row">
                     <td className={k.ttl}><b>{x.title}</b><span>{x.category}</span></td>
@@ -180,6 +174,14 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
               </table>
             </div>
           )}
+        </section>
+      )}
+
+      {useTheme && (
+        <section data-box="" data-testid="risk-companies" className={k.cards}>
+          <h2 className={k.h2}>{useTheme} 회사 {newest.length}곳의 위험 <small>최근 상장 먼저, 최초 증권신고서의 제목과 그 아래 요약 글</small></h2>
+          {newest.length === 0 ? <p className={k.none}>맞는 회사가 없습니다. 테마 이름이나 업종 낱말로 찾아 보십시오.</p> : newest.slice(0, shown).map(r => <RiskCard key={r.id} r={r} titles={risks[r.id]} />)}
+          {newest.length > shown && <button type="button" className={k.more} onClick={() => setShown(n => n + 10)}>더보기 ({newest.length - shown}곳 남음)</button>}
         </section>
       )}
     </main>

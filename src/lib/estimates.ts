@@ -20,6 +20,9 @@ export function achievement(est: number | null, act: number | null): number | nu
   return act / est;
 }
 
+/** 흑자를 추정했는데 적자가 난 회사의 비율(-2025% 같은 값)은 뜻이 없어 화면과 엑셀에 '적자'로 적는다. 순서를 매기고 달성 여부를 셀 때만 숫자를 쓴다 */
+export const lossText = (rate: number | null): '적자' | null => (rate != null && rate < 0 ? '적자' : null);
+
 export interface EstimateRow {
   id: string; name: string; listing: string; brokers: string[]; year: string; used: boolean;
   est: Figures; act: Figures; revRate: number | null; netRate: number | null; ok: boolean;

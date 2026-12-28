@@ -100,7 +100,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           <input aria-label="공모금액 최대 (억)" className={`${s.search} ${d.amt}`} inputMode="numeric" placeholder="최대 억" value={maxA} onChange={e => setMaxA(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="검색">
-          <input aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
+          <input type="search" aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장" more>
           {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
@@ -116,7 +116,6 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
             <option value="">전체</option>
             {GRADE_GROUPS.map(g => <option key={g} value={g}>{g}</option>)}
           </select>
-          {(markets.length > 0 || minA || maxA || q || theme || grade) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setMinA(''); setMaxA(''); setQ(''); setTheme(''); setGrade(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 

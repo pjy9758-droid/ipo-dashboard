@@ -33,7 +33,7 @@ const dot = (d: string) => fmtYMD(d);
 export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; today: string; asOf: string }) {
   const thisYear = Number(today.slice(0, 4));
   const [year, setYear] = useUrlState<number | null>('year', openYear(today), { ok: y => y === null || (y >= FIRST_YEAR && y <= thisYear) });
-  const [key, setKey] = useUrlState<LeagueKey>('sort', 'amount', { ok: v => KEYS.some(k => k.key === v) });
+  const [key, setKey] = useUrlState<LeagueKey>('sort', 'amount', { keep: true, ok: v => KEYS.some(k => k.key === v) });
   const [open, setOpen] = useState<string | null>(null);
   const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => ALL_TYPES.includes(t)) });
   const t = leagueTable(records, year, key, today, types);

@@ -5,6 +5,7 @@ import { render, screen, cleanup, within } from '@testing-library/react';
 import { EstimatesBoard } from '@/components/EstimatesBoard';
 import { SiteNav } from '@/components/SiteNav';
 import { estimateRows, brokerAccuracy, achievement } from '@/lib/estimates';
+import { estimateSheets } from '@/lib/work-sheets';
 import { rec } from '../helpers/record';
 
 afterEach(cleanup);
@@ -187,5 +188,16 @@ describe('추정 실적 표는 한 줄로 읽힌다', () => {
     const css = readFileSync('src/components/risks.module.css', 'utf8');
     expect(css).toMatch(/\.est tbody td \{ vertical-align: baseline; \}/); expect(css).toMatch(/\.est thead tr > :first-child \{ z-index: 3; \}/);
     expect(readFileSync('src/components/brokers.module.css', 'utf8')).toMatch(/\.arrow \{ position: absolute; right: 100%;/);
+  });
+});
+
+describe('흑자를 추정했는데 적자가 난 회사 (사용자 요청, 2026-12-28)', () => {
+  it('달성률은 마이너스 비율이 아니라 적자로 적고, 달성하지 못한 것으로 센다', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-21" />); const row = screen.getByTestId('es-a');
+    expect(row.textContent).toContain('적자'); expect(document.querySelector('main')!.textContent).not.toMatch(/-\d+%/); expect(screen.getByTestId('es-hit').textContent).toContain('50%');
+  });
+  it('엑셀과 대표주관별 중간값도 같다', () => {
+    const rows = estimateRows(rs, data, r => r.offer.underwriters), [a] = estimateSheets({ rows, trackOf: () => '', brokers: [] }); expect(a.rows.find(r => r[0] === '아이에스티이')![13]).toBe('적자');
+    const three = brokerAccuracy([rows[0], { ...rows[0], id: 'x' }, rows[1]]); expect(estimateSheets({ rows, trackOf: () => '', brokers: three })[1].rows[0][3]).toBe('적자');
   });
 });

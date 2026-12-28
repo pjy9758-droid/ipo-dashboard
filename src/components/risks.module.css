@@ -145,3 +145,11 @@
   .card header > button::after { margin-left: 4px; }
 }
 @media (max-width: 340px) { .card header { flex-wrap: wrap; } }   /* 아주 좁은 옛 폰: 한 줄이면 이름이 사라져 단추만 다음 줄로 */
+/* 휴대폰: 옆으로 밀지 않아도 되게 예시와 회사 칸을 다음 줄로 */
+@media (max-width: 640px) {
+  .t, .t thead, .t tbody { display: block; }
+  .t tr { display: grid; grid-template-columns: minmax(0, 1fr) 62px 104px; border-bottom: 1px solid var(--g200); }
+  .t tr:has(.cos), .t tr:has(.cosH) { grid-template-columns: minmax(0, 1fr) 62px; }
+  .t.t tr > * { border-bottom: 0; box-shadow: none; position: static; min-width: 0; }
+  .t.t .ex, .t.t .exH, .t.t .cos, .t.t .cosH { grid-column: 1 / -1; padding-top: 0; }
+}

@@ -22,3 +22,10 @@
 /* 이름이 네 글자 이상인 화면(테마·업종, 상장 트랙)은 이름 칸을 넓혀 한 줄로, 입력칸은 그만큼 줄인다 */
 @media (max-width: 640px) { .bar.bar:has(.lab[data-long]) .grp { grid-template-columns: 72px minmax(0, 1fr); } }
 @media (max-width: 640px) { .opts > input { min-width: 0 !important; } }
+/* 고른 조건 지우기: 마지막 줄 오른쪽 끝 */
+.clear { margin-left: auto; font: inherit; font-size: var(--t-help); color: var(--g500); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.clear:hover { color: var(--g900); }
+@media (max-width: 640px) { .clear { margin: 8px 0 10px auto; } }
+.back { flex: none; padding: 7px 13px; border: 1px solid var(--g300); border-radius: 8px; background: #fff; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g800); cursor: pointer; }
+.back:hover { border-color: var(--g500); }
+@media (max-width: 640px) { .back { align-self: flex-start; margin: 8px 0 10px; } }

@@ -35,14 +35,14 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
   const records = useMemo(() => all.map(r => (r.dates.listing && r.dates.listing > today ? { ...r, dates: { ...r.dates, listing: undefined } } : r)), [all, today]);
   const [from, setFrom] = useUrlState('y1', thisYear - 2, { ok: y => y >= FIRST && y <= thisYear });
   const [to, setTo] = useUrlState('y2', thisYear, { ok: y => y >= FIRST && y <= thisYear });
-  const [view, setView] = useUrlState<View>('view', 'sector');
+  const [view, setView] = useUrlState<View>('view', 'sector', { keep: true });
   const range = useMemo(() => ({ from, to }), [from, to]);
   const sector = useMemo(() => sectorExpertise(records, codes, range), [records, codes, range]);
-  const [by, setBy] = useUrlState<'sector' | 'theme'>('by', 'theme', { ok: v => v === 'sector' || v === 'theme' });
+  const [by, setBy] = useUrlState<'sector' | 'theme'>('by', 'theme', { keep: true, ok: v => v === 'sector' || v === 'theme' });
   const [pick, setPick] = useState<{ t: 'sector' | 'theme'; row: string; col: string } | null>(null);
   const tm = useMemo(() => themeMatrix(records, themes, range), [records, themes, range]);
   const sizes = useMemo(() => sizeShare(records, range), [records, range]);
-  const [sizeBy, setSizeBy] = useUrlState<'n' | 'amount'>('size', 'n', { ok: v => v === 'n' || v === 'amount' });
+  const [sizeBy, setSizeBy] = useUrlState<'n' | 'amount'>('size', 'n', { keep: true, ok: v => v === 'n' || v === 'amount' });
   const approval = useMemo(() => approvalRates(records, range), [records, range]);
   const dur = useMemo(() => durations(records, range), [records, range]);
   const years = Array.from({ length: thisYear - FIRST + 1 }, (_, i) => thisYear - i);

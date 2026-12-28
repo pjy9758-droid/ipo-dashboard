@@ -83,7 +83,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const find = (rows: BrokerRow[], b: string) => rows.find(r => r.broker === b);
   const v = (rows: BrokerRow[], b: string, k: 'approved' | 'filed') => find(rows, b)?.[k] ?? 0;
   // 정렬: 처음엔 왼쪽 연도 승인 많은 순. 칸 이름을 누르면 그 칸으로, 한 번 더 누르면 반대로
-  const [sort, setSort] = useUrlState<Sort>('sort', { side: 0, key: 'approved', dir: 'desc' }, { write: x => `${x.side}.${x.key}.${x.dir}`, read: raw => { const m = raw.match(/^([01])\.(filed|approved|rate|name)\.(asc|desc)$/); return m ? { side: Number(m[1]) as 0 | 1, key: m[2] as Sort['key'], dir: m[3] as Sort['dir'] } : undefined; } });
+  const [sort, setSort] = useUrlState<Sort>('sort', { side: 0, key: 'approved', dir: 'desc' }, { keep: true, write: x => `${x.side}.${x.key}.${x.dir}`, read: raw => { const m = raw.match(/^([01])\.(filed|approved|rate|name)\.(asc|desc)$/); return m ? { side: Number(m[1]) as 0 | 1, key: m[2] as Sort['key'], dir: m[3] as Sort['dir'] } : undefined; } });
   const val = (b: string, x: Sort) => x.key === 'name' ? 0 : x.key === 'rate' ? (find(x.side ? cur : prev, b)?.approvalRate ?? -1) : v(x.side ? cur : prev, b, x.key);
   const sorted = [...new Set([...MAIN_BROKERS, ...prev.map(r => r.broker), ...cur.map(r => r.broker)])]
     .sort((a, b) => {

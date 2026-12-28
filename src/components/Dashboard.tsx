@@ -420,7 +420,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const priceDay = live.reduce((a, r) => (r.prices.latest != null && (r.prices.latestDate ?? '') > a ? r.prices.latestDate! : a), '');
   // 처음에는 상장 (연초에는 작년 상장이 이어진다). 보일 곳이 하나도 없으면 진행 중인 단계를 연다
   const [firstTab] = useState(() => { const x = TABS.find(k => k.key === 'listed')!; return tabRows(x, live, today).length || lastYearRows(x, live, today).length ? 'listed' : 'now'; });
-  const [tab, setTab] = useUrlState('stage', firstTab, { ok: k => TABS.some(x => x.key === k) });
+  const [tab, setTab] = useUrlState('stage', firstTab, { keep: true, ok: k => TABS.some(x => x.key === k) });
   // 요약 줄의 숫자: 해당 탭으로 바꾼다
   useEffect(() => { if (focus?.tab) { setTab(focus.tab); if (!focus.pick) setFocus(null); } }, [focus, setFocus]);
   // PC에는 '공모 진행'이 없으니 회사가 있는 가장 가까운 단계를 연다. 휴대폰 너비로 바뀌면 다시 '공모 진행'으로
@@ -436,7 +436,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
     fit(); mq.addEventListener('change', fit);
     return () => mq.removeEventListener('change', fit);
   }, [today]);
-  const [limit, setLimit] = useUrlState('rows', 10, { ok: n => n >= 10 && n <= 1000 });   // 더 보기: 20곳, 그다음부터 50곳씩
+  const [limit, setLimit] = useUrlState('rows', 10, { keep: true, ok: n => n >= 10 && n <= 1000 });   // 더 보기: 20곳, 그다음부터 50곳씩
   const t = TABS.find(x => x.key === tab)!;
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다

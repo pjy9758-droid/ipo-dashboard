@@ -1,10 +1,10 @@
 import type { IpoRecord, ListingType } from './types';
 import type { Cell, Sheet } from './xlsx';
-import { MARKET_LABEL, TYPE_LABEL, bandPosition, returnOf, trackLabel, valuationText } from './format';
+import { MARKET_LABEL, TYPE_LABEL, bandPosition, returnOf, trackLabel, canonModel, appliedDiscount } from './format';
 import { leadBrokers, type BrokerRow, type Bucket } from './brokers';
 import { gradeText, type TechGrades, type gradeStats } from './tech-grade';
 import type { ThemeInfo, ModelStat, brokerCompare } from './pitch';
-import type { EstimateRow, Figures, brokerAccuracy } from './estimates';
+import { lossText, type EstimateRow, type Figures, type brokerAccuracy } from './estimates';
 import { riskCategory, type RiskEntry, type RiskRow, type TitleRow } from './risks';
 import type { leagueTable } from './league';
 import { HOLDING_LABEL, valueHolding, type Holding } from './holdings';
@@ -22,9 +22,9 @@ type Compare = ReturnType<typeof brokerCompare>; type Grades = ReturnType<typeof
 export function dealSheets(x: { rows: IpoRecord[]; themes: ThemeInfo; grades: TechGrades; why: Map<string, string>; models: ModelStat[]; brokers: Compare; byGrade: Grades }): Sheet[] {
   const stat = (b: Compare[number] | Grades[number]): Cell[] => [b.aboveBand, b.medianComp, b.avgFirstDay, b.belowOffer];
   return [
-    { name: '딜 목록', cols: [['회사', 'text', 22], ['시장'], ['상장일', 'date'], ['트랙', 'text', 20], ['기술평가'], ['테마', 'text', 24], ['업종', 'text', 28], ['주요 제품', 'text', 36], ['공모금액(억원)', 'num', 14], ['확정공모가(원)', 'int', 14], ['밸류에이션', 'text', 34], ['밴드'], ['기관경쟁률(대 1)', 'num', 15], ['일반경쟁률(대 1)', 'num', 15], ['첫날 수익률', 'pct'], ['현재 수익률', 'pct'], ['대표주관', 'text', 20], ['비슷한 이유', 'text', 60]],
-      rows: x.rows.map(r => { const v = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer); return [r.name, r.market && MARKET_LABEL[r.market], r.dates.listing, trackLabel(r), x.grades[r.id] && gradeText(x.grades[r.id]), x.themes[r.id]?.t.join(', '), r.financials?.industry, r.profile?.mainProducts, eok(r.offer.amountKrw), r.offer.finalPrice,
-        v && [v.main, ...(v.sub ? v.sub.split('\n') : [])].join(', '), bandPosition(r)?.replace('밴드 ', ''), r.results.institutionalCompetition, r.results.retailCompetition, returnOf(r, r.prices.firstDayClose), returnOf(r, r.prices.latest), leadBrokers(r).join(', '), x.why.get(r.id)]; }) },
+    { name: '딜 목록', cols: [['회사', 'text', 22], ['시장'], ['상장일', 'date'], ['트랙', 'text', 20], ['기술평가'], ['테마', 'text', 24], ['업종', 'text', 28], ['주요 제품', 'text', 36], ['공모금액(억원)', 'num', 14], ['확정공모가(원)', 'int', 14], ['밸류에이션', 'text', 14], ['적용 배수', 'num'], ['주당 평가가액(원)', 'num', 16], ['할인율', 'pct'], ['밴드'], ['기관경쟁률(대 1)', 'num', 15], ['일반경쟁률(대 1)', 'num', 15], ['첫날 수익률', 'pct'], ['현재 수익률', 'pct'], ['대표주관', 'text', 20], ['비슷한 이유', 'text', 60]],
+      rows: x.rows.map(r => { const v = r.offer.valuation; return [r.name, r.market && MARKET_LABEL[r.market], r.dates.listing, trackLabel(r), x.grades[r.id] && gradeText(x.grades[r.id]), x.themes[r.id]?.t.join(', '), r.financials?.industry, r.profile?.mainProducts, eok(r.offer.amountKrw), r.offer.finalPrice,
+        v && canonModel(v.model), v?.multiple, v?.perShare, pp(appliedDiscount(r.offer.finalPrice, v, r.offer)), bandPosition(r)?.replace('밴드 ', ''), r.results.institutionalCompetition, r.results.retailCompetition, returnOf(r, r.prices.firstDayClose), returnOf(r, r.prices.latest), leadBrokers(r).join(', '), x.why.get(r.id)]; }) },
     { name: '밸류에이션 방법', cols: [['밸류에이션 방법', 'text', 20], ['건수', 'int'], ['배수(중간값)', 'num', 14], ['할인율(중간값)', 'pct', 15]], rows: x.models.map(m => [m.model, m.count, m.medianMultiple, pp(m.medianDiscount)]) },
     { name: '증권사 비교', cols: [['증권사'], ['딜', 'int'], ['공모금액(억원)', 'num', 14], ['상단 이상', 'pct'], ['기관경쟁률(대 1)', 'num', 15], ['첫날 수익률', 'pct'], ['공모가 미만', 'pct']], rows: x.brokers.map(b => [b.broker, b.count, eok(b.amount), ...stat(b)]) },
     { name: '기술평가 등급별', cols: [['등급'], ['딜', 'int'], ['할인율', 'pct'], ['상단 이상', 'pct'], ['기관경쟁률(대 1)', 'num', 15], ['첫날 수익률', 'pct'], ['공모가 미만', 'pct']], rows: x.byGrade.map(g => [g.group, g.count, pp(g.medianDiscount), ...stat(g)]) },
@@ -47,11 +47,11 @@ export function riskSheets(x: { rows: RiskRow[]; titles: TitleRow[]; pool: IpoRe
 
 export function estimateSheets(x: { rows: EstimateRow[]; trackOf: (id: string) => string; brokers: ReturnType<typeof brokerAccuracy> }): Sheet[] {
   const line = (r: EstimateRow, y: { year: string; used: boolean; est: Figures; act: Figures | null; revRate: number | null; netRate: number | null }): Cell[] =>
-    [r.name, r.listing, r.brokers.join(', '), x.trackOf(r.id) || '미확인', y.year, y.used ? '사용' : '사용 안 함', mil(y.est.rev), mil(y.act?.rev), y.revRate, mil(y.est.op), mil(y.act?.op), mil(y.est.net), mil(y.act?.net), y.netRate, r.ok ? '' : '확인 필요'];
+    [r.name, r.listing, r.brokers.join(', '), x.trackOf(r.id) || '미확인', y.year, y.used ? '사용' : '사용 안 함', mil(y.est.rev), mil(y.act?.rev), y.revRate, mil(y.est.op), mil(y.act?.op), mil(y.est.net), mil(y.act?.net), lossText(y.netRate) ?? y.netRate, r.ok ? '' : '확인 필요'];
   return [
     { name: '추정과 실적', cols: [['회사', 'text', 22], ['상장일', 'date'], ['대표주관', 'text', 20], ['트랙', 'text', 20], ['연도', 'text', 8], ['공모가 산정', 'text', 12], ['추정 매출(억원)', 'num', 15], ['실제 매출(억원)', 'num', 15], ['매출 달성률', 'pct'], ['추정 영업이익(억원)', 'num', 18], ['실제 영업이익(억원)', 'num', 18], ['추정 순이익(억원)', 'num', 17], ['실제 순이익(억원)', 'num', 17], ['순이익 달성률', 'pct', 14], ['비고']],
       rows: x.rows.flatMap(r => [r, ...r.others].sort((a, b) => a.year.localeCompare(b.year)).map(y => line(r, y))) },
-    { name: '대표주관별 정확도', cols: [['대표주관'], ['회사(곳)', 'int'], ['매출 달성률 중간값', 'pct', 18], ['순이익 달성률 중간값', 'pct', 20], ['순이익 달성 비율', 'pct', 16]], rows: x.brokers.map(b => [b.broker, b.count, b.revMedian, b.netMedian, b.hit]) },
+    { name: '대표주관별 정확도', cols: [['대표주관'], ['회사(곳)', 'int'], ['매출 달성률 중간값', 'pct', 18], ['순이익 달성률 중간값', 'pct', 20], ['순이익 달성 비율', 'pct', 16]], rows: x.brokers.map(b => [b.broker, b.count, b.revMedian, lossText(b.netMedian) ?? b.netMedian, b.hit]) },
   ];
 }
 

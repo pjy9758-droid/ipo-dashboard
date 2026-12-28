@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent, act, waitFor } from '@testing-library/react';
 import { useUrlState } from '@/lib/url-state';
+import { FilterBar } from '@/components/FilterGroup';
 
 afterEach(cleanup);
 function Demo() {
@@ -26,5 +27,30 @@ describe('고른 조건은 주소에 남는다', () => {
   it('ignores values that are not a choice', () => { window.history.replaceState(null, '', '/x/?markets=Z&year=1900'); render(<Demo />); expect(v()).toEqual(['', [], 2026, false]); });
   it("no page uses 'from': the visit counter removes that key from the address", () => {
     for (const f of readdirSync('src/components')) if (f.endsWith('.tsx')) expect(readFileSync(`src/components/${f}`, 'utf8')).not.toMatch(/useUrlState[^(]*\('(from|utm_source)'/);
+  });
+});
+
+describe('고른 것을 되돌리는 길 (사용자 요청, 2026-12-28)', () => {
+  function Page() {
+    const [b, setB] = useUrlState('broker', ''), [q, setQ] = useUrlState('q', ''), [sort, setSort] = useUrlState('sort', '금액', { keep: true });
+    return <><p data-testid="v">{JSON.stringify([b, q, sort])}</p><button onClick={() => setB('삼성')}>주관사</button><button onClick={() => setQ('가')}>검색</button><button onClick={() => setSort('이름')}>정렬</button><FilterBar><i /></FilterBar></>;
+  }
+  const clear = () => screen.queryByRole('button', { name: '필터 지우기' });
+  it('무엇이든 고르면 필터 지우기가 나오고, 누르면 처음으로 돌아간다. 정렬과 탭은 그대로 둔다', () => {
+    window.history.replaceState(null, '', '/p/'); render(<Page />); expect(clear()).toBeNull(); fireEvent.click(screen.getByText('정렬')); expect(clear()).toBeNull();
+    fireEvent.click(screen.getByText('주관사')); fireEvent.click(screen.getByText('검색')); fireEvent.click(clear()!); expect(v()).toEqual(['', '', '이름']); expect(clear()).toBeNull(); expect(window.location.search).toBe('?sort=%EC%9D%B4%EB%A6%84');
+  });
+  it('뒤로 가기는 고르기 전 화면으로 돌아간다. 여러 번 골라도 기록은 한 칸만 는다', async () => {
+    window.history.replaceState(null, '', '/p/'); render(<Page />); const n = window.history.length;
+    fireEvent.click(screen.getByText('주관사')); fireEvent.click(screen.getByText('검색')); expect(window.history.length).toBe(n + 1); expect(v()).toEqual(['삼성', '가', '금액']);
+    act(() => window.history.back()); await waitFor(() => expect(v()).toEqual(['', '', '금액'])); expect(clear()).toBeNull();
+  });
+  it('주소로 받은 조건도 지울 수 있고, 다른 화면으로 가면 표시가 남지 않는다', () => {
+    window.history.replaceState(null, '', '/p/?broker=KB'); const { unmount } = render(<Page />); expect(clear()).toBeTruthy(); unmount(); window.history.replaceState(null, '', '/r/'); render(<Page />); expect(clear()).toBeNull();
+  });
+  it('고르기 줄이 있는 화면은 모두 이 장치를 쓴다: 조건은 주소에 남고, 글자 칸에는 × 단추가 있다', () => {
+    const src = (f: string) => readFileSync(`src/components/${f}.tsx`, 'utf8');
+    for (const f of ['Risks', 'Deals', 'Listings', 'Calendar']) for (const x of src(`${f}Board`).match(/<input aria-label="(기준 회사|테마·업종 검색|회사명[^"]*)"[^>]*|<input className=\{s\.search\}[^>]*/g) ?? []) expect(x, f).toContain('type="search"');
+    expect(src('RisksBoard')).toMatch(/useUrlState\('theme'/); expect(src('RisksBoard')).toContain('reset="처음 화면으로"');
   });
 });

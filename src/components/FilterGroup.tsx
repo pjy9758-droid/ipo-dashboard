@@ -1,15 +1,19 @@
 'use client';
 import { useState, type ReactNode } from 'react';
+import { resetFilters, useFiltered } from '@/lib/url-state';
 import s from './filtergroup.module.css';
 
-/** 페이지 위 고르기 줄: 여러 FilterGroup을 담는다. more를 주면 폰에서 more 묶음을 접고, 단추에 지금 적용된 조건을 적는다 */
-export function FilterBar({ children, more }: { children: ReactNode; more?: string[] }) {
-  const [open, setOpen] = useState(false);
-  if (!more) return <div className={s.bar} data-noprint="">{children}</div>;
+/** 페이지 위 고르기 줄: 여러 FilterGroup을 담는다. more를 주면 폰에서 more 묶음을 접고, 단추에 지금 적용된 조건을 적는다.
+    처음과 다른 조건이 하나라도 있으면 오른쪽 아래에 '필터 지우기'가 나온다 (reset: 고르면 화면이 통째로 바뀌는 곳. 그 이름의 단추를 고르기 칸 바로 옆에 둔다) */
+export function FilterBar({ children, more, reset }: { children: ReactNode; more?: string[]; reset?: string }) {
+  const [open, setOpen] = useState(false), filtered = useFiltered();
+  const clear = filtered && <button type="button" className={reset ? s.back : s.clear} onClick={resetFilters}>{reset ?? '필터 지우기'}</button>;
+  if (!more) return <div className={s.bar} data-noprint="">{children}{clear}</div>;
   return (
     <div className={`${s.bar} ${open ? '' : s.folded}`} data-noprint="">
       {children}
       <button type="button" className={s.moreBtn} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? '조건 접기' : <>조건 더 보기 {more.length > 0 && <small>{more.join(', ')}</small>}</>}</button>
+      {clear}
     </div>
   );
 }

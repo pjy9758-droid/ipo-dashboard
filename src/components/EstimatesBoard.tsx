@@ -3,7 +3,7 @@ import { fmtYMD, trackLabel } from '@/lib/format';
 import { Fragment, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { estimateRows, brokerAccuracy, medianOf, type EstimatesFile, type Figures, type EstimateRow } from '@/lib/estimates';
+import { estimateRows, brokerAccuracy, lossText, medianOf, type EstimatesFile, type Figures, type EstimateRow } from '@/lib/estimates';
 import { leadBrokers, sortBrokerNames } from '@/lib/brokers';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
@@ -38,7 +38,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
   const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
   const recOf = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const trackOk = (id: string) => !track || (track === 'general' ? trackOf.get(id) === 'general' : !!trackOf.get(id) && trackOf.get(id) !== 'general');
-  const [sort, setSort] = useUrlState<{ key: SortKey; dir: 'asc' | 'desc' }>('sort', { key: 'listing', dir: 'desc' }, sortParam());
+  const [sort, setSort] = useUrlState<{ key: SortKey; dir: 'asc' | 'desc' }>('sort', { key: 'listing', dir: 'desc' }, { ...sortParam(), keep: true });
   const trackText = (id: string) => (recOf.get(id) && trackLabel(recOf.get(id)!)) ?? '';
   const val = (x: EstimateRow, key: SortKey): string | number | null => ({
     name: x.name, listing: x.listing, broker: x.brokers.join(', '), track: trackText(x.id) || null,
@@ -117,7 +117,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
                 <td className={s.r} data-testid={first ? 'est-rev' : undefined} title={y.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{eok(y.est.rev)}<small className={s.yr}><i className={k.cent}>{y.year.slice(0, 2)}</i>{y.year.slice(2)}년 추정</small></td>
                 {y.act ? <>
                   <td className={s.r} data-testid={first ? 'act-rev' : undefined}>{eok(y.act.rev)}<small className={s.yr}><i className={k.cent}>{y.year.slice(0, 2)}</i>{y.year.slice(2)}년 실적</small></td><td className={`${s.r} ${tone(y.revRate)}`}>{pct(y.revRate)}</td>
-                  <td className={s.r}>{eok(y.est.net)}</td><td className={s.r}>{eok(y.act.net)}</td><td className={`${s.r} ${tone(y.netRate)}`}>{pct(y.netRate)}</td>
+                  <td className={s.r}>{eok(y.est.net)}</td><td className={s.r}>{eok(y.act.net)}</td><td className={`${s.r} ${tone(y.netRate)}`} title={lossText(y.netRate) ? '흑자를 추정했지만 실제로는 순손실' : undefined}>{lossText(y.netRate) ?? pct(y.netRate)}</td>
                 </> : <>
                   <td colSpan={2} className={k.wait}>{waitText(y.year, asOf)}</td>
                   <td className={s.r}>{eok(y.est.net)}</td><td colSpan={2} />
@@ -152,7 +152,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
             <table className={s.table}>
               <thead><tr><th>대표주관</th><th className={s.r}>회사</th><th className={s.r}>매출 달성률 중간값</th><th className={s.r}>순이익 달성률 중간값</th><th className={s.r}>순이익 달성 비율</th></tr></thead>
               <tbody>{brokers.map(b => (
-                <tr key={b.broker}><td><b>{b.broker}</b></td><td className={s.r}>{b.count}곳</td><td className={s.r}>{pct(b.revMedian)}</td><td className={s.r}>{pct(b.netMedian)}</td><td className={s.r}>{pct(b.hit)}</td></tr>))}
+                <tr key={b.broker}><td><b>{b.broker}</b></td><td className={s.r}>{b.count}곳</td><td className={s.r}>{pct(b.revMedian)}</td><td className={s.r} title={lossText(b.netMedian) ? '회사의 절반 이상이 흑자를 추정하고 적자를 냄' : undefined}>{lossText(b.netMedian) ?? pct(b.netMedian)}</td><td className={s.r}>{pct(b.hit)}</td></tr>))}
               </tbody>
             </table>
           </div>

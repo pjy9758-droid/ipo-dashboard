@@ -34,8 +34,8 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => TYPES.includes(t)) });
   const [broker, setBroker] = useUrlState('broker', '');
   const [q, setQ] = useUrlState('q', '');
-  const [sort, setSort] = useUrlState<{ key: string; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, sortParam());
-  const [view, setView] = useUrlState<'listed' | 'review'>('view', 'listed', { ok: v => v === 'listed' || v === 'review' });
+  const [sort, setSort] = useUrlState<{ key: string; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, { ...sortParam(), keep: true });
+  const [view, setView] = useUrlState<'listed' | 'review'>('view', 'listed', { keep: true, ok: v => v === 'listed' || v === 'review' });
   // 통계 '연도별 상장'에서 넘어오는 주소(?year=2025&type=general)도 위 조건들이 그대로 읽는다
 
   const yearHref = (y: number) => (y === thisYear ? '/listings/' : `/listings/${y}/`);
@@ -93,14 +93,13 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           </select>
         </FilterGroup>
         <FilterGroup label="검색">
-          <input aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
+          <input type="search" aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장">
           {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="유형">
           <span className={s.typeRow}>{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}</span>
-          {(markets.length > 0 || !isDefault || broker || q) && <button type="button" className={s.clear} onClick={() => { setMarkets([]); setTypes(ALL_TYPES); setBroker(''); setQ(''); }}>필터 지우기</button>}
         </FilterGroup>
       </FilterBar>
 

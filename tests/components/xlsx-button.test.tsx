@@ -35,3 +35,10 @@ describe('실무 화면은 엑셀로 받을 수 있다', () => {
     expect(await screen.findByRole('button', { name: '실패, 다시 받기' })).toBeTruthy();
   });
 });
+
+describe('인쇄하기와 엑셀로 받기는 제목 줄 오른쪽에 나란히 (사용자 요청, 2026-12-28)', () => {
+  it('한 묶음 안에 인쇄하기, 엑셀로 받기 순서로 있고, 누르면 인쇄한다', () => {
+    const print = vi.fn(); vi.stubGlobal('print', print); render(boards[0][1]); const a = screen.getByRole('button', { name: '인쇄하기' }); expect(a.nextElementSibling).toBe(screen.getByRole('button', { name: '엑셀로 받기' }));
+    fireEvent.click(a); expect(print).toHaveBeenCalled(); vi.unstubAllGlobals();
+  });
+});

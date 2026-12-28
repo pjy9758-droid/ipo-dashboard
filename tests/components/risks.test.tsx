@@ -137,10 +137,11 @@ describe('테마 회사들이 많이 쓴 제목', () => {
     fireEvent.click(box().getByRole('button', { name: '26개 더 보기' })); expect(n()).toBe(24);
     fireEvent.click(box().getByRole('button', { name: '6개 더 보기' })); expect(n()).toBe(30); fireEvent.click(box().getByRole('button', { name: '접기' })); expect(n()).toBe(4);
   });
-  it('위험 유형 표가 먼저, 회사별 목록이 그 아래 (사용자 요청, 2026-12-28)', () => {
+  it('위험 유형 표, 많이 쓴 제목, 회사별 목록 순서 (사용자 요청, 2026-12-28)', () => {
     render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />); fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } });
+    expect(within(screen.getByTestId('risk-types')).getByRole('heading', { level: 2 }).textContent).toMatch(/^로봇 회사들이 많이 쓴 위험 유형 \d+곳의 신고서 기준$/);
     const table = screen.getByRole('columnheader', { name: /예시 제목/ }); expect(table.compareDocumentPosition(screen.getByTestId('risk-companies')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(screen.getByTestId('risk-companies').compareDocumentPosition(screen.getByTestId('theme-titles')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByTestId('theme-titles').compareDocumentPosition(screen.getByTestId('risk-companies')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
   it('회사 이름이 많아도 칸 안에서 줄이 바뀐다 (이름 사이에 띄어쓰기가 없어 inline-block이어야 한다)', () => { expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/\.cos a \{ display: inline-block;/); });
 });
@@ -236,5 +237,13 @@ describe('회사 줄은 한 줄, 필터 이름도 한 줄', () => {
     render(<FilterBar><FilterGroup label="테마·업종">x</FilterGroup><FilterGroup label="시장">y</FilterGroup></FilterBar>);
     expect(screen.getByText('테마·업종').hasAttribute('data-long')).toBe(true); expect(screen.getByText('시장').hasAttribute('data-long')).toBe(false);
     const css = readFileSync('src/components/filtergroup.module.css', 'utf8'); expect(css).toMatch(/\.lab \{[^}]*white-space: nowrap;/); expect(css).toMatch(/\.bar\.bar:has\(\.lab\[data-long\]\) \.grp \{ grid-template-columns: 72px/);
+  });
+});
+
+describe('투자위험 비교에서 되돌아가기 (사용자 요청, 2026-12-28)', () => {
+  it('테마를 고른 뒤 처음 화면으로를 누르면 처음 화면이 다시 나온다', () => {
+    window.history.replaceState(null, '', '/deals/risks/'); render(<RisksBoard records={rs} risks={risks} themes={themes} asOf="2026-12-21" />); expect(screen.queryByRole('button', { name: '처음 화면으로' })).toBeNull();
+    fireEvent.change(screen.getByLabelText('테마·업종 검색'), { target: { value: '로봇' } }); expect(screen.queryByTestId('risk-start')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '처음 화면으로' })); expect(screen.getByTestId('risk-start')).toBeTruthy(); expect(window.location.search).toBe('');
   });
 });

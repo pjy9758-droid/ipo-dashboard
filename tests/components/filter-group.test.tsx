@@ -48,13 +48,10 @@ describe('labels fit the phone label column', () => {
   });
 });
 
-describe('필터 지우기 does not push the filter row onto a new line', () => {
-  it('sits outside the row flow (absolute under the bar on PC)', () => {
+describe('필터 지우기는 고르기 줄 안 오른쪽 끝 (사용자 요청, 2026-12-28)', () => {
+  it('두 선 사이에 있다', () => {
     expect(readFileSync('src/components/filtergroup.module.css', 'utf-8')).toMatch(/\.bar\s*\{[^}]*position:\s*relative/);
-    for (const f of ['listings', 'deals']) {
-      const css = readFileSync(`src/components/${f}.module.css`, 'utf-8');
-      expect(css, f).toMatch(/\.clear\s*\{[^}]*position:\s*absolute/);
-    }
+    expect(readFileSync('src/components/filtergroup.module.css', 'utf-8')).toMatch(/\.clear \{ margin-left: auto;/);
   });
 });
 
