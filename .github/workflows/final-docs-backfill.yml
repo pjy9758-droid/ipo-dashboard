@@ -8,7 +8,7 @@ on:
 permissions:
   actions: write
   contents: write
-concurrency: { group: final-docs-backfill, cancel-in-progress: false }   # main이 아니라 reread-data 가지에만 쓰므로 정기 수집을 막지 않는다
+concurrency: { group: final-docs-backfill, cancel-in-progress: false }   # main이 아니라 reread- 가지에만 쓰므로 정기 수집을 막지 않는다
 jobs:
   reread:
     runs-on: ubuntu-latest
@@ -19,20 +19,17 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: Reread in rounds, saving each round to the reread-data branch
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '120', RISKS_LIMIT: '120' }
+      - name: Reread risks and themes in rounds, saving each round to a branch of this run
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '300', RISKS_LIMIT: '300' }
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c reread-data
+          b=reread-$GITHUB_RUN_ID; git switch -c "$b"
           end=$(( $(date +%s) + 285 * 60 )); round=0
-          (FLOAT_ALL=1 FLOAT_LIMIT=2000 npm run -s float > /tmp/float.log 2>&1; echo "exit $?" >> /tmp/float.log) & floatpid=$!
           while [ "$(date +%s)" -lt "$end" ]; do
             round=$((round + 1)); pids=""
-            for k in final history themes tracks grades; do (timeout 45m npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log) & pids="$pids $!"; done
+            for k in themes; do (timeout 45m npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log) & pids="$pids $!"; done
             wait $pids || true
-            echo "== round $round $(date -u +%T)"; for k in final history themes tracks grades; do echo "$k: $(tail -2 /tmp/$k.log | tr '\n' ' ')"; done
+            echo "== round $round $(date -u +%T)"; for k in themes; do echo "$k: $(tail -2 /tmp/$k.log | tr '\n' ' ')"; done
             git add -A data; git diff --cached --quiet && break
-            git commit -qm "data: reread round $round"; git push -q origin HEAD:reread-data
+            git commit -qm "data: reread round $round"; git push -q origin "HEAD:$b"
           done
-          wait $floatpid || true; tail -3 /tmp/float.log
-          git add -A data; git diff --cached --quiet || { git commit -qm "data: reread float"; git push -q origin HEAD:reread-data; }

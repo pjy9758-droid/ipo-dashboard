@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { riskSectionLines, riskHeadings } from '../../collector/sources/risks';
+import { keepFuller, riskSectionLines, riskHeadings } from '../../collector/sources/risks';
+import { correctedBody } from '../../collector/sources/dart';
 
 const lines = (n: string) => readFileSync(`tests/fixtures/risks/${n}.txt`, 'utf-8').split('\n');
 
@@ -162,5 +163,23 @@ describe('updateRiskText', () => {
     expect(out.byId.c).toBeUndefined();
     expect(riskTextRemaining(rs, out, c => `r${c}`)).toBe(0);
     expect(riskTextRemaining(rs, { v: RISK_TEXT_V, byId: {} }, c => `r${c}`)).toBe(2);
+  });
+});
+
+describe('정정 신고서: 맨 앞 정정표에도 같은 제목이 있다 (2026-12-28, 88곳의 위험 제목이 정정표 조각으로 바뀌었던 일)', () => {
+  const body = '<TITLE>III. 투자위험요소</TITLE><TITLE>1. 사업위험</TITLE><P>가. 경기 변동에 따른 위험</P><P>나. 경쟁 심화에 따른 위험</P><P>다. 환율 변동에 따른 위험</P><TITLE>IV. 인수인의 의견</TITLE><P>뒤</P>';
+  const table = '<P>정 정 신 고 (보고)</P><TABLE><TR><TD>정 정 전</TD><TD>정 정 후</TD></TR><TR><TD>III. 투자위험요소</TD></TR><TR><TD>1. 사업위험</TD></TR><TR><TD>나. 경쟁 심화에 따른 위험</TD></TR></TABLE>';
+  it('본문의 위험을 읽는다', () => {
+    expect(riskHeadings(riskSectionLines(table + body)).b).toEqual(['경기 변동에 따른 위험', '경쟁 심화에 따른 위험', '환율 변동에 따른 위험']);
+    expect(riskHeadings(riskSectionLines(body)).b).toHaveLength(3);
+  });
+  it('띄어 쓴 정정표(정 정 전)도 떼고 본문만 남긴다', () => {
+    const doc = `${table}<P>【 대표이사등의 확인 】</P>${body}`;
+    expect(correctedBody(doc)).not.toContain('정 정 전'); expect(correctedBody(doc)).toContain('경기 변동'); expect(correctedBody(body)).toBe(body);
+  });
+  it('다시 읽어 제목이 크게 줄면 앞서 읽은 값을 지킨다', () => {
+    const v = (n: number) => ({ b: Array.from({ length: n }, (_, i) => `위험 ${i}`), c: [], e: [] });
+    const r = keepFuller({ 가: v(40), 나: v(10), 다: v(3) }, { 가: v(6), 나: v(9), 다: { none: true }, 라: v(2) });
+    expect(r.byId).toEqual({ 가: v(40), 나: v(9), 다: v(3), 라: v(2) }); expect(r.kept).toEqual(['가', '다']);
   });
 });

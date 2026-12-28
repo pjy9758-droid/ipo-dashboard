@@ -66,10 +66,10 @@ export function parseDartEstk(json: unknown, until?: string): DartEstk {
 /** 정정 문서는 앞에 정정 전·후 표가 있어 정정 전 값이 먼저 나온다.
  *  정정표가 있으면 '대표이사 등의 확인' 다음(정정이 반영된 본문)부터 읽는다 */
 export function correctedBody(doc: string): string {
-  const i = doc.indexOf('대표이사 등의 확인');
+  const i = doc.search(/대표이사\s*등의\s*확인/);
   if (i < 0) return doc;
   const head = doc.slice(0, i);
-  return head.includes('정정 전') && head.includes('정정 후') ? doc.slice(i) : doc;
+  return /정\s*정\s*전/.test(head) && /정\s*정\s*후/.test(head) ? doc.slice(i) : doc;
 }
 
 /** 본문의 '수요예측 일시 A ~ B' */

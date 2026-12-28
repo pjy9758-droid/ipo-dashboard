@@ -6,11 +6,13 @@ export interface RiskHeadings { b: string[]; c: string[]; e: string[]; k?: Listi
 
 /** 신고서 원문(XML)에서 투자위험요소 부분만 줄 단위 글로 (문단·표 칸마다 한 줄) */
 export function riskSectionLines(xml: string): string[] {
-  const start = xml.search(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</);   // 옛 신고서는 로마 숫자 한 글자(Ⅲ)
-  if (start < 0) return [];
-  const rest = xml.slice(start + 1);
-  const endAt = rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견/);
-  const seg = endAt >= 0 ? rest.slice(0, endAt + 1) : rest.slice(0, 1_500_000);
+  const starts = [...xml.matchAll(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</g)].map(m => m.index);   // 옛 신고서는 로마 숫자 한 글자(Ⅲ)
+  if (!starts.length) return [];
+  // 정정표와 목차에도 같은 제목이 있다: 다음 제목이나 IV장까지 잘라 가장 긴 것이 본문
+  const seg = starts.map((at, i) => {
+    const rest = xml.slice(at + 1, starts[i + 1] ?? at + 1_500_000), endAt = rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견/);
+    return endAt >= 0 ? rest.slice(0, endAt + 1) : rest;
+  }).reduce((a, b) => (b.length > a.length ? b : a));
   return ('>' + seg)
     .replace(/<\/(P|TR|TD|TH|TABLE|TITLE)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
@@ -18,6 +20,13 @@ export function riskSectionLines(xml: string): string[] {
     .split('\n')
     .map(l => l.replace(/^>/, '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+}
+
+/** 다시 읽어 제목이 40% 넘게 줄거나 없어지면 문서를 잘못 읽은 것으로 보고 앞서 읽은 값을 지킨다. kept: 지킨 회사 */
+export function keepFuller(before: RisksFile['byId'], after: RisksFile['byId']): { byId: RisksFile['byId']; kept: string[] } {
+  const n = (x: RisksFile['byId'][string] | undefined) => (x && 'b' in x ? x.b.length + x.c.length + x.e.length : 0);
+  const kept = Object.keys(before).filter(id => n(after[id]) < n(before[id]) * .6);
+  return { byId: { ...after, ...Object.fromEntries(kept.map(id => [id, before[id]])) }, kept };
 }
 
 const MARKS = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';

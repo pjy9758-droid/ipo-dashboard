@@ -3,11 +3,11 @@ import { firstFilings, loadCorpFill, withCorpFill } from './sources/corp-fill';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import type { IpoRecord } from '../src/lib/types';
 import type { RawData } from './run';
-import { fetchDocument } from './sources/dart';
+import { correctedBody, fetchDocument as fetchRaw } from './sources/dart';
 import { finalDocs } from './final-docs';
 import { todayKst } from '../src/lib/dates';
 import { updateThemes, themesRemaining, THEMES_V, type ThemesFile } from './sources/business';
-import { riskHeadings, riskDetails, riskSectionLines, updateRisks, risksRemaining, updateRiskText, riskTextRemaining, RISKS_V, RISK_TEXT_V, type RiskHeadings, type RisksFile, type RiskDetail, type RiskTextFile } from './sources/risks';
+import { keepFuller, riskHeadings, riskDetails, riskSectionLines, updateRisks, risksRemaining, updateRiskText, riskTextRemaining, RISKS_V, RISK_TEXT_V, type RiskHeadings, type RisksFile, type RiskDetail, type RiskTextFile } from './sources/risks';
 
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 테마 수집 건너뜀'); process.exit(0); }
@@ -18,6 +18,8 @@ const raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')) as RawData;
 const docs = finalDocs(records, firstFilings(raw.dart, loadCorpFill()), todayKst());   // 옛 상장사는 보충 목록에서. 마지막 투자설명서(없으면 마지막 정정 신고서)를 읽는다
 const prev: ThemesFile = existsSync(file) ? JSON.parse(readFileSync(file, 'utf-8')) : { v: THEMES_V, byId: {} };
 // 같은 문서에서 투자위험요소 제목도 함께 뽑아 둔다 (문서를 두 번 받지 않음)
+// 정정 신고서 앞의 정정표에도 '사업의 내용', '투자위험요소' 제목이 있어 떼고 읽는다
+const fetchDocument = async (n: string, key: string) => { const d = await fetchRaw(n, key); return d ? correctedBody(d) : d; };
 const seen = new Map<string, RiskHeadings | null>();
 const seenText = new Map<string, RiskDetail | null>();
 const readRisks = (n: string, d: string | null | undefined) => {
@@ -47,13 +49,16 @@ const riskFile = 'data/risks.json';
 const prevRisks: RisksFile = existsSync(riskFile) ? JSON.parse(readFileSync(riskFile, 'utf-8')) : { v: RISKS_V, byId: {} };
 const risks = await updateRisks(records, { ...prevRisks, byId: docs.stale('risks', prevRisks.byId) }, docs.of,
   async n => { const d = await fetchDocument(n, KEY); readRisks(n, d); return seen.get(n) ?? null; }, Number(process.env.RISKS_LIMIT ?? 30), seen);
-risks.byId = docs.settle('risks', prevRisks.byId, risks.byId);
+const full = keepFuller(prevRisks.byId, docs.settle('risks', prevRisks.byId, risks.byId));
+risks.byId = full.byId;
+if (full.kept.length) console.log(`위험요소가 크게 줄어 앞서 읽은 값을 지킨 곳: ${full.kept.join(', ')}`);
 writeFileSync(riskFile, JSON.stringify({ v: risks.v, byId: Object.fromEntries(Object.entries(risks.byId).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
 console.log(`위험요소: ${Object.keys(risks.byId).length}곳 (없음 ${Object.values(risks.byId).filter(x => 'none' in x).length}곳)`);
 
 const text = await updateRiskText(records, { ...prevText, byId: docs.stale('riskText', prevText.byId) }, docs.of,
   async n => { if (!seenText.has(n)) readRisks(n, await fetchDocument(n, KEY)); return seenText.get(n) ?? null; }, Number(process.env.RISKS_LIMIT ?? 30), seenText);
 text.byId = docs.settle('riskText', prevText.byId, text.byId);
+for (const id of full.kept) if (prevText.byId[id]) text.byId[id] = prevText.byId[id];
 for (const [id, e] of Object.entries(text.byId)) if (prevText.byId[id] !== e) writeFileSync(`${textDir}/${id}.json`, JSON.stringify(e) + '\n');
 console.log(`위험 요약: ${Object.keys(text.byId).length}곳 (없음 ${Object.values(text.byId).filter(x => 'none' in x).length}곳)`);
 
