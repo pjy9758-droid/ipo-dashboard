@@ -642,3 +642,9 @@ describe('밑줄이 있는 굴림 숫자 (2026-12-29: "8건"에서 "건"에만 �
     expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.d\.d \{[^}]*overflow-clip-margin: \.25em;/);
   });
 });
+
+describe('맨 위 문장의 시작 자리 (사용자가 찾은 오류, 2026-12-29)', () => {
+  it('PC의 40px 글자는 글자 왼쪽 여백이 커서 아래 줄보다 1px 들어가 보인다: 그만큼 당긴다', async () => {
+    const css = (await import('node:fs')).readFileSync('src/components/dashboard.module.css', 'utf8'); expect(css).toMatch(/\.hero h1 \{ font-size: var\(--t-num\); line-height: 1\.25; margin-left: -1px; \}/);
+  });
+});

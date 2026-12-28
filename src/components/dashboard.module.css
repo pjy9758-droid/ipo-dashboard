@@ -574,7 +574,7 @@
 .heroTop { isolation: isolate; background: none; }
 .heroTop::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 @media (min-width: 961px) {
-  .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
+  .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; margin-left: -1px; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
 }
 @media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 12px; } }
 
