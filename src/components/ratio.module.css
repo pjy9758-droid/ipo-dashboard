@@ -8,9 +8,21 @@
 .four small { margin-top: 2px; font-size: var(--t-help); color: var(--g500); } .four small span { color: inherit; }
 .bar { display: flex; width: 100%; height: 9px; border-radius: 5px; overflow: hidden; background: var(--g200); }
 .bar i { display: block; height: 100%; background: #5b6b86; transition: width .5s cubic-bezier(.23, 1, .32, 1); } .bar i + i { background: var(--accent); }
-.long { margin-top: 20px; } .long .bar { height: 16px; border-radius: 8px; }
-.long p { display: flex; justify-content: space-between; margin-top: 8px; font-size: var(--t-help); color: var(--g600); }
-.long p span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: #5b6b86; } .long p span + span::before { background: var(--accent); }
+/* 연도 막대: 가는 기둥 하나에 구주매출(빨강)이 위, 신주모집이 아래. 고른 해만 진하게 */
+.years { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--g200); }
+.years p { display: flex; align-items: center; gap: 14px; font-size: var(--t-help); color: var(--g600); } .years p b { margin-right: auto; font-weight: 600; }
+.years p span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; background: #5b6b86; } .years p span + span::before { background: var(--accent); }
+.years > div { display: flex; margin-top: 12px; }
+.years button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; border: 0; border-radius: 8px; background: none; color: var(--g600); font: inherit; cursor: pointer; }
+.years button i { font-style: normal; } .years small { font-size: var(--t-help); font-variant-numeric: tabular-nums; }
+/* 회사별 막대와 수치: 신주는 막대의 회청색, 구주는 빨강 */
+.mix { display: flex; align-items: center; gap: 6px; } .mix > :first-child { flex: 1 1 0; min-width: 0; }
+.mix b { flex: 0 0 46px; text-align: right; font-size: var(--t-help); font-weight: 600; font-variant-numeric: tabular-nums; color: #5b6b86; } .mix b + b { color: var(--accent); } .mix b small { display: none; }
+.years small > [data-round] { display: none; }
+.years button > span { width: 14px; height: 72px; border-radius: 4px; overflow: hidden; background: #5b6b86; opacity: .4; } .years button > span i { display: block; background: var(--accent); }
+.years em { font-size: var(--t-help); font-style: normal; font-variant-numeric: tabular-nums; }
+.years [aria-current] { color: var(--g900); font-weight: 700; } .years [aria-current] > span { opacity: 1; } .years [aria-current] small { color: var(--accent); }
+.years button:focus-visible { outline: 2px solid var(--g900); outline-offset: -2px; }
 .table { width: 100%; border-collapse: collapse; font-size: var(--t-label); font-variant-numeric: tabular-nums; }
 .table th { padding: 8px 10px; font-size: var(--t-help); font-weight: 600; color: var(--g600); text-align: right; border-bottom: 1.5px solid var(--g200); white-space: nowrap; }
 .table th small { font-size: var(--t-note); font-weight: 500; color: var(--g500); }
@@ -20,13 +32,17 @@
 .table .l { text-align: left; } .table b { font-weight: 600; }
 .table th:first-child, .table td:first-child { padding-left: 0; } .table th:last-child, .table td:last-child { padding-right: 0; }
 .table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + span, .who a + span { margin-left: 7px; }
-.table .barTh { text-align: left; padding-left: 28px; } .table .barTd { width: 22%; padding-left: 28px; }
+.table .barTh { text-align: left; padding-left: 28px; } .table .barTd { width: 24%; padding-left: 28px; }
 .none { color: var(--g500); } .red { color: var(--accent); }
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p, .cards .bar { margin-top: 5px; } .cards .bar + p { margin-top: 6px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
 .note { margin-top: 16px; font-size: var(--t-note); line-height: 1.6; color: var(--g500); word-break: keep-all; }
-@media (hover: hover) and (pointer: fine) { .table a:hover, .cards a:hover { text-decoration: underline; } .table tbody tr:hover { background: var(--g100); } }
-@media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 15%; } }
-@media (max-width: 960px) { .table { display: none; } .cards { display: block; } }
+@media (hover: hover) and (pointer: fine) { .table a:hover, .cards a:hover { text-decoration: underline; } .table tbody tr:hover { background: var(--g100); } .years button:hover { color: var(--g900); } .years button:hover > span { opacity: .75; } .years [aria-current]:hover > span { opacity: 1; } }
+@media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 20%; } .table .mix b { flex-basis: 40px; } }
+@media (max-width: 960px) { .table { display: none; } .cards { display: block; } .cards .mix { margin-top: 5px; } .cards .mix + p { margin-top: 4px; } .cards .mix .bar { margin-top: 0; } .cards .mix b { flex-basis: auto; min-width: 68px; font-size: var(--t-help); color: #5b6b86; } .cards .mix b + b { color: var(--accent); min-width: 62px; } .cards .mix b small { display: inline; font-size: inherit; font-weight: 500; } }
 @media (max-width: 640px) { .head > :last-child { position: static; margin-top: 12px; } .four { grid-template-columns: 1fr 1fr; row-gap: 14px; } .four > div:nth-child(3) { padding-left: 0; border-left: 0; } .four b, .four b span { font-size: 22px; } }
 @media (max-width: 340px) { .cards li { font-size: var(--t-note); } }
+/* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
+@media (max-width: 640px) { .years small > [data-full], .years em > i { display: none; } .years small > [data-round] { display: inline; } .years button > span { height: 60px; } .years p { gap: 10px; } }
+@media (max-width: 389px) { .years small i { display: none; } }
+@media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; } .table .barTd { width: 17%; } .table a + span { margin-left: 4px; } }

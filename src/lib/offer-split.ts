@@ -1,8 +1,8 @@
 import type { IpoRecord, Market } from './types';
 import type { FloatEntry } from './float';
 
-/** 회사 한 곳의 공모 구성. 금액은 원. fresh·old는 신주모집액·구주매출액, ratio는 공모주식수 ÷ 상장 첫날 상장주식수(아직 없으면 상장예정주식수). 확인하지 못한 값은 null */
-export interface OfferSplit { id: string; name: string; market?: Market; listing: string; amount: number; fresh: number | null; old: number | null; ratio: number | null }
+/** 회사 한 곳의 공모 구성. 금액은 원. fresh·old는 신주모집액·구주매출액, ratio는 공모주식수 ÷ 상장 첫날 상장주식수(아직 없으면 상장예정주식수). cap은 공모 시총(공모가 x 상장주식수). 확인하지 못한 값은 null */
+export interface OfferSplit { id: string; name: string; market?: Market; listing: string; amount: number; fresh: number | null; old: number | null; ratio: number | null; cap: number | null }
 
 /** 최종 투자설명서에서 읽은 신주(f)·구주(o) 주식수와 상장 첫날 상장주식수(t). no는 접수번호 (data/offer-split.json) */
 export type SplitFile = Record<string, { f: number; o: number; t?: number; no: string } | { none: true; t?: number; no: string }>;
@@ -14,7 +14,7 @@ export function offerSplits(records: IpoRecord[], float: Record<string, FloatEnt
     const shares = doc ? doc.f + doc.o : r.offer.shares, sold = doc ? doc.o : r.offer.secondaryShares ?? 0;
     if (!amount || !listing || listing > today || (r.listingType !== 'general' && r.listingType !== 'transfer')) return [];
     const ok = !!shares && (!!doc || (!!finalPrice && sold <= shares && Math.abs(shares * finalPrice / amount - 1) <= .005)), total = x?.t ?? r.profile?.listingShares ?? float[r.id]?.total, ratio = ok && total ? shares / total : null;
-    return [{ id: r.id, name: r.name, market: r.market, listing, amount, fresh: ok ? amount * (shares - sold) / shares : null, old: ok ? amount * sold / shares : null, ratio: ratio && ratio <= 1 ? ratio : null }];
+    return [{ id: r.id, name: r.name, market: r.market, listing, amount, fresh: ok ? amount * (shares - sold) / shares : null, old: ok ? amount * sold / shares : null, ratio: ratio && ratio <= 1 ? ratio : null, cap: ratio && ratio <= 1 && finalPrice ? finalPrice * total! : null }];
   });
 }
 /** 합계: 신주·구주 비율은 확인된 회사끼리만 셈한다 */

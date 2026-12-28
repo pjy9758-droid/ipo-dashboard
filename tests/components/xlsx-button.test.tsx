@@ -20,7 +20,7 @@ const rs = [rec({ id: 'a', name: '가나다', market: 'KOSDAQ', reviewOutcome: '
 const boards: [string, ReactElement][] = [
   ['유사 딜 찾기', <DealsBoard key="1" records={rs} today={T} asOf={T} />], ['투자위험 비교', <RisksBoard key="2" records={rs} risks={{ a: { b: ['경쟁 심화 위험'], c: [], e: [] } }} themes={{}} asOf={T} />],
   ['추정 실적 검증', <EstimatesBoard key="3" records={rs} asOf={T} data={{ a: { rcept: 'r', at: T, statement: '별도', used: [2026], ok: true, est: { '2026': { rev: 100, op: 1, net: 1 } }, actual: { '2026': { rev: 100, op: 1, net: 1, fs: '별도' } } } }} />],
-  ['공모비율', <RatioBoard key="3b" rows={[{ id: 'a', name: '가나다', market: 'KOSDAQ', listing: '2026-08-03', amount: 1e10, fresh: 1e10, old: 0, ratio: .2 }]} today={T} asOf={T} />],
+  ['공모 구조', <RatioBoard key="3b" rows={[{ id: 'a', name: '가나다', market: 'KOSDAQ', listing: '2026-08-03', amount: 1e10, fresh: 1e10, old: 0, ratio: .2, cap: 5e10 }]} today={T} asOf={T} />],
   ['심사 청구 순위', <BrokerBoard key="4" records={rs} today={T} asOf={T} />], ['리그테이블', <LeagueBoard key="5" records={rs} today={T} asOf={T} />],
   ['업종별 강점', <CompeteBoard key="6" records={rs} codes={{}} themes={{ a: ['로봇'] }} today={T} asOf={T} />],
   ['보유 물량', <HoldingsBoard key="7" today={T} asOf={T} holdings={[{ recordId: 'a', company: '가나다', broker: 'KB', kind: 'obligation', shares: 10, listing: '2026-08-03', sellableFrom: '2027-02-03', source: 'u' }]} />],

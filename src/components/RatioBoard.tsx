@@ -18,7 +18,7 @@ import s from './ratio.module.css';
 
 const MARKETS = ['KOSPI', 'KOSDAQ'] as const;
 const eok = (x: number, d = 1) => (x / 1e8).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (x: number) => `${(x * 100).toFixed(1)}%`;
-type Key = 'name' | 'listing' | 'amount' | 'ratio' | 'fresh' | 'freshPct' | 'old' | 'oldPct';
+type Key = 'name' | 'listing' | 'cap' | 'amount' | 'ratio' | 'fresh' | 'freshPct' | 'old' | 'oldPct';
 const freshPct = (x: OfferSplit) => (x.fresh == null ? null : x.fresh / x.amount);
 const val = (x: OfferSplit, key: Key) => (key === 'freshPct' ? freshPct(x) : key === 'oldPct' ? (x.old == null ? null : x.old / x.amount) : x[key]);
 
@@ -27,20 +27,23 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   const years = useMemo(() => [...new Set(all.map(x => x.listing.slice(0, 4)))].sort().reverse(), [all]), y0 = String(openYear(today));
   const [year, setYear] = useUrlState('year', years.includes(y0) ? y0 : years[0] ?? y0), [markets, setMarkets] = useUrlState<string[]>('market', [...MARKETS]), [sale, setSale] = useUrlState('sale', '');
   const [sort, setSort] = useUrlState<{ key: Key; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, { ...sortParam(), keep: true });
-  const rows = all.filter(x => x.listing.startsWith(year) && (!x.market || !MARKETS.includes(x.market as never) || markets.includes(x.market)) && (!sale || (x.old ?? 0) > 0)).sort((a, b) => {
+  const picked = all.filter(x => (!x.market || !MARKETS.includes(x.market as never) || markets.includes(x.market)) && (!sale || (x.old ?? 0) > 0));
+  const byYear = [...years].reverse().map(y => ({ y, f: splitSum(picked.filter(x => x.listing.startsWith(y))).freshPct }));
+  const rows = picked.filter(x => x.listing.startsWith(year)).sort((a, b) => {
     const p = val(a, sort.key), q = val(b, sort.key); if (p == null || q == null) return p == null && q == null ? 0 : p == null ? 1 : -1;
     const c = typeof p === 'number' && typeof q === 'number' ? p - q : String(p).localeCompare(String(q), 'ko'); return (sort.dir === 'asc' ? c : -c) || b.amount - a.amount;
   });
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
   const th = (key: Key, label: string, left = false, unit = false) => { const on = sort.key === key; return <th className={left ? s.l : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}><button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button></th>; };
-  const bar = (f: number | null) => <span className={s.bar} aria-hidden="true">{f != null && <><i data-anim="w" style={{ width: `${f * 100}%` }} /><i data-anim="w" style={{ width: `${(1 - f) * 100}%` }} /></>}</span>;
+  /** 막대 전체가 상장주식, 채운 만큼이 공모주식. 신주만인 곳도 공모비율이 달라 회사마다 길이가 다르다 */
+  const bar = (x: OfferSplit) => { const f = freshPct(x), w = (v: number) => `${+(v * 100).toFixed(3)}%`; return <span className={s.mix}><span className={s.bar} aria-hidden="true">{f != null && x.ratio != null && <><i data-anim="w" style={{ width: w(x.ratio * f) }} /><i data-anim="w" style={{ width: w(x.ratio * (1 - f)) }} /></>}</span>{f == null || x.ratio == null ? none : <><b><small>신주 </small>{f ? pct(x.ratio * f) : dash}</b><b><small>구주 </small>{f < 1 ? pct(x.ratio * (1 - f)) : dash}</b></>}</span>; };
   const mk = (x: OfferSplit) => x.market && <MarketTag market={x.market} />;
   return (
     <main className={l.wrap}>
       <header className={s.head}>
-        <FitLine>{`${year}년 공모비율 ${rows.length}곳`}</FitLine>
+        <FitLine>{`${year}년 상장 ${rows.length}곳의 공모 구조`}</FitLine>
         <p>상장일 기준, 증권신고서와 발행실적보고서, 단위 억원</p>
-        <XlsxButton title="공모비율" asOf={asOf} note={[['연도', `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
+        <XlsxButton title="공모 구조" asOf={asOf} note={[['연도', `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
       </header>
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => setYear(e.target.value)}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
@@ -54,20 +57,24 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
           <div><span>구주매출</span><b>{t.freshPct == null ? '–' : pct(1 - t.freshPct)}</b><small>{eok(t.old, 0)}억, {t.sellers}곳</small></div>
           <div><span>공모비율 중간값</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장주식수 대비</small></div>
         </Roll></div>
-        <div className={s.long} data-testid="ratio-bar">{bar(t.freshPct)}<p><span>신주모집</span><span>구주매출</span></p></div>
+        <div className={s.years} data-testid="ratio-years">
+          <p><b>연도별 구주매출 비율</b><span>신주모집</span><span>구주매출</span></p>
+          <div>{byYear.map(({ y, f }) => <button key={y} type="button" aria-current={y === year ? 'true' : undefined} aria-label={`${y}년 구주매출 ${f == null ? '없음' : pct(1 - f)}, 이 연도 보기`} onClick={() => setYear(y)}>
+            <small>{f == null ? '–' : <><span data-full="">{pct(1 - f)}</span><span data-round="">{Math.round((1 - f) * 100)}<i>%</i></span></>}</small><span aria-hidden="true">{f != null && <i data-anim="h" style={{ height: `${(1 - f) * 100}%` }} />}</span><em><i>{y.slice(0, 2)}</i>{y.slice(2)}</em></button>)}</div>
+        </div>
       </div>
       <div data-box="">
         {rows.length === 0 ? <p className={k.none}>고른 조건에 맞는 회사가 없습니다.</p> : <>
           <table className={s.table} data-testid="ratio-table">
-            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('freshPct', '신주모집비율')}{th('old', '구주매출액')}{th('oldPct', '구주매출비율')}<th className={s.barTh}>신주와 구주</th></tr></thead>
-            <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
-              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.old == null ? none : x.old ? <b className={s.red}>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(freshPct(x))}</td></tr>)}</tbody>
+            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('freshPct', '신주모집비율')}{th('old', '구주매출액')}{th('oldPct', '구주매출비율')}<th className={s.barTh}><span className={s.mix}><span>상장주식 중</span><b>신주</b><b>구주</b></span></th></tr></thead>
+            <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
+              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.old == null ? none : x.old ? <b className={s.red}>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(x)}</td></tr>)}</tbody>
           </table>
-          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(freshPct(x))}
+          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{x.cap != null && `시총 ${eok(x.cap, 0)}억, `}공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(x)}
             <p>{x.fresh == null ? <span>신주·구주 미확인</span> : <><span>신주 {eok(x.fresh)}억, {pct(x.fresh / x.amount)}</span><span>{x.old ? `구주 ${eok(x.old)}억, ${pct(x.old / x.amount)}` : '구주매출 없음'}</span></>}</p></li>)}</ul>
         </>}
       </div>
-      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
+      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 공모 시총 = 공모가 × 상장 첫날 상장주식수. 회사별 막대는 전체가 상장주식이고 칠한 만큼이 공모한 주식이며, 신주와 구주 수치를 더하면 공모비율입니다. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
     </main>
   );
 }

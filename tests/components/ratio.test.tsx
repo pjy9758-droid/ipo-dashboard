@@ -31,12 +31,21 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
   it('칸 순서: 구주매출액 다음 구주매출비율, 막대는 맨 끝', () => {
-    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모금액', '공모비율', '신주모집액', '신주모집비율', '구주매출액', '구주매출비율', '신주와 구주']);
-    expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');
+    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '공모비율', '신주모집액', '신주모집비율', '구주매출액', '구주매출비율', '상장주식 중신주구주']);
+    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');
   });
-  it('요약 숫자와 긴 막대', () => {
-    show(); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2026년 공모비율 3곳'); const t = plain(screen.getByTestId('ratio-sum')); expect(t).toContain('470억'); expect(t).toContain('93.8%'); expect(t).toContain('6.3%'); expect(t).toMatch(/신주모집93\.8%[\d,]+억, 2곳/); expect(t).toMatch(/구주매출6\.3%[\d,]+억, 1곳/);   // 신주와 구주 모두 몇 곳인지 (확인된 회사만)
-    expect(screen.getByTestId('ratio-bar').querySelectorAll('i')).toHaveLength(2); expect(screen.getByTestId('ratio-note').textContent).toContain('1곳');
+  it('회사별 막대는 상장주식 전체에서 신주와 구주가 차지하는 만큼이라 회사마다 다르다', () => {
+    show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child i')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%', '0%']); expect(w('다')).toEqual([]);
+    const n = (x: string) => [...line(x).querySelectorAll('td:last-child b')].map(b => b.textContent); expect(n('가')).toEqual(['신주 18.8%', '구주 6.3%']); expect(n('나')).toEqual(['신주 30.0%', '구주 –']); expect(line('다').querySelector('td:last-child')!.textContent).toBe('미확인');   // 막대 옆에 수치도 (사용자 요청)
+  });
+  it('연도 막대: 해마다 구주매출 비율을 보이고 누르면 그 연도로 간다', () => {
+    show(); const ys = within(screen.getByTestId('ratio-years')).getAllByRole('button'); expect(ys.map(b => b.getAttribute('aria-label'))).toEqual(['2024년 구주매출 100.0%, 이 연도 보기', '2026년 구주매출 6.3%, 이 연도 보기']); expect(ys[1].getAttribute('aria-current')).toBe('true');
+    expect(ys[1].querySelector('[data-full]')!.textContent).toBe('6.3%'); expect(ys[1].querySelector('[data-round]')!.textContent).toBe('6%');
+    fireEvent.click(ys[0]); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2024년 상장 1곳의 공모 구조');
+  });
+  it('요약 숫자', () => {
+    show(); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2026년 상장 3곳의 공모 구조'); const t = plain(screen.getByTestId('ratio-sum')); expect(t).toContain('470억'); expect(t).toContain('93.8%'); expect(t).toContain('6.3%'); expect(t).toMatch(/신주모집93\.8%[\d,]+억, 2곳/); expect(t).toMatch(/구주매출6\.3%[\d,]+억, 1곳/);   // 신주와 구주 모두 몇 곳인지 (확인된 회사만)
+    expect(screen.getByTestId('ratio-note').textContent).toContain('1곳');
   });
   it('연도, 시장, 구주매출로 고르고 칸 이름으로 정렬한다', () => {
     show(); const names = () => within(screen.getByTestId('ratio-table')).getAllByRole('link').map(a => a.textContent); expect(names()).toEqual(['나', '가', '다']);
@@ -46,11 +55,11 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
   });
   it('엑셀은 요청한 양식 순서, 억원, 소수점 그대로', async () => {
     show(); fireEvent.click(screen.getByRole('button', { name: '엑셀로 받기' })); await waitFor(() => expect(save).toHaveBeenCalled()); const x = save.mock.calls[0][1];
-    expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25]);
+    expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율', '공모 시총(억원)', '상장주식 중 신주', '상장주식 중 구주']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25, 400, .1875, .0625]);   // 요청받은 양식은 그대로 두고 시총은 맨 뒤에
     expect(x[1].rows).toHaveLength(4); expect(x.at(-1)!.name).toBe('안내');
   });
   it('코스피와 코스닥은 다른 화면과 같은 색 꼬리표로 구분한다 (사용자 요청, 2026-12-28)', () => {
     show(); const tag = (n: string) => line(n).querySelector('[data-market]'); expect(tag('나')?.getAttribute('data-market')).toBe('KOSPI'); expect(tag('가')?.getAttribute('data-market')).toBe('KOSDAQ'); expect(document.querySelectorAll('ul [data-market]')).toHaveLength(3);
   });
-  it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모비율' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); const all = screen.getAllByRole('link').map(a => a.textContent); expect(all.indexOf('공모비율')).toBe(all.indexOf('유사 딜 찾기') + 1); });
+  it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모 구조' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); const all = screen.getAllByRole('link').map(a => a.textContent); expect(all.indexOf('공모 구조')).toBe(all.indexOf('유사 딜 찾기') + 1); });
 });
