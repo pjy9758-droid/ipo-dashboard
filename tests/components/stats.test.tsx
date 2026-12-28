@@ -3,6 +3,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { StatsBoard } from '@/components/StatsBoard';
+import { QuarterPricing } from '@/components/QuarterPricing';
 import { SiteNav } from '@/components/SiteNav';
 import { rec } from '../helpers/record';
 import { rolled } from '../helpers/rolled';
@@ -409,5 +410,23 @@ describe('섹터·테마별: 휴대폰에서 펼친 목록', () => {
   });
   it('고른 순서는 다른 섹터를 열어도, 테마별로 바꿔도 이어진다', () => {
     open(); press('수익률순'); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(screen.queryByTestId('sector-phone')).toBeNull(); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(names()[0]).toBe('회사1');
+  });
+});
+
+describe('수요예측 통계에서 펼친 회사 목록의 자리 (사용자 요청, 2026-12-28)', () => {
+  const listed = (id: string, listing: string) => rec({ id, name: id, market: 'KOSDAQ', dates: { listing }, offer: { priceBandLow: 9000, priceBandHigh: 10000, finalPrice: 10000 }, prices: { firstDayClose: 12000 } });
+  const show = () => { render(<QuarterPricing rows={[listed('가', '2026-01-05'), listed('나', '2026-04-05'), listed('다', '2026-08-05')]} today="2026-12-28" />); return screen.getByTestId('hp-pc'); };
+  const v = (e: Element, k: string) => (e as HTMLElement).style.getPropertyValue(k);
+  it('누른 줄 바로 다음에 온다. 막대든 상장 수든 같고, 한 번에 하나만 열린다', () => {
+    const pc = show(), row = within(pc).getAllByTestId('hp-band')[1]; fireEvent.click(row);
+    expect(row.nextElementSibling?.contains(screen.getByTestId('q-list'))).toBe(true);
+    const n = within(pc).getAllByTestId('hp-listed')[0]; fireEvent.click(n);
+    expect(screen.getAllByTestId('q-list')).toHaveLength(1); expect(n.parentElement?.nextElementSibling?.contains(screen.getByTestId('q-list'))).toBe(true);
+  });
+  it('PC는 옆 묶음의 같은 기간도 함께 밀려 줄이 나란하다', () => {
+    const pc = show(); fireEvent.click(within(pc).getAllByTestId('hp-band')[1]);
+    const of = (g: string) => [...pc.querySelectorAll(`[data-group=${g}] [data-key]`)].filter(e => !e.closest('[data-testid=q-list]')).map(e => v(e, '--r'));
+    expect(of('band')).toEqual(of('first')); expect(of('band')).toEqual(of('comp')); expect(of('band')).toEqual(of('avg')); expect(of('band').slice(0, 3)).toEqual(['3', '4', '6']);
+    expect(v(within(pc).getAllByTestId('hp-band')[1].nextElementSibling!, '--r')).toBe('5');
   });
 });

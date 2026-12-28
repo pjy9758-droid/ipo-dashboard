@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import type { BandMix, FirstDayMix } from '@/lib/pricing';
 import { DASH, returnOf } from '@/lib/format';
@@ -26,40 +26,51 @@ const barOf = (k: 'band' | 'first', p: Period) => {
 };
 
 /** 기간별 성적: 항목별로 묶어 기간끼리 위아래로 견준다 (오래된 기간이 위). PC는 묶음을 나란히, 휴대폰은 위아래로 쌓는다.
-    onPick을 주지 않으면 줄을 눌렀을 때 그 기간의 회사 목록이 바로 아래에 펼쳐진다 */
+    onPick을 주지 않으면 줄을 눌렀을 때 그 기간의 회사 목록이 누른 줄 바로 밑에 펼쳐진다.
+    PC는 모든 묶음이 한 격자를 나눠 쓴다: 목록이 전체 폭으로 들어가면 옆 묶음의 같은 기간도 함께 벌어져 줄이 어긋나지 않는다 */
 export function PricingGroups<P extends Period>({ items, now, bars, nums, onPick, today = '' }: { today?: string; items: P[]; now?: string; bars: ('band' | 'first')[]; nums: NumGroup<P>[]; onPick?: (k: Kind, p: P) => void }) {
   const [open, setOpen] = useState<{ k: Kind; key: string } | null>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (open) panel.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, [open]);
-  const shown = open && items.find(p => p.key === open.key);
+  const pressed = useRef<{ el: HTMLElement; top: number } | null>(null);
+  // 위에 열려 있던 목록이 접혀도 누른 줄은 화면의 제자리에 있고, 목록이 화면 아래에 가리면 조금 올린다
+  useLayoutEffect(() => {
+    const was = pressed.current; if (!was) return;
+    pressed.current = null;
+    const r = was.el.getBoundingClientRect(), moved = Math.round(r.top - was.top), hidden = Math.min(was.top - 160, was.top + r.height + 420 - window.innerHeight);
+    if (moved) window.scrollBy({ top: moved, behavior: 'instant' });
+    if (open && r.height && hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' });
+  }, [open]);
+  const at = open ? items.findIndex(p => p.key === open.key) : -1, shown = items[at];
+  // 격자의 자리. 넓은 PC는 묶음이 모두 한 줄(--r), 좁은 PC의 네 묶음은 두 칸씩 두 줄(--m)이라 열린 짝만 벌어진다
+  const under = (k: Kind) => (k === 'nums' ? items.length + 3 : 0), pair = (k: Kind) => (k === 'nums') === (open?.k === 'nums');
+  const group = (c: number, k: Kind) => ({ '--c': c, '--c2': ((c - 1) % 2) + 1, '--h2': under(k) + 1, '--p2': under(k) + 2 }) as CSSProperties;
+  const line = (k: Kind, i: number) => ({ '--r': i + 3 + (at >= 0 && i > at ? 1 : 0), '--m': under(k) + i + 3 + (at >= 0 && pair(k) && i > at ? 1 : 0) }) as CSSProperties;
   const press = (k: Kind, p: P) => ({
-    'data-cursor': '목록 보기', onClick: () => (onPick ? onPick(k, p) : setOpen(open?.k === k && open.key === p.key ? null : { k, key: p.key })),
+    'data-cursor': '목록 보기', onClick: (e: { currentTarget: HTMLElement }) => { if (onPick) return onPick(k, p); pressed.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top }; setOpen(open?.k === k && open.key === p.key ? null : { k, key: p.key }); },
     ...(onPick ? {} : { 'aria-expanded': open?.k === k && open.key === p.key, disabled: !p.listed }),
   });
-  const list = (k: Kind) => (shown && open.k === k ? <div className={s.panel} ref={panel}><PeriodList p={shown} today={today} /></div> : null);
+  const list = (k: Kind, i: number) => (shown && open?.k === k && i === at ? <div className={s.panel} style={{ '--r': at + 4, '--m': under(k) + at + 4 } as CSSProperties}><PeriodList p={shown} today={today} /></div> : null);
   return (
     <div className={`${s.pc} ${nums.length > 1 ? s.four : ''}`} data-testid="hp-pc">
-      {bars.map(k => [
-        <section key={k} data-group={k}>
+      {bars.map((k, c) => (
+        <section key={k} data-group={k} style={group(c + 1, k)}>
           <h4>{k === 'band' ? '희망가 상단 이상 확정' : '첫날 공모가 위 마감'}</h4><StackLegend items={k === 'band' ? BAND : FIRST} />
           {items.map((p, i) => { const { parts, a, n } = barOf(k, p); return (
-            <button key={i} type="button" className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
-              <em>{p.name}</em><StackBar live caption={false} parts={parts} /><Roll><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></Roll></button>); })}
-        </section>, list(k)])}
-      {nums.map(g => (
-        <section key={g.id} className={s.comp} data-group={g.id} data-listed={g.listed ? '' : undefined}>
+            <Fragment key={i}><button type="button" style={line(k, i)} className={`${s.row} ${p.key === now ? s.now : ''}`} data-testid={`hp-${k}`} data-key={p.key} {...press(k, p)}>
+              <em>{p.name}</em><StackBar live caption={false} parts={parts} /><Roll><b>{n ? `${Math.round((a / n) * 100)}%` : DASH}</b><small>{n ? `${a}/${n}곳` : ''}</small></Roll></button>{list(k, i)}</Fragment>); })}
+        </section>))}
+      {nums.map((g, c) => (
+        <section key={g.id} style={group(bars.length + c + 1, 'nums')} className={s.comp} data-group={g.id} data-listed={g.listed ? '' : undefined}>
           <h4>{g.title}</h4>
           <p className={s.cols}>{g.cols.map(c => <span key={c.label}>{c.label}</span>)}{g.listed && <span>상장</span>}</p>
           {items.map((p, i) => (
-            <div key={i} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
+            <Fragment key={i}><div style={line('nums', i)} className={`${s.ratios} ${p.key === now ? s.now : ''}`} data-key={p.key}>
               <em data-testid="hp-quarter">{p.name}</em>
               {g.cols.map(c => <b key={c.label} data-testid={c.id}><Roll>{c.get(p)}</Roll></b>)}
               {g.listed && <button type="button" data-testid="hp-listed" aria-label={`${p.name} 상장 ${p.listed}곳`} {...press('nums', p)}><Roll>{p.listed}곳</Roll></button>}
-            </div>
+            </div>{g.listed && list('nums', i)}</Fragment>
           ))}
         </section>
       ))}
-      {list('nums')}
     </div>
   );
 }

@@ -17,14 +17,14 @@ const got = new Map<string, Year>();   // 한 번 받은 해는 다시 받지 �
 const TONE: Record<string, string> = { '상단 초과': 'up2', 상단: 'up1', 하단: 'down1', '하단 미만': 'down2' };
 /** 휴대폰: 기업명, 상장일, 트랙, 주관사와 공모가 위치만. 나머지는 눌러서 기업 상세에서 본다 */
 function MiniRows({ list }: { list: IpoRecord[] }) {
-  const [n, setN] = useState(20);
+  const [n, setN] = useState(10);
   return (
     <>
       <ul className={s.mini}>{list.slice(0, n).map(r => {
         const pos = bandPosition(r)?.replace(/^밴드 (?!내)/, '');
         return <li key={r.id} data-testid="listed-mini"><Link href={`/company/${r.id}/`}><b>{r.name}</b><em data-tone={pos ? TONE[pos] ?? 'mid' : 'none'}>{pos ?? '위치 미확인'}</em>
           <p><span>{fmtYMD(r.dates.listing)} 상장</span><span>{trackLabel(r) ?? '트랙 미확인'}</span><span>{leadBrokers(r).join(', ') || '주관사 미확인'}</span></p></Link></li>; })}</ul>
-      {list.length > n && <button type="button" className={d.more} onClick={() => setN(n + 50)}>더 보기 ({list.length - n}곳 남음)</button>}
+      {list.length > n && <button type="button" className={d.more} onClick={() => setN(n === 10 ? 20 : n + 50)}>더 보기 ({list.length - n}곳 남음)</button>}
     </>
   );
 }
