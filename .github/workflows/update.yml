@@ -90,10 +90,10 @@ jobs:
         run: npm run policy
       - name: Business sections for themes (테마)
         id: themes
-        timeout-minutes: 90
+        timeout-minutes: 20
         continue-on-error: true
-        # 한 번에 300건: 220건에 약 50분 걸려서, 90분 제한 안에 끝나는 만큼 (다 끝나야 저장됨)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '300', GH_TOKEN: '${{ github.token }}' }
+        # 한 번에 40건: DART가 느린 날은 원문 하나에 20초 가까이 걸린다 (다 끝나야 저장됨). 많이 밀리면 final-docs-backfill로
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', THEMES_LIMIT: '40', GH_TOKEN: '${{ github.token }}' }
         run: |
           # 테마 일괄 다시 읽기(themes-backfill)가 도는 중이면 그쪽에 맡긴다
           if gh run list --repo "$GITHUB_REPOSITORY" --workflow themes-backfill.yml --limit 5 --json status -q '.[]|select(.status=="in_progress")|.status' | grep -q .; then

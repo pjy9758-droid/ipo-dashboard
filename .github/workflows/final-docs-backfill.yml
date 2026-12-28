@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Reread risks and themes in rounds, saving each round to a branch of this run
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '300', RISKS_LIMIT: '300' }
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '60', RISKS_LIMIT: '60' }
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           b=reread-$GITHUB_RUN_ID; git switch -c "$b"
@@ -30,6 +30,7 @@ jobs:
             for k in themes; do (timeout 45m npm run -s $k > /tmp/$k.log 2>&1; echo "exit $?" >> /tmp/$k.log) & pids="$pids $!"; done
             wait $pids || true
             echo "== round $round $(date -u +%T)"; for k in themes; do echo "$k: $(tail -2 /tmp/$k.log | tr '\n' ' ')"; done
+            grep -q "exit 0" /tmp/themes.log || continue   # 시간을 넘긴 묶음은 다시
             git add -A data; git diff --cached --quiet && break
             git commit -qm "data: reread round $round"; git push -q origin "HEAD:$b"
           done

@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import { rec } from '../helpers/record';
 
-afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
+// 화면은 연 날의 진짜 날짜도 본다: 날짜가 바뀌어도 시험이 같도록 고정
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-28T03:00:00Z') }); });
+afterEach(() => { cleanup(); vi.useRealTimers(); window.history.replaceState(null, '', '/'); });
 const rs = [rec({ id: 'a', name: '가나다', dates: { preReviewFiled: '2026-05-12' } }), rec({ id: 'b', name: '라마바', dates: { preReviewFiled: '2026-11-02' } }), rec({ id: 'c', name: '사아자', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-03-02', reviewResult: '2026-12-01' } })];
 describe('예비심사 중 목록 끝에 왜 거기까지인지 적는다 (사용자 요청, 2026-12-28)', () => {
   it('가장 오래된 청구일로 까닭을 적고, 다른 탭에는 없다', () => {

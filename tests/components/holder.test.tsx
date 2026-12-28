@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import { holderName, breakName } from '@/lib/format';
 import { rec } from '../helpers/record';
-afterEach(cleanup);
+// 화면은 연 날의 진짜 날짜도 본다: 날짜가 바뀌어도 시험이 같도록 고정
+beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-24T03:00:00Z') }); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
 const P = (h?: string, p?: number) => ({ profile: { largestHolder: h, largestHolderPct: p } }) as never;
 const rs = [
   rec({ id: 'a', name: '심사중사', dates: { preReviewFiled: '2026-11-01' }, ...(P('(주)진백글로벌', 55.54) as object) }),
