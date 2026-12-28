@@ -18,6 +18,7 @@ import s from './ratio.module.css';
 
 const MARKETS = ['KOSPI', 'KOSDAQ'] as const;
 const eok = (x: number, d = 1) => (x / 1e8).toLocaleString('ko-KR', { minimumFractionDigits: d, maximumFractionDigits: d }), pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const nameKey = (x: string) => x.replace(/\s/g, '').toLowerCase();
 type Key = 'name' | 'listing' | 'cap' | 'amount' | 'ratio' | 'fresh' | 'freshPct' | 'old' | 'oldPct';
 const freshPct = (x: OfferSplit) => (x.fresh == null ? null : x.fresh / x.amount);
 const val = (x: OfferSplit, key: Key) => (key === 'freshPct' ? freshPct(x) : key === 'oldPct' ? (x.old == null ? null : x.old / x.amount) : x[key]);
@@ -25,11 +26,12 @@ const val = (x: OfferSplit, key: Key) => (key === 'freshPct' ? freshPct(x) : key
 /** 연도별 회사 공모비율: 공모금액을 신주모집과 구주매출로 나누고, 공모비율을 함께 보인다 */
 export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; today: string; asOf: string }) {
   const years = useMemo(() => [...new Set(all.map(x => x.listing.slice(0, 4)))].sort().reverse(), [all]), y0 = String(openYear(today));
-  const [year, setYear] = useUrlState('year', years.includes(y0) ? y0 : years[0] ?? y0), [markets, setMarkets] = useUrlState<string[]>('market', [...MARKETS]), [sale, setSale] = useUrlState('sale', '');
+  const [year, setYear] = useUrlState('year', years.includes(y0) ? y0 : years[0] ?? y0), [markets, setMarkets] = useUrlState<string[]>('market', [...MARKETS]), [sale, setSale] = useUrlState('sale', ''), [q, setQ] = useUrlState('q', '');
   const [sort, setSort] = useUrlState<{ key: Key; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, { ...sortParam(), keep: true });
   const picked = all.filter(x => (!x.market || !MARKETS.includes(x.market as never) || markets.includes(x.market)) && (!sale || (x.old ?? 0) > 0));
   const byYear = [...years].reverse().map(y => ({ y, f: splitSum(picked.filter(x => x.listing.startsWith(y))).freshPct }));
-  const rows = picked.filter(x => x.listing.startsWith(year)).sort((a, b) => {
+  // 이름으로 찾을 때는 연도와 시장을 몰라도 나오게 모든 회사에서 찾는다
+  const find = nameKey(q), rows = (find ? all.filter(x => nameKey(x.name).includes(find)) : picked.filter(x => x.listing.startsWith(year))).sort((a, b) => {
     const p = val(a, sort.key), q = val(b, sort.key); if (p == null || q == null) return p == null && q == null ? 0 : p == null ? 1 : -1;
     const c = typeof p === 'number' && typeof q === 'number' ? p - q : String(p).localeCompare(String(q), 'ko'); return (sort.dir === 'asc' ? c : -c) || b.amount - a.amount;
   });
@@ -41,12 +43,13 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   return (
     <main className={l.wrap}>
       <header className={s.head}>
-        <FitLine>{`${year}년 상장 ${rows.length}곳의 공모 구조`}</FitLine>
+        <FitLine>{find ? `‘${q.trim()}’ 검색 ${rows.length}곳의 공모 구조` : `${year}년 상장 ${rows.length}곳의 공모 구조`}</FitLine>
         <p>상장일 기준, 증권신고서와 발행실적보고서, 단위 억원</p>
-        <XlsxButton title="공모 구조" asOf={asOf} note={[['연도', `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
+        <XlsxButton title="공모 구조" asOf={asOf} note={[...(find ? [['검색어', q.trim()] as [string, string]] : []), ['연도', find ? '전체' : `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
       </header>
       <FilterBar>
-        <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => setYear(e.target.value)}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
+        <FilterGroup label="회사" aria="회사명으로 찾기"><input type="search" aria-label="회사명 검색" className={l.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} /></FilterGroup>
+        <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => { setQ(''); setYear(e.target.value); }}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
         <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(pickFrom([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
         <FilterGroup label="구분" aria="구주매출로 고르기">{[['', '전체'], ['1', '구주매출 있는 곳만']].map(([v, n]) => <button key={n} type="button" aria-pressed={sale === v} onClick={() => setSale(v)}>{n}</button>)}</FilterGroup>
       </FilterBar>
@@ -58,13 +61,13 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
           <div><span>공모비율 중간값</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장주식수 대비</small></div>
         </Roll></div>
         <div className={s.years} data-testid="ratio-years">
-          <p><b>연도별 구주매출 비율</b><span>신주모집</span><span>구주매출</span></p>
-          <div>{byYear.map(({ y, f }) => <button key={y} type="button" aria-current={y === year ? 'true' : undefined} aria-label={`${y}년 구주매출 ${f == null ? '없음' : pct(1 - f)}, 이 연도 보기`} onClick={() => setYear(y)}>
-            <small>{f == null ? '–' : <><span data-full="">{pct(1 - f)}</span><span data-round="">{Math.round((1 - f) * 100)}<i>%</i></span></>}</small><span aria-hidden="true">{f != null && <i data-anim="h" style={{ height: `${(1 - f) * 100}%` }} />}</span><em><i>{y.slice(0, 2)}</i>{y.slice(2)}</em></button>)}</div>
+          <p><b>연도별 신주모집과 구주매출 비율</b><span>신주모집</span><span>구주매출</span></p>
+          <div>{byYear.map(({ y, f }) => <button key={y} type="button" aria-current={!find && y === year ? 'true' : undefined} aria-label={`${y}년 ${f == null ? '공모 없음' : `신주모집 ${pct(f)}, 구주매출 ${pct(1 - f)}`}, 이 연도 보기`} onClick={() => { setQ(''); setYear(y); }}>
+            <small>{f == null ? '–' : <><span data-full="">{pct(1 - f)}</span><span data-round="">{Math.round((1 - f) * 100)}<i>%</i></span></>}</small><span aria-hidden="true">{f != null && <><i data-anim="h" style={{ height: `${(1 - f) * 100}%` }} /><b hidden={f < .3}><span data-full="">{pct(f)}</span><span data-round="">{100 - Math.round((1 - f) * 100)}<i>%</i></span></b></>}</span><em><i>{y.slice(0, 2)}</i>{y.slice(2)}</em></button>)}</div>
         </div>
       </div>
       <div data-box="">
-        {rows.length === 0 ? <p className={k.none}>고른 조건에 맞는 회사가 없습니다.</p> : <>
+        {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 2016년 이후 일반·이전 상장한 회사만 나옵니다.` : '고른 조건에 맞는 회사가 없습니다.'}</p> : <>
           <table className={s.table} data-testid="ratio-table">
             <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('freshPct', '신주모집비율')}{th('old', '구주매출액')}{th('oldPct', '구주매출비율')}<th className={s.barTh}><span className={s.mix}><span>상장주식 중</span><b>신주</b><b>구주</b></span></th></tr></thead>
             <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>

@@ -81,3 +81,5 @@
   .moreMemo dd { font-weight: 400; }
   .moreMemo dd span { display: block; word-break: keep-all; }
 }
+/* 1280~1366: 표가 상자보다 넓어 공시 칸이 잘리지 않게 */
+@media (min-width: 961px) and (max-width: 1439px) { .memo { min-width: 108px; } .table th, .table td { padding-left: 8px; padding-right: 8px; } }

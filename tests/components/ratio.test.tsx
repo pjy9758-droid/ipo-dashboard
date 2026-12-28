@@ -38,9 +38,18 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child i')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%', '0%']); expect(w('다')).toEqual([]);
     const n = (x: string) => [...line(x).querySelectorAll('td:last-child b')].map(b => b.textContent); expect(n('가')).toEqual(['신주 18.8%', '구주 6.3%']); expect(n('나')).toEqual(['신주 30.0%', '구주 –']); expect(line('다').querySelector('td:last-child')!.textContent).toBe('미확인');   // 막대 옆에 수치도 (사용자 요청)
   });
+  it('회사명으로 찾는다: 다른 해에 상장한 곳도, 시장과 구분을 좁혀 두었어도 나온다', () => {
+    show(); const table = () => screen.getByTestId('ratio-table').querySelectorAll('tbody tr'), all = table().length, other = rows.find(x => !x.listing.startsWith('2026'))!;
+    const box = screen.getByRole('searchbox', { name: '회사명 검색' });
+    fireEvent.change(box, { target: { value: other.name.slice(0, 2) } });
+    expect(table()[0].textContent).toContain(other.name); expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('검색');
+    expect(within(screen.getByTestId('ratio-years')).getAllByRole('button').some(b => b.getAttribute('aria-current'))).toBe(false);
+    fireEvent.change(box, { target: { value: '없는회사' } }); expect(screen.getByText(/‘없는회사’ 검색 결과가 없습니다/)).toBeTruthy();
+    fireEvent.click(within(screen.getByTestId('ratio-years')).getAllByRole('button').at(-1)!); expect((box as HTMLInputElement).value).toBe(''); expect(table().length).toBe(all);
+  });
   it('연도 막대: 해마다 구주매출 비율을 보이고 누르면 그 연도로 간다', () => {
-    show(); const ys = within(screen.getByTestId('ratio-years')).getAllByRole('button'); expect(ys.map(b => b.getAttribute('aria-label'))).toEqual(['2024년 구주매출 100.0%, 이 연도 보기', '2026년 구주매출 6.3%, 이 연도 보기']); expect(ys[1].getAttribute('aria-current')).toBe('true');
-    expect(ys[1].querySelector('[data-full]')!.textContent).toBe('6.3%'); expect(ys[1].querySelector('[data-round]')!.textContent).toBe('6%');
+    show(); const ys = within(screen.getByTestId('ratio-years')).getAllByRole('button'); expect(ys.map(b => b.getAttribute('aria-label'))).toEqual(['2024년 신주모집 0.0%, 구주매출 100.0%, 이 연도 보기', '2026년 신주모집 93.8%, 구주매출 6.3%, 이 연도 보기']); expect(ys[1].getAttribute('aria-current')).toBe('true');
+    expect([...ys[1].querySelectorAll('[data-full]')].map(x => x.textContent)).toEqual(['6.3%', '93.8%']); expect([...ys[1].querySelectorAll('[data-round]')].map(x => x.textContent)).toEqual(['6%', '94%']);
     fireEvent.click(ys[0]); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2024년 상장 1곳의 공모 구조');
   });
   it('요약 숫자', () => {

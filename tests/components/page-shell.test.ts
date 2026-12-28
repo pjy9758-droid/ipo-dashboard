@@ -576,3 +576,17 @@ describe('상자 그림자의 길이', () => {
 describe('고르기 단추의 글씨 크기는 어느 화면이나 본문과 같다 (사용자 요청, 2026-12-28)', () => {
   it('브라우저 기본 크기(13.3px)로 남는 단추가 없다', () => { expect(readFileSync('src/app/globals.css', 'utf8')).toMatch(/:where\(button\[aria-pressed\]:not\(\[data-check\]\)\) \{ font: inherit; font-size: var\(--t-body\); font-weight: 600; \}/); });
 });
+
+describe('다른 화면의 표 스타일에 기대는 칸', () => {
+  it("td.이름만으로 정한 규칙이 없다: 표의 '.table td'와 힘이 같아, 빌드 순서에 따라 줄바꿈이 꺼져 표가 상자를 뚫었다", () => {
+    const bad = readdirSync('src/components').filter(f => f.endsWith('.module.css')).flatMap(f => readFileSync(`src/components/${f}`, 'utf-8').split('\n').filter(l => /(^|,\s*)t[dh]\.[\w-]+\s*[,{]/.test(l)).map(l => `${f}: ${l.slice(0, 60)}`));
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('잘리던 두 화면', () => {
+  it('보유 물량은 1280에서 비고 칸을 좁히고, 주간 리포트의 긴 회사 이름은 줄을 넘긴다', () => {
+    expect(readFileSync('src/components/holdings.module.css', 'utf-8')).toMatch(/min-width: 961px\) and \(max-width: 1439px\) \{[^\n]*\.memo \{ min-width: 108px; \}/);
+    expect(readFileSync('src/components/weekly.module.css', 'utf-8')).toMatch(/\.next li a \{[^}]*overflow-wrap: anywhere/);
+  });
+});

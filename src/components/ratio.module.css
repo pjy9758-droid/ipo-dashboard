@@ -18,10 +18,14 @@
 /* 회사별 막대와 수치: 신주는 막대의 회청색, 구주는 빨강 */
 .mix { display: flex; align-items: center; gap: 6px; } .mix > :first-child { flex: 1 1 0; min-width: 0; }
 .mix b { flex: 0 0 46px; text-align: right; font-size: var(--t-help); font-weight: 600; font-variant-numeric: tabular-nums; color: #5b6b86; } .mix b + b { color: var(--accent); } .mix b small { display: none; }
-.years small > [data-round] { display: none; }
-.years button > span { width: 14px; height: 72px; border-radius: 4px; overflow: hidden; background: #5b6b86; opacity: .4; } .years button > span i { display: block; background: var(--accent); }
+.years [data-round] { display: none; }
+.years button > span { position: relative; width: min(100% - 4px, 52px); height: 104px; border-radius: 6px; overflow: hidden; background: #c9d0dc; }
+.years button > span > i { display: block; background: #eaa9b2; }
+.years button > span > b { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: var(--t-help); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--g900); }
+.years button > span > b[hidden] { display: none; }
+.years small { color: var(--accent); }
 .years em { font-size: var(--t-help); font-style: normal; font-variant-numeric: tabular-nums; }
-.years [aria-current] { color: var(--g900); font-weight: 700; } .years [aria-current] > span { opacity: 1; } .years [aria-current] small { color: var(--accent); }
+.years [aria-current] { color: var(--g900); font-weight: 700; } .years [aria-current] > span { background: #5b6b86; } .years [aria-current] > span > i { background: var(--accent); } .years [aria-current] > span > b { color: #fff; font-weight: 700; }
 .years button:focus-visible { outline: 2px solid var(--g900); outline-offset: -2px; }
 .table { width: 100%; border-collapse: collapse; font-size: var(--t-label); font-variant-numeric: tabular-nums; }
 .table th { padding: 8px 10px; font-size: var(--t-help); font-weight: 600; color: var(--g600); text-align: right; border-bottom: 1.5px solid var(--g200); white-space: nowrap; }
@@ -37,12 +41,12 @@
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p, .cards .bar { margin-top: 5px; } .cards .bar + p { margin-top: 6px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
 .note { margin-top: 16px; font-size: var(--t-note); line-height: 1.6; color: var(--g500); word-break: keep-all; }
-@media (hover: hover) and (pointer: fine) { .table a:hover, .cards a:hover { text-decoration: underline; } .table tbody tr:hover { background: var(--g100); } .years button:hover { color: var(--g900); } .years button:hover > span { opacity: .75; } .years [aria-current]:hover > span { opacity: 1; } }
+@media (hover: hover) and (pointer: fine) { .table a:hover, .cards a:hover { text-decoration: underline; } .table tbody tr:hover { background: var(--g100); } .years button:hover { color: var(--g900); } .years button:not([aria-current]):hover > span { background: #b7c0cf; } .years [aria-current]:hover > span { opacity: 1; } }
 @media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 20%; } .table .mix b { flex-basis: 40px; } }
 @media (max-width: 960px) { .table { display: none; } .cards { display: block; } .cards .mix { margin-top: 5px; } .cards .mix + p { margin-top: 4px; } .cards .mix .bar { margin-top: 0; } .cards .mix b { flex-basis: auto; min-width: 68px; font-size: var(--t-help); color: #5b6b86; } .cards .mix b + b { color: var(--accent); min-width: 62px; } .cards .mix b small { display: inline; font-size: inherit; font-weight: 500; } }
 @media (max-width: 640px) { .head > :last-child { position: static; margin-top: 12px; } .four { grid-template-columns: 1fr 1fr; row-gap: 14px; } .four > div:nth-child(3) { padding-left: 0; border-left: 0; } .four b, .four b span { font-size: 22px; } }
 @media (max-width: 340px) { .cards li { font-size: var(--t-note); } }
 /* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
-@media (max-width: 640px) { .years small > [data-full], .years em > i { display: none; } .years small > [data-round] { display: inline; } .years button > span { height: 60px; } .years p { gap: 10px; } }
-@media (max-width: 389px) { .years small i { display: none; } }
+@media (max-width: 640px) { .years [data-full], .years em > i { display: none; } .years [data-round] { display: inline; } .years button > span { height: 88px; } .years button > span > b { font-size: var(--t-note); } .years p { gap: 10px; } }
+@media (max-width: 389px) { .years [data-round] i { display: none; } }
 @media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; } .table .barTd { width: 17%; } .table a + span { margin-left: 4px; } }

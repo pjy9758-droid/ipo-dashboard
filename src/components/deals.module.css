@@ -9,7 +9,7 @@
 .uw { font-size: var(--t-note); color: var(--g600); font-weight: 500; word-break: keep-all; }
 @media (min-width: 641px) { .uw { display: none; } }   /* PC는 대표주관 칸이 따로 있음 */
 .tr { display: block; white-space: pre-line; font-size: var(--t-note); color: var(--g500); font-weight: 500; margin-top: 2px; }
-.table td.ind, td.ind { white-space: normal; min-width: 150px; max-width: 220px; line-height: 1.35; color: var(--g600) !important; }
+.table td.ind { white-space: normal; min-width: 150px; max-width: 220px; line-height: 1.35; color: var(--g600) !important; }
 .focus td { background: #fcecee; }
 @media (max-width: 1240px) { .two { grid-template-columns: minmax(0, 1fr); } .six { grid-template-columns: repeat(3, 1fr); } .six > div:nth-child(4) { padding-left: 0; border-left: 0; } }
 @media (max-width: 960px) { .six { grid-template-columns: repeat(2, 1fr); } .six > div:nth-child(odd) { padding-left: 0; border-left: 0; } .six > div:nth-child(4) { padding-left: 24px; border-left: 1px solid var(--g100); } }
@@ -21,7 +21,7 @@
 .two > * { min-width: 0; }
 @media (max-width: 600px) { .two > * { overflow-x: auto; } .h2 small { display: block; margin: 4px 0 0; } }
 /* 사업 · 테마 칸: 테마 태그, 한 줄 요약, KIND 업종(회색) */
-.table td.biz, td.biz { white-space: normal; min-width: 220px; max-width: 340px; line-height: 1.4; }
+.dealT td.biz { white-space: normal; min-width: 220px; max-width: 340px; line-height: 1.4; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
 .tags em { font-style: normal; font-size: var(--t-note); font-weight: 700; color: var(--accent); background: var(--accent-weak); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
 .sum { display: block; font-size: var(--t-help); color: var(--g800); word-break: keep-all; overflow-wrap: anywhere; }
