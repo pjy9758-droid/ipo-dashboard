@@ -8,13 +8,15 @@ import type { ListingType } from '@/lib/types';
 import { DEFAULT_FOCUS, sortBrokerNames } from '@/lib/brokers';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
-import { brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
+import { brokerHistory, brokerTable, MAIN_BROKERS, type BrokerRow, type Bucket } from '@/lib/brokers';
 import { StackBar, StackLegend } from './StackBar';
 import { useUrlState } from '@/lib/url-state';
 import s from './brokers.module.css';
 import { FilterBar, FilterGroup } from './FilterGroup';
 import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
+import { BrokerHistory } from './BrokerHistory';
+import h from './brokerhistory.module.css';
 import { XlsxButton } from './XlsxButton';
 import { Roll } from './RollNumber';
 import { brokerSheets, typesText } from '@/lib/work-sheets';
@@ -106,6 +108,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const [focus, setFocus] = useUrlState('focus', DEFAULT_FOCUS);
   const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);
+  const [hist, setHist] = useUrlState('broker', '', { keep: true });   // 이름을 눌러 심사 이력을 펼친 증권사
   const toggle = (broker: string, side: 0 | 1, kind: Kind) =>
     setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
   // 휴대폰에선 연도 줄을 숨기고 칸 이름에 연도를 붙인다 (청구·승인만 남김)
@@ -132,9 +135,9 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <FitLine>{head1} {[[yearA, prev], [year, cur]].map(([y, rows], i) => { const r = find(rows as BrokerRow[], head1); return (
           <span key={i} className={s.yearPart} data-testid={i ? 'home-badge' : undefined}><span className={i ? s.hl : undefined}>{yy(y as number)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? `(${rankText(r.approvedRank)})` : ''}{i ? '' : ', '}</span>
         ); })}</FitLine>
-        <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, {sortText} (칸 이름을 누르면 정렬)</FitLine>
+        <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, {sortText} (칸 이름을 누르면 정렬, 증권사를 누르면 지난 결과)</FitLine>
         <XlsxButton title="심사 청구 순위" asOf={asOf} note={[['비교 연도', `${yearA}년, ${year}년`], ['상장 유형', typesText(types)], ['정렬', sortText]]}
-          sheets={() => brokerSheets({ names: sorted, years: [{ year: yearA, rows: prev }, { year, rows: cur }] })} />
+          sheets={() => brokerSheets({ names: sorted, years: [{ year: yearA, rows: prev }, { year, rows: cur }], ...(hist ? { history: { broker: hist, ...brokerHistory(records, hist, FIRST_YEAR, thisYear, types) } } : {}) })} />
       </header>
       <PcNote>휴대폰에서는 두 연도의 청구·승인 건수만 보여 줍니다. 심사 결과 막대와 승인율은 PC 화면에서 볼 수 있습니다.</PcNote>
       <FilterBar>
@@ -176,13 +179,14 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <Fragment key={b}>
                   <tr data-testid={`row-${b}`} className={b === focus ? s.home : ''}>
                     <td className={s.idx}>{i + 1}</td>
-                    <th className={s.broker}>{b}</th>
+                    <th className={s.broker}><button type="button" className={h.name} aria-label={`${b} 심사 이력 보기`} aria-expanded={hist === b} data-cursor="심사 이력 보기" onClick={() => setHist(hist === b ? '' : b)}>{b}</button></th>
                     <YearCells row={find(prev, b)} home={b === focus} now={false} label={`${yy(yearA)}년`}
                       open={op?.side === 0 ? op.kind : undefined} onPick={k => toggle(b, 0, k)} />
                     <td className={s.gap} data-gap="1" aria-hidden="true" />
                     <YearCells row={find(cur, b)} home={b === focus} now label={`${yy(year)}년`}
                       open={op?.side === 1 ? op.kind : undefined} onPick={k => toggle(b, 1, k)} />
                   </tr>
+                  {hist === b && <tr className={s.picksRow}><td colSpan={11}><BrokerHistory records={records} broker={b} types={types} from={FIRST_YEAR} to={thisYear} /></td></tr>}
                   {op && (
                     <tr className={s.picksRow}>
                       <td />

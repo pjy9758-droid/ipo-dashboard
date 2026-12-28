@@ -14,6 +14,12 @@ jobs:
       - run: npm run policy
         env: { POLICY_DRY: '1' }
       - name: 금감원·거래소 보도자료 목록이 열리는지
+        timeout-minutes: 3
         run: |
-          for u in "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218" "https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218&searchCnd=1&searchWrd=%EC%A6%9D%EA%B6%8C%EC%8B%A0%EA%B3%A0%EC%84%9C" "https://open.krx.co.kr/contents/OPN/05/05000000/OPN05000000.jsp" "https://global.krx.co.kr/" "https://rule.krx.co.kr/" "https://www.korea.kr/rss/dept_fsc.xml" "https://www.korea.kr/rss/pressrelease.xml"; do
-            echo "== $u $(curl -sL -m 20 -A 'Mozilla/5.0' -o p.html -w '%{http_code} %{size_download} %{url_effective}' "$u")"; tr -d '\r\n\t' < p.html | grep -oE '<tbody.{0,2600}|<item>.{0,900}|보도자료.{0,300}' | head -3 || true; done
+          cat > p.py <<'PY'
+          import re, subprocess
+          for u in ['https://www.fss.or.kr/fss/bbs/B0000188/list.do?menuNo=200218', 'https://open.krx.co.kr/', 'https://global.krx.co.kr/', 'https://rule.krx.co.kr/', 'https://www.korea.kr/rss/dept_fsc.xml', 'https://www.korea.kr/rss/pressrelease.xml']:
+              r = subprocess.run(['curl', '-sL', '-m', '15', '-A', 'Mozilla/5.0', '-w', '\n%{http_code} %{url_effective}', u], capture_output=True).stdout.decode('utf-8', 'replace'); b, _, st = r.rpartition('\n')
+              i = max(b.find('<tbody'), b.find('<item>'), 0); print('==', u, st, len(b)); print(re.sub(r'\s+', ' ', b[i:i + 1500]))
+          PY
+          python3 p.py

@@ -1,0 +1,44 @@
+'use client';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import type { IpoRecord, ListingType } from '@/lib/types';
+import { brokerHistory, type Bucket } from '@/lib/brokers';
+import { fmtYMD } from '@/lib/format';
+import { MetaLine } from './MetaLine';
+import { StackBar } from './StackBar';
+import { Roll } from './RollNumber';
+import b from './brokers.module.css';
+import s from './brokerhistory.module.css';
+
+const RESULTS: [Bucket, string][] = [['approved', '승인'], ['rejected', '미승인'], ['withdrawn', '철회'], ['pending', '대기']];
+const FIRST = 24;
+
+/** 증권사 한 곳의 2016년 이후 심사 결과: 왼쪽 연도별, 오른쪽 회사. 연도와 결과를 누르면 회사가 좁혀진다 */
+export function BrokerHistory({ records, broker, types, from, to }: { records: IpoRecord[]; broker: string; types: ListingType[]; from: number; to: number }) {
+  const { years, total } = useMemo(() => brokerHistory(records, broker, from, to, types), [records, broker, from, to, types]);
+  const [year, setYear] = useState<number | null>(null), [res, setRes] = useState<Bucket | null>(null), [n, setN] = useState(FIRST);
+  const inYear = years.filter(y => year == null || y.year === year).flatMap(y => y.companies), list = inYear.filter(c => !res || c.bucket === res);
+  const max = Math.max(1, ...years.map(y => y.filed)), rate = (x: number | null) => (x == null ? '–' : `${Math.round(x * 100)}%`);
+  const pick = (r: Bucket | null) => { setRes(r); setN(FIRST); };
+  return (
+    <div className={s.box} data-testid={`history-${broker}`}>
+      <p className={b.picksHead}><Roll>{broker}, {from}년 이후 청구 {total.filed}건, {RESULTS.filter(([k]) => total[k]).map(([k, l]) => `${l} ${total[k]}`).join(', ')}{total.approvalRate != null && `, 승인율 ${rate(total.approvalRate)}`}</Roll></p>
+      <div className={s.two}>
+        <div className={s.years}>{years.map(y => (
+          <button key={y.year} type="button" aria-label={`${y.year}년 ${y.filed}건 보기`} aria-expanded={year === y.year} onClick={() => { setYear(year === y.year ? null : y.year); setN(FIRST); }}>
+            <b>{y.year}</b><span>{y.filed}건</span>
+            <StackBar scale={y.filed / max} parts={[{ label: '승인', value: y.approved, tone: 'ok' }, { label: '미승인', value: y.rejected, tone: 'alert' }, { label: '철회', value: y.withdrawn, tone: 'mid' }, { label: '대기', value: y.pending, tone: 'light' }]} />
+            <em>{rate(y.approvalRate)}</em>
+          </button>))}</div>
+        <div>
+          <div className={s.res} role="group" aria-label="심사 결과">
+            {([[null, '전체'], ...RESULTS] as [Bucket | null, string][]).map(([k, l]) => { const c = k ? inYear.filter(x => x.bucket === k).length : inYear.length; return <button key={l} type="button" aria-label={`${l} ${k ? c : total.filed}`} aria-pressed={res === k && (k != null || year == null)} disabled={!!k && !c} onClick={() => { if (!k) setYear(null); pick(k); }}>{l} <small><Roll>{k ? c : total.filed}</Roll></small></button>; })}
+          </div>
+          <ul className={`${b.picks} ${s.list}`}>{list.slice(0, n).map(c => (
+            <li key={c.id}><Link href={`/company/${c.id}/`}>{c.name}</Link><MetaLine parts={[`${fmtYMD(c.filed)} 청구`, c.track, <em key="b" className={b[`b_${c.bucket}`]}>{RESULTS.find(([k]) => k === c.bucket)![1]}</em>]} /></li>))}</ul>
+          {list.length > n && <button type="button" className={b.more} onClick={() => setN(n + 60)}>더 보기 ({list.length - n}곳 남음)</button>}
+        </div>
+      </div>
+    </div>
+  );
+}

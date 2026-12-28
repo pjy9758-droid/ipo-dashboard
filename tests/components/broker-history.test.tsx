@@ -1,0 +1,26 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen, cleanup, fireEvent, within } from '@testing-library/react';
+import { BrokerBoard } from '@/components/BrokerBoard';
+import { rec } from '../helpers/record';
+
+afterEach(() => { cleanup(); window.history.replaceState(null, '', '/'); });
+const r = (id: string, filed: string, result: string | undefined, sponsor = '미래에셋증권(주)') => rec({ id, name: id, market: 'KOSDAQ', preReview: { sponsors: [sponsor], ...(result ? { result } : {}) }, dates: { preReviewFiled: filed } });
+const rs = [r('가가', '2026-03-02', '심사승인'), r('나나', '2026-04-02', '심사철회'), r('다다', '2019-05-02', '심사미승인'), r('라라', '2019-06-02', '심사승인'), r('마마', '2026-11-02', undefined), r('바바', '2019-01-02', '심사승인', 'KB증권(주)')];
+const open = () => { render(<BrokerBoard records={rs} today="2026-12-28" asOf="2026-12-28" />); fireEvent.click(within(screen.getByTestId('row-미래')).getByRole('button', { name: '미래 심사 이력 보기' })); return within(screen.getByTestId('history-미래')); };
+const names = (h: ReturnType<typeof open>) => h.getAllByRole('link').map(a => a.textContent);
+
+describe('증권사 이름을 누르면 과거 심사 결과 (사용자 요청, 2026-12-28)', () => {
+  it('모든 해를 모은 합계와 연도별 줄, 회사 목록을 보인다', () => {
+    const h = open(); expect(screen.getByTestId('history-미래').textContent).toContain('2016년 이후 청구 5건, 승인 2, 미승인 1, 철회 1, 대기 1, 승인율 50%');
+    expect(h.getByRole('button', { name: '2019년 2건 보기' }).textContent).toContain('승인 1, 미승인 1'); expect(names(h)).toEqual(['마마', '나나', '가가', '라라', '다다']);
+  });
+  it('연도와 결과를 누르면 그 회사만, 다시 누르면 전체', () => {
+    const h = open(); fireEvent.click(h.getByRole('button', { name: '2019년 2건 보기' })); expect(names(h)).toEqual(['라라', '다다']);
+    fireEvent.click(h.getByRole('button', { name: '미승인 1' })); expect(names(h)).toEqual(['다다']); fireEvent.click(h.getByRole('button', { name: '2019년 2건 보기' })); expect(names(h)).toEqual(['다다']); fireEvent.click(h.getByRole('button', { name: '전체 5' })); expect(names(h)).toHaveLength(5);
+  });
+  it('이름을 다시 누르면 접히고, 다른 증권사를 누르면 옮겨 간다', () => {
+    open(); fireEvent.click(within(screen.getByTestId('row-KB')).getByRole('button', { name: 'KB 심사 이력 보기' })); expect(screen.queryByTestId('history-미래')).toBeNull(); expect(screen.getByTestId('history-KB')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'KB 심사 이력 보기' })); expect(screen.queryByTestId('history-KB')).toBeNull();
+  });
+});

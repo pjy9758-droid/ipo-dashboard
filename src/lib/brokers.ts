@@ -95,5 +95,13 @@ export function brokerTable(records: IpoRecord[], year: number, types: ListingTy
   return { rows: [...by.values()].sort((a, b) => b.filed - a.filed || a.broker.localeCompare(b.broker)) };
 }
 
+type Tally = Pick<BrokerRow, 'filed' | Bucket | 'approvalRate'>;
+/** 증권사 한 곳의 여러 해 심사 결과. 청구가 있던 해만, 최신 해부터 */
+export function brokerHistory(records: IpoRecord[], broker: string, from: number, to: number, types: ListingType[]): { years: (Tally & { year: number; companies: BrokerCompany[] })[]; total: Tally } {
+  const years = Array.from({ length: to - from + 1 }, (_, i) => to - i).flatMap(year => { const row = brokerTable(records, year, types).rows.find(r => r.broker === broker); return row ? [{ ...row, year }] : []; });
+  const sum = (k: 'filed' | Bucket) => years.reduce((a, y) => a + y[k], 0), filed = sum('filed'), approved = sum('approved'), pending = sum('pending');
+  return { years, total: { filed, approved, rejected: sum('rejected'), withdrawn: sum('withdrawn'), pending, approvalRate: filed > pending ? approved / (filed - pending) : null } };
+}
+
 /** 주관사·리그테이블·주관사 물량을 처음 열 때 고를 증권사 (사용자 요청) */
 export const DEFAULT_FOCUS = '';   // 처음엔 어느 증권사도 강조하지 않음

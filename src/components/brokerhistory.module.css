@@ -1,0 +1,18 @@
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 36px; align-items: start; }
+.years { display: flex; flex-direction: column; }
+.years button { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr) 46px; gap: 0 10px; align-items: start; padding: 8px 8px 7px; margin: 0 -8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: var(--t-label); text-align: left; color: var(--g700); cursor: pointer; }
+.years button + button { box-shadow: 0 -1px 0 var(--g200); }
+.years b { color: var(--g900); font-weight: 700; } .years em { font-style: normal; text-align: right; font-weight: 600; color: var(--g800); }
+.years button[aria-expanded="true"] { background: var(--accent-weak); }
+@media (hover: hover) and (pointer: fine) { .years button:not([aria-expanded="true"]):hover { background: var(--g100); } }
+.res { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 14px; }
+.res button { padding: 4px 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g600); cursor: pointer; white-space: nowrap; }
+.res small { font-size: var(--t-help); font-weight: 500; }
+.res button[aria-pressed="true"] { color: var(--g900); border-color: var(--accent); } .res button:disabled { color: var(--g500); cursor: default; }
+.list { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.name { padding: 4px 6px; margin: -4px -6px; border: 0; border-radius: 6px; background: none; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-decoration-color: var(--g300); text-underline-offset: 3px; cursor: pointer; }
+.name[aria-expanded="true"] { text-decoration-color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .name:hover { background: var(--g100); } }
+@media (max-width: 960px) { .two { grid-template-columns: minmax(0, 1fr); row-gap: 22px; } }
+@media (max-width: 640px) { .years button { grid-template-columns: 38px 36px minmax(0, 1fr) 40px; gap: 0 8px; } .list { grid-template-columns: 1fr 1fr; gap: 10px 14px; } }
+.box { padding: 0 4px; }

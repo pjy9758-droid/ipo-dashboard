@@ -1,0 +1,49 @@
+// @vitest-environment jsdom
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/react';
+import type { Sheet } from '@/lib/xlsx';
+import { RatioBoard } from '@/components/RatioBoard';
+import { SiteNav } from '@/components/SiteNav';
+import { offerSplits } from '@/lib/offer-split';
+import { rec } from '../helpers/record';
+const plain = (e: Element) => { const c = e.cloneNode(true) as Element; c.querySelectorAll('[aria-hidden]').forEach(x => x.remove()); return c.textContent ?? ''; };
+
+const save = vi.hoisted(() => vi.fn(async (_f: string, _s: Sheet[]) => {}));
+vi.mock('@/lib/xlsx', async o => ({ ...(await o<typeof import('@/lib/xlsx')>()), saveXlsx: save }));
+afterEach(() => { cleanup(); save.mockReset(); window.history.replaceState(null, '', '/'); });
+const r = (id: string, listing: string, offer: object, o: object = {}) => rec({ id, name: id, market: 'KOSDAQ', dates: { listing }, offer: offer as never, ...o });
+// 가: 100만주 x 1만원 = 100억, 구주 25만주, 상장예정 400만주
+const rs = [r('가', '2026-03-05', { shares: 1_000_000, secondaryShares: 250_000, finalPrice: 10_000, amountKrw: 10_000_000_000 }, { profile: { listingShares: 4_000_000 } }),
+  r('나', '2026-05-06', { shares: 3_000_000, finalPrice: 10_000, amountKrw: 30_000_000_000 }, { market: 'KOSPI' }),
+  r('다', '2026-06-07', { shares: 1_000_000, finalPrice: 10_000, amountKrw: 7_000_000_000 }), r('라', '2024-02-02', { shares: 100, secondaryShares: 100, finalPrice: 1_000_000, amountKrw: 100_000_000 }),
+  r('스팩', '2026-01-01', { shares: 10, finalPrice: 2000, amountKrw: 20000 }, { listingType: 'spac' }), r('예정', '2027-02-02', { shares: 10, finalPrice: 2000, amountKrw: 20000 })];
+const rows = offerSplits(rs, { 나: { total: 10_000_000 } as never }, '2026-12-28');
+const show = () => render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />);
+const line = (n: string) => within(screen.getByTestId('ratio-table')).getByRole('link', { name: n }).closest('tr')!;
+
+describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
+  it('주식수로 신주·구주와 공모비율을 셈하고, 금액이 맞지 않으면 나누지 않는다', () => {
+    expect(rows.map(x => x.name)).toEqual(['가', '나', '다', '라']);
+    expect(rows[0]).toMatchObject({ amount: 1e10, fresh: 7.5e9, old: 2.5e9, ratio: .25 }); expect(rows[1]).toMatchObject({ fresh: 3e10, old: 0, ratio: .3 }); expect(rows[2]).toMatchObject({ amount: 7e9, fresh: null, old: null, ratio: null });
+  });
+  it('칸 순서: 구주매출액 다음 구주매출비율, 막대는 맨 끝', () => {
+    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모금액', '공모비율', '신주모집액', '신주모집비율', '구주매출액', '구주매출비율', '신주와 구주']);
+    expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');
+  });
+  it('요약 숫자와 긴 막대', () => {
+    show(); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2026년 공모비율 3곳'); const t = plain(screen.getByTestId('ratio-sum')); expect(t).toContain('470억'); expect(t).toContain('93.8%'); expect(t).toContain('6.3%');
+    expect(screen.getByTestId('ratio-bar').querySelectorAll('i')).toHaveLength(2); expect(screen.getByTestId('ratio-note').textContent).toContain('1곳');
+  });
+  it('연도, 시장, 구주매출로 고르고 칸 이름으로 정렬한다', () => {
+    show(); const names = () => within(screen.getByTestId('ratio-table')).getAllByRole('link').map(a => a.textContent); expect(names()).toEqual(['나', '가', '다']);
+    fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '구주매출비율' })); expect(names()[0]).toBe('가');
+    fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스피' })); expect(names()).toEqual(['가', '다']);
+    fireEvent.click(screen.getByRole('button', { name: '코스피' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
+  });
+  it('엑셀은 요청한 양식 순서, 억원, 소수점 그대로', async () => {
+    show(); fireEvent.click(screen.getByRole('button', { name: '엑셀로 받기' })); await waitFor(() => expect(save).toHaveBeenCalled()); const x = save.mock.calls[0][1];
+    expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25]);
+    expect(x[1].rows).toHaveLength(4); expect(x.at(-1)!.name).toBe('안내');
+  });
+  it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모비율' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); });
+});

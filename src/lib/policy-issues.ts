@@ -20,10 +20,10 @@ export interface PolicyIssue {
 }
 
 /** 이미 실린 쟁점에 자동으로 덧붙인 것 */
-export interface PolicyUpdate { points: string[]; sources: PolicySource[]; status?: PolicyIssue['status']; at?: string }
+export interface PolicyUpdate { points: string[]; sources: PolicySource[]; status?: PolicyIssue['status']; at?: string; /** 사실이 바뀌어 갈아 끼운 항목: 예전 문장 → 새 문장 */ swaps?: Record<string, string>; impact?: string }
 /** 손으로 적은 쟁점에 자동으로 더하거나 고친 것을 합친다 (최신순) */
 export function mergePolicy(base: PolicyIssue[], f: { added: PolicyIssue[]; updates: Record<string, PolicyUpdate> }): PolicyIssue[] {
-  return [...base, ...f.added].map(i => { const u = f.updates[i.id]; return u ? { ...i, status: u.status ?? i.status, points: [...i.points, ...u.points], sources: [...i.sources, ...u.sources] } : i; }).sort((a, b) => b.date.localeCompare(a.date));
+  return [...base, ...f.added].map(i => { const u = f.updates[i.id]; return u ? { ...i, status: u.status ?? i.status, impact: u.impact ?? i.impact, points: [...i.points, ...u.points].map(p => u.swaps?.[p] ?? p), sources: [...i.sources, ...u.sources] } : i; }).sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const POLICY_ISSUES: PolicyIssue[] = [

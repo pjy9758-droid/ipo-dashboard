@@ -1,7 +1,8 @@
+import { splitSum, type OfferSplit } from './offer-split';
 import type { IpoRecord, ListingType } from './types';
 import type { Cell, Sheet } from './xlsx';
 import { MARKET_LABEL, TYPE_LABEL, bandPosition, returnOf, trackLabel, canonModel, appliedDiscount } from './format';
-import { leadBrokers, type BrokerRow, type Bucket } from './brokers';
+import { leadBrokers, type brokerHistory, type BrokerRow, type Bucket } from './brokers';
 import { gradeText, type TechGrades, type gradeStats } from './tech-grade';
 import type { ThemeInfo, ModelStat, brokerCompare } from './pitch';
 import { lossText, type EstimateRow, type Figures, type brokerAccuracy } from './estimates';
@@ -56,12 +57,15 @@ export function estimateSheets(x: { rows: EstimateRow[]; trackOf: (id: string) =
 }
 
 const BUCKET: Record<Bucket, string> = { approved: '승인', rejected: '미승인', withdrawn: '철회', pending: '대기' };
-export function brokerSheets(x: { names: string[]; years: { year: number; rows: BrokerRow[] }[] }): Sheet[] {
+export function brokerSheets(x: { names: string[]; years: { year: number; rows: BrokerRow[] }[]; /** 이름을 눌러 펼친 증권사의 여러 해 이력 */ history?: { broker: string } & ReturnType<typeof brokerHistory> }): Sheet[] {
   const ys = x.years.filter((y, i, a) => a.findIndex(z => z.year === y.year) === i);
   return [
     { name: '심사 청구 순위', cols: [['순위', 'int', 7], ['증권사'], ...ys.flatMap(({ year }) => (['청구', '승인', '미승인', '철회', '대기'].map(k => [`${year}년 ${k}`, 'int', 13]) as Sheet['cols']).concat([[`${year}년 승인율`, 'pct', 14]]))],
       rows: x.names.map((b, i) => [i + 1, b, ...ys.flatMap(({ rows }) => { const r = rows.find(z => z.broker === b); return [r?.filed ?? 0, r?.approved ?? 0, r?.rejected ?? 0, r?.withdrawn ?? 0, r?.pending ?? 0, r?.approvalRate]; })]) },
     { name: '청구 회사', cols: [['증권사'], ['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]], rows: ys.flatMap(({ rows }) => x.names.flatMap(b => (rows.find(r => r.broker === b)?.companies ?? []).map(c => [b, c.name, c.market, c.filed, BUCKET[c.bucket], c.track]))) },
+    ...(x.history ? [
+      { name: `${x.history.broker} 연도별`, cols: [['연도', 'int', 8], ...['청구', '승인', '미승인', '철회', '대기'].map(k => [k, 'int', 9]), ['승인율', 'pct', 12]] as Sheet['cols'], rows: x.history.years.map(y => [y.year, y.filed, y.approved, y.rejected, y.withdrawn, y.pending, y.approvalRate]) },
+      { name: `${x.history.broker} 회사`, cols: [['회사', 'text', 24], ['시장'], ['청구일', 'date'], ['결과'], ['트랙', 'text', 20]] as Sheet['cols'], rows: x.history.years.flatMap(y => y.companies.map(c => [c.name, c.market, c.filed, BUCKET[c.bucket], c.track])) }] : []),
   ];
 }
 
@@ -94,3 +98,13 @@ export function competeSheets(x: { sector: ReturnType<typeof sectorExpertise>; t
 }
 
 export const typesText = (types: ListingType[]) => types.map(t => TYPE_LABEL[t]).join(', ') || '없음';
+
+/** 공모비율: 실무자가 요청한 양식 순서 그대로, 단위 억원 */
+export function ratioSheets({ year, rows, all }: { year: string; rows: OfferSplit[]; all: OfferSplit[] }): Sheet[] {
+  const cols: Sheet['cols'] = [['회사명', 'text', 24], ['상장일', 'date'], ['공모금액(억원)', 'num', 16], ['신주모집액(억원)', 'num', 16], ['구주매출액(억원)', 'num', 16], ['공모비율', 'pct', 12], ['신주모집비율', 'pct', 13], ['구주매출비율', 'pct', 13]];
+  const e = (x: number | null) => (x == null ? '미확인' : x / 1e8), line = (x: OfferSplit): Cell[] => [x.name, x.listing, x.amount / 1e8, e(x.fresh), e(x.old), x.ratio ?? '미확인', x.fresh == null ? '미확인' : x.fresh / x.amount, x.old == null ? '미확인' : x.old / x.amount];
+  const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort().reverse();
+  return [{ name: `${year}년`, cols, rows: rows.map(line) }, { name: '전체 연도', cols, rows: [...all].sort((a, b) => b.listing.localeCompare(a.listing)).map(line) },
+    { name: '연도별 합계', cols: [['연도', 'text', 8], ['회사(곳)', 'int'], ['공모금액(억원)', 'num', 16], ['신주모집액(억원)', 'num', 16], ['구주매출액(억원)', 'num', 16], ['공모비율 중간값', 'pct', 15], ['신주모집비율', 'pct', 13], ['구주매출비율', 'pct', 13], ['구주매출 회사(곳)', 'int', 16], ['신주·구주 미확인(곳)', 'int', 18]],
+      rows: years.map(y => { const g = all.filter(x => x.listing.startsWith(y)), t = splitSum(g); return [y, g.length, t.amount / 1e8, t.fresh / 1e8, t.old / 1e8, t.median, t.freshPct, t.freshPct == null ? null : 1 - t.freshPct, t.sellers, t.unknown]; }) }];
+}

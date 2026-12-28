@@ -1,0 +1,20 @@
+import type { IpoRecord, Market } from './types';
+import type { FloatEntry } from './float';
+
+/** 회사 한 곳의 공모 구성. 금액은 원. fresh·old는 신주모집액·구주매출액, ratio는 공모주식수 ÷ 상장예정주식수. 확인하지 못한 값은 null */
+export interface OfferSplit { id: string; name: string; market?: Market; listing: string; amount: number; fresh: number | null; old: number | null; ratio: number | null }
+
+/** 상장한 회사의 공모 구성 (일반·이전상장). 공모주식수 x 공모가가 공모금액과 0.5% 안에서 맞을 때만 나눈다 */
+export function offerSplits(records: IpoRecord[], float: Record<string, FloatEntry>, today: string): OfferSplit[] {
+  return records.flatMap(r => {
+    const { amountKrw: amount, shares, secondaryShares: sold = 0, finalPrice } = r.offer, listing = r.dates.listing;
+    if (!amount || !listing || listing > today || (r.listingType !== 'general' && r.listingType !== 'transfer')) return [];
+    const ok = !!shares && !!finalPrice && sold <= shares && Math.abs(shares * finalPrice / amount - 1) <= .005, total = r.profile?.listingShares ?? float[r.id]?.total, ratio = ok && total ? shares / total : null;
+    return [{ id: r.id, name: r.name, market: r.market, listing, amount, fresh: ok ? amount * (shares - sold) / shares : null, old: ok ? amount * sold / shares : null, ratio: ratio && ratio <= 1 ? ratio : null }];
+  });
+}
+/** 합계: 신주·구주 비율은 확인된 회사끼리만 셈한다 */
+export function splitSum(rows: OfferSplit[]) {
+  const known = rows.filter(x => x.fresh != null), fresh = known.reduce((a, x) => a + x.fresh!, 0), old = known.reduce((a, x) => a + x.old!, 0), rs = rows.flatMap(x => (x.ratio == null ? [] : [x.ratio])).sort((a, b) => a - b), h = rs.length >> 1;
+  return { amount: rows.reduce((a, x) => a + x.amount, 0), fresh, old, sellers: known.filter(x => x.old! > 0).length, unknown: rows.length - known.length, noRatio: rows.length - rs.length, freshPct: fresh + old ? fresh / (fresh + old) : null, median: rs.length ? (rs.length % 2 ? rs[h] : (rs[h - 1] + rs[h]) / 2) : null };
+}
