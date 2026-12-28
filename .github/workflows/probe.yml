@@ -11,8 +11,40 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: 쉬는 중 (조회할 것이 있을 때만 고쳐 쓴다)
-        run: mkdir -p out && echo idle > out/idle.txt
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: 희망공모가를 못 읽은 회사의 신고서에서 그 대목만 모은다
+        env: { K: '${{ secrets.DART_API_KEY }}' }
+        run: |
+          mkdir -p out
+          cat > .p.ts <<'EOF'
+          import { readFileSync, writeFileSync } from 'node:fs'; import { unzipSync, strFromU8 } from 'fflate';
+          import { loadRecords } from './src/lib/data'; import { fetchDocument } from './collector/sources/dart';
+          const K = process.env.K!, raw = JSON.parse(readFileSync('data/raw.json', 'utf8'));
+          const T = loadRecords().filter(x => x.listingType === 'general' && (x.dates.listing ?? '') >= '2016' && (x.offer.priceBandLow == null || x.offer.priceBandHigh == null || x.offer.finalPrice == null)) as any[];
+          const zip = unzipSync(new Uint8Array(await (await fetch(`https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=${K}`)).arrayBuffer())), xml = strFromU8(Object.values(zip)[0]);
+          const names = [...xml.matchAll(/<corp_code>(\d+)<\/corp_code>\s*<corp_name>([^<]*)<\/corp_name>[\s\S]*?<stock_code>([^<]*)<\/stock_code>/g)].map(m => ({ c: m[1], n: m[2].trim(), s: m[3].trim() }));
+          const ALIAS: Record<string, string> = { 티슈진: '티슈진|Kolon', 피비파마: '프레스티지바이오파마|Prestige', SNK: 'SNK|에스앤케이', 미투젠: '미투젠|Me2zen', 골든센츄리: '골든센츄리|Golden Century', 오렌지라이프: '오렌지라이프', NPX: 'NPX|엔피엑스|엔피디' };
+          const out: any = {}, day = (d: string, k: number) => new Date(Date.parse(d) + k * 864e5).toISOString().slice(0, 10).replace(/-/g, '');
+          for (const x of T) {
+            const e: any = out[x.id] = { n: x.name, l: x.dates.listing, fin: x.offer.finalPrice, docs: [] };
+            const cs = x.corpCode ? [x.corpCode] : names.filter(m => ALIAS[x.name] ? new RegExp(`^(${ALIAS[x.name]})`, 'i').test(m.n) : m.n.replace(/\s|㈜|\(주\)/g, '') === x.name.replace(/\s|㈜|\(주\)/g, '') || (x.stockCode && m.s === x.stockCode)).map(m => m.c).slice(0, 4);
+            e.cand = names.filter(m => cs.includes(m.c));
+            const have = raw.dart.filter((d: any) => cs.includes(d.corpCode)).flatMap((d: any) => [d.rceptNo, d.bandRceptNo]);
+            let list: any[] = [];
+            for (const c of cs) { try { const j: any = await (await fetch(`https://opendart.fss.or.kr/api/list.json?crtfc_key=${K}&corp_code=${c}&bgn_de=${day(x.dates.listing, -420)}&end_de=${day(x.dates.listing, 5)}&pblntf_ty=C&page_count=100`)).json(); list.push(...(j.list ?? [])); } catch (err) { e.err = 'list'; } await new Promise(r => setTimeout(r, 120)); }
+            const own = list.filter(d => /지분증권|투자설명서|주식예탁|증권예탁/.test(d.report_nm)).sort((a, b) => a.rcept_no.localeCompare(b.rcept_no)); e.list = own.map(d => d.rcept_no + ' ' + d.report_nm.trim());
+            const last = (re: RegExp) => own.filter(d => re.test(d.report_nm)).at(-1)?.rcept_no;
+            const pick = [...new Set([last(/발행조건확정/), last(/투자설명서/), last(/^\[기재정정\]증권신고서/), own.find(d => /증권신고서/.test(d.report_nm))?.rcept_no, ...have])].filter(Boolean).slice(0, 5) as string[];
+            for (const no of pick) { let d: string | undefined; try { d = await fetchDocument(no, K); } catch { } if (!d) { e.docs.push({ no, none: 1 }); continue; }
+              const t = d.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/\s+/g, ' ');
+              const hits: string[] = []; let end = -1; for (const m of t.matchAll(/(희망|제시)\s*(공모)?\s*(가|금액)|공모\s*희망\s*가|공모가\s*밴드|모집\s*\(?매출\)?\s*가액/g)) { if (m.index! < end) continue; const h = t.slice(Math.max(0, m.index! - 60), m.index! + 230); end = m.index! + 230; if (/\d{1,3},\d{3}|\d{3,}\s*원/.test(h)) hits.push(h); if (hits.length >= 14) break; }
+              e.docs.push({ no, len: t.length, hits }); }
+          }
+          writeFileSync('out/band.json', JSON.stringify(out)); console.log(Object.keys(out).length);
+          EOF
+          npx tsx .p.ts
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
