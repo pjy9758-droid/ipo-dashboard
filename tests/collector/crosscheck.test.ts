@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { crossCheck } from '../../collector/sources/crosscheck';
+import { checkValues, crossCheck } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -21,4 +21,24 @@ describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
     const x = crossCheck([ok('d', '다른날', { registrationFiled: '2026-10-05', listing: '2026-10-11' }), ok('e', '옛이름', { registrationFiled: '2026-10-05', listing: '2026-11-13' }, { stockCode: '000003' })], [], corps, F);
     expect(x.problems.map(p => p.name)).toEqual(['새상장', '다른날']); expect(x.listings).toBe(3);
   });
+});
+
+describe('값 검사', () => {
+  const good = () => rec({ id: 'g', name: '좋은회사', dates: { registrationFiled: '2026-10-07', demandForecastStart: '2026-12-03', demandForecastEnd: '2026-12-09', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-24' },
+    offer: { finalPrice: 8000, amountKrw: 14_080_000_000, shares: 2_200_000, priceBandLow: 9700, priceBandHigh: 12200, allotment: { institution: { pct: [75, 75], shares: [1_320_000, 1_320_000] }, retail: { pct: [25, 25], shares: [440_000, 440_000] } } } });
+  const what = (f: (r: ReturnType<typeof good>) => void) => { const r = good(); f(r); return checkValues([r], '2026-01-01').map(p => p.what).join(); };
+  it('멀쩡한 회사는 지나간다', () => expect(what(() => {})).toBe(''));
+  it('배정 합, 공모금액, 날짜 순서, 겹친 기록을 잡는다', () => {
+    expect(what(r => { delete r.offer.allotment!.retail; r.offer.allotment!.institution = { pct: [25, 25], shares: [440000, 440000] }; })).toMatch(/배정/);
+    expect(what(r => { r.offer.amountKrw = 14_080_000; })).toMatch(/공모금액/);
+    expect(what(r => { r.dates.demandForecastStart = '2026-10-01'; })).toMatch(/날짜/);
+    expect(what(r => { r.offer.priceBandLow = 97000; })).toMatch(/희망가/);
+    expect(checkValues([good(), { ...good(), id: 'h' }], '2026-01-01').map(p => p.what).join()).toMatch(/두 번/);
+  });
+  it('범위로 적힌 배정은 그 안에 100%가 들면 맞고, 공모를 거둔 회사는 보지 않는다', () => {
+    const wide = (r: ReturnType<typeof good>) => { r.offer.allotment = { employee: { pct: [20, 20], shares: [1, 1] }, institution: { pct: [55, 75], shares: [1, 1] }, retail: { pct: [25, 30], shares: [1, 1] } }; };
+    expect(what(wide)).toBe('');
+    expect(what(r => { r.offer.priceBandLow = 97000; r.offerWithdrawn = true; })).toBe('');
+  });
+  it('기간 밖의 옛 회사는 보지 않는다', () => expect(checkValues([{ ...good(), offer: { ...good().offer, amountKrw: 1 } }], '2027-01-01')).toEqual([]));
 });
