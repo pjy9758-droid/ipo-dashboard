@@ -528,6 +528,12 @@ describe('메인 맨 위 문장', () => {
   it('is 40px on PC only; phones keep their size', () => { expect(css).toMatch(/@media \(min-width: 961px\) \{[^@]*\.hero h1 \{ font-size: var\(--t-num\);/); });
 });
 
+it('휴대폰 메뉴는 보이는 모양은 그대로 두고 누르는 자리만 44px 가까이 넓힌다', () => {
+  const css = readFileSync('src/components/sitenav.module.css', 'utf-8');
+  expect(css).toMatch(/@media \(max-width: 960px\) \{\s*\.links \{ margin-top: -8px; padding-top: 12px; overflow-y: hidden; \}\s*\.links a::before \{[^}]*inset: -12px -5px;/);
+  expect(css).toMatch(/@media \(max-width: 640px\) \{\s*\.tabs a \{ position: relative; \}\s*\.tabs a::before \{[^}]*inset: -6px -9px 0;/);
+});
+
 it('목록의 순위 숫자는 두 자리여도 한 줄로', () => { expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.rank \{[^}]*white-space: nowrap;/); });
 
 it('휴대폰의 상장 유형 고르기는 양 끝으로 벌리지 않고 왼쪽부터 붙인다 (사용자 결정, 2026-12-26)', () => {

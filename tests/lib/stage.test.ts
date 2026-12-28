@@ -15,6 +15,10 @@ describe('currentStage', () => {
     expect(currentStage(rec({ reviewOutcome: 'approved', dates: { listing: '2026-12-22' } }), T)).toBe('listing_scheduled'));
   it('listing scheduled after subscription ends even without a listing date', () =>
     expect(currentStage(rec({ dates: { subscriptionStart: '2026-12-10', subscriptionEnd: '2026-12-11' } }), T)).toBe('listing_scheduled'));
+  it('스팩합병은 합병기일이 지나면 신고서 단계가 아니라 상장을 기다리는 단계다', () => {
+    const m = (merged: string) => rec({ listingType: 'spac_merger', reviewOutcome: 'approved', dates: { registrationFiled: '2026-09-29' }, merger: { merged } } as never);
+    expect(currentStage(m('2026-12-13'), T)).toBe('listing_scheduled'); expect(currentStage(m(T), T)).toBe('filed'); expect(currentStage(m('2026-12-20'), T)).toBe('filed');
+  });
   it('subscription on its last day', () =>
     expect(currentStage(rec({ dates: { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15' } }), '2026-12-15')).toBe('subscription'));
   it('demand forecast once started', () =>

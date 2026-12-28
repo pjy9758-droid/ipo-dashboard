@@ -1,4 +1,5 @@
 'use client';
+import { isPicked, pickOrNone } from '@/lib/pick';
 import { MetaLine } from './MetaLine';
 import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
@@ -26,7 +27,6 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
   const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { keep: true, write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
   const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', [], { ok: v => v.every(k => ORDER.includes(k)) });
   const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
-  const flip = <T,>(l: T[], v: T) => l.includes(v) ? l.filter(x => x !== v) : [...l, v];
   const [q, setQ] = useUrlState('q', '');
   const [day, setDay] = useUrlState<string | undefined>('day', undefined, { keep: true, ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v ?? '') });   // 휴대폰 달력에서 누른 날
   const [more, setMore] = useUrlState('open', '', { keep: true });   // PC 달력에서 '+4'를 눌러 펼친 날
@@ -67,11 +67,11 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
           <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달</button>
         </FilterGroup>
         <FilterGroup label="시장">
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(flip(markets, m))}>{MARKET_LABEL[m]}</button>)}
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} onClick={() => setMarkets(pickOrNone([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="구분" aria="일정 구분">
           {CAL_KINDS.map(k => (
-            <button key={k.key} type="button" data-check="filter" aria-pressed={kinds.includes(k.key)} onClick={() => setKinds(flip(kinds, k.key))}>
+            <button key={k.key} type="button" data-check="filter" aria-pressed={isPicked(kinds, k.key)} onClick={() => setKinds(pickOrNone([...ORDER], kinds, k.key))}>
               <i className={`${s.dot} ${s[k.key]}`} />{k.label}
             </button>
           ))}
@@ -122,7 +122,7 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
           {!thisMonth && <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달로</button>}
         </div>
         <div className={s.pKey} role="group" aria-label="일정 골라 보기" data-some={kinds.length ? '' : undefined}>{ORDER.map(k => (
-          <button key={k} type="button" role="checkbox" aria-checked={kinds.includes(k)} aria-label={`${CAL_KINDS.find(x => x.key === k)!.label} 일정만 보기`} onClick={() => setKinds(flip(kinds, k))}><i className={`${s.pDot} ${s[k]}`} />{CAL_SHORT[k]}</button>
+          <button key={k} type="button" role="checkbox" aria-checked={kinds.includes(k)} aria-label={`${CAL_KINDS.find(x => x.key === k)!.label} 일정만 보기`} onClick={() => setKinds(pickOrNone([...ORDER], kinds, k))}><i className={`${s.pDot} ${s[k]}`} />{CAL_SHORT[k]}</button>
         ))}</div>
         <div className={s.pGrid}>
           {DOW.map(d => <span key={d} className={s.pDow}>{d}</span>)}

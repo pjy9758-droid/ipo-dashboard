@@ -35,14 +35,14 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');
   });
   it('요약 숫자와 긴 막대', () => {
-    show(); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2026년 공모비율 3곳'); const t = plain(screen.getByTestId('ratio-sum')); expect(t).toContain('470억'); expect(t).toContain('93.8%'); expect(t).toContain('6.3%');
+    show(); expect(plain(screen.getByRole('heading', { level: 1 }))).toBe('2026년 공모비율 3곳'); const t = plain(screen.getByTestId('ratio-sum')); expect(t).toContain('470억'); expect(t).toContain('93.8%'); expect(t).toContain('6.3%'); expect(t).toMatch(/신주모집93\.8%[\d,]+억, 2곳/); expect(t).toMatch(/구주매출6\.3%[\d,]+억, 1곳/);   // 신주와 구주 모두 몇 곳인지 (확인된 회사만)
     expect(screen.getByTestId('ratio-bar').querySelectorAll('i')).toHaveLength(2); expect(screen.getByTestId('ratio-note').textContent).toContain('1곳');
   });
   it('연도, 시장, 구주매출로 고르고 칸 이름으로 정렬한다', () => {
     show(); const names = () => within(screen.getByTestId('ratio-table')).getAllByRole('link').map(a => a.textContent); expect(names()).toEqual(['나', '가', '다']);
     fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '구주매출비율' })); expect(names()[0]).toBe('가');
-    fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스피' })); expect(names()).toEqual(['가', '다']);
-    fireEvent.click(screen.getByRole('button', { name: '코스피' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
+    fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스닥' })); expect(names()).toEqual(['가', '다']);
+    fireEvent.click(screen.getByRole('button', { name: '코스닥' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
   });
   it('엑셀은 요청한 양식 순서, 억원, 소수점 그대로', async () => {
     show(); fireEvent.click(screen.getByRole('button', { name: '엑셀로 받기' })); await waitFor(() => expect(save).toHaveBeenCalled()); const x = save.mock.calls[0][1];

@@ -20,5 +20,5 @@ export function offerSplits(records: IpoRecord[], float: Record<string, FloatEnt
 /** 합계: 신주·구주 비율은 확인된 회사끼리만 셈한다 */
 export function splitSum(rows: OfferSplit[]) {
   const known = rows.filter(x => x.fresh != null), fresh = known.reduce((a, x) => a + x.fresh!, 0), old = known.reduce((a, x) => a + x.old!, 0), rs = rows.flatMap(x => (x.ratio == null ? [] : [x.ratio])).sort((a, b) => a - b), h = rs.length >> 1;
-  return { amount: rows.reduce((a, x) => a + x.amount, 0), fresh, old, sellers: known.filter(x => x.old! > 0).length, unknown: rows.length - known.length, noRatio: rows.length - rs.length, freshPct: fresh + old ? fresh / (fresh + old) : null, median: rs.length ? (rs.length % 2 ? rs[h] : (rs[h - 1] + rs[h]) / 2) : null };
+  return { amount: rows.reduce((a, x) => a + x.amount, 0), fresh, old, issuers: known.filter(x => x.fresh! > 0).length, sellers: known.filter(x => x.old! > 0).length, unknown: rows.length - known.length, noRatio: rows.length - rs.length, freshPct: fresh + old ? fresh / (fresh + old) : null, median: rs.length ? (rs.length % 2 ? rs[h] : (rs[h - 1] + rs[h]) / 2) : null };
 }

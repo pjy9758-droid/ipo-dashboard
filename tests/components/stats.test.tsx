@@ -215,7 +215,7 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
       rec({ id: 'tr', listingType: 'transfer', dates: { preReviewFiled: '2026-03-03', listing: '2026-06-01' } })];
     render(<StatsBoard records={more} today={T} asOf={T} />);
     const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
-    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 모두 끈다
+    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 누른 것만 남는다
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
     expect(rolled('2곳', screen.getAllByTestId('y-2026')[0])).not.toEqual([]);
@@ -313,7 +313,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     const pre = () => screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent;
     expect(pre()).toBe('2');
     expect(screen.getByTestId('end-2026').textContent).toBe('2026 6곳');   // 연도 비교 칸도 고른 유형을 따른다
-    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));
+    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));
     expect(count()).toBe('2곳'); expect(pre()).toBe('1');      // 스팩 청구가 빠진다
     fireEvent.click(within(g).getByRole('button', { name: '리츠' }));
     expect(count()).toBe('3곳');
@@ -327,6 +327,6 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }));
     unmount();
     render(<StatsBoard records={more} today={T} asOf={T} view="review" />);
-    expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }).getAttribute('aria-pressed')).toBe('false');
+    expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('false');
   });
 });

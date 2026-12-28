@@ -189,7 +189,8 @@ describe('유형 처음 값', () => {
     render(<ListingsBoard records={[]} today="2026-12-22" asOf="2026-12-22" />);
     const all = ['일반', '스팩', '리츠', '이전상장', '스팩합병', '재상장'], on = () => all.filter(n => screen.getByRole('button', { name: n }).getAttribute('aria-pressed') === 'true');
     expect(on()).toEqual(all); expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).not.toContain('스팩');
+    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).toEqual(['스팩']);
+    expect(screen.getByRole('button', { name: '코스피' }).getAttribute('aria-pressed')).toBe('true');   // 시장도 같은 규칙: 전체면 모두 켜져 있다
     fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(on()).toEqual(all);
   });
 });

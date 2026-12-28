@@ -29,6 +29,10 @@ describe('searchCompanies', () => {
   it('finds companies by lead broker after name matches', () => {
     expect(searchCompanies(ix, '유진').map(x => x.id)).toEqual(['yu']);
   });
+  it('증권사는 정식 이름으로도, 옛 이름으로도 찾는다', () => {
+    for (const [q, id] of [['한국투자증권', 'ell'], ['한국투자', 'ell'], ['미래에셋증권', 'el'], ['NH투자증권', 'old'], ['엔에이치투자증권', 'old'], ['유진투자증권(주)', 'yu']]) expect(searchCompanies(ix, q).map(x => x.id), q).toEqual([id]);
+    expect(searchCompanies(ix, '삼성증권')).toEqual([]); expect(searchCompanies(ix, '투자증권')).toEqual([]);
+  });
   it('puts SPACs after real companies so a broker search shows its deals first', () => {
     const ix2 = buildSearchIndex([...rs,
       rec({ id: 'sp', name: '유진스팩10호', listingType: 'spac', dates: { listing: '2026-12-10' }, offer: { underwriters: ['유진투자증권'] } })], T);

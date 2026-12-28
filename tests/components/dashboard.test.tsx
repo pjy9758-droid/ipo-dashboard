@@ -23,10 +23,10 @@ const TODAY = '2026-12-15';
 const listRow = (name: string) => screen.getAllByText(name).map(e => e.closest('a')!).find(a => a.querySelector('[data-testid="fin"]'))!;
 
 /** 유형 목록을 열고 스팩을 끈다 */
-const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); };
+const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '일반' })); };
 
 describe('Dashboard', () => {
-  it('every type is on at first; turning 스팩 off removes SPACs in the pipeline and the list', () => {
+  it('every type is on at first; picking 일반 leaves out SPACs in the pipeline and the list', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const flow = screen.getByTestId('pipeline');
     expect(within(flow).getByTestId('stage-demand_forecast').textContent).toContain('2');
@@ -657,7 +657,8 @@ describe('목록은 올해 것만', () => {
   it('has no period picker; the tab row says which year it shows', () => {
     const { container } = render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     expect(screen.queryByRole('button', { name: /^기간/ })).toBeNull();
-    expect(container.querySelector('[role="tablist"]')!.parentElement!.textContent).toContain('2026년 기준');
+    const basis = () => container.querySelector('[data-testid="tab-basis"]')!.textContent, tab = (n: RegExp) => fireEvent.click(screen.getByRole('tab', { name: n }));   // 탭마다 세는 기준이 달라 그 탭의 것을 적는다
+    tab(/^상장 \d/); expect(basis()).toBe('2026년에 상장한 곳'); tab(/^심사 결과/); expect(basis()).toBe('최근 3개월에 나온 결과'); tab(/^예비심사 중/); expect(basis()).toMatch(/^26\.\d+\.\d+ 현재$/);
   });
   it('ignores an old link that carried a period, so the 상장 tab always equals 올해 상장', () => {
     window.history.replaceState(null, '', '/?from=2025-01-01&to=2025-12-31');
@@ -912,8 +913,8 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     expect(mk.getAttribute('data-changed')).toBeNull();
     fireEvent.click(mk);
     expect(mk.getAttribute('aria-expanded')).toBe('true');
-    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코넥스' }));
-    expect(mk.textContent).toBe('시장코스피, 코스닥');
+    fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스닥' }));
+    expect(mk.textContent).toBe('시장코스닥');   // 누른 것만 남는다
     expect(mk.getAttribute('data-changed')).toBe('');
     const ty = screen.getByRole('button', { name: /^유형/ }); fireEvent.mouseDown(ty); fireEvent.click(ty);
     expect(screen.getByRole('group', { name: '유형' })).toBeTruthy();
@@ -1072,10 +1073,10 @@ describe('신고서 제출 탭의 칸', () => {
   it('writes 미정 when the dates are not set, and the merger day for a SPAC merger', () => {
     expect(show({ dates: base }).getByTestId('when-sub').textContent!.trim()).toBe('미정');
     cleanup();
-    const m = show({ listingType: 'spac_merger', dates: base, merger: { merged: '2026-12-22' } });
+    const m = show({ listingType: 'spac_merger', dates: base, merger: { merged: '2027-01-22' } });
     expect(m.getByTestId('offer-plan').textContent).toBe('공모 없음');
     expect(m.getByTestId('when-forecast').textContent!.trim()).toBe('없음');
-    expect(m.getByTestId('when-sub').textContent).toBe('없음합병 26.12.22');
+    expect(m.getByTestId('when-sub').textContent).toBe('없음합병 27.1.22');
   });
 });
 
@@ -1395,5 +1396,14 @@ describe('일요일의 메인', () => {
     render(<Dashboard records={[row('상장곳', { listing: '2026-12-01' }), { ...row('사아', { demandForecastStart: '2027-01-04', demandForecastEnd: '2027-01-08', subscriptionStart: '2027-01-13', subscriptionEnd: '2027-01-14' }), offer: { underwriters: ['가증권'], priceBandLow: 21000, priceBandHigh: 26000 } } as never]} meta={okMeta} today="2026-12-27" />);
     fireEvent.click(screen.getByRole('button', { name: '수요예측 1곳' })); expect(screen.getByTestId('focus-chip').textContent).toContain('다음 주 수요예측');
     expect(screen.getByTestId('m-key').textContent).toContain('21,000~26,000원'); expect(screen.queryByTestId('price-basis')).toBeNull();
+  });
+});
+
+describe('합병을 마치고 상장을 기다리는 스팩합병 회사', () => {
+  it('상장 예정 탭에서 상장일이 정해진 곳 다음에 오고, 단계 칸에 합병일을 적는다', () => {
+    const m = (id: string, x: object) => rec({ id, name: id, listingType: 'spac_merger', reviewOutcome: 'approved', dates: { registrationFiled: '2026-09-29', ...x }, merger: { merged: '2026-12-10' } } as never);
+    render(<Dashboard records={[m('미정사', {}), m('확정사', { listing: '2026-12-30' })]} meta={okMeta} today="2026-12-14" />);
+    fireEvent.click(screen.getByRole('tab', { name: /^상장 예정/ })); const rows = screen.getAllByTestId('company-row'); expect(rows.map(r => r.querySelector('b[title]')!.getAttribute('title'))).toEqual(['확정사', '미정사']);
+    expect(rows[1].querySelector('[data-testid=stage]')!.textContent).toBe('상장 예정합병 12.10');
   });
 });

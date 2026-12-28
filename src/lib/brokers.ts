@@ -13,6 +13,15 @@ const ALIASES: [RegExp, string][] = [
   [/크레디트스위스/, 'CS'], [/모간스탠리|모건스탠리/, '모간스탠리'], [/골드만삭스/, '골드만삭스'], [/메릴린치/, '메릴린치'],
 ];
 
+/** 검색어로 쓰는 정식 이름과 옛 이름의 앞부분 ('한국투자'까지만 쳐도 찾게) */
+const FULL_NAMES = ['NH투자증권', '엔에이치투자증권', 'NH농협증권', '미래에셋증권', '미래에셋대우', 'KB증권', 'KB투자증권', '케이비증권', '한국투자증권', '대신증권', '삼성증권', '신한투자증권', '신한금융투자', '하나증권', '하나금융투자', '유진투자증권', '신영증권', '키움증권', 'IBK투자증권', '아이비케이투자증권', '교보증권', '한화투자증권', 'DB증권', 'DB금융투자', '동부증권', 'BNK투자증권', '비엔케이투자증권', '제이피모간증권', '크레디트스위스증권', '유비에스증권', '씨티그룹글로벌마켓증권'];
+/** 검색어가 증권사 이름이면 그 짧은 이름들 */
+export function brokersByName(q: string): string[] {
+  const k = q.normalize('NFKC').replace(/\s|\(주\)|주식회사/g, '').toLowerCase();
+  if (k.length < 2) return [];
+  return [...new Set([...FULL_NAMES.filter(n => n.toLowerCase().startsWith(k)), ...(/.(증권|금융투자)$/.test(k) && !/^(투자|금융투자)?증권$/.test(k) ? [q] : [])].map(brokerShort))];
+}
+
 export function brokerShort(raw: string): string {
   const s = raw.normalize('NFKC').trim();
   for (const [re, short] of ALIASES) if (re.test(s)) return short;

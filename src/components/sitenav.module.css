@@ -68,3 +68,14 @@
 @media (max-width: 360px) { .links { gap: 7px; padding-left: 16px; padding-right: 8px; } .nav .links a { font-size: 13px; letter-spacing: -.04em; } }
 @media (max-width: 340px) { .links { gap: 6px; } .nav .links a { font-size: 13px; } }
 @media (max-width: 960px) { .links { position: relative; } }   /* 미끄러지는 줄의 기준 (PC는 .nav) */
+/* 휴대폰: 보이는 모양은 그대로 두고 누르는 자리만 넓힌다 (메뉴 42px, 하위 탭 32px 높이) */
+@media (max-width: 960px) {
+  .links { margin-top: -8px; padding-top: 12px; overflow-y: hidden; }
+  .links a::before { content: ''; position: absolute; inset: -12px -5px; }
+  .links a { position: relative; }
+  .nav a.aiMobile { position: relative; } .nav a.aiMobile::before { content: ''; position: absolute; inset: -9px 0 -4px; }
+}
+@media (max-width: 640px) {
+  .tabs a { position: relative; }
+  .tabs a::before { content: ''; position: absolute; inset: -6px -9px 0; }
+}

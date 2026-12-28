@@ -1,4 +1,5 @@
 'use client';
+import { pickFrom } from '@/lib/pick';
 import { openYear } from '@/lib/dates';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { sectorStats, themeStats } from '@/lib/sector';
@@ -33,7 +34,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   // 통계에 넣을 상장 유형: 기본은 전체. 사용자가 고르며, 통계 탭을 옮겨도 고른 것이 남는다
   const [types, setTypesState] = useState<IpoRecord['listingType'][]>(ALL_TYPES);
   useEffect(() => {
-    try { const v = JSON.parse(sessionStorage.getItem(TYPES_KEY) ?? 'null'); if (Array.isArray(v)) setTypesState(v.filter(t => ALL_TYPES.includes(t))); } catch { /* 저장된 값이 없으면 기본값 */ }
+    try { const v = JSON.parse(sessionStorage.getItem(TYPES_KEY) ?? 'null'); if (Array.isArray(v)) { const ok = ALL_TYPES.filter(t => v.includes(t)); setTypesState(ok.length ? ok : ALL_TYPES); } } catch { /* 저장된 값이 없으면 기본값 */ }
   }, []);
   const setTypes = (v: IpoRecord['listingType'][]) => { setTypesState(v); try { sessionStorage.setItem(TYPES_KEY, JSON.stringify(v)); } catch { /* 저장 못 해도 화면은 바뀐다 */ } };
   const records = useMemo(() => all.filter(r => types.includes(r.listingType)), [all, types]);
@@ -53,7 +54,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <div className={s.typePick} role="group" aria-label="통계에 넣을 상장 유형" data-testid="stats-types">
           <span className={s.typeLab}>상장 유형</span>
           {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}
+            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}
         </div>
         {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
         <XlsxButton title={{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[view ?? 'overview']} asOf={asOf} note={[['상장 유형', types.map(t => TYPE_LABEL[t]).join(', ') || '없음'], ['수요예측·주가 성과', '고른 유형 중 일반 상장만']]} sheets={async () => (await import('@/lib/page-sheets')).statsSheets({ view, records, today, years, bench, horizons, long, industry, themes })} />

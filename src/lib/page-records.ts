@@ -16,6 +16,9 @@ const slim = (r: IpoRecord, x: Partial<IpoRecord>): IpoRecord => ({ name: '', da
 /** 메인: 진행 중이거나 올해 움직인 회사는 자세히, 작년부터 상장한 회사는 성적만(온도계·분기 성적), 그 앞 3년은 월별 그래프에 셀 날짜만 */
 export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
   const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`, from = `${openYear(today)}-01-01`;   // 3월까지는 작년 상장과 심사 결과도 목록에 이어 보인다
+  // 시장 하나만 골라도 '최근 10곳'(상장 성적, 온도계)이 차게, 시장마다 최근 상장한 일반 기업 10곳은 오래됐어도 성적을 보낸다
+  const done = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+  const keep = new Set([...new Set(done.map(r => r.market))].flatMap(m => { const xs = done.filter(r => r.market === m); return [...xs.slice(0, 10), ...xs.filter(r => r.results.institutionalCompetition != null).slice(0, 10)].map(r => r.id); }));
   return records.flatMap(r => {
     const d = r.dates, st = currentStage(r, today);
     const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
@@ -23,7 +26,7 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
       const { links: _l, corpCode: _c, stockCode: _s, profile, ...rest } = r as IpoRecord & { corpCode?: string; stockCode?: string };
       return [{ ...rest, links: undefined, ...(profile ? { profile: pick(profile, ['largestHolder', 'largestHolderPct', 'mainProducts', 'listingShares', 'offerShares']) } : {}) } as unknown as IpoRecord];
     }
-    if (d.listing && d.listing >= jan(1)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];
+    if (d.listing && d.listing >= jan(1) || keep.has(r.id)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];
     return [d.preReviewFiled, d.reviewResult].some(x => x && x >= jan(4)) ? [slim(r, {})] : [];
   });
 }

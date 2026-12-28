@@ -1,0 +1,6 @@
+.wrap { max-width: 1440px; min-height: 46vh; margin: 0 auto; padding: 72px 48px 96px; }
+.wrap h1 { font-size: var(--t-page); line-height: 1.32; font-weight: 700; letter-spacing: -.035em; }
+.wrap p { margin-top: 12px; font-size: var(--t-item); line-height: 1.7; color: var(--g600); word-break: keep-all; }
+.links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 20px; }
+.links a { padding: 12px 0; font-size: var(--t-item); font-weight: 600; color: var(--g900); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 960px) { .wrap { padding: 40px 20px 72px; } }

@@ -10,6 +10,7 @@ export function currentStage(r: IpoRecord, today: string): Stage {
   if (d.subscriptionEnd && d.subscriptionEnd < today) return 'listing_scheduled';
   if (d.subscriptionStart && d.subscriptionStart <= today) return 'subscription';
   if (d.demandForecastStart && d.demandForecastStart <= today) return 'demand_forecast';
+  if (r.merger?.merged && r.merger.merged < today) return 'listing_scheduled';   // 스팩합병: 합병을 마치고 상장만 남았다
   if (d.registrationFiled) return 'filed';
   // 공모 없이 상장일만 있는 경우(이전상장 등). KIND는 신고서 단계부터 상장예정일을 채우므로 공모 일정보다 뒤에 둔다.
   if (d.listing && d.listing > today) return 'listing_scheduled';

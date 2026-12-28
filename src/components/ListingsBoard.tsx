@@ -1,4 +1,5 @@
 'use client';
+import { isPicked, pickFrom, pickOrNone } from '@/lib/pick';
 import { openYear } from '@/lib/dates';
 import { MarketTag } from './MarketTag';
 import { useMemo } from 'react';
@@ -56,7 +57,6 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const mixN = mix.above + mix.top + mix.within + mix.bottom + mix.below;
   const share = (x: number) => `${Math.round((x / mixN) * 100)}%`;
   const total = rows.reduce((a, r) => a + (r.offer.amountKrw ?? 0), 0);
-  const toggle = <T,>(list: T[], v: T, set: (x: T[]) => void) => set(list.includes(v) ? list.filter(x => x !== v) : [...list, v]);
   const fmt = (k: string) => COLUMNS.find(c => c.key === k)!;
   const pctTxt = (x?: number) => (x == null ? '—' : `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)}%`);
   const label = year === 'recent' ? `${thisYear - 1}~${thisYear}년` : year === null ? `${FIRST_YEAR}년 이후` : `${year}년`;
@@ -98,10 +98,10 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           <input type="search" aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장">
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(markets, m, setMarkets)}>{MARKET_LABEL[m]}</button>)}
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} className={`${s.chip} ${isPicked(markets, m) ? s.on : ''}`} onClick={() => setMarkets(pickOrNone([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="유형">
-          <span className={s.typeRow}>{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => toggle(types, t, setTypes)}>{TYPE_LABEL[t]}</button>)}</span>
+          <span className={s.typeRow}>{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
 

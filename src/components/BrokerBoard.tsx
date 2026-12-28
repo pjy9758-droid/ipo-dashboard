@@ -1,4 +1,5 @@
 'use client';
+import { pickFrom } from '@/lib/pick';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useState } from 'react';
@@ -166,7 +167,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
           <span className={s.types} data-testid="broker-types">{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(types.includes(t) ? types.filter(x => x !== t) : [...types, t])}>{TYPE_LABEL[t]}</button>)}</span>
+            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
       <div data-box="">

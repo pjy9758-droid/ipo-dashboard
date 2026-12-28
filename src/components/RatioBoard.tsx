@@ -1,4 +1,5 @@
 'use client';
+import { pickFrom } from '@/lib/pick';
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { openYear } from '@/lib/dates';
@@ -43,13 +44,13 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       </header>
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => setYear(e.target.value)}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
-        <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(markets.includes(m) ? markets.filter(x => x !== m) : [...markets, m])}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
+        <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(pickFrom([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
         <FilterGroup label="구분" aria="구주매출로 고르기">{[['', '전체'], ['1', '구주매출 있는 곳만']].map(([v, n]) => <button key={n} type="button" aria-pressed={sale === v} onClick={() => setSale(v)}>{n}</button>)}</FilterGroup>
       </FilterBar>
       <div data-box="" data-testid="ratio-sum">
         <div className={s.four}><Roll>
           <div><span>공모금액</span><b>{eok(t.amount, 0)}억</b><small>{rows.length}곳</small></div>
-          <div><span>신주모집</span><b>{t.freshPct == null ? '–' : pct(t.freshPct)}</b><small>{eok(t.fresh, 0)}억</small></div>
+          <div><span>신주모집</span><b>{t.freshPct == null ? '–' : pct(t.freshPct)}</b><small>{eok(t.fresh, 0)}억, {t.issuers}곳</small></div>
           <div><span>구주매출</span><b>{t.freshPct == null ? '–' : pct(1 - t.freshPct)}</b><small>{eok(t.old, 0)}억, {t.sellers}곳</small></div>
           <div><span>공모비율 중간값</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장주식수 대비</small></div>
         </Roll></div>

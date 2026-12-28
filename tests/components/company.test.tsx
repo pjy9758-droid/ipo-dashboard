@@ -362,3 +362,10 @@ describe('상장 전에는 상장 후 성과가 한 줄', () => {
     render(<CompanyDetail record={rec({ listingType: 'general', dates: {}, reviewOutcome: 'withdrawn' })} today="2026-12-26" />); expect(within(perf()).getAllByRole('term').length).toBeGreaterThan(4);
   });
 });
+
+describe('합병을 마친 스팩합병 회사', () => {
+  it('신고서 단계가 아니라 상장을 기다린다고 적고, 날짜 미정인 상장 칸이 지금 자리다', () => {
+    render(<CompanyDetail record={rec({ id: 'mw', name: '합병마친사', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-06-30', reviewResult: '2026-09-28', registrationFiled: '2026-09-29' }, merger: { spac: '가나스팩1호', meeting: '2026-11-17', merged: '2026-12-18' } } as never)} today="2026-12-28" />);
+    expect(screen.getByText('합병 완료, 상장 대기')).toBeTruthy(); const last = [...screen.getByTestId('timeline').children].at(-1)!; expect(last.textContent).toBe('상장날짜 미정'); expect(last.className).toMatch(/cur/);
+  });
+});

@@ -1,4 +1,5 @@
 'use client';
+import { isPicked, pickOrNone } from '@/lib/pick';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
@@ -68,7 +69,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
     return all.slice(0, TOP);
   }, [rows]);
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
-  const toggle = (m: Market) => setMarkets(markets.includes(m) ? markets.filter(x => x !== m) : [...markets, m]);
+  const toggle = (m: Market) => setMarkets(pickOrNone([...MARKETS], markets, m));
 
   // 폰에서 접힌 조건 가운데 지금 걸린 것의 수 (기간은 따로 적는다)
   const applied = [minA || maxA, markets.length > 0, theme, grade].filter(Boolean).length;
@@ -104,7 +105,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           <input type="search" aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장" more>
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
+          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} className={`${s.chip} ${isPicked(markets, m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="테마" aria="테마 고르기" more>
           <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>

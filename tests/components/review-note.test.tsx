@@ -21,7 +21,7 @@ describe('심사 결과는 최근 3개월 안에 결과가 나온 회사 모두 
   const show = (today: string) => { render(<Dashboard records={all} meta={meta} today={today} />); fireEvent.click(screen.getAllByRole('tab', { name: /^심사 결과/ })[0]); return screen.queryAllByTestId('company-row'); };
   const nm = (e: HTMLElement) => e.querySelector('b')!.textContent, pill = (e: HTMLElement) => { const p = e.querySelector('[data-testid=stage]')!; return `${p.getAttribute('data-tone')} ${p.textContent}`; };
   it('신고서를 냈거나 상장한 승인 회사도 남고, 석 달이 지나면 빠진다', () => {
-    expect(show('2026-12-28').map(nm)).toEqual(['기다림', '심사철회', '신고함', '공모철회', '상장함']); expect(screen.getByTestId('stage-result').textContent).toMatch(/5곳최근\u00a03개월, 승인\u00a04곳/); expect(screen.getByText('최근 3개월 기준')).toBeTruthy();
+    expect(show('2026-12-28').map(nm)).toEqual(['기다림', '심사철회', '신고함', '공모철회', '상장함']); expect(screen.getByTestId('stage-result').textContent).toMatch(/5곳최근\u00a03개월, 승인\u00a04곳/); expect(screen.getByText('최근 3개월에 나온 결과')).toBeTruthy();
   });
   it('배지는 심사 결과를 보이고, 그 뒤에 달라진 것은 아래에 적는다. 위의 승인 수는 초록 배지 수와 같다', () => {
     const rows = show('2026-12-28'); expect(rows.map(pill)).toEqual(['green 심사 승인12.23', 'gray 철회12.1', 'green 심사 승인11.2이후 신고서 제출', 'green 심사 승인10.15이후 공모 철회', 'green 심사 승인9.28이후 상장']);

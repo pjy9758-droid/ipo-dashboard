@@ -108,7 +108,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
       done: !!r.dates.subscriptionEnd && r.dates.subscriptionEnd < today },
     // 배정 공고·납입·환불은 거의 같은 날이라 그날 하는 일만 한 칸에 적는다. 날짜를 모르면 칸을 두지 않는다
     ...(pay ? [{ stage: 'listing_scheduled' as Stage, label: [r.dates.allotmentNotice === pay && '배정', '납입', r.dates.refund === pay && '환불'].filter(Boolean).join('·'), when: dot(pay), done: pay <= today }] : [])]),
-    { stage: 'listed', label: '상장', when: dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
+    { stage: 'listed', label: '상장', when: isMerger && st === 'listing_scheduled' && !r.dates.listing ? '날짜 미정' : dot(r.dates.listing), done: !!r.dates.listing && r.dates.listing <= today },
   ];
   const steps = isMerger ? all.filter(x => x.when !== DASH) : all;   // 스팩합병은 아는 날짜만
   const sub = [trackLabel(r) ?? TYPE_LABEL[r.listingType], ...(grade ? [`기술평가 ${gradeText(grade)}`] : []), r.offer.underwriters.join(', ')];
@@ -219,7 +219,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
       <SiteNav current="company" />
       <main className={`${s.wrap} ${s.boxes}`} data-boxes="">
         <header className={s.head}>
-          <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{STAGE_LABEL[st]}</span>
+          <span className={`${s.pill} ${stopped ? s.pRed : st === 'listed' ? s.pGreen : s.pAccent}`}>{isMerger && st === 'listing_scheduled' && !!m?.merged && m.merged < today ? '합병 완료, 상장 대기' : STAGE_LABEL[st]}</span>
           <FitLine>{r.name}</FitLine>
           {r.formerNames?.length ? <p className={s.former} data-testid="former-names">옛 이름 {r.formerNames.join(', ')}</p> : null}
           <p><MetaLine parts={[<MarketTag key="m" market={r.market} />, ...sub]} /></p>
