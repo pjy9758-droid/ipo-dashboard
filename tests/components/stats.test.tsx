@@ -379,3 +379,26 @@ describe('섹터별: 누르면 나오는 회사 목록', () => {
   it('공모금액이 큰 곳부터', () => { const big = { ...co(9), id: 'big', name: '큰회사', offer: { ...co(9).offer, amountKrw: 90_000_000_000 } }; render(<StatsBoard records={[co(1), big, co(2)]} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(screen.getAllByTestId('sector-co')[0].textContent).toContain('큰회사'); });
   it('스무 곳까지 보이고 나머지는 더 보기로', () => { expect(open(45)).toHaveLength(20); fireEvent.click(screen.getByRole('button', { name: '더 보기 (25곳 더)' })); expect(screen.getAllByTestId('sector-co')).toHaveLength(45); });
 });
+
+describe('섹터·테마별: 휴대폰에서 펼친 목록', () => {
+  type R = Parameters<typeof StatsBoard>[0]['records'][number];
+  // 공모금액 1~n억, 현재가는 번호가 클수록 낮다. 마지막 회사는 종가가 없다
+  const co = (i: number, n: number) => ({ id: `c${i}`, name: `회사${i}`, market: 'KOSDAQ', listingType: 'general', dates: { listing: `20${10 + i}-03-02`.replace(/^20(1[0-5])/, '2016') }, offer: { underwriters: ['가증권'], finalPrice: 10000, amountKrw: i * 1e8 }, results: {}, prices: i === n ? {} : { latest: 16000 - i * 1000, latestDate: '2026-12-24' } }) as unknown as R;
+  const open = (n = 12) => { vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), addEventListener() {}, removeEventListener() {} })); render(<StatsBoard records={Array.from({ length: n }, (_, i) => co(i + 1, n))} today="2026-12-28" asOf="2026-12-28" view="sectors" />); fireEvent.click(screen.getAllByTestId('sector-row')[0]); };
+  const names = () => screen.getAllByTestId('sector-mini').map(x => x.querySelector('b')!.textContent), press = (x: string) => fireEvent.click(within(screen.getByTestId('sector-phone')).getByRole('button', { name: new RegExp(`^${x}`) }));
+  afterEach(() => { vi.unstubAllGlobals(); });
+  it('오른 곳과 내린 곳을 세고, 공모금액이 큰 10곳을 금액과 함께 보인다', () => {
+    open(); const box = screen.getByTestId('sector-phone'); expect(box.textContent).toContain('공모가보다 오른 곳 5, 내린 곳 5, 같은 곳 1, 미확인 1'); expect(box.textContent).toContain('공모가 대비');
+    expect(screen.queryByTestId('sector-co')).toBeNull(); expect(names()).toEqual(['회사12', '회사11', '회사10', '회사9', '회사8', '회사7', '회사6', '회사5', '회사4', '회사3']);
+    const [a, b] = screen.getAllByTestId('sector-mini'); expect(a.querySelector('a')!.getAttribute('href')).toMatch(/^\/company\/c12\/?$/); expect(a.textContent).toContain('12억'); expect(a.textContent).toContain('미확인'); expect(b.textContent).toContain('-50.0%');
+    fireEvent.click(screen.getByRole('button', { name: '더 보기 (2곳 남음)' })); expect(names()).toHaveLength(12);
+  });
+  it('순서는 전체를 다시 세우고, 한 번 더 누르면 뒤집히며, 값이 없는 곳은 늘 맨 뒤', () => {
+    open(); press('수익률순'); expect(names().slice(0, 2)).toEqual(['회사1', '회사2']); expect(screen.getAllByTestId('sector-mini')[0].textContent).toContain('16.3.2');
+    press('수익률순'); expect(names().slice(0, 2)).toEqual(['회사11', '회사10']); fireEvent.click(screen.getByRole('button', { name: /더 보기/ })); expect(names().at(-1)).toBe('회사12');
+    press('최신순'); expect(names()[0]).toBe('회사12');
+  });
+  it('고른 순서는 다른 섹터를 열어도, 테마별로 바꿔도 이어진다', () => {
+    open(); press('수익률순'); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(screen.queryByTestId('sector-phone')).toBeNull(); fireEvent.click(screen.getAllByTestId('sector-row')[0]); expect(names()[0]).toBe('회사1');
+  });
+});

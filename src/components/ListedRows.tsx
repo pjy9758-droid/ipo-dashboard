@@ -6,6 +6,7 @@ import type { DayOneFloat } from '@/lib/float';
 import { bandPosition, fmtYMD, trackLabel } from '@/lib/format';
 import { leadBrokers } from '@/lib/brokers';
 import { CompanyRows } from './CompanyRows';
+import { usePhone } from './usePhone';
 import d from './dashboard.module.css';
 import s from './homepricing.module.css';
 
@@ -28,11 +29,9 @@ function MiniRows({ list }: { list: IpoRecord[] }) {
   );
 }
 
-const PHONE = '(max-width: 640px)';
 /** 통계에서 펼친 기간의 회사 목록: PC는 메인의 상장 탭 양식, 휴대폰은 간단한 줄 */
 export function PeriodRows({ year, list, today }: { year: string; list: IpoRecord[]; today: string }) {
-  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.(PHONE).matches);
-  useEffect(() => { const m = window.matchMedia?.(PHONE); if (!m) return; const f = () => setPhone(m.matches); m.addEventListener('change', f); return () => m.removeEventListener('change', f); }, []);
+  const phone = usePhone();
   return phone ? <MiniRows list={list} /> : <ListedRows year={year} ids={list.map(r => r.id)} today={today} />;
 }
 

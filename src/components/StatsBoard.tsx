@@ -11,6 +11,8 @@ import { ALL_TYPES, reviewByBroker, yearlyStats, horizonReturns, HORIZONS, type 
 import { DASH, fmtComp, fmtPct, fmtSignedPct, TYPE_LABEL, fmtYMD, returnOf } from '@/lib/format';
 
 const TYPES_KEY = 'stats-types';
+import { SectorPhone, type CoSort } from './SectorPhone';
+import { usePhone } from './usePhone';
 import { StackBar, StackLegend } from './StackBar';
 import { QuarterPricing } from './QuarterPricing';
 import { YearCompare } from './YearCompare';
@@ -190,6 +192,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
   const [open, setOpen] = useState<string | null>(null);
   const [by, setBy] = useState<'sector' | 'theme'>('sector');
   const [all, setAll] = useState(false);   // 펼친 회사를 모두 볼지
+  const phone = usePhone(), [coSort, setCoSort] = useState<CoSort>({ key: 'amount', desc: true });   // 고른 순서는 다른 섹터를 열어도 이어진다
   const [group, setGroup] = useState('전체');
   const sectors = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
   const theme = useMemo(() => themeStats(records, themes, year, today), [records, themes, year, today]);
@@ -232,7 +235,8 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                   <td className={s.r}>{signed(r.avgFirstDay)}</td>
                   <td className={s.r}>{signed(r.avgCurrent)}</td>
                 </tr></Roll>
-                {open === r.key && [...r.companies].sort((x, y) => (y.offer.amountKrw ?? 0) - (x.offer.amountKrw ?? 0)).slice(0, all ? undefined : SHOWN).map(c => (
+                {open === r.key && phone && <tr className={s.subRow}><td colSpan={7}><SectorPhone list={r.companies} sort={coSort} onSort={setCoSort} /></td></tr>}
+                {open === r.key && !phone && [...r.companies].sort((x, y) => (y.offer.amountKrw ?? 0) - (x.offer.amountKrw ?? 0)).slice(0, all ? undefined : SHOWN).map(c => (
                   <tr key={c.id} data-testid="sector-co" className={s.subRow}>
                     <td colSpan={3}><Link href={`/company/${c.id}/`}>{c.name}</Link><small className={s.subMeta}>{fmtYMD(c.dates.listing!)} 상장 <MarketTag market={c.market} /></small>
                       <small className={s.subPhone}>{c.offer.amountKrw ? `공모 ${eokOf(c.offer.amountKrw)}` : '공모금액 미확인'}, 기관 {c.results.institutionalCompetition != null ? fmtComp(c.results.institutionalCompetition) : '미확인'}, 첫날 {fmtSignedPct(returnOf(c, c.prices.firstDayClose))}</small></td>
@@ -242,7 +246,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
                     <td className={s.r}>{signed(returnOf(c, c.prices.latest) ?? null)}</td>
                   </tr>
                 ))}
-                {open === r.key && !all && r.companies.length > SHOWN && <tr className={s.subRow}><td colSpan={7} className={s.moreCell}><button type="button" className={s.moreBtn} onClick={() => setAll(true)}>더 보기 ({r.companies.length - SHOWN}곳 더)</button></td></tr>}
+                {open === r.key && !phone && !all && r.companies.length > SHOWN && <tr className={s.subRow}><td colSpan={7} className={s.moreCell}><button type="button" className={s.moreBtn} onClick={() => setAll(true)}>더 보기 ({r.companies.length - SHOWN}곳 더)</button></td></tr>}
               </Fragment>
             ))}
           </tbody>
