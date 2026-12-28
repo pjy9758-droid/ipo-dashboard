@@ -27,4 +27,13 @@ describe('증권사 이름을 누르면 과거 심사 결과 (사용자 요청, 
     open(); fireEvent.click(within(screen.getByTestId('row-KB')).getByRole('button', { name: 'KB 심사 이력 보기' })); expect(screen.queryByTestId('history-미래')).toBeNull(); expect(screen.getByTestId('history-KB')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'KB 심사 이력 보기' })); expect(screen.queryByTestId('history-KB')).toBeNull();
   });
+  it('상세는 하나만 열린다: 청구 건수와 증권사 이름 중 나중에 누른 것만 (사용자 요청, 2026-12-28)', () => {
+    open(); const row = within(screen.getByTestId('row-미래')); fireEvent.click(row.getByRole('button', { name: '26년 청구 3건 종목 보기' })); expect(screen.getByTestId('picks-미래')).toBeTruthy(); expect(screen.queryByTestId('history-미래')).toBeNull();
+    fireEvent.click(row.getByRole('button', { name: '미래 심사 이력 보기' })); expect(screen.queryByTestId('picks-미래')).toBeNull(); expect(screen.getByTestId('history-미래')).toBeTruthy();
+  });
+  it('빈 곳을 누르면 닫히고, 상세 안이나 필터를 누르면 그대로다', () => {
+    const h = open(); fireEvent.click(screen.getByTestId('history-미래').querySelector('p')!); expect(h).toBeTruthy(); fireEvent.click(screen.getByLabelText('강조할 증권사')); expect(screen.getByTestId('history-미래')).toBeTruthy();
+    fireEvent.click(screen.getByRole('heading', { level: 1 })); expect(screen.queryByTestId('history-미래')).toBeNull();
+    fireEvent.click(within(screen.getByTestId('row-미래')).getByRole('button', { name: '26년 청구 3건 종목 보기' })); fireEvent.click(document.body); expect(screen.queryByTestId('picks-미래')).toBeNull();
+  });
 });

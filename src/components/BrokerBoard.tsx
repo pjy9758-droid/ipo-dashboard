@@ -1,7 +1,7 @@
 'use client';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { ALL_TYPES } from '@/lib/yearly';
 import { TYPE_LABEL, fmtYMD } from '@/lib/format';
 import type { ListingType } from '@/lib/types';
@@ -109,8 +109,22 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const head1 = focus || brokers[0];
   const [pick, setPick] = useState<Pick | null>(null);
   const [hist, setHist] = useUrlState('broker', '', { keep: true });   // 이름을 눌러 심사 이력을 펼친 증권사
-  const toggle = (broker: string, side: 0 | 1, kind: Kind) =>
-    setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
+  // 상세는 한 번에 하나만: 건수를 누르면 이력이, 이름을 누르면 종목 목록이 닫힌다
+  const toggle = (broker: string, side: 0 | 1, kind: Kind) => {
+    setHist(''); setPick(p => (p && p.broker === broker && p.side === side && p.kind === kind ? null : { broker, side, kind }));
+  };
+  const showHist = (broker: string) => { setPick(null); setHist(hist === broker ? '' : broker); };
+  // 빈 곳을 누르면 닫는다. 누를 수 있는 것과 상세 안쪽은 빈 곳이 아니고, 글자를 긁어 고른 것도 누른 것으로 치지 않는다
+  const opened = !!pick || !!hist;
+  useEffect(() => {
+    if (!opened) return;
+    const close = (e: MouseEvent) => {
+      if ((e.target as Element).closest?.('a, button, select, input, label, [data-detail]') || window.getSelection()?.toString()) return;
+      setPick(null); setHist('');
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [opened, setHist]);
   // 휴대폰에선 연도 줄을 숨기고 칸 이름에 연도를 붙인다 (청구·승인만 남김)
   const sortTh = (side: 0 | 1, key: Sort['key'], label: string, y: number | null, className?: string) => {
     const on = sort.key === key && (key === 'name' || sort.side === side);
@@ -179,16 +193,16 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <Fragment key={b}>
                   <tr data-testid={`row-${b}`} className={b === focus ? s.home : ''}>
                     <td className={s.idx}>{i + 1}</td>
-                    <th className={s.broker}><button type="button" className={h.name} aria-label={`${b} 심사 이력 보기`} aria-expanded={hist === b} data-cursor="심사 이력 보기" onClick={() => setHist(hist === b ? '' : b)}>{b}</button></th>
+                    <th className={s.broker}><button type="button" className={h.name} aria-label={`${b} 심사 이력 보기`} aria-expanded={hist === b} data-cursor="심사 이력 보기" onClick={() => showHist(b)}>{b}</button></th>
                     <YearCells row={find(prev, b)} home={b === focus} now={false} label={`${yy(yearA)}년`}
                       open={op?.side === 0 ? op.kind : undefined} onPick={k => toggle(b, 0, k)} />
                     <td className={s.gap} data-gap="1" aria-hidden="true" />
                     <YearCells row={find(cur, b)} home={b === focus} now label={`${yy(year)}년`}
                       open={op?.side === 1 ? op.kind : undefined} onPick={k => toggle(b, 1, k)} />
                   </tr>
-                  {hist === b && <tr className={s.picksRow}><td colSpan={11}><BrokerHistory records={records} broker={b} types={types} from={FIRST_YEAR} to={thisYear} /></td></tr>}
+                  {hist === b && <tr className={s.picksRow} data-detail=""><td colSpan={11}><BrokerHistory records={records} broker={b} types={types} from={FIRST_YEAR} to={thisYear} /></td></tr>}
                   {op && (
-                    <tr className={s.picksRow}>
+                    <tr className={s.picksRow} data-detail="">
                       <td />
                       <td colSpan={10} data-testid={`picks-${b}`}>
                         <p className={s.picksHead}>{b}, {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>

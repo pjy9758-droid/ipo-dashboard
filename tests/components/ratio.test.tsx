@@ -48,5 +48,5 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
   it('코스피와 코스닥은 다른 화면과 같은 색 꼬리표로 구분한다 (사용자 요청, 2026-12-28)', () => {
     show(); const tag = (n: string) => line(n).querySelector('[data-market]'); expect(tag('나')?.getAttribute('data-market')).toBe('KOSPI'); expect(tag('가')?.getAttribute('data-market')).toBe('KOSDAQ'); expect(document.querySelectorAll('ul [data-market]')).toHaveLength(3);
   });
-  it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모비율' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); });
+  it('딜 분석 메뉴 아래에 있다', () => { render(<SiteNav current="ratio" />); expect(screen.getAllByRole('link', { name: '공모비율' })[0].getAttribute('href')).toMatch(/^\/deals\/ratio\/?$/); const all = screen.getAllByRole('link').map(a => a.textContent); expect(all.indexOf('공모비율')).toBe(all.indexOf('유사 딜 찾기') + 1); });
 });
