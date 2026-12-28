@@ -5,6 +5,7 @@ import type { IpoRecord } from '../src/lib/types';
 import type { RawData } from './run';
 import { correctedBody, fetchDocument as fetchRaw } from './sources/dart';
 import { finalDocs } from './final-docs';
+import { ahead } from './sources/ahead';
 import { todayKst } from '../src/lib/dates';
 import { updateThemes, themesRemaining, THEMES_V, type ThemesFile } from './sources/business';
 import { keepFuller, riskHeadings, riskDetails, riskSectionLines, updateRisks, risksRemaining, updateRiskText, riskTextRemaining, RISKS_V, RISK_TEXT_V, type RiskHeadings, type RisksFile, type RiskDetail, type RiskTextFile } from './sources/risks';
@@ -27,7 +28,11 @@ const readRisks = (n: string, d: string | null | undefined) => {
   const lines = d ? riskSectionLines(d) : null;
   seen.set(n, lines ? riskHeadings(lines) : null); seenText.set(n, lines ? riskDetails(lines) : null);
 };
-const docAndRisks = async (n: string) => { const d = await fetchDocument(n, KEY); readRisks(n, d); return d; };
+// 테마가 읽을 차례(새 상장부터)대로 네 개씩 함께 받는다
+const newest = (r: IpoRecord) => r.dates.listing ?? r.dates.registrationFiled ?? '9', known = docs.stale('themes', prev.byId);
+const queue = records.filter(r => r.corpCode && docs.of(r.corpCode) && !known[r.id]).sort((a, b) => newest(b).localeCompare(newest(a))).slice(0, Number(process.env.THEMES_LIMIT ?? 220)).map(r => docs.of(r.corpCode!)!);
+const load = ahead([...new Set(queue)], n => fetchDocument(n, KEY));
+const docAndRisks = async (n: string) => { const d = await load(n); readRisks(n, d); return d; };
 // 위험 요약은 회사마다 파일 하나 (data/risk-text/<id>.json). 화면이 고른 회사 것만 받는다
 const textDir = 'data/risk-text';
 mkdirSync(textDir, { recursive: true });

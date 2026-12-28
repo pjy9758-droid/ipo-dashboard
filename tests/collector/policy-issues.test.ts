@@ -57,10 +57,10 @@ describe('정책·규제 자동 갱신 (사용자 요청, 2026-12-28)', () => {
 });
 
 describe('DART가 느린 날에도 정기 수집이 막히지 않는다 (2026-12-28: 원문 300곳을 읽다 90분을 다 써 저녁 수집이 2시간 늦음)', () => {
-  it('테마·위험 읽기는 한 번에 40곳, 20분까지만. 일괄 읽기는 60곳씩 나눠 저장하고, 묶음이 시간을 넘겨도 멈추지 않는다', async () => {
+  it('테마·위험 읽기는 한 번에 40곳, 20분까지만. 일괄 읽기는 100곳씩 나눠 저장하고, 묶음이 시간을 넘겨도 멈추지 않는다', async () => {
     const { readFileSync } = await import('node:fs');
     const up = readFileSync('.github/workflows/update.yml', 'utf8'), step = up.slice(up.indexOf('id: themes'), up.indexOf('npm run themes'));
-    expect(Number(step.match(/THEMES_LIMIT: '(\d+)'/)![1])).toBeLessThanOrEqual(40); expect(Number(step.match(/timeout-minutes: (\d+)/)![1])).toBeLessThanOrEqual(20);
-    const all = readFileSync('.github/workflows/final-docs-backfill.yml', 'utf8'); expect(all).toContain("THEMES_LIMIT: '60', RISKS_LIMIT: '60'"); expect(all).toMatch(/grep -q "exit 0" \/tmp\/themes\.log \|\| continue/);
+    expect(Number(step.match(/THEMES_LIMIT: '(\d+)'/)![1])).toBeLessThanOrEqual(40); expect(step).toContain("RISKS_LIMIT: '5'"); expect(Number(step.match(/timeout-minutes: (\d+)/)![1])).toBeLessThanOrEqual(20);
+    const all = readFileSync('.github/workflows/final-docs-backfill.yml', 'utf8'); expect(all).toContain("THEMES_LIMIT: '100', RISKS_LIMIT: '0'"); expect(all).toMatch(/grep -q "exit 0" \/tmp\/themes\.log \|\| continue/);
   });
 });

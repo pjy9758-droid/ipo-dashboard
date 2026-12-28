@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: Reread risks and themes in rounds, saving each round to a branch of this run
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '60', RISKS_LIMIT: '60' }
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FINAL_LIMIT: '120', TRACK_LIMIT: '120', HISTORY_LIMIT: '120', GRADES_LIMIT: '120', THEMES_LIMIT: '100', RISKS_LIMIT: '0' }
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           b=reread-$GITHUB_RUN_ID; git switch -c "$b"
