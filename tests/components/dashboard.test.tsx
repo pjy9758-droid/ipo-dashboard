@@ -173,7 +173,7 @@ describe('Dashboard', () => {
     const cell = within(list).getByTestId('approved-at');
     expect(cell.textContent).toContain('승인 26.11.12');
     expect(cell.textContent).toContain('만료 27.5.12, D-148');
-    expect(within(list).getByTestId('review-days').textContent).toContain('103일');   // 8.1 청구 → 11.12 승인
+    expect(within(list).getByTestId('review-days').textContent).toBe('청구 103일 만에');   // 8.1 청구 → 11.12 승인
     expect(screen.getByText('승인, 효력 만료')).toBeTruthy();
   });
   it('home list has a 트랙 column from the filing on', () => {
@@ -430,7 +430,7 @@ describe('맨 위 제목: 오늘·이번 주 할 일 + 이번 주 변화', () =>
     fireEvent.click(screen.getAllByRole('button', { name: /승인 1곳/ }).find(b => !b.dataset.testid)!);
     const cell = within(screen.getByTestId('company-list')).getByTestId('filed');
     expect(cell.textContent).toContain('9.1');
-    expect(cell.textContent).toContain('심사 104일');
+    expect(cell.textContent).toContain('결과까지 104일');
     expect(cell.textContent).not.toContain('청구 후');
   });
   it('quiet day: says so instead of an empty count', () => {
@@ -1015,7 +1015,7 @@ describe('심사 탭: 해가 다른 날짜', () => {
   it('writes the year, so a filing from last year is not taken for this year', () => {
     render(<Dashboard records={[rec({ id: 'a', name: '작년청구', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-13', reviewResult: '2026-04-30' } })]} meta={okMeta} today="2026-12-23" />);
     fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); const row = within(listRow('작년청구') as HTMLElement);
-    expect(row.getByTestId('filed').textContent).toBe('25.11.13심사 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13');
+    expect(row.getByTestId('filed').textContent).toBe('25.11.13결과까지 168일'); expect(row.getByTestId('m-key').textContent).toBe('철회 26.4.30청구 25.11.13');
   });
 });
 
@@ -1024,7 +1024,7 @@ describe('심사 탭: 승인 만료일과 공모금액', () => {
   const one = (p: Parameters<typeof rec>[0]) => { render(<Dashboard records={[rec({ id: 'a', name: '한곳', ...p })]} meta={okMeta} today={T} />); fireEvent.click(screen.getByRole('tab', { name: /^심사 결과/ })); return within(listRow('한곳') as HTMLElement); };
   it('the day the approval runs out sits under the review length; other results have none', () => {
     const cell = one({ reviewOutcome: 'approved', preReview: { result: '심사 승인' }, dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } } as never).getByTestId('filed');
-    expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '심사 210일', '만료 27.6.17, D-176']); cleanup();
+    expect([...cell.children].map(x => x.textContent)).toEqual(['26.5.21', '결과까지 210일', '만료 27.6.17, D-176']); cleanup();
     expect(one({ reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2026-05-21', reviewResult: '2026-12-17' } }).getByTestId('filed').children).toHaveLength(2);
   });
   it('phones lead with the result in 심사 결과 and in 공모 대기, in the same two-line frame', () => {
