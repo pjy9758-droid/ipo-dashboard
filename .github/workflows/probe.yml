@@ -11,9 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: { path: repo, sparse-checkout: .github }
-      - name: Nothing to probe right now
-        run: mkdir -p out && echo "nothing to probe" > out/README.txt
+        with: { path: repo, sparse-checkout: "/.github/\n/data/raw.json\n/data/ipo.json", sparse-checkout-cone-mode: false }
+      - name: 신주모집과 구주매출 원문 (AI 없음)
+        env: { K: '${{ secrets.DART_API_KEY }}' }
+        run: python3 repo/.github/probe-split.py
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
