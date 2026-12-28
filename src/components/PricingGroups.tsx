@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { IpoRecord } from '@/lib/types';
 import type { BandMix, FirstDayMix } from '@/lib/pricing';
 import { DASH, returnOf } from '@/lib/format';
-import { ListedRows } from './ListedRows';
+import { PeriodRows } from './ListedRows';
 import { StackBar, StackLegend, type Tone } from './StackBar';
 import s from './homepricing.module.css';
 import { Roll } from './RollNumber';
@@ -71,7 +71,7 @@ function PeriodList({ p, today }: { p: Period; today: string }) {
   return (
     <div data-testid="q-list">
       <p className={s.sum}><b>{p.name} 상장 {p.listed}곳</b><span>확정가 {mix('band')}</span><span>첫날 종가 {mix('first')}</span><span>기관경쟁률 확인 {comp}곳</span></p>
-      <ListedRows key={p.key} year={p.key.slice(0, 4)} ids={p.records.map(r => r.id)} today={today} />
+      <PeriodRows key={p.key} year={p.key.slice(0, 4)} list={p.records} today={today} />
     </div>
   );
 }

@@ -358,6 +358,12 @@ describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 �
     const head = screen.getByTestId('list-head').textContent!; for (const x of ['트랙', '매출·순이익', '시가총액', '기관경쟁률', '일반경쟁률', '기관 신청가격', '밸류에이션', '확정공모가', '공모가 대비', '유통물량', '단계']) expect(head).toContain(x);
     expect(rows.map(r => r.querySelector('a')!.getAttribute('href')!.split('/')[2])).toContain('갑'); expect(rows[0].textContent).toContain('900.5:1');
   });
+  it('휴대폰은 기업명, 상장일, 트랙, 주관사와 공모가 위치 블럭만 보이고, 누르면 기업 상세로 간다. 자세한 자료는 받지 않는다', () => {
+    const get = vi.fn(); vi.stubGlobal('fetch', get); vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), addEventListener() {}, removeEventListener() {} }));
+    open(); const [a] = screen.getAllByTestId('listed-mini'); expect(screen.getAllByTestId('listed-mini')).toHaveLength(2); expect(get).not.toHaveBeenCalled(); expect(screen.queryByTestId('company-row')).toBeNull();
+    expect(a.querySelector('a')!.getAttribute('href')).toMatch(/^\/company\/.\/?$/); expect([...a.querySelectorAll('span, b')].map(x => x.textContent)).toEqual(expect.arrayContaining(['25.4.2 상장', '한투']));
+    const tag = a.querySelector('em')!; expect(tag.textContent).toBe('상단'); expect(tag.dataset.tone).toBe('up1'); expect(a.textContent).not.toMatch(/경쟁률|:1/);
+  });
   it('받지 못하면 까닭과 다시 받기를 보인다', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('x'); })); render(<StatsBoard records={[co('병', { dates: { listing: '2024-03-02' } })]} today="2026-12-28" asOf="2026-12-28" view="pricing" />); fireEvent.click(screen.getByRole('button', { name: '연도별' })); fireEvent.click(screen.getByRole('button', { name: '2024년 상장 1곳' })); expect(await screen.findByRole('button', { name: '다시 받기' })).toBeTruthy();
   });
