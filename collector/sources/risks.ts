@@ -5,18 +5,29 @@ import { trackFromText } from '../../src/lib/risks';
 export interface RiskHeadings { b: string[]; c: string[]; e: string[]; k?: ListingTrack }
 
 /** 신고서 원문(XML)에서 투자위험요소 부분만 줄 단위 글로 (문단·표 칸마다 한 줄) */
+const bold = (tag: string) => /USERMARK="[^"]*\bB\b/i.test(tag);
+/** IV장 제목의 자리. 본문에서 그 장을 가리키는 말은 장의 끝이 아니다: 제목 태그로 끝나는 것을 먼저 찾는다 */
+const chapterEnd = (rest: string) => { const t = rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견[^<]*<\/TITLE>/i); return t >= 0 ? t : rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견/); };
 export function riskSectionLines(xml: string): string[] {
-  const starts = [...xml.matchAll(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</g)].map(m => m.index);   // 옛 신고서는 로마 숫자 한 글자(Ⅲ)
-  if (!starts.length) return [];
+  const all = [...xml.matchAll(/>\s*(III|Ⅲ)\.\s*투자위험요소\s*</g)].map(m => m.index);   // 옛 신고서는 로마 숫자 한 글자(Ⅲ)
+  if (!all.length) return [];
+  const titled = all.filter(at => /^>[^<]*<\/TITLE>/i.test(xml.slice(at, at + 60)));   // 앞쪽 요약과 정정표가 아니라 장 제목
+  const starts = titled.length ? titled : all;
   // 정정표와 목차에도 같은 제목이 있다: 다음 제목이나 IV장까지 잘라 가장 긴 것이 본문
   const seg = starts.map((at, i) => {
-    const rest = xml.slice(at + 1, starts[i + 1] ?? at + 1_500_000), endAt = rest.search(/>\s*(IV|Ⅳ)\.\s*인수인의\s*의견/);
+    const rest = xml.slice(at + 1, starts[i + 1] ?? at + 1_500_000), endAt = chapterEnd(rest);
     return endAt >= 0 ? rest.slice(0, endAt + 1) : rest;
   }).reduce((a, b) => (b.length > a.length ? b : a));
   return ('>' + seg)
+    .replace(/[ \t]*\n\s*(?=<\/?SPAN)/gi, m => (m.includes('\n\n') ? m : ''))   // SPAN 앞뒤의 줄바꿈은 글이 아니다 (정정한 글은 낱말마다 SPAN으로 쪼개져 있다)
+    .replace(/(<\/SPAN>)\n(?!\n)/gi, '$1')
+    .replace(/<SPAN[^>]*><\/SPAN>/gi, '')
+    .replace(/(<SPAN[^>]*>)([^<]*)<\/SPAN>(?=(<SPAN[^>]*>)?)/gi, (_, o: string, t: string, next?: string) => t + (next && bold(o) === bold(next) ? '' : ' '))   // 굵기가 같으면 한 낱말, 바뀌면 제목의 끝
+    .replace(/<SPAN[^>]*>/gi, '')
     .replace(/<\/(P|TR|TD|TH|TABLE|TITLE)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&cr;/g, ' ')
+    .replace(/(&cr;\s*)+(?=([가-하]|[거-허])\s?\.\s)/g, '\n').replace(/&cr;/g, ' ')   // 줄바꿈 표시: 다음 항목이 시작할 때만 줄을 나눈다
+    .replace(/(\])\s*(?=[가-하]\.\s)/g, '$1\n')   // "[경기 변동에 따른 위험] 가. 당사의 …"
     .split('\n')
     .map(l => l.replace(/^>/, '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
@@ -30,17 +41,22 @@ export function keepFuller(before: RisksFile['byId'], after: RisksFile['byId']):
 }
 
 const MARKS = '가나다라마바사아자차카타파하거너더러머버서어저처커터퍼허';
-const HEAD = new RegExp(`^[${MARKS}]\\.\\s*(.+)$`);
+const HEAD = new RegExp(`^[${MARKS}]\\s?\\.\\s*(.+)$`);
 const SECTION = /^[123]\.\s*(사업|회사|기타)\s*위험\s*$/;
-const END_WORD = /(위험|사항|가능성|미부여|포함|변경)(?=[\s(]|$)/;
+// 제목 뒤에 빈칸 없이 본문이 붙은 신고서가 있다 ("지적재산권 위험당사는 …", "교부 관련 사항2009년 …")
+const END_WORD = /(위험|사항|가능성|미부여|미반영|포함|변경)(?=[\s(.]|$|\d{4}년|당사|동사|본 |금번|상장 |상장시|코스닥|증권신고서|증권 관련|증권 인수|최근|소수주주|상법|한국거래소|일반투자자|투자자|기관투자자|현재|국내|주식시장|향후|㈜|\(주\)|『|「|(?!요소|관리|성|이 |이나|을|은 |에|과 |와 |의 |도 |한 |하는|하고|하|으로|및|들|률|된|되|할|해|노출|부담|군)[가-힣A-Z][^.]{1,60}?[은는이가을를] )/;
 const MAX_TITLE = 80;
 
 /** 줄 목록에서 위험 제목만: 가·나·다… 로 시작하고 '위험·사항·가능성'으로 끝나는 짧은 제목 (법 조항 나열은 뺌) */
+/** "1. 사업위험" 줄이 없는 신고서는 "2. 회사위험" 앞이 모두 사업위험 */
+const firstSection = (lines: string[]): 'b' | 'c' | 'e' | undefined => (lines.some(l => l.match(SECTION)?.[1] === '사업') || !lines.some(l => l.match(SECTION)?.[1] === '회사') ? undefined : 'b');
+/** 짧은 제목이 거의 없고 문단 첫 문장이 훨씬 많으면 제목 없는 신고서 */
+const untitled = (out: Record<'b' | 'c' | 'e', unknown[]>, fb: Record<'b' | 'c' | 'e', unknown[]>) => { const n = (x: typeof out) => x.b.length + x.c.length + x.e.length; return n(out) * 3 < n(fb) || !n(out); };
 export function riskHeadings(lines: string[]): RiskHeadings {
   const out: RiskHeadings = { b: [], c: [], e: [] };
   const key = { 사업: 'b', 회사: 'c', 기타: 'e' } as const;
   const fb: RiskHeadings = { b: [], c: [], e: [] };   // 짧은 제목이 없던 옛 신고서: 문단 첫 문장
-  let sec: 'b' | 'c' | 'e' | undefined;
+  let sec = firstSection(lines);
   for (const line of lines) {
     const s = line.match(SECTION);
     if (s) { sec = key[s[1] as keyof typeof key]; continue; }
@@ -60,7 +76,7 @@ export function riskHeadings(lines: string[]): RiskHeadings {
     if (/^(제\s?\d|영\s?제|[가-하]목)/.test(title)) continue;
     if (!out[sec].includes(title)) out[sec].push(title);
   }
-  if (!out.b.length && !out.c.length && !out.e.length) {
+  if (untitled(out, fb)) {
     Object.assign(out, fb);
     const k = trackFromText(lines.join(' '));
     if (k) out.k = k;
@@ -99,7 +115,7 @@ function cutSummary(text: string): string {
 export function riskDetails(lines: string[]): RiskDetail {
   const out: RiskDetail = { b: [], c: [], e: [] }, fb: RiskDetail = { b: [], c: [], e: [] };
   const key = { 사업: 'b', 회사: 'c', 기타: 'e' } as const;
-  let sec: 'b' | 'c' | 'e' | undefined;
+  let sec = firstSection(lines);
   let cur: { t: string; parts: string[]; open: boolean } | undefined;
   const flush = () => { if (cur && sec && !out[sec].some(x => x.t === cur!.t)) out[sec].push({ t: cur.t, s: cutSummary(cur.parts.join(' ')) }); cur = undefined; };
   for (const line of lines) {
@@ -120,7 +136,7 @@ export function riskDetails(lines: string[]): RiskDetail {
     cur.parts.push(line);
   }
   flush();
-  return out.b.length + out.c.length + out.e.length ? out : fb;
+  return untitled(out, fb) ? fb : out;
 }
 
 /** 뽑는 규칙을 바꾸면 올린다 (전부 다시 읽음) */

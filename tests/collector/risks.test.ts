@@ -183,3 +183,26 @@ describe('정정 신고서: 맨 앞 정정표에도 같은 제목이 있다 (202
     expect(r.byId).toEqual({ 가: v(40), 나: v(9), 다: v(3), 라: v(2) }); expect(r.kept).toEqual(['가', '다']);
   });
 });
+
+describe('마지막 신고서의 여러 표기 (2026-12-29, 원문 142건을 대조해 찾은 놓침)', () => {
+  const doc = (b: string, head = '<TITLE>1. 사업위험</TITLE>') => `<TITLE>III. 투자위험요소</TITLE>${head}${b}<TITLE>IV. 인수인의 의견(분석기관의 평가의견)</TITLE><P>가. 뒤의 위험</P>`;
+  const b = (x: string, head?: string) => riskHeadings(riskSectionLines(doc(x, head))).b;
+  it('제목 뒤에 빈칸 없이 본문이 붙어도 제목만 떼어 낸다', () => {
+    expect(b('<P>가. 지적재산권 위험당사는 특허를 보유하고 있습니다.</P><P>나. 투자설명서 교부 관련 사항2009년 2월 4일 부로 시행된 법률입니다.</P><P>다. IT 신기술 변화에 따른 위험IT 서비스 산업은 빠르게 변합니다.</P><P>라. 재고 위험관리 실패 위험</P>'))
+      .toEqual(['지적재산권 위험', '투자설명서 교부 관련 사항', 'IT 신기술 변화에 따른 위험', '재고 위험관리 실패 위험']);
+  });
+  it('정정하며 낱말마다 SPAN으로 쪼개진 제목을 이어 붙이고, 굵기가 바뀌는 곳에서 끝낸다', () => {
+    expect(b('<TD>\n<SPAN USERMARK=" B">라</SPAN>\n<SPAN USERMARK=" B">. 청약자</SPAN>\n<SPAN USERMARK=" B"> 유형군별 배정비율 변동 가능성</SPAN>\n<SPAN>동 결과에 따라 바뀔 수 있습니다.</SPAN>\n</TD>')).toEqual(['청약자 유형군별 배정비율 변동 가능성']);
+  });
+  it('한 문단에 &cr;로 이어 쓴 여러 항목을 나눈다', () => {
+    expect(b('<P>가. 첫째 위험&cr;&cr;앞의 설명입니다.&cr;&cr;<SPAN USERMARK=" B">나. 둘째 위험&cr;</SPAN>\n<SPAN>설명입니다.</SPAN></P>')).toEqual(['첫째 위험', '둘째 위험']);
+  });
+  it('본문에서 IV장을 가리키는 말은 장의 끝이 아니고, 장 제목 태그가 있는 곳이 본문이다', () => {
+    expect(b('<P>가. 첫째 위험</P><P><SPAN>IV. 인수인의 의견</SPAN>을 참조하십시오.</P><P>나. 둘째 위험</P>')).toEqual(['첫째 위험', '둘째 위험']);
+    const front = `<P>III. 투자위험요소</P>${'<P>앞쪽 요약</P>'.repeat(400)}`; expect(riskHeadings(riskSectionLines(front + doc('<P>가. 첫째 위험</P>'))).b).toEqual(['첫째 위험']);
+  });
+  it('"1. 사업위험" 줄이 없으면 회사위험 앞을 사업위험으로 보고, 짧은 제목이 거의 없으면 문단 첫 문장을 쓴다', () => {
+    expect(b('<P>가. 시장 경쟁심화 위험</P><TITLE>2. 회사위험</TITLE><P>가. 편중 위험</P>', '')).toEqual(['시장 경쟁심화 위험']);
+    const t = ['가', '나', '다', '라'].map(k => `<P>[경기 위험]${k}. 당사의 ${k} 제품은 경기에 민감하지 않은 소비재입니다. 그러나 다릅니다.</P>`).join(''); expect(b(`${t}<P>마. 지분 포함</P>`)).toHaveLength(4);
+  });
+});
