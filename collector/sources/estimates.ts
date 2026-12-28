@@ -112,3 +112,21 @@ export function actualYearsDue(e: EstimateEntry, today: string): string[] {
 
 export type { EstimateEntry, EstimatesFile };
 export const isEstimate = (x: EstimatesFile['byId'][string]): x is EstimateEntry => !('none' in x);
+
+/** 두 발췌의 천 단위 숫자가 모두 같은지. 같으면 추정치가 바뀌지 않은 것이라 AI가 다시 읽지 않는다 */
+export function sameFigures(before?: string, after?: string): boolean {
+  const nums = (t?: string) => new Set(t?.match(/\d{1,3}(?:,\d{3})+/g) ?? []);
+  const a = nums(before), b = nums(after);
+  return a.size > 0 && [...a].every(x => b.has(x));
+}
+/** 최종 신고서로 다시 읽은 값. 확인되지 않은 값이면 undefined (옛 값을 지킨다). 실제 실적은 같은 재무제표일 때만 이어 쓴다 */
+export function reread(old: EstimateEntry, next?: EstimateEntry): EstimateEntry | undefined {
+  return next?.ok ? { ...next, actual: next.statement === old.statement ? old.actual : {} } : undefined;
+}
+/** 추정치를 마지막 문서로 읽지 않은 회사 */
+export function finalTargets(records: IpoRecord[], byId: EstimatesFile['byId'], rceptOf: (corpCode: string) => string | undefined) {
+  return records.flatMap(r => {
+    const e = byId[r.id], no = r.corpCode && rceptOf(r.corpCode);
+    return e && isEstimate(e) && no && no !== e.rcept ? [{ r, e, rcept: no }] : [];
+  });
+}
