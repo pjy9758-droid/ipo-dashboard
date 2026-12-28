@@ -26,6 +26,10 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect(rows.map(x => x.name)).toEqual(['가', '나', '다', '라']);
     expect(rows[0]).toMatchObject({ amount: 1e10, fresh: 7.5e9, old: 2.5e9, ratio: .25 }); expect(rows[1]).toMatchObject({ fresh: 3e10, old: 0, ratio: .3 }); expect(rows[2]).toMatchObject({ amount: 7e9, fresh: null, old: null, ratio: null });
   });
+  it('투자설명서에서 읽은 주식수가 있으면 그것으로 셈한다: 금액이 맞지 않던 곳을 채우고, 구주를 빠뜨린 곳을 바로잡는다', () => {
+    const x = offerSplits(rs, {}, '2026-12-28', { 다: { f: 500_000, o: 200_000, t: 2_800_000, no: '1' }, 나: { f: 2_000_000, o: 1_000_000, no: '2' }, 가: { none: true, no: '3' } });
+    expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
+  });
   it('칸 순서: 구주매출액 다음 구주매출비율, 막대는 맨 끝', () => {
     show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모금액', '공모비율', '신주모집액', '신주모집비율', '구주매출액', '구주매출비율', '신주와 구주']);
     expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '100.0', '25.0%', '75.0', '75.0%', '25.0', '25.0%']); expect(line('다').textContent).toContain('미확인');

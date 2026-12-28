@@ -1,3 +1,4 @@
+import type { SplitFile } from './offer-split';
 import type { FloatEntry } from './float';
 import { applyMergers, type KindMerger, type Merger } from './spac-merger';
 import { todayKst } from './dates';
@@ -119,6 +120,11 @@ export function loadFloat(): Record<string, FloatEntry> {
   if (!existsSync(join(process.cwd(), 'data', 'float.json'))) return {};
   const all = (read('float.json') as { byId: Record<string, FloatEntry | { none: true }> }).byId;
   return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1])));
+}
+
+/** 투자설명서에서 읽은 신주·구주 주식수 (data/offer-split.json) */
+export function loadOfferSplit(): SplitFile {
+  return existsSync(join(process.cwd(), 'data', 'offer-split.json')) ? (read('offer-split.json') as { byId: SplitFile }).byId : {};
 }
 
 export function loadHistory(): Record<string, [string, string][]> {

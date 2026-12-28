@@ -1,7 +1,7 @@
 import { pageMeta } from '@/lib/seo';
 import { SiteNav } from '@/components/SiteNav';
 import { RatioBoard } from '@/components/RatioBoard';
-import { loadFloat, loadMeta, loadRecords } from '@/lib/data';
+import { loadFloat, loadOfferSplit, loadMeta, loadRecords } from '@/lib/data';
 import { todayKst, toKstDate } from '@/lib/dates';
 import { offerSplits } from '@/lib/offer-split';
 
@@ -12,7 +12,7 @@ export default function RatioPage() {
   return (
     <>
       <SiteNav current="ratio" />
-      <RatioBoard rows={offerSplits(loadRecords(), loadFloat(), today)} today={today} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
+      <RatioBoard rows={offerSplits(loadRecords(), loadFloat(), today, loadOfferSplit())} today={today} asOf={meta.updatedAt ? toKstDate(meta.updatedAt) : '수집 전'} />
     </>
   );
 }

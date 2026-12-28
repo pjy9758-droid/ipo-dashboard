@@ -39,7 +39,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <header className={s.head}>
         <FitLine>{`${year}년 공모비율 ${rows.length}곳`}</FitLine>
         <p>상장일 기준, 증권신고서와 발행실적보고서, 단위 억원</p>
-        <XlsxButton title="공모비율" asOf={asOf} note={[['연도', `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장예정주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
+        <XlsxButton title="공모비율" asOf={asOf} note={[['연도', `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
       </header>
       <FilterBar>
         <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => setYear(e.target.value)}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
@@ -51,7 +51,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
           <div><span>공모금액</span><b>{eok(t.amount, 0)}억</b><small>{rows.length}곳</small></div>
           <div><span>신주모집</span><b>{t.freshPct == null ? '–' : pct(t.freshPct)}</b><small>{eok(t.fresh, 0)}억</small></div>
           <div><span>구주매출</span><b>{t.freshPct == null ? '–' : pct(1 - t.freshPct)}</b><small>{eok(t.old, 0)}억, {t.sellers}곳</small></div>
-          <div><span>공모비율 중간값</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장예정주식 대비</small></div>
+          <div><span>공모비율 중간값</span><b>{t.median == null ? '–' : pct(t.median)}</b><small>상장주식수 대비</small></div>
         </Roll></div>
         <div className={s.long} data-testid="ratio-bar">{bar(t.freshPct)}<p><span>신주모집</span><span>구주매출</span></p></div>
       </div>
@@ -66,7 +66,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
             <p>{x.fresh == null ? <span>신주·구주 미확인</span> : <><span>신주 {eok(x.fresh)}억, {pct(x.fresh / x.amount)}</span><span>{x.old ? `구주 ${eok(x.old)}억, ${pct(x.old / x.amount)}` : '구주매출 없음'}</span></>}</p></li>)}</ul>
         </>}
       </div>
-      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장예정주식수. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장예정주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
+      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
     </main>
   );
 }
