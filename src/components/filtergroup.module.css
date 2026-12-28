@@ -29,6 +29,6 @@
 .back { flex: none; padding: 7px 13px; border: 1px solid var(--g300); border-radius: 8px; background: #fff; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g800); cursor: pointer; }
 .back:hover { border-color: var(--g500); }
 @media (max-width: 640px) { .back { align-self: flex-start; margin: 8px 0 10px; } }
-@media (max-width: 340px) { .opts > button { margin-right: 6px !important; } }
+@media (max-width: 340px) { .opts > button { margin-right: 4px !important; letter-spacing: -.04em; } }
 /* 마지막 단추 뒤의 여백까지 세면 좁은 폰에서 한 줄에 못 들어간다 */
 .opts > button:last-of-type { margin-right: 0 !important; }
