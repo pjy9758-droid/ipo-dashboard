@@ -15,8 +15,8 @@ describe('희망공모가 보충 (예전에 원문을 받지 못해 빈 채로 �
     const f = Object.values(loadBandFill()); expect(f.length).toBeGreaterThan(90);
     for (const x of f) { expect(x.r).toMatch(/^\d{14}$|^https:/); expect(x.lo).toBeLessThan(x.hi); expect(x.hi).toBeLessThanOrEqual(x.lo * 2); }
   });
-  it('2016년 이후 상장한 일반 기업의 공모가 위치를 거의 모두 안다', () => {
+  it('2016년 이후 상장한 일반 기업의 공모가 위치를 모두 안다', () => {
     const m = loadRecords().filter(x => x.listingType === 'general' && (x.dates.listing ?? '') >= '2016' && x.dates.listing! <= '2026-12-28' && (x.offer.finalPrice == null || x.offer.priceBandLow == null || x.offer.priceBandHigh == null));
-    expect(m.map(x => x.name)).toEqual(expect.not.arrayContaining(['HD현대중공업', '롯데렌탈', '넷마블', '티슈진', '피비파마'])); expect(m.length).toBeLessThanOrEqual(3);
+    expect(m.map(x => x.name)).toEqual([]);
   });
 });

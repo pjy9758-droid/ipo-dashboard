@@ -22,6 +22,9 @@ function joinReits(records: IpoRecord[]): IpoRecord[] {
 /** 거래소 원자료로 확인한 수정 공모가 (KIND 주가는 무상증자를 반영했는데 공모가는 그대로인 곳). 큐리오시스 첫날 종가: KRX 88,000원, KIND 44,017원 */
 const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.round(22000 * 44017 / 88000) };
 
+/** KIND는 '신규상장'으로 적지만 공모 없이 상장한 회사. 우리금융지주: 우리은행의 포괄적 주식이전으로 세운 지주회사라 공모가가 없다 */
+const NO_OFFERING = new Set(['ne004285d-20190114']);
+
 /** 출처 원문의 오타와 잘못 붙은 값을 화면·통계에 쓰기 전에 바로잡는다. 확실한 것만 고치고, 믿을 수 없는 값은 비운다 */
 export function cleanRecords(records: IpoRecord[], corps: { name: string; listed: string }[] = []): IpoRecord[] {
   const listed = new Map(corps.map(c => [key(c.name), c.listed]));
@@ -30,6 +33,7 @@ export function cleanRecords(records: IpoRecord[], corps: { name: string; listed
     const o = r.offer, d = r.dates;
     // KIND는 합병한 스팩의 상장 기록도 지금 회사 이름으로 준다. 공모가 2,000원에 희망가 상단이 없으면 스팩이다
     if ((r.listingType === 'general' || r.listingType === 'transfer') && o.finalPrice === 2000 && o.priceBandHigh == null) r = { ...drop(r, 'track'), listingType: 'spac' };
+    if (NO_OFFERING.has(r.id)) r = { ...drop(r, 'track'), listingType: 'relisting' };
     // 스팩 소멸합병 상장일: KIND 상장법인 목록의 상장일 (승인 뒤 1년 안일 때만). 존속합병은 목록의 날이 스팩 상장일이라 쓰지 않는다
     if (r.listingType === 'spac_merger' && r.reviewOutcome === 'approved' && !d.listing && d.reviewResult && /소멸합병/.test(r.preReview?.type ?? '')) {
       const l = listed.get(key(r.name)); const gap = l ? daysBetween(d.reviewResult, l) : -1;

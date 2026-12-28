@@ -9,6 +9,11 @@ describe('cleanRecords: 원문 오타와 잘못 분류된 기록 바로잡기', 
     expect(one({ id: 'a', listingType: 'general', track: 'general', dates: {}, offer: { finalPrice: 2000 } }).track).toBeUndefined();
     expect(one({ id: 'b', listingType: 'general', dates: {}, offer: { finalPrice: 2000, priceBandLow: 1800, priceBandHigh: 2000 } }).listingType).toBe('general');
   });
+  it('공모 없이 주식이전으로 상장한 우리금융지주는 일반 상장이 아니라 재상장이다. 다른 회사는 공모가가 비어도 그대로 둔다', () => {
+    const w = one({ id: 'ne004285d-20190114', name: '우리금융지주', listingType: 'general', track: 'general', dates: { listing: '2019-02-13' } });
+    expect(w).toMatchObject({ listingType: 'relisting', dates: { listing: '2019-02-13' } }); expect(w.track).toBeUndefined();
+    expect(one({ id: 'x', listingType: 'general', dates: { listing: '2019-02-13' } }).listingType).toBe('general');
+  });
   it('fills the listing day of an approved SPAC merger from the KIND listed-company list', () => {
     const m = (type: string, listed: string) => one({ id: 'm', name: '비스토스', listingType: 'spac_merger', reviewOutcome: 'approved', dates: { preReviewFiled: '2022-03-01', reviewResult: '2022-06-27' }, preReview: { sponsors: [], result: '심사 승인', type } }, [{ name: '(주)비스토스', listed }]).dates.listing;
     expect(m('스팩 소멸합병', '2022-10-18')).toBe('2022-10-18');
