@@ -60,7 +60,7 @@ export function sectorStats(records: IpoRecord[], codes: Record<string, string>,
       medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
       avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
       avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
-      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)),
+      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')),
     };
   }).sort((a, b) => (a.sector === '미분류' ? 1 : 0) - (b.sector === '미분류' ? 1 : 0) || b.count - a.count || order(a.sector) - order(b.sector));
 }
@@ -83,7 +83,7 @@ export function themeStats(records: IpoRecord[], themes: Record<string, string[]
       medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
       avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
       avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
-      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)),
+      companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')),
     };
   }).sort((a, b) => b.count - a.count || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
   return { rows, covered: listed.filter(r => (themes[r.id] ?? []).length).length, listed: listed.length };

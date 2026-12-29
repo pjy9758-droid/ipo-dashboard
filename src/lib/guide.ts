@@ -6,7 +6,7 @@ const median = (a: number[]) => { const x = [...a].sort((p, q) => p - q), m = Ma
 /** 청약 시작일의 달마다 회사 (빠른 순). 공모를 거둔 곳은 뺀다 */
 export function subscriptionMonths(records: IpoRecord[]): Map<string, IpoRecord[]> {
   const by = new Map<string, IpoRecord[]>();
-  for (const r of records.filter(r => r.dates.subscriptionStart && r.reviewOutcome !== 'withdrawn' && !r.offerWithdrawn).sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!) || a.name.localeCompare(b.name, 'ko'))) {
+  for (const r of records.filter(r => r.dates.subscriptionStart && r.reviewOutcome !== 'withdrawn' && !r.offerWithdrawn).sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!, 'ko') || a.name.localeCompare(b.name, 'ko'))) {
     const m = r.dates.subscriptionStart!.slice(0, 7);
     by.set(m, [...(by.get(m) ?? []), r]);
   }

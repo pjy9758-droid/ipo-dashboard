@@ -289,7 +289,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
-  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b));
+  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b), 'ko');
   const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
   const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
   // 심사 결과가 섞인 목록은 묶음으로 나누고, 처음에 보이는 수도 묶음마다 센다 (승인이 많아도 미승인·철회가 숨지 않게)
@@ -374,7 +374,7 @@ function HomeWatch({ rows, today, children }: { rows: IpoRecord[]; today: string
   const [all, setAll] = useState(false);
   const expiring = rows.filter(r => currentStage(r, today) === 'approved' && r.dates.reviewResult)
     .map(r => ({ r, ap: approvalOf(r, today) })).filter(x => x.ap?.state === 'valid').map(x => ({ r: x.r, exp: x.ap!.until }))
-    .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp));
+    .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp, 'ko'));
   const slow = rows.filter(r => currentStage(r, today) === 'pre_review' && r.dates.preReviewFiled)
     .map(r => ({ r, days: daysBetween(r.dates.preReviewFiled!, today) })).filter(x => x.days >= 90).sort((a, b) => b.days - a.days);
   const name = (r: IpoRecord) => <Link href={`/company/${r.id}/`} className={s.wName}>{r.name}</Link>;
@@ -467,7 +467,7 @@ function WeekCard({ days, week, rows, today, changes, more }: { days: ReturnType
 function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {
   const policy = onePerTopic(items.filter(n => n.tag === '정책')), ipo = items.filter(n => n.tag !== '정책');
   // 정책·규제 기사가 없으면 금융당국·거래소 최근 소식을 대신 보여 준다
-  const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published));
+  const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published, 'ko'));
   return <>
     {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
     {shownPolicy.length > 0 ? <NewsBox title="정책 뉴스" testId="policy-news" items={shownPolicy} first={8} showTag={false} />
@@ -513,21 +513,21 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
   const rates = outcomeRates(reviewed);
   const filed = rows.filter(r => inP(r.dates.preReviewFiled)).length;
   const period = `${filter.from.slice(0, 7).replace('-', '.')} – ${filter.to.slice(0, 7).replace('-', '.')}`;
-  const f = (label: string, value: ReactNode, sub?: string, cls?: string) => (
-    <div className={s.fact} data-testid="fact"><span>{label}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
+  const f = (label: string, value: ReactNode, sub?: string, cls?: string, base?: string) => (
+    <div className={s.fact} data-testid="fact"><span>{label}{base && <small>{base}</small>}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
   );
   return (
     <div className={s.facts} data-testid="facts">
       <h3 className={s.asideTitle}>시장 숫자 <small>{period}</small></h3>
       <div className={s.factGrid}><Roll>
         {f('예비심사 청구', filed, '곳')}
-        {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
-        {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
-        {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH)}
+        {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일', undefined, '결과일 기준')}
+        {f('심사 승인율', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined, undefined, '결과일 기준')}
+        {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH, undefined, undefined, '결과일 기준')}
         {f('공모금액 합계', fmtKrwBig(totalOfferAmount(listed)))}
         {f('상장', listed.length, '곳')}</Roll>
       </div>
-      <p className={s.note}>위 필터(시장·유형)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다.</p>
+      <p className={s.note}>위 필터(시장·유형)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다. 그래서 청구한 해로 세는 통계와 승인율, 심사 기간이 다릅니다.</p>
     </div>
   );
 }

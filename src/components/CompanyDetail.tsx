@@ -1,3 +1,4 @@
+import type { SplitFile } from '@/lib/offer-split';
 import { offeredShares } from '@/lib/clean';
 import { Fragment, type ReactNode } from 'react';
 import { BidMix } from './BidMix';
@@ -86,7 +87,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues }: { asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues, sold }: { sold?: SplitFile[string]; asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index);
   const curRet = returnOf(r, r.prices.latest);
@@ -121,10 +122,12 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
   const p = r.profile;
   const val = valuationText(r.offer.valuation, r.offer.finalPrice, r.offer);
   // 신주·구주 비율은 신고서 때 주식수와 확정된 주식수가 같을 때만 보인다
-  const split = r.offer.shares && r.offer.secondaryShares != null && offeredShares(r) === r.offer.shares ? (() => {
-    const total = r.offer.shares!, old = r.offer.secondaryShares!, neu = total - old;
+  // 최종 투자설명서에서 읽은 주식수가 있으면 그것이 먼저 (공모 구조 화면과 같은 자료)
+  const doc = sold && 'f' in sold ? sold : undefined;
+  const split = doc || (r.offer.shares && r.offer.secondaryShares != null && offeredShares(r) === r.offer.shares) ? (() => {
+    const total = doc ? doc.f + doc.o : r.offer.shares!, old = doc ? doc.o : r.offer.secondaryShares!, neu = total - old;
     const pc = (x: number) => `${(x / total * 100).toFixed(2)}%`;
-    return [`신주모집 ${neu.toLocaleString('ko-KR')}주 (${pc(neu)})`, `구주매출 ${old.toLocaleString('ko-KR')}주 (${pc(old)})`];
+    return [...(neu ? [`신주모집 ${neu.toLocaleString('ko-KR')}주 (${pc(neu)})`] : []), ...(old ? [`구주매출 ${old.toLocaleString('ko-KR')}주 (${pc(old)})`] : [])];
   })() : undefined;
   const soon = pending(r, today);
   /** 아직 없는 값: 언제 나오는지 (상장 전), 아니면 줄표 */

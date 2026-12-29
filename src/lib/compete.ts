@@ -11,11 +11,11 @@ const listedIn = (rs: IpoRecord[], r: YearRange) => rs.filter(x => x.listingType
 const byLead = (rs: IpoRecord[]) => {
   const m = new Map<string, IpoRecord[]>();
   for (const r of rs) for (const b of leadBrokers(r)) m.set(b, [...(m.get(b) ?? []), r]);
-  return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+  return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ko'));
 };
 /** 표의 칸을 눌렀을 때 보여 줄 회사 (날짜 오름차순: 사용자 결정, 2026-12-29) */
 export interface PickCo { id: string; name: string; market: IpoRecord['market']; brokers: string }
-const oldestFirst = (rs: IpoRecord[]) => [...rs].sort((a, b) => (a.dates.listing ?? '').localeCompare(b.dates.listing ?? ''));
+const oldestFirst = (rs: IpoRecord[]) => [...rs].sort((a, b) => (a.dates.listing ?? '').localeCompare(b.dates.listing ?? '', 'ko'));
 const toCo = (r: IpoRecord): PickCo => ({ id: r.id, name: r.name, market: r.market, brokers: leadBrokers(r).join('·') });
 const groupCos = (rs: IpoRecord[], keysOf: (r: IpoRecord) => string[]) => {
   const out: Record<string, PickCo[]> = {};
@@ -46,7 +46,7 @@ export function sectorExpertise(records: IpoRecord[], codes: Record<string, stri
 /** 테마별 딜 수와 대표주관 순위. 불러올 때 회사마다 대표 테마 하나로 정해진다. themes: 회사 id → 테마 (수집 전 회사는 없음) */
 export function themeExpertise(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange) {
   const rs = listedIn(records, range);
-  const covered = rs.filter(r => themes[r.id]);
+  const covered = rs.filter(r => themes[r.id]?.some(t => groupOf(t)));
   const rows = THEMES.map(theme => {
     const xs = covered.filter(r => themes[r.id].includes(theme));
     return { theme, group: groupOf(theme)!, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length,
@@ -58,7 +58,7 @@ export function themeExpertise(records: IpoRecord[], themes: Record<string, stri
 /** 테마별을 섹터별처럼: 증권사 × 테마 (group을 주면 '전체'는 테마 분야, 그 밖은 그 분야의 테마). 칸에는 그 회사들 (날짜 오름차순: 사용자 결정, 2026-12-29) */
 export function themeMatrix(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange, group?: string) {
   const rs = listedIn(records, range);
-  const covered = rs.filter(r => themes[r.id]);
+  const covered = rs.filter(r => themes[r.id]?.some(t => groupOf(t)));
   const colsOf = (r: IpoRecord) => [...new Set(group === undefined ? themes[r.id].filter(t => groupOf(t)) : group === '전체' ? themes[r.id].map(t => groupOf(t)!).filter(Boolean) : themes[r.id].filter(t => groupOf(t) === group))];
   const order = group === '전체' ? THEME_GROUPS.map(g => g.group) : THEMES;
   const xs = covered.filter(r => colsOf(r).length);
@@ -106,7 +106,7 @@ export function approvalRates(records: IpoRecord[], range: YearRange) {
   return [...m].map(([broker, c]) => {
     const total = c.approved + c.rejected + c.withdrawn;
     return { broker, total, ...c, approvalRate: c.approved / total, withdrawalRate: c.withdrawn / total };
-  }).sort((a, b) => b.total - a.total || a.broker.localeCompare(b.broker))
+  }).sort((a, b) => b.total - a.total || a.broker.localeCompare(b.broker, 'ko'))
     .slice(0, 20);
 }
 

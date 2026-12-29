@@ -40,7 +40,7 @@ export function detectScheduleChanges(prev: IpoRecord[], next: IpoRecord[], at: 
 /** 새로 찾은 변경을 앞에 붙이고, 30일 지난 것은 버린다 */
 export function mergeScheduleChanges(old: ScheduleChange[], found: ScheduleChange[], today: string): ScheduleChange[] {
   const cut = addDays(today, -30);
-  return [...found, ...old].filter(c => c.at.slice(0, 10) >= cut).sort((a, b) => b.at.localeCompare(a.at));
+  return [...found, ...old].filter(c => c.at.slice(0, 10) >= cut).sort((a, b) => b.at.localeCompare(a.at, 'ko'));
 }
 
 /** 최근 7일 안에 일정이 바뀐 회사: id → 변경 목록 (최근 것 먼저) */

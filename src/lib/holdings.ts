@@ -99,7 +99,7 @@ export function visibleHoldings(rows: Holding[], today: string): Holding[] {
   const yearAgo = addDays(today, -365);
   return rows
     .filter(r => !r.sellableFrom || r.sellableFrom >= yearAgo || (r.until !== undefined && r.until >= today))
-    .sort((a, b) => (a.sellableFrom ?? '9999').localeCompare(b.sellableFrom ?? '9999'));
+    .sort((a, b) => (a.sellableFrom ?? '9999').localeCompare(b.sellableFrom ?? '9999', 'ko'));
 }
 
 export interface HoldingValue { cost?: number; price?: number; priceDate?: string; ret?: number; gain?: number; belowStrike?: boolean }

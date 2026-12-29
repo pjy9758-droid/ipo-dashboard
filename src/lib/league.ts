@@ -56,10 +56,10 @@ export function leagueTable(records: IpoRecord[], year: number | null, key: Leag
     }
   }
   const rows: LeagueRow[] = [...by.values()].map(({ leadTotals, ...row }) => ({
-    ...row, dealList: row.dealList.sort((a, b) => b.date.localeCompare(a.date)), share: total ? row.amount / total : 0, feeRate: row.fee && row.amount ? row.fee / row.amount : null,
+    ...row, dealList: row.dealList.sort((a, b) => b.date.localeCompare(a.date, 'ko')), share: total ? row.amount / total : 0, feeRate: row.fee && row.amount ? row.fee / row.amount : null,
     avgLeadDeal: leadTotals.length ? leadTotals.reduce((a, b) => a + b, 0) / leadTotals.length : null,
   }));
   const v = (x: LeagueRow) => (key === 'amount' ? x.amount : key === 'fee' ? x.fee : x.deals.lead);
-  rows.sort((a, b) => v(b) - v(a) || b.amount - a.amount || a.broker.localeCompare(b.broker));
+  rows.sort((a, b) => v(b) - v(a) || b.amount - a.amount || a.broker.localeCompare(b.broker, 'ko'));
   return { rows, deals, missing, total };
 }

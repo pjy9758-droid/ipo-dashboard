@@ -36,7 +36,7 @@ function group(records: IpoRecord[], today: string, keyOf: (listing: string) => 
     const firstDay = firstDayMix(rs);
     const comps = rs.map(r => r.results.institutionalCompetition).filter((x): x is number => x != null);
     const retail = rs.map(r => r.results.retailCompetition).filter((x): x is number => x != null);
-    return { quarter, listed: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band, medianComp: median(comps), compCount: comps.length, medianRetail: median(retail), firstDay };
+    return { quarter, listed: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')), band, medianComp: median(comps), compCount: comps.length, medianRetail: median(retail), firstDay };
   });
 }
 

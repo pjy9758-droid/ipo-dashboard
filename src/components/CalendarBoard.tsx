@@ -40,11 +40,11 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
   const soon = addDays(today, 14);
   const nextN = events.filter(e => e.start > today && e.start <= soon).length;
   // 휴대폰: 누른 날, 없으면 오늘(이번 달)부터 일정이 있는 첫날. 검색 중이면 그 달의 결과를 모두
-  const byKind = (a: (typeof events)[number], b: (typeof events)[number]) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.start.localeCompare(b.start) || a.name.localeCompare(b.name);
+  const byKind = (a: (typeof events)[number], b: (typeof events)[number]) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind) || a.start.localeCompare(b.start, 'ko') || a.name.localeCompare(b.name, 'ko');
   const on = (d: string) => inMonth.filter(e => e.start <= d && e.end >= d).sort(byKind);
   const days = weeks.flat().filter(d => d.slice(0, 7) === mm), thisMonth = mm === today.slice(0, 7), from = days.filter(d => !thisMonth || d >= today);
   const picked = day && day.slice(0, 7) === mm ? day : from.find(d => on(d).length) ?? (thisMonth ? today : days[0]);
-  const listed = q.trim() ? [...inMonth].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)) : on(picked);
+  const listed = q.trim() ? [...inMonth].sort((a, b) => a.start.localeCompare(b.start, 'ko') || a.name.localeCompare(b.name, 'ko')) : on(picked);
   const md = (d: string) => `${Number(d.slice(5, 7))}.${Number(d.slice(8))}`;
   const move = (d: number) => setYm(({ y, m }) => { const t = y * 12 + (m - 1) + d; return { y: Math.floor(t / 12), m: (t % 12) + 1 }; });
   const chip = (on: boolean) => `${s.chip} ${on ? s.on : ''}`;

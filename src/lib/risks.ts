@@ -76,7 +76,7 @@ export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEn
   }
   const ex = new Map<string, RiskRow['examples']>();
   const recent = es.filter(e => (e.r.dates.listing ?? '') >= since)
-    .sort((a, b) => (b.r.dates.listing ?? '').localeCompare(a.r.dates.listing ?? ''));
+    .sort((a, b) => (b.r.dates.listing ?? '').localeCompare(a.r.dates.listing ?? '', 'ko'));
   for (const e of recent) {
     const used = new Set<string>();
     for (const t of e.titles) {
@@ -88,7 +88,7 @@ export function riskBenchmark(records: IpoRecord[], risks: Record<string, RiskEn
   }
   const companies = es.length;
   const rows = [...by].map(([category, ids]) => ({ category, count: ids.size, share: companies ? ids.size / companies : 0, examples: ex.get(category) ?? [] }));
-  return { companies, rows: rows.sort((a, b) => b.count - a.count || a.category.localeCompare(b.category)) };
+  return { companies, rows: rows.sort((a, b) => b.count - a.count || a.category.localeCompare(b.category, 'ko')) };
 }
 
 export interface TitleRow { title: string; category: string; count: number; companies: { id: string; name: string }[] }
@@ -109,7 +109,7 @@ export function themeTitles(records: IpoRecord[], risks: Record<string, RiskEntr
   return [...by.values()].filter(g => g.companies.length >= 2).map(g => {
     const title = [...g.titles].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0][0];
     return { title, category: riskCategory(title), count: g.companies.length, companies: g.companies };
-  }).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title)).slice(0, limit);
+  }).sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, 'ko')).slice(0, limit);
 }
 
 /** 특례 상장 신고서는 기타위험에 '기술성장기업 상장요건 적용 위험' 같은 제목을 거의 빠짐없이 쓴다.

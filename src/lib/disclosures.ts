@@ -29,7 +29,7 @@ export function searchDisclosures<T extends DisclosureRow>(rows: T[], q: string,
   return rows
     .filter(r => !key || r.company.replace(/\s/g, '').toLowerCase().includes(key))
     .filter(r => !kinds.length || kinds.includes(classifyDisclosure(r)))
-    .sort((a, b) => b.rceptNo.localeCompare(a.rceptNo));
+    .sort((a, b) => b.rceptNo.localeCompare(a.rceptNo, 'ko'));
 }
 
 /** 회사별 10년치 파일 한 줄: [접수번호, 보고서명, 제출인(회사 자신이면 비움), 비고]. 날짜는 접수번호 앞 8자리 */

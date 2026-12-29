@@ -142,7 +142,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
         <table className={`${s.table} ${s.rvT}`}>
-          <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인률</th><th className={s.r}>평균 심사 기간</th></tr></thead>
+          <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인율<small className={s.base}>청구 기준</small></th><th className={s.r}>평균 심사 기간<small className={s.base}>청구 기준</small></th></tr></thead>
           <tbody><Roll>
             {years.map(y => <Fragment key={y.year}>
               <tr data-testid={`y-${y.year}`} data-detail="" className={y.filed ? s.clickRow : undefined} onClick={() => y.filed && setRvYear(rvYear === y.year ? 0 : y.year)}>
@@ -173,7 +173,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   );
 }
 
-/** 예비심사 표의 청구, 심사 결과 막대, 승인률, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
+/** 예비심사 표의 청구, 심사 결과 막대, 승인율, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
 function ReviewCells({ v, max }: { v: Pick<YearStats, 'filed' | 'approved' | 'rejected' | 'withdrawn' | 'avgReviewDays'>; max: number }) {
   const decided = v.approved + v.rejected + v.withdrawn;
   return <>

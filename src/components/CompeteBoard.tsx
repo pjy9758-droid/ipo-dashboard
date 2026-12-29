@@ -101,12 +101,12 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
       )}
       {view === 'sector' && by === 'theme' && (
         <div data-box="" data-testid="themes">
-          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. (확인 {tm.covered}곳 / 상장 {tm.listed}곳)</p>
+          <p className={s.panelCap}>증권신고서 사업 내용으로 나눈 테마이고 회사마다 대표 테마 하나만 셉니다. 칸을 누르면 회사가 나오고, 옆으로 밀면 테마 전체가 보입니다. 테마를 확인한 {tm.covered}곳만 세고, 나머지 상장 {tm.listed - tm.covered}곳은 뺐습니다.</p>
           {tm.rows.length ? (
         <HScroll className={s.scroll}>
           <table className={`${s.table} ${s.fixed} ${s.wide} ${s.narrow}`}>
             <colgroup><col style={{ width: 72 }} /><col style={{ width: 48 }} /><col style={{ width: 116 }} />{tm.cols.map(x => <col key={x} style={{ width: 70 }} />)}</colgroup>
-            <thead><tr><th>증권사</th><th className={s.r}>상장</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
+            <thead><tr><th>증권사</th><th className={s.r}>테마<br />확인</th><th>주력 테마</th>{tm.cols.map(x => <th key={x} className={`${s.r} ${s.secTh}`}>{x}</th>)}</tr></thead>
             <tbody><Roll>
               {[{ broker: '전체', total: tm.totals.total, top: tm.cols[0], cells: tm.totals.companies }, ...tm.rows].map(r => (
               <Fragment key={r.broker}>
@@ -162,7 +162,7 @@ export function CompeteBoard({ records: all, codes, themes = {}, today, asOf }: 
           <p className={s.panelCap}>상장주선인 기준, 결과가 나온 해, 승인율은 승인 ÷ (승인 + 미승인 + 철회)</p>
         <div className={s.scroll}>
           <table className={`${s.table} ${s.rateT} ${s.rateNarrow}`}>
-            <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.mixTh}>구성 <small className={s.mixKey}><i className={s.mixOk} />승인 <i className={s.mixNo} />미승인 <i className={s.mixOut} />철회</small></th><th className={s.r}>승인율</th><th className={s.r}>철회율</th></tr></thead>
+            <thead><tr><th>증권사</th><th className={s.r}>결과</th><th className={s.r}>승인</th><th className={s.r}>미승인</th><th className={s.r}>철회</th><th className={s.mixTh}>구성 <small className={s.mixKey}><i className={s.mixOk} />승인 <i className={s.mixNo} />미승인 <i className={s.mixOut} />철회</small></th><th className={s.r}>승인율<small className={s.base}>결과 기준</small></th><th className={s.r}>철회율<small className={s.base}>결과 기준</small></th></tr></thead>
             <tbody><Roll>{approval.map(r => (
               <tr key={r.broker}>
                 <td className={s.yr}>{r.broker}</td><td className={s.r}>{r.total}</td><td className={s.r}>{r.approved}</td>

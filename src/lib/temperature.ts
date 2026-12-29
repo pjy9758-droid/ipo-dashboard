@@ -16,7 +16,7 @@ function done(records: IpoRecord[], today: string) {
     const fd = returnOf(r, r.prices.firstDayClose), c = r.results.institutionalCompetition;
     return r.listingType === 'general' && r.dates.listing && r.dates.listing < today && c != null && fd != null && plausibleFirstDay(fd)
       ? [{ id: r.id, name: r.name, listing: r.dates.listing, c, lock: r.results.lockupRatio, fd }] : [];
-  }).sort((a, b) => b.listing.localeCompare(a.listing));
+  }).sort((a, b) => b.listing.localeCompare(a.listing, 'ko'));
 }
 function stats(rows: ReturnType<typeof done>): TempStats {
   const locks = rows.map(x => x.lock).filter((x): x is number => x != null);

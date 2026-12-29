@@ -53,7 +53,7 @@ export function estimateRows(records: IpoRecord[], data: EstimatesFile['byId'], 
         return { year: y, used: e.used.includes(Number(y)), est: f, act: o, revRate: o ? achievement(f.rev, o.rev) : null, netRate: o ? achievement(f.net, o.net) : null };
       }) });
   }
-  return rows.sort((a, b) => b.listing.localeCompare(a.listing));
+  return rows.sort((a, b) => b.listing.localeCompare(a.listing, 'ko'));
 }
 
 const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -65,7 +65,7 @@ export function brokerAccuracy(rows: EstimateRow[], minDeals = 3) {
   return [...by].filter(([, xs]) => xs.length >= minDeals).map(([broker, xs]) => {
     const net = xs.flatMap(x => (x.netRate == null ? [] : [x.netRate]));
     return { broker, count: xs.length, revMedian: median(xs.flatMap(x => (x.revRate == null ? [] : [x.revRate]))), netMedian: median(net), hit: net.length ? net.filter(v => v >= 1).length / net.length : null };
-  }).sort((a, b) => b.count - a.count || a.broker.localeCompare(b.broker));
+  }).sort((a, b) => b.count - a.count || a.broker.localeCompare(b.broker, 'ko'));
 }
 
 export { median as medianOf };

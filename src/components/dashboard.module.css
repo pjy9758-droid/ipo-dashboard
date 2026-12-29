@@ -102,6 +102,7 @@
 .factGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--g200); }
 .fact { display: flex; flex-direction: column; gap: 6px; padding: 16px 14px 16px 0; border-bottom: 1px solid var(--g100); min-width: 0; }
 .fact span { font-size: var(--t-label); color: var(--g600); word-break: keep-all; }
+.fact span small { margin-left: 5px; font-size: var(--t-note); color: var(--g500); white-space: nowrap; }
 .fact b { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .fact b small { font-size: var(--t-note); color: var(--g500); font-weight: 500; margin-left: 6px; }
 .up { color: var(--up); }

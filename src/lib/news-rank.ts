@@ -31,5 +31,5 @@ export function rankNews(news: NewsItem[], policy: NewsItem[], records: IpoRecor
     return tag ? { ...x, tag } : { ...x };
   });
   const first = (x: RankedNews) => (x.tag && x.published.slice(0, 10) >= recent ? 0 : 1);
-  return tagged.sort((a, b) => first(a) - first(b) || b.published.localeCompare(a.published));
+  return tagged.sort((a, b) => first(a) - first(b) || b.published.localeCompare(a.published, 'ko'));
 }

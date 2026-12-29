@@ -29,7 +29,7 @@ export function listedDetail(records: IpoRecord[], float: Record<string, FloatEn
 export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
   const y = +today.slice(0, 4), jan = (n: number) => `${y - n}-01-01`, from = `${openYear(today)}-01-01`;   // 3월까지는 작년 상장과 심사 결과도 목록에 이어 보인다
   // 시장 하나만 골라도 '최근 10곳'(상장 성적, 온도계)이 차게, 시장마다 최근 상장한 일반 기업 10곳은 오래됐어도 성적을 보낸다
-  const done = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+  const done = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko'));
   const keep = new Set([...new Set(done.map(r => r.market))].flatMap(m => { const xs = done.filter(r => r.market === m); return [...xs.slice(0, 10), ...xs.filter(r => r.results.institutionalCompetition != null).slice(0, 10)].map(r => r.id); }));
   const m11 = +today.slice(5, 7) - 11, year12 = m11 > 0 ? `${y}-${String(m11).padStart(2, '0')}-01` : `${y - 1}-${String(m11 + 12).padStart(2, '0')}-01`;   // 월별 그래프의 첫 달: 막대를 누르면 회사가 나온다
   return records.flatMap(r => {

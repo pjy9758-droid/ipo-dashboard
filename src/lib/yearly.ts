@@ -76,7 +76,7 @@ export interface PeriodPricing { key: string; label: string; general: number; re
 export function pricingByPeriod(records: IpoRecord[], today: string, unit: PeriodUnit, year = Number(today.slice(0, 4))): PeriodPricing[] {
   const gen = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today);
   const row = (key: string, label: string, rs: IpoRecord[]): PeriodPricing => ({
-    key, label, general: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)), band: bandMix(rs), firstDay: firstDayMix(rs), medianInst: medianInstitutionalCompetition(rs), medianRetail: medianOf(nums(rs.map(r => r.results.retailCompetition))),
+    key, label, general: rs.length, records: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')), band: bandMix(rs), firstDay: firstDayMix(rs), medianInst: medianInstitutionalCompetition(rs), medianRetail: medianOf(nums(rs.map(r => r.results.retailCompetition))),
     avgLockup: mean(nums(rs.map(r => r.results.lockupRatio))),
     avgFirstDay: mean(nums(rs.map(r => ret(r, r.prices.firstDayClose))).filter(plausibleFirstDay)),
   });

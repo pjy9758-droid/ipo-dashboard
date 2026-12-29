@@ -30,7 +30,7 @@ describe('sizeShare', () => {
   });
   it('co-lead deals split the amount evenly so amount shares add up to 100%', () => {
     const b = sizeShare([L('a', ['NH투자증권', '삼성증권'], '2025-01-10', { offer: { amountKrw: 100e8 } })], R)[0];
-    expect(b.ranks.map(x => [x.broker, x.n, x.amount])).toEqual([['NH', 1, 50e8], ['삼성', 1, 50e8]]);
+    expect(b.ranks.map(x => [x.broker, x.n, x.amount])).toEqual([['삼성', 1, 50e8], ['NH', 1, 50e8]]);
   });
 });
 
@@ -136,3 +136,8 @@ describe('themeMatrix: every theme as a column', () => {
   });
 });
 
+
+it('테마 확인 수에는 신고서를 읽었어도 테마를 정하지 못한 회사를 넣지 않는다: 표의 전체 줄과 같다', () => {
+  const rs = ['a', 'b', 'c'].map(id => rec({ id, name: id, listingType: 'general', dates: { listing: '2025-03-02' }, offer: { underwriters: ['삼성증권'] } as never })); const m = themeMatrix(rs, { a: ['로봇'], b: [] }, { from: 2025, to: 2025 } as never);
+  expect([m.covered, m.listed, m.totals.total]).toEqual([1, 3, 1]);
+});

@@ -25,6 +25,6 @@ export function searchCompanies(index: SearchItem[], q: string, limit = 8): Sear
   const rank = (x: SearchItem) => { const n = norm(x.n); return n.startsWith(k) ? 0 : n.includes(k) || x.f?.some(f => norm(f).includes(k)) ? 1 : x.b.some(b => norm(b).includes(k) || firms.includes(b)) ? 2 : -1; };
   const order = (x: SearchItem) => { const r = rank(x); return r < 0 ? r : r + (x.sp ? 10 : 0); };
   return index.map(x => ({ x, r: order(x) })).filter(o => o.r >= 0)
-    .sort((a, b) => a.r - b.r || b.x.d.localeCompare(a.x.d) || a.x.n.localeCompare(b.x.n))
+    .sort((a, b) => a.r - b.r || b.x.d.localeCompare(a.x.d, 'ko') || a.x.n.localeCompare(b.x.n, 'ko'))
     .slice(0, limit).map(o => o.x);
 }

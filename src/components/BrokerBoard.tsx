@@ -97,7 +97,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       if (sort.key === 'name') return sort.dir === 'asc' ? a.localeCompare(b, 'ko') : b.localeCompare(a, 'ko');
       // 같으면 왼쪽 승인 → 왼쪽 청구 → 오른쪽 승인 → 오른쪽 청구 → 이름
       return d * (val(b, sort) - val(a, sort)) || v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
-        || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b);
+        || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b, 'ko');
     });
   const sortBy = (side: 0 | 1, key: Sort['key']) => setSort(x => x.side === side && x.key === key
     ? { ...x, dir: x.dir === 'desc' ? 'asc' : 'desc' } : { side, key, dir: key === 'name' ? 'asc' : 'desc' });

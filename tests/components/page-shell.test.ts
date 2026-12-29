@@ -676,3 +676,10 @@ describe('월별 예비심사 막대 위 숫자 (2026-12-29: 평균 점선이 �
 it('휴대폰에서 추정 실적 표는 표 안에서만 옆으로 밀린다 (2026-12-29: 화면 전체가 옆으로 밀렸다)', () => {
   expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/@media \(max-width: 720px\) \{ \.estBox \{ overflow-x: auto; \} \}/);
 });
+
+it('유사 딜 찾기와 추정 실적 표는 좁은 PC와 태블릿에서도 상자 밖으로 나가지 않는다 (2026-12-29)', () => {
+  const d = readFileSync('src/components/deals.module.css', 'utf8'), r = readFileSync('src/components/risks.module.css', 'utf8');
+  expect(d).toMatch(/min-width: 641px\) and \(max-width: 1080px\) \{ \.dealT\.dealT td\.biz \{ min-width: 110px/); expect(d).not.toMatch(/\.two > \* \{ overflow-x: auto/);
+  expect(d).toMatch(/td:first-child a \{ white-space: nowrap; \}/);   // 회사 이름은 중간에서 끊지 않는다
+  expect(r).toMatch(/\.estBox\.estBox thead th \{ top: auto; \}/); expect(r).toMatch(/min-width: 961px\) and \(max-width: 1023px\) \{ \.est\.est/);
+});

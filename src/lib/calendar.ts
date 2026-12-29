@@ -56,8 +56,8 @@ export interface Segment { event: CalEvent; col: number; span: number; lane: num
 export function weekSegments(events: CalEvent[], week: string[]): Segment[] {
   const first = week[0], last = week[6];
   const inWeek = events.filter(e => e.start <= last && e.end >= first)
-    .sort((a, b) => (a.start < first ? first : a.start).localeCompare(b.start < first ? first : b.start)
-      || b.end.localeCompare(a.end) || a.name.localeCompare(b.name));
+    .sort((a, b) => (a.start < first ? first : a.start).localeCompare(b.start < first ? first : b.start, 'ko')
+      || b.end.localeCompare(a.end, 'ko') || a.name.localeCompare(b.name, 'ko'));
   const lanes: string[] = [];   // 줄마다 마지막으로 차지한 날짜
   const out: Segment[] = [];
   for (const e of inWeek) {

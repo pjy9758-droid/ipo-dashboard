@@ -387,3 +387,9 @@ describe('확정공모가 아래 밴드 위치', () => {
     expect(show({ finalPrice: 8000 })).toBeUndefined();
   });
 });
+
+it('신주·구주는 최종 투자설명서에서 읽은 주식수가 먼저다 (공모 구조 화면과 같은 자료)', () => {
+  const r = rec({ ...full, offer: { ...full.offer, secondaryShares: undefined } }); const val = () => [...document.querySelectorAll('dt')].find(d => d.textContent === '신주·구주')!.nextElementSibling!.textContent;
+  render(<CompanyDetail record={r} today="2026-12-24" />); expect(val()).toBe('—'); cleanup();
+  render(<CompanyDetail record={r} today="2026-12-24" sold={{ f: 2_250_000, o: 0, no: '1' }} />); expect(val()).toContain('신주모집 2,250,000주 (100.00%)'); expect(val()).not.toContain('구주매출');
+});

@@ -74,9 +74,9 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       </header>
       <FilterBar>
         <FilterGroup label="회사" aria="회사명으로 찾기"><input type="search" aria-label="회사명 검색" className={l.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} /></FilterGroup>
-        <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={year} onChange={e => { setQ(''); setYear(e.target.value); }}>{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
-        <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(pickFrom([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
-        <FilterGroup label="구분" aria="구주매출로 고르기">{[['', '전체'], ['1', '구주매출 있는 곳만']].map(([v, n]) => <button key={n} type="button" aria-pressed={sale === v} onClick={() => setSale(v)}>{n}</button>)}</FilterGroup>
+        <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={find ? '' : year} onChange={e => { setQ(''); setYear(e.target.value); }}>{find && <option value="">전체</option>}{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
+        <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={!!find || markets.includes(m)} onClick={() => { setQ(''); setMarkets(pickFrom([...MARKETS], find ? [...MARKETS] : markets, m)); }}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
+        <FilterGroup label="구분" aria="구주매출로 고르기">{[['', '전체'], ['1', '구주매출 있는 곳만']].map(([v, n]) => <button key={n} type="button" aria-pressed={find ? v === '' : sale === v} onClick={() => { setQ(''); setSale(v); }}>{n}</button>)}</FilterGroup>
       </FilterBar>
       <div data-box="" data-testid="ratio-sum">
         <div className={s.four}><Roll>

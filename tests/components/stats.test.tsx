@@ -335,8 +335,9 @@ describe('예비심사: 연도를 누르면 증권사별', () => {
   const rs = [mk('a', ['한국투자증권'], 'approved'), mk('b', ['한국투자증권', '삼성증권'], 'withdrawn'), mk('c', ['삼성증권'], undefined), mk('d', ['한국투자증권'], 'approved', { listingType: 'spac' })];
   const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="review" />); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); };
   const texts = () => screen.getAllByTestId('review-broker').map(r => [...r.querySelectorAll('th, td')].map(c => c.textContent));
-  it('청구가 많은 증권사부터, 공동주관은 각각 세고 승인률까지 보인다', () => {
+  it('청구가 많은 증권사부터, 공동주관은 각각 세고 승인율까지 보인다', () => {
     open(); const t = texts(); expect(t.map(x => [x[0], x[1], x[3]])).toEqual([['한투', '3', '67%'], ['삼성', '2', '0%']]);
+    expect(screen.getByTestId('review').querySelector('thead')!.textContent).toMatch(/승인율청구 기준평균 심사 기간청구 기준/);
     expect(t[0][2]).toContain('승인 2'); expect(t[1][2]).toContain('대기 1'); expect(screen.getByTestId('review').textContent).toContain('공동주관');
   });
   it('이름을 누르면 그 증권사의 심사 이력으로 간다', () => { open(); expect(screen.getByRole('link', { name: '한투' }).getAttribute('href')).toMatch(new RegExp(`^/brokers/?\\?y2=2025&broker=${encodeURIComponent('한투')}$`)); });

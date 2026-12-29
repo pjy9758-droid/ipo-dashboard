@@ -124,3 +124,10 @@ describe('휴대폰 카드: 공모를 펼친 두 막대 (사용자 결정, 2026-
     expect(nums('가')).toEqual(['신주 75.0억 75.0%', '구주 25.0억 25.0%']); expect(card('가').textContent).toContain('공모비율 미확인');
   });
 });
+
+it('이름으로 찾는 동안 연도는 전체, 시장과 구분도 모두로 보이고, 하나를 고르면 검색이 지워진다', () => {
+  render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); const box = screen.getByRole('searchbox', { name: '회사명 검색' }) as HTMLInputElement, year = screen.getByLabelText('상장 연도') as HTMLSelectElement, on = (n: string) => screen.getByRole('button', { name: n }).getAttribute('aria-pressed');
+  fireEvent.click(screen.getByRole('button', { name: '코스닥' })); fireEvent.change(box, { target: { value: '라' } });
+  expect(year.selectedOptions[0].textContent).toBe('전체'); expect([on('코스피'), on('코스닥'), on('전체')]).toEqual(['true', 'true', 'true']);
+  fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(box.value).toBe(''); expect(year.value).toBe('2026');
+});

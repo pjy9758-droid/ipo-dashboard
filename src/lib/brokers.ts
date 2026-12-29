@@ -99,9 +99,9 @@ export function brokerTable(records: IpoRecord[], year: number, types: ListingTy
     row.approvalRate = decided ? row.approved / decided : null;
     row.filedRank = fr.get(row.broker)!;
     row.approvedRank = ar.get(row.broker)!;
-    row.companies.sort((a, b) => b.filed.localeCompare(a.filed));
+    row.companies.sort((a, b) => b.filed.localeCompare(a.filed, 'ko'));
   }
-  return { rows: [...by.values()].sort((a, b) => b.filed - a.filed || a.broker.localeCompare(b.broker)) };
+  return { rows: [...by.values()].sort((a, b) => b.filed - a.filed || a.broker.localeCompare(b.broker, 'ko')) };
 }
 
 type Tally = Pick<BrokerRow, 'filed' | Bucket | 'approvalRate'>;

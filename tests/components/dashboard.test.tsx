@@ -814,7 +814,8 @@ describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const row = screen.getByTestId('watch'), facts = screen.getByTestId('facts');
     expect(screen.getByTestId('trend').nextElementSibling).toBe(row); expect(row.firstElementChild).toBe(facts);
-    expect(screen.getAllByTestId('fact').map(f => f.querySelector('span')!.textContent)).toEqual(['예비심사 청구', '평균 심사 기간', '심사 승인률', '미승인·철회율', '공모금액 합계', '상장']);
+    expect(screen.getAllByTestId('fact').map(f => f.querySelector('span')!.textContent)).toEqual(['예비심사 청구', '평균 심사 기간결과일 기준', '심사 승인율결과일 기준', '미승인·철회율결과일 기준', '공모금액 합계', '상장']);
+    expect(facts.textContent).toContain('청구한 해로 세는 통계와');   // 청구한 해로 세는 통계와 숫자가 다른 까닭 (2026-12-29)
   });
 });
 

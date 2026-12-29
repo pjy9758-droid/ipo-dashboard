@@ -18,7 +18,7 @@ export function QuarterPricing({ rows, today }: { rows: IpoRecord[]; today: stri
   const thisYear = Number(today.slice(0, 4)), mm = today.slice(5, 7);
   const [unit, setUnit] = useUrlState<PeriodUnit>('unit', 'quarter', { ok: u => UNITS.some(([k]) => k === u) });
   const [year, setYear] = useUrlState('year', openYear(today), { ok: y => y >= 2016 && y <= thisYear });
-  const items = useMemo(() => pricingByPeriod(rows, today, unit, year).sort((a, b) => a.key.localeCompare(b.key)).map(p => ({ ...p, name: periodName(p.key), listed: p.general })), [rows, today, unit, year]);
+  const items = useMemo(() => pricingByPeriod(rows, today, unit, year).sort((a, b) => a.key.localeCompare(b.key, 'ko')).map(p => ({ ...p, name: periodName(p.key), listed: p.general })), [rows, today, unit, year]);
   const now = unit === 'year' ? `${thisYear}` : unit === 'quarter' ? `${thisYear}Q${Math.ceil(Number(mm) / 3)}` : `${thisYear}-${mm}`;
   return (
     <>

@@ -76,5 +76,5 @@ export function performanceBy(records: IpoRecord[], factor: Factor, o: { from: n
   if (factor !== 'broker') return BUCKETS[factor].map(b => summarize(b.key, b.label, rs.filter(b.test), o.long));
   const by = new Map<string, IpoRecord[]>();
   for (const r of rs) for (const b of leadBrokers(r)) by.set(b, [...(by.get(b) ?? []), r]);
-  return [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 10).map(([b, xs]) => summarize(b, b, xs, o.long));
+  return [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ko')).slice(0, 10).map(([b, xs]) => summarize(b, b, xs, o.long));
 }

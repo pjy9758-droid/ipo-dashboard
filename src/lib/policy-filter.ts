@@ -41,7 +41,7 @@ export function onePerTopic<T extends { title: string; published: string }>(item
   const day = (x: T) => Date.parse(x.published.slice(0, 10)) / 86400000;
   const groups: { topic: number; last: number; best: T }[] = [];
   const out = new Set<T>();
-  for (const x of [...items].sort((a, b) => b.published.localeCompare(a.published))) {
+  for (const x of [...items].sort((a, b) => b.published.localeCompare(a.published, 'ko'))) {
     const topic = TOPICS.findIndex(re => re.test(x.title));
     const g = topic < 0 ? undefined : groups.find(o => o.topic === topic && o.last - day(x) <= 7);
     if (!g) { groups.push({ topic, last: day(x), best: x }); continue; }

@@ -40,7 +40,7 @@ export function applyMergers(records: IpoRecord[], mergers: Merger[], today: str
     const k = kind[src.links.kind ?? ''], day = src.reviewOutcome === 'approved' ? k?.listing : undefined;
     const r: IpoRecord = !k ? src : { ...src, dates: { ...src.dates, ...(day ? { listing: day } : {}) }, profile: { ...k.profile, ...src.profile }, financials: { ...(k.industry ? { industry: k.industry } : {}), ...src.financials } };
     const from = r.dates.preReviewFiled;
-    const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept))[0];
+    const m = [r.name, SAME[r.name] ?? r.name, ...(r.formerNames ?? [])].flatMap(n => by.get(key(n)) ?? []).filter(x => !from || (iso(x.rcept) >= from && daysBetween(from, iso(x.rcept)) <= 550)).sort((a, b) => b.rcept.localeCompare(a.rcept, 'ko'))[0];
     if (!m) return r;
     const ok = r.reviewOutcome === 'approved' ? m.listing : undefined, listing = day ?? r.dates.listing ?? ok;
     // KIND에 실적이 없으면 합병 결정 공시의 것으로

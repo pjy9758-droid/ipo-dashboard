@@ -21,7 +21,7 @@ export function listedRows(records: IpoRecord[], f: ListFilter, today: string): 
     if (f.broker && !leadBrokers(r).includes(f.broker)) return false;
     if (q && !r.name.includes(q)) return false;
     return true;
-  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko'));
 }
 
 export type ReviewKind = 'rejected' | 'withdrawn' | 'offerWithdrawn';
@@ -44,7 +44,7 @@ export function reviewRows(records: IpoRecord[], f: ListFilter, today: string): 
     const pf = r.dates.preReviewFiled, rr = r.dates.reviewResult;
     out.push({ r, kind, date, ...(pf && rr ? { days: daysBetween(pf, rr) } : {}) });
   }
-  return out.sort((a, b) => b.date.localeCompare(a.date));
+  return out.sort((a, b) => b.date.localeCompare(a.date, 'ko'));
 }
 
 const ret = returnOf;
@@ -92,7 +92,7 @@ export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): I
     if (x == null && y == null) return 0;
     if (x == null) return 1;
     if (y == null) return -1;
-    return k * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)));
+    return k * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko'));
   });
 }
 
