@@ -24,7 +24,7 @@ import { TableBox } from './TableBox';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
+const TYPES: ListingType[] = ALL_TYPES;
 
 /** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
 export function ListingsBoard({ records, today, asOf, pageYear }: { records: IpoRecord[]; today: string; asOf: string; /** 지난 연도 페이지: 그 해 회사만 받았으므로 다른 연도는 그 연도 페이지로 옮겨 간다 */ pageYear?: number }) {

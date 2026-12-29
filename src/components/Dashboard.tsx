@@ -32,7 +32,7 @@ import s from './dashboard.module.css';
 import x from './homeextras.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
+const TYPES: ListingType[] = ALL_TYPES;
 /** 처음 켜 둘 유형: 사이트 전체가 같다 (전체) */
 const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
 const START = '2016-01-01';

@@ -695,3 +695,7 @@ it('굴러가는 숫자는 낱말이 한 덩어리다: 자리마다 덩어리면
   const s = readFileSync('src/components/rollnumber.module.css', 'utf8'); expect(s.match(/\.d\.d \{[^}]*\}/)![0]).toMatch(/display: inline;/); expect(s.match(/\.w\.w \{[^}]*\}/)![0]).toMatch(/display: inline-block;/);
 });
 it('휴대폰에는 인쇄하기와 엑셀로 받기를 보이지 않는다 (사용자 결정, 2026-12-29)', () => { expect(readFileSync('src/components/xlsxbutton.module.css', 'utf8')).toContain('@media (max-width: 640px) { .tools { display: none; } }'); });
+describe('상장 유형 고르기 (사용자 지적, 2026-12-29)', () => {
+  it('순서는 한 곳(ALL_TYPES)에서만 정한다: 화면마다 일반, 스팩 / 일반, 스팩합병으로 달랐다', () => { for (const f of ['Dashboard', 'ListingsBoard', 'LeagueBoard', 'BrokerBoard', 'StatsBoard']) { const t = readFileSync(`src/components/${f}.tsx`, 'utf8'); expect([f, /\['general', '/.test(t), t.includes('ALL_TYPES')]).toEqual([f, false, true]); } });
+  it('휴대폰에서 누른 뒤 글자가 빨갛게 남지 않는다: 마우스를 올렸을 때의 색은 마우스가 있는 기기만', () => { const g = readFileSync('src/app/globals.css', 'utf8'); expect(g).toMatch(/@media \(hover: hover\) \{[^@]*button\[data-check\]:hover \{ color: var\(--accent\) !important; \}/); expect(g.match(/button\[data-check\]:hover/g)).toHaveLength(1); });
+});

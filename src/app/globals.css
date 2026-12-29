@@ -30,7 +30,7 @@ button[aria-pressed]:not([data-check]) {
   color: var(--g500) !important; border: 0 !important; border-bottom: 2px solid transparent !important;
   padding: 4px 2px !important; margin-right: 10px; cursor: pointer;
 }
-button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; }
+@media (hover: hover) { button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; } }
 button[aria-pressed="true"]:not([data-check]) { color: var(--g900) !important; border-bottom-color: var(--accent) !important; font-weight: 700; }
 /* 고른 것이 바뀌면 빨간 줄이 미끄러져 간다: 스크립트가 돌면 단추의 밑줄 대신 SlideLine pick이 맡는다 */
 [data-slid]:has(> [data-slide="pick"]) { position: relative; }
@@ -43,7 +43,7 @@ button[data-check] {
 }
 button[data-check][aria-pressed="true"] { border-bottom-color: var(--accent) !important; }
 button[data-check][aria-pressed="false"] { color: var(--g500) !important; }
-button[data-check]:hover { color: var(--accent) !important; }
+@media (hover: hover) { button[data-check]:hover { color: var(--accent) !important; } }
 /* 고르기 상자: 회색 바탕 대신 밑줄 + 작은 화살표 */
 select:not([multiple]) {
   appearance: none; -webkit-appearance: none;
