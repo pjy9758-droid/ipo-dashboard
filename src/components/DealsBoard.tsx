@@ -1,5 +1,6 @@
 'use client';
-import { isPicked, pickOrNone } from '@/lib/pick';
+import { filterOf, toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { IpoRecord, Market } from '@/lib/types';
@@ -34,7 +35,7 @@ const dealWhy = (x: { name: string; reason: string; filing?: boolean }) => [x.fi
 export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grades = {}, sectors = {} }: { sectors?: Record<string, string | undefined>; grades?: TechGrades; records: IpoRecord[]; today: string; asOf: string; themes?: ThemeInfo; peers?: Record<string, AiPeers> }) {
   const thisYear = Number(today.slice(0, 4));
   const [from, setFrom] = useUrlState('since', thisYear - 2, { ok: y => y >= 2016 && y <= thisYear });
-  const [markets, setMarkets] = useUrlState<Market[]>('markets', []);
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', MARKETS, { ok: v => v.every(m => MARKETS.includes(m)) });
   const [minA, setMinA] = useUrlState('min', '');
   const [maxA, setMaxA] = useUrlState('max', '');
   const [q, setQ] = useUrlState('q', '');
@@ -45,7 +46,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
   const byId = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const anchor = like ? peers[like] : undefined;
   // 기준 회사가 있으면 AI가 고른 IPO 딜을 그 순서대로 (다른 조건은 쓰지 않는다)
-  const filter = useMemo(() => ({ ...EMPTY_DEAL_FILTER, from, markets, minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }), [from, markets, minA, maxA, q, theme]);
+  const filter = useMemo(() => ({ ...EMPTY_DEAL_FILTER, from, markets: filterOf(MARKETS, markets), minAmount: num(minA), maxAmount: num(maxA), q, themes: theme ? [theme] : [] }), [from, markets, minA, maxA, q, theme]);
   // 회사명을 검색하면 그 회사만이 아니라 비슷한 딜을 찾는다
   const named = useMemo(() => (anchor ? undefined : nameAnchor(records, q)), [anchor, records, q]);
   const related = useMemo(() => (named ? relatedDeals(records, named, filter, today, themes, (peers[named.id]?.similar ?? []).map(x => ({ id: x.id, reason: dealWhy(x) })), sectors) : []), [named, records, filter, today, themes, peers, sectors]);
@@ -69,16 +70,15 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
     return all.slice(0, TOP);
   }, [rows]);
   const years = Array.from({ length: thisYear - FIRST_YEAR + 1 }, (_, i) => thisYear - i);
-  const toggle = (m: Market) => setMarkets(pickOrNone([...MARKETS], markets, m));
 
   // 폰에서 접힌 조건 가운데 지금 걸린 것의 수 (기간은 따로 적는다)
-  const applied = [minA || maxA, markets.length > 0, theme, grade].filter(Boolean).length;
+  const applied = [minA || maxA, markets.length !== MARKETS.length, theme, grade].filter(Boolean).length;
   return (
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>유사 딜 찾기</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`일반 상장, 상장일 기준, 밸류에이션은 증권신고서 요약표, ${fmtYMD(asOf)} 수집`}</FitLine>
-        <XlsxButton title="유사 딜 찾기" asOf={asOf} note={[anchor || named ? ['기준 회사', (anchor ? byId.get(like)?.name : named?.name) ?? ''] : ['검색어', q || '없음'], ...(anchor ? [] : [...(named ? [] : [['기간', `${from}년부터`]]), ['공모금액', minA || maxA ? `${minA || 0}억 ~ ${maxA ? `${maxA}억` : ''}` : '전체'], ['시장', markets.map(m => MARKET_LABEL[m]).join(', ') || '전체'], ['테마', theme || '전체'], ['기술평가', grade || '전체']] as [string, string][])]}
+        <XlsxButton title="유사 딜 찾기" asOf={asOf} note={[anchor || named ? ['기준 회사', (anchor ? byId.get(like)?.name : named?.name) ?? ''] : ['검색어', q || '없음'], ...(anchor ? [] : [...(named ? [] : [['기간', `${from}년부터`]]), ['공모금액', minA || maxA ? `${minA || 0}억 ~ ${maxA ? `${maxA}억` : ''}` : '전체'], ['시장', markets.length === MARKETS.length ? '전체' : markets.map(m => MARKET_LABEL[m]).join(', ') || '없음'], ['테마', theme || '전체'], ['기술평가', grade || '전체']] as [string, string][])]}
           sheets={() => dealSheets({ rows: shown, themes, grades, why, models, brokers: cmp, byGrade })} />
       </header>
       <p className={d.wip} data-testid="deals-wip">업데이트 중: 딜 분석은 기능을 더하는 중이라 화면과 항목이 바뀔 수 있습니다.</p>
@@ -105,7 +105,7 @@ export function DealsBoard({ records, today, asOf, themes = {}, peers = {}, grad
           <input type="search" aria-label="회사명·업종·제품 검색" className={`${s.search} ${d.qbox}`} placeholder="회사명·업종·제품 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장" more>
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} className={`${s.chip} ${isPicked(markets, m) ? s.on : ''}`} onClick={() => toggle(m)}>{MARKET_LABEL[m]}</button>)}
+          <PickAll label="시장" all={MARKETS} cur={markets} onPick={setMarkets} className={s.chip} />{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => setMarkets(toggle(MARKETS, markets, m))}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="테마" aria="테마 고르기" more>
           <select aria-label="테마" className={`${s.sel} ${theme ? d.themeOn : ''}`} value={theme} onChange={e => setTheme(e.target.value)}>

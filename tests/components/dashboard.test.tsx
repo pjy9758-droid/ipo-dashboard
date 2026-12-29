@@ -23,7 +23,7 @@ const TODAY = '2026-12-15';
 const listRow = (name: string) => screen.getAllByText(name).map(e => e.closest('a')!).find(a => a.querySelector('[data-testid="fin"]'))!;
 
 /** 유형 목록을 열고 스팩을 끈다 */
-const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '일반' })); };
+const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); };
 
 describe('Dashboard', () => {
   it('every type is on at first; picking 일반 leaves out SPACs in the pipeline and the list', () => {
@@ -915,7 +915,7 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     fireEvent.click(mk);
     expect(mk.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스닥' }));
-    expect(mk.textContent).toBe('시장코스닥');   // 누른 것만 남는다
+    expect(mk.textContent).toBe('시장코스피, 코넥스');   // 누른 것만 꺼진다
     expect(mk.getAttribute('data-changed')).toBe('');
     const ty = screen.getByRole('button', { name: /^유형/ }); fireEvent.mouseDown(ty); fireEvent.click(ty);
     expect(screen.getByRole('group', { name: '유형' })).toBeTruthy();

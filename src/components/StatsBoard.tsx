@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { sectorStats, themeStats } from '@/lib/sector';
@@ -66,8 +67,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${fmtYMD(asOf)} 기준`}</FitLine>
         <div className={s.typePick} role="group" aria-label="통계에 넣을 상장 유형" data-testid="stats-types">
           <span className={s.typeLab}>상장 유형</span>
-          {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}
+          <PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(toggle(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}
         </div>
         {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
         <XlsxButton title={{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[view ?? 'overview']} asOf={asOf} note={[['상장 유형', types.map(t => TYPE_LABEL[t]).join(', ') || '없음'], ['수요예측·주가 성과', '고른 유형 중 일반 상장만']]} sheets={async () => (await import('@/lib/page-sheets')).statsSheets({ view, records, today, years, bench, horizons, long, industry, themes })} />

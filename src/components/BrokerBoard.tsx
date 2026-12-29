@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle as flip } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { byOutcome } from '@/lib/outcome-groups';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
@@ -168,8 +169,8 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
           </select>
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
-          <span className={s.types} data-testid="broker-types">{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
+          <span className={s.types} data-testid="broker-types"><PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(flip(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
       <div data-box="">

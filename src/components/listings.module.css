@@ -134,8 +134,8 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 @media (max-width: 360px) { .table.table td, .table.table th { padding-left: 1px; padding-right: 1px; } .table.table td[data-col], .table.table th { font-size: 12px; letter-spacing: -.02em; } }
 /* 유형 여섯 개는 휴대폰에서도 한 줄 */
 .typeRow { display: flex; flex-wrap: nowrap; gap: 4px; }
-@media (max-width: 640px) { .typeRow { width: 100%; justify-content: flex-start; gap: var(--type-gap); } .typeRow button[data-check] { margin-right: 0; white-space: nowrap; } }
-@media (max-width: 340px) { .typeRow button[data-check] { font-size: 14px; letter-spacing: -.04em; } }
+@media (max-width: 640px) { .typeRow { width: 100%; justify-content: flex-start; gap: var(--type-gap); } .typeRow button[data-check] { margin-right: 0; padding-left: 0 !important; padding-right: 0 !important; white-space: nowrap; font-size: 13px; } }
+@media (max-width: 340px) { .typeRow button[data-check] { font-size: 12px; letter-spacing: -.06em; } }
 
 /* 1280~1439 화면: 현재 수익률까지 옆으로 밀지 않고 보이게 칸 사이를 좁힌다 */
 @media (min-width: 961px) and (max-width: 1439px) { .table th { padding-left: 5px; padding-right: 5px; letter-spacing: -.04em; } .table td { padding-left: 5px; padding-right: 5px; letter-spacing: -.035em; } .table .idx { width: 24px; } }

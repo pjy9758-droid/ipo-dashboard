@@ -1,5 +1,6 @@
 'use client';
-import { isPicked, pickOrNone } from '@/lib/pick';
+import { filterOf, solo, toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { MetaLine } from './MetaLine';
 import { Fragment, useMemo } from 'react';
 import Link from 'next/link';
@@ -25,13 +26,14 @@ const MARKETS: Market[] = ['KOSPI', 'KOSDAQ'];
 export function CalendarBoard({ records, today: buildToday, asOf = buildToday }: { records: IpoRecord[]; today: string; asOf?: string }) {
   const today = useKstToday(buildToday);
   const [ym, setYm] = useUrlState('month', { y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) }, { keep: true, write: v => `${v.y}-${String(v.m).padStart(2, '0')}`, read: raw => (/^20\d{2}-(0[1-9]|1[0-2])$/.test(raw) ? { y: Number(raw.slice(0, 4)), m: Number(raw.slice(5)) } : undefined) });
-  const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', [], { ok: v => v.every(k => ORDER.includes(k)) });
-  const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
+  const [kinds, setKinds] = useUrlState<CalKind[]>('kinds', ORDER, { ok: v => v.every(k => ORDER.includes(k)) });
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', MARKETS, { ok: v => v.every(m => MARKETS.includes(m)) });
   const [q, setQ] = useUrlState('q', '');
   const [day, setDay] = useUrlState<string | undefined>('day', undefined, { keep: true, ok: v => /^\d{4}-\d{2}-\d{2}$/.test(v ?? '') });   // 휴대폰 달력에서 누른 날
   const [more, setMore] = useUrlState('open', '', { keep: true });   // PC 달력에서 '+4'를 눌러 펼친 날
   const all = useMemo(() => calendarEvents(records), [records]);
-  const events = all.filter(e => (!kinds.length || kinds.includes(e.kind)) && (!markets.length || markets.includes(e.market))
+  const kf = filterOf(ORDER, kinds), mf = filterOf(MARKETS, markets);   // 비어 있으면 전체
+  const events = all.filter(e => (!kf.length || kf.includes(e.kind)) && (!mf.length || mf.includes(e.market))
     && (!q.trim() || e.name.includes(q.trim()) || e.brokers.some(b => b.includes(q.trim()))));
   const weeks = monthWeeks(ym.y, ym.m);
   const mm = `${ym.y}-${String(ym.m).padStart(2, '0')}`;
@@ -57,7 +59,7 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
           <span data-testid="cal-now" className={s.now}>진행 중 <b><Roll>{nowN}</Roll></b></span>
           <span data-testid="cal-next" className={s.next}>2주 안에 시작 <b><Roll>{nextN}</Roll></b></span>
         </p>
-        <XlsxButton title="공모 캘린더" asOf={asOf} note={[['달', `${ym.y}년 ${ym.m}월`], ['일정', kinds.map(x => CAL_KINDS.find(z => z.key === x)!.label).join(', ') || '전체'], ['시장', markets.map(x => MARKET_LABEL[x]).join(', ') || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).calendarSheets(inMonth, events)} />
+        <XlsxButton title="공모 캘린더" asOf={asOf} note={[['달', `${ym.y}년 ${ym.m}월`], ['일정', !kf.length ? '전체' : kinds.map(x => CAL_KINDS.find(z => z.key === x)!.label).join(', ') || '없음'], ['시장', !mf.length ? '전체' : markets.map(x => MARKET_LABEL[x]).join(', ') || '없음'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).calendarSheets(inMonth, events)} />
       </header>
       <FilterBar>
         <FilterGroup label="월" aria="달 고르기" testId="cal-month">
@@ -67,11 +69,12 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
           <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달</button>
         </FilterGroup>
         <FilterGroup label="시장">
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} onClick={() => setMarkets(pickOrNone([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}
+          <PickAll label="시장" all={MARKETS} cur={markets} onPick={setMarkets} />{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} onClick={() => setMarkets(toggle(MARKETS, markets, m))}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="구분" aria="일정 구분">
+          <PickAll label="구분" all={ORDER} cur={kinds} onPick={setKinds} />
           {CAL_KINDS.map(k => (
-            <button key={k.key} type="button" data-check="filter" aria-pressed={isPicked(kinds, k.key)} onClick={() => setKinds(pickOrNone([...ORDER], kinds, k.key))}>
+            <button key={k.key} type="button" data-check="filter" aria-pressed={kinds.includes(k.key)} onClick={() => setKinds(toggle(ORDER, kinds, k.key))}>
               {k.label}
             </button>
           ))}
@@ -121,8 +124,8 @@ export function CalendarBoard({ records, today: buildToday, asOf = buildToday }:
           <button type="button" aria-label="앞 달 보기" onClick={() => move(-1)}>‹</button><b>{mm.replace('-', '.')}</b><button type="button" aria-label="뒤 달 보기" onClick={() => move(1)}>›</button>
           {!thisMonth && <button type="button" className={s.reset} onClick={() => setYm({ y: Number(today.slice(0, 4)), m: Number(today.slice(5, 7)) })}>이번 달로</button>}
         </div>
-        <div className={s.pKey} role="group" aria-label="일정 골라 보기" data-some={kinds.length ? '' : undefined}>{ORDER.map(k => (
-          <button key={k} type="button" role="checkbox" aria-checked={kinds.includes(k)} aria-label={`${CAL_KINDS.find(x => x.key === k)!.label} 일정만 보기`} onClick={() => setKinds(pickOrNone([...ORDER], kinds, k))}><i className={`${s.pDot} ${s[k]}`} />{CAL_SHORT[k]}</button>
+        <div className={s.pKey} role="group" aria-label="일정 골라 보기" data-some={kf.length ? '' : undefined}>{ORDER.map(k => (
+          <button key={k} type="button" role="checkbox" aria-checked={kf.includes(k)} aria-label={`${CAL_KINDS.find(x => x.key === k)!.label} 일정만 보기`} onClick={() => setKinds(solo(ORDER, kinds, k))}><i className={`${s.pDot} ${s[k]}`} />{CAL_SHORT[k]}</button>
         ))}</div>
         <div className={s.pGrid}>
           {DOW.map(d => <span key={d} className={s.pDow}>{d}</span>)}

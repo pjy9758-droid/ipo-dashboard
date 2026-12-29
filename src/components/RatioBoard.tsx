@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { useMemo } from 'react';
 import Link from 'next/link';
 import { openYear } from '@/lib/dates';
@@ -28,7 +29,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   const years = useMemo(() => [...new Set(all.map(x => x.listing.slice(0, 4)))].sort().reverse(), [all]), y0 = String(openYear(today));
   const [year, setYear] = useUrlState('year', years.includes(y0) ? y0 : years[0] ?? y0), [markets, setMarkets] = useUrlState<string[]>('market', [...MARKETS]), [sale, setSale] = useUrlState('sale', ''), [q, setQ] = useUrlState('q', '');
   const [sort, setSort] = useUrlState<{ key: Key; dir: 'asc' | 'desc' }>('sort', { key: 'amount', dir: 'desc' }, { ...sortParam(), keep: true });
-  const picked = all.filter(x => (!x.market || !MARKETS.includes(x.market as never) || markets.includes(x.market)) && (!sale || (x.old ?? 0) > 0));
+  const picked = all.filter(x => (!x.market || !MARKETS.includes(x.market as never) ? markets.length > 0 : markets.includes(x.market)) && (!sale || (x.old ?? 0) > 0));
   const byYear = [...years].reverse().map(y => ({ y, f: splitSum(picked.filter(x => x.listing.startsWith(y))).freshPct }));
   // 이름으로 찾을 때는 연도와 시장을 몰라도 나오게 모든 회사에서 찾는다
   const find = nameKey(q), rows = (find ? all.filter(x => nameKey(x.name).includes(find)) : picked.filter(x => x.listing.startsWith(year))).sort((a, b) => {
@@ -70,12 +71,12 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <header className={s.head}>
         <FitLine>{find ? `‘${q.trim()}’ 검색 ${rows.length}곳의 공모 구조` : `${year}년 상장 ${rows.length}곳의 공모 구조`}</FitLine>
         <p>상장일 기준, 증권신고서와 발행실적보고서, 단위 억원</p>
-        <XlsxButton title="공모 구조" asOf={asOf} note={[...(find ? [['검색어', q.trim()] as [string, string]] : []), ['연도', find ? '전체' : `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ')], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['첫날 유통', '상장 첫날 팔 수 있는 주식의 비율, 기관 확약을 뺀 값'], ['인수수수료율', '인수대가 ÷ 공모금액. 인수대가는 최종 투자설명서의 확정 공모가 기준(확정 전 금액만 적힌 곳은 그 요율에 확정 공모금액을 곱함). 상장주선인의 의무인수분까지 더해 매기는 계약이 많아 계약서의 요율보다 조금 높다'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
+        <XlsxButton title="공모 구조" asOf={asOf} note={[...(find ? [['검색어', q.trim()] as [string, string]] : []), ['연도', find ? '전체' : `${year}년`], ['시장', markets.map(m => MARKET_LABEL[m as 'KOSPI']).join(', ') || '없음'], ['구분', sale ? '구주매출 있는 곳만' : '전체'], ['공모비율', '공모주식수 ÷ 상장 첫날 상장주식수'], ['첫날 유통', '상장 첫날 팔 수 있는 주식의 비율, 기관 확약을 뺀 값'], ['인수수수료율', '인수대가 ÷ 공모금액. 인수대가는 최종 투자설명서의 확정 공모가 기준(확정 전 금액만 적힌 곳은 그 요율에 확정 공모금액을 곱함). 상장주선인의 의무인수분까지 더해 매기는 계약이 많아 계약서의 요율보다 조금 높다'], ['신주모집비율·구주매출비율', '공모금액에서 차지하는 몫']]} sheets={() => ratioSheets({ year, rows, all })} />
       </header>
       <FilterBar>
         <FilterGroup label="회사" aria="회사명으로 찾기"><input type="search" aria-label="회사명 검색" className={l.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} /></FilterGroup>
         <FilterGroup label="연도" aria="상장 연도 고르기"><select aria-label="상장 연도" className={l.sel} value={find ? '' : year} onChange={e => { setQ(''); setYear(e.target.value); }}>{find && <option value="">전체</option>}{years.map(y => <option key={y} value={y}>{y}년</option>)}</select></FilterGroup>
-        <FilterGroup label="시장" aria="시장 고르기">{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={!!find || markets.includes(m)} onClick={() => { setQ(''); setMarkets(pickFrom([...MARKETS], find ? [...MARKETS] : markets, m)); }}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
+        <FilterGroup label="시장" aria="시장 고르기"><PickAll label="시장" all={MARKETS as readonly string[]} cur={find ? MARKETS : markets} onPick={v => { setQ(''); setMarkets(v); }} />{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={!!find || markets.includes(m)} onClick={() => { setQ(''); setMarkets(toggle<string>(MARKETS, find ? MARKETS : markets, m)); }}>{MARKET_LABEL[m]}</button>)}</FilterGroup>
         <FilterGroup label="구분" aria="구주매출로 고르기">{[['', '전체'], ['1', '구주매출 있는 곳만']].map(([v, n]) => <button key={n} type="button" aria-pressed={find ? v === '' : sale === v} onClick={() => { setQ(''); setSale(v); }}>{n}</button>)}</FilterGroup>
       </FilterBar>
       <div data-box="" data-testid="ratio-sum">

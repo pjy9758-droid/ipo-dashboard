@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useState } from 'react';
@@ -86,8 +87,8 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <SlideLine pick />
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
-          <span className={s.types} data-testid="types-pick">{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, x))}>{TYPE_LABEL[x]}</button>)}</span>
+          <span className={s.types} data-testid="types-pick"><PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}
+            onClick={() => setTypes(toggle(ALL_TYPES, types, x))}>{TYPE_LABEL[x]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
 

@@ -540,7 +540,7 @@ it('휴대폰의 상장 유형 고르기는 양 끝으로 벌리지 않고 왼�
     const css = readFileSync(`src/components/${f}.module.css`, 'utf-8'), rules = [...css.matchAll(new RegExp(`\\.${c} \\{([^}]*)\\}`, 'g'))].map(m => m[1]).join(' ');
     expect(rules, f).not.toContain('space-between'); expect(rules, f).toContain('gap: var(--type-gap)');
   }
-  expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/--type-gap: clamp\(4px, calc\(\(100vw - 320px\) \* \.114 \+ 4px\), 12px\);/);
+  expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/--type-gap: clamp\(3px, calc\(\(100vw - 320px\) \* \.07 \+ 3px\), 8px\);/);
 });
 
 it('심사 청구 순위의 두 줄 머리 사이로 아랫줄이 비치지 않고, 폰의 월별 막대 아래에 빈자리가 없다', () => {
@@ -651,8 +651,8 @@ describe('맨 위 문장의 시작 자리 (사용자가 찾은 오류, 2026-12-2
 describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 아랫줄로 내려갔다)', () => {
   it('달까지 적은 날짜와 요일이 한 줄에 들어갈 너비를 준다', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf8');
-    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 66px minmax\(0, 1fr\); \} \}/);
-    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 58px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 56px minmax\(0, 1fr\); gap: 8px; \} \.weekTop \.d \{ white-space: nowrap;/);
+    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 56px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
   });
 });
 
@@ -660,7 +660,8 @@ describe('겹친 일정 카드 (2026-12-29)', () => {
   const css = readFileSync('src/components/dashboard.module.css', 'utf8');
   it('뒤 카드는 한 톤 어두워 겹친 것이 보이고, 긴 이름은 옆 칸으로 넘어가지 않고 꼬리표 아랫줄로 내려간다', () => {
     expect(css).toMatch(/\.weekDeck \.weekBack \{[^}]*filter: brightness\(\.8\d\) saturate/);
-    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; \}/);   // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
+    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; margin-right: var\(--box-side\); \} \.weekDeck \.weekBack \{ transform: none; inset: calc\(var\(--peek\) \* -1\) 14px 0; \}/);   // 휴대폰은 위로만: 오른쪽으로 내밀면 좌우 여백이 짝짝이다 (사용자 결정, 2026-12-30)
+      // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
     expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/);   // 앞 카드는 다른 상자와 똑같이: 테두리가 싸 보였다 (사용자 결정, 2026-12-29)
     expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
   });

@@ -214,7 +214,7 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
       rec({ id: 'tr', listingType: 'transfer', dates: { preReviewFiled: '2026-03-03', listing: '2026-06-01' } })];
     render(<StatsBoard records={more} today={T} asOf={T} />);
     const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
-    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 누른 것만 남는다
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 누른 것만 꺼진다
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
     expect(rolled('2곳', screen.getAllByTestId('y-2026')[0])).not.toEqual([]);
@@ -312,7 +312,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     const pre = () => screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent;
     expect(pre()).toBe('2');
     expect(screen.getByTestId('end-2026').textContent).toBe('2026 6곳');   // 연도 비교 칸도 고른 유형을 따른다
-    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));
     expect(count()).toBe('2곳'); expect(pre()).toBe('1');      // 스팩 청구가 빠진다
     fireEvent.click(within(g).getByRole('button', { name: '리츠' }));
     expect(count()).toBe('3곳');
@@ -323,7 +323,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
   });
   it('keeps the choice when moving to another stats tab', () => {
     const { unmount } = render(<StatsBoard records={more} today={T} asOf={T} view="overview" />);
-    fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }));
     unmount();
     render(<StatsBoard records={more} today={T} asOf={T} view="review" />);
     expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('false');
@@ -345,7 +345,7 @@ describe('예비심사: 연도를 누르면 증권사별', () => {
     open(); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); fireEvent.click(document.body); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
   });
-  it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
+  it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '일반' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
 });
 
 describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 양식', () => {

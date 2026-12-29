@@ -69,8 +69,8 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     show(); const names = () => within(screen.getByTestId('ratio-table')).getAllByRole('link').map(a => a.textContent); expect(names()).toEqual(['나', '가', '다']);
     fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '구주매출비율' })); expect(names()[0]).toBe('가');
     fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '공모비율' })); expect(names()).toEqual(['나', '가', '다']);
-    fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스닥' })); expect(names()).toEqual(['가', '다']);
-    fireEvent.click(screen.getByRole('button', { name: '코스닥' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
+    fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스피' })); expect(names()).toEqual(['가', '다']);
+    fireEvent.click(screen.getByRole('button', { name: '시장 전체' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
   });
   it('엑셀은 요청한 양식 순서, 억원, 소수점 그대로', async () => {
     show(); fireEvent.click(screen.getByRole('button', { name: '엑셀로 받기' })); await waitFor(() => expect(save).toHaveBeenCalled()); const x = save.mock.calls[0][1];

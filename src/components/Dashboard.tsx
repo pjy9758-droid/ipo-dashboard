@@ -1,6 +1,7 @@
 'use client';
 import { byOutcome } from '@/lib/outcome-groups';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
@@ -230,9 +231,9 @@ function FilterBar({ filter, onChange }: { filter: Filter; onChange: (f: Filter)
   return (
     <div className={`${s.drops} ${s.dropsTop}`} ref={box} data-testid="filter-top">
       {drop('market', '시장', mkText, filter.markets.length !== MARKETS.length,
-        MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: pickFrom(MARKETS, filter.markets, m) }))))}
+        <><PickAll label="시장" look="" className={s.chip} all={MARKETS} cur={filter.markets} onPick={markets => onChange({ ...filter, markets })} />{MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(MARKETS, filter.markets, m) })))}</>)}
       {drop('type', '유형', tyText, filter.types.length !== DEFAULT_TYPES.length || DEFAULT_TYPES.some(t => !filter.types.includes(t)),
-        TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: pickFrom(DEFAULT_TYPES, filter.types, t) }))))}
+        <><PickAll label="유형" look="" className={s.chip} all={TYPES} cur={filter.types} onPick={types => onChange({ ...filter, types })} />{TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(TYPES, filter.types, t) })))}</>)}
     </div>
   );
 }

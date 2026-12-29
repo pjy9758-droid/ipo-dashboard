@@ -87,3 +87,5 @@
 
 /* 공동은 윗줄, 인수는 아랫줄. 이름과 숫자가 세로로 맞는다 */
 .row.row small.roles { display: grid; grid-template-columns: auto auto; justify-content: end; column-gap: 5px; overflow: visible; } .roles i { font-style: normal; }
+
+@media (max-width: 340px) { .types.types button { font-size: 12px; letter-spacing: -.06em; } }   /* '전체'까지 일곱 개를 한 줄에 */

@@ -124,3 +124,5 @@ tr.home .rate.now b { color: var(--accent); }
 /* 휴대폰은 칸이 좁아 화살표를 옆에 두면 옆 칸 이름에 닿는다: 이름 위에 띄운다 */
 @media (max-width: 960px) { .arrow { right: auto; left: 50%; top: auto; bottom: 100%; transform: translateX(-50%); margin: 0; line-height: 1; } .cols th { padding-top: 16px; } }
 @media (max-width: 340px) { .table { font-size: 13px; } .table .cols th { font-size: 12px; letter-spacing: -.04em; } .cols th:not(.resultH), .table td.num, .first, .table th.broker { padding-left: 2px !important; padding-right: 2px !important; } }
+
+@media (max-width: 340px) { .types.types button { font-size: 12px; letter-spacing: -.06em; } }   /* '전체'까지 일곱 개를 한 줄에 */

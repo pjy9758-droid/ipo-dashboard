@@ -214,7 +214,7 @@
 .head + .sec, .head + [data-testid='pc-note'] + .sec, .head + [data-testid='pc-note'] + section { margin-top: 28px; }
 @media (max-width: 960px) { .wrap { padding-top: 20px; } .head .sub { flex-basis: 100%; } }
 .typeLab { font-size: var(--t-label); color: var(--g600); margin-right: 8px; }
-/* 상장 유형 고르기: 휴대폰에서는 이름표를 빼고 여섯 개를 한 줄에 고르게 편다 */
+/* 상장 유형 고르기: 휴대폰에서는 이름표를 빼고 전체까지 일곱 개를 한 줄에 고르게 편다 */
 @media (max-width: 640px) {
   .typePick { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; }
   .typePick button { margin-right: 0; white-space: nowrap; }
