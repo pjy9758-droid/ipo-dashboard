@@ -113,3 +113,7 @@ describe('막대는 고른 순위 기준을 따른다 (2026-12-29)', () => {
     fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' })); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '100%']); expect(screen.getByTestId('league-유진').querySelectorAll('[data-seg]')).toHaveLength(1);
   });
 });
+it('대표주관 아래의 공동, 인수 건수는 쉼표로 잇지 않고 윗줄과 아랫줄에 칸을 맞춰 쓴다 (사용자 요청, 2026-12-29)', () => {
+  const sam = [deal('a', '2026-03-02', [{ name: '삼성증권', role: '공동', amount: 10 * E }]), deal('b', '2026-04-02', [{ name: '삼성증권', role: '인수', amount: 10 * E }])];
+  render(<LeagueBoard records={sam} today={T} asOf={T} />); const r = within(screen.getByTestId('league-삼성')).getByTestId('roles'); expect([...r.children].map(x => x.textContent)).toEqual(['공동', '1', '인수', '1']); expect(r.textContent).not.toContain(',');
+});

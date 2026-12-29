@@ -117,7 +117,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 </span>
                 <span className={s.r} data-hit={hit('amount')}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
                 <span className={s.r} data-hit={hit('lead')}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
-                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => { setHist(null); setOpen(open === r.broker ? null : r.broker); }}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동\u00a0${r.deals.co}`, r.deals.under && `인수\u00a0${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => { setHist(null); setOpen(open === r.broker ? null : r.broker); }}><b>{r.deals.lead}건</b></button>{r.deals.co || r.deals.under ? <small className={s.roles} data-testid="roles">{([['공동', r.deals.co], ['인수', r.deals.under]] as const).filter(x => x[1]).map(([l, n]) => <Fragment key={l}><i>{l}</i><i>{n}</i></Fragment>)}</small> : <small>–</small>}</span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
