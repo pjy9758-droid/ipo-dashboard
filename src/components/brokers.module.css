@@ -126,3 +126,5 @@ tr.home .rate.now b { color: var(--accent); }
 @media (max-width: 340px) { .table { font-size: 13px; } .table .cols th { font-size: 12px; letter-spacing: -.04em; } .cols th:not(.resultH), .table td.num, .first, .table th.broker { padding-left: 2px !important; padding-right: 2px !important; } }
 
 @media (max-width: 340px) { .types.types button { font-size: 12px; letter-spacing: -.06em; } }   /* '전체'까지 일곱 개를 한 줄에 */
+
+.empty { margin-top: 40px; font-size: var(--t-item); color: var(--g500); }
