@@ -1495,3 +1495,47 @@ describe('메인의 분기 성적에서 연 목록 (사용자 요청, 2026-12-29
     show(); fireEvent.click(screen.getAllByRole('tab', { name: /^상장/ }).at(-1)!); expect(screen.getByTestId('m-key').textContent).toContain('공모가 대비'); expect(screen.getByTestId('m-key').textContent).toContain('첫날 유통');
   });
 });
+
+describe('월별 예비심사 막대를 누르면 (사용자 요청, 2026-12-29)', () => {
+  const row = (name: string, dates: Record<string, string>, x: Record<string, unknown> = {}) => rec({ id: name, name, dates, ...x });
+  const rows = [row('갑', { preReviewFiled: '2026-10-05', reviewResult: '2026-12-10' }, { reviewOutcome: 'approved' }), row('을', { preReviewFiled: '2026-10-20' }), row('병', { preReviewFiled: '2026-11-03' })];
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(r => r.querySelector('b')!.textContent);
+  it('그 달에 청구한 회사, 승인된 회사가 위 목록에 나온다', () => {
+    render(<Dashboard records={rows} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 2곳' }));
+    expect(screen.getByTestId('focus-chip').textContent).toContain('26년 10월 청구 2곳'); expect(names()).toEqual(['갑', '을']);
+    expect(screen.queryByTestId('review-note')).toBeNull();   // '기다리는 회사 전체'라는 설명은 고른 목록에는 틀리다
+    fireEvent.click(screen.getByRole('button', { name: '12월 승인 1곳' }));
+    expect(screen.getByTestId('focus-chip').textContent).toContain('26년 12월 승인 1곳'); expect(names()).toEqual(['갑']);
+  });
+  it('한 달만 연 목록은 1일부터 (사용자 요청, 2026-12-29: 펼친 목록은 날짜 오름차순)', () => {
+    render(<Dashboard records={[row('늦음', { preReviewFiled: '2026-10-25', reviewResult: '2026-12-20' }, { reviewOutcome: 'approved' }), row('이름', { preReviewFiled: '2026-10-02', reviewResult: '2026-12-24' }, { reviewOutcome: 'approved' })]} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 2곳' })); expect(names()).toEqual(['이름', '늦음']);
+    fireEvent.click(screen.getByRole('button', { name: '12월 승인 2곳' })); expect(names()).toEqual(['늦음', '이름']);
+  });
+  it('0곳인 막대는 누를 수 없고, 누를 수 있는 막대에는 커서 꼬리표가 있다', () => {
+    render(<Dashboard records={rows} meta={okMeta} today="2026-12-28" />);
+    const bs = within(screen.getByTestId('trend')).getAllByRole('button');
+    expect(bs.map(b => b.getAttribute('aria-label'))).toEqual(['10월 청구 2곳', '11월 청구 1곳', '12월 승인 1곳']); expect(bs.every(b => b.dataset.cursor === '목록 보기')).toBe(true);
+  });
+  it('청구한 회사는 승인, 미승인과 철회, 대기로 나눠 보인다', () => {
+    render(<Dashboard records={[...rows, row('정', { preReviewFiled: '2026-10-07', reviewResult: '2026-11-10' }, { reviewOutcome: 'withdrawn' })]} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 3곳' }));
+    expect(screen.getAllByTestId('outcome-divider').map(e => e.textContent)).toEqual(['승인 1곳', '미승인, 철회 1곳', '대기 1곳']); expect(names()).toEqual(['갑', '정', '을']);
+  });
+});
+
+describe('심사 결과 탭도 승인과 미승인·철회를 나눠 보인다 (사용자 요청, 2026-12-29)', () => {
+  const r = (name: string, day: string, reviewOutcome: 'approved' | 'rejected' | 'withdrawn') => rec({ id: name, name, dates: { preReviewFiled: '2026-08-01', reviewResult: day }, reviewOutcome });
+  const open = (rs: ReturnType<typeof r>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-28" />); fireEvent.click(screen.getByRole('tab', { name: /심사 결과/ })); };
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(x => x.querySelector('b')!.textContent);
+  it('묶음마다 최근 결과부터', () => {
+    open([r('가', '2026-12-01', 'approved'), r('나', '2026-12-20', 'withdrawn'), r('다', '2026-12-10', 'approved'), r('라', '2026-11-20', 'rejected')]);
+    expect(names()).toEqual(['다', '가', '나', '라']); expect(screen.getAllByTestId('outcome-divider').map(e => e.textContent)).toEqual(['승인 2곳', '미승인, 철회 2곳']);
+  });
+  it('승인이 많아도 미승인·철회가 더 보기 뒤로 숨지 않는다', () => {
+    open([...Array.from({ length: 13 }, (_, i) => r(`승${i}`, `2026-12-${String(i + 1).padStart(2, '0')}`, 'approved')), r('철', '2026-11-20', 'withdrawn')]);
+    expect(names().length).toBe(11); expect(names()).toContain('철'); expect(screen.getByRole('button', { name: '더 보기 (3곳 남음)' })).toBeTruthy();
+  });
+  it('한 묶음뿐이면 구분 줄이 없다', () => { open([r('가', '2026-12-01', 'approved')]); expect(screen.queryByTestId('outcome-divider')).toBeNull(); });
+});

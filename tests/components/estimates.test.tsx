@@ -201,3 +201,23 @@ describe('흑자를 추정했는데 적자가 난 회사 (사용자 요청, 2026
     const three = brokerAccuracy([rows[0], { ...rows[0], id: 'x' }, rows[1]]); expect(estimateSheets({ rows, trackOf: () => '', brokers: three })[1].rows[0][3]).toBe('적자');
   });
 });
+
+describe('회사명 검색 (사용자 요청, 2026-12-29)', () => {
+  const box = () => screen.getByRole('searchbox', { name: '회사명 검색' }), names = () => [...document.querySelectorAll('tbody a[href*="/company/"]')].map(a => a.textContent);
+  it('다른 조건과 상관없이 전체에서 찾고, 지우면 고른 조건으로 돌아간다', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-28" />);
+    fireEvent.change(screen.getByRole('combobox', { name: '시작 연도' }), { target: { value: '2025' } }); expect(names()).toEqual(['아이에스티이']);
+    fireEvent.change(box(), { target: { value: '나 회' } }); expect(names()).toEqual(['나회사']);
+    fireEvent.change(box(), { target: { value: '' } }); expect(names()).toEqual(['아이에스티이']);
+  });
+  it('한 곳만 나오면 중간값이 아니라 그 회사의 달성률이고, 주관사별 표는 숨긴다', () => {
+    const more = [...rs, rec({ id: 'c', name: '다회사', dates: { listing: '2024-07-01' }, offer: { underwriters: ['KB증권'] } })];
+    render(<EstimatesBoard records={more} data={{ ...data, c: { ...data.b, rcept: 'r3' } }} asOf="2026-12-28" />); expect(screen.getByText(/대표주관별/)).toBeTruthy();
+    fireEvent.change(box(), { target: { value: '나회사' } }); expect(screen.getByText('매출 달성률')).toBeTruthy(); expect(screen.queryByText('매출 달성률 중간값')).toBeNull();
+    expect(screen.getByTestId('es-hit').textContent).not.toMatch(/%/); expect(screen.getByTestId('es-hit').textContent).toContain('달성'); expect(screen.queryByText(/대표주관별/)).toBeNull();
+  });
+  it('없으면 없다고 하고 어떤 회사가 있는지 알린다', () => {
+    render(<EstimatesBoard records={rs} data={data} asOf="2026-12-28" />); fireEvent.change(box(), { target: { value: '삼성전자' } });
+    expect(screen.getByText(/‘삼성전자’ 검색 결과가 없습니다/)).toBeTruthy();
+  });
+});

@@ -192,9 +192,9 @@ export function ChangedTag({ list }: { list?: ScheduleChange[] }) {
   return <em className={s.changed} data-testid="sched-changed" title={`최근 일정 변경: ${list.map(changeText).join(', ')}`}>일정 변경</em>;
 }
 
-export interface RowsProps { list: IpoRecord[]; /** 앞에서 몇 곳이 올해인지. 그 뒤는 작년 회사로 구분 줄 아래에 잇는다 */ curN?: number; pastLabel?: string; limit: number; tab: string; vt: string; today: string; priceDay: string;
+export interface RowsProps { list: IpoRecord[]; /** 앞에서 몇 곳이 올해인지. 그 뒤는 작년 회사로 구분 줄 아래에 잇는다 */ curN?: number; /** 승인과 미승인·철회를 나누는 구분 줄: 묶음이 시작하는 자리와 전체 건수 */ groups?: { at: number; label: string; total: number }[]; pastLabel?: string; limit: number; tab: string; vt: string; today: string; priceDay: string;
   themes?: Record<string, string[]>; changes?: Record<string, ScheduleChange[]>; floats?: Record<string, DayOneFloat>; usualReview?: Record<string, number>; /** 메인의 분기 성적에서 연 목록 */ deal?: boolean }
-export function CompanyRows({ list, curN = list.length, pastLabel = '', limit, tab, vt, today, priceDay, themes = {}, changes = {}, floats = {}, usualReview = {}, deal }: RowsProps) {
+export function CompanyRows({ list, curN = list.length, groups = [], pastLabel = '', limit, tab, vt, today, priceDay, themes = {}, changes = {}, floats = {}, usualReview = {}, deal }: RowsProps) {
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
   const fl = tab === 'filed';   // 신고서 제출: 경쟁률·신청가격·확정가는 아직 있을 수 없어 공모 예정과 두 일정을 보인다
   const pl = rv || fl;
@@ -221,12 +221,14 @@ export function CompanyRows({ list, curN = list.length, pastLabel = '', limit, t
           const fin = latestFinancials(r);
           const when = st === 'listing_scheduled' && !r.dates.listing && r.merger?.merged ? ` 합병 ${fmtMD(r.merger.merged)}` : st === 'listing_scheduled' && r.dates.listing ? ` ${fmtMD(r.dates.listing)}, D-${daysBetween(today, r.dates.listing)}` : st === 'listed' || st === 'listing_scheduled' ? ` ${fmtMD(r.dates.listing)}`
             : (st === 'approved' || st === 'rejected' || st === 'withdrawn') && r.dates.reviewResult ? ` ${fmtMD(r.dates.reviewResult)}` : '';
+          const g = groups.findLast(x => x.at <= i);
           return (
             <Fragment key={r.id}>
+            {g?.at === i && <li className={s.yearDivider} data-testid="outcome-divider">{g.label} {g.total}곳</li>}
             {pastN > 0 && i === curN && <li className={s.yearDivider} data-testid="year-divider">{openYear(today)}년 {pastLabel} {pastN}곳</li>}
             <li data-testid="company-row">
               <Link href={`/company/${r.id}/`} className={s.row}>
-                <span className={s.rank}>{i < curN ? i + 1 : i - curN + 1}</span>
+                <span className={s.rank}>{i < curN ? i - (g?.at ?? 0) + 1 : i - curN + 1}</span>
                 <div className={s.nm}><b title={r.name}>{breakName(r.name).map((t, j) => <Fragment key={j}>{j > 0 && <wbr />}{t}</Fragment>)}</b><span className={s.whoLine}><span className={s.who} data-testid="who" data-many={leadBrokers(r).length > 2 ? '' : undefined}><MarketTag market={r.market} /> {leadBrokers(r).join(', ')}</span>{trackLabel(r) && <span className={`${s.trackInline} ${hasTypeTag(r) ? s.trackTag : ''} ${hd ? s.trackShown : ''}`} data-testid="track-inline">{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r)}</span>}</span>{vt === 'now' && r.results.retailCompetition != null && <span className={s.listedPhone} data-testid="retail-phone">일반경쟁률 {fmtComp(r.results.retailCompetition)}</span>}{vt === 'listed' && r.dates.listing && <span className={s.listedPhone} data-testid="listed-phone">상장 {fmtYMD(r.dates.listing)}</span>}</div>
                 {!hd && <div className={`${s.col} ${s.trackCol}`} data-testid="track" title={trackLabel(r) ? undefined : r.dates.registrationFiled ? '증권신고서에서 트랙을 확인하지 못함' : '트랙은 증권신고서를 내면 확인'}><em>{hasTypeTag(r) ? <TypeTag r={r} /> : trackLabel(r) ?? (r.dates.registrationFiled ? DASH : <small className={s.trackWait}>미확인</small>)}</em></div>}
                 <div className={`${s.col} ${s.finCol}`} data-testid="fin"><b className={!fin && merging(r) ? s.noOffer : undefined}>{fin?.year ? <small className={s.fy}>{String(fin.year).slice(2)}년 </small> : null}{!fin && merging(r) ? '미확인' : fmtMil(fin?.revenue)}</b>

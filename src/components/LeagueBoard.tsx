@@ -128,7 +128,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <div className={s.dealsBox} data-detail="" data-testid={`deals-${r.broker}`}>
                   <p className={s.dealsHead}>{r.broker}, {label} 상장 참여 {r.dealList.length}건</p>
                   <ul className={s.deals}>
-                    {(year === null ? r.dealList : [...r.dealList].reverse()).map(d => (   /* 한 해는 1월부터, 모든 연도는 최신순 */
+                    {[...r.dealList].reverse().map(d => (   /* 날짜 오름차순 */
                       <li key={d.id}>
                         <Link href={`/company/${d.id}/`}>{d.name}</Link>
                         <MetaLine parts={[dot(d.date), ROLE_LABEL[d.role], d.track, d.amount > 0 && `인수 ${eok(d.amount)}`]} />

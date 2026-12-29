@@ -25,8 +25,8 @@ export function LeagueHistory({ records, broker, types, from, to, today }: { rec
     return { year, row: rows[i], rank: rows[i]?.amount ? i + 1 : null };
   }), [records, broker, types, from, to, today]);
   const [year, setYear] = useState<number | null>(null), [role, setRole] = useState<Role | null>(null), [n, setN] = useState(FIRST);
-  // 모든 연도는 최신순, 한 해를 고르면 1월부터
-  const all = years.flatMap(y => y.row?.dealList ?? []), inYear = year == null ? all : [...years.find(y => y.year === year)?.row?.dealList ?? []].reverse(), list = inYear.filter(d => !role || d.role === role);
+  // 날짜 오름차순: 모든 연도도, 한 해를 골라도 (사용자 요청, 2026-12-29)
+  const all = years.flatMap(y => y.row?.dealList ?? []).reverse(), inYear = year == null ? all : [...years.find(y => y.year === year)?.row?.dealList ?? []].reverse(), list = inYear.filter(d => !role || d.role === role);
   const max = Math.max(1, ...years.map(y => y.row?.amount ?? 0)), pick = (r: Role | null) => { setRole(r); setN(FIRST); };
   // 폰은 두 칸이 위아래로 쌓인다: 회사를 누른 연도 바로 밑에 넣는다
   const narrow = useNarrow(), under = narrow && year != null, stay = useStay(year, year != null);

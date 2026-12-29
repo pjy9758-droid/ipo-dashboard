@@ -14,6 +14,7 @@ import s from './listings.module.css';
 import k from './risks.module.css';
 import { Roll } from './RollNumber';
 
+const nameKey = (x: string) => x.replace(/\s/g, '').toLowerCase();
 const eok = (mil: number | null) => (mil == null ? '—' : `${Math.round(mil / 100).toLocaleString('ko-KR')}억`);
 const pct = (x: number | null) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 const tone = (x: number | null) => (x == null ? '' : x >= 1 ? s.up : s.down);
@@ -36,6 +37,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
   const toggle = (id: string) => setOpen(p => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const [broker, setBroker] = useUrlState('broker', '');
   const [track, setTrack] = useUrlState('track', '');
+  const [q, setQ] = useUrlState('q', ''), find = nameKey(q);   // 검색하는 동안에는 다른 조건과 상관없이 모든 회사에서 찾는다
   const trackOf = useMemo(() => new Map(records.map(r => [r.id, r.track])), [records]);
   const recOf = useMemo(() => new Map(records.map(r => [r.id, r])), [records]);
   const trackOk = (id: string) => !track || (track === 'general' ? trackOf.get(id) === 'general' : !!trackOf.get(id) && trackOf.get(id) !== 'general');
@@ -45,7 +47,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
     name: x.name, listing: x.listing, broker: x.brokers.join(', '), track: trackText(x.id) || null,
     estRev: x.est.rev, actRev: x.act.rev, revRate: x.revRate, estNet: x.est.net, actNet: x.act.net, netRate: x.netRate,
   })[key] ?? null;
-  const rows = all.filter(x => (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)) && trackOk(x.id))
+  const rows = all.filter(x => find ? nameKey(x.name).includes(find) : (!from || x.listing.slice(0, 4) >= from) && (!broker || x.brokers.includes(broker)) && trackOk(x.id))
     .sort((a, b) => {
       const va = val(a, sort.key), vb = val(b, sort.key);
       if (va == null || vb == null) return va == null && vb == null ? 0 : va == null ? 1 : -1;   // 빈 값은 늘 아래
@@ -72,33 +74,34 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       <header className={s.head}>
         <FitLine>추정 실적 검증</FitLine>
         <FitLine as="p" className={s.sub} min={11}>{`증권신고서 추정 손익계산서(AI가 읽음)와 상장 뒤 사업보고서 실적(DART), 단위 억원, ${fmtYMD(asOf)} 수집`}</FitLine>
-        <XlsxButton title="추정 실적 검증" asOf={asOf} note={[['기간', from ? `${from}년 상장부터` : '전체'], ['상장 트랙', track === 'general' ? '일반' : track ? '기술특례 등 특례' : '전체'], ['대표주관', broker || '전체']]}
+        <XlsxButton title="추정 실적 검증" asOf={asOf} note={find ? [['검색어', q.trim()]] : [['기간', from ? `${from}년 상장부터` : '전체'], ['상장 트랙', track === 'general' ? '일반' : track ? '기술특례 등 특례' : '전체'], ['대표주관', broker || '전체']]}
           sheets={() => estimateSheets({ rows, trackOf: trackText, brokers })} />
       </header>
       <p className={k.count} data-testid="scope-note">대상은 기술특례 상장사가 대부분: 일반 상장은 지난 실적으로 공모가를 정해 신고서에 추정 실적이 없음</p>
 
       <div data-box="" className={k.sum}><Roll>
         <div><span>대조한 회사</span><b>{rows.length}곳</b></div>
-        <div><span>매출 달성률 중간값</span><b>{pct(medianOf(rev))}</b></div>
-        <div data-testid="es-hit"><span>추정 순이익 달성</span><b>{pct(net.length ? net.filter(v => v >= 1).length / net.length : null)}</b></div></Roll>
+        <div><span>{find && rows.length === 1 ? '매출 달성률' : '매출 달성률 중간값'}</span><b>{pct(medianOf(rev))}</b></div>
+        <div data-testid="es-hit"><span>추정 순이익 달성</span><b>{find && rows.length === 1 && net.length ? (net[0] >= 1 ? '달성' : '미달') : pct(net.length ? net.filter(v => v >= 1).length / net.length : null)}</b></div></Roll>
       </div>
 
       <FilterBar>
+        <FilterGroup label="회사" aria="회사명으로 찾기"><input type="search" aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} /></FilterGroup>
         <FilterGroup label="기간" aria="기간 고르기">
-          <select aria-label="시작 연도" className={s.sel} value={from} onChange={e => setFrom(e.target.value)}>
+          <select aria-label="시작 연도" className={s.sel} value={from} onChange={e => { setQ(''); setFrom(e.target.value); }}>
             <option value="">전체</option>
             {years.map(y => <option key={y} value={y}>{y}년 상장부터</option>)}
           </select>
         </FilterGroup>
         <FilterGroup label="상장 트랙" aria="상장 트랙 고르기">
-          <select aria-label="상장 트랙" className={s.sel} value={track} onChange={e => setTrack(e.target.value)}>
+          <select aria-label="상장 트랙" className={s.sel} value={track} onChange={e => { setQ(''); setTrack(e.target.value); }}>
             <option value="">전체</option>
             <option value="general">일반</option>
             <option value="special">기술특례 등 특례</option>
           </select>
         </FilterGroup>
         <FilterGroup label="대표주관" aria="대표주관 고르기">
-          <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => setBroker(e.target.value)}>
+          <select aria-label="대표주관" className={s.sel} value={broker} onChange={e => { setQ(''); setBroker(e.target.value); }}>
             <option value="">전체</option>
             {sortBrokerNames(new Set(all.flatMap(x => x.brokers))).map(b => <option key={b} value={b}>{b}</option>)}
           </select>
@@ -106,7 +109,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       </FilterBar>
       {track && <p className={k.count} data-testid="track-note">트랙을 확인한 회사만: 신고서 위험요소를 읽은 회사(2021년 말 이후 상장)와 신고서에 특례 문구가 있는 회사</p>}
 
-      {rows.length === 0 ? <p className={k.none}>대조한 회사가 없습니다. 수집이 끝나면 채워집니다.</p> : (
+      {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 신고서에 추정 실적이 있고 상장 뒤 실적이 나온 회사만 나옵니다.` : '대조한 회사가 없습니다. 수집이 끝나면 채워집니다.'}</p> : (
         <div data-box=""><div className={s.scroll}>
           <table className={`${s.table} ${k.est}`}>
             <thead><tr>{th('name', '회사')}{th('listing', '상장일', '상장일', false, k.phHide)}{th('broker', '대표주관', '대표주관', false, k.phHide)}{th('track', '트랙', '트랙', false, k.phHide)}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
@@ -146,7 +149,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
         </div></div>
       )}
 
-      {brokers.length > 0 && (
+      {!find && brokers.length > 0 && (
         <section data-box="">
           <h2 className={k.h2}>대표주관별 추정 정확도 <small>3건 이상, 공동 대표주관은 각각 셈</small></h2>
           <div className={s.scroll}>

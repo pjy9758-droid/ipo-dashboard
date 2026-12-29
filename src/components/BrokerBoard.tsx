@@ -1,5 +1,6 @@
 'use client';
 import { pickFrom } from '@/lib/pick';
+import { byOutcome } from '@/lib/outcome-groups';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useState } from 'react';
@@ -208,14 +209,18 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
                       <td />
                       <td colSpan={10} data-testid={`picks-${b}`}>
                         <p className={s.picksHead}>{b}, {yy(op.side === 0 ? yearA : year)}년 {op.kind === 'filed' ? '청구' : '승인'} {picked.length}건</p>
-                        <ul className={s.picks}>
-                          {picked.map(c => (
-                            <li key={c.id}>
-                              <Link href={`/company/${c.id}/`}>{c.name}</Link>
-                              <MetaLine parts={[c.market, `${fmtYMD(c.filed)} 청구`, c.track, <em key="b" className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em>]} />
-                            </li>
-                          ))}
-                        </ul>
+                        {byOutcome(picked, c => c.bucket).map(g => (
+                          <section key={g.label} className={h.group}>
+                            {op.kind === 'filed' && <h4>{g.label} {g.rows.length}건</h4>}
+                            <ul className={s.picks}>
+                              {g.rows.map(c => (
+                                <li key={c.id}>
+                                  <Link href={`/company/${c.id}/`}>{c.name}</Link>
+                                  <MetaLine parts={[c.market, `${fmtYMD(c.filed)} 청구`, c.track, <em key="b" className={s[`b_${c.bucket}`]}>{BUCKET_LABEL[c.bucket]}</em>]} />
+                                </li>
+                              ))}
+                            </ul>
+                          </section>))}
                       </td>
                     </tr>
                   )}

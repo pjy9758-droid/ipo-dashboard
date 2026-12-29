@@ -85,3 +85,9 @@ describe('주간 요약 줄바꿈', () => {
     for (const p of parts.slice(0, -1)) expect(p.endsWith(',')).toBe(true);
   });
 });
+
+it('심사 결과는 승인과 미승인·철회를 나눠 보인다 (사용자 요청, 2026-12-29)', () => {
+  const r = (name: string, day: string, reviewOutcome: 'approved' | 'withdrawn') => rec({ id: name, name, dates: { preReviewFiled: '2026-09-01', reviewResult: day }, reviewOutcome });
+  render(<WeeklyBoard records={[r('철', '2026-12-14', 'withdrawn'), r('승', '2026-12-17', 'approved')]} today={T} asOf={T} />);
+  const box = screen.getByTestId('wk-results'); expect([...box.querySelectorAll('[data-group]')].map(e => e.textContent)).toEqual(['승인 1곳', '미승인, 철회 1곳']); expect(within(box).getAllByRole('link').map(a => a.textContent)).toEqual(['승', '철']);
+});

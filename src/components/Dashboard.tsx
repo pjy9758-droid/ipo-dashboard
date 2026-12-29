@@ -1,4 +1,5 @@
 'use client';
+import { byOutcome } from '@/lib/outcome-groups';
 import { pickFrom } from '@/lib/pick';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -144,7 +145,7 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids, deal: true } })} />
           </div>
-          <Trend rows={live} today={today} />
+          <Trend rows={live} today={today} onPick={(label, ids, month) => open({ tab: 'result', pick: { label, ids, month } })} />
           <HomeWatch rows={live} today={today}>
             <Facts rows={live} filter={openYear(today) < Number(today.slice(0, 4)) ? { ...filter, from: `${openYear(today)}-01-01`, to: `${openYear(today)}-12-31` } : filter} today={today} />
           </HomeWatch>
@@ -173,7 +174,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
-type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean } };   // deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
+type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved' } };   // month: 월별 그래프에서 연 한 달 (1일부터), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
 
 /** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다.
     연초에 올해 것이 아직 0곳이면 밑에 작년 숫자를 적고, 누르면 작년 회사만 연다 */
@@ -288,9 +289,12 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
-  const order = (a: IpoRecord, b: IpoRecord) => (t.asc ? 1 : -1) * t.sort(a, today).localeCompare(t.sort(b, today));
+  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || pk?.month ? 1 : -1) * by(a).localeCompare(by(b));
   const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
   const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
+  // 심사 결과가 섞인 목록은 묶음으로 나누고, 처음에 보이는 수도 묶음마다 센다 (승인이 많아도 미승인·철회가 숨지 않게)
+  const split = tab === 'result' ? byOutcome(list, r => r.reviewOutcome) : [], many = split.length > 1;
+  const shown = many ? split.flatMap(g => g.rows.slice(0, limit)) : list.slice(0, limit), groups = many ? split.map((g, i) => ({ label: g.label, total: g.rows.length, at: split.slice(0, i).reduce((n, x) => n + Math.min(limit, x.rows.length), 0) })) : [];
   return (
     <div>
       {pk && (
@@ -312,22 +316,22 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">{pk?.deal ? `공모가 대비 수익률, 현재는 ${fmtYMD(priceDay)} 종가 기준` : `공모가 대비는 ${fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연`}</p>}
       {vt === 'review' && list.some(r => usualReview[reviewKey(r)]) && <p className={s.basisPhone} data-testid="usual-note">보통 심사 기간은 최근 1년 승인된 같은 유형의 가운데 값</p>}
-      <CompanyRows list={list} curN={cur.length} pastLabel={t.label} limit={limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} deal={pk?.deal} />
-      {list.length > limit && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
-      {tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
+      <CompanyRows {...(many ? { list: shown, groups } : { list, curN: cur.length })} pastLabel={t.label} limit={many ? shown.length : limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} deal={pk?.deal} />
+      {list.length > shown.length && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - shown.length}곳 남음)</button>}
+      {!pk && tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
     </div>
   );
 }
 
 /** 분기별 확정공모가 위치와 첫날 수익률 (참고 화면 02 방식) */
-function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
+function Trend({ rows, today, onPick }: { rows: IpoRecord[]; today: string; onPick: (label: string, ids: string[], month: 'filed' | 'approved') => void }) {
   const months: string[] = [];
   for (let i = 11; i >= 0; i--) {
     const d = new Date(`${today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - i);
     months.push(d.toISOString().slice(0, 7));
   }
-  const nFiled = (m: string) => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length;
-  const nApproved = (m: string) => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length;
+  const ofMonth = { filed: (m: string) => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)), approved: (m: string) => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)) };
+  const nFiled = (m: string) => ofMonth.filed(m).length, nApproved = (m: string) => ofMonth.approved(m).length;
   const filed = months.map(nFiled), approved = months.map(nApproved);
   // 그전 3년 같은 달의 평균
   const avg3 = (count: (m: string) => number) => months.map(m => [1, 2, 3].reduce((t, k) => t + count(`${Number(m.slice(0, 4)) - k}${m.slice(4)}`), 0) / 3);
@@ -345,12 +349,12 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
           <div key={m} data-testid={`m-${m}`} className={i === 11 ? s.now : ''} data-avg={`${avgFiled[i].toFixed(1)} ${avgApproved[i].toFixed(1)}`}
             title={`${Number(m.slice(5))}월 3년 평균: 청구 ${avgFiled[i].toFixed(1)}건, 승인 ${avgApproved[i].toFixed(1)}건`}>
             <div className={s.pairBars}>
-              {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
-                <div key={k} className={s.pairCol}>
-                  <em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}><Roll>{n || ''}</Roll></em>
-                  <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
-                </div>
-              ))}
+              {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => {
+                const bar = <><em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}><Roll>{n || ''}</Roll></em>
+                  <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} /></>;
+                return n ? <button key={k} type="button" className={s.pairCol} data-cursor="목록 보기" aria-label={`${Number(m.slice(5))}월 ${label} ${n}곳`}
+                  onClick={() => onPick(`${m.slice(2, 4)}년 ${Number(m.slice(5))}월 ${label}`, ofMonth[k](m).map(r => r.id), k)}>{bar}</button> : <div key={k} className={s.pairCol}>{bar}</div>;
+              })}
             </div>
             <span>{Number(m.slice(5))}월</span>
           </div>
