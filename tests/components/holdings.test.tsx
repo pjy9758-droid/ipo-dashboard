@@ -141,3 +141,21 @@ describe('휴대폰: 기업을 누르면 보유분 세부 정보', () => {
     fireEvent.click(screen.getAllByTestId('company')[1]); expect(screen.getByTestId('holding-more').textContent).toContain('현재가상장 전');
   });
 });
+
+describe('풀리는 때 고르기 (사용자 요청, 2026-12-29)', () => {
+  const T = '2026-12-15', rows = [h({ company: '다음달', sellableFrom: '2027-01-10' }), h({ company: '두달', sellableFrom: '2027-02-01' }), h({ company: '석달', sellableFrom: '2027-03-10' }), h({ company: '내년말', sellableFrom: '2027-12-01' }), h({ company: '이미', sellableFrom: '2026-12-01' })];
+  const names = () => screen.getAllByTestId('company').map(e => e.firstChild!.textContent), btn = (n: string) => screen.getByRole('button', { name: n });
+  afterEach(() => window.history.replaceState(null, '', '/'));
+  it('30일, 60일, 90일은 그 안에 풀리는 것만, 빨리 풀리는 순서로', () => {
+    render(<HoldingsBoard holdings={rows} today={T} asOf={T} />); expect(names()).toHaveLength(5); expect(screen.queryByText(/30일 안에 풀림/)).toBeNull();
+    expect(within(screen.getByTestId('within')).getAllByRole('button').map(b => b.textContent)).toEqual(['전체', '30일', '60일', '90일']);   // 숫자는 지저분해서 뺐다 (사용자 요청, 2026-12-29)
+    fireEvent.click(btn('30일 안에 풀리는 1건')); expect(names()).toEqual(['다음달']); expect(btn('30일 안에 풀리는 1건').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(btn('90일 안에 풀리는 3건')); expect(names()).toEqual(['다음달', '두달', '석달']); fireEvent.click(btn('60일 안에 풀리는 2건')); expect(names()).toEqual(['다음달', '두달']);
+    fireEvent.click(btn('전체 5건')); expect(names()).toHaveLength(5);
+  });
+  it('건수는 고른 주관사 것이고, 0건은 누를 수 없다', () => {
+    render(<HoldingsBoard holdings={[...rows, h({ company: '남의것', broker: '한투', sellableFrom: '2027-01-01' })]} today={T} asOf={T} />);
+    expect(btn('30일 안에 풀리는 2건')).toBeTruthy(); fireEvent.change(screen.getByRole('combobox', { name: '주관사' }), { target: { value: '한투' } }); expect(btn('90일 안에 풀리는 1건')).toBeTruthy(); cleanup();
+    render(<HoldingsBoard holdings={[h({ company: '내년말', sellableFrom: '2027-12-01' })]} today={T} asOf={T} />); expect((btn('30일 안에 풀리는 0건') as HTMLButtonElement).disabled).toBe(true);
+  });
+});

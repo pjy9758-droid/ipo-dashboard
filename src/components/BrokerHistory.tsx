@@ -4,6 +4,7 @@ import Link from 'next/link';
 import type { IpoRecord, ListingType } from '@/lib/types';
 import { brokerHistory, type Bucket } from '@/lib/brokers';
 import { fmtYMD } from '@/lib/format';
+import { byOutcome } from '@/lib/outcome-groups';
 import { MetaLine } from './MetaLine';
 import { StackBar } from './StackBar';
 import { Roll } from './RollNumber';
@@ -13,16 +14,14 @@ import b from './brokers.module.css';
 import s from './brokerhistory.module.css';
 
 const RESULTS: [Bucket, string][] = [['approved', '승인'], ['rejected', '미승인'], ['withdrawn', '철회'], ['pending', '대기']];
-/** 승인과 승인받지 못한 곳을 나눠 보인다 */
-const GROUPS: [string, Bucket[]][] = [['승인', ['approved']], ['미승인, 철회', ['rejected', 'withdrawn']], ['대기', ['pending']]];
 const FIRST = 24;
 
 /** 증권사 한 곳의 2016년 이후 심사 결과: 왼쪽 연도별, 오른쪽 회사. 연도와 결과를 누르면 회사가 좁혀진다 */
 export function BrokerHistory({ records, broker, types, from, to }: { records: IpoRecord[]; broker: string; types: ListingType[]; from: number; to: number }) {
   const { years, total } = useMemo(() => brokerHistory(records, broker, from, to, types), [records, broker, from, to, types]);
   const [year, setYear] = useState<number | null>(null), [res, setRes] = useState<Bucket | null>(null), [more, setMore] = useState<Record<string, number>>({});
-  // 모든 연도는 최신순, 한 해를 고르면 1월부터
-  const inYear = year == null ? years.flatMap(y => y.companies) : [...years.find(y => y.year === year)?.companies ?? []].reverse(), list = inYear.filter(c => !res || c.bucket === res);
+  // 날짜 오름차순: 모든 연도도, 한 해를 골라도 (사용자 요청, 2026-12-29)
+  const inYear = (year == null ? years : years.filter(y => y.year === year)).flatMap(y => y.companies).reverse(), list = inYear.filter(c => !res || c.bucket === res);
   const max = Math.max(1, ...years.map(y => y.filed)), rate = (x: number | null) => (x == null ? '–' : `${Math.round(x * 100)}%`);
   const pick = (r: Bucket | null) => { setRes(r); setMore({}); };
   // 폰은 두 칸이 위아래로 쌓인다: 회사를 누른 연도 바로 밑에 넣는다
@@ -33,7 +32,7 @@ export function BrokerHistory({ records, broker, types, from, to }: { records: I
 {([[null, year && !under ? `${year}년 전체` : '전체'], ...RESULTS] as [Bucket | null, string][]).map(([k, l]) => { const c = k ? inYear.filter(x => x.bucket === k).length : inYear.length; return <button key={k ?? 'all'} type="button" aria-label={`${l} ${c}`} aria-pressed={res === k} disabled={!!k && !c} onClick={() => pick(k)}>{l} <small><Roll>{c}</Roll></small></button>; })}
         {year != null && !under && <button type="button" data-check="" className={s.every} onClick={() => { setYear(null); pick(null); }}>모든 연도 보기</button>}
       </div>
-      {GROUPS.map(([title, of]) => { const g = list.filter(c => of.includes(c.bucket)), n = more[title] ?? FIRST; return g.length > 0 && (
+      {byOutcome(list, c => c.bucket).map(({ label: title, rows: g }) => { const n = more[title] ?? FIRST; return (
         <section key={title} className={s.group} data-testid="history-group">
           {!res && <h4>{title}</h4>}
           <ul className={`${b.picks} ${s.list}`}>{g.slice(0, n).map(c => (

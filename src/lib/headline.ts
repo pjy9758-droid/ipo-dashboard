@@ -37,9 +37,12 @@ export function boardWeek(records: IpoRecord[], today: string): { days: ReturnTy
   return { days, later: days.some(d => d.events.length) ? undefined : upcomingEvents(rows, addDays(days[4].date, 1))[0] };
 }
 
+/** 일정 칸이 눌러서 바꿔 보여 줄 다음 주 월~금 (철회·미승인은 뺀다) */
+export const nextWeekDays = (records: IpoRecord[], today: string): ReturnType<typeof weekSchedule> => weekSchedule(alive(records, today), addDays(today, isSunday(today) ? 8 : 7));
+
 /** 다음 주 월~금에 시작하는 수요예측·청약과 상장하는 회사 (철회·미승인은 뺀다) */
 export function nextWeek(records: IpoRecord[], today: string): [EventKind, string[]][] {
-  const all = weekSchedule(alive(records, today), addDays(today, isSunday(today) ? 8 : 7)).flatMap(d => d.events);
+  const all = nextWeekDays(records, today).flatMap(d => d.events);
   return (['수요예측', '청약', '상장'] as const).map(k => [k, [...new Set(all.filter(e => e.kind === k).map(e => e.id))]]);
 }
 

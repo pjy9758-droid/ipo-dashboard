@@ -11,7 +11,7 @@ import { PcNote } from './PcNote';
 import { FitLine } from './FitLine';
 import { XlsxButton } from './XlsxButton';
 import { TableBox } from './TableBox';
-import { Roll } from './RollNumber';
+import { SlideLine } from './SlideLine';
 import { holdingSheets } from '@/lib/work-sheets';
 
 const num = (x?: number) => (x === undefined ? '–' : x.toLocaleString('ko-KR'));
@@ -58,6 +58,8 @@ function More({ h, v }: { h: Holding; v: ReturnType<typeof valueHolding> }) {
   );
 }
 
+const DAYS = ['30', '60', '90'];
+
 export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings: Holding[]; today: string; asOf: string; prices?: Record<string, { latest?: number; latestDate?: string; offerPrice?: number }> }) {
   // 처음엔 전체 (DEFAULT_FOCUS 가 비어 있음)
   const [broker, setBroker] = useUrlState('broker', visibleHoldings(holdings, today).some(h => h.broker.split('·').includes(DEFAULT_FOCUS)) ? DEFAULT_FOCUS : '');
@@ -66,16 +68,18 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
   const [showUnconfirmed, setShowUnconfirmed] = useUrlState('more', false);
   const byBroker = broker ? all.filter(h => h.broker.split('·').includes(broker)) : all;
   const unconfirmed = byBroker.filter(h => h.unconfirmed).length;
-  const rows = showUnconfirmed ? byBroker : byBroker.filter(h => !h.unconfirmed);
+  const known = showUnconfirmed ? byBroker : byBroker.filter(h => !h.unconfirmed);
+  // 풀리는 때: 오늘부터 그 날수 안에 팔 수 있게 되는 것만. 목록은 언제나 빨리 풀리는 순 (사용자 결정, 2026-12-29)
+  const [within, setWithin] = useUrlState('within', '', { ok: x => x === '' || DAYS.includes(x) });
+  const inDays = (n: string) => known.filter(h => !n || (h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= Number(n)));
+  const rows = inDays(within);
   const [open, setOpen] = useState<string[]>([]);   // 휴대폰에서 펼친 줄
-  const soon = rows.filter(h => h.sellableFrom && h.sellableFrom > today && daysBetween(today, h.sellableFrom) <= 30).length;
   return (
     <main className={s.wrap}>
       <header className={s.head}>
         <FitLine>주관사 보유 물량</FitLine>
         <FitLine as="p" min={11}>{`주관사 물량과 매도 가능일, 공시에서 확인할 수 있는 물량만, ${fmtYMD(asOf)} 기준`}</FitLine>
-        {soon ? <p><span className={s.badge}>30일 안에 풀림 <Roll>{soon}건</Roll></span></p> : null}
-        <XlsxButton title="보유 물량" asOf={asOf} note={[['주관사', broker || '전체'], ['취득 미확인 물량', showUnconfirmed ? '포함' : '제외']]} sheets={() => holdingSheets(rows, prices)} />
+        <XlsxButton title="보유 물량" asOf={asOf} note={[['주관사', broker || '전체'], ['풀리는 때', within ? `${within}일 안` : '전체'], ['취득 미확인 물량', showUnconfirmed ? '포함' : '제외']]} sheets={() => holdingSheets(rows, prices)} />
       </header>
       <PcNote>기업을 누르면 수량·취득가·평가손익 같은 세부 정보가 보입니다.</PcNote>
       <FilterBar>
@@ -85,11 +89,15 @@ export function HoldingsBoard({ holdings, today, asOf, prices = {} }: { holdings
           {brokers.map(b => <option key={b} value={b}>{b}</option>)}
         </select>
       </FilterGroup>
+      <FilterGroup label="풀리는 때" aria="풀리는 때 고르기" testId="within">
+        {['', ...DAYS].map(n => { const c = inDays(n).length; return <button key={n} type="button" aria-label={n ? `${n}일 안에 풀리는 ${c}건` : `전체 ${c}건`} aria-pressed={within === n} disabled={!!n && !c && within !== n} onClick={() => setWithin(n)}>{n ? `${n}일` : '전체'}</button>; })}
+        <SlideLine pick />
+      </FilterGroup>
       {unconfirmed > 0 && <FilterGroup label="보기" aria="취득 미확인 물량"><button type="button" data-check="" aria-pressed={showUnconfirmed} onClick={() => setShowUnconfirmed(v => !v)}
         title="1% 의무취득분은 확약 기관 배정이 기준(기관 몫의 40%, 2025년까지 낸 신고서는 30%)에 못 미칠 때만 삽니다. 실적보고서로 확인되지 않은 것은 숨깁니다.">
         {`취득 미확인 ${unconfirmed}건 포함`}</button></FilterGroup>}
       </FilterBar>
-      {rows.length === 0 ? <p className={s.empty}>표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.</p> : (
+      {rows.length === 0 ? <p className={s.empty}>{within ? `${within}일 안에 풀리는 물량이 없습니다.` : '표시할 물량이 없습니다. 최근 2년 안의 공모 공시를 아직 읽지 못했거나, 보유 물량이 없습니다.'}</p> : (
         <div data-box=""><TableBox className={s.scroll}>
           <table className={s.table}>
             <thead><tr><th data-align="left">매도 가능일</th><th data-align="left">회사</th><th>주관사</th><th>구분</th><th data-align="right">수량(주)</th><th data-align="right">취득가</th><th data-align="right">현재가</th><th data-align="right">수익률</th><th data-align="right">취득금액</th><th data-align="right">평가손익</th><th>상장일</th><th data-align="left">비고</th><th>공시</th></tr></thead>

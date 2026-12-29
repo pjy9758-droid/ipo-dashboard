@@ -14,18 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 인수수수료 대조용 원문 조각 받기
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+      - name: 인수수수료 첫 채우기 (네 갈래로)
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FEE_LIMIT: '400', SPLIT_LIMIT: '0' }
         run: |
-          mkdir -p out && cat > p.ts <<'EOT'
-          import { writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fetchDocument, correctedBody } from './collector/sources/dart';
-          const Q: string[] = ["20160708000194", "20160907000314", "20160923000086", "20161124000121", "20181107000089", "20210804000114", "20210712000095", "20210730000185", "20221107000222", "20240208000060", "20250430001260", "20170721000020", "20171120000078", "20180910000260", "20180131000359", "20190722000212", "20190927000466", "20200907000124", "20201120000058", "20210115000208", "20210120000141", "20221025000142", "20231027000529", "20230712000262", "20241204000172", "20240702000349", "20250212000703", "20251128001954", "20260909000317", "20260929000194"];
-          (async () => { await Promise.all([0, 1, 2, 3].map(async () => { for (let n; (n = Q.shift());) { try {
-            const d = await fetchDocument(n, process.env.DART_API_KEY!); if (!d) { writeFileSync(`out/${n}.none`, 'no doc'); continue; } const b = correctedBody(d).replace(/<\/(P|TR|TABLE|TITLE)>/gi, '\n').replace(/<\/(TD|TH|TE|TU)>/gi, ' | ').replace(/<[^>]+>/g, '').replace(/&cr;/g, ' ').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n');
-            const out: string[] = []; let last = -1e9; for (const m of b.matchAll(/(인수|주선)\s*수수료|인수\s*대가/g)) if (m.index! > last + 700) { out.push(b.slice(Math.max(0, m.index! - 500), m.index! + 900)); last = m.index!; }
-            writeFileSync(`out/${n}.txt`, out.slice(0, 14).join('\n@@@@\n')); } catch (e) { writeFileSync(`out/${n}.none`, 'error'); } } })); })();
-          EOT
-          npx tsx p.ts; ls out | wc -l
+          mkdir -p out; for i in 0 1 2 3; do mkdir -p ../w$i; cp -r collector src data package.json tsconfig.json ../w$i/; ln -s "$PWD/node_modules" ../w$i/node_modules; (cd ../w$i && FEE_PART=$i/4 npx tsx collector/offer-split.ts > ../l$i.txt 2>&1) & done; wait
+          for i in 0 1 2 3; do cp ../w$i/data/offer-fees.json out/fees$i.json || true; cp ../l$i.txt out/log$i.txt; done; tail -n 2 out/log*.txt
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true

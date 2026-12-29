@@ -28,11 +28,13 @@ export function poolText(pool: PoolItem[], corps: ListedCorp[] = []): string {
 
 const str = { type: 'string' } as const;
 const obj = (properties: Record<string, unknown>) => ({ type: 'object', properties, required: Object.keys(properties), additionalProperties: false });
+/** 신고서에 적힌 평가 내용만 묻는 칸 */
+export const disclosedSchema = () => obj({ method: str, multiple: str, criteria: str, criteria_evidence: str,
+  peers: { type: 'array', items: obj({ name: str, evidence: str }) },
+  excluded: { type: 'array', items: obj({ name: str, reason: str }) } });
 export function peersSchema() {
   return obj({
-    disclosed: obj({ method: str, multiple: str, criteria: str, criteria_evidence: str,
-      peers: { type: 'array', items: obj({ name: str, evidence: str }) },
-      excluded: { type: 'array', items: obj({ name: str, reason: str }) } }),
+    disclosed: disclosedSchema(),
     profile: obj({ products: str, customers: str, revenue_model: str, export_share: str }),
     listed: { type: 'array', items: obj({ name: str, reason: str }) },
     similar: { type: 'array', items: obj({ id: str, reason: str }) },
@@ -91,9 +93,9 @@ export function peersPrompt(r: IpoRecord, ex: AiExcerpts): { user: string; sourc
 /** 사이트에 저장할 모양: 원문에서 확인된 비교회사·기준만 남긴다 */
 export function toPeers(c: ReturnType<typeof checkPeers>, rcept: string, at: string, model: string): AiPeers {
   const d = c.disclosed;
-  return { rcept, at, model, method: d.method, multiple: d.multiple,
+  return { rcept, at, model, method: tidyText(d.method), multiple: tidyText(d.multiple),
     ...(d.criteriaOk && d.criteria ? { criteria: d.criteria } : {}),
-    peers: d.peers.filter(p => p.ok).map(p => p.name), excluded: d.excluded, similar: c.similar, listed: c.listed };
+    peers: d.peers.filter(p => p.ok).map(p => tidyName(p.name)), excluded: d.excluded.map(x => ({ ...x, name: tidyName(x.name) })), similar: c.similar, listed: c.listed };
 }
 
 /** 만들 회사: from 이후 신고서를 냈거나 상장한 일반 공모, 최근 순. 같은 신고서로 이미 만든 곳은 건너뛴다 */
@@ -103,6 +105,30 @@ export function peersTargets(records: IpoRecord[], prev: Record<string, { rcept:
   return records
     .filter(r => r.listingType === 'general' && ((r.dates.registrationFiled ?? '') >= from || (r.dates.listing ?? '') >= from))
     .sort((a, b) => key(b).localeCompare(key(a)))
-    .flatMap(r => { const rcept = docOf(r); return rcept && prev[r.id]?.rcept !== rcept ? [{ r, rcept }] : []; })
+    .flatMap(r => { const rcept = docOf(r); return rcept && (prev[r.id]?.rcept ?? '') < rcept ? [{ r, rcept }] : []; })   // 접수번호는 날짜순: 마지막 신고서로 읽은 곳을 처음 것으로 되돌리지 않는다
     .slice(0, limit);
+}
+
+export const DISCLOSED_SYSTEM = `당신은 한국 IPO 증권신고서의 '공모가격 산정' 부분을 정리하는 분석가입니다. 발췌문에 적힌 최종 내용만 씁니다.
+- method: 평가 방법. multiple: 적용 배수와 비교회사별 배수, 주당 평가가액과 할인율, 희망공모가. criteria: 비교회사 선정 기준. peers: 최종 비교회사. excluded: 기준에서 빠진 후보와 이유. 없으면 빈 문자열이나 빈 배열.
+- 정정 전 값과 정정 후 값이 함께 있으면 정정 후 값만 씁니다.
+- criteria_evidence 와 peers[].evidence 에는 발췌문에서 그대로 복사한 짧은 구절(40자 이내)을 넣습니다. 고쳐 쓰지 않습니다.
+- 투자 권유나 전망은 쓰지 않습니다. 문체는 "~한다/~이다".`;
+
+const bare = (s: string) => s.replace(/[\s,.·()-]/g, '').toLowerCase();
+/** 회사 꼬리말((주), ㈜)을 떼고, 전에 쓰던 이름이 있으면 그 이름으로 (한 회사가 두 이름으로 갈라지지 않게) */
+export function tidyName(name: string, known: string[] = []): string {
+  const n = name.replace(/\s*(㈜|\(주\)|주식회사)\s*/g, ' ').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim();
+  return known.find(k => bare(n) === bare(k)) ?? known.find(k => bare(k).length >= 4 && bare(n).startsWith(bare(k))) ?? n;
+}
+/** '발췌문에 없다' 같은 작업용 문장과 괄호를 뺀다 */
+export const tidyText = (s: string): string => s.replace(/\([^()]*발췌문[^()]*\)/g, '').split(/(?<=다\.|\)\.)\s+/).filter(x => !x.includes('발췌문')).join(' ').trim();
+
+/** 다시 읽은 평가 내용만 갈아 끼운다. 원문에서 확인되는 비교회사가 없거나 배수가 비면 null (옛 값을 둔다) */
+export function mergeDisclosed(prev: AiPeers, d: PeersOutput['disclosed'], source: string, rcept: string, at: string, model: string): AiPeers | null {
+  const peers = d.peers.filter(p => evidenceFound(p.evidence, source)).map(p => tidyName(p.name, prev.peers));
+  if (!peers.length || !d.multiple) return null;
+  const criteria = d.criteria && evidenceFound(d.criteria_evidence, source) ? tidyText(d.criteria) : undefined;
+  const was = prev.excluded.map(x => x.name);
+  return { ...prev, rcept, at, model, method: tidyText(d.method), multiple: tidyText(d.multiple), criteria, peers, excluded: d.excluded.map(x => ({ name: tidyName(x.name, was), reason: tidyText(x.reason) })) };
 }

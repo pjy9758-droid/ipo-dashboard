@@ -1,4 +1,4 @@
-/** 상장한 회사의 신주모집·구주매출 주식수를 최종 투자설명서에서 읽어 data/offer-split.json 에 쌓는다 (DART·거래소 무료 API, AI 없음) */
+/** 상장한 회사의 신주모집·구주매출 주식수(data/offer-split.json)와 인수수수료(data/offer-fees.json)를 최종 투자설명서에서 읽어 쌓는다 (DART·거래소 무료 API, AI 없음) */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import type { IpoRecord } from '../src/lib/types';
 import type { SplitFile } from '../src/lib/offer-split';
@@ -9,6 +9,8 @@ import type { DartOffering } from './sources/types';
 import { filingsFor, offeringOf } from './sources/float';
 import { fetchText } from './http';
 import { fillFirstDay, updateSplits } from './sources/offer-split';
+import { updateFees } from './sources/offer-fee';
+import type { FeeFile } from '../src/lib/offer-fee';
 
 const KEY = process.env.DART_API_KEY;
 if (!KEY) { console.log('DART_API_KEY 없음: 신주·구주 건너뜀'); process.exit(0); }
@@ -26,3 +28,11 @@ const day = async (m: string, d: string): Promise<Record<string, number>> => {
 const out = await fillFirstDay(recs, read, day, todayKst());
 writeFileSync(file, JSON.stringify({ v: 1, byId: Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
 console.log(`신주·구주: ${Object.values(out).filter(x => 'f' in x).length}곳 (읽지 못한 곳 ${Object.values(out).filter(x => 'none' in x).length}곳)`);
+
+// 인수수수료: 첫 채우기는 FEE_LIMIT과 FEE_PART(몇 번째/몇 조각)로 나눠 돌릴 수 있다
+const feeFile = 'data/offer-fees.json', feePrev: FeeFile = existsSync(feeFile) ? json(feeFile).byId : {}, [part, parts] = (process.env.FEE_PART ?? '0/1').split('/').map(Number);
+const { applyFinal } = await import('../src/lib/final-terms'), { cleanRecords } = await import('../src/lib/clean');
+const feeRecs = cleanRecords(applyFinal(recs, existsSync('data/final-terms.json') ? json('data/final-terms.json').byId : {})).filter((_, i) => i % parts === part);
+const fees = await updateFees(feeRecs, feePrev, filings, n => fetchDocument(n, KEY), todayKst(), Number(process.env.FEE_LIMIT ?? 10));
+writeFileSync(feeFile, JSON.stringify({ v: 1, byId: Object.fromEntries(Object.entries(fees).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
+console.log(`인수수수료: ${Object.values(fees).filter(x => 'list' in x).length}곳 (읽지 못한 곳 ${Object.values(fees).filter(x => 'none' in x).length}곳)`);

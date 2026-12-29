@@ -92,6 +92,33 @@ describe('peersTargets', () => {
     expect(peersTargets(rs, { done: { rcept: 'R-done' } }, doc, 10, '2025-01-01').map(x => x.r.id)).toEqual(['n1', 'o1']);
   });
   it('redoes a company when a newer filing exists, and respects the limit', () => {
-    expect(peersTargets(rs, { done: { rcept: 'R-old' } }, doc, 2, '2025-01-01').map(x => x.r.id)).toEqual(['n1', 'done']);
+    expect(peersTargets(rs, { done: { rcept: 'R-a' } }, doc, 2, '2025-01-01').map(x => x.r.id)).toEqual(['n1', 'done']);
   });
+  it('마지막 신고서로 읽은 회사를 처음 신고서로 되돌리지 않는다 (2026-12-29)', () => {
+    const no = () => '20260601000001';
+    expect(peersTargets([rs[4]], { done: { rcept: '20260801000001' } }, no, 10, '2025-01-01')).toEqual([]);
+    expect(peersTargets([rs[4]], { done: { rcept: '20260501000001' } }, no, 10, '2025-01-01')).toHaveLength(1);
+  });
+});
+
+import { disclosedSchema, mergeDisclosed, tidyName, tidyText } from '../../collector/sources/ai-peers';
+describe('비교회사만 마지막 신고서로 다시 읽기', () => {
+  const prev = { rcept: '1', at: '2026-12-21', model: 'm', method: 'PER', multiple: '21.25배', criteria: '옛 기준', peers: ['가', '나'], excluded: [], similar: [{ id: 'x', name: '엑스', reason: 'r' }], listed: [] };
+  const src = '최종 비교회사 가 선정 기준은 매출 평균 PER 14.86배';
+  const out = (peers: { name: string; evidence: string }[]) => ({ method: 'PER 방식', multiple: '14.86배', criteria: '새 기준', criteria_evidence: '선정 기준은 매출', peers, excluded: [{ name: '나', reason: '적자' }] });
+  it('평가 내용만 바꾸고, AI가 고른 비슷한 회사는 그대로 둔다', () => {
+    const r = mergeDisclosed(prev, out([{ name: '가', evidence: '비교회사 가' }]), src, '2', '2026-12-29', 'n')!;
+    expect(r).toMatchObject({ rcept: '2', at: '2026-12-29', method: 'PER 방식', multiple: '14.86배', criteria: '새 기준', peers: ['가'], excluded: [{ name: '나', reason: '적자' }], similar: prev.similar });
+  });
+  it('원문에서 확인되는 비교회사가 하나도 없거나 배수가 비면 옛 값을 버리지 않는다', () => {
+    expect(mergeDisclosed(prev, out([{ name: '다', evidence: '없는 구절' }]), src, '2', 'd', 'n')).toBeNull();
+    expect(mergeDisclosed(prev, { ...out([{ name: '가', evidence: '비교회사 가' }]), multiple: '' }, src, '2', 'd', 'n')).toBeNull();
+  });
+  it('회사 이름은 다른 화면과 같게, 작업용 문장은 빼고 저장한다', () => {
+    expect(tidyName('한국항공우주산업㈜', ['한국항공우주'])).toBe('한국항공우주'); expect(tidyName('(주)넥스틴')).toBe('넥스틴'); expect(tidyName('주식회사 와이즈넛', ['와이즈넛'])).toBe('와이즈넛'); expect(tidyName('Global Unichip Corp.', ['Global Unichip Corp'])).toBe('Global Unichip Corp');
+    expect(tidyName('㈜아스트, 하이즈항공㈜')).toBe('아스트, 하이즈항공');
+    expect(tidyText('평균 PER은 30.87배이다(LTM 기준). 비교회사별 PER 수치는 발췌문에 없다. 주식수는 8,925,821주이다.')).toBe('평균 PER은 30.87배이다(LTM 기준). 주식수는 8,925,821주이다.');
+    expect(tidyText('PER 40.96배를 적용한다(비교회사별 PER은 발췌문에 기재되지 않음). 순이익은 4,995백만원이다.')).toBe('PER 40.96배를 적용한다. 순이익은 4,995백만원이다.');
+  });
+  it('묻는 칸은 신고서에 적힌 것뿐이다', () => { expect(Object.keys((disclosedSchema() as { properties: object }).properties)).toEqual(['method', 'multiple', 'criteria', 'criteria_evidence', 'peers', 'excluded']); });
 });

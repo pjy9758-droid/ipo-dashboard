@@ -171,3 +171,18 @@ describe('신고서가 아직 없는 회사는 주요 제품으로 테마를 정
     expect(out).toEqual({ a: { t: ['로봇'] }, b: { t: ['K-뷰티'], s: '요약', b: "KIND 회사 개요의 주요 제품 '화장품'" }, c: { t: ['2차전지'], b: "KIND 회사 개요의 주요 제품 '전해액'" } });
   });
 });
+
+import { robotNames } from '@/lib/themes';
+import { loadThemes, loadRecords } from '@/lib/data';
+describe('이름에 로봇이 들어간 회사는 로봇 테마 (사용자 결정, 2026-12-29)', () => {
+  it('주요 제품도 로봇일 때만 옮기고, 이름만 로봇인 회사는 그대로 둔다', () => {
+    const recs = [{ id: 'a', name: '갑로보틱스' }, { id: 'b', name: '을건설로봇' }, { id: 'c', name: '병로봇', profile: { mainProducts: '로봇 플랫폼' } }, { id: 'd', name: '정소프트' }, { id: 'e', name: '무로보틱스' }];
+    const out = robotNames({ a: { t: ['디스플레이'], s: '요약' }, b: { t: [] }, c: { t: ['클라우드·데이터센터'] }, d: { t: ['게임'] } }, recs, { 갑로보틱스: '취출로봇, 사출장비', 을건설로봇: '콘크리트 펌프카', 정소프트: '로봇 게임', 무로보틱스: 'AMR/AGV' });
+    expect(out).toEqual({ a: { t: ['로봇'], s: '요약', b: "회사 이름과 주요 제품 '취출로봇, 사출장비'" }, b: { t: [] }, c: { t: ['로봇'], b: "회사 이름과 주요 제품 '로봇 플랫폼'" }, d: { t: ['게임'] }, e: { t: ['로봇'], b: "회사 이름과 주요 제품 'AMR/AGV'" } });
+  });
+  it('실제 자료: 빅웨이브로보틱스는 로봇, 전진건설로봇은 아니다', () => {
+    const th = loadThemes(), of = (n: string) => th[loadRecords().find(r => r.name === n)!.id];
+    for (const n of ['빅웨이브로보틱스', '유일로보틱스', '엔젤로보틱스', '티엑스알로보틱스']) expect(of(n), n).toEqual(['로봇']);
+    expect(of('전진건설로봇')).not.toContain('로봇');
+  });
+});

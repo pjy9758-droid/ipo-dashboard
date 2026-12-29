@@ -257,7 +257,7 @@ describe('Dashboard', () => {
     expect(pill('승인사').getAttribute('data-tone')).toBe('green');
     expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
     expect(pill('철회사').getAttribute('data-tone')).toBe('gray');
-    expect(pill('승인사').querySelector('small')!.textContent).toBe('11.20'); // 날짜는 배지 아래 줄로 (칸 넘침 방지)
+    expect(['승인사', '미승인사', '철회사'].map(n => pill(n).textContent)).toEqual(['승인 11.20', '미승인 11.10', '철회 11.1']);   // 한 줄에 일과 날짜 (사용자 지적, 2026-12-29)
     expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
   });
   it('home layout: week schedule on top, full-width list, news below; quarterly pricing moved to 통계', () => {
@@ -317,7 +317,7 @@ describe('Dashboard', () => {
     const week = screen.getByTestId('week');
     const today = week.querySelector('[data-today]')!;
     expect(today.textContent).toContain('15');
-    expect(today.firstElementChild!.textContent).toBe('15화오늘');   // 휴대폰은 날짜 밑, PC는 요일 옆 (일정 줄이 밀리지 않게)
+    expect(today.firstElementChild!.textContent).toBe('12.15화오늘');   // 휴대폰은 날짜 밑, PC는 요일 옆 (일정 줄이 밀리지 않게)
     // 가운뎃점으로 잇지 않고 칸마다 따로 (첫 줄 시장, 가격, 주관사 / 아랫줄 경쟁률)
     const item = (n: string) => within(week).getByRole('link', { name: new RegExp(n) }).parentElement!;
     const info = (n: string) => [...item(n).querySelector('[data-testid="ev-info"]')!.children].map(c => c.textContent).join('|');
@@ -344,11 +344,6 @@ describe('Dashboard', () => {
     window.history.replaceState(null, '', '/?types=general,reit,transfer,spac_merger');
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     expect(screen.queryByText('엔에이치스팩1호')).toBeNull();
-  });
-
-  it('competition median shows — when no record has one', () => {
-    render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    expect(screen.getByTestId('fact-competition').textContent).toContain('—');
   });
 
   it('warns when a source failed', () => {
@@ -457,7 +452,7 @@ describe('시장 숫자의 기간은 그 일이 일어난 날로 센다', () => 
     render(<Dashboard records={[L('작년청구', '2025-09-01', '2026-02-01', 20000), L('올해청구', '2026-01-05', '2026-06-01', 10000), L('작년상장', '2025-01-01', '2025-06-01', 40000),
       L('스팩', '2026-01-05', '2026-06-02', 2000, { listingType: 'spac', offer: { finalPrice: 2000, amountKrw: 1e10 }, results: { institutionalCompetition: 10 } })]} meta={okMeta} today={TODAY} />);
     expect(fact('상장')).toBe('상장3곳'); expect(fact('예비심사 청구')).toBe('예비심사 청구2곳');
-    expect(fact('상장 첫날 평균')).toContain('+50.0%'); expect(fact('기관경쟁률 중간값')).toContain('1,000'); expect(fact('공모금액 합계')).toContain('300억');
+    expect(fact('공모금액 합계')).toContain('300억');
   });
 });
 
@@ -499,7 +494,7 @@ describe('밸류에이션 칸', () => {
   });
 });
 
-describe('홈 관리 카드 3개', () => {
+describe('홈 관리 카드', () => {
   const T = '2026-12-16';
   const rs = [
     rec({ id: 'l1', name: '최근상장', listingType: 'general', dates: { preReviewFiled: '2026-06-01', listing: '2026-12-10' },
@@ -511,12 +506,19 @@ describe('홈 관리 카드 3개', () => {
     rec({ id: 'p1', name: '오래대기', dates: { preReviewFiled: '2026-08-20' } }),   // 118일째
     rec({ id: 'p2', name: '최근청구', dates: { preReviewFiled: '2026-11-20' } }),
   ];
-  it('최근 상장 성적표: general listings, newest first, band position, competition, first-day and current return', () => {
+  it('최근 상장 성적은 없다: 위의 상장 목록과 같은 회사들이었다 (사용자 결정, 2026-12-29)', () => {
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
-    const card = screen.getByTestId('watch-listed');
-    const rows = within(card).getAllByRole('listitem').map(li => li.textContent);
-    expect(rows).toEqual(['최근상장12.10상단900.0:1+50.0%+20.0%']);
-    expect(within(card).getByTestId('watch-head').textContent).toBe('회사상장일밴드기관경쟁률첫날현재');
+    expect(screen.queryByTestId('watch-listed')).toBeNull(); expect(screen.getByTestId('watch').textContent).not.toContain('최근 상장 성적');
+  });
+  it('승인 효력 만료 임박은 해당 회사가 있을 때만 나온다', () => {
+    render(<Dashboard records={rs.filter(r => r.id !== 'w1')} meta={okMeta} today={T} />);
+    expect(screen.queryByTestId('watch-expiry')).toBeNull(); expect(screen.getByTestId('watch-slow')).toBeTruthy();
+  });
+  it('장기 대기는 5곳까지 보이고 나머지는 더 보기로 편다', () => {
+    render(<Dashboard records={Array.from({ length: 8 }, (_, i) => rec({ id: `s${i}`, name: `대기${i}`, dates: { preReviewFiled: `2026-05-0${i + 1}` } }))} meta={okMeta} today={T} />);
+    const card = screen.getByTestId('watch-slow'); expect(card.textContent).toContain('8곳'); expect(within(card).getAllByRole('listitem')).toHaveLength(5);
+    fireEvent.click(within(card).getByRole('button', { name: '더 보기 (3곳 남음)' })); expect(within(card).getAllByRole('listitem')).toHaveLength(8);
+    fireEvent.click(within(card).getByRole('button', { name: '접기' })); expect(within(card).getAllByRole('listitem')).toHaveLength(5);
   });
   it('승인 효력 만료 임박: approved without a filing, expiring within 60 days', () => {
     render(<Dashboard records={rs} meta={okMeta} today={T} />);
@@ -808,13 +810,11 @@ describe('뉴스 순서와 정책 기사 대신 보여주기', () => {
 });
 
 describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
-  it('comes after the monthly chart and before the watch boxes, outside the news row, with 12 numbers', () => {
+  it('월별 그래프 다음, 장기 대기와 한 줄. 온도계나 분기 성적과 겹치는 숫자는 빼고 여섯 개만 (사용자 결정, 2026-12-29)', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
-    const trend = screen.getByTestId('trend'), facts = screen.getByTestId('facts');
-    expect(trend.nextElementSibling).toBe(facts);   // 월별 그래프, 시장 숫자, 세 칸 순
-    expect(facts.nextElementSibling).toBe(screen.getByTestId('watch'));
-    expect(facts.querySelectorAll('[data-testid="fact"]').length).toBe(12);
-    for (const t of ['예비심사 청구', '일반청약 경쟁률 중간값', '확약 비율 평균', '첫날 공모가 아래 마감']) expect(facts.textContent).toContain(t);
+    const row = screen.getByTestId('watch'), facts = screen.getByTestId('facts');
+    expect(screen.getByTestId('trend').nextElementSibling).toBe(row); expect(row.firstElementChild).toBe(facts);
+    expect(screen.getAllByTestId('fact').map(f => f.querySelector('span')!.textContent)).toEqual(['예비심사 청구', '평균 심사 기간', '심사 승인률', '미승인·철회율', '공모금액 합계', '상장']);
   });
 });
 
@@ -1374,7 +1374,7 @@ describe('일요일의 메인', () => {
   const row = (id: string, dates: object) => rec({ id, name: id, reviewOutcome: 'approved', dates: { registrationFiled: '2026-11-01', ...dates } } as never);
   const go = (rs: ReturnType<typeof row>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-27" />); return screen.queryByTestId('week')!; };
   it('일정 칸은 다가오는 월~금을 이번 주로 부르고, 끝난 주의 심사 소식은 지난주로 부른다', () => {
-    const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('이번 주 공모주 일정'); expect(screen.getByTestId('hero-week').textContent).toBe('지난주 상장 0곳, 청구 0곳, 승인 0곳, 미승인·철회 0곳'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('28월');
+    const el = go([row('가나', { listing: '2026-12-29' })]); expect(el.textContent).toContain('이번 주'); expect(screen.getByTestId('hero-week').textContent).toBe('지난주 상장 0곳, 청구 0곳, 승인 0곳, 미승인·철회 0곳'); expect(within(el).getByText('가나')).toBeTruthy(); expect(el.textContent).toContain('12.28월');
     fireEvent.click(screen.getByRole('button', { name: '1곳 상장' })); expect(screen.getByTestId('focus-chip').textContent).toContain('이번 주 상장');
   });
   it('지난주 상장 개수를 맨 앞에 두고, 누르면 그 회사들만 보인다 (사용자 결정, 2026-12-27)', () => {
@@ -1382,11 +1382,31 @@ describe('일요일의 메인', () => {
     fireEvent.click(screen.getByRole('button', { name: '지난주 상장 2곳' })); expect(screen.getByTestId('focus-chip').textContent).toContain('지난주 상장');
     const list = screen.getByTestId('company-list').textContent!; expect(list).toContain('마바'); expect(list).toContain('사아'); expect(list).not.toContain('자차');
   });
-  it('이번 주가 비면 일정 상자를 되풀이하지 않는다: 큰 제목이 이미 말한다. 평일도 같다 (사용자 결정, 2026-12-27)', () => {
+  it('이번 주가 비면 다음 주가 먼저 열리고, 두 주가 다 비면 상자가 없다 (사용자 결정, 2026-12-29)', () => {
     for (const day of ['2026-12-27', '2026-12-28']) {
       cleanup(); render(<Dashboard records={[row('다라', { demandForecastStart: '2027-01-04' })]} meta={okMeta} today={day} />);
-      expect(screen.queryByTestId('week')).toBeNull(); expect(document.querySelector('h1')!.textContent).toContain('이번 주 공모 일정은 없고'); expect(screen.getByTestId('hero-next').textContent).toBe('다음 주 수요예측 1곳, 청약 0곳, 상장 예정 0곳');
+      const el = screen.getByTestId('week'); expect(within(el).getByRole('heading').textContent).toBe('다음 주 공모주 일정'); expect(within(el).getByText('다라')).toBeTruthy(); expect(el.textContent).toContain('1.4월');
+      expect(document.querySelector('h1')!.textContent).toContain('이번 주 공모 일정은 없고'); expect(screen.getByTestId('hero-next').textContent).toBe('다음 주 수요예측 1곳, 청약 0곳, 상장 예정 0곳');
+      fireEvent.click(within(el).getByRole('button', { name: '이번 주 보기' })); expect(el.textContent).toContain('이번 주 공모 일정 없음'); expect(el.textContent).not.toContain('다라');
     }
+    cleanup(); render(<Dashboard records={[row('라마', { demandForecastStart: '2027-02-04' })]} meta={okMeta} today="2026-12-28" />); expect(screen.queryByTestId('week')).toBeNull();
+  });
+  it('겹친 카드는 가만히 있고 내용만 나타나며 바뀐다. PC 0.2초, 휴대폰 0.3초 (사용자 결정, 2026-12-29)', () => {
+    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { part: string; keys: Record<string, unknown>[]; ms: number }[] = [];
+    P.animate = function (this: HTMLElement, keys: Record<string, unknown>[], o: { duration: number }) { const part = this.dataset.card ?? this.dataset.weekBody; if (part != null) runs.push({ part, keys, ms: o.duration }); return { onfinish: null, cancel() {} }; };
+    try {
+      for (const [width, want] of [[1280, 200], [390, 300]]) {
+        cleanup(); runs = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
+        const back = screen.getByTestId('week').querySelector('[data-card="back"]')!; expect(back.textContent).toBe(''); expect(back.getAttribute('aria-hidden')).toBe('true'); expect(runs).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(runs.length).toBeGreaterThan(0); expect(runs.every(r => r.ms === want && r.part !== 'back' && r.keys.every(k => !('transform' in k)))).toBe(true);
+        expect(runs.some(r => r.keys.some(k => k.opacity === 0))).toBe(true);
+      }
+    } finally { P.animate = old; window.innerWidth = w; }
+  });
+  it('이번 주 일정이 있으면 이번 주가 먼저고, 다음 주를 누르면 바뀐다', () => {
+    render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
+    const el = screen.getByTestId('week'); expect(within(el).getByText('이번')).toBeTruthy(); expect(within(el).queryByText('다음')).toBeNull(); expect(el.querySelector('[data-today]')).toBeTruthy();
+    fireEvent.click(within(el).getByRole('button', { name: '다음 주 보기' })); expect(within(el).getByText('다음')).toBeTruthy(); expect(within(el).queryByText('이번')).toBeNull(); expect(el.querySelector('[data-today]')).toBeNull();
   });
   it('다음 주까지 비면 그 줄에 다음 일정의 날짜와 회사를 적어, 언제인지는 잃지 않는다', () => {
     render(<Dashboard records={[row('마바', { demandForecastStart: '2027-01-20' })]} meta={okMeta} today="2026-12-27" />);
@@ -1474,4 +1494,56 @@ describe('메인의 분기 성적에서 연 목록 (사용자 요청, 2026-12-29
   it('상장 탭의 목록은 그대로다', () => {
     show(); fireEvent.click(screen.getAllByRole('tab', { name: /^상장/ }).at(-1)!); expect(screen.getByTestId('m-key').textContent).toContain('공모가 대비'); expect(screen.getByTestId('m-key').textContent).toContain('첫날 유통');
   });
+});
+
+describe('월별 예비심사 막대를 누르면 (사용자 요청, 2026-12-29)', () => {
+  const row = (name: string, dates: Record<string, string>, x: Record<string, unknown> = {}) => rec({ id: name, name, dates, ...x });
+  const rows = [row('갑', { preReviewFiled: '2026-10-05', reviewResult: '2026-12-10' }, { reviewOutcome: 'approved' }), row('을', { preReviewFiled: '2026-10-20' }), row('병', { preReviewFiled: '2026-11-03' })];
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(r => r.querySelector('b')!.textContent);
+  it('그 달에 청구한 회사, 승인된 회사가 위 목록에 나온다', () => {
+    render(<Dashboard records={rows} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 2곳' }));
+    expect(screen.getByTestId('focus-chip').textContent).toContain('26년 10월 청구 2곳'); expect(names()).toEqual(['갑', '을']);
+    expect(screen.queryByTestId('review-note')).toBeNull();   // '기다리는 회사 전체'라는 설명은 고른 목록에는 틀리다
+    fireEvent.click(screen.getByRole('button', { name: '12월 승인 1곳' }));
+    expect(screen.getByTestId('focus-chip').textContent).toContain('26년 12월 승인 1곳'); expect(names()).toEqual(['갑']);
+  });
+  it('한 달만 연 목록은 1일부터 (사용자 요청, 2026-12-29: 펼친 목록은 날짜 오름차순)', () => {
+    render(<Dashboard records={[row('늦음', { preReviewFiled: '2026-10-25', reviewResult: '2026-12-20' }, { reviewOutcome: 'approved' }), row('이름', { preReviewFiled: '2026-10-02', reviewResult: '2026-12-24' }, { reviewOutcome: 'approved' })]} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 2곳' })); expect(names()).toEqual(['이름', '늦음']);
+    fireEvent.click(screen.getByRole('button', { name: '12월 승인 2곳' })); expect(names()).toEqual(['늦음', '이름']);
+  });
+  it('0곳인 막대는 누를 수 없고, 누를 수 있는 막대에는 커서 꼬리표가 있다', () => {
+    render(<Dashboard records={rows} meta={okMeta} today="2026-12-28" />);
+    const bs = within(screen.getByTestId('trend')).getAllByRole('button');
+    expect(bs.map(b => b.getAttribute('aria-label'))).toEqual(['10월 청구 2곳', '11월 청구 1곳', '12월 승인 1곳']); expect(bs.every(b => b.dataset.cursor === '목록 보기')).toBe(true);
+  });
+  it('청구한 회사는 승인, 미승인과 철회, 대기로 나눠 보인다', () => {
+    render(<Dashboard records={[...rows, row('정', { preReviewFiled: '2026-10-07', reviewResult: '2026-11-10' }, { reviewOutcome: 'withdrawn' })]} meta={okMeta} today="2026-12-28" />);
+    fireEvent.click(screen.getByRole('button', { name: '10월 청구 3곳' }));
+    expect(screen.getAllByTestId('outcome-divider').map(e => e.textContent)).toEqual(['승인 1곳', '미승인, 철회 1곳', '대기 1곳']); expect(names()).toEqual(['갑', '정', '을']);
+  });
+});
+
+describe('심사 결과 탭도 승인과 미승인·철회를 나눠 보인다 (사용자 요청, 2026-12-29)', () => {
+  const r = (name: string, day: string, reviewOutcome: 'approved' | 'rejected' | 'withdrawn') => rec({ id: name, name, dates: { preReviewFiled: '2026-08-01', reviewResult: day }, reviewOutcome });
+  const open = (rs: ReturnType<typeof r>[]) => { render(<Dashboard records={rs} meta={okMeta} today="2026-12-28" />); fireEvent.click(screen.getByRole('tab', { name: /심사 결과/ })); };
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(x => x.querySelector('b')!.textContent);
+  it('묶음마다 최근 결과부터', () => {
+    open([r('가', '2026-12-01', 'approved'), r('나', '2026-12-20', 'withdrawn'), r('다', '2026-12-10', 'approved'), r('라', '2026-11-20', 'rejected')]);
+    expect(names()).toEqual(['다', '가', '나', '라']); expect(screen.getAllByTestId('outcome-divider').map(e => e.textContent)).toEqual(['승인 2곳', '미승인, 철회 2곳']);
+  });
+  it('승인이 많아도 미승인·철회가 더 보기 뒤로 숨지 않는다', () => {
+    open([...Array.from({ length: 13 }, (_, i) => r(`승${i}`, `2026-12-${String(i + 1).padStart(2, '0')}`, 'approved')), r('철', '2026-11-20', 'withdrawn')]);
+    expect(names().length).toBe(11); expect(names()).toContain('철'); expect(screen.getByRole('button', { name: '더 보기 (3곳 남음)' })).toBeTruthy();
+  });
+  it('한 묶음뿐이면 구분 줄이 없다', () => { open([r('가', '2026-12-01', 'approved')]); expect(screen.queryByTestId('outcome-divider')).toBeNull(); });
+});
+
+it('위 문장이나 숫자를 눌러 연 목록은 날짜 오름차순, 탭의 목록은 최신순 (사용자 결정, 2026-12-29)', () => {
+  const f = (name: string, preReviewFiled: string) => rec({ id: name, name, dates: { preReviewFiled } });
+  render(<Dashboard records={[f('월', '2026-12-28'), f('수', '2026-12-30'), f('화', '2026-12-29')]} meta={okMeta} today="2026-12-30" />);
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(x => x.querySelector('b')!.textContent);
+  fireEvent.click(screen.getByRole('button', { name: /신규 청구 3곳/ })); expect(names()).toEqual(['월', '화', '수']);
+  fireEvent.click(screen.getByRole('button', { name: '전체 보기' })); fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(names()).toEqual(['수', '화', '월']);
 });

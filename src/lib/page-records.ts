@@ -31,10 +31,11 @@ export function homeRecords(records: IpoRecord[], today: string): IpoRecord[] {
   // 시장 하나만 골라도 '최근 10곳'(상장 성적, 온도계)이 차게, 시장마다 최근 상장한 일반 기업 10곳은 오래됐어도 성적을 보낸다
   const done = records.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
   const keep = new Set([...new Set(done.map(r => r.market))].flatMap(m => { const xs = done.filter(r => r.market === m); return [...xs.slice(0, 10), ...xs.filter(r => r.results.institutionalCompetition != null).slice(0, 10)].map(r => r.id); }));
+  const m11 = +today.slice(5, 7) - 11, year12 = m11 > 0 ? `${y}-${String(m11).padStart(2, '0')}-01` : `${y - 1}-${String(m11 + 12).padStart(2, '0')}-01`;   // 월별 그래프의 첫 달: 막대를 누르면 회사가 나온다
   return records.flatMap(r => {
     const d = r.dates, st = currentStage(r, today);
     const open = !['listed', 'rejected', 'withdrawn'].includes(st) && !(st === 'approved' && !approvalOf(r, today));
-    if (open || [d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0)) || [d.listing, d.reviewResult].some(x => x && x >= from)) {
+    if (open || [d.preReviewFiled, r.reviewOutcome === 'approved' ? d.reviewResult : undefined].some(x => x && x >= year12) || [d.preReviewFiled, d.registrationFiled].some(x => x && x >= jan(0)) || [d.listing, d.reviewResult].some(x => x && x >= from)) {
       return [detail(r)];
     }
     if (d.listing && d.listing >= jan(1) || keep.has(r.id)) return [slim(r, { name: r.name, offer: { ...pick(r.offer, PRICED), underwriters: [] }, results: pick(r.results, ['institutionalCompetition', 'retailCompetition', 'lockupRatio']), prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'latest', 'latestDate']) })];

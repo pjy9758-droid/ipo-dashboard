@@ -1,9 +1,10 @@
 'use client';
 import { MetaLine } from './MetaLine';
-import { useMemo, useState, type ReactNode } from 'react';
+import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import type { IpoRecord } from '@/lib/types';
 import { weekStartOf, weeklyReport } from '@/lib/weekly';
+import { byOutcome } from '@/lib/outcome-groups';
 import { addDays } from '@/lib/dates';
 import { CAL_KINDS } from '@/lib/calendar';
 import { leadBrokers } from '@/lib/brokers';
@@ -95,8 +96,8 @@ export function WeeklyBoard({ records, today, asOf }: { records: IpoRecord[]; to
         {w.preReview.map(r => <tr key={r.id}><td>{md(r.dates.preReviewFiled)}</td><Name r={r} /><td className={s.r}>{STAGE_LABEL[r.reviewOutcome === 'approved' ? 'approved' : 'pre_review']}</td></tr>)}
       </Section>
       <Section id="wk-results" title="심사 결과" rows={w.results.length} head={['결과일', '회사', '결과', '청구일']}>
-        {w.results.map(r => <tr key={r.id}><td>{md(r.dates.reviewResult)}</td><Name r={r} />
-          <td className={`${s.r} ${s[`o_${r.reviewOutcome}`] ?? ''}`}><b>{OUTCOME[r.reviewOutcome!]}</b></td><td className={s.r}>{md(r.dates.preReviewFiled)}</td></tr>)}
+        {byOutcome(w.results, r => r.reviewOutcome).map((g, _, all) => <Fragment key={g.label}>{all.length > 1 && <tr data-group=""><th colSpan={4} className={s.grp}>{g.label} {g.rows.length}곳</th></tr>}{g.rows.map(r => <tr key={r.id}><td>{md(r.dates.reviewResult)}</td><Name r={r} />
+          <td className={`${s.r} ${s[`o_${r.reviewOutcome}`] ?? ''}`}><b>{OUTCOME[r.reviewOutcome!]}</b></td><td className={s.r}>{md(r.dates.preReviewFiled)}</td></tr>)}</Fragment>)}
       </Section>
       <section data-box="" className={s.sec} data-testid="wk-next">
         <h2>다음 주 일정 <small>{md(addDays(w.start, 7))} ~ {md(addDays(w.start, 13))} 시작</small></h2>

@@ -1,4 +1,5 @@
 'use client';
+import { byOutcome } from '@/lib/outcome-groups';
 import { pickFrom } from '@/lib/pick';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -13,16 +14,15 @@ import type { Filter, IpoRecord, ListingType, Market, Meta, Stage } from '@/lib/
 import type { RankedNews } from '@/lib/news-rank';
 import { useFold } from './useFold';
 import { type DayOneFloat } from '@/lib/float';
-import { applyFilter, avgReviewDays, outcomeRates, medianInstitutionalCompetition,
-  aboveBandRatio, totalOfferAmount, avgFirstDayReturn } from '@/lib/stats';
+import { applyFilter, avgReviewDays, outcomeRates, totalOfferAmount } from '@/lib/stats';
 import { onePerTopic } from '@/lib/policy-filter';
 import { SlideLine } from './SlideLine';
 import { useTween } from './useTween';
 import { Roll, RollNumber } from './RollNumber';
 import { approvalOf, currentStage, recentResult } from '@/lib/stage';
-import { boardWeek, isSunday, nextWeek, todayHeadline } from '@/lib/headline';
+import { boardWeek, isSunday, nextWeek, nextWeekDays, todayHeadline } from '@/lib/headline';
 import { ALL_TYPES } from '@/lib/yearly';
-import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtMD, fmtYMD, fmtKrwBig, bandPosition, returnOf, shortDates } from '@/lib/format';
+import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtMD, fmtYMD, fmtKrwBig, shortDates } from '@/lib/format';
 import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { type ScheduleChange } from '@/lib/schedule-changes';
@@ -137,17 +137,18 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
             <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
         </section>
-        <Pipeline rows={live} today={today} onPick={open} />
         <WeekSchedule rows={live} today={today} changes={changes} />
+        <Pipeline rows={live} today={today} onPick={open} />
         <section className={`${s.main} ${x.page}`}>
           <div ref={listRef} className={s.listAnchor}><CompanyList note={`${fmtYMD(today)} 현재`} live={live} today={today} focus={focus} setFocus={setFocus} themes={themes} changes={changes} floats={floats} usualReview={usualReview} /></div>
           <div className={x.stack}>
             <HomeExtras records={records} today={today} />
             <HomePricing rows={live} today={today} onPick={(label, ids) => open({ tab: 'listed', pick: { label, ids, deal: true } })} />
           </div>
-          <Trend rows={live} today={today} />
-          <Facts rows={live} filter={openYear(today) < Number(today.slice(0, 4)) ? { ...filter, from: `${openYear(today)}-01-01`, to: `${openYear(today)}-12-31` } : filter} today={today} />
-          <HomeWatch rows={live} today={today} />
+          <Trend rows={live} today={today} onPick={(label, ids, month) => open({ tab: 'result', pick: { label, ids, month } })} />
+          <HomeWatch rows={live} today={today}>
+            <Facts rows={live} filter={openYear(today) < Number(today.slice(0, 4)) ? { ...filter, from: `${openYear(today)}-01-01`, to: `${openYear(today)}-12-31` } : filter} today={today} />
+          </HomeWatch>
           <div className={s.bottom}>
             <News items={news} feed={policyFeed} />
           </div>
@@ -173,7 +174,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
-type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean } };   // deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
+type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved'; tabLike?: boolean } };   // month: 월별 그래프에서 연 한 달, tabLike: 연초에 올해 대신 여는 작년 목록 (탭처럼 최신순), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
 
 /** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다.
     연초에 올해 것이 아직 0곳이면 밑에 작년 숫자를 적고, 누르면 작년 회사만 연다 */
@@ -196,7 +197,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
           <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick({ tab: t.key })} data-cursor="목록 보기">
             <span>{t.label}</span><b><RollNumber>{`${xs.length}`}</RollNumber><small>곳</small></b>{!old.length && <i>{sub(t.key, xs) || ' '}</i>}
           </button>
-          {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
+          {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, tabLike: true, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
         </div>
       ); })}
     </section>
@@ -288,9 +289,12 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
-  const order = (a: IpoRecord, b: IpoRecord) => (t.asc ? 1 : -1) * t.sort(a, today).localeCompare(t.sort(b, today));
+  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b));
   const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
   const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
+  // 심사 결과가 섞인 목록은 묶음으로 나누고, 처음에 보이는 수도 묶음마다 센다 (승인이 많아도 미승인·철회가 숨지 않게)
+  const split = tab === 'result' ? byOutcome(list, r => r.reviewOutcome) : [], many = split.length > 1;
+  const shown = many ? split.flatMap(g => g.rows.slice(0, limit)) : list.slice(0, limit), groups = many ? split.map((g, i) => ({ label: g.label, total: g.rows.length, at: split.slice(0, i).reduce((n, x) => n + Math.min(limit, x.rows.length), 0) })) : [];
   return (
     <div>
       {pk && (
@@ -312,22 +316,22 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
       </div>
       {!rv && vt !== 'now' && vt !== 'waiting' && priceDay && <p className={s.basisPhone} data-testid="price-basis">{pk?.deal ? `공모가 대비 수익률, 현재는 ${fmtYMD(priceDay)} 종가 기준` : `공모가 대비는 ${fmtYMD(priceDay)} 종가 기준, 최대 1거래일 지연`}</p>}
       {vt === 'review' && list.some(r => usualReview[reviewKey(r)]) && <p className={s.basisPhone} data-testid="usual-note">보통 심사 기간은 최근 1년 승인된 같은 유형의 가운데 값</p>}
-      <CompanyRows list={list} curN={cur.length} pastLabel={t.label} limit={limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} deal={pk?.deal} />
-      {list.length > limit && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - limit}곳 남음)</button>}
-      {tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
+      <CompanyRows {...(many ? { list: shown, groups } : { list, curN: cur.length })} pastLabel={t.label} limit={many ? shown.length : limit} tab={tab} vt={vt} today={today} priceDay={priceDay} themes={themes} changes={changes} floats={floats} usualReview={usualReview} deal={pk?.deal} />
+      {list.length > shown.length && <button type="button" className={s.more} onClick={() => setLimit(limit === 10 ? 20 : limit + 50)}>더 보기 ({list.length - shown.length}곳 남음)</button>}
+      {!pk && tab === 'review' && list.length > 0 && <p className={s.reviewNote} data-testid="review-note">심사 결과를 기다리는 회사 전체입니다. {fmtYMD(list.map(r => r.dates.preReviewFiled ?? '').filter(Boolean).sort()[0])} 전에 청구한 회사는 모두 결과가 나와 여기에 없습니다.</p>}
     </div>
   );
 }
 
 /** 분기별 확정공모가 위치와 첫날 수익률 (참고 화면 02 방식) */
-function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
+function Trend({ rows, today, onPick }: { rows: IpoRecord[]; today: string; onPick: (label: string, ids: string[], month: 'filed' | 'approved') => void }) {
   const months: string[] = [];
   for (let i = 11; i >= 0; i--) {
     const d = new Date(`${today.slice(0, 7)}-01T00:00:00Z`); d.setUTCMonth(d.getUTCMonth() - i);
     months.push(d.toISOString().slice(0, 7));
   }
-  const nFiled = (m: string) => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)).length;
-  const nApproved = (m: string) => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)).length;
+  const ofMonth = { filed: (m: string) => rows.filter(r => r.dates.preReviewFiled?.startsWith(m)), approved: (m: string) => rows.filter(r => r.reviewOutcome === 'approved' && r.dates.reviewResult?.startsWith(m)) };
+  const nFiled = (m: string) => ofMonth.filed(m).length, nApproved = (m: string) => ofMonth.approved(m).length;
   const filed = months.map(nFiled), approved = months.map(nApproved);
   // 그전 3년 같은 달의 평균
   const avg3 = (count: (m: string) => number) => months.map(m => [1, 2, 3].reduce((t, k) => t + count(`${Number(m.slice(0, 4)) - k}${m.slice(4)}`), 0) / 3);
@@ -345,12 +349,12 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
           <div key={m} data-testid={`m-${m}`} className={i === 11 ? s.now : ''} data-avg={`${avgFiled[i].toFixed(1)} ${avgApproved[i].toFixed(1)}`}
             title={`${Number(m.slice(5))}월 3년 평균: 청구 ${avgFiled[i].toFixed(1)}건, 승인 ${avgApproved[i].toFixed(1)}건`}>
             <div className={s.pairBars}>
-              {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => (
-                <div key={k} className={s.pairCol}>
-                  <em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}><Roll>{n || ''}</Roll></em>
-                  <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} />
-                </div>
-              ))}
+              {([['filed', filed[i], s.pFiled, '청구'], ['approved', approved[i], s.pApproved, '승인']] as const).map(([k, n, cls, label]) => {
+                const bar = <><em data-anim="" style={{ bottom: `calc(${(n / max) * 100}% + 3px)` }}><Roll>{n || ''}</Roll></em>
+                  <i data-kind={k} data-n={n} data-anim="" className={cls} style={{ height: `${(n / max) * 100}%` }} title={`${m} ${label} ${n}건`} /></>;
+                return n ? <button key={k} type="button" className={s.pairCol} data-cursor="목록 보기" aria-label={`${Number(m.slice(5))}월 ${label} ${n}곳`}
+                  onClick={() => onPick(`${m.slice(2, 4)}년 ${Number(m.slice(5))}월 ${label}`, ofMonth[k](m).map(r => r.id), k)}>{bar}</button> : <div key={k} className={s.pairCol}>{bar}</div>;
+              })}
             </div>
             <span>{Number(m.slice(5))}월</span>
           </div>
@@ -365,38 +369,30 @@ function Trend({ rows, today }: { rows: IpoRecord[]; today: string }) {
   );
 }
 
-/** 홈 관리 카드: 최근 상장 성적 · 승인 효력 만료 임박 · 예비심사 장기 대기 */
-function HomeWatch({ rows, today }: { rows: IpoRecord[]; today: string }) {
-  const listed = rows.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing <= today)
-    .sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!)).slice(0, 10);
+/** 메인 아래쪽 한 줄: 시장 숫자(children), 승인 효력 만료 임박(해당 회사가 있을 때만), 예비심사 장기 대기 */
+function HomeWatch({ rows, today, children }: { rows: IpoRecord[]; today: string; children: ReactNode }) {
+  const [all, setAll] = useState(false);
   const expiring = rows.filter(r => currentStage(r, today) === 'approved' && r.dates.reviewResult)
     .map(r => ({ r, ap: approvalOf(r, today) })).filter(x => x.ap?.state === 'valid').map(x => ({ r: x.r, exp: x.ap!.until }))
     .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp));
   const slow = rows.filter(r => currentStage(r, today) === 'pre_review' && r.dates.preReviewFiled)
     .map(r => ({ r, days: daysBetween(r.dates.preReviewFiled!, today) })).filter(x => x.days >= 90).sort((a, b) => b.days - a.days);
-  const sign = (x?: number) => (x == null ? undefined : x > 0 ? s.up : x < 0 ? s.down : undefined);
   const name = (r: IpoRecord) => <Link href={`/company/${r.id}/`} className={s.wName}>{r.name}</Link>;
   return (
-    <div className={s.watch} data-testid="watch">
-      <section data-testid="watch-listed" className={s.wCard}>
-        <h3>최근 상장 성적 <small>일반 상장 최근 10곳, 수익률은 확정공모가 대비</small></h3>
-        <div data-testid="watch-head" className={s.wHead}><span>회사</span><span>상장일</span><span>밴드</span><span>기관경쟁률</span><span>첫날</span><span>현재</span></div>
-        <ul className={s.wGrid}>{listed.map(r => { const f = returnOf(r, r.prices.firstDayClose), c = returnOf(r, r.prices.latest); return (
-          <li key={r.id}>{name(r)}<span className={s.wDim}>{fmtMD(r.dates.listing!)}</span><span>{bandPosition(r)?.replace('밴드 ', '') ?? DASH}</span>
-            <span>{fmtComp(r.results.institutionalCompetition)}</span><b className={sign(f)}>{f == null ? DASH : fmtSignedPct(f)}</b><b className={sign(c)}>{c == null ? DASH : fmtSignedPct(c)}</b></li>
-        ); })}</ul>
-      </section>
-      <section data-testid="watch-expiry" className={s.wCard}>
+    <div className={s.watch} data-testid="watch" data-three={expiring.length ? '' : undefined}>
+      {children}
+      {expiring.length > 0 && <section data-testid="watch-expiry" className={s.wCard}>
         <h3>승인 효력 만료 임박 <small>승인 후 신고서 전, 60일 안에 만료 {expiring.length}곳</small></h3>
-        {expiring.length ? <ul>{expiring.map(({ r, exp }) => (
+        <ul>{expiring.map(({ r, exp }) => (
           <li key={r.id}>{name(r)}<span className={s.wDim}>승인 {fmtMD(r.dates.reviewResult!)}</span><b className={s.wWarn}>만료 {fmtMD(exp)}, D-{daysBetween(today, exp)}</b></li>
-        ))}</ul> : <p className={s.wNone}>60일 안에 만료되는 회사 없음</p>}
-      </section>
+        ))}</ul>
+      </section>}
       <section data-testid="watch-slow" className={s.wCard}>
         <h3>예비심사 장기 대기 <small>청구 후 90일 넘게 결과 없음 {slow.length}곳</small></h3>
-        {slow.length ? <ul>{slow.map(({ r, days }) => (
+        {slow.length ? <ul>{slow.slice(0, all ? undefined : 5).map(({ r, days }) => (
           <li key={r.id}>{name(r)}<span className={s.wDim}>청구 {fmtMD(r.dates.preReviewFiled!)}</span><b>{days}일째</b></li>
         ))}</ul> : <p className={s.wNone}>90일 넘게 기다리는 회사 없음</p>}
+        {slow.length > 5 && <button type="button" className={`${s.more} ${s.wMore}`} aria-expanded={all} onClick={() => setAll(!all)}>{all ? '접기' : `더 보기 (${slow.length - 5}곳 남음)`}</button>}
       </section>
     </div>
   );
@@ -415,17 +411,44 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
+/** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
-  const { days } = boardWeek(rows, today);
-  if (days.every(d => d.events.length === 0)) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
+  const [pick, setPick] = useState<Week | null>(null);
+  const front = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
+  const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
+  const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
+  const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
+  // 카드는 가만히 두고 내용만 나타나며 바뀐다. 상자 높이는 같은 시간에 이어 준다 (사용자 결정, 2026-12-29: 자리를 바꾸는 움직임은 거슬렸다)
+  useEffect(() => {
+    const f = front.current, b = body.current, h = from.current; from.current = null;
+    if (h == null || !f || !b || typeof f.animate !== 'function') return;
+    const t = { duration: window.innerWidth <= 960 ? 300 : 200, easing: 'ease-out' };   // 폰은 카드가 화면을 거의 채워 조금 천천히
+    const run = [b.animate([{ opacity: 0 }, { opacity: 1 }], t), f.animate([{ height: `${h}px`, overflow: 'hidden' }, { height: `${f.offsetHeight}px`, overflow: 'hidden' }], t)];
+    return () => run.forEach(a => a.cancel());
+  }, [on]);
+  if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
+  const swap = () => { from.current = front.current?.offsetHeight ?? null; setPick(other); };
+  const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
+  return (
+    <div data-testid="week" className={s.weekDeck}>
+      <div data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" />
+      <div ref={front} data-card="front" className={s.weekTop}><div ref={body} data-week-body="">{card(on)}</div></div>
+    </div>
+  );
+}
+
+type Week = 'now' | 'next';
+const WEEK = { now: '이번 주', next: '다음 주' } as const;
+function WeekCard({ days, week, rows, today, changes, more }: { days: ReturnType<typeof nextWeekDays>; week: Week; rows: IpoRecord[]; today: string; changes: Record<string, ScheduleChange[]>; more: ReactNode }) {
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
-    <div data-testid="week" className={s.weekTop}>
-      <h3 className={s.asideTitle}>이번 주 공모주 일정</h3>
-      <div className={s.sched}>
+    <>
+      <div className={s.weekHead}><h3 className={s.asideTitle}>{WEEK[week]} 공모주 일정</h3>{more}</div>
+      {days.every(d => !d.events.length) ? <p className={s.weekNone}>{WEEK[week]} 공모 일정 없음</p> : <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
-            <div className={s.d}>{Number(d.date.slice(8))}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
+            <div className={s.d}>{fmtMD(d.date)}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
             <ul>
               {d.events.length === 0 ? <li className={s.none}>일정 없음</li> : d.events.map((e, i) => (
                 <li key={i}><Link href={`/company/${e.id}/`} className={s.evLink}><em className={s.evKind} data-kind={e.kind} data-testid="ev-kind">{e.kind}</em><b>{e.name}</b></Link><ChangedTag list={changes[e.id]} />{byId.get(e.id) && <small data-testid="ev-info" className={s.evInfo}>{eventInfo(byId.get(e.id)!, e.kind).map((t, j) => <span key={j} className={t.includes('경쟁률') ? s.evComp : undefined}>{j === 1 && hasTypeTag(byId.get(e.id)!) ? <TypeTag r={byId.get(e.id)!} /> : t}</span>)}</small>}</li>
@@ -433,8 +456,8 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
             </ul>
           </div>
         ))}
-      </div>
-    </div>
+      </div>}
+    </>
   );
 }
 
@@ -484,17 +507,10 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
   // 기간은 그 일이 일어난 날로 거른다: 청구는 청구일, 심사는 결과일, 공모·수익률은 상장일 (작년에 청구해 올해 상장한 회사도 올해에)
   const inP = (d?: string) => !!d && d >= filter.from && d <= filter.to && d <= today;
   const listed = rows.filter(r => inP(r.dates.listing));
-  const gen = listed.filter(r => r.listingType === 'general');   // 경쟁률·수익률은 통계 화면과 같이 일반 상장만
   const reviewed = rows.filter(r => r.reviewOutcome && inP(r.dates.reviewResult));
   const decided = reviewed.length;
   const avgDays = avgReviewDays(reviewed);
-  const ret = avgFirstDayReturn(gen);
   const rates = outcomeRates(reviewed);
-  const median = (xs: number[]) => { const v = [...xs].sort((a, b) => a - b), m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null; };
-  const nums = (xs: (number | undefined | null)[]) => xs.filter((x): x is number => x != null);
-  const retail = median(nums(gen.map(r => r.results.retailCompetition)));
-  const locks = nums(gen.map(r => r.results.lockupRatio));
-  const firsts = nums(gen.map(r => returnOf(r, r.prices.firstDayClose)));
   const filed = rows.filter(r => inP(r.dates.preReviewFiled)).length;
   const period = `${filter.from.slice(0, 7).replace('-', '.')} – ${filter.to.slice(0, 7).replace('-', '.')}`;
   const f = (label: string, value: ReactNode, sub?: string, cls?: string) => (
@@ -508,16 +524,10 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
         {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
         {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
         {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH)}
-        <div className={s.fact} data-testid="fact"><span>기관경쟁률 중간값</span><b data-testid="fact-competition">{fmtComp(medianInstitutionalCompetition(gen))}</b></div>
-        {f('일반청약 경쟁률 중간값', fmtComp(retail))}
-        {f('확약 비율 평균', locks.length ? fmtPct(locks.reduce((a, b) => a + b, 0) / locks.length) : DASH)}
-        {f('밴드 상단 이상 확정', fmtPct(aboveBandRatio(gen)))}
         {f('공모금액 합계', fmtKrwBig(totalOfferAmount(listed)))}
-        {f('상장', listed.length, '곳')}
-        {f('상장 첫날 평균 (종가)', fmtSignedPct(ret), undefined, ret != null && ret >= 0 ? s.up : s.down)}
-        {f('첫날 공모가 아래 마감', firsts.length ? fmtPct(firsts.filter(x => x < 0).length / firsts.length) : DASH, firsts.length ? `${firsts.length}곳 중` : undefined)}</Roll>
+        {f('상장', listed.length, '곳')}</Roll>
       </div>
-      <p className={s.note}>위 필터(시장·유형·기간)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다. 경쟁률·확약·밴드·첫날 숫자는 일반 상장만.</p>
+      <p className={s.note}>위 필터(시장·유형)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다.</p>
     </div>
   );
 }

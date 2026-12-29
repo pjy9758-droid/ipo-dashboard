@@ -31,18 +31,14 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     const x = offerSplits(rs, {}, '2026-12-28', { 다: { f: 500_000, o: 200_000, t: 2_800_000, no: '1' }, 나: { f: 2_000_000, o: 1_000_000, no: '2' }, 가: { none: true, no: '3' } });
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
-  it('칸 순서: 금액 둘 다음 비율 둘, 막대는 맨 끝', () => {
-    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '공모비율', '신주모집액', '구주매출액', '신주모집비율', '구주매출비율', '상장주식 100%기존 주주신주구주']);
-    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '25.0%', '75.0', '25.0', '75.0%', '25.0%']); expect(line('다').textContent).toContain('미확인');
-  });
-  it('회사별 막대는 상장주식 전체에서 신주와 구주가 차지하는 만큼이라 회사마다 다르다', () => {
-    show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child [data-anim]')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%']); expect(w('다')).toEqual([]);
-const img = (x: string) => line(x).querySelector('td:last-child [role=img]')!;
-    expect(img('가').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 75.0%, 신주 18.8%, 구주 6.3%'); expect(img('나').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 70.0%, 신주 30.0%');
-    expect(img('가').textContent).toContain('기존 75.0%'); expect(img('나').textContent).not.toContain('구주');
-    // 좁은 칸의 숫자는 회색 안에 색 글씨로도 적어 둔다 (칸 너비에 따라 둘 중 하나만 보인다)
-    expect([...img('가').querySelectorAll('[data-out]')].map(e => e.textContent)).toEqual(['신주 18.8', '구주 6.3']); expect([...img('가').querySelectorAll('[data-in]')].map(e => e.textContent)).toEqual(['18.8', '6.3']);
-    expect(line('다').querySelector('td:last-child')!.textContent).toBe('미확인');
+  it('PC 표에는 비율 칸이 없고, 맨 끝에 휴대폰과 같은 두 막대가 비율을 보인다 (사용자 결정, 2026-12-29)', () => {
+    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '공모비율구주매출비율']);
+    expect([...line('가').children].slice(1, 6).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0']);
+    const last = (n: string) => line(n).querySelector('td:last-child')!, nums = (n: string) => [...last(n).querySelectorAll('[data-num]')].map(e => e.textContent);
+    expect(nums('가')).toEqual(['기존 75.0%', '공모 25.0%', '신주 75.0%', '구주 25.0%']); expect(nums('나')).toEqual(['기존 70.0%', '공모 30.0%', '신주 100.0%']);   // 금액은 바로 왼쪽 칸에 있어 그래프에는 비율만
+    expect([...last('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']);
+    expect([...last('가').querySelectorAll<HTMLElement>('[role=img]')].every(e => e.textContent === '')).toBe(true); expect(last('다').textContent).toBe('공모비율, 신주·구주 미확인');
+    expect(readFileSync('src/components/ratio.module.css', 'utf8')).toMatch(/\.nums \{[^}]*justify-content: space-between/);
   });
   it('회사명으로 찾는다: 다른 해에 상장한 곳도, 시장과 구분을 좁혀 두었어도 나온다', () => {
     show(); const table = () => screen.getByTestId('ratio-table').querySelectorAll('tbody tr'), all = table().length, other = rows.find(x => !x.listing.startsWith('2026'))!;
@@ -80,7 +76,7 @@ const img = (x: string) => line(x).querySelector('td:last-child [role=img]')!;
 
 it('색: 신주는 빨강, 구주는 기존 주주와 같은 회색 계열 (사용자 결정)', () => {
   const css = readFileSync('src/components/ratio.module.css', 'utf8');
-  expect(css).toMatch(/\.bar i\[data-part="신주"\] \{ background: var\(--accent\)/); expect(css).toMatch(/legend i\[data-part="구주"\]::before \{ background: var\(--old\)/);
+  expect(css).toMatch(/\.bar i\[data-part="신주"\] \{ background: var\(--accent\)/); expect(css).toMatch(/\.bar i \{[^}]*background: var\(--old\)/);
   expect(css).toMatch(/\.years p span::before \{[^}]*background: var\(--accent\)/); expect(css).toMatch(/\.years \[aria-current\] > span \{ background: var\(--accent\)/); expect(css).not.toContain('.red');
 });
 it('회사를 검색하는 동안에는 연도별 막대를 숨기고, 지우면 다시 보인다', () => {
@@ -93,12 +89,29 @@ it('검색해서 한 곳만 나오면 중간값이 아니라 공모비율이라�
   render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); const sum = () => screen.getByTestId('ratio-sum').textContent!; expect(sum()).toContain('공모비율 중간값');
   fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '가' } }); expect(sum()).not.toContain('공모비율 중간값'); expect(sum()).toContain('공모비율25.0%');
 });
-it('휴대폰 카드: 구주매출뿐인 회사는 0.0억 대신 신주모집 없음', () => {
+it('휴대폰 카드: 구주매출뿐인 회사는 신주 0.0억을 적지 않는다', () => {
   render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '라' } });
-  expect(screen.getByRole('listitem').textContent).toContain('신주모집 없음'); expect(screen.getByRole('listitem').textContent).not.toContain('신주 0.0억');
+  expect(screen.getByRole('listitem').textContent).toContain('구주 1.0억 100.0%'); expect(screen.getByRole('listitem').textContent).not.toContain('신주 0.0억');
 });
 
 it('한 곳만 찾으면 위쪽 요약을 그해 상장한 회사들과 견준다', () => {
   render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />); fireEvent.change(screen.getByRole('searchbox', { name: '회사명 검색' }), { target: { value: '가' } }); const t = plain(screen.getByTestId('ratio-sum'));
   expect(t).toContain('2026년 3곳 중 2번째'); expect(t).toContain('2026년 전체 93.8%'); expect(t).toContain('2026년 전체 6.3%'); expect(t).toContain('2026년 중간값 27.5%');
+});
+
+describe('휴대폰 카드: 공모를 펼친 두 막대 (사용자 결정, 2026-12-29: 기준이 다른 신주·구주 비율이 나란히 있어 헷갈렸다)', () => {
+  const card = (n: string) => [...document.querySelectorAll('li')].find(li => li.querySelector('a')?.textContent === n)!;
+  const nums = (n: string) => [...card(n).querySelectorAll('[data-num]')].map(e => e.textContent);
+  it('위 막대는 상장주식 중 공모, 아래 막대는 그 공모 중 신주와 구주라서 비율이 한 번씩만 나온다', () => {
+    show(); expect(nums('가')).toEqual(['기존 75.0%', '공모 25.0%', '신주 75.0억 75.0%', '구주 25.0억 25.0%']); expect(nums('나')).toEqual(['기존 70.0%', '공모 30.0%', '신주 300.0억 100.0%']);
+    expect([...card('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']);
+    expect([...card('가').querySelectorAll<HTMLElement>('[data-anim]')].map(e => e.style.width)).toEqual(['25%', '75%', '25%']);
+  });
+  it('시총 옆의 공모비율은 막대와 겹쳐서 뺀다. 막대가 없는 회사에는 미확인이라고 쓴다', () => {
+    show(); expect(card('가').textContent).toContain('시총 400억'); expect(card('가').textContent).not.toContain('공모비율'); expect(card('다').textContent).toContain('공모비율, 신주·구주 미확인');
+  });
+  it('공모비율만 모르면 신주·구주 막대만 그린다', () => {
+    render(<RatioBoard rows={rows.map(x => x.name === '가' ? { ...x, ratio: null, cap: null } : x)} today="2026-12-28" asOf="2026-12-28" />);
+    expect(nums('가')).toEqual(['신주 75.0억 75.0%', '구주 25.0억 25.0%']); expect(card('가').textContent).toContain('공모비율 미확인');
+  });
 });

@@ -13,13 +13,13 @@ const byLead = (rs: IpoRecord[]) => {
   for (const r of rs) for (const b of leadBrokers(r)) m.set(b, [...(m.get(b) ?? []), r]);
   return [...m].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
 };
-/** 표의 칸을 눌렀을 때 보여 줄 회사 (최근 상장 먼저) */
+/** 표의 칸을 눌렀을 때 보여 줄 회사 (날짜 오름차순: 사용자 결정, 2026-12-29) */
 export interface PickCo { id: string; name: string; market: IpoRecord['market']; brokers: string }
-const newestFirst = (rs: IpoRecord[]) => [...rs].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? ''));
+const oldestFirst = (rs: IpoRecord[]) => [...rs].sort((a, b) => (a.dates.listing ?? '').localeCompare(b.dates.listing ?? ''));
 const toCo = (r: IpoRecord): PickCo => ({ id: r.id, name: r.name, market: r.market, brokers: leadBrokers(r).join('·') });
 const groupCos = (rs: IpoRecord[], keysOf: (r: IpoRecord) => string[]) => {
   const out: Record<string, PickCo[]> = {};
-  for (const r of newestFirst(rs)) for (const k of keysOf(r)) (out[k] ??= []).push(toCo(r));
+  for (const r of oldestFirst(rs)) for (const k of keysOf(r)) (out[k] ??= []).push(toCo(r));
   return out;
 };
 /** 딜 많은 증권사 n곳 (어느 증권사도 따로 붙이지 않는다) */
@@ -50,12 +50,12 @@ export function themeExpertise(records: IpoRecord[], themes: Record<string, stri
   const rows = THEMES.map(theme => {
     const xs = covered.filter(r => themes[r.id].includes(theme));
     return { theme, group: groupOf(theme)!, deals: xs.length, ranks: byLead(xs).map(([broker, ys]) => ({ broker, n: ys.length,
-      companies: [...ys].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')).map(r => ({ id: r.id, name: r.name })) })) };
+      companies: oldestFirst(ys).map(r => ({ id: r.id, name: r.name })) })) };
   }).filter(r => r.deals).sort((a, b) => b.deals - a.deals || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));
   return { rows, covered: covered.length, listed: rs.length };
 }
 
-/** 테마별을 섹터별처럼: 증권사 × 테마 (group을 주면 '전체'는 테마 분야, 그 밖은 그 분야의 테마). 칸에는 그 회사들 (최근 상장 먼저) */
+/** 테마별을 섹터별처럼: 증권사 × 테마 (group을 주면 '전체'는 테마 분야, 그 밖은 그 분야의 테마). 칸에는 그 회사들 (날짜 오름차순: 사용자 결정, 2026-12-29) */
 export function themeMatrix(records: IpoRecord[], themes: Record<string, string[]>, range: YearRange, group?: string) {
   const rs = listedIn(records, range);
   const covered = rs.filter(r => themes[r.id]);

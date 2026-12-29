@@ -647,3 +647,32 @@ describe('맨 위 문장의 시작 자리 (사용자가 찾은 오류, 2026-12-2
     const css = (await import('node:fs')).readFileSync('src/components/dashboard.module.css', 'utf8'); expect(css).toMatch(/\.hero h1 \{ font-size: var\(--t-num\); line-height: 1\.25; margin-left: -1px; \}/);
   });
 });
+
+describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 아랫줄로 내려갔다)', () => {
+  it('달까지 적은 날짜와 요일이 한 줄에 들어갈 너비를 준다', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 66px minmax\(0, 1fr\); \} \}/);
+    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 58px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
+  });
+});
+
+describe('겹친 일정 카드 (2026-12-29)', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+  it('뒤 카드는 한 톤 어두워 겹친 것이 보이고, 긴 이름은 옆 칸으로 넘어가지 않고 꼬리표 아랫줄로 내려간다', () => {
+    expect(css).toMatch(/\.weekDeck \.weekBack \{[^}]*filter: brightness\(\.8\d\) saturate/);
+    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; \}/);   // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
+    expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/);   // 앞 카드는 다른 상자와 똑같이: 테두리가 싸 보였다 (사용자 결정, 2026-12-29)
+    expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
+  });
+});
+
+describe('월별 예비심사 막대 위 숫자 (2026-12-29: 평균 점선이 숫자를 지나갔다)', () => {
+  it('숫자 뒤에 상자와 같은 색을 깔아 점선이 비치지 않는다', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css.match(/\.pairCol em \{[^}]*\}/)![0]).toMatch(/z-index: 2;.*background: var\(--box\);/);
+  });
+});
+
+it('휴대폰에서 추정 실적 표는 표 안에서만 옆으로 밀린다 (2026-12-29: 화면 전체가 옆으로 밀렸다)', () => {
+  expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/@media \(max-width: 720px\) \{ \.estBox \{ overflow-x: auto; \} \}/);
+});
