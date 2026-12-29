@@ -167,6 +167,17 @@ export function fillFromProducts(info: Record<string, { t: string[]; s?: string;
   return out;
 }
 
+/** 이름에 로봇이 들어가고 주요 제품도 로봇인 회사는 로봇 테마 (사용자 결정, 2026-12-29). 이름만 로봇인 회사(콘크리트 펌프카, 전자칠판)는 그대로 둔다 */
+export function robotNames(info: Record<string, { t: string[]; s?: string; b?: string }>, records: { id: string; name: string; profile?: { mainProducts?: string } }[], products: Record<string, string>): Record<string, { t: string[]; s?: string; b?: string }> {
+  const out = { ...info };
+  for (const r of records) {
+    if (!/로봇|로보/.test(r.name) || out[r.id]?.t.includes('로봇')) continue;
+    const p = [products[r.name], r.profile?.mainProducts].find(x => x && /로봇|AMR|AGV/.test(x));
+    if (p) out[r.id] = { ...out[r.id], t: ['로봇'], b: `회사 이름과 주요 제품 '${p}'` };
+  }
+  return out;
+}
+
 /** 회사별로 뺀 테마 (회사 id → 테마). 원료·소재 회사처럼 낱말만 걸린 경우 */
 const REMOVED: Record<string, string[]> = {
   '00871833-20160316': ['신약 개발'],   // 에스티팜: 신약 원료의약품 CMO

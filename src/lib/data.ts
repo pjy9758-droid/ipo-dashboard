@@ -13,7 +13,7 @@ import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
 import { withLinks } from './news-links';
 import { isIpoTopic, isRegulationNews, onePerTopic } from './policy-filter';
-import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts } from './themes';
+import { themesOf, removeThemes, mainThemeOnly, withBasis, fillFromProducts, robotNames } from './themes';
 import { applyBriefThemes, type AiBrief } from './ai-brief';
 import type { AiPeers } from './ai-peers';
 import { readFileSync, existsSync } from 'node:fs';
@@ -105,7 +105,9 @@ export function loadThemeInfo(): Record<string, { t: string[]; s?: string; b?: s
   for (const [id, e] of Object.entries(f.byId)) if (e.h) out[id] = { t: themesOf(e.h, e.s ?? ''), ...(e.s ? { s: e.s } : {}) };
   const briefs = loadAiBriefs();
   const ai = Object.fromEntries(Object.entries(briefs).map(([id, b]) => [id, b.themes]));
-  return fillFromProducts(withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai), loadRecords().filter(r => r.listingType !== 'spac'));
+  const recs = loadRecords().filter(r => r.listingType !== 'spac');
+  const products = Object.fromEntries((read('corp-list.json') as { name: string; products?: string }[]).map(c => [c.name, c.products ?? '']));
+  return robotNames(fillFromProducts(withBasis(mainThemeOnly(removeThemes(applyBriefThemes(out, briefs))), f.byId, ai), recs), recs, products);
 }
 
 /** 회사 id → 신고서 추정 손익과 실제 실적 (data/estimates.json). 아직 없으면 빈 값 */
