@@ -9,7 +9,7 @@ import type { ListingIssues } from './listing-issues';
 import type { BizFile } from './business';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
-import { applyFees, type FeeFile } from './offer-fee';
+import { applyFees, applySyndicates, type FeeFile, type SyndicateFile } from './offer-fee';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
 import { withLinks } from './news-links';
@@ -35,7 +35,7 @@ const loadFinal = (): FinalFile => existsSync(join(process.cwd(), 'data', 'final
 const loadFees = (): FeeFile => existsSync(join(process.cwd(), 'data', 'offer-fees.json')) ? read<{ byId: FeeFile }>('offer-fees.json').byId : {};
 export const loadRecords = (): IpoRecord[] =>
   applyMergers(applyRiskTracks(
-    cleanRecords(applyFees(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), loadFees()),
+    cleanRecords(applyFees(applySyndicates(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), read<{ byId: SyndicateFile }>('syndicates.json').byId), loadFees()),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),

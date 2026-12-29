@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { applyFees, feeTotal } from '@/lib/offer-fee';
+import { readFileSync } from 'node:fs';
+import { loadRecords } from '@/lib/data';
+import { applyFees, applySyndicates, feeTotal, type SyndicateFile } from '@/lib/offer-fee';
 import { readFees, updateFees } from '../../collector/sources/offer-fee';
 import { rec } from '../helpers/record';
 
@@ -38,4 +40,22 @@ describe('인수단 자료가 빈 회사 (2026-12-29: 인제니아테라퓨틱�
   const co = (underwriters: string[]) => rec({ id: 'x', name: 'x', listingType: 'general', dates: { listing: '2026-08-18' }, offer: { underwriters, finalPrice: 12000, amountKrw: 60_000_000_000 } } as never);
   it('투자설명서의 인수인이 한 곳이고 주관사도 한 곳이면 그 회사가 전부 인수한 것이다', () => { expect(applyFees([co(['삼성증권(주)'])], { x: { list: [[5_000_000, 60_000_000_000, 4_134_000_000]], no: '1' } })[0].offer.syndicate).toEqual([{ name: '삼성증권(주)', role: '대표', shares: 5_000_000, amount: 60_000_000_000, fee: 4_134_000_000 }]); });
   it('인수인이 여럿이면 누구 몫인지 몰라 채우지 않는다', () => { expect(applyFees([co(['삼성증권(주)'])], { x: { list: [[2_500_000, 30_000_000_000, 1_000_000_000], [2_500_000, 30_000_000_000, 1_000_000_000]], no: '1' } })[0].offer.syndicate).toBeUndefined(); });
+});
+
+describe('발행실적보고서에서 옮긴 인수단 (사용자 요청, 2026-12-30: 과거 23곳의 인수인이 비어 순위에서 빠져 있었다)', () => {
+  const file: SyndicateFile = JSON.parse(readFileSync('data/syndicates.json', 'utf8')).byId;
+  it('인수단이 빈 회사만 채우고, 이미 있는 곳은 건드리지 않는다', () => {
+    const a = rec({ id: 'a', name: 'a', offer: { underwriters: [] } as never }), b = rec({ id: 'b', name: 'b', offer: { underwriters: [], syndicate: [{ name: '신영증권', role: '대표', amount: 5 }] } as never });
+    const f = { a: { no: '1', list: [['삼성증권', '대표', 10, 100]] }, b: { no: '2', list: [['KB증권', '대표', 1, 1]] } } as SyndicateFile, [x, y] = applySyndicates([a, b], f);
+    expect(x.offer.syndicate).toEqual([{ name: '삼성증권', role: '대표', shares: 10, amount: 100 }]); expect(y).toBe(b);
+  });
+  it('일반 상장 가운데 인수인이 빈 곳이 없고, 옮긴 금액은 공모금액과 맞으며, 역할과 접수번호가 있다', () => {
+    const rs = loadRecords(), by = new Map(rs.map(r => [r.id, r])); expect(Object.keys(file)).toHaveLength(23);
+    for (const [id, v] of Object.entries(file)) { const r = by.get(id)!; expect(r.name).toBeTruthy(); expect(v.no).toMatch(/^\d{14}$/); expect(v.list.every(m => /^(대표|공동|인수)$/.test(m[1]))).toBe(true);
+      expect(Math.abs(v.list.reduce((a, m) => a + m[3], 0) / r.offer.amountKrw! - 1), r.name).toBeLessThan(.001); expect(r.offer.syndicate!.map(m => m.name)).toEqual(v.list.map(m => m[0])); }
+    expect(rs.filter(r => r.listingType === 'general' && r.dates.listing && r.dates.listing >= '2016' && r.dates.listing <= '2026-12-29' && r.offer.amountKrw && !r.offer.syndicate?.length).map(r => r.name)).toEqual([]);
+  });
+  it('오렌지라이프는 삼성 3,593억, 모간스탠리 3,593억, 골드만삭스 2,211억', () => {
+    const r = loadRecords().find(x => x.id === 'n02a90320-20170323')!; expect(r.offer.syndicate!.slice(0, 3).map(m => [m.role, Math.round(m.amount! / 1e8)])).toEqual([['대표', 3593], ['대표', 3593], ['공동', 2211]]); expect(feeTotal(r)).toBe(11_055_000_000);
+  });
 });

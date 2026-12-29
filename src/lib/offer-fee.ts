@@ -2,6 +2,10 @@ import type { IpoRecord } from './types';
 
 /** 투자설명서의 인수인 표: 인수인마다 [인수수량, 인수금액, 인수대가(수수료)], 원문 순서 그대로. no는 접수번호 (data/offer-fees.json) */
 export type FeeFile = Record<string, { list: [number, number, number][]; no: string } | { none: true; no: string }>;
+/** 신고서 요약(DART API)에 인수단이 비어 있던 회사의 인수인별 [이름, 구분, 수량, 금액]. 증권발행실적보고서 원문에서 옮겼다. no는 접수번호 (data/syndicates.json) */
+export type SyndicateFile = Record<string, { no: string; list: [name: string, role: string, shares: number, amount: number][] }>;
+export const applySyndicates = (records: IpoRecord[], file: SyndicateFile): IpoRecord[] => records.map(r => (r.offer.syndicate?.length || !file[r.id] ? r
+  : { ...r, offer: { ...r.offer, syndicate: file[r.id].list.map(([name, role, shares, amount]) => ({ name, role, shares, amount })) } }));
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 /** 표의 인수금액 합이 확정 공모금액과 같은가 */
 export const atFinal = (list: [number, number, number][], amount: number) => Math.abs(sum(list.map(x => x[1])) / amount - 1) <= .005;
