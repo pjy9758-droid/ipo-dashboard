@@ -25,10 +25,10 @@ describe('심사 결과는 최근 3개월 안에 결과가 나온 회사 모두 
   it('신고서를 냈거나 상장한 승인 회사도 남고, 석 달이 지나면 빠진다', () => {
     expect(show('2026-12-28').map(nm)).toEqual(['기다림', '신고함', '공모철회', '상장함', '심사철회']); expect(screen.getByTestId('stage-result').textContent).toMatch(/5곳최근\u00a03개월, 승인\u00a04곳/); expect(screen.getByText('최근 3개월에 나온 결과')).toBeTruthy();
   });
-  it('배지는 심사 결과를 보이고, 그 뒤에 달라진 것은 아래에 적는다. 위의 승인 수는 초록 배지 수와 같다', () => {
-    const rows = show('2026-12-28'); expect(rows.map(pill)).toEqual(['green 심사 승인12.23', 'green 심사 승인11.2이후 신고서 제출', 'green 심사 승인10.15이후 공모 철회', 'green 심사 승인9.28이후 상장', 'gray 철회12.1']);
+  it('배지는 결과와 그 뒤의 일을 저마다 날짜와 함께 한 줄씩 적는다 (사용자 지적, 2026-12-29: "12.17 이후 신고서 제출"이 두 가지로 읽혔다). 위의 승인 수는 초록 배지 수와 같다', () => {
+    const rows = show('2026-12-28'); expect(rows.map(pill)).toEqual(['green 승인 12.23', 'green 승인 11.2신고서 제출 12.1', 'green 승인 10.15공모 철회', 'green 승인 9.28상장 12.1', 'gray 철회 12.1']);
     expect(rows.map(e => e.querySelector('[data-testid=expiry]') != null)).toEqual([true, false, false, false, false]);   // 승인 효력은 아직 공모를 기다리는 곳만
-    expect(rows.map(e => e.querySelector('[data-testid=m-key]')!.textContent)).toEqual(['승인 26.12.23청구 26.5.1', '승인 26.11.2청구 26.5.1이후 신고서 제출', '승인 26.10.15청구 26.5.1이후 공모 철회', '승인 26.9.28청구 26.5.1이후 상장', '철회 26.12.1청구 26.5.1']);
+    expect(rows.map(e => e.querySelector('[data-testid=m-key]')!.textContent)).toEqual(['승인 26.12.23청구 26.5.1', '승인 26.11.2청구 26.5.1신고서 제출 26.12.1', '승인 26.10.15청구 26.5.1공모 철회', '승인 26.9.28청구 26.5.1상장 26.12.1', '철회 26.12.1청구 26.5.1']);
   });
   it('해가 바뀌어도 비지 않고, 작년 줄로 나누지 않는다', () => { expect(show('2027-01-04')).toHaveLength(4); expect(screen.queryByTestId('year-divider')).toBeNull(); expect(screen.queryByTestId('year-none')).toBeNull(); });
 });

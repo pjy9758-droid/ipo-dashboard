@@ -64,7 +64,7 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     const tb = open();
     fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
     const item = within(within(tb).getByTestId('theme-picks')).getAllByTestId('pick-co')[0];
-    expect(item.textContent).toContain('로봇나');
+    expect(item.textContent).toContain('로봇가');
     expect(item.textContent).toContain('코스닥');
     expect(item.textContent).toContain('유진');
     fireEvent.click(within(tb).getByRole('button', { name: /전체 후공정·패키징 1곳/ }));
@@ -76,7 +76,7 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
     const tb = open();
     fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
     const list = within(tb).getByTestId('theme-picks');
-    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['로봇나', '로봇가']);
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['로봇가', '로봇나']);
     expect(within(list).getByRole('link', { name: '로봇가' }).getAttribute('href')).toMatch(/^\/company\/a\/?$/);
     fireEvent.click(within(tb).getByRole('button', { name: /유진 로봇 2곳/ }));
     expect(within(tb).queryByTestId('theme-picks')).toBeNull();
@@ -168,7 +168,7 @@ describe('섹터별: 숫자를 누르면 회사', () => {
     const sec = screen.getByTestId('sector');
     fireEvent.click(within(sec).getByRole('button', { name: /NH 바이오·헬스케어 2곳/ }));
     const list = within(sec).getByTestId('sector-picks');
-    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['바이오나', '바이오가']);
+    expect(within(list).getAllByRole('link').map(a => a.textContent)).toEqual(['바이오가', '바이오나']);   // 펼친 목록은 날짜 오름차순 (사용자 결정, 2026-12-29)
     expect(list.textContent).toContain('코스피');
     expect(list.textContent).toContain('NH·삼성');
     fireEvent.click(within(sec).getByRole('button', { name: /전체 바이오·헬스케어 2곳/ }));

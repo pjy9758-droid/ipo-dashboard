@@ -257,7 +257,7 @@ describe('Dashboard', () => {
     expect(pill('승인사').getAttribute('data-tone')).toBe('green');
     expect(pill('미승인사').getAttribute('data-tone')).toBe('red');
     expect(pill('철회사').getAttribute('data-tone')).toBe('gray');
-    expect(pill('승인사').querySelector('small')!.textContent).toBe('11.20'); // 날짜는 배지 아래 줄로 (칸 넘침 방지)
+    expect(['승인사', '미승인사', '철회사'].map(n => pill(n).textContent)).toEqual(['승인 11.20', '미승인 11.10', '철회 11.1']);   // 한 줄에 일과 날짜 (사용자 지적, 2026-12-29)
     expect(listRow('철회사').querySelector('[data-testid="filed"]')!.textContent).toContain('4.1');
   });
   it('home layout: week schedule on top, full-width list, news below; quarterly pricing moved to 통계', () => {
@@ -1538,4 +1538,12 @@ describe('심사 결과 탭도 승인과 미승인·철회를 나눠 보인다 (
     expect(names().length).toBe(11); expect(names()).toContain('철'); expect(screen.getByRole('button', { name: '더 보기 (3곳 남음)' })).toBeTruthy();
   });
   it('한 묶음뿐이면 구분 줄이 없다', () => { open([r('가', '2026-12-01', 'approved')]); expect(screen.queryByTestId('outcome-divider')).toBeNull(); });
+});
+
+it('위 문장이나 숫자를 눌러 연 목록은 날짜 오름차순, 탭의 목록은 최신순 (사용자 결정, 2026-12-29)', () => {
+  const f = (name: string, preReviewFiled: string) => rec({ id: name, name, dates: { preReviewFiled } });
+  render(<Dashboard records={[f('월', '2026-12-28'), f('수', '2026-12-30'), f('화', '2026-12-29')]} meta={okMeta} today="2026-12-30" />);
+  const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(x => x.querySelector('b')!.textContent);
+  fireEvent.click(screen.getByRole('button', { name: /신규 청구 3곳/ })); expect(names()).toEqual(['월', '화', '수']);
+  fireEvent.click(screen.getByRole('button', { name: '전체 보기' })); fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(names()).toEqual(['수', '화', '월']);
 });

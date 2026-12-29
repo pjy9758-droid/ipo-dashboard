@@ -75,7 +75,7 @@ function PeriodList({ p, today }: { p: Period; today: string }) {
   return (
     <div data-testid="q-list">
       <p className={s.sum}><b>{p.name} 상장 {p.listed}곳</b><span>확정가 {mix('band')}</span><span>첫날 종가 {mix('first')}</span><span>기관경쟁률 확인 {comp}곳</span></p>
-      <PeriodRows key={p.key} year={p.key.slice(0, 4)} list={p.records} today={today} />
+      <PeriodRows key={p.key} year={p.key.slice(0, 4)} list={[...p.records].reverse()} today={today} />
     </div>
   );
 }

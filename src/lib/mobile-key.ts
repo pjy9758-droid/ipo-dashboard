@@ -28,10 +28,12 @@ export function offerSteps(r: IpoRecord, today: string): OfferStep[] | undefined
   return steps.map(([label, a, b], i) => ({ label, when: spanYMD(a, b) || '미정', state: i < next ? 'done' : i === next ? 'next' : 'ahead' }));
 }
 
-/** 승인 뒤에 달라진 것: '이후 신고서 제출', '이후 상장', '이후 공모 철회'. 아직 공모를 기다리면 없음 */
-export function sinceApproval(r: IpoRecord, today: string): string | undefined {
-  const st = currentStage(r, today);
-  return r.reviewOutcome !== 'approved' || st === 'approved' ? undefined : `이후 ${r.offerWithdrawn ? '공모 철회' : STAGE_LABEL[st]}`;
+/** 승인 뒤에 있었던 일과 그 날짜 (공모 철회는 날짜를 모른다). 아직 공모를 기다리면 없음 */
+export function sinceApproval(r: IpoRecord, today: string): { label: string; date?: string } | undefined {
+  const st = currentStage(r, today), d = r.dates;
+  if (r.reviewOutcome !== 'approved' || st === 'approved') return undefined;
+  if (r.offerWithdrawn) return { label: '공모 철회' };
+  return { label: STAGE_LABEL[st], date: st === 'listed' || st === 'listing_scheduled' ? d.listing : st === 'subscription' ? d.subscriptionStart : st === 'demand_forecast' ? d.demandForecastStart : d.registrationFiled };
 }
 
 /** 휴대폰 홈 목록: 탭마다 가장 궁금한 숫자 하나 (나머지 칸은 휴대폰에서 숨김) */
@@ -42,7 +44,7 @@ export function mobileKey(r: IpoRecord, tab: string, today: string): MobileKey {
   if (tab === 'result' || tab === 'waiting') {
     const o = r.reviewOutcome;
     const label = o === 'rejected' ? '미승인' : o === 'withdrawn' ? '철회' : '승인', since = tab === 'result' ? sinceApproval(r, today) : undefined;
-    return { main: d.reviewResult ? `${label} ${fmtYMD(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${fmtYMD(d.preReviewFiled)}` : '', ...(since ? { more: since } : {}), tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
+    return { main: d.reviewResult ? `${label} ${fmtYMD(d.reviewResult)}` : label, sub: d.preReviewFiled ? `청구 ${fmtYMD(d.preReviewFiled)}` : '', ...(since ? { more: [since.label, since.date && fmtYMD(since.date)].filter(Boolean).join(' ') } : {}), tone: o === 'rejected' ? 'red' : o === 'withdrawn' ? 'gray' : 'green' };
   }
   if (tab === 'now') {
     // 스팩합병은 지난 날인지와 상관없이 늘 합병일이 위, 상장일이 아래

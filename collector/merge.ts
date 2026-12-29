@@ -157,6 +157,10 @@ function ownOffering(d: MergeInput['dart'][number], listings: string[]): MergeIn
   return { ...rest, underwriters: [] };
 }
 
+/** 고유번호를 못 찾은 새 이름의 공모 기록: 신고서 제출일, 청약일, 상장일, 시장, 주관사가 모두 같으면 같은 공모다 (아이엔지생명과 오렌지라이프) */
+const sameOffering = (k: IpoRecord, n: IpoRecord) => !n.corpCode && !!n.dates.listing && !!n.dates.subscriptionStart && k.market === n.market && n.offer.underwriters.length > 0
+  && (['registrationFiled', 'subscriptionStart', 'listing'] as const).every(x => k.dates[x] === n.dates[x]) && [...k.offer.underwriters].sort().join() === [...n.offer.underwriters].sort().join();
+
 /** 심사 청구 뒤 상호를 바꿔 공모한 회사: 예비심사 기록(옛 이름)과 공모 기록(새 이름)이 DART 고유번호가 같으면 하나로 합친다.
  *  id는 예비심사 기록 것을 쓰고, 이름은 공모 때 이름, 옛 이름은 formerNames에. moves: 없어진 id → 남은 id */
 export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: Record<string, string> } {
@@ -164,10 +168,11 @@ export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: R
   const gone = new Set<IpoRecord>();
   for (const n of records) {
     if (n.dates.preReviewFiled || !n.dates.registrationFiled) continue;
-    const spac = spacKey(n.name); if (!n.corpCode && !spac) continue;
+    const spac = spacKey(n.name);
     let best: IpoRecord | undefined;
     for (const k of records) {
-      if (k === n || gone.has(k) || !((n.corpCode && k.corpCode === n.corpCode) || (spac && !k.corpCode && spacKey(k.name) === spac)) || !k.dates.preReviewFiled || k.dates.registrationFiled) continue;
+      const same = !spac && k !== n && sameOffering(k, n);
+      if (k === n || gone.has(k) || !(same || (n.corpCode && k.corpCode === n.corpCode) || (spac && !k.corpCode && spacKey(k.name) === spac)) || !k.dates.preReviewFiled || (k.dates.registrationFiled && !same)) continue;
       if (k.dates.preReviewFiled > n.dates.registrationFiled || daysBetween(k.dates.preReviewFiled, n.dates.registrationFiled) > MAX_GAP_DAYS) continue;
       if (normalizeName(k.name) === normalizeName(n.name)) continue;
       if (!best || k.dates.preReviewFiled > best.dates.preReviewFiled!) best = k;

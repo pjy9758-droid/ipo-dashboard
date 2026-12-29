@@ -264,9 +264,9 @@ export function CompanyRows({ list, curN = list.length, groups = [], pastLabel =
                 {deal ? <DealKey r={r} /> : (() => { const k = mobileKey(r, vt, today); return (
                   <div className={s.mKey} data-testid="m-key" data-tone={k.tone}>{k.label ? <p><small>{k.label}</small> <b>{k.main}</b></p> : <b>{k.main}</b>}{k.sub && <span>{k.sub}{tab === 'listed' && r.offer.finalPrice != null && !bandPosition(r) && <span data-testid="m-cap">, 시총 {capText(r)}</span>}</span>}{k.more && <span>{k.more}</span>}{vt === 'now' && <PhoneCap r={r} />}{ff && vt !== 'now' && r.listingType === 'general' && <span>{tab === 'listed' && bandPosition(r) && <span data-testid="m-cap">시총 {capText(r)}, </span>}<span data-testid="m-float">첫날 유통 {floats[r.id] ? fmtPct(floats[r.id].pct, 1) : '미확인'}</span></span>}</div>); })()}
                 <span className={`${s.pill} ${pill}`} data-testid="stage" data-tone={tone}>
-                  {STAGE_LABEL[st]}{!rs && <ChangedTag list={changes[r.id]} />}{!rs && r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
+                  {rs && r.dates.reviewResult ? `${st === 'approved' ? '승인' : STAGE_LABEL[st]}${when}` : STAGE_LABEL[st]}{!rs && <ChangedTag list={changes[r.id]} />}{!rs && r.postponed && <em className={s.postponed} data-testid="postponed" title={`정정신고서로 일정 연기: ${postponedText(r)}`}>일정 연기</em>}{vt === 'waiting' && r.dates.preReviewFiled && r.dates.reviewResult
                     ? <small data-testid="review-days" title="예비심사 청구일부터 승인까지">청구 {daysBetween(r.dates.preReviewFiled, r.dates.reviewResult)}일 만에</small>
-                    : when && <small>{when.trim()}</small>}{since && <small className={s.since}>{since}</small>}</span>
+                    : !(rs && r.dates.reviewResult) && when && <small>{when.trim()}</small>}{since && <small className={s.since}>{since.label}{since.date && ` ${fmtMD(since.date)}`}</small>}</span>
                 <PhoneBar r={r} vt={vt} today={today} usual={usualReview[reviewKey(r)]} />
               </Link>
             </li>

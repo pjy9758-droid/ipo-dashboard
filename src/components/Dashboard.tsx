@@ -174,7 +174,7 @@ function LastUpdated({ meta }: { meta: Meta }) {
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
-type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved' } };   // month: 월별 그래프에서 연 한 달 (1일부터), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
+type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved'; tabLike?: boolean } };   // month: 월별 그래프에서 연 한 달, tabLike: 연초에 올해 대신 여는 작년 목록 (탭처럼 최신순), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
 
 /** 위 숫자 줄: 아래 탭(PC)과 같은 항목·같은 숫자. 누르면 그 탭이 열린다.
     연초에 올해 것이 아직 0곳이면 밑에 작년 숫자를 적고, 누르면 작년 회사만 연다 */
@@ -197,7 +197,7 @@ function Pipeline({ rows, today, onPick }: { rows: IpoRecord[]; today: string; o
           <button type="button" data-testid={`stage-${t.key}`} className={s.stageBtn} onClick={() => onPick({ tab: t.key })} data-cursor="목록 보기">
             <span>{t.label}</span><b><RollNumber>{`${xs.length}`}</RollNumber><small>곳</small></b>{!old.length && <i>{sub(t.key, xs) || ' '}</i>}
           </button>
-          {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
+          {old.length > 0 && <button type="button" className={s.lastYear} data-testid="last-year" aria-label={`${label} ${old.length}곳 보기`} data-cursor="목록 보기" onClick={() => onPick({ tab: t.key, pick: { label, tabLike: true, ids: old.map(r => r.id) } })}>{openYear(today)}년 {old.length}곳</button>}
         </div>
       ); })}
     </section>
@@ -289,7 +289,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
-  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || pk?.month ? 1 : -1) * by(a).localeCompare(by(b));
+  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b));
   const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
   const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
   // 심사 결과가 섞인 목록은 묶음으로 나누고, 처음에 보이는 수도 묶음마다 센다 (승인이 많아도 미승인·철회가 숨지 않게)

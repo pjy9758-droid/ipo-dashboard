@@ -278,3 +278,16 @@ describe('표기만 다른 스팩은 하나로 (사용자가 찾은 오류, 2026
   });
   it('회사나 번호가 다르면 합치지 않는다', () => { for (const [a, b] of [['한국제4호스팩', '한국14호스팩'], ['신한제5호스팩', '신영5호스팩'], ['케이비전자', 'KB전자']]) expect(mergeSources({ ...empty, preReviews: [pr(a, '2026-06-12', 'approved')], offerings: [off(b, '2026-08-13')] }).records).toHaveLength(2); });
 });
+
+describe('이름을 바꾼 회사가 두 번 나오던 것 (2026-12-29: 아이엔지생명과 오렌지라이프, 엘비루셈과 LB루셈, 바이옵트로와 NPX)', () => {
+  const dates = { registrationFiled: '2017-03-23', subscriptionStart: '2017-04-27', subscriptionEnd: '2017-04-28', listing: '2017-05-11' };
+  const old = () => ({ id: '00176792-20170209', name: '아이엔지생명', market: 'KOSPI', listingType: 'general', corpCode: '00176792', dates: { ...dates, preReviewFiled: '2017-02-09' }, offer: { underwriters: ['삼성증권(주)'], shares: 33500000 }, results: { institutionalCompetition: 3.97 }, prices: { firstDayClose: 31600 } }) as never;
+  const now = (o: object = {}) => ({ id: 'n1', name: '오렌지라이프', market: 'KOSPI', listingType: 'general', dates, offer: { underwriters: ['삼성증권(주)'], finalPrice: 33000 }, results: {}, prices: {}, ...o }) as never;
+  it('고유번호가 없어도 신고서 제출일, 청약일, 상장일, 주관사가 모두 같으면 한 회사다', () => {
+    const { kept, moves } = joinRenamed([old(), now()]); expect(kept).toHaveLength(1); expect(moves).toEqual({ n1: '00176792-20170209' });
+    expect(kept[0]).toMatchObject({ name: '오렌지라이프', formerNames: ['아이엔지생명'], offer: { finalPrice: 33000, shares: 33500000 }, results: { institutionalCompetition: 3.97 }, prices: { firstDayClose: 31600 } });
+  });
+  it('하나라도 다르면 다른 회사로 둔다', () => {
+    for (const o of [{ dates: { ...dates, listing: '2017-05-12' } }, { dates: { ...dates, registrationFiled: '2017-03-24' } }, { offer: { underwriters: ['다른증권'], finalPrice: 33000 } }, { corpCode: '99999999' }, { market: 'KOSDAQ' }]) expect(joinRenamed([old(), now(o)]).kept).toHaveLength(2);
+  });
+});

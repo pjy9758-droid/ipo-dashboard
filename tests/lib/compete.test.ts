@@ -97,12 +97,12 @@ describe('themeMatrix (테마별을 섹터별처럼)', () => {
   const rs = [L('a', ['NH투자증권'], '2025-01-10'), L('b', ['NH투자증권', '유진투자증권'], '2025-02-10'), L('c', ['삼성증권'], '2025-03-10'),
     L('none', ['KB증권'], '2025-04-10')];
   const themes = { a: ['로봇'], b: ['로봇', 'AI 반도체'], c: ['후공정·패키징'] };
-  it('전체: columns are theme groups, busiest first; cells hold the companies, newest first', () => {
+  it('전체: columns are theme groups, busiest first; cells hold the companies, oldest first', () => {
     const m = themeMatrix(rs, themes, R, '전체');
     expect(m.cols).toEqual(['로봇', 'AI', '반도체']);
     const nh = m.rows.find(r => r.broker === 'NH')!;
     expect(nh.total).toBe(2);
-    expect(nh.cells['로봇'].map(c => c.name)).toEqual(['b', 'a']);
+    expect(nh.cells['로봇'].map(c => c.name)).toEqual(['a', 'b']);
     expect(nh.top).toBe('로봇');
     expect(m.covered).toBe(3);
     expect(m.listed).toBe(4);
