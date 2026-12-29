@@ -414,20 +414,20 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 앞으로 나오는 카드는 뒤에서 위로 빠졌다가 앞에 내려앉고, 물러나는 카드는 아래로 비켰다가 뒤로 들어간다
+  // 두 장이 제자리에서 바로 엇갈린다. 짧고 군더더기 없이 (사용자 결정, 2026-12-29: 위로 뺐다 내려앉히는 0.6초는 느렸다)
   useEffect(() => {
     const f = front.current, b = back.current, h = from.current; from.current = null;
     if (h == null || !f || !b || typeof f.animate !== 'function') return;
-    const behind = 'translate(var(--peek), calc(var(--peek) * -1))', up = 'translate(var(--peek), -56px)', down = 'translate(-8px, 30px)', dim = 'brightness(.87)', lit = 'brightness(1)', o = 'ease-out', io = 'ease-in-out';
-    const run = [f.animate([{ transform: behind, filter: dim, zIndex: 1, height: `${h}px`, overflow: 'hidden', easing: o }, { transform: up, filter: dim, zIndex: 1, offset: .44 }, { transform: up, filter: dim, zIndex: 3, offset: .45, easing: io }, { transform: 'none', filter: lit, zIndex: 3, height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: 620 }),
-      b.animate([{ transform: 'none', filter: lit, zIndex: 2, easing: o }, { transform: down, filter: lit, zIndex: 2, offset: .44 }, { transform: down, filter: lit, zIndex: 1, offset: .45, easing: io }, { transform: behind, filter: dim, zIndex: 1 }], { duration: 620 })];
+    const behind = { transform: 'translate(var(--peek), calc(var(--peek) * -1))', filter: 'brightness(.86) saturate(1.8)' }, ahead = { transform: 'none', filter: 'brightness(1) saturate(1)' };
+    const t = { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' };
+    const run = [f.animate([{ ...behind, height: `${h}px`, overflow: 'hidden' }, { ...ahead, height: `${f.offsetHeight}px`, overflow: 'hidden' }], t), b.animate([ahead, behind], t)];
     run[0].onfinish = () => setLeaving(null);
     return () => run.forEach(a => a.cancel());
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
   const swap = () => { if (front.current && typeof front.current.animate === 'function') { from.current = front.current.offsetHeight; setLeaving(on); } setPick(other); };
   const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} {count(k === 'now' ? 'next' : 'now')}건 보기</button>} />;
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
   return (
     <div data-testid="week" className={s.weekDeck}>
       <div ref={back} data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" inert>{leaving && card(leaving)}</div>

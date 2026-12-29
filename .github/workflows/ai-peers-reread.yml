@@ -1,0 +1,34 @@
+name: ai-peers-reread
+# 고른 회사의 비교회사와 배수만 마지막 신고서로 다시 읽는다 (손으로만 실행). 결과는 가지 reread-peers-<번호>에 두고, 확인한 뒤 합친다. 키는 출력·저장하지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: '회사 번호 (쉼표로)', required: true }
+      max_usd: { description: '비용 한도 (달러)', default: '12' }
+permissions:
+  contents: write
+jobs:
+  reread:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_PEERS_IDS: ${{ inputs.ids }}
+          AI_PEERS_MAX_USD: ${{ inputs.max_usd }}
+        run: npx tsx collector/ai-peers-reread.ts
+      - name: Check no key in data
+        run: if grep -qF -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.ANTHROPIC_API_KEY }}" data/ai-peers.json; then echo "key found in data"; exit 1; fi
+      - name: Save to its own branch
+        run: |
+          git config user.name "ipo-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "reread-peers-$GITHUB_RUN_ID"
+          git add data/ai-peers.json
+          git diff --cached --quiet || git commit -q -m "data: 비교회사 다시 읽기"
+          git push -q origin "HEAD:reread-peers-$GITHUB_RUN_ID"
