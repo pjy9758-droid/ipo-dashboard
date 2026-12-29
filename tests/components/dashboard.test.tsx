@@ -1551,3 +1551,16 @@ it('위 문장이나 숫자를 눌러 연 목록은 날짜 오름차순, 탭의 
   fireEvent.click(screen.getByRole('button', { name: /신규 청구 3곳/ })); expect(names()).toEqual(['월', '화', '수']);
   fireEvent.click(screen.getByRole('button', { name: '전체 보기' })); fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(names()).toEqual(['수', '화', '월']);
 });
+
+describe('맨 위 이번 주·다음 주 숫자의 새 표시 (사용자 요청, 2026-12-30)', () => {
+  it('새로 바뀐 숫자만 빨간 글씨와 점이고, 누르면 원래 색으로 돌아가 다음에 와도 그대로다', () => {
+    localStorage.removeItem('hero-seen');
+    const rs = [rec({ id: 'ap', name: '승인사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-10', reviewResult: '2026-12-29' } } as never), rec({ id: 'df', name: '예측사', dates: { preReviewFiled: '2026-07-01', registrationFiled: '2026-12-10', demandForecastStart: '2027-01-05' } } as never)];
+    const show = () => { cleanup(); render(<Dashboard records={rs} meta={okMeta} today="2026-12-30" />); }, marks = () => [...document.querySelectorAll('[data-fresh]')].map(e => e.textContent);
+    show(); expect(marks()).toEqual(['승인 1곳']); expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 0곳, 승인 1곳, 미승인·철회 0곳');
+    show(); expect(marks()).toEqual(['승인 1곳']);   // 다시 열어도 확인 전이면 남는다
+    fireEvent.click(within(screen.getByTestId('hero-week')).getByRole('button', { name: '승인 1곳' })); expect(marks()).toEqual([]); show(); expect(marks()).toEqual([]);
+    localStorage.removeItem('hero-seen');
+  });
+  it('빨간 글씨와 오른쪽 위 점', () => { const css = readFileSync('src/components/dashboard.module.css', 'utf8'); expect(css).toMatch(/\.fresh \{[^}]*color: var\(--accent\)/); expect(css).toMatch(/\.fresh::after \{[^}]*position: absolute; top: [^;]+; right: -[^;]+;[^}]*border-radius: 50%/); });
+});

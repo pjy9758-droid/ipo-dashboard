@@ -27,6 +27,7 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPc
 import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { type ScheduleChange } from '@/lib/schedule-changes';
+import { heroNews, markSeen, readSeen, writeSeen } from '@/lib/hero-seen';
 import { useUrlState } from '@/lib/url-state';
 import { ChangedTag, CompanyRows } from './CompanyRows';
 import s from './dashboard.module.css';
@@ -94,6 +95,12 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     if (typeof window.scrollTo === 'function') window.scrollTo({ top, behavior: 'smooth' });
   };
 
+  // 이번 주·다음 주 숫자 중 이 사람이 아직 못 본 변화는 빨간 글씨와 점, 눌러서 확인하면 원래 색 (사용자 요청, 2026-12-30)
+  const [fresh, setFresh] = useState<string[]>([]);
+  useEffect(() => { const n = heroNews(records, today, readSeen()); writeSeen(n.known); setFresh(n.fresh); }, [records, today]);
+  const freshOf = (label: string, ids: string[]) => { const names = new Set(records.filter(r => ids.includes(r.id)).map(r => r.name)); return fresh.filter(k => { const [l, n] = k.split('|'); return l === label && names.has(n); }); };
+  const seen = (keys: string[]) => { if (!keys.length) return; writeSeen(markSeen(readSeen() ?? [], keys)); setFresh(f => f.filter(k => !keys.includes(k))); };
+
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
   const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
   // 맨 위 문구는 오늘이 실제 일정(시작~끝) 안에 드는 회사만 센다 (수요예측 끝나고 청약 기다리는 회사는 빼기)
@@ -134,9 +141,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
                 <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
             </div>
           )}
-          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab, pick: { label: `${ended} ${label}`, ids } })}>{text} {ids.length}곳</button> : `${text} 0곳`}</Fragment>)}</p>
+          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(label, ids)); open({ tab, pick: { label: `${ended} ${label}`, ids } }); }}><FreshText on={freshOf(label, ids).length > 0} text={`${text} ${ids.length}곳`} /></button> : `${text} 0곳`}</Fragment>)}</p>
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
-            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
+            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(k, ids)); open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } }); }}><FreshText on={freshOf(k, ids).length > 0} text={text} /></button> : text}</Fragment>); })}</p>}
         </section>
         <WeekSchedule rows={live} today={today} changes={changes} />
         <Pipeline rows={live} today={today} onPick={open} />
@@ -173,6 +180,12 @@ function LastUpdated({ meta }: { meta: Meta }) {
 }
 
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
+/** 새로 바뀐 숫자: '이번 주'는 그대로 두고 항목과 숫자만 빨갛게 */
+function FreshText({ on, text }: { on: boolean; text: string }) {
+  if (!on) return <>{text}</>;
+  const [, lead, rest] = text.match(/^((?:이번 주|지난주) )?(.*)$/)!;
+  return <>{lead}<span className={s.fresh} data-fresh="">{rest}</span></>;
+}
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved'; tabLike?: boolean } };   // month: 월별 그래프에서 연 한 달, tabLike: 연초에 올해 대신 여는 작년 목록 (탭처럼 최신순), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
