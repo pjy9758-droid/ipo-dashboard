@@ -9,9 +9,9 @@ const list = async (q: string) => { const out: any[] = []; for (let p = 1; p < 2
 const one = async (x: any) => { try {
   const c = x.corp ? [x.corp] : [...new Set(corps.filter(k => (x.code && k.s === x.code) || norm(k.n) === norm(x.name) || (x.name === 'JK리버스톤리츠' && /모두투어(리츠|자기관리)|리버스톤/i.test(k.n))).map(k => k.c))];
   const fs: any[] = []; for (const k of c.slice(0, 4)) fs.push(...await list(`corp_code=${k}&bgn_de=${add(x.listing, -200)}&end_de=${add(x.listing, 40)}`));
-  const pick = fs.filter(f => /발행실적|투자설명서|증권신고서/.test(f.report_nm)).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)), docs: any[] = [];
+  const pick = fs.filter(f => /발행실적|투자설명서|증권신고서/.test(f.report_nm) && !/효력발생|채무증권/.test(f.report_nm) && Math.abs(Number(f.rcept_no.slice(0, 8)) - Number(x.listing.replace(/-/g, ''))) < 300).sort((a, b) => b.rcept_no.localeCompare(a.rcept_no)), docs: any[] = [];
   for (const f of [...pick.filter(f => /발행실적/.test(f.report_nm)).slice(0, 2), ...pick.filter(f => !/발행실적/.test(f.report_nm)).slice(0, 4)]) { const d = await fetchDocument(f.rcept_no, K); if (!d) { docs.push({ no: f.rcept_no, nm: f.report_nm, none: true }); continue; } const t = txt(d), cut: string[] = []; let last = -9999;
-    for (const m of t.matchAll(/인수기관별|인수기관명|인수기관|인수회사|인수\s?인\s?\|?\s?(?:\/\/)?[^가-힣]{0,20}(?:증권의|인수|명)|인수\s?수량|인수\s?금액/g)) { if (m.index! - last < 2200) continue; last = m.index!; cut.push(t.slice(Math.max(0, last - 200), last + 2600)); if (cut.length > 5) break; }
+    for (const m of t.matchAll(/인수기관별|인수기관명|인수기관|인수회사|비율로 인수|인수\s?비율|총액인수|잔액인수|인수\s?인\s?\|?\s?(?:\/\/)?[^가-힣]{0,20}(?:증권의|인수|명)|인수\s?수량|인수\s?금액/g)) { if (m.index! - last < 2200) continue; last = m.index!; cut.push(t.slice(Math.max(0, last - 200), last + 2600)); if (cut.length > 24) break; }
     docs.push({ no: f.rcept_no, nm: f.report_nm, corp: f.corp_name, len: t.length, cut }); }
   writeFileSync(`out/${x.id}.json`, JSON.stringify({ ...x, codes: c, found: fs.map(f => [f.rcept_no, f.report_nm, f.corp_name]), docs })); console.log('결과', x.name, c.join('/'), fs.length, docs.length);
 } catch (e) { console.log('결과', x.name, String(e).replaceAll(K, '***').slice(0, 120)); } };
