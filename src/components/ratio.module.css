@@ -40,7 +40,7 @@
 @media (hover: hover) and (min-width: 961px) { .table a:hover, .cards a:hover { text-decoration: underline; } }
 @media (hover: hover) and (pointer: fine) { .years button:hover { color: var(--g900); } .years button:not([aria-current]):hover > span { background: #b7c0cf; } .years [aria-current]:hover > span { opacity: 1; } }
 @media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 20%; } }
-@media (max-width: 960px) { .table { display: none; } .cards { display: block; } .cards .mix { margin-top: 7px; } .cards .mix + p { margin-top: 6px; } }
+@media (max-width: 960px) { .table { display: none; } .cards { display: block; } }
 @media (max-width: 640px) { .head > :last-child { position: static; margin-top: 12px; } .four { grid-template-columns: 1fr 1fr; row-gap: 14px; } .four > div:nth-child(3) { padding-left: 0; border-left: 0; } .four b, .four b span { font-size: 22px; } }
 @media (max-width: 340px) { .cards li { font-size: var(--t-note); } }
 /* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
@@ -58,7 +58,9 @@
 @container (max-width: 210px) { .nums small { display: none; } } @container (max-width: 150px) { .nums, .nums > span { gap: 5px; } .nums em { letter-spacing: -.04em; } }
 .barHead { display: flex; flex-wrap: wrap; gap: 2px 12px; } .legend { display: inline-flex; gap: 10px; font-weight: 500; white-space: nowrap; }
 .legend i { font-style: normal; } .legend i::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--g300); } .legend i[data-part="신주"]::before { background: var(--accent); } .legend i[data-part="구주"]::before { background: var(--old); }
+.zoom { display: block; margin-top: 8px; } .zoom .bar { height: 11px; } .bar i[data-part="공모"] { background: var(--g500); }
+.fan { display: block; height: 9px; margin-top: 2px; background: var(--g200); opacity: .7; }
 .cardLegend { display: none; }
-@media (max-width: 960px) { .cardLegend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
+@media (max-width: 960px) { .cardLegend { display: block; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
 
 @media (hover: hover) and (min-width: 961px) { .table tbody tr:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g100); } }

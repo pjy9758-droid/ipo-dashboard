@@ -48,6 +48,19 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <span className={s.nums} aria-hidden="true"><em data-num=""><small>기존 </small>{pct(1 - x.ratio)}</em><span>{parts.map(([n, v]) => <em key={n} data-num="" data-part={n}><small>{n} </small>{pct(v)}</em>)}</span></span>
     </span>;
   };
+  /** 휴대폰 카드: 위 막대는 상장주식 중 공모, 아래 막대는 그 공모를 펼친 신주와 구주. 신주·구주 비율이 한 기준으로 한 번만 나온다 (사용자 결정, 2026-12-29) */
+  const zoom = (x: OfferSplit) => {
+    const f = freshPct(x); if (f == null) return <p>공모비율, 신주·구주 미확인</p>;
+    const w = (v: number) => ({ width: `${+(v * 100).toFixed(3)}%` }), parts = ([['신주', f, x.fresh!], ['구주', 1 - f, x.old!]] as const).filter(([, v]) => v > 0);
+    return <div className={s.zoom}>
+      {x.ratio != null && <>
+        <span className={s.bar} role="img" aria-label={`상장주식 중 기존 주주 ${pct(1 - x.ratio)}, 공모 ${pct(x.ratio)}`}><i className={s.rest} /><i data-anim="w" data-part="공모" style={w(x.ratio)} /></span>
+        <span className={s.nums} aria-hidden="true"><em data-num="">기존 {pct(1 - x.ratio)}</em><em data-num="">공모 {pct(x.ratio)}</em></span>
+        <span className={s.fan} aria-hidden="true" style={{ clipPath: `polygon(${+((1 - x.ratio) * 100).toFixed(3)}% 0, 100% 0, 100% 100%, 0 100%)` }} /></>}
+      <span className={s.bar} role="img" aria-label={`공모금액 중 ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`}>{parts.map(([n, v]) => <i key={n} data-anim="w" data-part={n} style={w(v)} />)}</span>
+      <span className={s.nums} aria-hidden="true">{parts.map(([n, v, won]) => <em key={n} data-num="" data-part={n}>{n} {eok(won)}억 {pct(v)}</em>)}</span>
+    </div>;
+  };
   const legend = <span className={s.legend}><i data-part="기존">기존 주주</i><i data-part="신주">신주</i><i data-part="구주">구주</i></span>;
   const mk = (x: OfferSplit) => x.market && <MarketTag market={x.market} />;
   return (
@@ -83,9 +96,8 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
             <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
               <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? <b>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(x)}</td></tr>)}</tbody>
           </table>
-          <p className={s.cardLegend}><span>막대는 상장주식 100%</span>{legend}</p>
-          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{x.cap != null && `시총 ${eok(x.cap, 0)}억, `}공모비율 {x.ratio == null ? '미확인' : pct(x.ratio)}</span></p>{bar(x)}
-            <p>{x.fresh == null ? <span>신주·구주 미확인</span> : <><span>{x.fresh ? `신주 ${eok(x.fresh)}억, ${pct(x.fresh / x.amount)}` : '신주모집 없음'}</span><span>{x.old ? `구주 ${eok(x.old)}억, ${pct(x.old / x.amount)}` : '구주매출 없음'}</span></>}</p></li>)}</ul>
+          <p className={s.cardLegend}>위 막대는 상장주식 전체, 아래 막대는 그중 공모한 몫</p>
+          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{[x.cap != null && `시총 ${eok(x.cap, 0)}억`, x.ratio == null && x.fresh != null && '공모비율 미확인'].filter(Boolean).join(', ')}</span></p>{zoom(x)}</li>)}</ul>
         </>}
       </div>
       <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 공모 시총 = 공모가 × 상장 첫날 상장주식수. 회사별 막대는 전체가 상장주식 100%이고, 신주와 구주를 더하면 공모비율입니다. 기존 주주는 공모하지 않은 나머지 주식이며 상장주선인이 의무로 인수한 주식도 들어 있습니다. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
