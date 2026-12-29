@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { act, render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import type { BidMix, Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
@@ -1391,23 +1391,15 @@ describe('일요일의 메인', () => {
     }
     cleanup(); render(<Dashboard records={[row('라마', { demandForecastStart: '2027-02-04' })]} meta={okMeta} today="2026-12-28" />); expect(screen.queryByTestId('week')).toBeNull();
   });
-  it('뒤에 겹친 카드가 있고, 단추를 누르면 두 장이 자리를 바꾸며 움직인다 (사용자 그림, 2026-12-29)', () => {
-    const moved: string[] = []; const P = HTMLElement.prototype as unknown as { animate?: unknown }; const old = P.animate; const ends: (() => void)[] = [];
-    P.animate = function (this: HTMLElement, _k: unknown, o?: { duration: number }) { if (this.dataset.card) expect(o!.duration).toBeLessThanOrEqual(300); moved.push(this.dataset.card ?? ''); const a = { onfinish: null as null | (() => void), cancel() {} }; ends.push(() => a.onfinish?.()); return a; };
+  it('겹친 카드는 가만히 있고 내용만 나타나며 바뀐다. PC 0.2초, 휴대폰 0.3초 (사용자 결정, 2026-12-29)', () => {
+    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { part: string; keys: Record<string, unknown>[]; ms: number }[] = [];
+    P.animate = function (this: HTMLElement, keys: Record<string, unknown>[], o: { duration: number }) { const part = this.dataset.card ?? this.dataset.weekBody; if (part != null) runs.push({ part, keys, ms: o.duration }); return { onfinish: null, cancel() {} }; };
     try {
-      render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
-      const back = () => screen.getByTestId('week').querySelector('[data-card="back"]')!; expect(back().textContent).toBe(''); expect(back().getAttribute('aria-hidden')).toBe('true'); moved.length = 0;
-      fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(moved).toEqual(expect.arrayContaining(['front', 'back'])); expect(back().textContent).toContain('이번');   // 물러나는 카드에는 보던 내용이 남아 있다
-      act(() => ends.forEach(f => f())); expect(back().textContent).toBe('');
-    } finally { P.animate = old; }
-  });
-  it('카드가 바뀌는 시간은 PC 0.26초, 화면을 거의 채우는 휴대폰은 0.42초 (사용자 요청, 2026-12-29)', () => {
-    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let ms: number[] = [];
-    P.animate = function (this: HTMLElement, _k: unknown, o?: { duration: number }) { if (this.dataset.card) ms.push(o!.duration); return { onfinish: null, cancel() {} }; };
-    try {
-      for (const [width, want] of [[1280, 260], [390, 420]]) {
-        cleanup(); ms = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
-        fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(ms).toEqual([want, want]);
+      for (const [width, want] of [[1280, 200], [390, 300]]) {
+        cleanup(); runs = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
+        const back = screen.getByTestId('week').querySelector('[data-card="back"]')!; expect(back.textContent).toBe(''); expect(back.getAttribute('aria-hidden')).toBe('true'); expect(runs).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(runs.length).toBeGreaterThan(0); expect(runs.every(r => r.ms === want && r.part !== 'back' && r.keys.every(k => !('transform' in k)))).toBe(true);
+        expect(runs.some(r => r.keys.some(k => k.opacity === 0))).toBe(true);
       }
     } finally { P.animate = old; window.innerWidth = w; }
   });

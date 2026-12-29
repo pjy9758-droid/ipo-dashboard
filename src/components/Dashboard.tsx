@@ -409,29 +409,27 @@ const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
-  const [pick, setPick] = useState<Week | null>(null), [leaving, setLeaving] = useState<Week | null>(null);
-  const front = useRef<HTMLDivElement>(null), back = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
+  const [pick, setPick] = useState<Week | null>(null);
+  const front = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 두 장이 제자리에서 바로 엇갈린다. 짧고 군더더기 없이 (사용자 결정, 2026-12-29: 위로 뺐다 내려앉히는 0.6초는 느렸다)
+  // 카드는 가만히 두고 내용만 나타나며 바뀐다. 상자 높이는 같은 시간에 이어 준다 (사용자 결정, 2026-12-29: 자리를 바꾸는 움직임은 거슬렸다)
   useEffect(() => {
-    const f = front.current, b = back.current, h = from.current; from.current = null;
+    const f = front.current, b = body.current, h = from.current; from.current = null;
     if (h == null || !f || !b || typeof f.animate !== 'function') return;
-    const behind = { transform: 'translate(var(--peek), calc(var(--peek) * -1))', filter: 'brightness(.86) saturate(1.8)' }, ahead = { transform: 'none', filter: 'brightness(1) saturate(1)' };
-    const t = window.innerWidth <= 960 ? { duration: 420, easing: 'cubic-bezier(.4, .1, .2, 1)' } : { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' };   // 폰은 카드가 화면을 거의 채워 같은 시간이면 너무 빠르게 느껴진다
-    const run = [f.animate([{ ...behind, height: `${h}px`, overflow: 'hidden' }, { ...ahead, height: `${f.offsetHeight}px`, overflow: 'hidden' }], t), b.animate([ahead, behind], t)];
-    run[0].onfinish = () => setLeaving(null);
+    const t = { duration: window.innerWidth <= 960 ? 300 : 200, easing: 'ease-out' };   // 폰은 카드가 화면을 거의 채워 조금 천천히
+    const run = [b.animate([{ opacity: 0 }, { opacity: 1 }], t), f.animate([{ height: `${h}px`, overflow: 'hidden' }, { height: `${f.offsetHeight}px`, overflow: 'hidden' }], t)];
     return () => run.forEach(a => a.cancel());
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
-  const swap = () => { if (front.current && typeof front.current.animate === 'function') { from.current = front.current.offsetHeight; setLeaving(on); } setPick(other); };
+  const swap = () => { from.current = front.current?.offsetHeight ?? null; setPick(other); };
   const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
   return (
     <div data-testid="week" className={s.weekDeck}>
-      <div ref={back} data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" inert>{leaving && card(leaving)}</div>
-      <div ref={front} data-card="front" className={s.weekTop}>{card(on)}</div>
+      <div data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" />
+      <div ref={front} data-card="front" className={s.weekTop}><div ref={body} data-week-body="">{card(on)}</div></div>
     </div>
   );
 }
