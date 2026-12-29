@@ -623,3 +623,4 @@
 .weekTabs button { font: inherit; font-size: var(--t-body); font-weight: 600; color: var(--g500); background: none; border: 0; padding: 4px 0 6px; white-space: nowrap; cursor: pointer; } .weekTabs small { font-size: var(--t-note); }
 .weekTabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); } .weekTabs[data-slid] button.on { box-shadow: none; }
 .weekNone { margin: 0; font-size: var(--t-body); color: var(--g500); }
+@media (max-width: 960px) { .weekTop .day { grid-template-columns: 66px minmax(0, 1fr); } }

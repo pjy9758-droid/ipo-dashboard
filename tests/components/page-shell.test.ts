@@ -647,3 +647,10 @@ describe('맨 위 문장의 시작 자리 (사용자가 찾은 오류, 2026-12-2
     const css = (await import('node:fs')).readFileSync('src/components/dashboard.module.css', 'utf8'); expect(css).toMatch(/\.hero h1 \{ font-size: var\(--t-num\); line-height: 1\.25; margin-left: -1px; \}/);
   });
 });
+
+describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 아랫줄로 내려갔다)', () => {
+  it('달까지 적은 날짜와 요일이 한 줄에 들어갈 너비를 준다', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 66px minmax\(0, 1fr\); \} \}/);
+  });
+});
