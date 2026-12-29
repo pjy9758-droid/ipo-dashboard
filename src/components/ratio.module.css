@@ -46,7 +46,7 @@
 /* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
 @media (max-width: 640px) { .years [data-full], .years em > i { display: none; } .years [data-round] { display: inline; } .years button > span { height: 88px; } .years button > span > b { font-size: var(--t-note); } .years p { gap: 10px; } }
 @media (max-width: 389px) { .years [data-round] i { display: none; } }
-@media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; }  .table a + span { margin-left: 4px; } }
+@media (min-width: 961px) and (max-width: 1100px) { .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; }  .table a + span { margin-left: 4px; } }
 
 /* 회사별 막대: 전체가 상장주식 100%. 숫자는 막대 아래 줄에만 */
 .bar { display: flex; width: 100%; height: 14px; border-radius: 4px; overflow: hidden; }

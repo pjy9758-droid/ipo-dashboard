@@ -32,7 +32,7 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
   it('PC 표에는 비율 칸이 없고, 맨 끝에 휴대폰과 같은 두 막대가 비율을 보인다 (사용자 결정, 2026-12-29)', () => {
-    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '첫날 유통', '인수수수료율', '공모비율구주매출비율']);
+    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '첫날 유통', '인수수수료율', '공모비율구주매출비율']);
     expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0', '20.0%', '3.00% (3.0억)']);
     expect([...line('가').querySelectorAll('td:first-child small span')].map(c => c.textContent)).toEqual(['NH, 삼성', '기술특례']); expect([...line('다').children].slice(6, 8).map(c => c.textContent)).toEqual(['미확인', '미확인']);   // 실무자가 견주는 값 (사용자 결정, 2026-12-29)
     expect(document.querySelector('[class*=fan]')).toBeNull();

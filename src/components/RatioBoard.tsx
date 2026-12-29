@@ -38,9 +38,9 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   // 한 곳만 찾았을 때는 그 회사 숫자가 바로 아래 표에 있으니, 요약은 그해 상장한 회사들과 견준다
   const solo = find && rows.length === 1 ? rows[0] : null, soloYear = solo?.listing.slice(0, 4), peers = solo ? all.filter(x => x.listing.startsWith(soloYear!)) : [], whole = splitSum(peers);
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
-  const by = (key: Key, label: string, unit = false) => { const on = sort.key === key; return <button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>; };
+  const by = (key: Key, label: string) => { const on = sort.key === key; return <button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>; };
   const aria = (...keys: Key[]) => (keys.includes(sort.key) ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none');
-  const th = (key: Key, label: string, left = false, unit = false) => <th className={left ? s.l : undefined} aria-sort={aria(key)}>{by(key, label, unit)}</th>;
+  const th = (key: Key, label: string, left = false) => <th className={left ? s.l : undefined} aria-sort={aria(key)}>{by(key, label)}</th>;
   /** PC 표와 휴대폰 카드가 같은 그래프: 위 막대는 상장주식 중 공모, 아래 막대는 그 공모를 펼친 신주와 구주. 신주·구주 비율이 한 기준으로 한 번만 나온다 (사용자 결정, 2026-12-29) */
   const zoom = (x: OfferSplit, money = false) => {
     const f = freshPct(x); if (f == null) return <span className={s.none}>공모비율, 신주·구주 미확인</span>;
@@ -84,7 +84,7 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <div data-box="">
         {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 2016년 이후 일반·이전 상장한 회사만 나옵니다.` : '고른 조건에 맞는 회사가 없습니다.'}</p> : <>
           <table className={s.table} data-testid="ratio-table">
-            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('fresh', '신주모집액')}{th('old', '구주매출액')}{th('free', '첫날 유통')}{th('fee', '인수수수료율')}<th className={s.barTh} aria-sort={aria('ratio', 'oldPct')}><span className={s.barHead}>{by('ratio', '공모비율')}{by('oldPct', '구주매출비율')}</span></th></tr></thead>
+            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액')}{th('fresh', '신주모집액')}{th('old', '구주매출액')}{th('free', '첫날 유통')}{th('fee', '인수수수료율')}<th className={s.barTh} aria-sort={aria('ratio', 'oldPct')}><span className={s.barHead}>{by('ratio', '공모비율')}{by('oldPct', '구주매출비율')}</span></th></tr></thead>
             <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}<small className={s.deal}>{x.lead.length > 0 && <span>{x.lead.join(', ')}</span>}{x.track && <span>{x.track}</span>}</small></td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td>
               <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.free == null ? none : pct(x.free)}</td><td className={s.fee}>{x.fee == null ? none : <>{(x.fee / x.amount * 100).toFixed(2)}% <small>({eok(x.fee)}억)</small></>}</td><td className={s.barTd}>{zoom(x)}</td></tr>)}</tbody>
           </table>
