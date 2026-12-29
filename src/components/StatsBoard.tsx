@@ -104,7 +104,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       {show('after') && <>
       <section data-box="" className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률, 1개월~3년은 그 기간이 지난 회사만</small></h2>
+        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률과 중간값, 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={`${s.table} ${s.hz}`} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
@@ -112,11 +112,11 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
             {years.map(y => { const hz = horizons.find(h => h.year === y.year); const bm = bench.find(b => b.year === y.year); return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
-                <td className={s.r}>{signed(y.avgFirstDay)}{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
+                <td className={s.r}>{signed(y.avgFirstDay)}<Mid v={y.medFirstDay} />{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
                 {HORIZONS.map(h => { const c = hz?.cells.find(x => x.key === h.key); return (
-                  <td key={h.key} className={s.r}>{c?.n ? <>{signed(c.avg)}<small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
+                  <td key={h.key} className={s.r}>{c?.n ? <>{signed(c.avg)}<Mid v={c.med} /><small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
                 ); })}
-                <td className={s.r}>{signed(y.avgCurrent)}</td>
+                <td className={s.r}>{signed(y.avgCurrent)}<Mid v={y.medCurrent} /></td>
                 <td className={s.r}>{y.withCurrent ? <>{y.belowOfferNow}/{y.withCurrent}<small className={s.excl}>{Math.round((y.belowOfferNow / y.withCurrent) * 100)}%</small></> : DASH}</td>
                 <td className={s.r} data-col="index">{bm ? signed(bm.avgIndex) : DASH}</td>
                 <td className={s.r} data-col="excess">{bm?.excess != null ? <b className={bm.excess >= 0 ? s.up : s.down}>{`${bm.excess >= 0 ? '+' : ''}${(bm.excess * 100).toFixed(1)}%p`}</b> : DASH}</td>
@@ -173,6 +173,9 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   );
 }
 
+/** 평균 아래의 중간값: 크게 오른 한두 곳이 평균을 끌어올린 해를 알아보게 */
+const Mid = ({ v }: { v: number | null }) => (v == null ? null : <small className={s.mid}>중간 <RollNumber>{fmtSignedPct(v)}</RollNumber></small>);
+
 /** 예비심사 표의 청구, 심사 결과 막대, 승인율, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
 function ReviewCells({ v, max }: { v: Pick<YearStats, 'filed' | 'approved' | 'rejected' | 'withdrawn' | 'avgReviewDays'>; max: number }) {
   const decided = v.approved + v.rejected + v.withdrawn;
@@ -196,7 +199,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
   const [group, setGroup] = useState('전체');
   const sectors = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
   const theme = useMemo(() => themeStats(records, themes, year, today), [records, themes, year, today]);
-  const rows: { key: string; label: string; sub?: string; count: number; amount: number; medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[] }[] =
+  const rows: { key: string; label: string; sub?: string; count: number; amount: number; medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; medFirstDay: number | null; medCurrent: number | null; companies: IpoRecord[] }[] =
     by === 'sector' ? sectors.map(r => ({ ...r, key: r.sector, label: r.sector }))
       : theme.rows.filter(r => group === '전체' || r.group === group).map(r => ({ ...r, key: r.theme, label: r.theme, sub: r.group }));
   const max = Math.max(1, ...rows.map(r => r.count));
@@ -231,14 +234,14 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
             {rows.map(r => (
               <Fragment key={r.key}>
                 <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => { setOpen(open === r.key ? null : r.key); setAll(false); }} aria-expanded={open === r.key}>
-                  <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
+                  <td><button type="button" className={s.rowBtn} aria-expanded={open === r.key} aria-label={`${r.label} 회사 목록 보기`}>{r.label}</button>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
                   <td className={s.wideCol}><span className={s.sectorBar} data-anim="w" style={{ width: `${(r.count / max) * 100}%` }} /></td>
                   <td className={s.r} />
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
                   <td className={s.r}>{fmtComp(r.medianInst)}</td>
-                  <td className={s.r}>{signed(r.avgFirstDay)}</td>
-                  <td className={s.r}>{signed(r.avgCurrent)}</td>
+                  <td className={s.r}>{signed(r.avgFirstDay)}<Mid v={r.medFirstDay} /></td>
+                  <td className={s.r}>{signed(r.avgCurrent)}<Mid v={r.medCurrent} /></td>
                 </tr></Roll>
                 {open === r.key && phone && <tr className={s.subRow}><td colSpan={8}><SectorPhone list={r.companies} sort={coSort} onSort={setCoSort} /></td></tr>}
                 {open === r.key && !phone && sortCos(r.companies, coSort).slice(0, all ? undefined : SHOWN).map(c => (

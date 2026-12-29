@@ -144,3 +144,5 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 /* 상자 안의 평균과 밴드 위치: 상자가 경계이므로 맨 위와 맨 아래 줄은 긋지 않는다 */
 [data-box] > .avgs { border-top: 0; } [data-box] > .mix:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
 [data-box].monthly { min-height: 0; }
+
+.avgs small { display: block; margin-top: 2px; font-size: var(--t-help); color: var(--g500); font-variant-numeric: tabular-nums; }

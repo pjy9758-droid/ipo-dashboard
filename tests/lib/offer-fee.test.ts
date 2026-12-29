@@ -33,3 +33,9 @@ describe('인수단 금액과 수수료는 확정 공모가 기준', () => {
     expect(feeTotal(one([{ ...syn[0], amount: 21000 }]))).toBeNull(); expect(feeTotal(one([syn[0], { name: 'B' }]))).toBeNull();
   });
 });
+
+describe('인수단 자료가 빈 회사 (2026-12-29: 인제니아테라퓨틱스 600억이 삼성 순위에서 빠져 있었다)', () => {
+  const co = (underwriters: string[]) => rec({ id: 'x', name: 'x', listingType: 'general', dates: { listing: '2026-08-18' }, offer: { underwriters, finalPrice: 12000, amountKrw: 60_000_000_000 } } as never);
+  it('투자설명서의 인수인이 한 곳이고 주관사도 한 곳이면 그 회사가 전부 인수한 것이다', () => { expect(applyFees([co(['삼성증권(주)'])], { x: { list: [[5_000_000, 60_000_000_000, 4_134_000_000]], no: '1' } })[0].offer.syndicate).toEqual([{ name: '삼성증권(주)', role: '대표', shares: 5_000_000, amount: 60_000_000_000, fee: 4_134_000_000 }]); });
+  it('인수인이 여럿이면 누구 몫인지 몰라 채우지 않는다', () => { expect(applyFees([co(['삼성증권(주)'])], { x: { list: [[2_500_000, 30_000_000_000, 1_000_000_000], [2_500_000, 30_000_000_000, 1_000_000_000]], no: '1' } })[0].offer.syndicate).toBeUndefined(); });
+});

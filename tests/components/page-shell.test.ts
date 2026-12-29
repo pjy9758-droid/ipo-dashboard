@@ -638,7 +638,7 @@ describe('마우스를 올렸을 때의 밑줄은 PC에서만 (사용자가 찾�
 describe('밑줄이 있는 굴림 숫자 (2026-12-29: "8건"에서 "건"에만 줄이 그어짐)', () => {
   it('숫자 칸은 글자처럼 이어지지 않아, 감싼 글의 밑줄을 물려받아 그린다', async () => {
     const s = (await import('node:fs')).readFileSync('src/components/rollnumber.module.css', 'utf8');
-    expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.d\.d \{[^}]*overflow-clip-margin: \.25em;/);
+    expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*overflow-clip-margin: \.25em;/);
   });
 });
 
@@ -683,3 +683,15 @@ it('유사 딜 찾기와 추정 실적 표는 좁은 PC와 태블릿에서도 �
   expect(d).toMatch(/td:first-child a \{ white-space: nowrap; \}/);   // 회사 이름은 중간에서 끊지 않는다
   expect(r).toMatch(/\.estBox\.estBox thead th \{ top: auto; \}/); expect(r).toMatch(/min-width: 961px\) and \(max-width: 1023px\) \{ \.est\.est/);
 });
+
+describe('글자 대비 4.5 이상 (2026-12-29)', () => {
+  const g = readFileSync('src/app/globals.css', 'utf8'), v = (n: string) => g.match(new RegExp(`--${n}: ?(#[0-9a-f]{6})`))![1];
+  const L = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a: string, b: string) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  it('오름·내림·상장 글자는 회색 상자와 꼬리표 위에서도 읽힌다', () => { for (const [n, bg] of [['up', '#f2f3f6'], ['up', '#fdeef0'], ['down', '#f2f3f6'], ['ok', '#e5f8ef'], ['ok', '#f2f3f6'], ['g500', '#eceef2']]) expect([n, bg, ratio(v(n), bg) >= 4.5]).toEqual([n, bg, true]); });
+  it('막대의 초록은 밝은 색 그대로다', () => { expect(readFileSync('src/components/stackbar.module.css', 'utf8')).toContain('.ok { background: var(--ok-bar); }'); });
+});
+it('굴러가는 숫자는 낱말이 한 덩어리다: 자리마다 덩어리면 화면 읽기가 "2 0 2 6 년"으로 끊어 읽는다 (2026-12-29)', () => {
+  const s = readFileSync('src/components/rollnumber.module.css', 'utf8'); expect(s.match(/\.d\.d \{[^}]*\}/)![0]).toMatch(/display: inline;/); expect(s.match(/\.w\.w \{[^}]*\}/)![0]).toMatch(/display: inline-block;/);
+});
+it('휴대폰에는 인쇄하기와 엑셀로 받기를 보이지 않는다 (사용자 결정, 2026-12-29)', () => { expect(readFileSync('src/components/xlsxbutton.module.css', 'utf8')).toContain('@media (max-width: 640px) { .tools { display: none; } }'); });

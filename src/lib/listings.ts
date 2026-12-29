@@ -5,6 +5,7 @@ import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
 import { daysBetween } from './dates';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition, valuationText } from './format';
+import { median as medianOf } from './pricing';
 
 export interface ListFilter { /** 한 해, 여러 해, 전체(null) */ year: number | number[] | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
 
@@ -96,14 +97,14 @@ export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): I
   });
 }
 
-/** 숫자 항목의 평균 (값이 있는 회사만) */
-export function averages(rows: IpoRecord[], keys: string[]): Record<string, number | undefined> {
+/** 숫자 항목의 평균 (값이 있는 회사만). mid면 중간값 */
+export function averages(rows: IpoRecord[], keys: string[], mid = false): Record<string, number | undefined> {
   const out: Record<string, number | undefined> = {};
   for (const key of keys) {
     const c = COLUMNS.find(x => x.key === key);
     if (!c?.numeric) continue;
     const vs = rows.map(c.value).filter((v): v is number => typeof v === 'number');
-    out[key] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : undefined;
+    out[key] = !vs.length ? undefined : mid ? medianOf(vs)! : vs.reduce((a, b) => a + b, 0) / vs.length;
   }
   return out;
 }

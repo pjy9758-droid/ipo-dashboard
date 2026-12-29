@@ -1,5 +1,6 @@
 import type { IpoRecord } from './types';
 import { returnOf } from './format';
+import { median as medianOf } from './pricing';
 import { medianInstitutionalCompetition } from './stats';
 import { groupOf, THEMES } from './themes';
 
@@ -36,7 +37,7 @@ export function sectorOf(code?: string): Sector | undefined {
 
 export interface SectorRow {
   sector: Sector | '미분류'; count: number; amount: number;
-  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null;
+  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; medFirstDay: number | null; medCurrent: number | null;
   companies: IpoRecord[];
 }
 
@@ -60,6 +61,7 @@ export function sectorStats(records: IpoRecord[], codes: Record<string, string>,
       medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
       avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
       avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
+      medFirstDay: medianOf(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)), medCurrent: medianOf(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
       companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')),
     };
   }).sort((a, b) => (a.sector === '미분류' ? 1 : 0) - (b.sector === '미분류' ? 1 : 0) || b.count - a.count || order(a.sector) - order(b.sector));
@@ -67,7 +69,7 @@ export function sectorStats(records: IpoRecord[], codes: Record<string, string>,
 
 export interface ThemeRow {
   theme: string; group: string; count: number; amount: number;
-  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[];
+  medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; medFirstDay: number | null; medCurrent: number | null; companies: IpoRecord[];
 }
 
 /** 테마별 상장 (첫 증권신고서 사업 내용으로 붙인 테마). 회사마다 대표 테마 하나 (불러올 때 정함). 상장 많은 테마부터 */
@@ -83,6 +85,7 @@ export function themeStats(records: IpoRecord[], themes: Record<string, string[]
       medianInst: gen.length ? medianInstitutionalCompetition(gen) : null,
       avgFirstDay: mean(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)),
       avgCurrent: mean(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
+      medFirstDay: medianOf(gen.map(r => returnOf(r, r.prices.firstDayClose)).filter(fin)), medCurrent: medianOf(gen.map(r => returnOf(r, r.prices.latest)).filter(fin)),
       companies: [...rs].sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko')),
     };
   }).sort((a, b) => b.count - a.count || THEMES.indexOf(a.theme) - THEMES.indexOf(b.theme));

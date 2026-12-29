@@ -6,4 +6,4 @@
 .get:disabled { cursor: default; color: var(--g500); }
 @media (hover: hover) and (pointer: fine) { .get:not(:disabled):hover { border-color: var(--g500); color: var(--g900); } }
 @media (max-width: 960px) { .tools { position: static; margin-top: 12px; } }
-@media (max-width: 640px) { .print { display: none; } }   /* 휴대폰은 인쇄 대신 화면으로 본다 */
+@media (max-width: 640px) { .tools { display: none; } }   /* 휴대폰에는 인쇄하기와 엑셀로 받기를 두지 않는다 */

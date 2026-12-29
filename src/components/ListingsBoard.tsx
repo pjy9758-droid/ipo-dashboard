@@ -54,6 +54,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const rows = sortRows(listedRows(records, { year: span, markets, types, broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
+  const mid = averages(rows, ['firstDay', 'current', 'institutional', 'lockup'], true);
   const mix = bandMix(rows);
   const mixN = mix.above + mix.top + mix.within + mix.bottom + mix.below;
   const share = (x: number) => `${Math.round((x / mixN) * 100)}%`;
@@ -111,10 +112,10 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
 
       <div data-box="">
       <div className={s.avgs}>
-        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b></div>
-        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b></div>
-        <div><span>기관경쟁률 평균</span><b><RollNumber>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</RollNumber></b></div>
-        <div><span>확약 비율 평균</span><b><RollNumber>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></b></div>
+        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b><small>중간값 <RollNumber>{pctTxt(mid.firstDay)}</RollNumber></small></div>
+        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b><small>중간값 <RollNumber>{pctTxt(mid.current)}</RollNumber></small></div>
+        <div><span>기관경쟁률 평균</span><b><RollNumber>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</RollNumber></b><small>중간값 <RollNumber>{mid.institutional != null ? `${mid.institutional.toFixed(1)}:1` : '—'}</RollNumber></small></div>
+        <div><span>확약 비율 평균</span><b><RollNumber>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></b><small>중간값 <RollNumber>{mid.lockup != null ? `${(mid.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></small></div>
       </div>
 
       {mixN > 0 && (

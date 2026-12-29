@@ -67,7 +67,7 @@
 .col b { font-size: var(--t-body); font-weight: 600; letter-spacing: -.01em; }
 .col > span { display: block; font-size: var(--t-note); color: var(--g500); margin-top: 3px; letter-spacing: -.03em; }
 .pill { justify-self: center; text-align: center; font-size: var(--t-help); font-weight: 600; border-radius: 6px; padding: 4px 8px; white-space: nowrap; line-height: 1.25; }
-.pill small { display: block; font-size: var(--t-tag); font-weight: 500; opacity: .85; }
+.pill small { display: block; font-size: var(--t-tag); font-weight: 500; }
 .pAccent { background: var(--accent-weak); color: var(--accent); }
 .pGray { background: var(--g100); color: var(--g600); }
 .pGreen { background: var(--ok-weak); color: var(--ok); }

@@ -3,7 +3,8 @@
 @property --d { syntax: '<number>'; inherits: true; initial-value: 0; }
 @property --e { syntax: '<number>'; inherits: true; initial-value: 0; }
 .d.d { --d: var(--n); --e: var(--n); --gap: min(1, max(var(--d) - var(--e), var(--e) - var(--d)) * 1000); transition: --d .6s cubic-bezier(.2, .8, .2, 1), --e .6s linear;
-  position: relative; display: inline-block; height: 1.2em; font: inherit; color: inherit; line-height: 1.2; letter-spacing: inherit; font-variant-numeric: tabular-nums; overflow: clip; overflow-clip-margin: .25em; text-decoration: inherit;
+  position: relative; display: inline; font: inherit; color: inherit; line-height: 1.2; letter-spacing: inherit; font-variant-numeric: tabular-nums; text-decoration: inherit;
   -webkit-text-fill-color: color-mix(in srgb, currentColor calc((1 - var(--gap)) * 100%), transparent); }
 .d::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / ""; position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentColor; opacity: var(--gap); transform: translateY(calc(var(--d) * -1.2em)); }
-.w.w { text-decoration: inherit; font: inherit; color: inherit; letter-spacing: inherit; white-space: nowrap; }
+/* 낱말이 한 덩어리(inline-block), 자리는 이어진 글자: 화면 읽기가 숫자를 끊지 않고 읽는다. 구르는 띠는 낱말 칸이 자른다 */
+.w.w { display: inline-block; line-height: 1.2; overflow: clip; overflow-clip-margin: .25em; text-decoration: inherit; font: inherit; color: inherit; letter-spacing: inherit; white-space: nowrap; }

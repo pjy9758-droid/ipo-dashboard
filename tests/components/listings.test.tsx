@@ -204,3 +204,8 @@ describe('연도별 목록 페이지', () => {
     expect(href('2016년')).toBe('/listings/2016/'); expect(href('2026년')).toBe('/listings/'); expect(within(nav).getByRole('link', { name: '2025년' }).getAttribute('aria-current')).toBe('page');
   });
 });
+
+it('평균 카드에 중간값을 함께 적는다 (2026-12-29)', () => {
+  const co = (id: string, now: number) => rec({ id, name: id, listingType: 'general', dates: { listing: '2026-03-02' }, offer: { finalPrice: 100 }, prices: { firstDayClose: now, latest: now } } as never);
+  render(<ListingsBoard records={[co('가', 50), co('나', 60), co('다', 700)]} today="2026-12-28" asOf="2026-12-28" />); expect(screen.getByTestId('avg-firstDay').textContent).toContain('중간값 -40.0%');
+});

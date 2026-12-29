@@ -104,3 +104,12 @@ describe('상장 유형 고르기', () => {
     expect(order()[0]).toBe('키움'); expect(within(pick).getAllByRole('button', { pressed: true })).toHaveLength(6);
   });
 });
+
+describe('막대는 고른 순위 기준을 따른다 (2026-12-29)', () => {
+  const fill = (b: string) => (screen.getByTestId(`league-${b}`).querySelector('[data-fill]') as HTMLElement)?.style.width;
+  it('인수금액, 대표주관 건수, 인수수수료마다 1위 대비 길이가 바뀐다. 범례는 이름만 (사용자 요청, 2026-12-29)', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '50%']); expect(document.body.textContent).toContain('대표주관공동주관인수단'); expect(document.body.textContent).not.toMatch(/ 몫|막대 길이/);
+    fireEvent.click(screen.getByRole('button', { name: '인수수수료' })); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '22.2%']);
+    fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' })); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '100%']); expect(screen.getByTestId('league-유진').querySelectorAll('[data-seg]')).toHaveLength(1);
+  });
+});

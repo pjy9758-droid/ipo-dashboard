@@ -259,7 +259,7 @@ describe('테마별 상장', () => {
     const sec = screen.getByTestId('sectors');
     fireEvent.click(within(sec).getByRole('button', { name: '테마별' }));
     expect(within(sec).getByRole('heading', { level: 2 }).textContent).toContain('테마별 상장');
-    const names = () => within(sec).getAllByTestId('sector-row').map(r => r.querySelector('b')!.textContent);
+    const names = () => within(sec).getAllByTestId('sector-row').map(r => r.querySelector('button')!.textContent);
     expect(names()).toEqual(expect.arrayContaining(['로봇', 'ADC·항체']));
     fireEvent.click(within(sec).getByRole('button', { name: '로봇' }));
     expect(names()).toEqual(['로봇']);
@@ -432,5 +432,15 @@ describe('수요예측 통계에서 펼친 회사 목록의 자리 (사용자 �
     const of = (g: string) => [...pc.querySelectorAll(`[data-group=${g}] [data-key]`)].filter(e => !e.closest('[data-testid=q-list]')).map(e => v(e, '--r'));
     expect(of('band')).toEqual(of('first')); expect(of('band')).toEqual(of('comp')); expect(of('band')).toEqual(of('avg')); expect(of('band').slice(0, 3)).toEqual(['3', '4', '6']);
     expect(v(within(pc).getAllByTestId('hp-band')[1].nextElementSibling!, '--r')).toBe('5');
+  });
+});
+
+describe('평균 옆에 중간값 (한두 곳이 평균을 끌어올려 오해하기 쉽다, 2026-12-29)', () => {
+  const co = (id: string, now: number, first: number) => rec({ id, name: id, listingType: 'general', dates: { listing: '2025-03-02' }, offer: { finalPrice: 100 }, prices: { firstDayClose: first, latest: now } } as never);
+  const rs = [co('가', 50, 110), co('나', 60, 120), co('다', 700, 250)];
+  it('상장 후 성과', () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="after" />); const t = screen.getByTestId('y-2025').textContent!; expect(t).toContain('+60.0%중간 +20.0%'); expect(t).toContain('+170.0%중간 -40.0%'); });
+  it('섹터별 상장. 줄은 키보드로도 펼친다', () => {
+    render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="sectors" />); const row = screen.getByTestId('sector-row'); expect(row.textContent).toContain('+170.0%중간 -40.0%');
+    const b = screen.getByRole('button', { name: /회사 목록 보기$/ }); expect(b.getAttribute('aria-expanded')).toBe('false'); fireEvent.click(b); expect(screen.getAllByTestId('sector-co')).toHaveLength(3); expect(screen.getByRole('button', { name: /회사 목록 보기$/ }).getAttribute('aria-expanded')).toBe('true');
   });
 });

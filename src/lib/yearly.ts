@@ -12,7 +12,7 @@ export interface YearStats {
   /** 일반 상장의 상장 트랙별 건수 (트랙을 모르면 unknown) */
   /** 아래는 일반 상장만 */
   band: BandMix; medianInst: number | null; avgLockup: number | null;
-  avgFirstDay: number | null; firstDayExcluded: number; avgCurrent: number | null; withCurrent: number; belowOfferNow: number;
+  avgFirstDay: number | null; firstDayExcluded: number; avgCurrent: number | null; medFirstDay: number | null; medCurrent: number | null; withCurrent: number; belowOfferNow: number;
   /** 그해 예비심사 청구 */
   filed: number; approved: number; rejected: number; withdrawn: number; avgReviewDays: number | null;
 }
@@ -61,7 +61,7 @@ export function yearlyStats(records: IpoRecord[], today: string, types: IpoRecor
       band: bandMix(gen), medianInst: medianInstitutionalCompetition(gen),
       avgLockup: mean(nums(gen.map(r => r.results.lockupRatio))),
       avgFirstDay: mean(fd), firstDayExcluded: fdAll.length - fd.length,
-      avgCurrent: mean(cur), withCurrent: cur.length, belowOfferNow: cur.filter(x => x < 0).length,
+      medFirstDay: medianOf(fd), medCurrent: medianOf(cur), avgCurrent: mean(cur), withCurrent: cur.length, belowOfferNow: cur.filter(x => x < 0).length,
       filed: pre.length, approved: outcome('approved'), rejected: outcome('rejected'), withdrawn: outcome('withdrawn'),
       avgReviewDays: avgReviewDays(decided),
     });
@@ -134,7 +134,7 @@ export function longReturn(r: IpoRecord, p: LongPoint | undefined, nowShares: nu
   if (near(rr - f)) return p.close / fin - 1;
   return undefined;
 }
-export interface HorizonRow { year: number; cells: { key: Horizon | LongKey; avg: number | null; n: number; below: number }[] }
+export interface HorizonRow { year: number; cells: { key: Horizon | LongKey; avg: number | null; med: number | null; n: number; below: number }[] }
 
 /** 상장 연도별, 상장 후 1·3·6개월·1년 뒤 주가의 확정공모가(수정 공모가) 대비 평균 수익률. 일반 상장만, 그 기간이 지난 회사만 */
 export function horizonReturns(records: IpoRecord[], today: string, long?: LongPrices): HorizonRow[] {
@@ -145,7 +145,7 @@ export function horizonReturns(records: IpoRecord[], today: string, long?: LongP
     return { year, cells: HORIZONS.map(({ key, months }) => {
       const xs = inYear.filter(r => addMonths(r.dates.listing!, months) <= today)
         .map(r => (key === 'year2' || key === 'year3' ? longReturn(r, long?.byId[r.id]?.[key], long?.now[r.id]) : returnOf(r, r.prices[key]))).filter((x): x is number => x != null && Number.isFinite(x));
-      return { key, avg: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, n: xs.length, below: xs.filter(x => x < 0).length };
+      return { key, avg: xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null, med: medianOf(xs), n: xs.length, below: xs.filter(x => x < 0).length };
     }) };
   });
 }

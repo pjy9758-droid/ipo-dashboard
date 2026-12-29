@@ -17,6 +17,9 @@ export function applyFees(records: IpoRecord[], fees: FeeFile): IpoRecord[] {
     if (!list) return r;
     const W = sum(list.map(x => x[1])), F = sum(list.map(x => x[2])), final = atFinal(list, A), flat = list.every(x => x[2] % 1e7 === 0);
     const total = final || flat ? F : F / W * A, ok = total / A >= .002 && total / A <= .15 && W / A > .3 && W / A < 3;
+    // 인수인이 한 곳뿐이고 주관사도 한 곳이면 그 회사가 전부 인수한 것 (DART 요약에 인수인이 비어 있는 회사)
+    const sole = [...new Set(r.offer.underwriters)];
+    if (!syn?.length && ok && doc?.length === 1 && sole.length === 1) return { ...r, offer: { ...r.offer, syndicate: [{ name: sole[0], role: '대표', shares: doc[0][0], amount: A, fee: Math.round(total) }] } };
     if (!syn?.length) return ok ? { ...r, offer: { ...r.offer, feeKrw: Math.round(total) } } : r;
     const own = syn.every(m => m.fee) ? sum(syn.map(m => m.fee!)) : 0;
     const syndicate = doc && doc.length === syn.length
