@@ -419,7 +419,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
     const f = front.current, b = back.current, h = from.current; from.current = null;
     if (h == null || !f || !b || typeof f.animate !== 'function') return;
     const behind = { transform: 'translate(var(--peek), calc(var(--peek) * -1))', filter: 'brightness(.86) saturate(1.8)' }, ahead = { transform: 'none', filter: 'brightness(1) saturate(1)' };
-    const t = { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' };
+    const t = window.innerWidth <= 960 ? { duration: 420, easing: 'cubic-bezier(.4, .1, .2, 1)' } : { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' };   // 폰은 카드가 화면을 거의 채워 같은 시간이면 너무 빠르게 느껴진다
     const run = [f.animate([{ ...behind, height: `${h}px`, overflow: 'hidden' }, { ...ahead, height: `${f.offsetHeight}px`, overflow: 'hidden' }], t), b.animate([ahead, behind], t)];
     run[0].onfinish = () => setLeaving(null);
     return () => run.forEach(a => a.cancel());

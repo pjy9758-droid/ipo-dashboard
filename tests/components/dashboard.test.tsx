@@ -1401,6 +1401,16 @@ describe('일요일의 메인', () => {
       act(() => ends.forEach(f => f())); expect(back().textContent).toBe('');
     } finally { P.animate = old; }
   });
+  it('카드가 바뀌는 시간은 PC 0.26초, 화면을 거의 채우는 휴대폰은 0.42초 (사용자 요청, 2026-12-29)', () => {
+    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let ms: number[] = [];
+    P.animate = function (this: HTMLElement, _k: unknown, o?: { duration: number }) { if (this.dataset.card) ms.push(o!.duration); return { onfinish: null, cancel() {} }; };
+    try {
+      for (const [width, want] of [[1280, 260], [390, 420]]) {
+        cleanup(); ms = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
+        fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(ms).toEqual([want, want]);
+      }
+    } finally { P.animate = old; window.innerWidth = w; }
+  });
   it('이번 주 일정이 있으면 이번 주가 먼저고, 다음 주를 누르면 바뀐다', () => {
     render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
     const el = screen.getByTestId('week'); expect(within(el).getByText('이번')).toBeTruthy(); expect(within(el).queryByText('다음')).toBeNull(); expect(el.querySelector('[data-today]')).toBeTruthy();
