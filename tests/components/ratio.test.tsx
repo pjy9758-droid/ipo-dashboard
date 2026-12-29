@@ -31,19 +31,14 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     const x = offerSplits(rs, {}, '2026-12-28', { 다: { f: 500_000, o: 200_000, t: 2_800_000, no: '1' }, 나: { f: 2_000_000, o: 1_000_000, no: '2' }, 가: { none: true, no: '3' } });
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
-  it('칸 순서: 금액 둘 다음 비율 둘, 막대는 맨 끝', () => {
-    show(); expect(within(screen.getByTestId('ratio-table')).getAllByRole('columnheader').map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '공모비율', '신주모집액', '구주매출액', '신주모집비율', '구주매출비율', '상장주식 100%기존 주주신주구주']);
-    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '25.0%', '75.0', '25.0', '75.0%', '25.0%']); expect(line('다').textContent).toContain('미확인');
-  });
-  it('회사별 막대는 상장주식 전체에서 신주와 구주가 차지하는 만큼이라 회사마다 다르다', () => {
-    show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child [data-anim]')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%']); expect(w('다')).toEqual([]);
-const img = (x: string) => line(x).querySelector('td:last-child [role=img]')!;
-    expect(img('가').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 75.0%, 신주 18.8%, 구주 6.3%'); expect(img('나').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 70.0%, 신주 30.0%');
-    // 막대 안에는 숫자가 없고, 아래 줄에 기존은 왼쪽, 신주와 구주는 오른쪽 (사용자 결정, 2026-12-29: 막대 밖으로 삐져나온 글씨가 보기 싫다)
-    const nums = (x: string) => [...line(x).querySelectorAll('td:last-child [data-num]')].map(e => e.textContent);
-    expect(img('가').textContent).toBe(''); expect(nums('가')).toEqual(['기존 75.0%', '신주 18.8%', '구주 6.3%']); expect(nums('나')).toEqual(['기존 70.0%', '신주 30.0%']);
+  it('PC 표에는 비율 칸이 없고, 맨 끝에 휴대폰과 같은 두 막대가 비율을 보인다 (사용자 결정, 2026-12-29)', () => {
+    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '공모비율구주매출비율']);
+    expect([...line('가').children].slice(1, 6).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0']);
+    const last = (n: string) => line(n).querySelector('td:last-child')!, nums = (n: string) => [...last(n).querySelectorAll('[data-num]')].map(e => e.textContent);
+    expect(nums('가')).toEqual(['기존 75.0%', '공모 25.0%', '신주 75.0%', '구주 25.0%']); expect(nums('나')).toEqual(['기존 70.0%', '공모 30.0%', '신주 100.0%']);   // 금액은 바로 왼쪽 칸에 있어 그래프에는 비율만
+    expect([...last('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']);
+    expect([...last('가').querySelectorAll<HTMLElement>('[role=img]')].every(e => e.textContent === '')).toBe(true); expect(last('다').textContent).toBe('공모비율, 신주·구주 미확인');
     expect(readFileSync('src/components/ratio.module.css', 'utf8')).toMatch(/\.nums \{[^}]*justify-content: space-between/);
-    expect(line('다').querySelector('td:last-child')!.textContent).toBe('미확인');
   });
   it('회사명으로 찾는다: 다른 해에 상장한 곳도, 시장과 구분을 좁혀 두었어도 나온다', () => {
     show(); const table = () => screen.getByTestId('ratio-table').querySelectorAll('tbody tr'), all = table().length, other = rows.find(x => !x.listing.startsWith('2026'))!;
@@ -81,7 +76,7 @@ const img = (x: string) => line(x).querySelector('td:last-child [role=img]')!;
 
 it('색: 신주는 빨강, 구주는 기존 주주와 같은 회색 계열 (사용자 결정)', () => {
   const css = readFileSync('src/components/ratio.module.css', 'utf8');
-  expect(css).toMatch(/\.bar i\[data-part="신주"\] \{ background: var\(--accent\)/); expect(css).toMatch(/legend i\[data-part="구주"\]::before \{ background: var\(--old\)/);
+  expect(css).toMatch(/\.bar i\[data-part="신주"\] \{ background: var\(--accent\)/); expect(css).toMatch(/\.bar i \{[^}]*background: var\(--old\)/);
   expect(css).toMatch(/\.years p span::before \{[^}]*background: var\(--accent\)/); expect(css).toMatch(/\.years \[aria-current\] > span \{ background: var\(--accent\)/); expect(css).not.toContain('.red');
 });
 it('회사를 검색하는 동안에는 연도별 막대를 숨기고, 지우면 다시 보인다', () => {

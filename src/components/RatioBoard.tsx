@@ -38,19 +38,12 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   // 한 곳만 찾았을 때는 그 회사 숫자가 바로 아래 표에 있으니, 요약은 그해 상장한 회사들과 견준다
   const solo = find && rows.length === 1 ? rows[0] : null, soloYear = solo?.listing.slice(0, 4), peers = solo ? all.filter(x => x.listing.startsWith(soloYear!)) : [], whole = splitSum(peers);
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
-  const th = (key: Key, label: string, left = false, unit = false) => { const on = sort.key === key; return <th className={left ? s.l : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}><button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button></th>; };
-  /** 막대 전체가 상장주식 100%. 막대 안에는 글씨를 넣지 않고, 아래 줄에 기존은 왼쪽, 신주와 구주는 오른쪽에 적는다 (사용자 결정, 2026-12-29) */
-  const bar = (x: OfferSplit) => {
-    const f = freshPct(x); if (f == null || x.ratio == null) return none;
-    const parts = ([['신주', x.ratio * f], ['구주', x.ratio * (1 - f)]] as const).filter(([, v]) => v > 0);
-    return <span className={s.mix}>
-      <span className={s.bar} role="img" aria-label={`상장주식 중 기존 주주 ${pct(1 - x.ratio)}, ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`}><i className={s.rest} />{parts.map(([n, v]) => <i key={n} data-anim="w" data-part={n} style={{ width: `${+(v * 100).toFixed(3)}%` }} />)}</span>
-      <span className={s.nums} aria-hidden="true"><em data-num=""><small>기존 </small>{pct(1 - x.ratio)}</em><span>{parts.map(([n, v]) => <em key={n} data-num="" data-part={n}><small>{n} </small>{pct(v)}</em>)}</span></span>
-    </span>;
-  };
-  /** 휴대폰 카드: 위 막대는 상장주식 중 공모, 아래 막대는 그 공모를 펼친 신주와 구주. 신주·구주 비율이 한 기준으로 한 번만 나온다 (사용자 결정, 2026-12-29) */
-  const zoom = (x: OfferSplit) => {
-    const f = freshPct(x); if (f == null) return <p>공모비율, 신주·구주 미확인</p>;
+  const by = (key: Key, label: string, unit = false) => { const on = sort.key === key; return <button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button>; };
+  const aria = (...keys: Key[]) => (keys.includes(sort.key) ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none');
+  const th = (key: Key, label: string, left = false, unit = false) => <th className={left ? s.l : undefined} aria-sort={aria(key)}>{by(key, label, unit)}</th>;
+  /** PC 표와 휴대폰 카드가 같은 그래프: 위 막대는 상장주식 중 공모, 아래 막대는 그 공모를 펼친 신주와 구주. 신주·구주 비율이 한 기준으로 한 번만 나온다 (사용자 결정, 2026-12-29) */
+  const zoom = (x: OfferSplit, money = false) => {
+    const f = freshPct(x); if (f == null) return <span className={s.none}>공모비율, 신주·구주 미확인</span>;
     const w = (v: number) => ({ width: `${+(v * 100).toFixed(3)}%` }), parts = ([['신주', f, x.fresh!], ['구주', 1 - f, x.old!]] as const).filter(([, v]) => v > 0);
     return <div className={s.zoom}>
       {x.ratio != null && <>
@@ -58,10 +51,9 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
         <span className={s.nums} aria-hidden="true"><em data-num="">기존 {pct(1 - x.ratio)}</em><em data-num="">공모 {pct(x.ratio)}</em></span>
         <span className={s.fan} aria-hidden="true" style={{ clipPath: `polygon(${+((1 - x.ratio) * 100).toFixed(3)}% 0, 100% 0, 100% 100%, 0 100%)` }} /></>}
       <span className={s.bar} role="img" aria-label={`공모금액 중 ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`}>{parts.map(([n, v]) => <i key={n} data-anim="w" data-part={n} style={w(v)} />)}</span>
-      <span className={s.nums} aria-hidden="true">{parts.map(([n, v, won]) => <em key={n} data-num="" data-part={n}>{n} {eok(won)}억 {pct(v)}</em>)}</span>
+      <span className={s.nums} aria-hidden="true">{parts.map(([n, v, won]) => <em key={n} data-num="" data-part={n}>{n} {money && `${eok(won)}억 `}{pct(v)}</em>)}</span>
     </div>;
   };
-  const legend = <span className={s.legend}><i data-part="기존">기존 주주</i><i data-part="신주">신주</i><i data-part="구주">구주</i></span>;
   const mk = (x: OfferSplit) => x.market && <MarketTag market={x.market} />;
   return (
     <main className={l.wrap}>
@@ -92,15 +84,15 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
       <div data-box="">
         {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 2016년 이후 일반·이전 상장한 회사만 나옵니다.` : '고른 조건에 맞는 회사가 없습니다.'}</p> : <>
           <table className={s.table} data-testid="ratio-table">
-            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('ratio', '공모비율')}{th('fresh', '신주모집액')}{th('old', '구주매출액')}{th('freshPct', '신주모집비율')}{th('oldPct', '구주매출비율')}<th className={s.barTh}><span className={s.barHead}><span>상장주식 100%</span>{legend}</span></th></tr></thead>
-            <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td><td>{x.ratio == null ? none : pct(x.ratio)}</td>
-              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td>{x.fresh == null ? none : x.fresh ? pct(x.fresh / x.amount) : dash}</td><td>{x.old == null ? none : x.old ? <b>{pct(x.old / x.amount)}</b> : dash}</td><td className={s.barTd}>{bar(x)}</td></tr>)}</tbody>
+            <thead><tr>{th('name', '회사명', true)}{th('listing', '상장일', true)}{th('cap', '공모 시총')}{th('amount', '공모금액', false, true)}{th('fresh', '신주모집액')}{th('old', '구주매출액')}<th className={s.barTh} aria-sort={aria('ratio', 'oldPct')}><span className={s.barHead}>{by('ratio', '공모비율')}{by('oldPct', '구주매출비율')}</span></th></tr></thead>
+            <tbody>{rows.map(x => <tr key={x.id}><td className={s.l}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</td><td className={s.l}>{fmtYMD(x.listing)}</td><td>{x.cap == null ? none : eok(x.cap, 0)}</td><td><b>{eok(x.amount)}</b></td>
+              <td>{x.fresh == null ? none : x.fresh ? eok(x.fresh) : dash}</td><td>{x.old == null ? none : x.old ? eok(x.old) : dash}</td><td className={s.barTd}>{zoom(x)}</td></tr>)}</tbody>
           </table>
           <p className={s.cardLegend}>위 막대는 상장주식 전체, 아래 막대는 그중 공모한 몫</p>
-          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{[x.cap != null && `시총 ${eok(x.cap, 0)}억`, x.ratio == null && x.fresh != null && '공모비율 미확인'].filter(Boolean).join(', ')}</span></p>{zoom(x)}</li>)}</ul>
+          <ul className={s.cards}>{rows.map(x => <li key={x.id}><p><span className={s.who}><Link href={`/company/${x.id}/`}>{x.name}</Link>{mk(x)}</span><b>{eok(x.amount)}억</b></p><p><span>{fmtYMD(x.listing)}</span><span>{[x.cap != null && `시총 ${eok(x.cap, 0)}억`, x.ratio == null && x.fresh != null && '공모비율 미확인'].filter(Boolean).join(', ')}</span></p>{zoom(x, true)}</li>)}</ul>
         </>}
       </div>
-      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 공모 시총 = 공모가 × 상장 첫날 상장주식수. 회사별 막대는 전체가 상장주식 100%이고, 신주와 구주를 더하면 공모비율입니다. 기존 주주는 공모하지 않은 나머지 주식이며 상장주선인이 의무로 인수한 주식도 들어 있습니다. 신주모집비율과 구주매출비율은 공모금액에서 차지하는 몫이라 더하면 100%입니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
+      <p className={s.note} data-testid="ratio-note">공모비율 = 공모주식수 ÷ 상장 첫날 상장주식수. 공모 시총 = 공모가 × 상장 첫날 상장주식수. 회사별 그래프에서 위 막대는 전체가 상장주식 100%, 아래 막대는 전체가 공모금액 100%입니다. 기존 주주는 공모하지 않은 나머지 주식이며 상장주선인이 의무로 인수한 주식도 들어 있습니다. 일반 상장과 이전상장, 스팩·리츠 제외.{t.unknown > 0 && ` 신주와 구주를 확인하지 못한 ${t.unknown}곳은 신주·구주 비율에서 뺐습니다.`}{t.noRatio > 0 && ` 공모비율은 상장주식수를 확인한 ${rows.length - t.noRatio}곳만 적었습니다.`}</p>
     </main>
   );
 }

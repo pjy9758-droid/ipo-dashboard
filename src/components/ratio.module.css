@@ -32,33 +32,30 @@
 .table .l { text-align: left; } .table b { font-weight: 600; }
 .table th:first-child, .table td:first-child { padding-left: 0; } .table th:last-child, .table td:last-child { padding-right: 0; }
 .table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + span, .who a + span { margin-left: 7px; }
-.table .barTh { text-align: left; padding-left: 28px; } .table .barTd { width: 24%; padding-left: 28px; }
+.table .barTh { text-align: left; padding-left: 36px; } .table .barTd { width: 32%; padding: 10px 0 10px 36px; font-weight: 400; }
 .none { color: var(--g500); }
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p { margin-top: 5px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
 .note { margin-top: 16px; font-size: var(--t-note); line-height: 1.6; color: var(--g500); word-break: keep-all; }
 @media (hover: hover) and (min-width: 961px) { .table a:hover, .cards a:hover { text-decoration: underline; } }
 @media (hover: hover) and (pointer: fine) { .years button:hover { color: var(--g900); } .years button:not([aria-current]):hover > span { background: #b7c0cf; } .years [aria-current]:hover > span { opacity: 1; } }
-@media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; } .table .barTd { width: 20%; } }
+@media (max-width: 1200px) { .table th, .table td { padding-left: 6px; padding-right: 6px; } .table .barTh, .table .barTd { padding-left: 16px; }  }
 @media (max-width: 960px) { .table { display: none; } .cards { display: block; } }
 @media (max-width: 640px) { .head > :last-child { position: static; margin-top: 12px; } .four { grid-template-columns: 1fr 1fr; row-gap: 14px; } .four > div:nth-child(3) { padding-left: 0; border-left: 0; } .four b, .four b span { font-size: 22px; } }
 @media (max-width: 340px) { .cards li { font-size: var(--t-note); } }
 /* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
 @media (max-width: 640px) { .years [data-full], .years em > i { display: none; } .years [data-round] { display: inline; } .years button > span { height: 88px; } .years button > span > b { font-size: var(--t-note); } .years p { gap: 10px; } }
 @media (max-width: 389px) { .years [data-round] i { display: none; } }
-@media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; } .table .barTd { width: 17%; } .table a + span { margin-left: 4px; } }
+@media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; }  .table a + span { margin-left: 4px; } }
 
 /* 회사별 막대: 전체가 상장주식 100%. 숫자는 막대 아래 줄에만 */
-.mix { display: block; container-type: inline-size; }
 .bar { display: flex; width: 100%; height: 14px; border-radius: 4px; overflow: hidden; }
 .bar i { flex: none; background: var(--old); transition: width .5s cubic-bezier(.23, 1, .32, 1); } .bar i[data-part="신주"] { background: var(--accent); }
 .bar .rest { flex: 1 1 0; min-width: 0; background: var(--g200); }
 .nums { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: var(--t-note); font-weight: 600; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.nums > span { display: flex; gap: 8px; } .nums em { font-style: normal; color: var(--g600); } .nums em[data-part] { color: #44536d; } .nums em[data-part="신주"] { color: #b01e33; } .nums small { font-size: inherit; font-weight: 500; }
-@container (max-width: 210px) { .nums small { display: none; } } @container (max-width: 150px) { .nums, .nums > span { gap: 5px; } .nums em { letter-spacing: -.04em; } }
-.barHead { display: flex; flex-wrap: wrap; gap: 2px 12px; } .legend { display: inline-flex; gap: 10px; font-weight: 500; white-space: nowrap; }
-.legend i { font-style: normal; } .legend i::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--g300); } .legend i[data-part="신주"]::before { background: var(--accent); } .legend i[data-part="구주"]::before { background: var(--old); }
-.zoom { display: block; margin-top: 8px; } .zoom .bar { height: 11px; } .bar i[data-part="공모"] { background: var(--g500); }
+.nums em { font-style: normal; color: var(--g600); } .nums em[data-part] { color: #44536d; } .nums em[data-part="신주"] { color: #b01e33; }
+.barHead { display: flex; justify-content: space-between; gap: 12px; padding-right: 12px; }
+.zoom { display: block; } .cards .zoom { margin-top: 8px; } .zoom .bar { height: 11px; } .bar i[data-part="공모"] { background: var(--g500); }
 .fan { display: block; height: 9px; margin-top: 2px; background: var(--g200); opacity: .7; }
 .cardLegend { display: none; }
 @media (max-width: 960px) { .cardLegend { display: block; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
