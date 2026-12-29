@@ -99,7 +99,7 @@
 .day li.none { color: var(--g500); }
 .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
 .facts { margin-top: 40px; }
-.factGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--g200); }
+.factGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--g200); }
 .fact { display: flex; flex-direction: column; gap: 6px; padding: 16px 14px 16px 0; border-bottom: 1px solid var(--g100); min-width: 0; }
 .fact span { font-size: var(--t-label); color: var(--g600); word-break: keep-all; }
 .fact b { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
@@ -267,7 +267,7 @@
 @media (max-width: 1400px) { .valCol { display: none !important; } }
 
 /* 홈 관리 카드 3개 */
-.watch { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 48px; }
+.watch { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; margin-top: 48px; }
 .wCard { background: var(--g50); border-radius: 18px; padding: 20px 22px; min-width: 0; }
 .wCard h3 { font-size: var(--t-sec); font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px; }
 .wCard h3 small { display: block; font-size: var(--t-help); font-weight: 500; color: var(--g500); margin-top: 3px; }
@@ -281,13 +281,11 @@
 .wCard li b { font-weight: 600; min-width: 52px; text-align: right; }
 .wWarn { color: var(--accent); }
 .wNone { font-size: var(--t-help); color: var(--g500); margin: 4px 0 0; }
-@media (max-width: 1240px) { .watch { grid-template-columns: 1fr 1fr; } .watch > :first-child { grid-column: 1 / -1; } }
-@media (max-width: 960px) { .watch { display: none; } }
-.wGrid li { display: grid; grid-template-columns: minmax(0, 1fr) 40px 62px 70px 62px 62px; gap: 8px; }
-.wGrid li > :nth-child(n+2) { text-align: right; }
-.wHead { display: grid; grid-template-columns: minmax(0, 1fr) 40px 62px 70px 62px 62px; gap: 8px; font-size: var(--t-note); color: var(--g500); padding: 0 0 6px; border-bottom: 1px solid var(--g200); }
-.wHead > :nth-child(n+2) { text-align: right; }
-.wGrid li:first-child { border-top: 0; }
+/* 만료 임박 회사가 있으면 세 칸 */
+.watch[data-three] { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 1240px) { .watch[data-three] { grid-template-columns: 1fr 1fr; } .watch[data-three] > :first-child { grid-column: 1 / -1; } }
+.wMore { margin: 12px 0 0; }
+@media (max-width: 960px) { .watch, .watch[data-three] { display: block; } .wCard { display: none; } }   /* 폰은 시장 숫자만 */
 /* 제목 조각("공모 대기 14곳")이 중간에서 갈리지 않게 */
 .hero h1 span, .hero h1 em { white-space: nowrap; }
 /* 정정신고서로 일정을 미룬 회사 */
@@ -383,7 +381,6 @@
 .headLink:hover { text-decoration-color: currentColor; }
 .headLink em { font-style: inherit; }
 /* 시장 숫자: 좁은 화면에선 4칸, 휴대폰은 2칸 (기본 규칙보다 뒤에 둔다) */
-@media (max-width: 1100px) { .factGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .factGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fact b { font-size: 18px; white-space: normal; } }
 /* 이번 주 일정: 종류 꼬리표 + 굵은 회사 이름 + 한 줄 정보 */
 .weekTop .day ul { gap: 12px; }
@@ -619,3 +616,10 @@
 /* 휴대폰, 분기 성적에서 연 목록: 첫날과 현재 수익률을 나란히. 왼쪽의 주관사와 트랙이 한 줄에 들어가게 조금 좁게 쓴다 */
 .dealKey .keyUp { color: var(--up); } .dealKey .keyDown { color: var(--down); }
 @media (max-width: 640px) { .dealKey p b { font-size: 15px; letter-spacing: -.04em; } .dealKey p b + small { margin-left: 5px; } .dealKey p small { margin-right: 0; } .dealKey span { font-size: 12px; letter-spacing: -.02em; } }
+.watch .facts { margin: 0; }
+/* 공모주 일정: 제목 옆에서 이번 주와 다음 주를 눌러 바꾼다 */
+.weekHead { display: flex; align-items: baseline; gap: 20px; margin-bottom: 14px; } .weekHead .asideTitle { margin: 0; white-space: nowrap; }
+.weekTabs { position: relative; display: flex; gap: 16px; }
+.weekTabs button { font: inherit; font-size: var(--t-body); font-weight: 600; color: var(--g500); background: none; border: 0; padding: 4px 0 6px; white-space: nowrap; cursor: pointer; } .weekTabs small { font-size: var(--t-note); }
+.weekTabs button.on { color: var(--g900); box-shadow: inset 0 -2px 0 var(--g900); } .weekTabs[data-slid] button.on { box-shadow: none; }
+.weekNone { margin: 0; font-size: var(--t-body); color: var(--g500); }
