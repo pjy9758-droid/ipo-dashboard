@@ -39,9 +39,10 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     show(); const w = (n: string) => [...line(n).querySelectorAll('td:last-child [data-anim]')].map(i => (i as HTMLElement).style.width); expect(w('가')).toEqual(['18.75%', '6.25%']); expect(w('나')).toEqual(['30%']); expect(w('다')).toEqual([]);
 const img = (x: string) => line(x).querySelector('td:last-child [role=img]')!;
     expect(img('가').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 75.0%, 신주 18.8%, 구주 6.3%'); expect(img('나').getAttribute('aria-label')).toBe('상장주식 중 기존 주주 70.0%, 신주 30.0%');
-    expect(img('가').textContent).toContain('기존 75.0%'); expect(img('나').textContent).not.toContain('구주');
-    // 좁은 칸의 숫자는 회색 안에 색 글씨로도 적어 둔다 (칸 너비에 따라 둘 중 하나만 보인다)
-    expect([...img('가').querySelectorAll('[data-out]')].map(e => e.textContent)).toEqual(['신주 18.8', '구주 6.3']); expect([...img('가').querySelectorAll('[data-in]')].map(e => e.textContent)).toEqual(['18.8', '6.3']);
+    // 막대 안에는 숫자가 없고, 아래 줄에 기존은 왼쪽, 신주와 구주는 오른쪽 (사용자 결정, 2026-12-29: 막대 밖으로 삐져나온 글씨가 보기 싫다)
+    const nums = (x: string) => [...line(x).querySelectorAll('td:last-child [data-num]')].map(e => e.textContent);
+    expect(img('가').textContent).toBe(''); expect(nums('가')).toEqual(['기존 75.0%', '신주 18.8%', '구주 6.3%']); expect(nums('나')).toEqual(['기존 70.0%', '신주 30.0%']);
+    expect(readFileSync('src/components/ratio.module.css', 'utf8')).toMatch(/\.nums \{[^}]*justify-content: space-between/);
     expect(line('다').querySelector('td:last-child')!.textContent).toBe('미확인');
   });
   it('회사명으로 찾는다: 다른 해에 상장한 곳도, 시장과 구분을 좁혀 두었어도 나온다', () => {

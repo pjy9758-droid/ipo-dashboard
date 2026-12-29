@@ -672,3 +672,7 @@ describe('월별 예비심사 막대 위 숫자 (2026-12-29: 평균 점선이 �
     expect(css.match(/\.pairCol em \{[^}]*\}/)![0]).toMatch(/z-index: 2;.*background: var\(--box\);/);
   });
 });
+
+it('휴대폰에서 추정 실적 표는 표 안에서만 옆으로 밀린다 (2026-12-29: 화면 전체가 옆으로 밀렸다)', () => {
+  expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/@media \(max-width: 720px\) \{ \.estBox \{ overflow-x: auto; \} \}/);
+});

@@ -110,7 +110,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
       {track && <p className={k.count} data-testid="track-note">트랙을 확인한 회사만: 신고서 위험요소를 읽은 회사(2021년 말 이후 상장)와 신고서에 특례 문구가 있는 회사</p>}
 
       {rows.length === 0 ? <p className={k.none}>{find ? `‘${q.trim()}’ 검색 결과가 없습니다. 신고서에 추정 실적이 있고 상장 뒤 실적이 나온 회사만 나옵니다.` : '대조한 회사가 없습니다. 수집이 끝나면 채워집니다.'}</p> : (
-        <div data-box=""><div className={s.scroll}>
+        <div data-box=""><div className={`${s.scroll} ${k.estBox}`}>
           <table className={`${s.table} ${k.est}`}>
             <thead><tr>{th('name', '회사')}{th('listing', '상장일', '상장일', false, k.phHide)}{th('broker', '대표주관', '대표주관', false, k.phHide)}{th('track', '트랙', '트랙', false, k.phHide)}{th('estRev', '추정 매출', '추정 매출', true)}{th('actRev', '실제 매출', '실제 매출', true)}{th('revRate', '달성률', '매출 달성률', true)}{th('estNet', '추정 순이익', '추정 순이익', true)}{th('actNet', '실제 순이익', '실제 순이익', true)}{th('netRate', '달성률', '순이익 달성률', true)}<th>원문</th></tr></thead>
             <tbody>{rows.map(x => {

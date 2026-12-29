@@ -39,14 +39,14 @@ export function RatioBoard({ rows: all, today, asOf }: { rows: OfferSplit[]; tod
   const solo = find && rows.length === 1 ? rows[0] : null, soloYear = solo?.listing.slice(0, 4), peers = solo ? all.filter(x => x.listing.startsWith(soloYear!)) : [], whole = splitSum(peers);
   const t = splitSum(rows), none = <span className={s.none}>미확인</span>, dash = <span className={s.none}>–</span>;
   const th = (key: Key, label: string, left = false, unit = false) => { const on = sort.key === key; return <th className={left ? s.l : undefined} aria-sort={on ? (sort.dir === 'desc' ? 'descending' : 'ascending') : 'none'}><button type="button" aria-label={label} className={`${k.sortBtn} ${on ? k.sortOn : ''}`} onClick={() => setSort(p => (p.key === key ? { key, dir: p.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: key === 'name' ? 'asc' : 'desc' }))}>{label}{unit && <small> 억원</small>}<span aria-hidden="true" className={k.arrow}>{on ? (sort.dir === 'desc' ? '▼' : '▲') : ''}</span></button></th>; };
-  /** 막대 전체가 상장주식 100%: 기존 주주, 신주, 구주. 칸이 좁아 숫자가 안 들어가면 바로 왼쪽 회색 안에 적는다 (어느 쪽을 보일지는 막대 너비에 따라 CSS가 정한다) */
+  /** 막대 전체가 상장주식 100%. 막대 안에는 글씨를 넣지 않고, 아래 줄에 기존은 왼쪽, 신주와 구주는 오른쪽에 적는다 (사용자 결정, 2026-12-29) */
   const bar = (x: OfferSplit) => {
     const f = freshPct(x); if (f == null || x.ratio == null) return none;
-    const parts = ([['신주', x.ratio * f], ['구주', x.ratio * (1 - f)]] as const).filter(([, v]) => v > 0), fit = (v: number) => (v >= .19 ? 1 : v >= .145 ? 2 : v >= .12 ? 3 : v >= .08 ? 4 : 5), one = (v: number) => (v * 100).toFixed(1);
-    return <span className={s.mix}><span className={s.bar} data-tight={x.ratio > .45 ? '' : undefined} role="img" aria-label={`상장주식 중 기존 주주 ${pct(1 - x.ratio)}, ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`}>
-      <i className={s.rest}><b><small>기존 </small>{one(1 - x.ratio)}<u>%</u></b><span>{parts.map(([n, v]) => <em key={n} data-out="" data-fit={fit(v)} data-part={n}><small>{n} </small>{one(v)}</em>)}</span></i>
-      {parts.map(([n, v]) => <i key={n} data-anim="w" data-part={n} style={{ width: `${+(v * 100).toFixed(3)}%` }}><em data-in="" data-fit={fit(v)}>{one(v)}</em></i>)}
-    </span></span>;
+    const parts = ([['신주', x.ratio * f], ['구주', x.ratio * (1 - f)]] as const).filter(([, v]) => v > 0);
+    return <span className={s.mix}>
+      <span className={s.bar} role="img" aria-label={`상장주식 중 기존 주주 ${pct(1 - x.ratio)}, ${parts.map(([n, v]) => `${n} ${pct(v)}`).join(', ')}`}><i className={s.rest} />{parts.map(([n, v]) => <i key={n} data-anim="w" data-part={n} style={{ width: `${+(v * 100).toFixed(3)}%` }} />)}</span>
+      <span className={s.nums} aria-hidden="true"><em data-num=""><small>기존 </small>{pct(1 - x.ratio)}</em><span>{parts.map(([n, v]) => <em key={n} data-num="" data-part={n}><small>{n} </small>{pct(v)}</em>)}</span></span>
+    </span>;
   };
   const legend = <span className={s.legend}><i data-part="기존">기존 주주</i><i data-part="신주">신주</i><i data-part="구주">구주</i></span>;
   const mk = (x: OfferSplit) => x.market && <MarketTag market={x.market} />;

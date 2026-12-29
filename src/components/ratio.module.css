@@ -48,21 +48,16 @@
 @media (max-width: 389px) { .years [data-round] i { display: none; } }
 @media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; } .table .barTd { width: 17%; } .table a + span { margin-left: 4px; } }
 
-/* 회사별 막대: 전체가 상장주식 100%. 숫자가 칸에 들어가면 칸 안(data-in), 아니면 왼쪽 회색 안(data-out). data-fit이 클수록 좁은 칸이라 막대가 넓어야 안에 들어간다 */
+/* 회사별 막대: 전체가 상장주식 100%. 숫자는 막대 아래 줄에만 */
 .mix { display: block; container-type: inline-size; }
-.bar { display: flex; width: 100%; height: 20px; border-radius: 4px; overflow: hidden; font-size: var(--t-note); font-weight: 600; line-height: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.bar i, .bar em, .legend i { font-style: normal; } .bar small { font-size: inherit; font-weight: 500; } .bar u { text-decoration: none; }
-.bar i { flex: none; text-align: center; color: #fff; background: var(--old); transition: width .5s cubic-bezier(.23, 1, .32, 1); } .bar i[data-part="신주"] { background: var(--accent); }
-.bar .rest { flex: 1 1 0; min-width: 0; display: flex; justify-content: space-between; gap: 6px; padding: 0 6px 0 8px; background: var(--g200); overflow: hidden; }
-.bar .rest b { font: inherit; color: var(--g700); } .bar .rest span { display: flex; gap: 6px; } .bar .rest em { color: #44536d; } .bar .rest em[data-part="신주"] { color: #b01e33; }
-.bar [data-in] { display: none; } .bar [data-fit="1"][data-in] { display: inline; } .bar [data-fit="1"][data-out] { display: none; }
-@container (min-width: 200px) { .bar [data-fit="2"][data-in] { display: inline; } .bar [data-fit="2"][data-out] { display: none; } }
-@container (min-width: 245px) { .bar [data-fit="3"][data-in] { display: inline; } .bar [data-fit="3"][data-out] { display: none; } }
-@container (min-width: 290px) { .bar [data-fit="4"][data-in] { display: inline; } .bar [data-fit="4"][data-out] { display: none; } }
-.bar[data-tight] small { display: none; } @container (max-width: 270px) { .bar small { display: none; } }
-@container (max-width: 180px) { .bar .rest, .bar .rest span { gap: 3px; } .bar .rest { padding: 0 3px; } .bar u { display: none; } }
+.bar { display: flex; width: 100%; height: 14px; border-radius: 4px; overflow: hidden; }
+.bar i { flex: none; background: var(--old); transition: width .5s cubic-bezier(.23, 1, .32, 1); } .bar i[data-part="신주"] { background: var(--accent); }
+.bar .rest { flex: 1 1 0; min-width: 0; background: var(--g200); }
+.nums { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: var(--t-note); font-weight: 600; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.nums > span { display: flex; gap: 8px; } .nums em { font-style: normal; color: var(--g600); } .nums em[data-part] { color: #44536d; } .nums em[data-part="신주"] { color: #b01e33; } .nums small { font-size: inherit; font-weight: 500; }
+@container (max-width: 210px) { .nums small { display: none; } } @container (max-width: 150px) { .nums, .nums > span { gap: 5px; } .nums em { letter-spacing: -.04em; } }
 .barHead { display: flex; flex-wrap: wrap; gap: 2px 12px; } .legend { display: inline-flex; gap: 10px; font-weight: 500; white-space: nowrap; }
-.legend i::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--g300); } .legend i[data-part="신주"]::before { background: var(--accent); } .legend i[data-part="구주"]::before { background: var(--old); }
+.legend i { font-style: normal; } .legend i::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 2px; background: var(--g300); } .legend i[data-part="신주"]::before { background: var(--accent); } .legend i[data-part="구주"]::before { background: var(--old); }
 .cardLegend { display: none; }
 @media (max-width: 960px) { .cardLegend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
 

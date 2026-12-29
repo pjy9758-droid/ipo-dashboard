@@ -119,6 +119,8 @@
 .est tbody td { vertical-align: baseline; }
 .cent { font-style: normal; }
 /* 추정 실적 표, 휴대폰: 상장일·대표주관·트랙은 회사 이름 아래로 옮겨 달성률이 바로 보이게 한다. 순이익은 옆으로 밀어서 */
+/* 휴대폰: 여덟 칸이라 다 못 담는다. 화면이 아니라 표 안에서만 옆으로 민다 (회사 이름은 왼쪽에 고정) */
+@media (max-width: 720px) { .estBox { overflow-x: auto; } }
 .phOnly, .phMeta { display: none; }
 @media (max-width: 960px) {
   .phHide { display: none; }
