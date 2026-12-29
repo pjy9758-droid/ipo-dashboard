@@ -31,15 +31,21 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     const x = offerSplits(rs, {}, '2026-12-28', { 다: { f: 500_000, o: 200_000, t: 2_800_000, no: '1' }, 나: { f: 2_000_000, o: 1_000_000, no: '2' }, 가: { none: true, no: '3' } });
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
-  it('PC 표에는 비율 칸이 없고, 맨 끝에 휴대폰과 같은 두 막대가 비율을 보인다 (사용자 결정, 2026-12-29)', () => {
-    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '첫날 유통', '인수수수료율', '공모비율구주매출비율']);
-    expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0', '20.0%', '3.00% (3.0억)']);
-    expect([...line('가').querySelectorAll('td:first-child small span')].map(c => c.textContent)).toEqual(['NH, 삼성', '기술특례']); expect([...line('다').children].slice(6, 8).map(c => c.textContent)).toEqual(['미확인', '미확인']);   // 실무자가 견주는 값 (사용자 결정, 2026-12-29)
+  it('PC 표: 비율 세 칸과 막대. 막대는 상장주식 전체에서 신주와 구주를 선으로 묶어 공모비율을 보인다 (사용자 결정, 2026-12-29)', () => {
+    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '공모비율', '신주모집비율', '구주매출비율', '상장주식 100%']);
+    expect([...line('가').children].slice(1, 9).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0', '25.0%', '75.0%', '25.0%']);
+    expect([...line('가').querySelectorAll('td:first-child small span')].map(c => c.textContent)).toEqual(['NH, 삼성', '기술특례']); expect([...line('다').children].slice(6, 9).map(c => c.textContent)).toEqual(['미확인', '미확인', '미확인']);   // 실무자가 견주는 값 (사용자 결정, 2026-12-29)
     expect(document.querySelector('[class*=fan]')).toBeNull();
     const last = (n: string) => line(n).querySelector('td:last-child')!, nums = (n: string) => [...last(n).querySelectorAll('[data-num]')].map(e => e.textContent);
-    expect(nums('가')).toEqual(['기존 75.0%', '공모 25.0%', '신주 75.0%', '구주 25.0%']); expect(nums('나')).toEqual(['기존 70.0%', '공모 30.0%', '신주 100.0%']);   // 금액은 바로 왼쪽 칸에 있어 그래프에는 비율만
-    expect([...last('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']);
-    expect([...last('가').querySelectorAll<HTMLElement>('[role=img]')].every(e => e.textContent === '')).toBe(true); expect(last('다').textContent).toBe('공모비율, 신주·구주 미확인');
+    expect(nums('가')).toEqual(['공모 25.0%', '기존 75.0%', '신주 18.8%', '구주 6.3%']); expect(nums('나')).toEqual(['공모 30.0%', '기존 70.0%', '신주 30.0%']);
+    // 묶는 선은 막대의 공모 부분과 길이가 같고, 신주만 있어도 있다
+    const tie = (n: string) => last(n).querySelector<HTMLElement>('[data-tie]')!.style.width; expect(tie('가')).toBe('25%'); expect(tie('나')).toBe('30%');
+    expect([...last('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 신주 18.8%, 구주 6.3%, 공모 25.0%']); expect([...last('가').querySelectorAll<HTMLElement>('[data-anim]')].map(e => e.style.width)).toEqual(['18.75%', '6.25%']);
+    expect(last('다').textContent).toBe('공모비율 미확인');
+  });
+  it('휴대폰 카드는 두 막대 그대로', () => {
+    show(); const card = [...document.querySelectorAll('ul li')].find(e => e.querySelector('a')?.textContent === '가')!;
+    expect([...card.querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']); expect(card.querySelector('[data-tie]')).toBeNull();
     expect(readFileSync('src/components/ratio.module.css', 'utf8')).toMatch(/\.nums \{[^}]*justify-content: space-between/);
   });
   it('회사명으로 찾는다: 다른 해에 상장한 곳도, 시장과 구분을 좁혀 두었어도 나온다', () => {
@@ -62,6 +68,7 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
   it('연도, 시장, 구주매출로 고르고 칸 이름으로 정렬한다', () => {
     show(); const names = () => within(screen.getByTestId('ratio-table')).getAllByRole('link').map(a => a.textContent); expect(names()).toEqual(['나', '가', '다']);
     fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '구주매출비율' })); expect(names()[0]).toBe('가');
+    fireEvent.click(within(screen.getByTestId('ratio-table')).getByRole('button', { name: '공모비율' })); expect(names()).toEqual(['나', '가', '다']);
     fireEvent.click(screen.getByRole('button', { name: '구주매출 있는 곳만' })); expect(names()).toEqual(['가']); fireEvent.click(screen.getByRole('button', { name: '전체' })); fireEvent.click(screen.getByRole('button', { name: '코스닥' })); expect(names()).toEqual(['가', '다']);
     fireEvent.click(screen.getByRole('button', { name: '코스닥' })); fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2024' } }); expect(names()).toEqual(['라']);
   });
