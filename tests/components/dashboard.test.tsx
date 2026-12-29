@@ -1392,19 +1392,19 @@ describe('일요일의 메인', () => {
     }
     cleanup(); render(<Dashboard records={[row('라마', { demandForecastStart: '2027-02-04' })]} meta={okMeta} today="2026-12-28" />); expect(screen.queryByTestId('week')).toBeNull();
   });
-  it('한 장짜리 카드가 휴대폰은 좌우로, PC는 위아래로 뒤집히고, 모로 선 순간에 내용이 바뀐다. 돌아올 때는 반대로 돈다 (사용자 요청, 2026-12-30)', () => {
+  it('한 장짜리 카드가 위아래로 뒤집히고, 모로 선 순간에 내용이 바뀐다. 돌아올 때는 반대로 돈다 (사용자 요청, 2026-12-30)', () => {
     const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { keys: { transform?: string }[]; ms: number; a: { onfinish: null | (() => void); cancel: () => void } }[] = [];
     P.animate = function (this: HTMLElement, keys: { transform?: string }[], o: { duration: number }) { const a = { onfinish: null, cancel() {} }; if (this.dataset.card === 'front') runs.push({ keys, ms: o.duration, a }); return a; };
     try {
-      for (const [width, want, axis] of [[1280, 190, 'X'], [390, 230, 'Y']] as const) {
+      for (const [width, want] of [[1280, 190], [390, 230]]) {
         cleanup(); runs = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
         const el = screen.getByTestId('week'), turn = () => runs.filter(r => r.keys[0].transform); expect(el.querySelectorAll('[data-card]')).toHaveLength(1); expect(runs).toEqual([]);
         const go = (n: string) => fireEvent.click(within(el).getByRole('button', { name: n }));
-        go('다음 주 보기'); expect(turn()).toHaveLength(1); expect(turn()[0].ms).toBe(want); expect(turn()[0].keys[0].transform).toContain(`perspective(${width * 3}px)`);   // 화면 너비에 비례: 카드 끝이 화면 밖으로 나가지 않게
-        expect(turn()[0].keys.at(-1)!.transform).toContain(`rotate${axis}(90deg)`); expect(within(el).getByText('이번')).toBeTruthy();   // 아직 앞면
+        go('다음 주 보기'); expect(turn()).toHaveLength(1); expect(turn()[0].ms).toBe(want); expect(turn()[0].keys[0].transform).toContain(`perspective(${width > 960 ? width * 3 : 12000}px)`);   // 휴대폰 카드는 길고 화면에 꽉 차, 원근이 세면 옆으로 넘친다
+        expect(turn()[0].keys.at(-1)!.transform).toContain('rotateX(90deg)'); expect(within(el).getByText('이번')).toBeTruthy();   // 아직 앞면
         go('다음 주 보기'); expect(turn()).toHaveLength(1);   // 도는 중에 또 눌러도 한 번만
-        act(() => turn()[0].a.onfinish!()); expect(within(el).getByText('다음')).toBeTruthy(); expect(turn()[1].keys[0].transform).toContain(`rotate${axis}(-90deg)`); expect((turn()[1].keys as { overflow?: string }[]).every(k => k.overflow === 'hidden')).toBe(true); act(() => turn()[1].a.onfinish!());
-        go('이번 주 보기'); expect(turn()[2].keys.at(-1)!.transform).toContain(`rotate${axis}(-90deg)`);
+        act(() => turn()[0].a.onfinish!()); expect(within(el).getByText('다음')).toBeTruthy(); expect(turn()[1].keys[0].transform).toContain('rotateX(-90deg)'); expect((turn()[1].keys as { overflow?: string }[]).every(k => k.overflow === 'hidden')).toBe(true); act(() => turn()[1].a.onfinish!());
+        go('이번 주 보기'); expect(turn()[2].keys.at(-1)!.transform).toContain('rotateX(-90deg)');
       }
     } finally { P.animate = old; window.innerWidth = w; }
   });
