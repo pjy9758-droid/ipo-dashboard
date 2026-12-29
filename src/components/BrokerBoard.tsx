@@ -239,7 +239,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       </div>}
       <p className={s.note}>
         KIND 상장예비심사기업 기준({fmtYMD(asOf)}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·
-        공동주관은 각 증권사에 하나씩, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
+        공동주관은 각 증권사에 하나씩, 이름이 바뀐 증권사의 옛 이름은 지금 회사로 합산, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
       </p>
     </main>
   );
