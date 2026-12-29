@@ -22361,7 +22361,8 @@
    "name": "노바셀테크놀로지",
    "market": "KOSDAQ",
    "preReviewFiled": "2026-09-17",
-   "resultRaw": "청구서 접수",
+   "outcome": "withdrawn",
+   "resultRaw": "심사 철회",
    "typeHint": "신규상장",
    "underwriters": [
     "키움증권(주)"
@@ -22386,7 +22387,9 @@
    "name": "엑티브온",
    "market": "KOSDAQ",
    "preReviewFiled": "2026-09-10",
-   "resultRaw": "청구서 접수",
+   "reviewResult": "2026-12-29",
+   "outcome": "approved",
+   "resultRaw": "심사 승인",
    "typeHint": "스팩 소멸합병",
    "underwriters": [
     "키움증권(주)"
