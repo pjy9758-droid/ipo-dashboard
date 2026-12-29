@@ -41,6 +41,8 @@ export interface IpoRecord {
     shares?: number; amountKrw?: number; underwriters: string[];
     faceValue?: number; secondaryShares?: number;
     syndicate?: Syndicate[];
+    /** 인수단 자료가 없는 회사의 인수수수료 합계(원), 투자설명서의 표에서 */
+    feeKrw?: number;
     allotment?: Allotment; depositRate?: { institution?: number; retail?: number };
     /** 공모가 산정 요약표 (증권신고서) */
     valuation?: Valuation;

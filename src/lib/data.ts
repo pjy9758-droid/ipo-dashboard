@@ -9,6 +9,7 @@ import type { ListingIssues } from './listing-issues';
 import type { BizFile } from './business';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
+import { applyFees, type FeeFile } from './offer-fee';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
 import { withLinks } from './news-links';
@@ -30,9 +31,11 @@ const read = <T,>(f: string): T => JSON.parse(readFileSync(join(process.cwd(), '
 const loadMergers = (): { list: Merger[]; kind?: Record<string, KindMerger> } => existsSync(join(process.cwd(), 'data', 'spac-mergers.json')) ? read('spac-mergers.json') : { list: [] };
 /** 발행실적보고서와 확정 뒤 정정에서 읽은 마지막 값 (npm run final). 아직 없으면 빈 값 */
 const loadFinal = (): FinalFile => existsSync(join(process.cwd(), 'data', 'final-terms.json')) ? read<{ byId: FinalFile }>('final-terms.json').byId : {};
+/** 최종 투자설명서의 인수대가 (npm run split). 아직 없으면 빈 값 */
+const loadFees = (): FeeFile => existsSync(join(process.cwd(), 'data', 'offer-fees.json')) ? read<{ byId: FeeFile }>('offer-fees.json').byId : {};
 export const loadRecords = (): IpoRecord[] =>
   applyMergers(applyRiskTracks(
-    cleanRecords(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()),
+    cleanRecords(applyFees(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), loadFees()),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),

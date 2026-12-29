@@ -32,7 +32,7 @@
 .table .l { text-align: left; } .table b { font-weight: 600; }
 .table th:first-child, .table td:first-child { padding-left: 0; } .table th:last-child, .table td:last-child { padding-right: 0; }
 .table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + span, .who a + span { margin-left: 7px; }
-.table .barTh { text-align: left; padding-left: 36px; } .table .barTd { width: 32%; padding: 10px 0 10px 36px; font-weight: 400; }
+.table .barTh { text-align: left; padding-left: 30px; } .table .barTd { width: 26%; padding: 10px 0 10px 30px; font-weight: 400; }
 .none { color: var(--g500); }
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p { margin-top: 5px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
@@ -56,8 +56,11 @@
 .nums em { font-style: normal; color: var(--g600); } .nums em[data-part] { color: #44536d; } .nums em[data-part="신주"] { color: #b01e33; }
 .barHead { display: flex; justify-content: space-between; gap: 12px; padding-right: 12px; }
 .zoom { display: block; } .cards .zoom { margin-top: 8px; } .zoom .bar { height: 11px; } .bar i[data-part="공모"] { background: var(--g500); }
-.fan { display: block; height: 9px; margin-top: 2px; background: var(--g200); opacity: .7; }
+.nums + .bar { margin-top: 9px; }
 .cardLegend { display: none; }
 @media (max-width: 960px) { .cardLegend { display: block; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
 
 @media (hover: hover) and (min-width: 961px) { .table tbody tr:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g100); } }
+/* 회사명 아래 주관사와 트랙, 수수료율 옆 금액 */
+.deal { display: block; margin-top: 4px; font-size: var(--t-note); font-weight: 400; color: var(--g600); word-break: keep-all; } .deal span + span { margin-left: 7px; padding-left: 7px; border-left: 1px solid var(--g300); white-space: nowrap; }
+.table .fee, .table .fee small { white-space: nowrap; } .fee small { font-size: var(--t-note); color: var(--g600); }

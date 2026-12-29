@@ -1,0 +1,29 @@
+import type { IpoRecord } from './types';
+
+/** 투자설명서의 인수인 표: 인수인마다 [인수수량, 인수금액, 인수대가(수수료)], 원문 순서 그대로. no는 접수번호 (data/offer-fees.json) */
+export type FeeFile = Record<string, { list: [number, number, number][]; no: string } | { none: true; no: string }>;
+const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+/** 표의 인수금액 합이 확정 공모금액과 같은가 */
+export const atFinal = (list: [number, number, number][], amount: number) => Math.abs(sum(list.map(x => x[1])) / amount - 1) <= .005;
+
+/** 인수단의 금액과 수수료를 확정 공모가 기준으로 바꾼다. 신고서 요약(DART API)의 값은 희망가 하단 기준이라 확정 뒤와 다르다.
+    확정 전 표만 있으면 그 수수료율에 확정 공모금액을 곱하되, 3억원처럼 딱 떨어지는 최소 수수료는 그대로 둔다 */
+export function applyFees(records: IpoRecord[], fees: FeeFile): IpoRecord[] {
+  return records.map(r => {
+    const { amountKrw: A, finalPrice: p, syndicate: syn } = r.offer, x = fees[r.id];
+    if (!A || !p || (r.listingType !== 'general' && r.listingType !== 'transfer')) return r;
+    const doc = x && 'list' in x ? x.list : undefined;
+    const list = doc ?? (syn?.length && syn.every(m => m.shares && m.amount && m.fee) ? syn.map(m => [m.shares!, m.amount!, m.fee!] as [number, number, number]) : undefined);
+    if (!list) return r;
+    const W = sum(list.map(x => x[1])), F = sum(list.map(x => x[2])), final = atFinal(list, A), flat = list.every(x => x[2] % 1e7 === 0);
+    const total = final || flat ? F : F / W * A, ok = total / A >= .002 && total / A <= .15 && W / A > .3 && W / A < 3;
+    if (!syn?.length) return ok ? { ...r, offer: { ...r.offer, feeKrw: Math.round(total) } } : r;
+    const own = syn.every(m => m.fee) ? sum(syn.map(m => m.fee!)) : 0;
+    const syndicate = doc && doc.length === syn.length
+      ? syn.map((m, i) => ({ ...m, shares: doc[i][0], amount: doc[i][1], fee: ok ? Math.round(doc[i][2] / F * total) : undefined }))
+      : syn.map(m => ({ ...m, fee: ok && own ? Math.round(m.fee! / own * total) : undefined }));
+    return { ...r, offer: { ...r.offer, syndicate: syndicate.map(({ fee, ...m }) => (fee == null ? m : { ...m, fee })) } };
+  });
+}
+/** 인수수수료 합계(원). 한 곳이라도 모르면 비운다 */
+export const feeTotal = (r: IpoRecord): number | null => { const s = r.offer.syndicate; if (!s?.length) return r.offer.feeKrw ?? null; return s.every(m => m.fee) ? sum(s.map(m => m.fee!)) : null; };

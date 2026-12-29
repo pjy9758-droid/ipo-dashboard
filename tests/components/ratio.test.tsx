@@ -14,11 +14,11 @@ vi.mock('@/lib/xlsx', async o => ({ ...(await o<typeof import('@/lib/xlsx')>()),
 afterEach(() => { cleanup(); save.mockReset(); window.history.replaceState(null, '', '/'); });
 const r = (id: string, listing: string, offer: object, o: object = {}) => rec({ id, name: id, market: 'KOSDAQ', dates: { listing }, offer: offer as never, ...o });
 // 가: 100만주 x 1만원 = 100억, 구주 25만주, 상장예정 400만주
-const rs = [r('가', '2026-03-05', { shares: 1_000_000, secondaryShares: 250_000, finalPrice: 10_000, amountKrw: 10_000_000_000 }, { profile: { listingShares: 4_000_000 } }),
+const rs = [r('가', '2026-03-05', { shares: 1_000_000, secondaryShares: 250_000, finalPrice: 10_000, amountKrw: 10_000_000_000, underwriters: ['NH투자증권', '삼성증권'], syndicate: [{ name: 'NH투자증권', role: '대표', shares: 600_000, amount: 6e9, fee: 180_000_000 }, { name: '삼성증권', role: '공동', shares: 400_000, amount: 4e9, fee: 120_000_000 }] }, { track: 'tech', profile: { listingShares: 4_000_000 } }),
   r('나', '2026-05-06', { shares: 3_000_000, finalPrice: 10_000, amountKrw: 30_000_000_000 }, { market: 'KOSPI' }),
   r('다', '2026-06-07', { shares: 1_000_000, finalPrice: 10_000, amountKrw: 7_000_000_000 }), r('라', '2024-02-02', { shares: 100, secondaryShares: 100, finalPrice: 1_000_000, amountKrw: 100_000_000 }),
   r('스팩', '2026-01-01', { shares: 10, finalPrice: 2000, amountKrw: 20000 }, { listingType: 'spac' }), r('예정', '2027-02-02', { shares: 10, finalPrice: 2000, amountKrw: 20000 })];
-const rows = offerSplits(rs, { 나: { total: 10_000_000 } as never }, '2026-12-28');
+const rows = offerSplits(rs, { 나: { total: 10_000_000 } as never, 가: { total: 4_000_000, steps: [{ m: 0, n: 800_000 }] } as never }, '2026-12-28');
 const show = () => render(<RatioBoard rows={rows} today="2026-12-28" asOf="2026-12-28" />);
 const line = (n: string) => within(screen.getByTestId('ratio-table')).getByRole('link', { name: n }).closest('tr')!;
 
@@ -32,8 +32,10 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
     expect(x[2]).toMatchObject({ fresh: 5e9, old: 2e9, ratio: .25 }); expect(x[1]).toMatchObject({ fresh: 2e10, old: 1e10, ratio: null }); expect(x[0]).toMatchObject({ fresh: 7.5e9, old: 2.5e9, ratio: .25 });
   });
   it('PC 표에는 비율 칸이 없고, 맨 끝에 휴대폰과 같은 두 막대가 비율을 보인다 (사용자 결정, 2026-12-29)', () => {
-    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '공모비율구주매출비율']);
-    expect([...line('가').children].slice(1, 6).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0']);
+    show(); const heads = within(screen.getByTestId('ratio-table')).getAllByRole('columnheader'); expect(heads.map(h => h.textContent!.replace(/[▼▲]|억원/g, '').trim())).toEqual(['회사명', '상장일', '공모 시총', '공모금액', '신주모집액', '구주매출액', '첫날 유통', '인수수수료율', '공모비율구주매출비율']);
+    expect([...line('가').children].slice(1, 8).map(c => c.textContent)).toEqual(['26.3.5', '400', '100.0', '75.0', '25.0', '20.0%', '3.00% (3.0억)']);
+    expect([...line('가').querySelectorAll('td:first-child small span')].map(c => c.textContent)).toEqual(['NH, 삼성', '기술특례']); expect([...line('다').children].slice(6, 8).map(c => c.textContent)).toEqual(['미확인', '미확인']);   // 실무자가 견주는 값 (사용자 결정, 2026-12-29)
+    expect(document.querySelector('[class*=fan]')).toBeNull();
     const last = (n: string) => line(n).querySelector('td:last-child')!, nums = (n: string) => [...last(n).querySelectorAll('[data-num]')].map(e => e.textContent);
     expect(nums('가')).toEqual(['기존 75.0%', '공모 25.0%', '신주 75.0%', '구주 25.0%']); expect(nums('나')).toEqual(['기존 70.0%', '공모 30.0%', '신주 100.0%']);   // 금액은 바로 왼쪽 칸에 있어 그래프에는 비율만
     expect([...last('가').querySelectorAll('[role=img]')].map(e => e.getAttribute('aria-label'))).toEqual(['상장주식 중 기존 주주 75.0%, 공모 25.0%', '공모금액 중 신주 75.0%, 구주 25.0%']);
@@ -65,7 +67,7 @@ describe('연도별 회사 공모비율 (실무자 요청, 2026-12-28)', () => {
   });
   it('엑셀은 요청한 양식 순서, 억원, 소수점 그대로', async () => {
     show(); fireEvent.click(screen.getByRole('button', { name: '엑셀로 받기' })); await waitFor(() => expect(save).toHaveBeenCalled()); const x = save.mock.calls[0][1];
-    expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율', '공모 시총(억원)', '상장주식 중 신주', '상장주식 중 구주']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25, 400, .1875, .0625]);   // 요청받은 양식은 그대로 두고 시총은 맨 뒤에
+    expect(x[0].cols.map(c => c[0])).toEqual(['회사명', '상장일', '공모금액(억원)', '신주모집액(억원)', '구주매출액(억원)', '공모비율', '신주모집비율', '구주매출비율', '공모 시총(억원)', '상장주식 중 신주', '상장주식 중 구주', '첫날 유통', '인수수수료율', '인수수수료(억원)', '주관사', '트랙']); expect(x[0].rows[1]).toEqual(['가', '2026-03-05', 100, 75, 25, .25, .75, .25, 400, .1875, .0625, .2, .03, 3, 'NH, 삼성', '기술특례']);   // 요청받은 양식은 그대로 두고 시총은 맨 뒤에
     expect(x[1].rows).toHaveLength(4); expect(x.at(-1)!.name).toBe('안내');
   });
   it('코스피와 코스닥은 다른 화면과 같은 색 꼬리표로 구분한다 (사용자 요청, 2026-12-28)', () => {
