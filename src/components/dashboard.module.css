@@ -620,14 +620,12 @@ button.pairCol:hover i, button.pairCol:focus-visible i { filter: brightness(.88)
 .dealKey .keyUp { color: var(--up); } .dealKey .keyDown { color: var(--down); }
 @media (max-width: 640px) { .dealKey p b { font-size: 15px; letter-spacing: -.04em; } .dealKey p b + small { margin-left: 5px; } .dealKey p small { margin-right: 0; } .dealKey span { font-size: 12px; letter-spacing: -.02em; } }
 .watch .facts { margin: 0; }
-/* 공모주 일정: 카드 두 장이 겹쳐 있고 뒤 카드는 오른쪽 위로 조금 보인다 */
-.weekDeck { --peek: 20px; position: relative; isolation: isolate; margin: calc(var(--box-gap) + var(--peek)) calc(var(--box-side) + var(--peek)) 0 var(--box-side); }
-.weekDeck .weekTop { position: relative; z-index: 2; margin: 0; }
-.weekDeck .weekBack { position: absolute; inset: 0; z-index: 1; overflow: hidden; transform: translate(var(--peek), calc(var(--peek) * -1)); filter: brightness(.86) saturate(1.8); }   /* 한 톤 어둡게: 겹친 것이 보인다 */
+/* 공모주 일정: 한 장짜리 카드. 단추를 누르면 뒤집혀 뒷면에 다른 주가 나온다 */
+.weekDeck { position: relative; z-index: 1; margin: var(--box-gap) var(--box-side) 0; }
+.weekDeck .weekTop { margin: 0; }
 .weekDeck .evLink { flex-wrap: wrap; row-gap: 3px; }
 .weekHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; } .weekHead .asideTitle { margin: 0; white-space: nowrap; }
 .weekSwap { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: var(--t-label); font-weight: 600; color: var(--g700); background: #fff; border: 1px solid var(--g200); border-radius: 999px; padding: 7px 13px; white-space: nowrap; cursor: pointer; }
-@media (max-width: 960px) { .weekDeck { --peek: 14px; margin-right: var(--box-side); } .weekDeck .weekBack { transform: none; inset: calc(var(--peek) * -1) 14px 0; } }   /* 휴대폰은 뒤 카드를 위로만: 좌우 여백이 같다 */
 .weekNone { margin: 0; font-size: var(--t-body); color: var(--g500); }
 @media (max-width: 960px) { .weekTop .day { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; } .weekTop .d { white-space: nowrap; letter-spacing: -.02em; } .weekTop .d small { margin-left: 3px; } }
 @media (max-width: 340px) { .weekTop .day { grid-template-columns: 56px minmax(0, 1fr); gap: 4px; } }

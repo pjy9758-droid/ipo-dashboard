@@ -3,7 +3,7 @@ import { byOutcome } from '@/lib/outcome-groups';
 import { toggle } from '@/lib/pick';
 import { PickAll } from './PickAll';
 import { MetaLine } from './MetaLine';
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { HomePricing } from './HomePricing';
 import { HomeExtras, TempMini } from './HomeExtras';
@@ -413,28 +413,35 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
+/** 원근은 화면 너비에 비례: 고정값이면 PC의 넓은 카드 끝이 화면 밖으로 나간다 */
+const turnTo = (deg: number) => `perspective(${window.innerWidth * 3}px) rotateY(${deg}deg)`;
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
   const [pick, setPick] = useState<Week | null>(null);
-  const front = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
+  const front = useRef<HTMLDivElement>(null), from = useRef<{ h: number; side: number } | null>(null), turning = useRef<Animation | null>(null);
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 카드는 가만히 두고 내용만 나타나며 바뀐다. 상자 높이는 같은 시간에 이어 준다 (사용자 결정, 2026-12-29: 자리를 바꾸는 움직임은 거슬렸다)
-  useEffect(() => {
-    const f = front.current, b = body.current, h = from.current; from.current = null;
-    if (h == null || !f || !b || typeof f.animate !== 'function') return;
-    const t = { duration: window.innerWidth <= 960 ? 300 : 200, easing: 'ease-out' };   // 폰은 카드가 화면을 거의 채워 조금 천천히
-    const run = [b.animate([{ opacity: 0 }, { opacity: 1 }], t), f.animate([{ height: `${h}px`, overflow: 'hidden' }, { height: `${f.offsetHeight}px`, overflow: 'hidden' }], t)];
-    return () => run.forEach(a => a.cancel());
+  // 한 장짜리 카드를 뒤집는다: 옆으로 서서 안 보이는 순간에 내용을 바꾸고 마저 돈다. 상자 높이는 그 사이 이어 준다 (사용자 요청, 2026-12-30)
+  const time = () => (window.innerWidth <= 960 ? 230 : 190);
+  useEffect(() => () => turning.current?.cancel(), []);
+  useLayoutEffect(() => {
+    const f = front.current, t = from.current; from.current = null;
+    if (!t || !f) return;
+    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px` }, { transform: turnTo(0), height: `${f.offsetHeight}px` }], { duration: time(), easing: 'cubic-bezier(.2, .7, .3, 1)' });
+    turning.current = a; a.onfinish = () => { turning.current = null; };
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
-  const swap = () => { from.current = front.current?.offsetHeight ?? null; setPick(other); };
+  const swap = () => {
+    const f = front.current; if (turning.current) return;
+    if (!f || typeof f.animate !== 'function') { setPick(other); return; }
+    const side = other === 'next' ? 90 : -90, a = f.animate([{ transform: turnTo(0) }, { transform: turnTo(side) }], { duration: time(), easing: 'cubic-bezier(.6, 0, .9, .5)' });
+    turning.current = a; a.onfinish = () => { from.current = { h: f.offsetHeight, side }; setPick(other); };
+  };
   const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
   return (
     <div data-testid="week" className={s.weekDeck}>
-      <div data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" />
-      <div ref={front} data-card="front" className={s.weekTop}><div ref={body} data-week-body="">{card(on)}</div></div>
+      <div ref={front} data-card="front" className={s.weekTop}>{card(on)}</div>
     </div>
   );
 }

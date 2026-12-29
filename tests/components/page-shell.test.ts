@@ -656,14 +656,11 @@ describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 �
   });
 });
 
-describe('겹친 일정 카드 (2026-12-29)', () => {
+describe('일정 카드 (사용자 요청, 2026-12-30: 뒷장은 넘어갈 것처럼 보여 없앴다)', () => {
   const css = readFileSync('src/components/dashboard.module.css', 'utf8');
-  it('뒤 카드는 한 톤 어두워 겹친 것이 보이고, 긴 이름은 옆 칸으로 넘어가지 않고 꼬리표 아랫줄로 내려간다', () => {
-    expect(css).toMatch(/\.weekDeck \.weekBack \{[^}]*filter: brightness\(\.8\d\) saturate/);
-    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; margin-right: var\(--box-side\); \} \.weekDeck \.weekBack \{ transform: none; inset: calc\(var\(--peek\) \* -1\) 14px 0; \}/);   // 휴대폰은 위로만: 오른쪽으로 내밀면 좌우 여백이 짝짝이다 (사용자 결정, 2026-12-30)
-      // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
-    expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/);   // 앞 카드는 다른 상자와 똑같이: 테두리가 싸 보였다 (사용자 결정, 2026-12-29)
-    expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
+  it('뒷장 없이 다른 상자와 같은 자리와 너비로 놓이고, 긴 이름은 꼬리표 아랫줄로 내려간다', () => {
+    expect(css).not.toMatch(/weekBack|--peek/); expect(css).toMatch(/\.weekDeck \{ position: relative; z-index: 1; margin: var\(--box-gap\) var\(--box-side\) 0; \}/);
+    expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/); expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
   });
 });
 
@@ -706,5 +703,13 @@ describe('휴대폰의 숫자 요약 상자 (사용자 요청, 2026-12-30: 너�
   it('휴대폰에서는 줄 여백과 숫자를 줄이고, 유사 딜 찾기의 여섯 칸은 세 칸 두 줄로 놓는다', () => {
     expect(css('listings')).toMatch(/@media \(max-width: 640px\) \{ \.avgs > div\.?[^{]*\{ padding-top: 7px; padding-bottom: 7px; \} \.avgs b \{ font-size: 20px;/);
     expect(css('deals')).toMatch(/@media \(max-width: 640px\) \{ \.six\.six \{ grid-template-columns: repeat\(3, auto\); justify-content: space-between;/);
+  });
+});
+
+describe('휴대폰의 심사 청구 순위 표 (사용자 요청, 2026-12-30: 증권사 칸이 넓어 숫자가 오른쪽으로 쏠림)', () => {
+  it('증권사 칸은 좁게, 숫자 네 칸은 같은 너비로 가운데에 놓는다', () => {
+    const css = readFileSync('src/components/brokers.module.css', 'utf8');
+    expect(css).toMatch(/\.table\.table \.broker \{ width: 20%; padding-left: 4px !important; \}/); expect(css).toMatch(/\.table\.table \.cols th, \.table\.table td\.num \{ width: 20%; \}/);
+    expect(css).toMatch(/\.table\.table \.cols th \{ text-align: center; \}/); expect(css).toMatch(/\.table\.table td\.num \{ padding-right: calc\(\(100vw - 110px\) \/ 8 - 9px\) !important; \}/);
   });
 });

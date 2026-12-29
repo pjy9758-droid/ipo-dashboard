@@ -191,7 +191,7 @@ describe('유형 처음 값', () => {
     expect(on()).toEqual(all); expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).toEqual(all.filter(x => x !== '스팩'));
     expect(screen.getByRole('button', { name: '코스피' }).getAttribute('aria-pressed')).toBe('true');   // 시장도 같은 규칙: 전체면 모두 켜져 있다
-    fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(on()).toEqual(all);
+    fireEvent.click(screen.getByRole('button', { name: '유형 전체' })); expect(on()).toEqual(all); expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
   });
 });
 
