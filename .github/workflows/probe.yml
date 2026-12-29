@@ -14,11 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 인수수수료 첫 채우기 (네 갈래로)
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', FEE_LIMIT: '400', SPLIT_LIMIT: '0' }
-        run: |
-          mkdir -p out; for i in 0 1 2 3; do mkdir -p ../w$i; cp -r collector src data package.json tsconfig.json ../w$i/; ln -s "$PWD/node_modules" ../w$i/node_modules; (cd ../w$i && FEE_PART=$i/4 npx tsx collector/offer-split.ts > ../l$i.txt 2>&1) & done; wait
-          for i in 0 1 2 3; do cp ../w$i/data/offer-fees.json out/fees$i.json || true; cp ../l$i.txt out/log$i.txt; done; tail -n 2 out/log*.txt
+      - name: 인수인이 빈 23곳의 발행실적보고서와 투자설명서 (2026-12-30)
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npx tsx collector/syn-probe.ts
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
