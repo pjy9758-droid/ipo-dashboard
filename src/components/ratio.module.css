@@ -69,3 +69,4 @@
 @media (min-width: 961px) and (max-width: 1100px) { .table td:first-child { max-width: 168px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; } .table th, .table td { padding-left: 3px; padding-right: 3px; } .table .barTh, .table .barTd { padding-left: 10px; } .tied .nums { gap: 4px; letter-spacing: -.03em; } .tied .nums > span { gap: 5px; } }
 /* 칸 사이가 좁아 화살표가 옆 글자에 닿는 폭: 고른 칸은 굵은 글씨로 안다 */
 @media (min-width: 961px) and (max-width: 1100px) { .table th button > span[aria-hidden] { display: none; } }
+@media (max-width: 960px) { .cards li { padding: 8px 0; } .cards p + p { margin-top: 1px; } .cards .zoom { margin-top: 4px; } .cards .zoom .bar { height: 8px; } .cards .nums { margin-top: 2px; } .cards .nums + .bar { margin-top: 4px; } }

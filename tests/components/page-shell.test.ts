@@ -713,3 +713,13 @@ describe('휴대폰의 심사 청구 순위 표 (사용자 요청, 2026-12-30: �
     expect(css).toMatch(/\.table\.table \.cols th \{ text-align: center; \}/); expect(css).toMatch(/\.table\.table td\.num \{ padding-right: calc\(\(100vw - 110px\) \/ 8 - 9px\) !important; \}/);
   });
 });
+
+describe('휴대폰의 줄과 상자는 낮게 (사용자 결정, 2026-12-30: 시안 여섯 가지 적용)', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf8');
+  it('심사 대기: 막대와 "중간값보다 N일 더"가 한 줄', () => { expect(css('queue')).toMatch(/\.list li \{ grid-template-columns: 22px minmax\(0, 1fr\) auto; gap: 3px 12px; padding: 9px 2px; \}/); expect(css('queue')).toMatch(/\.list \.bar \{ grid-column: 2; \} \.list \.cmp \{ grid-column: 3;/); });
+  it('통계 연도 비교: 두 해가 한 줄', () => { expect(css('stats')).toMatch(/@media \(max-width: 600px\) \{ \.cards li \{ padding: 9px 10px; \} \.cards \.cardVals \{ flex-wrap: nowrap; margin-top: 2px; \}/); });
+  it('기업 상세 숫자', () => { expect(css('company')).toMatch(/@media \(max-width: 640px\) \{ \.keyfacts > div \{ padding-top: 9px; padding-bottom: 9px; \} \.keyfacts dd \{ margin-top: 1px; \} \}/); });
+  it('공시: 회사, 종류, 날짜가 한 줄', () => { expect(css('disclosures')).toMatch(/\.list \.co \{ grid-area: 1 \/ 1; \} \.list \.kind \{ grid-area: 1 \/ 2; \} \.list time \{ grid-area: 1 \/ 3;/); });
+  it('공모 구조 카드', () => { expect(css('ratio')).toMatch(/@media \(max-width: 960px\) \{ \.cards li \{ padding: 8px 0; \}/); });
+  it('메인 목록은 탭마다 같은 간격', () => { expect(css('dashboard')).toMatch(/@media \(max-width: 640px\) \{ \.list \.row \{ padding-top: 9px; padding-bottom: 9px; row-gap: 5px; \}/); });
+});

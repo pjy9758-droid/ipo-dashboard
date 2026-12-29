@@ -259,3 +259,5 @@ th[aria-sort] .headSort { color: var(--g900); font-weight: 700; } th[aria-sort] 
 /* 섹터·테마 이름: 키보드로도 펼치는 단추, 모양은 글자 그대로 */
 .rowBtn { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-align: left; cursor: pointer; word-break: keep-all; }
 .rowBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 600px) { .cards li { padding: 9px 10px; } .cards .cardVals { flex-wrap: nowrap; margin-top: 2px; } .cards .cardVals span { font-size: 12px; letter-spacing: -.03em; } .cards .cardVals b { font-size: 16px; letter-spacing: -.03em; } .cards em { margin-top: 1px; } }
+@media (max-width: 340px) { .cards .cardVals { gap: 2px 4px; } .cards .cardVals span { font-size: 11px; letter-spacing: -.06em; } .cards .cardVals span::after { margin-left: 4px; } .cards .cardVals b { font-size: 14px; letter-spacing: -.05em; } }

@@ -413,21 +413,21 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
-/** 원근은 화면 너비에 비례: 고정값이면 PC의 넓은 카드 끝이 화면 밖으로 나간다 */
-const turnTo = (deg: number) => `perspective(${window.innerWidth * 3}px) rotateY(${deg}deg)`;
+/** 휴대폰 카드는 길고 화면에 꽉 차 원근을 약하게 준다: 세면 가까워진 쪽이 옆으로 넘친다 */
+const turnTo = (deg: number) => `perspective(${window.innerWidth > 960 ? window.innerWidth * 3 : 7500}px) rotateX(${deg}deg)`;
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
   const [pick, setPick] = useState<Week | null>(null);
   const front = useRef<HTMLDivElement>(null), from = useRef<{ h: number; side: number } | null>(null), turning = useRef<Animation | null>(null);
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 한 장짜리 카드를 뒤집는다: 옆으로 서서 안 보이는 순간에 내용을 바꾸고 마저 돈다. 상자 높이는 그 사이 이어 준다 (사용자 요청, 2026-12-30)
+  // 한 장짜리 카드를 위아래로 뒤집는다(옆으로 돌리면 카드가 길어 정신없다): 모로 서서 안 보이는 순간에 내용을 바꾸고 마저 돈다. 상자 높이는 그 사이 이어 준다 (사용자 요청, 2026-12-30)
   const time = () => (window.innerWidth <= 960 ? 230 : 190);
   useEffect(() => () => turning.current?.cancel(), []);
   useLayoutEffect(() => {
     const f = front.current, t = from.current; from.current = null;
     if (!t || !f) return;
-    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px` }, { transform: turnTo(0), height: `${f.offsetHeight}px` }], { duration: time(), easing: 'cubic-bezier(.2, .7, .3, 1)' });
+    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: time(), easing: 'cubic-bezier(.2, .7, .3, 1)' });
     turning.current = a; a.onfinish = () => { turning.current = null; };
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)

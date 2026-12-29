@@ -23,3 +23,8 @@
   .list li { grid-template-columns: 28px 1fr auto; row-gap: 8px; }
   .bar { grid-column: 2 / -1; } .cmp { grid-column: 2 / -1; }
 }
+/* 휴대폰: 막대와 비교 글을 한 줄에 두어 한 줄 높이를 줄인다 */
+@media (max-width: 640px) {
+  .list li { grid-template-columns: 22px minmax(0, 1fr) auto; gap: 3px 12px; padding: 9px 2px; }
+  .list .bar { grid-column: 2; } .list .cmp { grid-column: 3; font-size: 12px; text-align: right; white-space: nowrap; } .when { text-align: right; } .list .who small, .list .when small { margin-top: 1px !important; }
+}
