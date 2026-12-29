@@ -1,14 +1,12 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import type { BidMix, Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
 
 // 브라우저의 실제 날짜가 지나도 결과가 같도록 시계를 TODAY(KST 정오)에 고정
-/** 회사 목록의 단계 탭 (일정 칸의 이번 주·다음 주 탭은 뺀다) */
-const stageTabs = () => screen.getAllByRole('tab').filter(t => !t.closest('[data-testid="week"]'));
 /** 화면 너비: 기본은 휴대폰(탭 5개), wide(true)면 PC(탭 8개) */
 const wide = (on: boolean) => { window.matchMedia = ((q: string) => ({ matches: on, media: q, addEventListener: () => {}, removeEventListener: () => {} })) as unknown as typeof window.matchMedia; };
 beforeEach(() => { wide(false); vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(new Date('2026-12-15T03:00:00Z')); });
@@ -153,7 +151,7 @@ describe('Dashboard', () => {
   });
   it('tab order is 예비심사 중, 심사 결과, 공모 대기, 공모 진행, 상장 and with no listing yet 공모 진행 opens first', () => {
     render(<Dashboard records={[]} meta={okMeta} today={TODAY} />);
-    const tabs = stageTabs().filter(t => t.getAttribute('data-only') !== 'pc');
+    const tabs = screen.getAllByRole('tab').filter(t => t.getAttribute('data-only') !== 'pc');
     expect(tabs.map(t => t.textContent!.replace(/\s*\d+$/, '').trim())).toEqual(['예비심사 중', '심사 결과', '공모 대기', '공모 진행', '상장']);
     expect(tabs[3].getAttribute('aria-selected')).toBe('true');
   });
@@ -296,7 +294,7 @@ describe('Dashboard', () => {
     expect(within(list).getByText('올해승인')).toBeTruthy();
     expect(within(list).queryByText('작년승인')).toBeNull();
     expect(within(list).queryByText('일반바이오')).toBeNull();
-    expect(stageTabs().find(t => t.getAttribute('aria-selected') === 'true')!.textContent).toContain('공모 대기 1');
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('공모 대기 1');
   });
   it('the 이번 주 신규 청구 number in the summary line opens a list of just those filings', () => {
     render(<Dashboard records={[...records, rec({ id: 'wk', name: '이번주청구', dates: { preReviewFiled: TODAY } })]} meta={okMeta} today={TODAY} />);
@@ -971,18 +969,18 @@ describe('위 숫자 줄과 아래 탭은 같은 항목 (PC 8개, 휴대폰 5개
     rec({ id: 's', name: '예정사', dates: { preReviewFiled: '2026-05-01', registrationFiled: '2026-11-01', subscriptionStart: '2026-12-08', subscriptionEnd: '2026-12-09', listing: '2026-12-18' } }),
     rec({ id: 'l', name: '상장사', dates: { preReviewFiled: '2026-01-01', listing: '2026-06-10' } })];
   const top = () => within(screen.getByTestId('pipeline')).getAllByRole('button');
-  const tabs = (hide: string) => stageTabs().filter(t => t.getAttribute('data-only') !== hide);
+  const tabs = (hide: string) => screen.getAllByRole('tab').filter(t => t.getAttribute('data-only') !== hide);
   it('PC: the same 8 names and numbers above and below; clicking above selects the tab below', () => {
     wide(true); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />);
     expect(top().map(b => b.querySelector('span')!.textContent)).toEqual(PC);
     expect(tabs('phone').map(t => t.firstChild!.textContent!.trim())).toEqual(PC);
     expect(tabs('phone').map(t => t.querySelector('small')!.textContent)).toEqual(top().map(b => b.querySelector('b')!.firstChild!.textContent));
     fireEvent.click(top()[3]);
-    expect(stageTabs().find(t => t.getAttribute('aria-selected') === 'true')!.textContent).toContain('신고서 제출');
+    expect(screen.getByRole('tab', { selected: true }).textContent).toContain('신고서 제출');
     expect(screen.getAllByTestId('company-row').map(r => r.textContent)).toHaveLength(1);
     expect(screen.queryByTestId('focus-chip')).toBeNull();
   });
-  const open = () => stageTabs().find(t => t.getAttribute('aria-selected') === 'true')!.textContent;
+  const open = () => screen.getByRole('tab', { selected: true }).textContent;
   it('opens on 상장 (this year) on PC and phones alike; phones keep 5 tabs', () => {
     wide(true); const a = render(<Dashboard records={rs} meta={okMeta} today={TODAY} />); expect(open()).toMatch(/^상장\s*\d/); a.unmount();
     wide(false); render(<Dashboard records={rs} meta={okMeta} today={TODAY} />); expect(open()).toMatch(/^상장\s*\d/);
@@ -1387,16 +1385,26 @@ describe('일요일의 메인', () => {
   it('이번 주가 비면 다음 주가 먼저 열리고, 두 주가 다 비면 상자가 없다 (사용자 결정, 2026-12-29)', () => {
     for (const day of ['2026-12-27', '2026-12-28']) {
       cleanup(); render(<Dashboard records={[row('다라', { demandForecastStart: '2027-01-04' })]} meta={okMeta} today={day} />);
-      const el = screen.getByTestId('week'); expect(within(el).getByRole('tab', { name: '다음 주 1' }).getAttribute('aria-selected')).toBe('true'); expect(within(el).getByText('다라')).toBeTruthy(); expect(el.textContent).toContain('1.4월');
+      const el = screen.getByTestId('week'); expect(within(el).getByRole('heading').textContent).toBe('다음 주 공모주 일정'); expect(within(el).getByText('다라')).toBeTruthy(); expect(el.textContent).toContain('1.4월');
       expect(document.querySelector('h1')!.textContent).toContain('이번 주 공모 일정은 없고'); expect(screen.getByTestId('hero-next').textContent).toBe('다음 주 수요예측 1곳, 청약 0곳, 상장 예정 0곳');
-      fireEvent.click(within(el).getByRole('tab', { name: '이번 주 0' })); expect(el.textContent).toContain('이번 주 공모 일정 없음'); expect(el.textContent).not.toContain('다라');
+      fireEvent.click(within(el).getByRole('button', { name: '이번 주 0건 보기' })); expect(el.textContent).toContain('이번 주 공모 일정 없음'); expect(el.textContent).not.toContain('다라');
     }
     cleanup(); render(<Dashboard records={[row('라마', { demandForecastStart: '2027-02-04' })]} meta={okMeta} today="2026-12-28" />); expect(screen.queryByTestId('week')).toBeNull();
+  });
+  it('뒤에 겹친 카드가 있고, 단추를 누르면 두 장이 자리를 바꾸며 움직인다 (사용자 그림, 2026-12-29)', () => {
+    const moved: string[] = []; const P = HTMLElement.prototype as unknown as { animate?: unknown }; const old = P.animate; const ends: (() => void)[] = [];
+    P.animate = function (this: HTMLElement) { moved.push(this.dataset.card ?? ''); const a = { onfinish: null as null | (() => void), cancel() {} }; ends.push(() => a.onfinish?.()); return a; };
+    try {
+      render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
+      const back = () => screen.getByTestId('week').querySelector('[data-card="back"]')!; expect(back().textContent).toBe(''); expect(back().getAttribute('aria-hidden')).toBe('true'); moved.length = 0;
+      fireEvent.click(screen.getByRole('button', { name: '다음 주 1건 보기' })); expect(moved).toEqual(expect.arrayContaining(['front', 'back'])); expect(back().textContent).toContain('이번');   // 물러나는 카드에는 보던 내용이 남아 있다
+      act(() => ends.forEach(f => f())); expect(back().textContent).toBe('');
+    } finally { P.animate = old; }
   });
   it('이번 주 일정이 있으면 이번 주가 먼저고, 다음 주를 누르면 바뀐다', () => {
     render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
     const el = screen.getByTestId('week'); expect(within(el).getByText('이번')).toBeTruthy(); expect(within(el).queryByText('다음')).toBeNull(); expect(el.querySelector('[data-today]')).toBeTruthy();
-    fireEvent.click(within(el).getByRole('tab', { name: '다음 주 1' })); expect(within(el).getByText('다음')).toBeTruthy(); expect(within(el).queryByText('이번')).toBeNull(); expect(el.querySelector('[data-today]')).toBeNull();
+    fireEvent.click(within(el).getByRole('button', { name: '다음 주 1건 보기' })); expect(within(el).getByText('다음')).toBeTruthy(); expect(within(el).queryByText('이번')).toBeNull(); expect(el.querySelector('[data-today]')).toBeNull();
   });
   it('다음 주까지 비면 그 줄에 다음 일정의 날짜와 회사를 적어, 언제인지는 잃지 않는다', () => {
     render(<Dashboard records={[row('마바', { demandForecastStart: '2027-01-20' })]} meta={okMeta} today="2026-12-27" />);
@@ -1436,7 +1444,7 @@ describe('위쪽 문장에서 누른 목록은 그 단계 탭과 같은 양식',
   it.each([['수요예측', 'filed', { demandForecastStart: '2027-01-05', demandForecastEnd: '2027-01-06' }], ['청약', 'demand_forecast', { demandForecastStart: '2026-12-21', subscriptionStart: '2027-01-05', subscriptionEnd: '2027-01-06' }]])('다음 주 %s', (k, tab, dates) => {
     const r = { ...rec({ name: '가나다' }), dates: { preReviewFiled: '2026-08-01', reviewResult: '2026-10-01', registrationFiled: '2026-12-01', ...dates } } as Parameters<typeof Dashboard>[0]['records'][number];
     const go = (f: () => void) => { render(<Dashboard records={[r]} meta={okMeta} today="2026-12-28" />); f(); const h = screen.getByTestId('list-head').textContent; cleanup(); window.history.replaceState(null, '', '/'); return h; };
-    const picked = go(() => fireEvent.click(screen.getByRole('button', { name: `${k} 1곳` }))), own = go(() => fireEvent.click(stageTabs().find(t => t.textContent!.startsWith(tab === 'filed' ? '신고서 제출' : '수요예측'))!));
+    const picked = go(() => fireEvent.click(screen.getByRole('button', { name: `${k} 1곳` }))), own = go(() => fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(tab === 'filed' ? '신고서 제출' : '수요예측'))!));
     expect(own).toContain('희망공모가'); expect(own).toContain('청약일'); expect(picked).toBe(own);
   });
 });
@@ -1447,7 +1455,7 @@ describe('위쪽 문장의 나머지 항목도 맞는 탭의 양식으로 연다
   const r = (dates: object, o: object = {}) => ({ ...rec({ name: '가나다' }), dates, ...o }) as unknown as R;
   const open = (rs: R[], btn: RegExp | null, tab: string) => {
     render(<Dashboard records={rs} meta={okMeta} today="2026-12-28" />);
-    fireEvent.click(stageTabs().find(t => t.textContent!.startsWith(btn ? '예비심사 중' : tab))!);   // 다른 탭을 보던 중이어도 맞는 탭으로 간다
+    fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(btn ? '예비심사 중' : tab))!);   // 다른 탭을 보던 중이어도 맞는 탭으로 간다
     if (btn) fireEvent.click(screen.getAllByRole('button', { name: btn })[0]);
     const h = screen.getByTestId('list-head').textContent!, n = screen.getAllByTestId('company-row').length; cleanup(); window.history.replaceState(null, '', '/'); return [h, n];
   };
@@ -1466,7 +1474,7 @@ describe('위쪽 문장의 나머지 항목도 맞는 탭의 양식으로 연다
 describe('회사가 없는 탭의 표 머리', () => {
   it('칸 이름은 그대로 두고, 값이 없을 때만 같은 간격으로 놓는다', () => {
     render(<Dashboard records={[{ ...rec({ name: '가나다' }), dates: { preReviewFiled: '2026-12-01' }, reviewOutcome: undefined } as never]} meta={okMeta} today="2026-12-28" />);
-    const tab = (x: string) => fireEvent.click(stageTabs().find(t => t.textContent!.startsWith(x))!), head = () => screen.getByTestId('list-head');
+    const tab = (x: string) => fireEvent.click(screen.getAllByRole('tab').find(t => t.textContent!.startsWith(x))!), head = () => screen.getByTestId('list-head');
     tab('청약'); expect(head().hasAttribute('data-empty')).toBe(true); expect(head().textContent).toContain('상장예정일');
     tab('예비심사 중'); expect(head().hasAttribute('data-empty')).toBe(false);
     expect(readFileSync('src/components/dashboard.module.css', 'utf-8')).toMatch(/\.listhead\[data-empty\] \{ display: flex; justify-content: space-between;/);

@@ -407,24 +407,43 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
+/** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
-  const [pick, setPick] = useState<'now' | 'next' | null>(null);
+  const [pick, setPick] = useState<Week | null>(null), [leaving, setLeaving] = useState<Week | null>(null);
+  const front = useRef<HTMLDivElement>(null), back = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
-  const count = (k: 'now' | 'next') => weeks[k].reduce((n, d) => n + d.events.length, 0);
+  const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
+  const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
+  // 앞으로 나오는 카드는 뒤에서 위로 빠졌다가 앞에 내려앉고, 물러나는 카드는 아래로 비켰다가 뒤로 들어간다
+  useEffect(() => {
+    const f = front.current, b = back.current, h = from.current; from.current = null;
+    if (h == null || !f || !b || typeof f.animate !== 'function') return;
+    const behind = 'translate(var(--peek), calc(var(--peek) * -1))', up = 'translate(var(--peek), -56px)', down = 'translate(-8px, 30px)', dim = 'brightness(.87)', lit = 'brightness(1)', o = 'ease-out', io = 'ease-in-out';
+    const run = [f.animate([{ transform: behind, filter: dim, zIndex: 1, height: `${h}px`, overflow: 'hidden', easing: o }, { transform: up, filter: dim, zIndex: 1, offset: .44 }, { transform: up, filter: dim, zIndex: 3, offset: .45, easing: io }, { transform: 'none', filter: lit, zIndex: 3, height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: 620 }),
+      b.animate([{ transform: 'none', filter: lit, zIndex: 2, easing: o }, { transform: down, filter: lit, zIndex: 2, offset: .44 }, { transform: down, filter: lit, zIndex: 1, offset: .45, easing: io }, { transform: behind, filter: dim, zIndex: 1 }], { duration: 620 })];
+    run[0].onfinish = () => setLeaving(null);
+    return () => run.forEach(a => a.cancel());
+  }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
-  const on = pick ?? (count('now') ? 'now' : 'next'), days = weeks[on];   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
+  const swap = () => { if (front.current && typeof front.current.animate === 'function') { from.current = front.current.offsetHeight; setLeaving(on); } setPick(other); };
+  const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} {count(k === 'now' ? 'next' : 'now')}건 보기</button>} />;
+  return (
+    <div data-testid="week" className={s.weekDeck}>
+      <div ref={back} data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" inert>{leaving && card(leaving)}</div>
+      <div ref={front} data-card="front" className={s.weekTop}>{card(on)}</div>
+    </div>
+  );
+}
+
+type Week = 'now' | 'next';
+const WEEK = { now: '이번 주', next: '다음 주' } as const;
+function WeekCard({ days, week, rows, today, changes, more }: { days: ReturnType<typeof nextWeekDays>; week: Week; rows: IpoRecord[]; today: string; changes: Record<string, ScheduleChange[]>; more: ReactNode }) {
   const byId = new Map(rows.map(r => [r.id, r]));
   return (
-    <div data-testid="week" className={s.weekTop}>
-      <div className={s.weekHead}>
-        <h3 className={s.asideTitle}>공모주 일정</h3>
-        <div className={s.weekTabs} role="tablist" aria-label="일정을 볼 주">
-          {([['now', '이번 주'], ['next', '다음 주']] as const).map(([k, label]) => (
-            <button key={k} type="button" role="tab" aria-selected={on === k} className={on === k ? s.on : ''} onClick={() => setPick(k)}>{label} <small>{count(k)}</small></button>))}
-          <SlideLine />
-        </div>
-      </div>
-      {!count(on) ? <p className={s.weekNone}>{on === 'now' ? '이번 주' : '다음 주'} 공모 일정 없음</p> : <div className={s.sched}>
+    <>
+      <div className={s.weekHead}><h3 className={s.asideTitle}>{WEEK[week]} 공모주 일정</h3>{more}</div>
+      {days.every(d => !d.events.length) ? <p className={s.weekNone}>{WEEK[week]} 공모 일정 없음</p> : <div className={s.sched}>
         {days.map(d => (
           <div key={d.date} className={`${s.day} ${d.date === today ? s.today : ''}`} data-today={d.date === today ? '' : undefined}>
             <div className={s.d}>{fmtMD(d.date)}<small>{DOW[new Date(`${d.date}T00:00:00Z`).getUTCDay()]}</small>{d.date === today && <em className={s.todayMark}>오늘</em>}</div>
@@ -436,7 +455,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
           </div>
         ))}
       </div>}
-    </div>
+    </>
   );
 }
 

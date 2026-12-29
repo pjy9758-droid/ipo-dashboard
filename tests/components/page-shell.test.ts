@@ -652,5 +652,16 @@ describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 �
   it('달까지 적은 날짜와 요일이 한 줄에 들어갈 너비를 준다', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf8');
     expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 66px minmax\(0, 1fr\); \} \}/);
+    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 58px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
+  });
+});
+
+describe('겹친 일정 카드 (2026-12-29)', () => {
+  const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+  it('뒤 카드는 한 톤 어두워 겹친 것이 보이고, 긴 이름은 옆 칸으로 넘어가지 않고 꼬리표 아랫줄로 내려간다', () => {
+    expect(css).toMatch(/\.weekDeck \.weekBack \{[^}]*filter: brightness\(\.8\d\)/);
+    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; \}/);   // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
+    expect(css).toMatch(/\.weekDeck \.weekTop \{[^}]*border: 1px solid/);
+    expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
   });
 });
