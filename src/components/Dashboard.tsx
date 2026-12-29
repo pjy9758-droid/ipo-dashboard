@@ -412,7 +412,6 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
-/** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
 /** 휴대폰, PC 모두 위아래로 돈다 (사용자 결정, 2026-12-30). 휴대폰 카드는 길고 화면에 꽉 차 원근을 약하게 준다: 세면 가까워진 쪽이 옆으로 넘친다 */
 const turnTo = (deg: number) => `perspective(${window.innerWidth > 960 ? window.innerWidth * 3 : 12000}px) rotateX(${deg}deg)`;
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
@@ -421,7 +420,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 한 장짜리 카드를 위아래로 뒤집는다(옆으로 돌리면 카드가 길어 정신없다): 모로 서서 안 보이는 순간에 내용을 바꾸고 마저 돈다. 상자 높이는 그 사이 이어 준다 (사용자 요청, 2026-12-30)
+  // 누르면 내용을 바로 바꾸고 새 면이 위아래로 한 번에 펴진다. 접혔다 펴지는 두 동작은 정신없어 뒤 절반만 남겼다. 상자 높이는 그 사이 이어 준다 (사용자 결정, 2026-12-30)
   const time = () => (window.innerWidth <= 960 ? 230 : 190);
   useEffect(() => () => turning.current?.cancel(), []);
   useLayoutEffect(() => {
@@ -434,8 +433,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   const swap = () => {
     const f = front.current; if (turning.current) return;
     if (!f || typeof f.animate !== 'function') { setPick(other); return; }
-    const side = other === 'next' ? 90 : -90, a = f.animate([{ transform: turnTo(0) }, { transform: turnTo(side) }], { duration: time(), easing: 'cubic-bezier(.6, 0, .9, .5)' });
-    turning.current = a; a.onfinish = () => { from.current = { h: f.offsetHeight, side }; setPick(other); };
+    from.current = { h: f.offsetHeight, side: other === 'next' ? 90 : -90 }; setPick(other);
   };
   const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
