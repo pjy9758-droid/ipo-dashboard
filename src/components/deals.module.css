@@ -101,3 +101,6 @@
   .dealT th:nth-child(7), .dealT td:nth-child(7), .dealT th:nth-child(8), .dealT td:nth-child(8), .dealT th:nth-child(9), .dealT td:nth-child(9), .dealT th:nth-child(12), .dealT td:nth-child(12) { display: none; }
   .uw.uw { display: inline; }
 }
+/* 휴대폰: 여섯 숫자를 세 칸 두 줄로 (두 칸 세 줄은 화면의 절반을 차지했다) */
+@media (max-width: 640px) { .six.six { grid-template-columns: repeat(3, auto); justify-content: space-between; } .six.six > div:nth-child(n) { padding-left: 0; border-left: 0; } .six.six span { white-space: nowrap; letter-spacing: -.03em; } }
+@media (max-width: 340px) { .six.six span { font-size: 11px; } }

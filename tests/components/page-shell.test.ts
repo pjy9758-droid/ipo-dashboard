@@ -700,3 +700,11 @@ describe('상장 유형 고르기 (사용자 지적, 2026-12-29)', () => {
   it('순서는 한 곳(ALL_TYPES)에서만 정한다: 화면마다 일반, 스팩 / 일반, 스팩합병으로 달랐다', () => { for (const f of ['Dashboard', 'ListingsBoard', 'LeagueBoard', 'BrokerBoard', 'StatsBoard']) { const t = readFileSync(`src/components/${f}.tsx`, 'utf8'); expect([f, /\['general', '/.test(t), t.includes('ALL_TYPES')]).toEqual([f, false, true]); } });
   it('휴대폰에서 누른 뒤 글자가 빨갛게 남지 않는다: 마우스를 올렸을 때의 색은 마우스가 있는 기기만', () => { const g = readFileSync('src/app/globals.css', 'utf8'); expect(g).toMatch(/@media \(hover: hover\) \{[^@]*button\[data-check\]:hover \{ color: var\(--accent\) !important; \}/); expect(g.match(/button\[data-check\]:hover/g)).toHaveLength(1); });
 });
+
+describe('휴대폰의 숫자 요약 상자 (사용자 요청, 2026-12-30: 너무 커서 줄임)', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf8');
+  it('휴대폰에서는 줄 여백과 숫자를 줄이고, 유사 딜 찾기의 여섯 칸은 세 칸 두 줄로 놓는다', () => {
+    expect(css('listings')).toMatch(/@media \(max-width: 640px\) \{ \.avgs > div\.?[^{]*\{ padding-top: 7px; padding-bottom: 7px; \} \.avgs b \{ font-size: 20px;/);
+    expect(css('deals')).toMatch(/@media \(max-width: 640px\) \{ \.six\.six \{ grid-template-columns: repeat\(3, auto\); justify-content: space-between;/);
+  });
+});

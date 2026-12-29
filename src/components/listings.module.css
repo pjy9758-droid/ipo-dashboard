@@ -146,3 +146,4 @@ th[aria-sort] .sortBtn { color: var(--g900); }
 [data-box].monthly { min-height: 0; }
 
 .avgs small { display: block; margin-top: 2px; font-size: var(--t-help); color: var(--g500); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .avgs > div { padding-top: 7px; padding-bottom: 7px; } .avgs b { font-size: 20px; margin-top: 1px; } .avgs span { font-size: 12px; } }
