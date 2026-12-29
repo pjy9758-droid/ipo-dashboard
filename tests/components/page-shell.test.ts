@@ -665,3 +665,10 @@ describe('겹친 일정 카드 (2026-12-29)', () => {
     expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
   });
 });
+
+describe('월별 예비심사 막대 위 숫자 (2026-12-29: 평균 점선이 숫자를 지나갔다)', () => {
+  it('숫자 뒤에 상자와 같은 색을 깔아 점선이 비치지 않는다', () => {
+    const css = readFileSync('src/components/dashboard.module.css', 'utf8');
+    expect(css.match(/\.pairCol em \{[^}]*\}/)![0]).toMatch(/z-index: 2;.*background: var\(--box\);/);
+  });
+});
