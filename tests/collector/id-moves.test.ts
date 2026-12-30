@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { ID_DIRS, moveIds } from '../../collector/sources/id-moves';
+import { ID_DIRS, ID_FILES, moveIds } from '../../collector/sources/id-moves';
 
 describe('moveIds', () => {
   it('moves keyed data from a merged-away id to the kept id, in byId files and plain maps', () => {
@@ -35,5 +35,12 @@ describe('moveIds', () => {
   });
   it('moves the risk summaries by default', () => {
     expect(ID_DIRS).toContain('data/risk-text');
+  });
+  it('인수수수료, 신주·구주, 유통물량, 연혁, 조건도 함께 옮긴다', () => {
+    for (const f of ['final-terms', 'float', 'history', 'offer-fees', 'offer-split', 'syndicates', 'track-basis', 'read-docs/themes', 'read-docs/risks', 'read-docs/riskText', 'read-docs/track', 'read-docs/history', 'read-docs/grades']) expect(ID_FILES).toContain(`data/${f}.json`);
+  });
+  it('회사마다 한 줄인 파일은 그 모양을 지킨다', () => {
+    const d = mkdtempSync(join(tmpdir(), 'mv-')), f = join(d, 'history.json'); writeFileSync(f, '{"v":1,"byId":{\n"a":[1],\n"n1":[2]\n}}\n');
+    moveIds({ n1: 'k1' }, [f]); expect(readFileSync(f, 'utf-8')).toBe('{"v":1,"byId":{\n"a":[1],\n"k1":[2]\n}}\n');
   });
 });

@@ -50,13 +50,13 @@ describe('발행실적보고서에서 옮긴 인수단 (사용자 요청, 2026-1
     expect(x.offer.syndicate).toEqual([{ name: '삼성증권', role: '대표', shares: 10, amount: 100 }]); expect(y).toBe(b);
   });
   it('공모한 회사(일반, 스팩, 리츠) 가운데 인수인이 빈 곳이 없고, 옮긴 금액은 공모금액과 맞으며, 역할과 접수번호가 있다', () => {
-    const rs = loadRecords(), by = new Map(rs.map(r => [r.id, r])); expect(Object.keys(file)).toHaveLength(66);
+    const rs = loadRecords(), by = new Map(rs.map(r => [r.id, r])); expect(Object.keys(file)).toHaveLength(62);
     for (const [id, v] of Object.entries(file)) { const r = by.get(id)!; expect(r.name).toBeTruthy(); expect(v.no).toMatch(/^\d{14}$/); expect(v.list.every(m => /^(대표|공동|인수)$/.test(m[1]))).toBe(true);
       expect(Math.abs(v.list.reduce((a, m) => a + m[3], 0) / r.offer.amountKrw! - 1), r.name).toBeLessThan(.001); expect(r.offer.syndicate!.map(m => m.name)).toEqual(v.list.map(m => m[0])); }
     expect(rs.filter(r => ['general', 'spac', 'reit'].includes(r.listingType) && r.dates.listing && r.dates.listing >= '2016' && r.dates.listing <= '2026-12-29' && r.offer.amountKrw && !r.offer.syndicate?.length).map(r => r.name)).toEqual([]);
   });
   it('오렌지라이프는 삼성 3,593억, 모간스탠리 3,593억, 골드만삭스 2,211억', () => {
-    const r = loadRecords().find(x => x.id === 'n02a90320-20170323')!; expect(r.offer.syndicate!.slice(0, 3).map(m => [m.role, Math.round(m.amount! / 1e8)])).toEqual([['대표', 3593], ['대표', 3593], ['공동', 2211]]); expect(feeTotal(r)).toBe(11_055_000_000);
+    const r = loadRecords().find(x => x.name === '오렌지라이프')!; expect(r.offer.syndicate!.slice(0, 3).map(m => [m.role, Math.round(m.amount! / 1e8)])).toEqual([['대표', 3593], ['대표', 3593], ['공동', 2211]]); expect(feeTotal(r)).toBe(11_055_000_000);
   });
   it('스팩은 수수료까지, 롯데리츠는 한투·노무라·홍콩상하이가 1,075억씩', () => {
     const rs = loadRecords(), f = (n: string) => rs.find(x => x.name === n)!.offer.syndicate!; expect(f('엔에이치스팩20호').map(m => [m.role, m.amount, m.fee])).toEqual([['대표', 40_000_000_000, 800_000_000]]);

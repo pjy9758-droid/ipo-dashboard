@@ -291,3 +291,27 @@ describe('이름을 바꾼 회사가 두 번 나오던 것 (2026-12-29: 아이�
     for (const o of [{ dates: { ...dates, listing: '2017-05-12' } }, { dates: { ...dates, registrationFiled: '2017-03-24' } }, { offer: { underwriters: ['다른증권'], finalPrice: 33000 } }, { corpCode: '99999999' }, { market: 'KOSDAQ' }]) expect(joinRenamed([old(), now(o)]).kept).toHaveLength(2);
   });
 });
+
+describe('옛 이름 심사 기록과 새 이름 공모 기록이 따로 남던 것 (2026-12-30: 티슈진, 피비파마, 미투젠)', () => {
+  const uw = ['삼성증권(주)'];
+  const old = (o: object = {}) => ({ id: 'na47d3b81-20200528', name: '피비파마', market: 'KOSPI', listingType: 'general', dates: { preReviewFiled: '2020-05-28', reviewResult: '2020-11-03', listing: '2021-02-05' }, offer: { underwriters: uw, finalPrice: 32000 }, results: {}, prices: { firstDayClose: 32800 }, links: { kind: 'k' }, reviewOutcome: 'approved', ...o }) as never;
+  const now = (o: object = {}) => ({ id: '01510489-20201111', name: '프레스티지바이오파마', market: 'KOSPI', listingType: 'general', corpCode: '01510489', dates: { registrationFiled: '2020-11-11', subscriptionStart: '2021-01-25', listing: '2021-02-05' }, offer: { underwriters: uw, finalPrice: 32000, amountKrw: 490932000000 }, results: { institutionalCompetition: 819.76 }, prices: {}, links: { dart: 'd' }, ...o }) as never;
+  it('상장일, 시장, 확정공모가, 주관사가 같으면 한 회사로 합치고 심사와 공모 값을 모두 남긴다', () => {
+    const { kept, moves } = joinRenamed([old(), now()]); expect(kept).toHaveLength(1); expect(moves).toEqual({ '01510489-20201111': 'na47d3b81-20200528' });
+    expect(kept[0]).toMatchObject({ name: '프레스티지바이오파마', formerNames: ['피비파마'], corpCode: '01510489', dates: { reviewResult: '2020-11-03', subscriptionStart: '2021-01-25' }, offer: { amountKrw: 490932000000 }, prices: { firstDayClose: 32800 }, links: { kind: 'k', dart: 'd' } });
+  });
+  it('하나라도 다르거나, 이미 자기 공모가 있거나 고유번호가 있으면 두 회사다', () => {
+    for (const o of [{ offer: { underwriters: uw, finalPrice: 31000 } }, { offer: { underwriters: ['다른증권'], finalPrice: 32000 } }, { market: 'KOSDAQ' }, { corpCode: '00000001' }, { dates: { preReviewFiled: '2020-05-28', listing: '2021-02-08' } }, { dates: { preReviewFiled: '2020-05-28', subscriptionStart: '2021-01-20', listing: '2021-02-05' } }]) expect(joinRenamed([old(o), now()]).kept).toHaveLength(2);
+  });
+  it('스팩은 표기만 다른 같은 번호일 때만 합친다 (IBKS19호스팩과 IBKS제19호스팩)', () => {
+    const d = { registrationFiled: '2022-07-04', subscriptionStart: '2022-08-16', listing: '2022-08-26' }, sp = (id: string, name: string, dates: object, o: object = {}) => ({ id, name, market: 'KOSDAQ', listingType: 'spac', dates, offer: { underwriters: ['IBK투자증권(주)'], finalPrice: 2000 }, results: {}, prices: {}, links: {}, ...o }) as never;
+    const a = sp('01632851-20220422', 'IBKS19호스팩', { ...d, preReviewFiled: '2022-04-22' }, { corpCode: '01632851' });
+    expect(joinRenamed([a, sp('n93', 'IBKS제19호스팩', d)]).kept).toHaveLength(1); expect(joinRenamed([a, sp('n94', 'IBKS제20호스팩', d)]).kept).toHaveLength(2);
+  });
+  it('저장된 원자료를 다시 합쳐도 같은 회사가 두 번 나오지 않는다', async () => {
+    const { readFileSync } = await import('node:fs'), { loadCorpFill } = await import('../../collector/sources/corp-fill'), { loadBandFill } = await import('../../collector/sources/band-fill');
+    const { records } = mergeSources(JSON.parse(readFileSync('data/raw.json', 'utf-8')), loadCorpFill(), loadBandFill()), names = new Set(records.map(r => r.name));
+    for (const n of ['피비파마', '티슈진', '미투젠', '아이엔지생명', '엘비루셈', '바이옵트로', 'IBKS19호스팩']) expect(names.has(n), n).toBe(false);
+    for (const n of ['프레스티지바이오파마', '코오롱티슈진', '고스트스튜디오', '오렌지라이프', 'LB루셈', 'NPX', 'IBKS제19호스팩']) expect(records.filter(r => r.name === n), n).toHaveLength(1);
+  }, 30_000);
+});

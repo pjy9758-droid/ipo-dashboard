@@ -9385,7 +9385,7 @@
  },
  {
   "id": "00176792-20170209",
-  "name": "아이엔지생명",
+  "name": "오렌지라이프",
   "market": "KOSPI",
   "listingType": "general",
   "dates": {
@@ -9452,7 +9452,8 @@
     "model": "PBR",
     "multiple": 0.72
    },
-   "finalPrice": 33000
+   "finalPrice": 33000,
+   "amountKrw": 1105500000000
   },
   "results": {
    "institutionalCompetition": 3.97
@@ -9509,7 +9510,10 @@
     "netIncome": 223486
    }
   ],
-  "track": "general"
+  "track": "general",
+  "formerNames": [
+   "아이엔지생명"
+  ]
  },
  {
   "id": "01236286-20170210",
@@ -13224,13 +13228,19 @@
  },
  {
   "id": "n34fcfa1e-20170614",
-  "name": "티슈진",
+  "name": "코오롱티슈진",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2017-06-14",
    "reviewResult": "2017-08-31",
-   "listing": "2017-11-06"
+   "listing": "2017-11-06",
+   "registrationFiled": "2017-09-08",
+   "demandForecastStart": "2017-10-17",
+   "demandForecastEnd": "2017-10-18",
+   "subscriptionStart": "2017-10-23",
+   "subscriptionEnd": "2017-10-24",
+   "refund": "2017-10-26"
   },
   "offer": {
    "underwriters": [
@@ -13238,9 +13248,24 @@
    ],
    "priceBandLow": 16000,
    "priceBandHigh": 27000,
-   "finalPrice": 27000
+   "finalPrice": 27000,
+   "amountKrw": 202500000000,
+   "valuation": {
+    "model": "PER",
+    "multiple": 28.6
+   }
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 299.49,
+   "lockupRatio": 0.2245,
+   "bids": {
+    "above": 49,
+    "top": 0,
+    "within": 605,
+    "bottom": 0,
+    "below": 1
+   }
+  },
   "prices": {
    "firstDayClose": 85560,
    "adjOfferPrice": 54101,
@@ -13252,7 +13277,8 @@
    "latestDate": "2026-12-21"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170131000012"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20170131000012",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170908000204"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -13261,7 +13287,12 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "track": "general",
+  "formerNames": [
+   "티슈진"
+  ],
+  "corpCode": "01245062"
  },
  {
   "id": "00961774-20170615",
@@ -34268,13 +34299,19 @@
  },
  {
   "id": "n70584972-20190725",
-  "name": "미투젠",
+  "name": "고스트스튜디오",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2019-07-25",
    "reviewResult": "2019-10-24",
-   "listing": "2020-08-18"
+   "listing": "2020-08-18",
+   "registrationFiled": "2020-07-09",
+   "demandForecastStart": "2020-07-30",
+   "demandForecastEnd": "2020-07-31",
+   "subscriptionStart": "2020-08-05",
+   "subscriptionEnd": "2020-08-06",
+   "refund": "2020-08-07"
   },
   "offer": {
    "underwriters": [
@@ -34282,9 +34319,21 @@
    ],
    "priceBandLow": 21000,
    "priceBandHigh": 27000,
-   "finalPrice": 27000
+   "finalPrice": 27000,
+   "amountKrw": 86378000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 1114.56,
+   "lockupRatio": 0.013500000000000002,
+   "bids": {
+    "above": 273,
+    "top": 0,
+    "within": 928,
+    "bottom": 0,
+    "below": 0
+   },
+   "retailCompetition": 1010.866935483871
+  },
   "prices": {
    "firstDayClose": 25500,
    "month1": 30050,
@@ -34295,7 +34344,8 @@
    "latestDate": "2026-12-21"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190129000016"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20190129000016",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200709000349"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -34304,7 +34354,12 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "track": "general",
+  "formerNames": [
+   "미투젠"
+  ],
+  "corpCode": "01416235"
  },
  {
   "id": "00450010-20190725",
@@ -42998,13 +43053,18 @@
  },
  {
   "id": "na47d3b81-20200528",
-  "name": "피비파마",
+  "name": "프레스티지바이오파마",
   "market": "KOSPI",
   "listingType": "general",
   "dates": {
    "preReviewFiled": "2020-05-28",
    "reviewResult": "2020-11-03",
-   "listing": "2021-02-05"
+   "listing": "2021-02-05",
+   "registrationFiled": "2020-11-11",
+   "demandForecastStart": "2021-01-19",
+   "demandForecastEnd": "2021-01-20",
+   "subscriptionStart": "2021-01-25",
+   "subscriptionEnd": "2021-01-26"
   },
   "offer": {
    "underwriters": [
@@ -43012,9 +43072,21 @@
    ],
    "priceBandLow": 25000,
    "priceBandHigh": 32000,
-   "finalPrice": 32000
+   "finalPrice": 32000,
+   "amountKrw": 490932000000
   },
-  "results": {},
+  "results": {
+   "institutionalCompetition": 819.76,
+   "lockupRatio": 0.1931,
+   "bids": {
+    "above": 750,
+    "top": 0,
+    "within": 225,
+    "bottom": 0,
+    "below": 0
+   },
+   "retailCompetition": 237.12799609428978
+  },
   "prices": {
    "firstDayClose": 32800,
    "month1": 32700,
@@ -43025,7 +43097,8 @@
    "latestDate": "2026-12-21"
   },
   "links": {
-   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200331000201"
+   "kind": "https://kind.krx.co.kr/listinvstg/listinvstgcom.do?method=searchListInvstgCorpDetail&bizProcNo=20200331000201",
+   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201111000249"
   },
   "reviewOutcome": "approved",
   "preReview": {
@@ -43034,7 +43107,39 @@
    ],
    "result": "상장 승인",
    "type": "신규상장"
-  }
+  },
+  "statements": [
+   {
+    "year": 2020,
+    "assets": 133,
+    "liabilities": 19,
+    "equity": 115,
+    "operatingIncome": -9,
+    "netIncome": -13
+   },
+   {
+    "year": 2019,
+    "assets": 89,
+    "liabilities": 39,
+    "equity": 50,
+    "revenue": 2,
+    "operatingIncome": -4,
+    "netIncome": -1
+   },
+   {
+    "year": 2018,
+    "assets": 37,
+    "liabilities": 12,
+    "equity": 25,
+    "operatingIncome": -3,
+    "netIncome": -2
+   }
+  ],
+  "track": "general",
+  "formerNames": [
+   "피비파마"
+  ],
+  "corpCode": "01510489"
  },
  {
   "id": "00148470-20200529",
@@ -51455,7 +51560,7 @@
  },
  {
   "id": "00527011-20210302",
-  "name": "엘비루셈",
+  "name": "LB루셈",
   "market": "KOSDAQ",
   "listingType": "general",
   "dates": {
@@ -51466,7 +51571,9 @@
    "payment": "2021-06-07",
    "allotmentNotice": "2021-06-07",
    "listing": "2021-06-11",
-   "registrationFiled": "2021-04-28"
+   "registrationFiled": "2021-04-28",
+   "demandForecastStart": "2021-05-26",
+   "demandForecastEnd": "2021-05-27"
   },
   "offer": {
    "underwriters": [
@@ -51503,7 +51610,8 @@
      26.16
     ]
    },
-   "finalPrice": 14000
+   "finalPrice": 14000,
+   "amountKrw": 84000000000
   },
   "results": {
    "institutionalCompetition": 1419.23,
@@ -51539,7 +51647,10 @@
    "type": "신규상장"
   },
   "corpCode": "00527011",
-  "track": "general"
+  "track": "general",
+  "formerNames": [
+   "엘비루셈"
+  ]
  },
  {
   "id": "01409095-20210309",
@@ -58484,7 +58595,7 @@
  },
  {
   "id": "01037542-20210811",
-  "name": "바이옵트로",
+  "name": "NPX",
   "market": "KOSDAQ",
   "listingType": "transfer",
   "dates": {
@@ -58496,7 +58607,9 @@
    "refund": "2021-11-12",
    "allotmentNotice": "2021-11-12",
    "listing": "2021-11-18",
-   "registrationFiled": "2021-10-08"
+   "registrationFiled": "2021-10-08",
+   "demandForecastStart": "2021-11-03",
+   "demandForecastEnd": "2021-11-04"
   },
   "offer": {
    "underwriters": [
@@ -58524,7 +58637,8 @@
      38.97
     ]
    },
-   "finalPrice": 7500
+   "finalPrice": 7500,
+   "amountKrw": 7500000000
   },
   "results": {
    "institutionalCompetition": 205.12,
@@ -58560,7 +58674,10 @@
    "type": "이전상장"
   },
   "corpCode": "01037542",
-  "track": "general"
+  "track": "general",
+  "formerNames": [
+   "바이옵트로"
+  ]
  },
  {
   "id": "01580178-20210812",
@@ -67688,7 +67805,7 @@
  },
  {
   "id": "01632851-20220422",
-  "name": "IBKS19호스팩",
+  "name": "IBKS제19호스팩",
   "market": "KOSDAQ",
   "listingType": "spac",
   "dates": {
@@ -67699,7 +67816,9 @@
    "payment": "2022-08-19",
    "allotmentNotice": "2022-08-19",
    "listing": "2022-08-26",
-   "registrationFiled": "2022-07-04"
+   "registrationFiled": "2022-07-04",
+   "demandForecastStart": "2022-08-09",
+   "demandForecastEnd": "2022-08-10"
   },
   "offer": {
    "underwriters": [
@@ -67743,7 +67862,8 @@
     "institution": 0,
     "retail": 100
    },
-   "finalPrice": 2000
+   "finalPrice": 2000,
+   "amountKrw": 9500000000
   },
   "results": {
    "institutionalCompetition": 1172.7,
@@ -134694,33 +134814,6 @@
   "track": "general"
  },
  {
-  "id": "n02a90320-20170323",
-  "name": "오렌지라이프",
-  "market": "KOSPI",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2017-03-23",
-   "demandForecastStart": "2017-04-06",
-   "demandForecastEnd": "2017-04-21",
-   "subscriptionStart": "2017-04-27",
-   "subscriptionEnd": "2017-04-28",
-   "listing": "2017-05-11"
-  },
-  "offer": {
-   "underwriters": [
-    "삼성증권(주)",
-    "모간스탠리인터내셔날증권회사 서울지점"
-   ],
-   "finalPrice": 33000,
-   "amountKrw": 1105500000000,
-   "priceBandLow": 31500,
-   "priceBandHigh": 40000
-  },
-  "results": {},
-  "prices": {},
-  "links": {}
- },
- {
   "id": "01179608-20170327",
   "name": "포인트엔지니어링",
   "market": "KOSDAQ",
@@ -135109,51 +135202,6 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170824000172"
   },
   "corpCode": "01243161",
-  "track": "general"
- },
- {
-  "id": "01245062-20170908",
-  "name": "코오롱티슈진",
-  "market": "KOSDAQ",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2017-09-08",
-   "demandForecastStart": "2017-10-17",
-   "demandForecastEnd": "2017-10-18",
-   "subscriptionStart": "2017-10-23",
-   "subscriptionEnd": "2017-10-24",
-   "listing": "2017-11-06",
-   "refund": "2017-10-26"
-  },
-  "offer": {
-   "underwriters": [
-    "엔에이치투자증권(주)"
-   ],
-   "finalPrice": 27000,
-   "amountKrw": 202500000000,
-   "priceBandLow": 16000,
-   "priceBandHigh": 27000,
-   "valuation": {
-    "model": "PER",
-    "multiple": 28.6
-   }
-  },
-  "results": {
-   "institutionalCompetition": 299.49,
-   "lockupRatio": 0.2245,
-   "bids": {
-    "above": 49,
-    "top": 0,
-    "within": 605,
-    "bottom": 0,
-    "below": 1
-   }
-  },
-  "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170908000204"
-  },
-  "corpCode": "01245062",
   "track": "general"
  },
  {
@@ -137723,48 +137771,6 @@
   "links": {}
  },
  {
-  "id": "01416235-20200709",
-  "name": "고스트스튜디오",
-  "market": "KOSDAQ",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2020-07-09",
-   "demandForecastStart": "2020-07-30",
-   "demandForecastEnd": "2020-07-31",
-   "subscriptionStart": "2020-08-05",
-   "subscriptionEnd": "2020-08-06",
-   "listing": "2020-08-18",
-   "refund": "2020-08-07"
-  },
-  "offer": {
-   "underwriters": [
-    "미래에셋증권 주식회사"
-   ],
-   "finalPrice": 27000,
-   "amountKrw": 86378000000,
-   "priceBandLow": 21000,
-   "priceBandHigh": 27000
-  },
-  "results": {
-   "institutionalCompetition": 1114.56,
-   "lockupRatio": 0.013500000000000002,
-   "bids": {
-    "above": 273,
-    "top": 0,
-    "within": 928,
-    "bottom": 0,
-    "below": 0
-   },
-   "retailCompetition": 1010.866935483871
-  },
-  "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20200709000349"
-  },
-  "corpCode": "01416235",
-  "track": "general"
- },
- {
   "id": "01476219-20200731",
   "name": "코스텍시스",
   "market": "KOSDAQ",
@@ -137908,74 +137914,6 @@
   "results": {},
   "prices": {},
   "links": {}
- },
- {
-  "id": "01510489-20201111",
-  "name": "프레스티지바이오파마",
-  "market": "KOSPI",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2020-11-11",
-   "demandForecastStart": "2021-01-19",
-   "demandForecastEnd": "2021-01-20",
-   "subscriptionStart": "2021-01-25",
-   "subscriptionEnd": "2021-01-26",
-   "listing": "2021-02-05"
-  },
-  "offer": {
-   "underwriters": [
-    "삼성증권(주)"
-   ],
-   "finalPrice": 32000,
-   "amountKrw": 490932000000,
-   "priceBandLow": 25000,
-   "priceBandHigh": 32000
-  },
-  "results": {
-   "institutionalCompetition": 819.76,
-   "lockupRatio": 0.1931,
-   "bids": {
-    "above": 750,
-    "top": 0,
-    "within": 225,
-    "bottom": 0,
-    "below": 0
-   },
-   "retailCompetition": 237.12799609428978
-  },
-  "prices": {},
-  "links": {
-   "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20201111000249"
-  },
-  "corpCode": "01510489",
-  "statements": [
-   {
-    "year": 2020,
-    "assets": 133,
-    "liabilities": 19,
-    "equity": 115,
-    "operatingIncome": -9,
-    "netIncome": -13
-   },
-   {
-    "year": 2019,
-    "assets": 89,
-    "liabilities": 39,
-    "equity": 50,
-    "revenue": 2,
-    "operatingIncome": -4,
-    "netIncome": -1
-   },
-   {
-    "year": 2018,
-    "assets": 37,
-    "liabilities": 12,
-    "equity": 25,
-    "operatingIncome": -3,
-    "netIncome": -2
-   }
-  ],
-  "track": "general"
  },
  {
   "id": "01505186-20201116",
@@ -138249,33 +138187,6 @@
   "track": "general"
  },
  {
-  "id": "nabbd7bae-20210428",
-  "name": "LB루셈",
-  "market": "KOSDAQ",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2021-04-28",
-   "demandForecastStart": "2021-05-26",
-   "demandForecastEnd": "2021-05-27",
-   "subscriptionStart": "2021-06-02",
-   "subscriptionEnd": "2021-06-03",
-   "listing": "2021-06-11"
-  },
-  "offer": {
-   "underwriters": [
-    "한국투자증권(주)",
-    "KB증권(주)"
-   ],
-   "finalPrice": 14000,
-   "amountKrw": 84000000000,
-   "priceBandLow": 12000,
-   "priceBandHigh": 14000
-  },
-  "results": {},
-  "prices": {},
-  "links": {}
- },
- {
   "id": "n1fa55d6b-20210630",
   "name": "디앤디플랫폼리츠",
   "market": "KOSPI",
@@ -138399,32 +138310,6 @@
    ],
    "finalPrice": 5000,
    "amountKrw": 140500000000
-  },
-  "results": {},
-  "prices": {},
-  "links": {}
- },
- {
-  "id": "n1ce7030e-20211008",
-  "name": "NPX",
-  "market": "KOSDAQ",
-  "listingType": "general",
-  "dates": {
-   "registrationFiled": "2021-10-08",
-   "demandForecastStart": "2021-11-03",
-   "demandForecastEnd": "2021-11-04",
-   "subscriptionStart": "2021-11-09",
-   "subscriptionEnd": "2021-11-10",
-   "listing": "2021-11-18"
-  },
-  "offer": {
-   "underwriters": [
-    "한국투자증권(주)"
-   ],
-   "finalPrice": 7500,
-   "amountKrw": 7500000000,
-   "priceBandLow": 7500,
-   "priceBandHigh": 8500
   },
   "results": {},
   "prices": {},
@@ -138698,30 +138583,6 @@
   "prices": {},
   "links": {},
   "corpCode": "01622331"
- },
- {
-  "id": "n93030ca8-20220704",
-  "name": "IBKS제19호스팩",
-  "market": "KOSDAQ",
-  "listingType": "spac",
-  "dates": {
-   "registrationFiled": "2022-07-04",
-   "demandForecastStart": "2022-08-09",
-   "demandForecastEnd": "2022-08-10",
-   "subscriptionStart": "2022-08-16",
-   "subscriptionEnd": "2022-08-17",
-   "listing": "2022-08-26"
-  },
-  "offer": {
-   "underwriters": [
-    "IBK투자증권(주)"
-   ],
-   "finalPrice": 2000,
-   "amountKrw": 9500000000
-  },
-  "results": {},
-  "prices": {},
-  "links": {}
  },
  {
   "id": "n7aac7b30-20220805",
