@@ -9,6 +9,7 @@ import type { ListingIssues } from './listing-issues';
 import type { BizFile } from './business';
 import type { TechGrade, TechGrades } from './tech-grade';
 import { cleanRecords, cleanHoldings } from './clean';
+import type { WithdrawalFile } from './withdrawal';
 import { applyFees, applySyndicates, type FeeFile, type SyndicateFile } from './offer-fee';
 import type { EstimatesFile } from './estimates';
 import { applyRiskTracks, type RiskEntry } from './risks';
@@ -33,13 +34,19 @@ const loadMergers = (): { list: Merger[]; kind?: Record<string, KindMerger> } =>
 const loadFinal = (): FinalFile => existsSync(join(process.cwd(), 'data', 'final-terms.json')) ? read<{ byId: FinalFile }>('final-terms.json').byId : {};
 /** 최종 투자설명서의 인수대가 (npm run split). 아직 없으면 빈 값 */
 const loadFees = (): FeeFile => existsSync(join(process.cwd(), 'data', 'offer-fees.json')) ? read<{ byId: FeeFile }>('offer-fees.json').byId : {};
+/** 공모 철회 이유 (data/withdrawals.json) */
+let reasons: WithdrawalFile | undefined;
+const withReason = (r: IpoRecord): IpoRecord => {
+  reasons ??= existsSync(join(process.cwd(), 'data', 'withdrawals.json')) ? read<{ byId: WithdrawalFile }>('withdrawals.json').byId : {};
+  return reasons[r.id] ? { ...r, withdrawals: reasons[r.id] } : r;
+};
 export const loadRecords = (): IpoRecord[] =>
   applyMergers(applyRiskTracks(
     cleanRecords(applyFees(applySyndicates(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), read<{ byId: SyndicateFile }>('syndicates.json').byId), loadFees()),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),
-  ), loadMergers().list, todayKst(), loadMergers().kind);
+  ), loadMergers().list, todayKst(), loadMergers().kind).map(withReason);
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

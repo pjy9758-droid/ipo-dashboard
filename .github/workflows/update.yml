@@ -130,6 +130,12 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run split
+      - name: Reasons in withdrawal filings (공모 철회 이유)
+        id: withdrawals
+        timeout-minutes: 5
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run withdrawals
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
         id: grades
         timeout-minutes: 15

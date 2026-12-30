@@ -22,6 +22,7 @@
     "mergers": "tsx collector/spac-mergers.ts",
     "grades": "tsx collector/tech-grades.ts",
     "split": "tsx collector/offer-split.ts",
+    "withdrawals": "tsx collector/withdrawals.ts",
     "final": "tsx collector/final-terms.ts",
     "dhistory": "tsx collector/disclosure-history.ts",
     "admin": "tsx collector/admin-pack.ts",

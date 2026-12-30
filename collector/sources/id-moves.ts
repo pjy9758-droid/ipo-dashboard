@@ -4,7 +4,7 @@ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'nod
 const empty = (v: unknown) => v == null || (typeof v === 'object' && v !== null && 'none' in v);
 
 export const ID_FILES = ['ai-briefs', 'ai-peers', 'business', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes',
-  'final-terms', 'float', 'history', 'offer-fees', 'offer-split', 'syndicates', 'track-basis',
+  'final-terms', 'float', 'history', 'offer-fees', 'offer-split', 'syndicates', 'track-basis', 'withdrawals',
   ...['grades', 'history', 'riskText', 'risks', 'themes', 'track'].map(f => `read-docs/${f}`)]   // 이미 읽은 문서 기록: 안 옮기면 같은 문서를 또 읽는다
   .map(f => `data/${f}.json`);
 /** 회사마다 파일 하나(<id>.json)로 둔 자료 */

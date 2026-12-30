@@ -2,6 +2,7 @@
 import { filterOf, toggle } from '@/lib/pick';
 import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
+import { withdrawWhy } from '@/lib/withdrawal';
 import { MarketTag } from './MarketTag';
 import { useMemo } from 'react';
 import Link from 'next/link';
@@ -207,6 +208,7 @@ function MonthlyChart({ rows, note }: { rows: IpoRecord[]; note?: string }) {
 
 const KIND_CLASS: Record<ReviewRow['kind'], string> = { rejected: 'kRejected', withdrawn: 'kWithdrawn', offerWithdrawn: 'kWithdrawn' };
 
+const day = (d?: string) => (d ? fmtYMD(d) : DASH);
 /** 미승인·철회 보기의 표 */
 function ReviewTable({ rows }: { rows: ReviewRow[] }) {
   if (rows.length === 0) return <p className={s.empty}>조건에 맞는 미승인·철회 없음</p>;
@@ -221,14 +223,14 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
         </thead>
         <tbody>
           {rows.map(({ r, kind, days }, i) => (
-            <tr key={r.id} data-testid="review-row">
+            <tr key={r.id} data-testid="review-row" className={s.reviewRow}>
               <td className={s.idx}>{i + 1}</td>
               <td className={s.name}><Link href={`/company/${r.id}/`} title={r.name} {...(r.name.length > 9 ? { 'data-long': '' } : {})}>{r.name}</Link></td>
               <td><MarketTag market={r.market} /></td>
               <td className={s.ind}>{r.financials?.industry ?? DASH}</td>
-              <td><span className={`${s.kind} ${s[KIND_CLASS[kind]]}`}>{REVIEW_KIND_LABEL[kind]}</span></td>
-              <td>{r.dates.preReviewFiled ?? DASH}</td>
-              <td>{kind === 'offerWithdrawn' ? DASH : r.dates.reviewResult ?? DASH}</td>
+              <td><span className={`${s.kind} ${s[KIND_CLASS[kind]]}`}>{REVIEW_KIND_LABEL[kind]}</span>{kind === 'offerWithdrawn' && r.withdrawals?.length ? <small className={s.why} data-testid="review-why">{withdrawWhy(r.withdrawals[0].text).why}</small> : null}</td>
+              <td>{day(r.dates.preReviewFiled)}</td>
+              <td>{day(kind === 'offerWithdrawn' ? r.withdrawals?.[0]?.date : r.dates.reviewResult)}</td>
               <td className={s.r}>{days != null && kind !== 'offerWithdrawn' ? `${days}일` : DASH}</td>
               <td>{leadBrokers(r).join(', ') || DASH}</td>
             </tr>
