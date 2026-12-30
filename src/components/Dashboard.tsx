@@ -434,12 +434,11 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
   // 누르면 내용을 바로 바꾸고 새 면이 위아래로 한 번에 펴진다. 접혔다 펴지는 두 동작은 정신없어 뒤 절반만 남겼다. 상자 높이는 그 사이 이어 준다 (사용자 결정, 2026-12-30)
-  const time = () => (window.innerWidth <= 960 ? 230 : 190);
   useEffect(() => () => turning.current?.cancel(), []);
   useLayoutEffect(() => {
     const f = front.current, t = from.current; from.current = null;
     if (!t || !f) return;
-    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: time(), easing: 'cubic-bezier(.2, .7, .3, 1)' });
+    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: 450, easing: 'cubic-bezier(.3, .45, .3, 1)' });
     turning.current = a; a.onfinish = () => { turning.current = null; };
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)

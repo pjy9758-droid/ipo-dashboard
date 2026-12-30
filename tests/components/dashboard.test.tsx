@@ -1396,7 +1396,7 @@ describe('일요일의 메인', () => {
     const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { keys: { transform?: string }[]; ms: number; a: { onfinish: null | (() => void); cancel: () => void } }[] = [];
     P.animate = function (this: HTMLElement, keys: { transform?: string }[], o: { duration: number }) { const a = { onfinish: null, cancel() {} }; if (this.dataset.card === 'front') runs.push({ keys, ms: o.duration, a }); return a; };
     try {
-      for (const [width, want] of [[1280, 190], [390, 230]]) {
+      for (const [width, want] of [[1280, 450], [390, 450]]) {
         cleanup(); runs = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
         const el = screen.getByTestId('week'), turn = () => runs.filter(r => r.keys[0].transform); expect(el.querySelectorAll('[data-card]')).toHaveLength(1); expect(runs).toEqual([]);
         const go = (n: string) => fireEvent.click(within(el).getByRole('button', { name: n }));
