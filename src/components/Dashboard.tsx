@@ -438,7 +438,7 @@ function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today:
   useLayoutEffect(() => {
     const f = front.current, t = from.current; from.current = null;
     if (!t || !f) return;
-    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: 450, easing: 'cubic-bezier(.3, .45, .3, 1)' });
+    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: window.innerWidth > 960 ? 450 : 700, easing: 'cubic-bezier(.3, .45, .3, 1)' });
     turning.current = a; a.onfinish = () => { turning.current = null; };
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
