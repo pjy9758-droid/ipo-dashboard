@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 인수인이 빈 리츠 3곳의 발행실적보고서와 투자설명서
+      - name: 철회신고서와 정정신고서의 사유
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
-        run: npx tsx collector/syn-probe.ts
+        run: npx tsx collector/wd-probe.ts
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
