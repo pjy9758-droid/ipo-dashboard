@@ -77,3 +77,27 @@ describe('기업명 검색', () => {
     show(); type('다라'); fireEvent.click(screen.getByRole('button', { name: '30일' })); expect(names()).toEqual([]); expect(document.body.textContent).toContain('‘다라’ 검색 결과가 없습니다. 30일 안에 물량이 풀리는 회사만 나옵니다.');
   });
 });
+
+describe('주별 물량 그래프', () => {
+  const f = { no: '1', total: 1_000_000, src: 'holders' as const, steps: [{ m: 0, n: 300_000 }, { m: 1, n: 600_000 }, { m: 3, n: 1_000_000 }], who: { '1': { '기존 주주': 300_000 }, '3': { '최대주주 등': 400_000 } }, inst: { no: '2', lock: { '1m': 40_000 } } };
+  const show = () => { window.history.replaceState(null, '', '/overhang/?days=90'); render(<OverhangBoard records={[a]} holdings={[]} float={{ a: f }} today={T} asOf={T} />); return screen.getByTestId('oh-chart'); };
+  afterEach(() => window.history.replaceState(null, '', '/'));
+  it('기간에 풀리는 금액 합계와 주마다 막대를 보여 준다', () => {
+    const c = show(); expect(within(c).getByRole('heading', { level: 2 }).textContent).toBe('90일 동안 풀리는 물량 111억원');
+    expect(c.querySelectorAll('[data-week]')).toHaveLength(14); expect(within(c).getAllByRole('button', { name: /주 .*건 보기/ })).toHaveLength(2);
+  });
+  it('막대를 누르면 목록이 그 주 것만 남고, 다시 누르거나 전체 보기를 누르면 돌아온다', () => {
+    const c = show(), [bar] = within(c).getAllByRole('button', { name: /주 .*건 보기/ }); expect(screen.getAllByTestId('oh-row')).toHaveLength(3);
+    fireEvent.click(bar); expect(screen.getAllByTestId('oh-row')).toHaveLength(2); expect(bar.getAttribute('aria-current')).toBe('true'); expect(bar.hasAttribute('aria-pressed')).toBe(false);   // 공통 고르기 단추 모양이 끼어들지 않게
+    fireEvent.click(screen.getByRole('button', { name: '전체 보기' })); expect(screen.getAllByTestId('oh-row')).toHaveLength(3);
+    fireEvent.click(bar); fireEvent.click(bar); expect(screen.getAllByTestId('oh-row')).toHaveLength(3);
+  });
+  it('기관 확약만 고르면 그래프와 목록이 함께 바뀐다', () => {
+    const c = show(); fireEvent.click(within(c).getByRole('button', { name: '기관 확약만' }));
+    expect(within(c).getByRole('heading', { level: 2 }).textContent).toBe('90일 동안 풀리는 기관 확약 6억원'); expect(screen.getAllByTestId('oh-row')).toHaveLength(1);
+    fireEvent.click(within(c).getByRole('button', { name: '전체' })); expect(screen.getAllByTestId('oh-row')).toHaveLength(3);
+  });
+  it('금액을 셈할 수 있는 것이 없으면 그래프를 두지 않는다', () => {
+    render(<OverhangBoard records={[a]} holdings={[]} today={T} asOf={T} />); expect(screen.queryByTestId('oh-chart')).toBeNull();
+  });
+});

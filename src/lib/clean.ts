@@ -25,11 +25,14 @@ const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.ro
 /** KIND는 '신규상장'으로 적지만 공모 없이 상장한 회사. 우리금융지주: 우리은행의 포괄적 주식이전으로 세운 지주회사라 공모가가 없다 */
 const NO_OFFERING = new Set(['ne004285d-20190114']);
 
+/** 화면에 쓰는 회사 이름: 앞뒤의 (주), ㈜, 주식회사를 뗀다 */
+const bareName = (n: string): string => n.replace(/^\s*(?:\(주\)|㈜|주식회사)\s*|\s*(?:\(주\)|㈜|주식회사)\s*$/g, '') || n;
+
 /** 출처 원문의 오타와 잘못 붙은 값을 화면·통계에 쓰기 전에 바로잡는다. 확실한 것만 고치고, 믿을 수 없는 값은 비운다 */
 export function cleanRecords(records: IpoRecord[], corps: { name: string; listed: string }[] = []): IpoRecord[] {
   const listed = new Map(corps.map(c => [key(c.name), c.listed]));
   return joinReits(records).map(src => {
-    let r = { ...src, dates: { ...src.dates }, offer: { ...src.offer }, results: { ...src.results } };
+    let r = { ...src, name: bareName(src.name), dates: { ...src.dates }, offer: { ...src.offer }, results: { ...src.results } };
     const o = r.offer, d = r.dates;
     // KIND는 합병한 스팩의 상장 기록도 지금 회사 이름으로 준다. 공모가 2,000원에 희망가 상단이 없으면 스팩이다
     if ((r.listingType === 'general' || r.listingType === 'transfer') && o.finalPrice === 2000 && o.priceBandHigh == null) r = { ...drop(r, 'track'), listingType: 'spac' };

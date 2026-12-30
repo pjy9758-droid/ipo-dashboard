@@ -1,0 +1,31 @@
+.box { margin-top: 20px; }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 16px; }
+.head h2 { font-size: var(--t-item); font-weight: 700; letter-spacing: -.02em; color: var(--g900); white-space: nowrap; }
+.seg { display: inline-flex; gap: 16px; }
+.seg button { border: 0; background: none; font: inherit; font-size: var(--t-body); font-weight: 500; color: var(--g600); padding: 4px 0; cursor: pointer; white-space: nowrap; }
+.seg button[aria-pressed="true"] { color: var(--g900); font-weight: 700; }
+.legend { display: flex; gap: 14px; margin-top: 8px; font-size: var(--t-help); color: var(--g600); white-space: nowrap; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+.inst { background: var(--accent); }
+.rest { background: var(--g400); }
+.bars { display: flex; gap: 14px; margin-top: 12px; }
+.week { flex: 1 1 0; min-width: 0; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-align: center; }
+button.week { cursor: pointer; }
+.col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 1px solid var(--g300); transition: opacity .2s; }
+.col i { display: block; width: 100%; max-width: 34px; flex: none; }
+.col b, .col small { white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.col b { font-size: var(--t-help); font-weight: 600; color: var(--g700); margin-bottom: 4px; }
+.col small { font-size: var(--t-note); font-weight: 700; color: var(--g900); }
+.day { display: block; padding-top: 6px; font-size: var(--t-help); color: var(--g600); white-space: nowrap; font-variant-numeric: tabular-nums; }
+[data-dim] .col { opacity: .4; }
+button.week:hover .day, .week[aria-current] .day { color: var(--g900); font-weight: 700; }
+.note { margin-top: 12px; font-size: var(--t-note); line-height: 1.6; color: var(--g600); word-break: keep-all; }
+.phOnly { display: none; }
+@media (max-width: 640px) {
+  .phOnly { display: inline; }
+  .pcOnly { display: none; }
+  .bars { gap: 3px; }
+  .col b, .col small { font-size: 11px; }
+  .day { font-size: 11px; letter-spacing: -.03em; }
+  [data-dense] .week:nth-child(even) .day { visibility: hidden; }
+}

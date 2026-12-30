@@ -77,4 +77,5 @@ describe('상장 승인인데 상장일이 빈 회사', () => {
     expect([d.demandForecastStart, d.demandForecastEnd]).toEqual(['2022-02-21', '2022-02-22']);
     expect(one({ id: 'og', dates: { registrationFiled: '2016-10-24', demandForecastStart: '2016-10-20', subscriptionStart: '2016-10-26', listing: '2016-11-04' } }).dates.registrationFiled).toBeUndefined();
   });
+  it('회사 이름의 (주), ㈜, 주식회사는 뗀다', () => { expect(['(주)태석광학', '(주) 이녹스에코엠', '호전실업㈜', '에스지이주식회사', '주식회사 가나', '주성엔지니어링'].map(name => one({ id: name, name }).name)).toEqual(['태석광학', '이녹스에코엠', '호전실업', '에스지이', '가나', '주성엔지니어링']); });
 });
