@@ -631,7 +631,7 @@ button.pairCol:hover i, button.pairCol:focus-visible i { filter: brightness(.88)
 @media (max-width: 340px) { .weekTop .day { grid-template-columns: 56px minmax(0, 1fr); gap: 4px; } }
 @media (max-width: 340px) { .weekHead { gap: 6px; } .weekSwap { font-size: 12px; padding: 6px 9px; gap: 4px; } }
 @media (min-width: 961px) and (max-width: 1100px) { .weekDeck .day { padding-left: 8px; padding-right: 6px; } }
-@media (max-width: 640px) { .list .row { padding-top: 9px; padding-bottom: 9px; row-gap: 5px; } .list .mKey > span, .list .nm > .whoLine, .list .nm > .listedPhone { margin-top: 1px; } }   /* 한 화면에 한 곳이라도 더 보이게 */
+@media (max-width: 640px) { .list .row { padding-top: 12px; padding-bottom: 12px; row-gap: 5px; } .list .mKey > span, .list .nm > .whoLine, .list .nm > .listedPhone { margin-top: 4px; } .list .bidPhone { margin-top: -1px; } }   /* 한 화면에 한 곳이라도 더 보이게 */
 /* 맨 위 숫자 중 아직 확인하지 않은 변화: 빨간 글씨와 오른쪽 위 점 */
 .fresh { position: relative; margin-right: 3px; color: var(--accent); font-weight: 600; white-space: nowrap; }
 .fresh::after { content: ''; position: absolute; top: -2px; right: -5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }

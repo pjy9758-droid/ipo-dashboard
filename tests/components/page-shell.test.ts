@@ -721,5 +721,6 @@ describe('휴대폰의 줄과 상자는 낮게 (사용자 결정, 2026-12-30: �
   it('기업 상세 숫자', () => { expect(css('company')).toMatch(/@media \(max-width: 640px\) \{ \.keyfacts > div \{ padding-top: 9px; padding-bottom: 9px; \} \.keyfacts dd \{ margin-top: 1px; \} \}/); });
   it('공시: 회사, 종류, 날짜가 한 줄', () => { expect(css('disclosures')).toMatch(/\.list \.co \{ grid-area: 1 \/ 1; \} \.list \.kind \{ grid-area: 1 \/ 2; \} \.list time \{ grid-area: 1 \/ 3;/); });
   it('공모 구조 카드', () => { expect(css('ratio')).toMatch(/@media \(max-width: 960px\) \{ \.cards li \{ padding: 8px 0; \}/); });
-  it('메인 목록은 탭마다 같은 간격', () => { expect(css('dashboard')).toMatch(/@media \(max-width: 640px\) \{ \.list \.row \{ padding-top: 9px; padding-bottom: 9px; row-gap: 5px; \}/); });
+  it('메인 목록은 탭마다 같은 간격', () => { expect(css('dashboard')).toMatch(/@media \(max-width: 640px\) \{ \.list \.row \{ padding-top: 12px; padding-bottom: 12px; row-gap: 5px; \}/); });
+  it('메인 목록의 한 회사 안 글줄은 붙지 않게 4px씩 띄우고, 회사 사이도 넓힌다 (사용자 결정, 2026-12-30: 나안)', () => { expect(css('dashboard')).toMatch(/\.list \.mKey > span, \.list \.nm > \.whoLine, \.list \.nm > \.listedPhone \{ margin-top: 4px; \} \.list \.bidPhone \{ margin-top: -1px; \}/); });
 });
