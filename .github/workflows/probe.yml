@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 철회신고서와 정정신고서의 사유
+      - name: 두 회사의 신고서
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
-        run: npx tsx collector/wd-probe.ts
+        run: npx tsx collector/two-probe.ts
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
