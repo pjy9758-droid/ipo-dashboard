@@ -115,8 +115,8 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
   const pickOf = (f: (r: IpoRecord) => boolean) => live.filter(f).map(r => r.id);
   // 평일에는 큰 제목이 이번 주 상장을 이미 말하므로 상장은 일요일에만 쓴다
   const week: [string, Focus['tab'], string, string[]][] = [
-    ...(sunday ? [['지난주 상장', 'listed', '상장', pickOf(r => inWeek(r.dates.listing))] as [string, Focus['tab'], string, string[]]] : []),
-    [sunday ? '청구' : '이번 주 신규 청구', 'review', '신규 청구', pickOf(r => inWeek(r.dates.preReviewFiled))],
+    ...(sunday ? [['상장', 'listed', '상장', pickOf(r => inWeek(r.dates.listing))] as [string, Focus['tab'], string, string[]]] : []),
+    [sunday ? '청구' : '신규 청구', 'review', '신규 청구', pickOf(r => inWeek(r.dates.preReviewFiled))],
     ['승인', 'result', '승인', pickOf(r => r.reviewOutcome === 'approved' && inWeek(r.dates.reviewResult))],
     ['미승인·철회', 'result', '미승인·철회', pickOf(r => (r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && inWeek(r.dates.reviewResult))],
   ];
@@ -141,9 +141,14 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
                 <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
             </div>
           )}
-          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(label, ids)); open({ tab, pick: { label: `${ended} ${label}`, ids } }); }}><FreshText on={freshOf(label, ids).length > 0} text={`${text} ${ids.length}곳`} /></button> : `${text} 0곳`}</Fragment>)}</p>
-          {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
-            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(k, ids)); open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } }); }}><FreshText on={freshOf(k, ids).length > 0} text={text} /></button> : text}</Fragment>); })}</p>}
+          <div className={s.heroNums} data-testid="hero-nums">
+            <div data-testid="hero-week"><strong>{ended}</strong>{week.map(([text, tab, label, ids]) => <HeroNum key={label} text={text} n={ids.length} fresh={freshOf(label, ids).length > 0}
+              onClick={() => { seen(freshOf(label, ids)); open({ tab, pick: { label: `${ended} ${label}`, ids } }); }} />)}</div>
+            {later && next.every(([, ids]) => !ids.length)
+              ? <div data-testid="hero-next"><strong>다음 일정</strong> <Link className={`${s.link} ${s.heroLater}`} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></div>
+              : <div data-testid="hero-next"><strong>다음 주</strong>{next.map(([k, ids]) => { const label = k === '상장' ? '상장 예정' : k; return <HeroNum key={k} text={label} n={ids.length} fresh={freshOf(k, ids).length > 0}
+                onClick={() => { seen(freshOf(k, ids)); open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } }); }} />; })}</div>}
+          </div>
         </section>
         <WeekSchedule rows={live} today={today} changes={changes} />
         <Pipeline rows={live} today={today} onPick={open} />
@@ -180,11 +185,10 @@ function LastUpdated({ meta }: { meta: Meta }) {
 }
 
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
-/** 새로 바뀐 숫자: '이번 주'는 그대로 두고 항목과 숫자만 빨갛게 */
-function FreshText({ on, text }: { on: boolean; text: string }) {
-  if (!on) return <>{text}</>;
-  const [, lead, rest] = text.match(/^((?:이번 주|지난주) )?(.*)$/)!;
-  return <>{lead}<span className={s.fresh} data-fresh="">{rest}</span></>;
+/** 맨 위 숫자 한 칸. 0은 빈 목록이라 누르지 못한다. 새로 바뀐 것은 항목과 숫자를 빨갛게, 점과 함께 */
+function HeroNum({ text, n, fresh, onClick }: { text: string; n: number; fresh: boolean; onClick: () => void }) {
+  const num = <b data-zero={n ? undefined : ''}>{n}</b>;
+  return <>{' '}{n ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={onClick}>{fresh ? <span className={s.fresh} data-fresh="">{text} {num}</span> : <>{text} {num}</>}</button> : <span>{text} {num}</span>}</>;
 }
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */

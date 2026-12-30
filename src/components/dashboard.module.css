@@ -509,7 +509,6 @@ button.pairCol:hover i, button.pairCol:focus-visible i { filter: brightness(.88)
   .nm > span { white-space: normal; overflow: visible; }
 }
 
-.hero p.next { margin-top: 4px; font-size: var(--t-label); color: var(--g500); word-break: keep-all; }
 
 /* 청약 탭은 칸이 가장 많다: 넓은 화면에서도 공모금액과 환불일이 잘리지 않게 */
 @media (min-width: 1441px) {
@@ -574,7 +573,7 @@ button.pairCol:hover i, button.pairCol:focus-visible i { filter: brightness(.88)
 .heroTop { isolation: isolate; background: none; }
 .heroTop::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
 @media (min-width: 961px) {
-  .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; margin-left: -1px; } .hero p { margin-top: 14px; font-size: var(--t-item); } .hero p.next { margin-top: 5px; font-size: var(--t-body); }
+  .hero { padding-bottom: 26px; } .hero h1 { font-size: var(--t-num); line-height: 1.25; margin-left: -1px; } .hero p { margin-top: 14px; font-size: var(--t-item); }
 }
 @media (max-width: 960px) { .heroTop { position: relative; } .hero { padding-bottom: 12px; } }
 
@@ -635,3 +634,13 @@ button.pairCol:hover i, button.pairCol:focus-visible i { filter: brightness(.88)
 /* 맨 위 숫자 중 아직 확인하지 않은 변화: 빨간 글씨와 오른쪽 위 점 */
 .fresh { position: relative; margin-right: 3px; color: var(--accent); font-weight: 600; white-space: nowrap; }
 .fresh::after { content: ''; position: absolute; top: -2px; right: -5px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+/* 제목 아래 이번 주·다음 주 숫자: 두 줄이 같은 칸에 줄을 선다 (사용자 결정, 2026-12-31) */
+.heroNums { display: grid; grid-template-columns: repeat(5, max-content); gap: 7px 20px; margin-top: 12px; font-size: var(--t-body); color: var(--g700); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.heroNums > div { display: contents; }
+.heroNums strong { grid-column: 1; font-weight: 600; color: var(--g900); }
+.heroNums b { font-weight: 700; color: var(--g900); }
+.heroNums b[data-zero] { font-weight: 500; color: var(--g500); }
+.heroNums .fresh, .heroNums .fresh b { color: var(--accent); }
+.heroLater { grid-column: 2 / -1; }
+@media (max-width: 960px) { .heroNums { gap: 6px 15px; margin-top: 14px; font-size: var(--t-label); } }
+@media (max-width: 380px) { .heroNums { column-gap: 8px; font-size: 13px; letter-spacing: -.03em; } }
