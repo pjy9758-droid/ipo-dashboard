@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle as flip } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { byOutcome } from '@/lib/outcome-groups';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
@@ -97,7 +98,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
       if (sort.key === 'name') return sort.dir === 'asc' ? a.localeCompare(b, 'ko') : b.localeCompare(a, 'ko');
       // 같으면 왼쪽 승인 → 왼쪽 청구 → 오른쪽 승인 → 오른쪽 청구 → 이름
       return d * (val(b, sort) - val(a, sort)) || v(prev, b, 'approved') - v(prev, a, 'approved') || v(prev, b, 'filed') - v(prev, a, 'filed')
-        || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b);
+        || v(cur, b, 'approved') - v(cur, a, 'approved') || v(cur, b, 'filed') - v(cur, a, 'filed') || a.localeCompare(b, 'ko');
     });
   const sortBy = (side: 0 | 1, key: Sort['key']) => setSort(x => x.side === side && x.key === key
     ? { ...x, dir: x.dir === 'desc' ? 'asc' : 'desc' } : { side, key, dir: key === 'name' ? 'asc' : 'desc' });
@@ -109,7 +110,7 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const yy = (y: number) => String(y).slice(2);
   // 강조할 증권사: 처음엔 강조 없음. '강조 안 함'을 고르면 표 1위를 제목에 쓰고 줄은 강조하지 않는다
   const [focus, setFocus] = useUrlState('focus', DEFAULT_FOCUS);
-  const head1 = focus || brokers[0];
+  const head1 = focus || brokers[0], none = !prev.length && !cur.length;   // 고른 조건에 맞는 청구가 하나도 없음
   const [pick, setPick] = useState<Pick | null>(null);
   const [hist, setHist] = useUrlState('broker', '', { keep: true });   // 이름을 눌러 심사 이력을 펼친 증권사
   // 상세는 한 번에 하나만: 건수를 누르면 이력이, 이름을 누르면 종목 목록이 닫힌다
@@ -149,9 +150,9 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
     <main className={s.wrap}>
       <header className={s.head}>
         {/* 두 해를 '건수(순위)'로 나란히. 휴대폰에서 줄이 바뀌면 연도 단위로 */}
-        <FitLine>{head1} {[[yearA, prev], [year, cur]].map(([y, rows], i) => { const r = find(rows as BrokerRow[], head1); return (
+        {none ? <FitLine>증권사별 심사 청구 순위</FitLine> : <FitLine>{head1} {[[yearA, prev], [year, cur]].map(([y, rows], i) => { const r = find(rows as BrokerRow[], head1); return (
           <span key={i} className={s.yearPart} data-testid={i ? 'home-badge' : undefined}><span className={i ? s.hl : undefined}>{yy(y as number)}년 승인 {r?.approved ?? 0}건</span>{r?.approved ? `(${rankText(r.approvedRank)})` : ''}{i ? '' : ', '}</span>
-        ); })}</FitLine>
+        ); })}</FitLine>}
         <FitLine as="p" className={s.sub} min={11}>증권사별 예비심사 청구·심사 결과, {sortText} (칸 이름을 누르면 정렬, 증권사를 누르면 지난 결과)</FitLine>
         <XlsxButton title="심사 청구 순위" asOf={asOf} note={[['비교 연도', `${yearA}년, ${year}년`], ['상장 유형', typesText(types)], ['정렬', sortText]]}
           sheets={() => brokerSheets({ names: sorted, years: [{ year: yearA, rows: prev }, { year, rows: cur }], ...(hist ? { history: { broker: hist, ...brokerHistory(records, hist, FIRST_YEAR, thisYear, types) } } : {}) })} />
@@ -168,11 +169,11 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
           </select>
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
-          <span className={s.types} data-testid="broker-types">{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
+          <span className={s.types} data-testid="broker-types"><PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(flip(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
-      <div data-box="">
+      {none ? <p className={s.empty}>{types.length ? '고른 연도와 유형에 맞는 청구 없음' : '상장 유형을 하나 이상 고르면 순위가 나옵니다'}</p> : <div data-box="">
       <div className={s.legendRow}>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
       </div>
@@ -235,10 +236,10 @@ export function BrokerBoard({ records, today, asOf }: { records: IpoRecord[]; to
           </button>
         )}
       </TableBox>
-      </div>
+      </div>}
       <p className={s.note}>
         KIND 상장예비심사기업 기준({fmtYMD(asOf)}), 청구일이 속한 해로 집계, 위에서 고른 상장 유형만 셈 ·
-        공동주관은 각 증권사에 하나씩, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
+        공동주관은 각 증권사에 하나씩, 이름이 바뀐 증권사의 옛 이름은 지금 회사로 합산, 공모철회·상장철회·승인효력기간만료는 심사 승인으로 셈, “–”는 0건, 승인율은 대기 제외
       </p>
     </main>
   );

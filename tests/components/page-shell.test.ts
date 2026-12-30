@@ -540,7 +540,7 @@ it('휴대폰의 상장 유형 고르기는 양 끝으로 벌리지 않고 왼�
     const css = readFileSync(`src/components/${f}.module.css`, 'utf-8'), rules = [...css.matchAll(new RegExp(`\\.${c} \\{([^}]*)\\}`, 'g'))].map(m => m[1]).join(' ');
     expect(rules, f).not.toContain('space-between'); expect(rules, f).toContain('gap: var(--type-gap)');
   }
-  expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/--type-gap: clamp\(4px, calc\(\(100vw - 320px\) \* \.114 \+ 4px\), 12px\);/);
+  expect(readFileSync('src/app/globals.css', 'utf-8')).toMatch(/--type-gap: clamp\(3px, calc\(\(100vw - 320px\) \* \.07 \+ 3px\), 8px\);/);
 });
 
 it('심사 청구 순위의 두 줄 머리 사이로 아랫줄이 비치지 않고, 폰의 월별 막대 아래에 빈자리가 없다', () => {
@@ -638,7 +638,7 @@ describe('마우스를 올렸을 때의 밑줄은 PC에서만 (사용자가 찾�
 describe('밑줄이 있는 굴림 숫자 (2026-12-29: "8건"에서 "건"에만 줄이 그어짐)', () => {
   it('숫자 칸은 글자처럼 이어지지 않아, 감싼 글의 밑줄을 물려받아 그린다', async () => {
     const s = (await import('node:fs')).readFileSync('src/components/rollnumber.module.css', 'utf8');
-    expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.d\.d \{[^}]*overflow-clip-margin: \.25em;/);
+    expect(s).toMatch(/\.d\.d \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*text-decoration: inherit;/); expect(s).toMatch(/\.w\.w \{[^}]*overflow-clip-margin: \.25em;/);
   });
 });
 
@@ -651,18 +651,16 @@ describe('맨 위 문장의 시작 자리 (사용자가 찾은 오류, 2026-12-2
 describe('메인 일정 칸의 폰 날짜 (2026-12-29: 12.28 월의 요일이 아랫줄로 내려갔다)', () => {
   it('달까지 적은 날짜와 요일이 한 줄에 들어갈 너비를 준다', () => {
     const css = readFileSync('src/components/dashboard.module.css', 'utf8');
-    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 66px minmax\(0, 1fr\); \} \}/);
-    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 58px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
+    expect(css).toMatch(/@media \(max-width: 960px\) \{ \.weekTop \.day \{ grid-template-columns: 56px minmax\(0, 1fr\); gap: 8px; \} \.weekTop \.d \{ white-space: nowrap;/);
+    expect(css).toMatch(/@media \(max-width: 340px\) \{ \.weekTop \.day \{ grid-template-columns: 56px minmax\(0, 1fr\); gap: 4px; \} \}/);   // 320에서 긴 스팩 이름이 상자 밖으로 나갔다
   });
 });
 
-describe('겹친 일정 카드 (2026-12-29)', () => {
+describe('일정 카드 (사용자 요청, 2026-12-30: 뒷장은 넘어갈 것처럼 보여 없앴다)', () => {
   const css = readFileSync('src/components/dashboard.module.css', 'utf8');
-  it('뒤 카드는 한 톤 어두워 겹친 것이 보이고, 긴 이름은 옆 칸으로 넘어가지 않고 꼬리표 아랫줄로 내려간다', () => {
-    expect(css).toMatch(/\.weekDeck \.weekBack \{[^}]*filter: brightness\(\.8\d\) saturate/);
-    expect(css).toMatch(/\.weekDeck \{ --peek: 20px;/); expect(css).toMatch(/\.weekDeck \{ --peek: 14px; \}/);   // 더 많이 내밀어 두 장인 것이 분명하게 (사용자 요청)
-    expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/);   // 앞 카드는 다른 상자와 똑같이: 테두리가 싸 보였다 (사용자 결정, 2026-12-29)
-    expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
+  it('뒷장 없이 다른 상자와 같은 자리와 너비로 놓이고, 긴 이름은 꼬리표 아랫줄로 내려간다', () => {
+    expect(css).not.toMatch(/weekBack|--peek/); expect(css).toMatch(/\.weekDeck \{ position: relative; z-index: 1; margin: var\(--box-gap\) var\(--box-side\) 0; \}/);
+    expect(css.match(/\.weekDeck \.weekTop \{[^}]*\}/)![0]).not.toMatch(/border|shadow/); expect(css).toMatch(/\.weekDeck \.evLink \{ flex-wrap: wrap;/);
   });
 });
 
@@ -675,4 +673,54 @@ describe('월별 예비심사 막대 위 숫자 (2026-12-29: 평균 점선이 �
 
 it('휴대폰에서 추정 실적 표는 표 안에서만 옆으로 밀린다 (2026-12-29: 화면 전체가 옆으로 밀렸다)', () => {
   expect(readFileSync('src/components/risks.module.css', 'utf8')).toMatch(/@media \(max-width: 720px\) \{ \.estBox \{ overflow-x: auto; \} \}/);
+});
+
+it('유사 딜 찾기와 추정 실적 표는 좁은 PC와 태블릿에서도 상자 밖으로 나가지 않는다 (2026-12-29)', () => {
+  const d = readFileSync('src/components/deals.module.css', 'utf8'), r = readFileSync('src/components/risks.module.css', 'utf8');
+  expect(d).toMatch(/min-width: 641px\) and \(max-width: 1080px\) \{ \.dealT\.dealT td\.biz \{ min-width: 110px/); expect(d).not.toMatch(/\.two > \* \{ overflow-x: auto/);
+  expect(d).toMatch(/td:first-child a \{ white-space: nowrap; \}/);   // 회사 이름은 중간에서 끊지 않는다
+  expect(r).toMatch(/\.estBox\.estBox thead th \{ top: auto; \}/); expect(r).toMatch(/min-width: 961px\) and \(max-width: 1023px\) \{ \.est\.est/);
+});
+
+describe('글자 대비 4.5 이상 (2026-12-29)', () => {
+  const g = readFileSync('src/app/globals.css', 'utf8'), v = (n: string) => g.match(new RegExp(`--${n}: ?(#[0-9a-f]{6})`))![1];
+  const L = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a: string, b: string) => { const [x, y] = [L(a), L(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  it('오름·내림·상장 글자는 회색 상자와 꼬리표 위에서도 읽힌다', () => { for (const [n, bg] of [['up', '#f2f3f6'], ['up', '#fdeef0'], ['down', '#f2f3f6'], ['ok', '#e5f8ef'], ['ok', '#f2f3f6'], ['g500', '#eceef2']]) expect([n, bg, ratio(v(n), bg) >= 4.5]).toEqual([n, bg, true]); });
+  it('막대의 초록은 밝은 색 그대로다', () => { expect(readFileSync('src/components/stackbar.module.css', 'utf8')).toContain('.ok { background: var(--ok-bar); }'); });
+});
+it('굴러가는 숫자는 낱말이 한 덩어리다: 자리마다 덩어리면 화면 읽기가 "2 0 2 6 년"으로 끊어 읽는다 (2026-12-29)', () => {
+  const s = readFileSync('src/components/rollnumber.module.css', 'utf8'); expect(s.match(/\.d\.d \{[^}]*\}/)![0]).toMatch(/display: inline;/); expect(s.match(/\.w\.w \{[^}]*\}/)![0]).toMatch(/display: inline-block;/);
+});
+it('휴대폰에는 인쇄하기와 엑셀로 받기를 보이지 않는다 (사용자 결정, 2026-12-29)', () => { expect(readFileSync('src/components/xlsxbutton.module.css', 'utf8')).toContain('@media (max-width: 640px) { .tools { display: none; } }'); });
+describe('상장 유형 고르기 (사용자 지적, 2026-12-29)', () => {
+  it('순서는 한 곳(ALL_TYPES)에서만 정한다: 화면마다 일반, 스팩 / 일반, 스팩합병으로 달랐다', () => { for (const f of ['Dashboard', 'ListingsBoard', 'LeagueBoard', 'BrokerBoard', 'StatsBoard']) { const t = readFileSync(`src/components/${f}.tsx`, 'utf8'); expect([f, /\['general', '/.test(t), t.includes('ALL_TYPES')]).toEqual([f, false, true]); } });
+  it('휴대폰에서 누른 뒤 글자가 빨갛게 남지 않는다: 마우스를 올렸을 때의 색은 마우스가 있는 기기만', () => { const g = readFileSync('src/app/globals.css', 'utf8'); expect(g).toMatch(/@media \(hover: hover\) \{[^@]*button\[data-check\]:hover \{ color: var\(--accent\) !important; \}/); expect(g.match(/button\[data-check\]:hover/g)).toHaveLength(1); });
+});
+
+describe('휴대폰의 숫자 요약 상자 (사용자 요청, 2026-12-30: 너무 커서 줄임)', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf8');
+  it('휴대폰에서는 줄 여백과 숫자를 줄이고, 유사 딜 찾기의 여섯 칸은 세 칸 두 줄로 놓는다', () => {
+    expect(css('listings')).toMatch(/@media \(max-width: 640px\) \{ \.avgs > div\.?[^{]*\{ padding-top: 7px; padding-bottom: 7px; \} \.avgs b \{ font-size: 20px;/);
+    expect(css('deals')).toMatch(/@media \(max-width: 640px\) \{ \.six\.six \{ grid-template-columns: repeat\(3, auto\); justify-content: space-between;/);
+  });
+});
+
+describe('휴대폰의 심사 청구 순위 표 (사용자 요청, 2026-12-30: 증권사 칸이 넓어 숫자가 오른쪽으로 쏠림)', () => {
+  it('증권사 칸은 좁게, 숫자 네 칸은 같은 너비로 가운데에 놓는다', () => {
+    const css = readFileSync('src/components/brokers.module.css', 'utf8');
+    expect(css).toMatch(/\.table\.table \.broker \{ width: 20%; padding-left: 4px !important; \}/); expect(css).toMatch(/\.table\.table \.cols th, \.table\.table td\.num \{ width: 20%; \}/);
+    expect(css).toMatch(/\.table\.table \.cols th \{ text-align: center; \}/); expect(css).toMatch(/\.table\.table td\.num \{ padding-right: calc\(\(100vw - 110px\) \/ 8 - 9px\) !important; \}/);
+  });
+});
+
+describe('휴대폰의 줄과 상자는 낮게 (사용자 결정, 2026-12-30: 시안 여섯 가지 적용)', () => {
+  const css = (f: string) => readFileSync(`src/components/${f}.module.css`, 'utf8');
+  it('심사 대기: 막대와 "중간값보다 N일 더"가 한 줄', () => { expect(css('queue')).toMatch(/\.list li \{ grid-template-columns: 22px minmax\(0, 1fr\) auto; gap: 3px 12px; padding: 9px 2px; \}/); expect(css('queue')).toMatch(/\.list \.bar \{ grid-column: 2; \} \.list \.cmp \{ grid-column: 3;/); });
+  it('통계 연도 비교: 두 해가 한 줄', () => { expect(css('stats')).toMatch(/@media \(max-width: 600px\) \{ \.cards li \{ padding: 9px 10px; \} \.cards \.cardVals \{ flex-wrap: nowrap; margin-top: 2px; \}/); });
+  it('기업 상세 숫자', () => { expect(css('company')).toMatch(/@media \(max-width: 640px\) \{ \.keyfacts > div \{ padding-top: 9px; padding-bottom: 9px; \} \.keyfacts dd \{ margin-top: 1px; \} \}/); });
+  it('공시: 회사, 종류, 날짜가 한 줄', () => { expect(css('disclosures')).toMatch(/\.list \.co \{ grid-area: 1 \/ 1; \} \.list \.kind \{ grid-area: 1 \/ 2; \} \.list time \{ grid-area: 1 \/ 3;/); });
+  it('공모 구조 카드', () => { expect(css('ratio')).toMatch(/@media \(max-width: 960px\) \{ \.cards li \{ padding: 8px 0; \}/); });
+  it('메인 목록은 탭마다 같은 간격', () => { expect(css('dashboard')).toMatch(/@media \(max-width: 640px\) \{ \.list \.row \{ padding-top: 12px; padding-bottom: 12px; row-gap: 5px; \}/); });
+  it('메인 목록의 한 회사 안 글줄은 붙지 않게 4px씩 띄우고, 회사 사이도 넓힌다 (사용자 결정, 2026-12-30: 나안)', () => { expect(css('dashboard')).toMatch(/\.list \.mKey > span, \.list \.nm > \.whoLine, \.list \.nm > \.listedPhone \{ margin-top: 4px; \} \.list \.bidPhone \{ margin-top: -1px; \}/); });
 });

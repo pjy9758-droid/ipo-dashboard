@@ -310,7 +310,7 @@
   "recordId": "01594791-20240924",
   "company": "나우로보틱스",
   "listing": "2025-05-08",
-  "broker": "아이엠",
+  "broker": "iM",
   "kind": "obligation",
   "shares": 7500,
   "amountKrw": 51000000,
@@ -328,7 +328,7 @@
   "pricePerShare": 6800,
   "sellableFrom": "2025-08-08",
   "until": "2026-11-08",
-  "note": "공동주관 (대신·아이엠): 회사별 배분은 공시 확인",
+  "note": "공동주관 (대신·iM): 회사별 배분은 공시 확인",
   "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250422000537"
  },
  {

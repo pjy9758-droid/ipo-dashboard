@@ -33,6 +33,6 @@ export function reviewQueue(records: IpoRecord[], today: string): { rows: QueueR
       return { id: r.id, name: r.name, market: r.market, spac: r.listingType === 'spac', filed, days, sponsors: sp,
         ...(b != null ? { benchmark: b, over: days - b, expected: addDays(filed, b) } : {}) };
     })
-    .sort((a, b) => a.filed.localeCompare(b.filed) || a.name.localeCompare(b.name));
+    .sort((a, b) => a.filed.localeCompare(b.filed, 'ko') || a.name.localeCompare(b.name, 'ko'));
   return { rows, benchmarks };
 }

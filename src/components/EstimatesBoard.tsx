@@ -116,7 +116,7 @@ export function EstimatesBoard({ records, data, asOf }: { records: IpoRecord[]; 
             <tbody>{rows.map(x => {
               // 접혀 있으면 대표 연도 한 줄, 펼치면 모든 추정 연도를 오래된 해부터 (첫 해는 회사 줄에)
               const me = { year: x.year, used: x.used, est: x.est, act: x.act as Figures | null, revRate: x.revRate, netRate: x.netRate };
-              const seq = open.has(x.id) ? [me, ...x.others].sort((p, q) => p.year.localeCompare(q.year)) : [me];
+              const seq = open.has(x.id) ? [me, ...x.others].sort((p, q) => p.year.localeCompare(q.year, 'ko')) : [me];
               const cells = (y: typeof me, first: boolean) => <>
                 <td className={s.r} data-testid={first ? 'est-rev' : undefined} title={y.used ? '공모가 산정에 쓴 연도' : '추정은 했지만 공모가 산정에는 안 쓴 연도'}>{eok(y.est.rev)}<small className={s.yr}><i className={k.cent}>{y.year.slice(0, 2)}</i>{y.year.slice(2)}년 추정</small></td>
                 {y.act ? <>

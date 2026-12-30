@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
 import { MetaLine } from './MetaLine';
 import { Fragment, useEffect, useState } from 'react';
@@ -44,7 +45,9 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
   const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => ALL_TYPES.includes(t)) });
   const t = leagueTable(records, year, key, today, types);
   const top = t.rows[0];
-  const maxV = Math.max(...t.rows.map(r => r.amount), 1);
+  // 막대는 고른 순위 기준을 따른다. 건수는 대표주관만 순위에 들어 한 가지 색
+  const barOf = (r: (typeof t.rows)[number]) => (key === 'fee' ? r.feeByRole : key === 'lead' ? { lead: r.deals.lead, co: 0, under: 0 } : r.byRole);
+  const sizeOf = (r: (typeof t.rows)[number]) => (key === 'fee' ? r.fee : key === 'lead' ? r.deals.lead : r.amount), maxV = Math.max(...t.rows.map(sizeOf), 1);
   const [focus, setFocus] = useUrlState('focus', DEFAULT_FOCUS);
   const homeIdx = focus ? t.rows.findIndex(r => r.broker === focus) : -1;
   const home = t.rows[homeIdx];
@@ -84,15 +87,14 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
         <SlideLine pick />
         </FilterGroup>
         <FilterGroup label="유형" aria="셀 상장 유형">
-          <span className={s.types} data-testid="types-pick">{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, x))}>{TYPE_LABEL[x]}</button>)}</span>
+          <span className={s.types} data-testid="types-pick"><PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(x => <button key={x} type="button" data-check="filter" aria-pressed={types.includes(x)}
+            onClick={() => setTypes(toggle(ALL_TYPES, types, x))}>{TYPE_LABEL[x]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
 
       <div data-box="">
       <div className={s.legendRow}>
-        <StackLegend items={[{ label: '대표주관 몫', tone: 'strong' }, { label: '공동주관 몫', tone: 'mid' }, { label: '인수단 몫', tone: 'light' }]} />
-        <span className={s.legendNote}>막대 길이는 1위 대비 인수금액</span>
+        <StackLegend items={key === 'lead' ? [{ label: '대표주관', tone: 'strong' }] : [{ label: '대표주관', tone: 'strong' }, { label: '공동주관', tone: 'mid' }, { label: '인수단', tone: 'light' }]} />
       </div>
 
       {t.rows.length === 0 ? <p className={s.empty}>{types.length ? '이 해에 인수 정보가 있는 상장 없음' : '상장 유형을 하나 이상 고르면 순위가 나옵니다'}</p> : (
@@ -108,15 +110,15 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
                 <span className={s.idx}>{i + 1}</span>
                 <span className={s.name}>
                   <b><button type="button" className={h.name} aria-label={`${r.broker} 연도별 이력 보기`} aria-expanded={hist === r.broker} data-cursor="연도별 이력 보기" onClick={() => { setOpen(null); setHist(hist === r.broker ? null : r.broker); }}>{r.broker}</button></b>
-                  <StackBar live caption={false} scale={r.amount / maxV} parts={[
-                    { label: '대표', value: r.byRole.lead, tone: r.broker === focus ? 'home' : 'strong' },
-                    { label: '공동', value: r.byRole.co, tone: 'mid' },
-                    { label: '인수', value: r.byRole.under, tone: 'light' },
+                  <StackBar live caption={false} scale={sizeOf(r) / maxV} parts={[
+                    { label: '대표', value: barOf(r).lead, tone: r.broker === focus ? 'home' : 'strong' },
+                    { label: '공동', value: barOf(r).co, tone: 'mid' },
+                    { label: '인수', value: barOf(r).under, tone: 'light' },
                   ]} />
                 </span>
                 <span className={s.r} data-hit={hit('amount')}><b>{eok(r.amount)}</b><small>점유율 {pct(r.share)}</small></span>
                 <span className={s.r} data-hit={hit('lead')}><button type="button" className={`${s.countBtn} ${open === r.broker ? s.countOn : ''}`} aria-expanded={open === r.broker}
-                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => { setHist(null); setOpen(open === r.broker ? null : r.broker); }}><b>{r.deals.lead}건</b></button><small>{[r.deals.co && `공동\u00a0${r.deals.co}`, r.deals.under && `인수\u00a0${r.deals.under}`].filter(Boolean).join(', ') || '–'}</small></span>
+                  aria-label={`${r.broker} 상장 ${r.dealList.length}건 보기`} onClick={() => { setHist(null); setOpen(open === r.broker ? null : r.broker); }}><b>{r.deals.lead}건</b></button>{r.deals.co || r.deals.under ? <small className={s.roles} data-testid="roles">{([['공동', r.deals.co], ['인수', r.deals.under]] as const).filter(x => x[1]).map(([l, n]) => <Fragment key={l}><i>{l}</i><i>{n}</i></Fragment>)}</small> : <small>–</small>}</span>
                 <span className={s.r}><b>{r.avgLeadDeal != null ? eok(r.avgLeadDeal) : '–'}</b><small>{r.largestLead ? `최대 ${eok(r.largestLead.amount)} ${r.largestLead.name}` : ''}</small></span>
                 <span className={s.r} data-hit={hit('fee')}><b>{r.fee ? eok(r.fee) : '–'}</b><small>{r.feeRate != null ? `수수료율 ${pct(r.feeRate)}` : ''}</small></span>
                 <span className={s.recent}>
@@ -144,7 +146,7 @@ export function LeagueBoard({ records, today, asOf }: { records: IpoRecord[]; to
       )}
       </div>
       <p className={s.note}>
-        DART 증권신고서 인수인정보 기준({fmtYMD(asOf)}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
+        DART 증권신고서 인수인정보 기준({fmtYMD(asOf)}), 상장일이 속한 해로 집계, 위에서 고른 상장 유형만 셈, 이름이 바뀐 증권사의 옛 이름은 지금 회사로 합산, 스팩합병은 공모가 없어 상장주선인의 대표주관 건수로만 셈, 인수금액은 인수인별 금액(없으면 인수주식수 × 확정공모가) ·
         대표 딜 평균은 대표주관을 맡은 공모의 전체 규모 평균{t.missing ? `, 인수 정보가 없는 상장 ${t.missing}건 제외` : ''}
       </p>
     </main>

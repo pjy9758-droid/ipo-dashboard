@@ -222,3 +222,4 @@
   .boxes > .ai:not(.noBar), .boxes > .summary { padding-left: 28px; } .boxes > .ai:not(.noBar)::before, .boxes > .summary::before { left: 12px; top: 22px; bottom: 22px; }
 }
 @media (min-width: 1200px) { .boxes > .grid > * { padding: 22px 18px; } }   /* 세 칸으로 나눠도 안쪽 너비가 줄지 않게 */
+@media (max-width: 640px) { .keyfacts > div { padding-top: 9px; padding-bottom: 9px; } .keyfacts dd { margin-top: 1px; } }

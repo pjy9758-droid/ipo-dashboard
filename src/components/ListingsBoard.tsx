@@ -1,5 +1,6 @@
 'use client';
-import { isPicked, pickFrom, pickOrNone } from '@/lib/pick';
+import { filterOf, toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
 import { MarketTag } from './MarketTag';
 import { useMemo } from 'react';
@@ -24,7 +25,7 @@ import { TableBox } from './TableBox';
 
 const FIRST_YEAR = 2016;
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
+const TYPES: ListingType[] = ALL_TYPES;
 
 /** 연도별 상장 리스트. 필터, 머리글 눌러 정렬. 기본 정렬은 공모금액 큰 순 */
 export function ListingsBoard({ records, today, asOf, pageYear }: { records: IpoRecord[]; today: string; asOf: string; /** 지난 연도 페이지: 그 해 회사만 받았으므로 다른 연도는 그 연도 페이지로 옮겨 간다 */ pageYear?: number }) {
@@ -33,7 +34,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
   const both = !pageYear && openYear(today) < thisYear;
   const [year, setYear] = useUrlState<number | null | 'recent'>('year', pageYear ?? (both ? 'recent' : thisYear), { read: raw => { const y = Number(raw); return pageYear ? undefined : raw === 'all' ? null : raw === 'recent' && both ? 'recent' : y >= FIRST_YEAR && y <= thisYear ? y : undefined; } });
   const span = year === 'recent' ? [thisYear - 1, thisYear] : year;
-  const [markets, setMarkets] = useUrlState<Market[]>('markets', [], { ok: v => v.every(m => MARKETS.includes(m)) });
+  const [markets, setMarkets] = useUrlState<Market[]>('markets', MARKETS, { ok: v => v.every(m => MARKETS.includes(m)) });
   const [types, setTypes] = useUrlState<ListingType[]>('type', ALL_TYPES, { ok: v => v.every(t => TYPES.includes(t)) });
   const [broker, setBroker] = useUrlState('broker', '');
   const [q, setQ] = useUrlState('q', '');
@@ -50,10 +51,11 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
     return sortBrokerNames(n.keys());   // 가나다순, 영문 이름(KB, NH 등)은 한글 다음
   }, [records]);
   const isDefault = types.length === ALL_TYPES.length && ALL_TYPES.every(t => types.includes(t));
-  const review = reviewRows(records, { year: span, markets, types, broker, q }, today);
-  const rows = sortRows(listedRows(records, { year: span, markets, types, broker, q }, today), sort.key, sort.dir);
+  const review = reviewRows(records, { year: span, markets: filterOf(MARKETS, markets), types: filterOf(TYPES, types), broker, q }, today);
+  const rows = sortRows(listedRows(records, { year: span, markets: filterOf(MARKETS, markets), types: filterOf(TYPES, types), broker, q }, today), sort.key, sort.dir);
   const shown = COLUMNS.filter(c => DEFAULT_COLUMNS.includes(c.key));
   const avg = averages(rows, ['firstDay', 'current', 'institutional', 'lockup']);
+  const mid = averages(rows, ['firstDay', 'current', 'institutional', 'lockup'], true);
   const mix = bandMix(rows);
   const mixN = mix.above + mix.top + mix.within + mix.bottom + mix.below;
   const share = (x: number) => `${Math.round((x / mixN) * 100)}%`;
@@ -73,7 +75,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           <FitLine>{label} 미승인·철회 {review.length}곳</FitLine>
           <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length}, 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length}, 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length}, 결과일(공모 철회는 신고서 제출일) 기준`}</FitLine>
         </>}
-        <XlsxButton title="상장기업" asOf={asOf} note={[['상장 연도', label], ['시장', markets.map(x => MARKET_LABEL[x]).join(', ') || '전체'], ['상장 유형', types.map(x => TYPE_LABEL[x]).join(', ') || '없음'], ['대표주관', broker || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).listingSheets(rows, review)} />
+        <XlsxButton title="상장기업" asOf={asOf} note={[['상장 연도', label], ['시장', markets.length === MARKETS.length ? '전체' : markets.map(x => MARKET_LABEL[x]).join(', ') || '없음'], ['상장 유형', types.map(x => TYPE_LABEL[x]).join(', ') || '없음'], ['대표주관', broker || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).listingSheets(rows, review)} />
       </header>
       <div className={s.views} role="group" aria-label="보기">
         <button type="button" aria-pressed={view === 'listed'} className={view === 'listed' ? s.viewOn : ''} onClick={() => setView('listed')}>상장</button>
@@ -99,10 +101,10 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           <input type="search" aria-label="회사명 검색" className={s.search} placeholder="회사명 검색" value={q} onChange={e => setQ(e.target.value)} />
         </FilterGroup>
         <FilterGroup label="시장">
-          {MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={isPicked(markets, m)} className={`${s.chip} ${isPicked(markets, m) ? s.on : ''}`} onClick={() => setMarkets(pickOrNone([...MARKETS], markets, m))}>{MARKET_LABEL[m]}</button>)}
+          <PickAll label="시장" all={MARKETS} cur={markets} onPick={setMarkets} className={s.chip} />{MARKETS.map(m => <button key={m} type="button" data-check="filter" aria-pressed={markets.includes(m)} className={`${s.chip} ${markets.includes(m) ? s.on : ''}`} onClick={() => setMarkets(toggle(MARKETS, markets, m))}>{MARKET_LABEL[m]}</button>)}
         </FilterGroup>
         <FilterGroup label="유형">
-          <span className={s.typeRow}>{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
+          <span className={s.typeRow}><PickAll label="유형" all={TYPES} cur={types} onPick={setTypes} className={s.chip} />{TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)} className={`${s.chip} ${types.includes(t) ? s.on : ''}`} onClick={() => setTypes(toggle(TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}</span>
         </FilterGroup>
       </FilterBar>
 
@@ -111,10 +113,10 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
 
       <div data-box="">
       <div className={s.avgs}>
-        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b></div>
-        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b></div>
-        <div><span>기관경쟁률 평균</span><b><RollNumber>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</RollNumber></b></div>
-        <div><span>확약 비율 평균</span><b><RollNumber>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></b></div>
+        <div data-testid="avg-firstDay"><span>첫날 수익률 평균</span><b className={tone(avg.firstDay, s)}><RollNumber>{pctTxt(avg.firstDay)}</RollNumber></b><small>중간값 <RollNumber>{pctTxt(mid.firstDay)}</RollNumber></small></div>
+        <div><span>현재 수익률 평균</span><b className={tone(avg.current, s)}><RollNumber>{pctTxt(avg.current)}</RollNumber></b><small>중간값 <RollNumber>{pctTxt(mid.current)}</RollNumber></small></div>
+        <div><span>기관경쟁률 평균</span><b><RollNumber>{avg.institutional != null ? `${avg.institutional.toFixed(1)}:1` : '—'}</RollNumber></b><small>중간값 <RollNumber>{mid.institutional != null ? `${mid.institutional.toFixed(1)}:1` : '—'}</RollNumber></small></div>
+        <div><span>확약 비율 평균</span><b><RollNumber>{avg.lockup != null ? `${(avg.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></b><small>중간값 <RollNumber>{mid.lockup != null ? `${(mid.lockup * 100).toFixed(2)}%` : '—'}</RollNumber></small></div>
       </div>
 
       {mixN > 0 && (

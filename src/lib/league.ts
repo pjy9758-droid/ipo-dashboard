@@ -8,7 +8,7 @@ type Role = 'lead' | 'co' | 'under';
 export interface DealRef { id: string; name: string; date: string; amount: number; track?: string }
 export interface LeagueRow {
   broker: string; amount: number; share: number; fee: number; feeRate: number | null;
-  byRole: Record<Role, number>; deals: Record<Role, number>;
+  byRole: Record<Role, number>; feeByRole: Record<Role, number>; deals: Record<Role, number>;
   avgLeadDeal: number | null; largestLead?: { name: string; amount: number }; recentLead?: DealRef;
   /** 참여한 상장. 최근 순 */
   dealList: (DealRef & { role: Role })[];
@@ -43,8 +43,8 @@ export function leagueTable(records: IpoRecord[], year: number | null, key: Leag
     total += dealTotal;
     for (const m of members) {
       const row = by.get(m.broker) ?? { broker: m.broker, amount: 0, share: 0, fee: 0, feeRate: null,
-        byRole: { lead: 0, co: 0, under: 0 }, deals: { lead: 0, co: 0, under: 0 }, avgLeadDeal: null, leadTotals: [], dealList: [] };
-      row.amount += m.amount; row.fee += m.fee; row.byRole[m.role] += m.amount; row.deals[m.role]++;
+        byRole: { lead: 0, co: 0, under: 0 }, feeByRole: { lead: 0, co: 0, under: 0 }, deals: { lead: 0, co: 0, under: 0 }, avgLeadDeal: null, leadTotals: [], dealList: [] };
+      row.amount += m.amount; row.fee += m.fee; row.byRole[m.role] += m.amount; row.feeByRole[m.role] += m.fee; row.deals[m.role]++;
       row.dealList.push({ id: r.id, name: r.name, date: d, amount: m.amount, role: m.role, track: trackLabel(r) });
       if (merger && (!row.recentLead || d > row.recentLead.date)) row.recentLead = { id: r.id, name: r.name, date: d, amount: 0 };
       if (m.role === 'lead' && !merger) {
@@ -56,10 +56,10 @@ export function leagueTable(records: IpoRecord[], year: number | null, key: Leag
     }
   }
   const rows: LeagueRow[] = [...by.values()].map(({ leadTotals, ...row }) => ({
-    ...row, dealList: row.dealList.sort((a, b) => b.date.localeCompare(a.date)), share: total ? row.amount / total : 0, feeRate: row.fee && row.amount ? row.fee / row.amount : null,
+    ...row, dealList: row.dealList.sort((a, b) => b.date.localeCompare(a.date, 'ko')), share: total ? row.amount / total : 0, feeRate: row.fee && row.amount ? row.fee / row.amount : null,
     avgLeadDeal: leadTotals.length ? leadTotals.reduce((a, b) => a + b, 0) / leadTotals.length : null,
   }));
   const v = (x: LeagueRow) => (key === 'amount' ? x.amount : key === 'fee' ? x.fee : x.deals.lead);
-  rows.sort((a, b) => v(b) - v(a) || b.amount - a.amount || a.broker.localeCompare(b.broker));
+  rows.sort((a, b) => v(b) - v(a) || b.amount - a.amount || a.broker.localeCompare(b.broker, 'ko'));
   return { rows, deals, missing, total };
 }

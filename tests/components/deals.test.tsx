@@ -27,9 +27,9 @@ describe('유사 딜', () => {
     render(<DealsBoard records={rs} today={T} asOf={T} />);
     fireEvent.change(screen.getByLabelText('시작 연도'), { target: { value: '2016' } });
     expect(names()).toHaveLength(3);
-    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    fireEvent.click(screen.getByRole('button', { name: '코스닥' }));
     expect(names()).toEqual(['나테크']);
-    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    fireEvent.click(screen.getByRole('button', { name: '시장 전체' })); expect(names()).toHaveLength(3);
     fireEvent.change(screen.getByLabelText('공모금액 최소 (억)'), { target: { value: '1000' } });
     expect(names()).toEqual(['나테크']);
     fireEvent.change(screen.getByLabelText('공모금액 최소 (억)'), { target: { value: '' } });

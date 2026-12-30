@@ -33,10 +33,15 @@ describe('고른 조건은 주소에 남는다', () => {
 describe('고른 것을 되돌리는 길 (사용자 요청, 2026-12-28)', () => {
   function Page() {
     const [b, setB] = useUrlState('broker', ''), [q, setQ] = useUrlState('q', ''), [sort, setSort] = useUrlState('sort', '금액', { keep: true });
-    return <><p data-testid="v">{JSON.stringify([b, q, sort])}</p><button onClick={() => setB('삼성')}>주관사</button><button onClick={() => setQ('가')}>검색</button><button onClick={() => setSort('이름')}>정렬</button><FilterBar><i /></FilterBar></>;
+    return <><p data-testid="v">{JSON.stringify([b, q, sort])}</p><button onClick={() => setB('삼성')}>주관사</button><button onClick={() => setQ('가')}>검색</button><button onClick={() => setSort('이름')}>정렬</button><FilterBar more={[]}><i /></FilterBar></>;
   }
   const clear = () => screen.queryByRole('button', { name: '필터 지우기' });
-  it('무엇이든 고르면 필터 지우기가 나오고, 누르면 처음으로 돌아간다. 정렬과 탭은 그대로 둔다', () => {
+  it('조건이 모두 보이는 화면에는 필터 지우기가 없다: 칸마다 있는 전체로 되돌린다 (사용자 요청, 2026-12-30)', () => {
+    function Plain() { const [b, setB] = useUrlState('broker', ''); return <><button onClick={() => setB('삼성')}>주관사</button><p>{b}</p><FilterBar><i /></FilterBar></>; }
+    window.history.replaceState(null, '', '/p/'); render(<Plain />); fireEvent.click(screen.getByText('주관사')); expect(screen.getByText('삼성')).toBeTruthy(); expect(clear()).toBeNull();
+    for (const f of ['Holdings', 'Listings', 'League', 'Broker', 'Ratio', 'Estimates', 'Compete', 'Calendar']) expect(readFileSync(`src/components/${f}Board.tsx`, 'utf8'), f).toMatch(/<FilterBar>/); expect(readFileSync('src/components/DealsBoard.tsx', 'utf8')).toMatch(/<FilterBar more=/);
+  });
+  it('조건이 접히는 화면에서는 무엇이든 고르면 필터 지우기가 나오고, 누르면 처음으로 돌아간다. 정렬과 탭은 그대로 둔다', () => {
     window.history.replaceState(null, '', '/p/'); render(<Page />); expect(clear()).toBeNull(); fireEvent.click(screen.getByText('정렬')); expect(clear()).toBeNull();
     fireEvent.click(screen.getByText('주관사')); fireEvent.click(screen.getByText('검색')); fireEvent.click(clear()!); expect(v()).toEqual(['', '', '이름']); expect(clear()).toBeNull(); expect(window.location.search).toBe('?sort=%EC%9D%B4%EB%A6%84');
   });

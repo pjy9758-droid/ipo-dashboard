@@ -26,7 +26,7 @@ describe('리그테이블에서 증권사 이름을 누르면', () => {
     const b = open(); fireEvent.click(b.getByRole('button', { name: /^2016년/ })); expect(names(b)).toEqual(['마바', '사아']);
     fireEvent.click(b.getByRole('button', { name: '공동 1' })); expect(names(b)).toEqual(['마바']);
     fireEvent.click(b.getByRole('button', { name: '모든 연도 보기' })); expect(names(b)).toEqual(['마바', '사아', '다라', '가나']);
-    fireEvent.click(screen.getByRole('button', { name: '일반' })); expect(names(within(screen.getByTestId('history-삼성')))).toEqual(['마바', '다라', '가나']);
+    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(names(within(screen.getByTestId('history-삼성')))).toEqual(['마바', '다라', '가나']);
   });
   it('건수를 누르면 이력은 닫히고, 빈 곳을 눌러도 닫힌다', () => {
     open(); fireEvent.click(screen.getByRole('button', { name: '삼성 상장 1건 보기' })); expect(screen.queryByTestId('history-삼성')).toBeNull(); expect(screen.getByTestId('deals-삼성')).toBeTruthy();

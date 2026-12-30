@@ -44,7 +44,7 @@ describe('업종 전문성 테마 보기 (섹터별과 같은 표)', () => {
   it('is a broker × theme table with heat colours, every theme its own column, no group buttons', () => {
     const tb = open();
     const heads = within(tb).getAllByRole('columnheader').map(h => h.textContent);
-    expect(heads).toEqual(['증권사', '상장', '주력 테마', '로봇', '후공정·패키징']);
+    expect(heads).toEqual(['증권사', '테마확인', '주력 테마', '로봇', '후공정·패키징']);
     expect(within(tb).queryByRole('button', { name: 'AI' })).toBeNull();
     expect(within(tb).queryByRole('button', { name: '전체' })).toBeNull();
     const row = within(tb).getByRole('cell', { name: '유진' }).closest('tr')!;

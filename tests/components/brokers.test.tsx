@@ -181,9 +181,15 @@ describe('심사 청구 순위의 상장 유형 고르기', () => {
   const rs = [t('일반사', 'general', '신규상장'), t('합병사', 'spac_merger', '스팩 소멸합병'), t('스팩사', 'spac', '신규상장'), t('리츠사', 'reit', '신규상장'), t('이전사', 'transfer', '이전상장'), t('재상장사', 'relisting', '재상장')];
   const on = () => within(screen.getByTestId('broker-types')).getAllByRole('button', { pressed: true }).map(b => b.textContent);
   const filed = () => screen.getByRole('button', { name: /^26년 청구 \d+건/ }).textContent;
-  it('starts with every type; one click leaves only that type, more clicks add', () => {
+  it('starts with every type; one click turns off just that type', () => {
     render(<BrokerBoard records={rs} today="2026-12-22" asOf="2026-12-22" />);
-    expect(on()).toHaveLength(6); expect(filed()).toBe('6');
-    for (const [n, k] of [['재상장', '1'], ['이전상장', '2'], ['리츠', '3'], ['스팩', '4']]) { fireEvent.click(screen.getByRole('button', { name: n })); expect(filed()).toBe(k); }
+    expect(on()).toHaveLength(7); expect(filed()).toBe('6');
+    for (const [n, k] of [['재상장', '5'], ['이전상장', '4'], ['리츠', '3'], ['스팩', '2']]) { fireEvent.click(screen.getByRole('button', { name: n })); expect(filed()).toBe(k); }
+  });
+  it('유형을 모두 끄면 0건짜리 증권사 대신 무엇을 할지 알려 준다. 고른 유형의 청구가 없을 때도 표를 비워 두지 않는다 (사용자 요청, 2026-12-29)', () => {
+    render(<BrokerBoard records={rs.slice(0, 1)} today="2026-12-22" asOf="2026-12-22" />); const h1 = () => screen.getByRole('heading', { level: 1 }).textContent!, all = screen.getByRole('button', { name: '유형 전체' });
+    fireEvent.click(all); expect(h1()).toBe('증권사별 심사 청구 순위'); expect(document.body.textContent).toContain('상장 유형을 하나 이상 고르면 순위가 나옵니다'); expect(screen.queryByRole('table')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '리츠' })); expect(h1()).toBe('증권사별 심사 청구 순위'); expect(document.body.textContent).toContain('고른 연도와 유형에 맞는 청구 없음');
+    fireEvent.click(all); expect(h1()).toContain('대신'); expect(screen.getByRole('table')).toBeTruthy();
   });
 });

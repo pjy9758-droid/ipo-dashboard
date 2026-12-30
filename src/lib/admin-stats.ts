@@ -36,6 +36,6 @@ export function adminStats(records: IpoRecord[], x: AdminExtras, today: string):
     .filter(r => r.listingType === 'general' && r.dates.listing! >= since)
     .map(r => ({ id: r.id, name: r.name, listing: r.dates.listing!, missing: CHECKS.filter(([l, has]) => KEY.has(l) && !has(r, x)).map(([l]) => l) }))
     .filter(g => g.missing.length >= 2)
-    .sort((a, b) => b.listing.localeCompare(a.listing));
+    .sort((a, b) => b.listing.localeCompare(a.listing, 'ko'));
   return { asOf: today, total: records.length, listed: listed.length, byType, coverage, gaps };
 }

@@ -106,7 +106,7 @@ const CUSTOM = 'custom';
 export function AllotCalc({ records, today }: { records: IpoRecord[]; today: string }) {
   const cands = useMemo(() => records
     .filter(r => r.dates.subscriptionStart && (r.dates.subscriptionEnd ?? r.dates.subscriptionStart) >= today && (!r.dates.listing || r.dates.listing >= today) && priceOf(r) && retailOf(r))
-    .sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!)), [records, today]);
+    .sort((a, b) => a.dates.subscriptionStart!.localeCompare(b.dates.subscriptionStart!, 'ko')), [records, today]);
   const [id, setId] = useState(cands[0]?.id ?? CUSTOM);
   const co = cands.find(r => r.id === id);
   const [deposit, setDeposit] = useState('1000000');

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs';
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+import { act, render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { Dashboard } from '@/components/Dashboard';
 import type { BidMix, Meta } from '@/lib/types';
 import { rec } from '../helpers/record';
@@ -23,7 +23,7 @@ const TODAY = '2026-12-15';
 const listRow = (name: string) => screen.getAllByText(name).map(e => e.closest('a')!).find(a => a.querySelector('[data-testid="fin"]'))!;
 
 /** 유형 목록을 열고 스팩을 끈다 */
-const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '일반' })); };
+const spacOff = () => { fireEvent.click(screen.getByRole('button', { name: /^유형/ })); fireEvent.click(screen.getByRole('button', { name: '스팩' })); };
 
 describe('Dashboard', () => {
   it('every type is on at first; picking 일반 leaves out SPACs in the pipeline and the list', () => {
@@ -814,7 +814,8 @@ describe('시장 숫자: 그래프 아래 가로 한 줄', () => {
     render(<Dashboard records={records} meta={okMeta} today={TODAY} />);
     const row = screen.getByTestId('watch'), facts = screen.getByTestId('facts');
     expect(screen.getByTestId('trend').nextElementSibling).toBe(row); expect(row.firstElementChild).toBe(facts);
-    expect(screen.getAllByTestId('fact').map(f => f.querySelector('span')!.textContent)).toEqual(['예비심사 청구', '평균 심사 기간', '심사 승인률', '미승인·철회율', '공모금액 합계', '상장']);
+    expect(screen.getAllByTestId('fact').map(f => f.querySelector('span')!.textContent)).toEqual(['예비심사 청구', '평균 심사 기간결과일 기준', '심사 승인율결과일 기준', '미승인·철회율결과일 기준', '공모금액 합계', '상장']);
+    expect(facts.textContent).toContain('청구한 해로 세는 통계와');   // 청구한 해로 세는 통계와 숫자가 다른 까닭 (2026-12-29)
   });
 });
 
@@ -914,7 +915,7 @@ describe('필터 드롭다운 (탭 줄 오른쪽)', () => {
     fireEvent.click(mk);
     expect(mk.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(within(screen.getByRole('group', { name: '시장' })).getByRole('button', { name: '코스닥' }));
-    expect(mk.textContent).toBe('시장코스닥');   // 누른 것만 남는다
+    expect(mk.textContent).toBe('시장코스피, 코넥스');   // 누른 것만 꺼진다
     expect(mk.getAttribute('data-changed')).toBe('');
     const ty = screen.getByRole('button', { name: /^유형/ }); fireEvent.mouseDown(ty); fireEvent.click(ty);
     expect(screen.getByRole('group', { name: '유형' })).toBeTruthy();
@@ -1391,15 +1392,18 @@ describe('일요일의 메인', () => {
     }
     cleanup(); render(<Dashboard records={[row('라마', { demandForecastStart: '2027-02-04' })]} meta={okMeta} today="2026-12-28" />); expect(screen.queryByTestId('week')).toBeNull();
   });
-  it('겹친 카드는 가만히 있고 내용만 나타나며 바뀐다. PC 0.2초, 휴대폰 0.3초 (사용자 결정, 2026-12-29)', () => {
-    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { part: string; keys: Record<string, unknown>[]; ms: number }[] = [];
-    P.animate = function (this: HTMLElement, keys: Record<string, unknown>[], o: { duration: number }) { const part = this.dataset.card ?? this.dataset.weekBody; if (part != null) runs.push({ part, keys, ms: o.duration }); return { onfinish: null, cancel() {} }; };
+  it('누르면 새 내용이 위아래로 한 번에 펴진다: 접혔다 펴지면 정신없다. 돌아올 때는 반대쪽에서 편다 (사용자 결정, 2026-12-30)', () => {
+    const P = HTMLElement.prototype as unknown as { animate?: unknown }, old = P.animate, w = window.innerWidth; let runs: { keys: { transform?: string }[]; ms: number; a: { onfinish: null | (() => void); cancel: () => void } }[] = [];
+    P.animate = function (this: HTMLElement, keys: { transform?: string }[], o: { duration: number }) { const a = { onfinish: null, cancel() {} }; if (this.dataset.card === 'front') runs.push({ keys, ms: o.duration, a }); return a; };
     try {
-      for (const [width, want] of [[1280, 200], [390, 300]]) {
+      for (const [width, want] of [[1280, 450], [390, 700]]) {
         cleanup(); runs = []; window.innerWidth = width; render(<Dashboard records={[row('이번', { listing: '2026-12-30' }), row('다음', { listing: '2027-01-05' })]} meta={okMeta} today="2026-12-28" />);
-        const back = screen.getByTestId('week').querySelector('[data-card="back"]')!; expect(back.textContent).toBe(''); expect(back.getAttribute('aria-hidden')).toBe('true'); expect(runs).toEqual([]);
-        fireEvent.click(screen.getByRole('button', { name: '다음 주 보기' })); expect(runs.length).toBeGreaterThan(0); expect(runs.every(r => r.ms === want && r.part !== 'back' && r.keys.every(k => !('transform' in k)))).toBe(true);
-        expect(runs.some(r => r.keys.some(k => k.opacity === 0))).toBe(true);
+        const el = screen.getByTestId('week'), turn = () => runs.filter(r => r.keys[0].transform); expect(el.querySelectorAll('[data-card]')).toHaveLength(1); expect(runs).toEqual([]);
+        const go = (n: string) => fireEvent.click(within(el).getByRole('button', { name: n }));
+        go('다음 주 보기'); expect(turn()).toHaveLength(1); expect(turn()[0].ms).toBe(want); expect(turn()[0].keys[0].transform).toContain(`perspective(${width > 960 ? width * 3 : 12000}px)`);   // 휴대폰 카드는 길고 화면에 꽉 차, 원근이 세면 옆으로 넘친다
+        expect(within(el).getByText('다음')).toBeTruthy(); expect(turn()[0].keys[0].transform).toContain('rotateX(-90deg)'); expect(turn()[0].keys.at(-1)!.transform).toContain('rotateX(0deg)'); expect((turn()[0].keys as { overflow?: string }[]).every(k => k.overflow === 'hidden')).toBe(true);
+        go('이번 주 보기'); expect(turn()).toHaveLength(1); expect(within(el).getByText('다음')).toBeTruthy();   // 펴지는 중에 또 눌러도 한 번만
+        act(() => turn()[0].a.onfinish!()); expect(turn()).toHaveLength(1); go('이번 주 보기'); expect(turn()).toHaveLength(2); expect(turn()[1].keys[0].transform).toContain('rotateX(90deg)');
       }
     } finally { P.animate = old; window.innerWidth = w; }
   });
@@ -1546,4 +1550,17 @@ it('위 문장이나 숫자를 눌러 연 목록은 날짜 오름차순, 탭의 
   const names = () => within(screen.getByTestId('company-list')).getAllByTestId('company-row').map(x => x.querySelector('b')!.textContent);
   fireEvent.click(screen.getByRole('button', { name: /신규 청구 3곳/ })); expect(names()).toEqual(['월', '화', '수']);
   fireEvent.click(screen.getByRole('button', { name: '전체 보기' })); fireEvent.click(screen.getByRole('tab', { name: /^예비심사 중/ })); expect(names()).toEqual(['수', '화', '월']);
+});
+
+describe('맨 위 이번 주·다음 주 숫자의 새 표시 (사용자 요청, 2026-12-30)', () => {
+  it('새로 바뀐 숫자만 빨간 글씨와 점이고, 누르면 원래 색으로 돌아가 다음에 와도 그대로다', () => {
+    localStorage.removeItem('hero-seen');
+    const rs = [rec({ id: 'ap', name: '승인사', reviewOutcome: 'approved', dates: { preReviewFiled: '2026-09-10', reviewResult: '2026-12-29' } } as never), rec({ id: 'df', name: '예측사', dates: { preReviewFiled: '2026-07-01', registrationFiled: '2026-12-10', demandForecastStart: '2027-01-05' } } as never)];
+    const show = () => { cleanup(); render(<Dashboard records={rs} meta={okMeta} today="2026-12-30" />); }, marks = () => [...document.querySelectorAll('[data-fresh]')].map(e => e.textContent);
+    show(); expect(marks()).toEqual(['승인 1곳']); expect(screen.getByTestId('hero-week').textContent).toBe('이번 주 신규 청구 0곳, 승인 1곳, 미승인·철회 0곳');
+    show(); expect(marks()).toEqual(['승인 1곳']);   // 다시 열어도 확인 전이면 남는다
+    fireEvent.click(within(screen.getByTestId('hero-week')).getByRole('button', { name: '승인 1곳' })); expect(marks()).toEqual([]); show(); expect(marks()).toEqual([]);
+    localStorage.removeItem('hero-seen');
+  });
+  it('빨간 글씨와 오른쪽 위 점', () => { const css = readFileSync('src/components/dashboard.module.css', 'utf8'); expect(css).toMatch(/\.fresh \{[^}]*color: var\(--accent\)/); expect(css).toMatch(/\.fresh::after \{[^}]*position: absolute; top: [^;]+; right: -[^;]+;[^}]*border-radius: 50%/); });
 });

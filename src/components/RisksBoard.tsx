@@ -35,7 +35,7 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   const useTheme = q.trim();
   // 테마 이름이나 업종(KIND 업종명)의 한 부분으로 찾는다
   const pool = useMemo(() => useTheme ? withRisks.filter(r => (themes[r.id]?.t ?? []).some(t => t.includes(useTheme)) || (r.financials?.industry ?? '').includes(useTheme)) : withRisks, [withRisks, themes, useTheme]);
-  const newest = useMemo(() => [...pool].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '')), [pool]);
+  const newest = useMemo(() => [...pool].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '', 'ko')), [pool]);
   const industries = useMemo(() => [...new Set(withRisks.map(r => r.financials?.industry).filter((x): x is string => !!x))].sort(), [withRisks]);
   const bench = useMemo(() => riskBenchmark(pool, risks, SINCE), [pool, risks]);
   const peers = useMemo(() => (anchor ? pool.filter(r => r.id !== anchor.id) : pool), [pool, anchor]);   // 기준 회사는 비교 대상에서 뺀다
@@ -60,9 +60,9 @@ export function RisksBoard({ records, risks, themes, asOf }: { records: IpoRecor
   const topThemes = useMemo(() => {
     const n = new Map<string, number>();
     for (const r of withRisks) for (const t of themes[r.id]?.t ?? []) n.set(t, (n.get(t) ?? 0) + 1);
-    return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
+    return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko')).slice(0, 12);
   }, [withRisks, themes]);
-  const recent = useMemo(() => [...withRisks].sort((a, b) => (b.dates.registrationFiled ?? b.dates.listing ?? '').localeCompare(a.dates.registrationFiled ?? a.dates.listing ?? '')).slice(0, 10), [withRisks]);
+  const recent = useMemo(() => [...withRisks].sort((a, b) => (b.dates.registrationFiled ?? b.dates.listing ?? '').localeCompare(a.dates.registrationFiled ?? a.dates.listing ?? '', 'ko')).slice(0, 10), [withRisks]);
   const allBench = useMemo(() => riskBenchmark(withRisks, risks), [withRisks, risks]);
   const chartRows = allBench.rows.filter(x => x.category !== '그 밖의 위험').slice(0, 12);
   const tableRows = bench.rows.filter(x => x.category !== '그 밖의 위험');   // 분류 못 한 제목 묶음은 뜻이 없어 뺀다

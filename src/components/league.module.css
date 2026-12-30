@@ -12,7 +12,6 @@
 .year:focus-visible, .chip:focus-visible { outline: 2px solid var(--g900); outline-offset: 2px; }
 
 .legendRow { display: flex; align-items: center; gap: 16px; margin-top: 28px; }
-.legendNote { font-size: var(--t-help); color: var(--g500); }
 
 .scroll { margin-top: 16px; }
 .list { min-width: 980px; }
@@ -80,3 +79,13 @@
 @media (max-width: 640px) { .types { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; } .types button { margin: 0; padding-left: 0; padding-right: 0; white-space: nowrap; font-size: 13px; } }
 .hYears > button { grid-template-columns: 44px 62px minmax(0, 1fr) 40px; align-items: center; } .hYears > button:disabled { color: var(--g500); cursor: default; }
 @media (max-width: 640px) { .hYears > button { grid-template-columns: 38px 56px minmax(0, 1fr) 34px; } }
+
+/* 최대 딜 이름이 길면 자르지 않고 두 줄로 */
+@media (min-width: 641px) { .row > :nth-child(5) small { white-space: normal; word-break: keep-all; overflow: visible; } }
+/* 아주 좁은 휴대폰: 점유율을 자르지 않고 아래 줄로 */
+@media (max-width: 340px) { .row.row > :nth-child(3) { flex-wrap: wrap; row-gap: 0; } .row.row > :nth-child(3) small { overflow: visible; } }
+
+/* 공동은 윗줄, 인수는 아랫줄. 이름과 숫자가 세로로 맞는다 */
+.row.row small.roles { display: grid; grid-template-columns: auto auto; justify-content: end; column-gap: 5px; overflow: visible; } .roles i { font-style: normal; }
+
+@media (max-width: 340px) { .types.types button { font-size: 12px; letter-spacing: -.06em; } }   /* '전체'까지 일곱 개를 한 줄에 */

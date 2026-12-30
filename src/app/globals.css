@@ -1,7 +1,7 @@
 :root {
-  --g900:#191f28; --g800:#333d4b; --g700:#4e5968; --g600:#586270; --g500:#646e7b;
+  --g900:#191f28; --g800:#333d4b; --g700:#4e5968; --g600:#586270; --g500:#5f6875;
   --g400:#b0b8c1; --g300:#d1d6db; --g200:#e5e8eb; --g100:#f2f4f6; --g50:#f9fafb;
-  --old: #5b6b86; --accent:#c8283e; --accent-weak:#fcecee; --up:#f04452; --down:#3182f6; --ok:#03b26c; --ok-weak:#e5f8ef;
+  --old: #5b6b86; --accent:#c8283e; --accent-weak:#fcecee; --up:#d02434; --down:#1f63d0; --ok:#067647; --ok-bar:#03b26c; --ok-weak:#e5f8ef;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Pretendard Variable', system-ui, sans-serif; color: var(--g900); background: #fff;
@@ -30,7 +30,7 @@ button[aria-pressed]:not([data-check]) {
   color: var(--g500) !important; border: 0 !important; border-bottom: 2px solid transparent !important;
   padding: 4px 2px !important; margin-right: 10px; cursor: pointer;
 }
-button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; }
+@media (hover: hover) { button[aria-pressed]:not([data-check]):hover { color: var(--g900) !important; } }
 button[aria-pressed="true"]:not([data-check]) { color: var(--g900) !important; border-bottom-color: var(--accent) !important; font-weight: 700; }
 /* 고른 것이 바뀌면 빨간 줄이 미끄러져 간다: 스크립트가 돌면 단추의 밑줄 대신 SlideLine pick이 맡는다 */
 [data-slid]:has(> [data-slide="pick"]) { position: relative; }
@@ -43,7 +43,7 @@ button[data-check] {
 }
 button[data-check][aria-pressed="true"] { border-bottom-color: var(--accent) !important; }
 button[data-check][aria-pressed="false"] { color: var(--g500) !important; }
-button[data-check]:hover { color: var(--accent) !important; }
+@media (hover: hover) { button[data-check]:hover { color: var(--accent) !important; } }
 /* 고르기 상자: 회색 바탕 대신 밑줄 + 작은 화살표 */
 select:not([multiple]) {
   appearance: none; -webkit-appearance: none;
@@ -79,7 +79,7 @@ button[data-check="filter"][aria-pressed="false"] { color: var(--g500) !importan
 [data-anim] { transition: width .5s cubic-bezier(.25, .8, .25, 1), height .5s cubic-bezier(.25, .8, .25, 1), flex-grow .5s cubic-bezier(.25, .8, .25, 1), bottom .5s cubic-bezier(.25, .8, .25, 1); }
 @starting-style { [data-anim] { width: 0; height: 0; flex-grow: 0; } [data-anim="w"] { height: auto; } em[data-anim] { width: auto; height: auto; bottom: 0; } }
 /* 휴대폰의 상장 유형 고르기 간격: 왼쪽부터 붙이되 좁은 폰에서도 한 줄 */
-:root { --type-gap: clamp(4px, calc((100vw - 320px) * .114 + 4px), 12px); }
+:root { --type-gap: clamp(3px, calc((100vw - 320px) * .07 + 3px), 8px); }
 /* 모든 화면: 흰 바탕에 떠 있는 옅은 회색 상자 (사용자 결정, 2026-12-26). 선을 긋지 않고, 상자 곁은 진하고 바깥은 옅게 풀리는 그림자로 경계를 만든다.
    상자가 줄줄이 붙어 있으므로 그림자는 아래로만 떨어져 윗 상자를 덮지 않는다 (번짐 + 퍼짐 - 내림이 상자 사이보다 작게) */
 :root { --ground: #fff; --box: #f6f7f9; --box-r: 24px; --box-gap: 22px; --box-side: -24px; --box-pad: 22px 24px;

@@ -145,7 +145,9 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}, bandFil
     const r = kept.find(x => x.corpCode === d.corpCode && x.links.dart?.endsWith(d.rceptNo));
     if (r?.dates.preReviewFiled && !r.dates.registrationFiled) Object.assign(r.dates, { registrationFiled: d.registrationFiled, ...(d.demandForecastStart ? { demandForecastStart: d.demandForecastStart, demandForecastEnd: d.demandForecastEnd } : {}) });
   }
-  return { records: applyBandFill(kept, bandFill), unmatched, moves };
+  // 신고서 제출일과 옛 공모가는 여기서야 다 채워지므로, 그 값까지 같아야 알아보는 짝은 한 번 더 본다
+  const again = joinRenamed(applyBandFill(kept, bandFill));
+  return { records: again.kept, unmatched, moves: { ...moves, ...again.moves } };
 }
 
 /** DART 값이 상장 뒤 다른 공모(유상증자)의 것이면 그 값들을 뺀다: 청약일이 신고서 1년 뒤이거나 실제 상장일보다 늦다 */
@@ -161,6 +163,10 @@ function ownOffering(d: MergeInput['dart'][number], listings: string[]): MergeIn
 const sameOffering = (k: IpoRecord, n: IpoRecord) => !n.corpCode && !!n.dates.listing && !!n.dates.subscriptionStart && k.market === n.market && n.offer.underwriters.length > 0
   && (['registrationFiled', 'subscriptionStart', 'listing'] as const).every(x => k.dates[x] === n.dates[x]) && [...k.offer.underwriters].sort().join() === [...n.offer.underwriters].sort().join();
 
+/** 심사 기록만 있는 옛 이름(고유번호, 청약일 없음)과 공모 기록만 있는 새 이름: 상장일, 시장, 확정공모가, 주관사가 모두 같으면 같은 공모다 (피비파마와 프레스티지바이오파마) */
+const reviewOf = (k: IpoRecord, n: IpoRecord) => !k.corpCode && !!n.corpCode && !k.dates.registrationFiled && !k.dates.subscriptionStart && !!n.dates.listing && k.dates.listing === n.dates.listing && k.market === n.market
+  && !!n.offer.finalPrice && k.offer.finalPrice === n.offer.finalPrice && n.offer.underwriters.length > 0 && [...k.offer.underwriters].sort().join() === [...n.offer.underwriters].sort().join();
+
 /** 심사 청구 뒤 상호를 바꿔 공모한 회사: 예비심사 기록(옛 이름)과 공모 기록(새 이름)이 DART 고유번호가 같으면 하나로 합친다.
  *  id는 예비심사 기록 것을 쓰고, 이름은 공모 때 이름, 옛 이름은 formerNames에. moves: 없어진 id → 남은 id */
 export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: Record<string, string> } {
@@ -171,7 +177,7 @@ export function joinRenamed(records: IpoRecord[]): { kept: IpoRecord[]; moves: R
     const spac = spacKey(n.name);
     let best: IpoRecord | undefined;
     for (const k of records) {
-      const same = !spac && k !== n && sameOffering(k, n);
+      const same = k !== n && spacKey(k.name) === spac && (sameOffering(k, n) || (!spac && reviewOf(k, n)));   // 스팩은 번호까지 같아야 한다
       if (k === n || gone.has(k) || !(same || (n.corpCode && k.corpCode === n.corpCode) || (spac && !k.corpCode && spacKey(k.name) === spac)) || !k.dates.preReviewFiled || (k.dates.registrationFiled && !same)) continue;
       if (k.dates.preReviewFiled > n.dates.registrationFiled || daysBetween(k.dates.preReviewFiled, n.dates.registrationFiled) > MAX_GAP_DAYS) continue;
       if (normalizeName(k.name) === normalizeName(n.name)) continue;

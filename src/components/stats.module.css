@@ -106,7 +106,7 @@
 .muted { color: var(--g500); font-size: var(--t-help); }
 
 @media (max-width: 600px) { .cardVals { flex-wrap: wrap; gap: 2px 6px; } .cardVals b { font-size: 18px; } .cards li { padding: 14px 10px; min-width: 0; } }
-.heat small { color: var(--g700) !important; }
+.heat small { color: var(--g900) !important; }
 .heat[data-share] { color: var(--g900); }
 .rowSub { display: block; font-size: var(--t-note); color: var(--g500); font-weight: 500; margin-top: 2px; }
 /* 섹터 표: 칸 너비를 똑같이 (좁으면 옆으로 넘겨 봄) */
@@ -214,7 +214,7 @@
 .head + .sec, .head + [data-testid='pc-note'] + .sec, .head + [data-testid='pc-note'] + section { margin-top: 28px; }
 @media (max-width: 960px) { .wrap { padding-top: 20px; } .head .sub { flex-basis: 100%; } }
 .typeLab { font-size: var(--t-label); color: var(--g600); margin-right: 8px; }
-/* 상장 유형 고르기: 휴대폰에서는 이름표를 빼고 여섯 개를 한 줄에 고르게 편다 */
+/* 상장 유형 고르기: 휴대폰에서는 이름표를 빼고 전체까지 일곱 개를 한 줄에 고르게 편다 */
 @media (max-width: 640px) {
   .typePick { flex-wrap: nowrap; justify-content: flex-start; gap: var(--type-gap); width: 100%; }
   .typePick button { margin-right: 0; white-space: nowrap; }
@@ -250,3 +250,14 @@ th[aria-sort] .headSort { color: var(--g900); font-weight: 700; } th[aria-sort] 
 @media (min-width: 961px) and (max-width: 1099px) { .secT th, .secT td { padding-left: 8px; padding-right: 8px; } .table.secT .r { padding-left: 14px; } .secT .wideCol { min-width: 110px; } }
 /* 단추 이름에서 폰에 빼는 부분 (한 줄로) */
 @media (max-width: 640px) { .part { display: none; } }
+
+/* 무엇을 기준으로 센 숫자인지 이름 아래에 */
+.base { display: block; font-size: var(--t-tag); font-weight: 500; color: var(--g500); white-space: nowrap; }
+
+/* 평균 아래 중간값 */
+.mid.mid { display: block; margin: 1px 0 0; font-size: var(--t-note); font-weight: 500; color: var(--g500); white-space: nowrap; letter-spacing: -.03em; }
+/* 섹터·테마 이름: 키보드로도 펼치는 단추, 모양은 글자 그대로 */
+.rowBtn { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-align: left; cursor: pointer; word-break: keep-all; }
+.rowBtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 600px) { .cards li { padding: 9px 10px; } .cards .cardVals { flex-wrap: nowrap; margin-top: 2px; } .cards .cardVals span { font-size: 12px; letter-spacing: -.03em; } .cards .cardVals b { font-size: 16px; letter-spacing: -.03em; } .cards em { margin-top: 1px; } }
+@media (max-width: 340px) { .cards .cardVals { gap: 2px 4px; } .cards .cardVals span { font-size: 11px; letter-spacing: -.06em; } .cards .cardVals span::after { margin-left: 4px; } .cards .cardVals b { font-size: 14px; letter-spacing: -.05em; } }

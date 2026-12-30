@@ -5,6 +5,7 @@ import type { IpoRecord, ListingType, Market } from './types';
 import { leadBrokers } from './brokers';
 import { daysBetween } from './dates';
 import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, returnOf, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtMil, bandPosition, valuationText } from './format';
+import { median as medianOf } from './pricing';
 
 export interface ListFilter { /** 한 해, 여러 해, 전체(null) */ year: number | number[] | null; markets: Market[]; types: ListingType[]; broker: string; q: string }
 
@@ -21,7 +22,7 @@ export function listedRows(records: IpoRecord[], f: ListFilter, today: string): 
     if (f.broker && !leadBrokers(r).includes(f.broker)) return false;
     if (q && !r.name.includes(q)) return false;
     return true;
-  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko'));
 }
 
 export type ReviewKind = 'rejected' | 'withdrawn' | 'offerWithdrawn';
@@ -44,7 +45,7 @@ export function reviewRows(records: IpoRecord[], f: ListFilter, today: string): 
     const pf = r.dates.preReviewFiled, rr = r.dates.reviewResult;
     out.push({ r, kind, date, ...(pf && rr ? { days: daysBetween(pf, rr) } : {}) });
   }
-  return out.sort((a, b) => b.date.localeCompare(a.date));
+  return out.sort((a, b) => b.date.localeCompare(a.date, 'ko'));
 }
 
 const ret = returnOf;
@@ -92,18 +93,18 @@ export function sortRows(rows: IpoRecord[], key: string, dir: 'asc' | 'desc'): I
     if (x == null && y == null) return 0;
     if (x == null) return 1;
     if (y == null) return -1;
-    return k * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)));
+    return k * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ko'));
   });
 }
 
-/** 숫자 항목의 평균 (값이 있는 회사만) */
-export function averages(rows: IpoRecord[], keys: string[]): Record<string, number | undefined> {
+/** 숫자 항목의 평균 (값이 있는 회사만). mid면 중간값 */
+export function averages(rows: IpoRecord[], keys: string[], mid = false): Record<string, number | undefined> {
   const out: Record<string, number | undefined> = {};
   for (const key of keys) {
     const c = COLUMNS.find(x => x.key === key);
     if (!c?.numeric) continue;
     const vs = rows.map(c.value).filter((v): v is number => typeof v === 'number');
-    out[key] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : undefined;
+    out[key] = !vs.length ? undefined : mid ? medianOf(vs)! : vs.reduce((a, b) => a + b, 0) / vs.length;
   }
   return out;
 }

@@ -94,13 +94,27 @@ describe('휴대폰 리그테이블', () => {
 });
 
 describe('상장 유형 고르기', () => {
-  it('starts on every type; a click leaves only that type, more clicks add, and the last one off goes back to all', () => {
+  it('starts on every type; a click turns off just that type, and 전체 turns all of them off or on', () => {
     render(<LeagueBoard records={[...records, { ...deal('스팩1', '2026-05-01', [{ name: '키움증권', role: '대표', amount: 900 * E }]), listingType: 'spac' }, rec({ id: 'mg', name: '합병사', listingType: 'spac_merger', dates: { listing: '2026-03-01' }, offer: { underwriters: ['NH투자증권'] } })]} today={T} asOf={T} />);
     const pick = screen.getByTestId('types-pick'), order = () => screen.getAllByTestId(/^league-/).map(r => r.dataset.testid!.slice(7));
-    expect(within(pick).getAllByRole('button').map(b => b.textContent)).toEqual(['일반', '스팩합병', '스팩', '리츠', '이전상장', '재상장']); expect(order()[0]).toBe('키움');
-    for (const n of ['일반', '스팩합병']) fireEvent.click(within(pick).getByRole('button', { name: n })); expect(order()).toEqual(['삼성', '유진', 'NH']);
+    expect(within(pick).getAllByRole('button').map(b => b.textContent)).toEqual(['전체', '일반', '스팩합병', '스팩', '리츠', '이전상장', '재상장']); expect(order()[0]).toBe('키움');
+    fireEvent.click(within(pick).getByRole('button', { name: '스팩' })); expect(order()).toEqual(['삼성', '유진', 'NH']);
     fireEvent.click(screen.getByRole('button', { name: 'NH 상장 1건 보기' })); expect(screen.getByTestId('deals-NH').textContent).toContain('스팩합병'); expect(screen.getByTestId('deals-NH').textContent).not.toContain('0억');
-    for (const n of ['일반', '스팩합병']) fireEvent.click(within(pick).getByRole('button', { name: n }));
-    expect(order()[0]).toBe('키움'); expect(within(pick).getAllByRole('button', { pressed: true })).toHaveLength(6);
+    const all = within(pick).getByRole('button', { name: '유형 전체' }); expect(all.getAttribute('aria-pressed')).toBe('false'); fireEvent.click(all);
+    expect(order()[0]).toBe('키움'); expect(within(pick).getAllByRole('button', { pressed: true })).toHaveLength(7);
+    fireEvent.click(all); expect(within(pick).queryAllByRole('button', { pressed: true })).toHaveLength(0); expect(screen.queryAllByTestId(/^league-/)).toHaveLength(0); expect(document.body.textContent).toContain('상장 유형을 하나 이상 고르면');
   });
+});
+
+describe('막대는 고른 순위 기준을 따른다 (2026-12-29)', () => {
+  const fill = (b: string) => (screen.getByTestId(`league-${b}`).querySelector('[data-fill]') as HTMLElement)?.style.width;
+  it('인수금액, 대표주관 건수, 인수수수료마다 1위 대비 길이가 바뀐다. 범례는 이름만 (사용자 요청, 2026-12-29)', () => {
+    render(<LeagueBoard records={records} today={T} asOf={T} />); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '50%']); expect(document.body.textContent).toContain('대표주관공동주관인수단'); expect(document.body.textContent).not.toMatch(/ 몫|막대 길이/);
+    fireEvent.click(screen.getByRole('button', { name: '인수수수료' })); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '22.2%']);
+    fireEvent.click(screen.getByRole('button', { name: '대표주관 건수' })); expect([fill('삼성'), fill('유진')]).toEqual(['100%', '100%']); expect(screen.getByTestId('league-유진').querySelectorAll('[data-seg]')).toHaveLength(1);
+  });
+});
+it('대표주관 아래의 공동, 인수 건수는 쉼표로 잇지 않고 윗줄과 아랫줄에 칸을 맞춰 쓴다 (사용자 요청, 2026-12-29)', () => {
+  const sam = [deal('a', '2026-03-02', [{ name: '삼성증권', role: '공동', amount: 10 * E }]), deal('b', '2026-04-02', [{ name: '삼성증권', role: '인수', amount: 10 * E }])];
+  render(<LeagueBoard records={sam} today={T} asOf={T} />); const r = within(screen.getByTestId('league-삼성')).getByTestId('roles'); expect([...r.children].map(x => x.textContent)).toEqual(['공동', '1', '인수', '1']); expect(r.textContent).not.toContain(',');
 });

@@ -1,8 +1,9 @@
 'use client';
 import { byOutcome } from '@/lib/outcome-groups';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { MetaLine } from './MetaLine';
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { HomePricing } from './HomePricing';
 import { HomeExtras, TempMini } from './HomeExtras';
@@ -26,13 +27,14 @@ import { DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPc
 import { toKstDate, daysBetween, weekStartOf, openYear } from '@/lib/dates';
 import { SiteNav } from './SiteNav';
 import { type ScheduleChange } from '@/lib/schedule-changes';
+import { heroNews, markSeen, readSeen, writeSeen } from '@/lib/hero-seen';
 import { useUrlState } from '@/lib/url-state';
 import { ChangedTag, CompanyRows } from './CompanyRows';
 import s from './dashboard.module.css';
 import x from './homeextras.module.css';
 
 const MARKETS: Market[] = ['KOSPI', 'KOSDAQ', 'KONEX'];
-const TYPES: ListingType[] = ['general', 'spac', 'reit', 'transfer', 'spac_merger', 'relisting'];
+const TYPES: ListingType[] = ALL_TYPES;
 /** 처음 켜 둘 유형: 사이트 전체가 같다 (전체) */
 const DEFAULT_TYPES: ListingType[] = ALL_TYPES;
 const START = '2016-01-01';
@@ -93,6 +95,12 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
     if (typeof window.scrollTo === 'function') window.scrollTo({ top, behavior: 'smooth' });
   };
 
+  // 이번 주·다음 주 숫자 중 이 사람이 아직 못 본 변화는 빨간 글씨와 점, 눌러서 확인하면 원래 색 (사용자 요청, 2026-12-30)
+  const [fresh, setFresh] = useState<string[]>([]);
+  useEffect(() => { const n = heroNews(records, today, readSeen()); writeSeen(n.known); setFresh(n.fresh); }, [records, today]);
+  const freshOf = (label: string, ids: string[]) => { const names = new Set(records.filter(r => ids.includes(r.id)).map(r => r.name)); return fresh.filter(k => { const [l, n] = k.split('|'); return l === label && names.has(n); }); };
+  const seen = (keys: string[]) => { if (!keys.length) return; writeSeen(markSeen(readSeen() ?? [], keys)); setFresh(f => f.filter(k => !keys.includes(k))); };
+
   // 진행 중인 회사(파이프라인·이번 주 일정·진행 중/예비심사 목록)는 기간과 상관없이 시장·유형만 거른다
   const live = useMemo(() => applyFilter(records, { ...filter, from: START, to: today }), [records, filter, today]);
   // 맨 위 문구는 오늘이 실제 일정(시작~끝) 안에 드는 회사만 센다 (수요예측 끝나고 청약 기다리는 회사는 빼기)
@@ -133,9 +141,9 @@ export function Dashboard({ records, meta, today: buildToday, news = [], policyF
                 <Link key={r.id} href={`/company/${r.id}/`}>{r.name}<small>{range(r.dates.subscriptionStart, r.dates.subscriptionEnd)}</small></Link>))}</div>}
             </div>
           )}
-          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab, pick: { label: `${ended} ${label}`, ids } })}>{text} {ids.length}곳</button> : `${text} 0곳`}</Fragment>)}</p>
+          <p data-testid="hero-week">{week.map(([text, tab, label, ids], i) => <Fragment key={label}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(label, ids)); open({ tab, pick: { label: `${ended} ${label}`, ids } }); }}><FreshText on={freshOf(label, ids).length > 0} text={`${text} ${ids.length}곳`} /></button> : `${text} 0곳`}</Fragment>)}</p>
           {later && next.every(([, ids]) => !ids.length) ? <p className={s.next} data-testid="hero-next">다음 일정은 <Link className={s.link} href={`/company/${later.id}/`}>{fmtYMD(later.date)} {later.name} {later.kind}</Link></p> : <p className={s.next} data-testid="hero-next">다음 주 {next.map(([k, ids], i) => { const label = k === '상장' ? '상장 예정' : k, text = `${label} ${ids.length}곳`; return (
-            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } })}>{text}</button> : text}</Fragment>); })}</p>}
+            <Fragment key={k}>{i > 0 && ', '}{ids.length ? <button type="button" className={s.link} data-cursor="목록 보기" onClick={() => { seen(freshOf(k, ids)); open({ tab: STAGE_OF[k], pick: { label: `다음 주 ${label}`, ids } }); }}><FreshText on={freshOf(k, ids).length > 0} text={text} /></button> : text}</Fragment>); })}</p>}
         </section>
         <WeekSchedule rows={live} today={today} changes={changes} />
         <Pipeline rows={live} today={today} onPick={open} />
@@ -172,6 +180,12 @@ function LastUpdated({ meta }: { meta: Meta }) {
 }
 
 /** 다음 주 일정에서 고른 회사들이 지금 있는 단계. 상장한 회사의 칸(공모가 대비)으로 보이지 않게 그 단계의 틀로 연다 */
+/** 새로 바뀐 숫자: '이번 주'는 그대로 두고 항목과 숫자만 빨갛게 */
+function FreshText({ on, text }: { on: boolean; text: string }) {
+  if (!on) return <>{text}</>;
+  const [, lead, rest] = text.match(/^((?:이번 주|지난주) )?(.*)$/)!;
+  return <>{lead}<span className={s.fresh} data-fresh="">{rest}</span></>;
+}
 const STAGE_OF = { 수요예측: 'filed', 청약: 'demand_forecast', 상장: 'listing_scheduled' } as const;
 /** 목록 좁히기: 탭 이동(tab), 또는 특정 회사들만(pick: 이번 주 신규 청구 등, tab 모양으로 보여 줌) */
 type Focus = { tab?: string; pick?: { label: string; ids: string[]; deal?: boolean; month?: 'filed' | 'approved'; tabLike?: boolean } };   // month: 월별 그래프에서 연 한 달, tabLike: 연초에 올해 대신 여는 작년 목록 (탭처럼 최신순), deal: 분기 성적에서 연 목록 (휴대폰 줄에 첫날 수익률과 경쟁률)
@@ -230,9 +244,9 @@ function FilterBar({ filter, onChange }: { filter: Filter; onChange: (f: Filter)
   return (
     <div className={`${s.drops} ${s.dropsTop}`} ref={box} data-testid="filter-top">
       {drop('market', '시장', mkText, filter.markets.length !== MARKETS.length,
-        MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: pickFrom(MARKETS, filter.markets, m) }))))}
+        <><PickAll label="시장" look="" className={s.chip} all={MARKETS} cur={filter.markets} onPick={markets => onChange({ ...filter, markets })} />{MARKETS.map(m => chip(filter.markets.includes(m), MARKET_LABEL[m], () => onChange({ ...filter, markets: toggle(MARKETS, filter.markets, m) })))}</>)}
       {drop('type', '유형', tyText, filter.types.length !== DEFAULT_TYPES.length || DEFAULT_TYPES.some(t => !filter.types.includes(t)),
-        TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: pickFrom(DEFAULT_TYPES, filter.types, t) }))))}
+        <><PickAll label="유형" look="" className={s.chip} all={TYPES} cur={filter.types} onPick={types => onChange({ ...filter, types })} />{TYPES.map(t => chip(filter.types.includes(t), TYPE_LABEL[t], () => onChange({ ...filter, types: toggle(TYPES, filter.types, t) })))}</>)}
     </div>
   );
 }
@@ -289,7 +303,7 @@ function CompanyList({ note, live, today, focus, setFocus, themes, changes, floa
   const pk = focus?.pick;
   const vt = (NOW as string[]).includes(tab) ? 'now' : tab;   // 칸 구성은 공모 진행 네 단계가 모두 같다
   const rv = vt === 'review' || vt === 'result' || vt === 'waiting';
-  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b));
+  const by = (r: IpoRecord) => (pk?.month === 'filed' ? r.dates.preReviewFiled ?? '' : t.sort(r, today)), order = (a: IpoRecord, b: IpoRecord) => (t.asc || (pk && !pk.tabLike) ? 1 : -1) * by(a).localeCompare(by(b), 'ko');
   const cur = (pk ? live.filter(r => pk.ids.includes(r.id)) : tabRows(t, live, today)).sort(order);
   const past = pk ? [] : lastYearRows(t, live, today).sort(order), list = [...cur, ...past];
   // 심사 결과가 섞인 목록은 묶음으로 나누고, 처음에 보이는 수도 묶음마다 센다 (승인이 많아도 미승인·철회가 숨지 않게)
@@ -374,7 +388,7 @@ function HomeWatch({ rows, today, children }: { rows: IpoRecord[]; today: string
   const [all, setAll] = useState(false);
   const expiring = rows.filter(r => currentStage(r, today) === 'approved' && r.dates.reviewResult)
     .map(r => ({ r, ap: approvalOf(r, today) })).filter(x => x.ap?.state === 'valid').map(x => ({ r: x.r, exp: x.ap!.until }))
-    .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp));
+    .filter(x => x.exp >= today && daysBetween(today, x.exp) <= 60).sort((a, b) => a.exp.localeCompare(b.exp, 'ko'));
   const slow = rows.filter(r => currentStage(r, today) === 'pre_review' && r.dates.preReviewFiled)
     .map(r => ({ r, days: daysBetween(r.dates.preReviewFiled!, today) })).filter(x => x.days >= 90).sort((a, b) => b.days - a.days);
   const name = (r: IpoRecord) => <Link href={`/company/${r.id}/`} className={s.wName}>{r.name}</Link>;
@@ -411,29 +425,33 @@ function eventInfo(r: IpoRecord, kind: string): string[] {
 
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 
-/** 공모주 일정: 이번 주와 다음 주 카드 두 장이 겹쳐 있고, 오른쪽 위 단추를 누르면 앞뒤가 바뀐다 (사용자 그림, 2026-12-29) */
+/** 휴대폰, PC 모두 위아래로 돈다 (사용자 결정, 2026-12-30). 휴대폰 카드는 길고 화면에 꽉 차 원근을 약하게 준다: 세면 가까워진 쪽이 옆으로 넘친다 */
+const turnTo = (deg: number) => `perspective(${window.innerWidth > 960 ? window.innerWidth * 3 : 12000}px) rotateX(${deg}deg)`;
 function WeekSchedule({ rows, today, changes = {} }: { rows: IpoRecord[]; today: string; changes?: Record<string, ScheduleChange[]> }) {
   const [pick, setPick] = useState<Week | null>(null);
-  const front = useRef<HTMLDivElement>(null), body = useRef<HTMLDivElement>(null), from = useRef<number | null>(null);
+  const front = useRef<HTMLDivElement>(null), from = useRef<{ h: number; side: number } | null>(null), turning = useRef<Animation | null>(null);
   const weeks = { now: boardWeek(rows, today).days, next: nextWeekDays(rows, today) };
   const count = (k: Week) => weeks[k].reduce((n, d) => n + d.events.length, 0);
   const on = pick ?? (count('now') ? 'now' : 'next'), other = on === 'now' ? 'next' : 'now';   // 이번 주가 비면 다음 주가 먼저 (사용자 결정, 2026-12-29)
-  // 카드는 가만히 두고 내용만 나타나며 바뀐다. 상자 높이는 같은 시간에 이어 준다 (사용자 결정, 2026-12-29: 자리를 바꾸는 움직임은 거슬렸다)
-  useEffect(() => {
-    const f = front.current, b = body.current, h = from.current; from.current = null;
-    if (h == null || !f || !b || typeof f.animate !== 'function') return;
-    const t = { duration: window.innerWidth <= 960 ? 300 : 200, easing: 'ease-out' };   // 폰은 카드가 화면을 거의 채워 조금 천천히
-    const run = [b.animate([{ opacity: 0 }, { opacity: 1 }], t), f.animate([{ height: `${h}px`, overflow: 'hidden' }, { height: `${f.offsetHeight}px`, overflow: 'hidden' }], t)];
-    return () => run.forEach(a => a.cancel());
+  // 누르면 내용을 바로 바꾸고 새 면이 위아래로 한 번에 펴진다. 접혔다 펴지는 두 동작은 정신없어 뒤 절반만 남겼다. 상자 높이는 그 사이 이어 준다 (사용자 결정, 2026-12-30)
+  useEffect(() => () => turning.current?.cancel(), []);
+  useLayoutEffect(() => {
+    const f = front.current, t = from.current; from.current = null;
+    if (!t || !f) return;
+    const a = f.animate([{ transform: turnTo(-t.side), height: `${t.h}px`, overflow: 'hidden' }, { transform: turnTo(0), height: `${f.offsetHeight}px`, overflow: 'hidden' }], { duration: window.innerWidth > 960 ? 450 : 700, easing: 'cubic-bezier(.3, .45, .3, 1)' });
+    turning.current = a; a.onfinish = () => { turning.current = null; };
   }, [on]);
   if (!count('now') && !count('next')) return null;   // 큰 제목이 이미 일정이 없다고 말한다 (사용자 결정, 2026-12-27)
-  const swap = () => { from.current = front.current?.offsetHeight ?? null; setPick(other); };
+  const swap = () => {
+    const f = front.current; if (turning.current) return;
+    if (!f || typeof f.animate !== 'function') { setPick(other); return; }
+    from.current = { h: f.offsetHeight, side: other === 'next' ? 90 : -90 }; setPick(other);
+  };
   const card = (k: Week) => <WeekCard days={weeks[k]} week={k} rows={rows} today={today} changes={changes} more={<button type="button" className={s.weekSwap} onClick={swap}>
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 5.5h11M10 2.5l3 3-3 3M14 10.5H3M6 7.5l-3 3 3 3" /></svg>{WEEK[k === 'now' ? 'next' : 'now']} 보기</button>} />;
   return (
     <div data-testid="week" className={s.weekDeck}>
-      <div data-card="back" className={`${s.weekTop} ${s.weekBack}`} aria-hidden="true" />
-      <div ref={front} data-card="front" className={s.weekTop}><div ref={body} data-week-body="">{card(on)}</div></div>
+      <div ref={front} data-card="front" className={s.weekTop}>{card(on)}</div>
     </div>
   );
 }
@@ -467,7 +485,7 @@ function WeekCard({ days, week, rows, today, changes, more }: { days: ReturnType
 function News({ items, feed }: { items: RankedNews[]; feed: RankedNews[] }) {
   const policy = onePerTopic(items.filter(n => n.tag === '정책')), ipo = items.filter(n => n.tag !== '정책');
   // 정책·규제 기사가 없으면 금융당국·거래소 최근 소식을 대신 보여 준다
-  const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published));
+  const shownPolicy = policy.length ? policy : [...feed].sort((x, y) => y.published.localeCompare(x.published, 'ko'));
   return <>
     {ipo.length > 0 && <NewsBox title="IPO 뉴스" testId="news" items={ipo} first={8} showTag />}
     {shownPolicy.length > 0 ? <NewsBox title="정책 뉴스" testId="policy-news" items={shownPolicy} first={8} showTag={false} />
@@ -513,21 +531,21 @@ function Facts({ rows, filter, today }: { rows: IpoRecord[]; filter: Filter; tod
   const rates = outcomeRates(reviewed);
   const filed = rows.filter(r => inP(r.dates.preReviewFiled)).length;
   const period = `${filter.from.slice(0, 7).replace('-', '.')} – ${filter.to.slice(0, 7).replace('-', '.')}`;
-  const f = (label: string, value: ReactNode, sub?: string, cls?: string) => (
-    <div className={s.fact} data-testid="fact"><span>{label}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
+  const f = (label: string, value: ReactNode, sub?: string, cls?: string, base?: string) => (
+    <div className={s.fact} data-testid="fact"><span>{label}{base && <small>{base}</small>}</span><b className={cls}>{value}{sub && <small>{sub}</small>}</b></div>
   );
   return (
     <div className={s.facts} data-testid="facts">
       <h3 className={s.asideTitle}>시장 숫자 <small>{period}</small></h3>
       <div className={s.factGrid}><Roll>
         {f('예비심사 청구', filed, '곳')}
-        {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일')}
-        {f('심사 승인률', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined)}
-        {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH)}
+        {f('평균 심사 기간', avgDays == null ? DASH : Math.round(avgDays), avgDays == null ? undefined : '일', undefined, '결과일 기준')}
+        {f('심사 승인율', decided ? fmtPct(rates.approved) : DASH, decided ? `${decided}곳 중` : undefined, undefined, '결과일 기준')}
+        {f('미승인·철회율', decided ? `${fmtPct(rates.rejected)}, ${fmtPct(rates.withdrawn)}` : DASH, undefined, undefined, '결과일 기준')}
         {f('공모금액 합계', fmtKrwBig(totalOfferAmount(listed)))}
         {f('상장', listed.length, '곳')}</Roll>
       </div>
-      <p className={s.note}>위 필터(시장·유형)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다.</p>
+      <p className={s.note}>위 필터(시장·유형)를 따릅니다. 청구는 청구일, 심사는 결과가 나온 날, 상장은 상장일로 셉니다. 그래서 청구한 해로 세는 통계와 승인율, 심사 기간이 다릅니다.</p>
     </div>
   );
 }

@@ -69,5 +69,5 @@ export function overhangRows(records: IpoRecord[], holdings: Holding[], today: s
       shares: h.shares, amountKrw: h.amountKrw ?? (h.pricePerShare ? h.pricePerShare * h.shares : undefined), ...price(r) });
   }
   const order: OverhangRow['kind'][] = ['institution', 'holder', 'obligation', 'investment', 'unsubscribed', 'conditional', 'warrant'];
-  return out.sort((x, y) => x.date.localeCompare(y.date) || x.name.localeCompare(y.name) || order.indexOf(x.kind) - order.indexOf(y.kind) || x.label.localeCompare(y.label));
+  return out.sort((x, y) => x.date.localeCompare(y.date, 'ko') || x.name.localeCompare(y.name, 'ko') || order.indexOf(x.kind) - order.indexOf(y.kind) || x.label.localeCompare(y.label, 'ko'));
 }

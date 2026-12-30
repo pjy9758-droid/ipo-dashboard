@@ -3,7 +3,9 @@ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'nod
 
 const empty = (v: unknown) => v == null || (typeof v === 'object' && v !== null && 'none' in v);
 
-export const ID_FILES = ['ai-briefs', 'ai-peers', 'business', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes']
+export const ID_FILES = ['ai-briefs', 'ai-peers', 'business', 'company-news', 'disclosure-index', 'disclosures', 'estimates', 'industry', 'long-prices', 'now-fin', 'risks', 'themes',
+  'final-terms', 'float', 'history', 'offer-fees', 'offer-split', 'syndicates', 'track-basis',
+  ...['grades', 'history', 'riskText', 'risks', 'themes', 'track'].map(f => `read-docs/${f}`)]   // 이미 읽은 문서 기록: 안 옮기면 같은 문서를 또 읽는다
   .map(f => `data/${f}.json`);
 /** 회사마다 파일 하나(<id>.json)로 둔 자료 */
 export const ID_DIRS = ['data/risk-text'];
@@ -26,7 +28,10 @@ export function moveIds(moves: Record<string, string>, files: string[] = ID_FILE
       else if (!(to in map)) map[to] = map[from];
       delete map[from]; changed = true; n++;
     }
-    if (changed) writeFileSync(f, JSON.stringify(d, null, indent || undefined) + (text.endsWith('\n') ? '\n' : ''));
+    if (!changed) continue;
+    const end = text.endsWith('\n') ? '\n' : '', perLine = map !== d && /"byId":\{\n"/.test(text.slice(0, 200));   // 회사마다 한 줄인 파일
+    const head = JSON.stringify({ ...d, byId: {} }).slice(0, -2);
+    writeFileSync(f, perLine ? `${head}\n${Object.entries(map).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}${end}` : JSON.stringify(d, null, indent || undefined) + end);
   }
   for (const dir of dirs) for (const [from, to] of Object.entries(moves)) {
     const a = `${dir}/${from}.json`, b = `${dir}/${to}.json`;

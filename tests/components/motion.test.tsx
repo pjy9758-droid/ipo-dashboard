@@ -56,7 +56,7 @@ describe('상장기업 리스트', () => {
   const r = (id: string, listing: string, x: object = {}) => rec({ id, name: id, listingType: 'general', dates: { listing }, offer: { finalPrice: 100, priceBandLow: 80, priceBandHigh: 100 }, prices: { firstDayClose: 150, latest: 90 }, ...x } as never);
   it('changes the same bars and digits when the year changes', () => {
     render(<ListingsBoard records={[r('a', '2026-03-02'), r('b', '2025-03-03', { offer: { finalPrice: 80, priceBandLow: 80, priceBandHigh: 100 }, prices: { firstDayClose: 88, latest: 90 } })]} today="2026-12-26" asOf="2026-12-26" />);
-    const bar = () => screen.getByTestId('m-3').querySelector<HTMLElement>('[data-anim]')!, dig = () => screen.getByTestId('avg-firstDay').querySelector('[data-digit]:last-of-type')!, b0 = bar(), d0 = dig(); expect(screen.getByTestId('avg-firstDay').textContent).toBe('첫날 수익률 평균+50.0%');
+    const bar = () => screen.getByTestId('m-3').querySelector<HTMLElement>('[data-anim]')!, dig = () => screen.getByTestId('avg-firstDay').querySelector('[data-digit]:last-of-type')!, b0 = bar(), d0 = dig(); expect(screen.getByTestId('avg-firstDay').textContent).toContain('첫날 수익률 평균+50.0%');
     fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2025' } }); expect(bar()).toBe(b0); expect(dig()).toBe(d0); expect(screen.getByTestId('m-3').querySelectorAll('[data-part]')).toHaveLength(1);
   });
   it('유형 choices sit on one line on phones', () => { expect(css('components/listings.module.css')).toMatch(/\.typeRow \{[^}]*flex-wrap: nowrap/); });

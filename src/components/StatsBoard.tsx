@@ -1,5 +1,6 @@
 'use client';
-import { pickFrom } from '@/lib/pick';
+import { toggle } from '@/lib/pick';
+import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { sectorStats, themeStats } from '@/lib/sector';
@@ -66,8 +67,8 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <FitLine as="p" className={s.sub} min={11}>{`${first}~${last}년 상장·수요예측·주가·예비심사, ${fmtYMD(asOf)} 기준`}</FitLine>
         <div className={s.typePick} role="group" aria-label="통계에 넣을 상장 유형" data-testid="stats-types">
           <span className={s.typeLab}>상장 유형</span>
-          {ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
-            onClick={() => setTypes(pickFrom(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}
+          <PickAll label="유형" all={ALL_TYPES} cur={types} onPick={setTypes} />{ALL_TYPES.map(t => <button key={t} type="button" data-check="filter" aria-pressed={types.includes(t)}
+            onClick={() => setTypes(toggle(ALL_TYPES, types, t))}>{TYPE_LABEL[t]}</button>)}
         </div>
         {(show('pricing') || show('after')) && <p className={s.scope} data-testid="stats-types-note">수요예측·주가 성과는 고른 유형 중 일반 상장만 셉니다</p>}
         <XlsxButton title={{ overview: '통계 연도별', pricing: '통계 수요예측', after: '통계 주가 성과', sectors: '통계 업종·테마', review: '통계 예비심사' }[view ?? 'overview']} asOf={asOf} note={[['상장 유형', types.map(t => TYPE_LABEL[t]).join(', ') || '없음'], ['수요예측·주가 성과', '고른 유형 중 일반 상장만']]} sheets={async () => (await import('@/lib/page-sheets')).statsSheets({ view, records, today, years, bench, horizons, long, industry, themes })} />
@@ -104,7 +105,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
 
       {show('after') && <>
       <section data-box="" className={s.sec} data-testid="after">
-        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률, 1개월~3년은 그 기간이 지난 회사만</small></h2>
+        <h2>상장 후 성과 <small>확정공모가 대비 평균 수익률과 중간값, 1개월~3년은 그 기간이 지난 회사만</small></h2>
         <div className={s.scroll}>
         <table className={`${s.table} ${s.hz}`} data-testid="horizons">
           <thead><tr><th>연도</th><th className={s.r}>첫날</th>{HORIZONS.map(h => <th key={h.key} className={s.r}>{h.label}</th>)}<th className={s.r}>현재</th><th className={s.r}>현재 공모가 하회</th><th className={s.r} title="상장일 종가부터 최근 거래일까지 같은 시장(코스피·코스닥) 지수 수익률의 평균">같은 기간 지수</th><th className={s.r} title="공모가 대비 현재 수익률 평균 − 같은 기간 지수 수익률 평균 (둘 다 있는 회사만)">지수 대비</th></tr></thead>
@@ -112,11 +113,11 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
             {years.map(y => { const hz = horizons.find(h => h.year === y.year); const bm = bench.find(b => b.year === y.year); return (
               <tr key={y.year} data-testid={`y-${y.year}`}>
                 <td className={s.yr}>{y.year}</td>
-                <td className={s.r}>{signed(y.avgFirstDay)}{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
+                <td className={s.r}>{signed(y.avgFirstDay)}<Mid v={y.medFirstDay} />{y.firstDayExcluded ? <small className={s.excl} title="첫날 가격 범위(공모가의 60~400%)를 벗어난 값은 이후 분할·병합으로 수정된 가격이라 뺌">{y.firstDayExcluded}곳 제외</small> : null}</td>
                 {HORIZONS.map(h => { const c = hz?.cells.find(x => x.key === h.key); return (
-                  <td key={h.key} className={s.r}>{c?.n ? <>{signed(c.avg)}<small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
+                  <td key={h.key} className={s.r}>{c?.n ? <>{signed(c.avg)}<Mid v={c.med} /><small className={s.excl} title="공모가보다 낮은 회사 수 / 그 기간이 지난 회사 수">하회 {c.below}/{c.n}</small></> : DASH}</td>
                 ); })}
-                <td className={s.r}>{signed(y.avgCurrent)}</td>
+                <td className={s.r}>{signed(y.avgCurrent)}<Mid v={y.medCurrent} /></td>
                 <td className={s.r}>{y.withCurrent ? <>{y.belowOfferNow}/{y.withCurrent}<small className={s.excl}>{Math.round((y.belowOfferNow / y.withCurrent) * 100)}%</small></> : DASH}</td>
                 <td className={s.r} data-col="index">{bm ? signed(bm.avgIndex) : DASH}</td>
                 <td className={s.r} data-col="excess">{bm?.excess != null ? <b className={bm.excess >= 0 ? s.up : s.down}>{`${bm.excess >= 0 ? '+' : ''}${(bm.excess * 100).toFixed(1)}%p`}</b> : DASH}</td>
@@ -142,7 +143,7 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
         <h2>예비심사 <small>청구한 해 기준</small></h2>
         <StackLegend items={[{ label: '승인', tone: 'ok' }, { label: '미승인', tone: 'alert' }, { label: '철회', tone: 'mid' }, { label: '대기', tone: 'light' }]} />
         <table className={`${s.table} ${s.rvT}`}>
-          <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인률</th><th className={s.r}>평균 심사 기간</th></tr></thead>
+          <thead><tr><th>연도</th><th className={s.r}>청구</th><th className={s.wideCol}>심사 결과</th><th className={s.r}>승인율<small className={s.base}>청구 기준</small></th><th className={s.r}>평균 심사 기간<small className={s.base}>청구 기준</small></th></tr></thead>
           <tbody><Roll>
             {years.map(y => <Fragment key={y.year}>
               <tr data-testid={`y-${y.year}`} data-detail="" className={y.filed ? s.clickRow : undefined} onClick={() => y.filed && setRvYear(rvYear === y.year ? 0 : y.year)}>
@@ -173,7 +174,10 @@ export function StatsBoard({ records: all, today, asOf, index, industry = {}, th
   );
 }
 
-/** 예비심사 표의 청구, 심사 결과 막대, 승인률, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
+/** 평균 아래의 중간값: 크게 오른 한두 곳이 평균을 끌어올린 해를 알아보게 */
+const Mid = ({ v }: { v: number | null }) => (v == null ? null : <small className={s.mid}>중간 <RollNumber>{fmtSignedPct(v)}</RollNumber></small>);
+
+/** 예비심사 표의 청구, 심사 결과 막대, 승인율, 평균 심사 기간 칸. 연도 줄과 증권사 줄이 같이 쓴다 */
 function ReviewCells({ v, max }: { v: Pick<YearStats, 'filed' | 'approved' | 'rejected' | 'withdrawn' | 'avgReviewDays'>; max: number }) {
   const decided = v.approved + v.rejected + v.withdrawn;
   return <>
@@ -196,7 +200,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
   const [group, setGroup] = useState('전체');
   const sectors = useMemo(() => sectorStats(records, industry, year, today), [records, industry, year, today]);
   const theme = useMemo(() => themeStats(records, themes, year, today), [records, themes, year, today]);
-  const rows: { key: string; label: string; sub?: string; count: number; amount: number; medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; companies: IpoRecord[] }[] =
+  const rows: { key: string; label: string; sub?: string; count: number; amount: number; medianInst: number | null; avgFirstDay: number | null; avgCurrent: number | null; medFirstDay: number | null; medCurrent: number | null; companies: IpoRecord[] }[] =
     by === 'sector' ? sectors.map(r => ({ ...r, key: r.sector, label: r.sector }))
       : theme.rows.filter(r => group === '전체' || r.group === group).map(r => ({ ...r, key: r.theme, label: r.theme, sub: r.group }));
   const max = Math.max(1, ...rows.map(r => r.count));
@@ -231,14 +235,14 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
             {rows.map(r => (
               <Fragment key={r.key}>
                 <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => { setOpen(open === r.key ? null : r.key); setAll(false); }} aria-expanded={open === r.key}>
-                  <td><b>{r.label}</b>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
+                  <td><button type="button" className={s.rowBtn} aria-expanded={open === r.key} aria-label={`${r.label} 회사 목록 보기`}>{r.label}</button>{r.sub && <small className={s.rowSub}>{r.sub}</small>}</td>
                   <td className={s.r}>{r.count}곳</td>
                   <td className={s.wideCol}><span className={s.sectorBar} data-anim="w" style={{ width: `${(r.count / max) * 100}%` }} /></td>
                   <td className={s.r} />
                   <td className={s.r}>{Math.round(r.amount / 1e8).toLocaleString('ko-KR')}억</td>
                   <td className={s.r}>{fmtComp(r.medianInst)}</td>
-                  <td className={s.r}>{signed(r.avgFirstDay)}</td>
-                  <td className={s.r}>{signed(r.avgCurrent)}</td>
+                  <td className={s.r}>{signed(r.avgFirstDay)}<Mid v={r.medFirstDay} /></td>
+                  <td className={s.r}>{signed(r.avgCurrent)}<Mid v={r.medCurrent} /></td>
                 </tr></Roll>
                 {open === r.key && phone && <tr className={s.subRow}><td colSpan={8}><SectorPhone list={r.companies} sort={coSort} onSort={setCoSort} /></td></tr>}
                 {open === r.key && !phone && sortCos(r.companies, coSort).slice(0, all ? undefined : SHOWN).map(c => (

@@ -38,7 +38,7 @@ export const listingSheets = (rows: IpoRecord[], review: ReviewRow[]): Sheet[] =
   { name: '미승인·철회', cols: [['회사', 'text', 22], ['시장'], ['상장 유형'], ['구분'], ['날짜', 'date'], ['예비심사 청구', 'date'], ['걸린 날(일)', 'int'], ['주관', 'text', 24]], rows: review.map(({ r, kind, date, days }) => [r.name, MARKET_LABEL[r.market], TYPE_LABEL[r.listingType], REVIEW_KIND_LABEL[kind], date, r.dates.preReviewFiled, days, r.offer.underwriters.join(', ')]) }];
 
 const eventSheet = (name: string, es: CalEvent[]): Sheet => ({ name, cols: [['시작', 'date'], ['끝', 'date'], ['일정'], ['회사', 'text', 22], ['시장'], ['주관', 'text', 24], ['비고', 'text', 24]], rows: es.map(e => [e.start, e.end, CAL_KINDS.find(k => k.key === e.kind)!.label, e.name, MARKET_LABEL[e.market], e.brokers.join(', '), e.note]) });
-export const calendarSheets = (month: CalEvent[], all: CalEvent[]): Sheet[] => { const by = (xs: CalEvent[]) => [...xs].sort((a, b) => a.start.localeCompare(b.start) || a.name.localeCompare(b.name)); return [eventSheet('이번 화면의 달', by(month)), eventSheet('모든 달', by(all))]; };
+export const calendarSheets = (month: CalEvent[], all: CalEvent[]): Sheet[] => { const by = (xs: CalEvent[]) => [...xs].sort((a, b) => a.start.localeCompare(b.start, 'ko') || a.name.localeCompare(b.name, 'ko')); return [eventSheet('이번 화면의 달', by(month)), eventSheet('모든 달', by(all))]; };
 
 const SUB: RC[] = [...BASE, LEAD, ...DATES.filter(c => ['청약 시작', '청약 끝', '납입일', '환불일', '상장일'].includes(c[0][0])), ...BAND];
 export const subscriptionSheets = (month: IpoRecord[], all: IpoRecord[]): Sheet[] => [sheet('고른 달', month, SUB), sheet('모든 달', all, SUB)];
@@ -56,7 +56,7 @@ export function statsSheets(x: { view?: string; records: IpoRecord[]; today: str
   const { records, today, years } = x, on = (v: string) => !x.view || x.view === v, out: Sheet[] = [];
   if (on('overview')) out.push({ name: '연도별 상장', cols: [['연도', 'text', 8], ['상장(곳)', 'int'], ['코스피', 'int'], ['코스닥', 'int'], ['코넥스 등', 'int'], ['공모금액(억원)', 'num', 16], ['예비심사 청구', 'int'], ['승인', 'int'], ['미승인', 'int'], ['철회', 'int']], rows: years.map(y => [`${y.year}`, y.listed, y.kospi, y.kosdaq, y.listed - y.kospi - y.kosdaq, eok(y.amount), y.filed, y.approved, y.rejected, y.withdrawn]) });
   if (on('pricing')) for (const [u, name] of [['year', '연도별'], ['quarter', '분기별'], ['month', '월별']] as const) {
-    const ps = (u === 'year' ? pricingByPeriod(records, today, u) : years.flatMap(y => pricingByPeriod(records, today, u, y.year))).sort((a, b) => b.key.localeCompare(a.key));
+    const ps = (u === 'year' ? pricingByPeriod(records, today, u) : years.flatMap(y => pricingByPeriod(records, today, u, y.year))).sort((a, b) => b.key.localeCompare(a.key, 'ko'));
     out.push({ name, cols: [['기간', 'text', 10], ['상장(곳)', 'int'], ['상단 초과', 'int'], ['상단', 'int'], ['밴드 내', 'int'], ['하단', 'int'], ['하단 미만', 'int'], ['첫날 100% 이상', 'int', 13], ['첫날 50~100%', 'int', 13], ['첫날 0~50%', 'int', 13], ['공모가 하회', 'int'], ['기관경쟁률 중간값', 'num', 16], ['일반경쟁률 중간값', 'num', 16], ['확약 비율 평균', 'pct', 13], ['첫날 수익률 평균', 'pct', 15]],
       rows: ps.map(p => [p.key, p.general, p.band.above, p.band.top, p.band.within, p.band.bottom, p.band.below, p.firstDay.over100, p.firstDay.to100, p.firstDay.to50, p.firstDay.down, p.medianInst, p.medianRetail, p.avgLockup, p.avgFirstDay]) });
   }
@@ -72,7 +72,7 @@ export function statsSheets(x: { view?: string; records: IpoRecord[]; today: str
     out.push({ name: '섹터별', cols: cols('섹터').filter(c => c[0] !== '분야'), rows: ys.flatMap(y => sectorStats(records, x.industry, y, today).map(r => line(y, r.sector, '', r).filter((_, i) => i !== 2))) });
     out.push({ name: '테마별', cols: cols('테마'), rows: ys.flatMap(y => themeStats(records, x.themes, y, today).rows.map(r => line(y, r.theme, r.group, r))) });
   }
-  if (on('review')) out.push({ name: '예비심사', cols: [['청구 연도', 'text', 10], ['청구', 'int'], ['승인', 'int'], ['미승인', 'int'], ['철회', 'int'], ['대기', 'int'], ['승인률', 'pct'], ['평균 심사 기간(일)', 'num', 16]], rows: years.map(y => { const d = y.approved + y.rejected + y.withdrawn; return [`${y.year}`, y.filed, y.approved, y.rejected, y.withdrawn, y.filed - d, d ? y.approved / d : null, y.avgReviewDays]; }) });
+  if (on('review')) out.push({ name: '예비심사', cols: [['청구 연도', 'text', 10], ['청구', 'int'], ['승인', 'int'], ['미승인', 'int'], ['철회', 'int'], ['대기', 'int'], ['승인율', 'pct'], ['평균 심사 기간(일)', 'num', 16]], rows: years.map(y => { const d = y.approved + y.rejected + y.withdrawn; return [`${y.year}`, y.filed, y.approved, y.rejected, y.withdrawn, y.filed - d, d ? y.approved / d : null, y.avgReviewDays]; }) });
   return out;
 }
 

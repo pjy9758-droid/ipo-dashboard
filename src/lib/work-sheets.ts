@@ -51,7 +51,7 @@ export function estimateSheets(x: { rows: EstimateRow[]; trackOf: (id: string) =
     [r.name, r.listing, r.brokers.join(', '), x.trackOf(r.id) || '미확인', y.year, y.used ? '사용' : '사용 안 함', mil(y.est.rev), mil(y.act?.rev), y.revRate, mil(y.est.op), mil(y.act?.op), mil(y.est.net), mil(y.act?.net), lossText(y.netRate) ?? y.netRate, r.ok ? '' : '확인 필요'];
   return [
     { name: '추정과 실적', cols: [['회사', 'text', 22], ['상장일', 'date'], ['대표주관', 'text', 20], ['트랙', 'text', 20], ['연도', 'text', 8], ['공모가 산정', 'text', 12], ['추정 매출(억원)', 'num', 15], ['실제 매출(억원)', 'num', 15], ['매출 달성률', 'pct'], ['추정 영업이익(억원)', 'num', 18], ['실제 영업이익(억원)', 'num', 18], ['추정 순이익(억원)', 'num', 17], ['실제 순이익(억원)', 'num', 17], ['순이익 달성률', 'pct', 14], ['비고']],
-      rows: x.rows.flatMap(r => [r, ...r.others].sort((a, b) => a.year.localeCompare(b.year)).map(y => line(r, y))) },
+      rows: x.rows.flatMap(r => [r, ...r.others].sort((a, b) => a.year.localeCompare(b.year, 'ko')).map(y => line(r, y))) },
     { name: '대표주관별 정확도', cols: [['대표주관'], ['회사(곳)', 'int'], ['매출 달성률 중간값', 'pct', 18], ['순이익 달성률 중간값', 'pct', 20], ['순이익 달성 비율', 'pct', 16]], rows: x.brokers.map(b => [b.broker, b.count, b.revMedian, lossText(b.netMedian) ?? b.netMedian, b.hit]) },
   ];
 }
@@ -104,10 +104,10 @@ export const typesText = (types: ListingType[]) => types.map(t => TYPE_LABEL[t])
 
 /** 공모비율: 실무자가 요청한 양식 순서 그대로, 단위 억원 */
 export function ratioSheets({ year, rows, all }: { year: string; rows: OfferSplit[]; all: OfferSplit[] }): Sheet[] {
-  const cols: Sheet['cols'] = [['회사명', 'text', 24], ['상장일', 'date'], ['공모금액(억원)', 'num', 16], ['신주모집액(억원)', 'num', 16], ['구주매출액(억원)', 'num', 16], ['공모비율', 'pct', 12], ['신주모집비율', 'pct', 13], ['구주매출비율', 'pct', 13], ['공모 시총(억원)', 'num', 16], ['상장주식 중 신주', 'pct', 15], ['상장주식 중 구주', 'pct', 15]];
-  const e = (x: number | null) => (x == null ? '미확인' : x / 1e8), line = (x: OfferSplit): Cell[] => [x.name, x.listing, x.amount / 1e8, e(x.fresh), e(x.old), x.ratio ?? '미확인', x.fresh == null ? '미확인' : x.fresh / x.amount, x.old == null ? '미확인' : x.old / x.amount, e(x.cap), ...[x.fresh, x.old].map(v => (v == null || x.ratio == null ? '미확인' : x.ratio * v / x.amount))];
+  const cols: Sheet['cols'] = [['회사명', 'text', 24], ['상장일', 'date'], ['공모금액(억원)', 'num', 16], ['신주모집액(억원)', 'num', 16], ['구주매출액(억원)', 'num', 16], ['공모비율', 'pct', 12], ['신주모집비율', 'pct', 13], ['구주매출비율', 'pct', 13], ['공모 시총(억원)', 'num', 16], ['상장주식 중 신주', 'pct', 15], ['상장주식 중 구주', 'pct', 15], ['첫날 유통', 'pct', 12], ['인수수수료율', 'pct', 13], ['인수수수료(억원)', 'num', 16], ['주관사', 'text', 24], ['트랙', 'text', 14]];
+  const e = (x: number | null) => (x == null ? '미확인' : x / 1e8), line = (x: OfferSplit): Cell[] => [x.name, x.listing, x.amount / 1e8, e(x.fresh), e(x.old), x.ratio ?? '미확인', x.fresh == null ? '미확인' : x.fresh / x.amount, x.old == null ? '미확인' : x.old / x.amount, e(x.cap), ...[x.fresh, x.old].map(v => (v == null || x.ratio == null ? '미확인' : x.ratio * v / x.amount)), x.free ?? '미확인', x.fee == null ? '미확인' : x.fee / x.amount, e(x.fee), x.lead.join(', '), x.track ?? '미확인'];
   const years = [...new Set(all.map(x => x.listing.slice(0, 4)))].sort().reverse();
-  return [{ name: `${year}년`, cols, rows: rows.map(line) }, { name: '전체 연도', cols, rows: [...all].sort((a, b) => b.listing.localeCompare(a.listing)).map(line) },
+  return [{ name: `${year}년`, cols, rows: rows.map(line) }, { name: '전체 연도', cols, rows: [...all].sort((a, b) => b.listing.localeCompare(a.listing, 'ko')).map(line) },
     { name: '연도별 합계', cols: [['연도', 'text', 8], ['회사(곳)', 'int'], ['공모금액(억원)', 'num', 16], ['신주모집액(억원)', 'num', 16], ['구주매출액(억원)', 'num', 16], ['공모비율 중간값', 'pct', 15], ['신주모집비율', 'pct', 13], ['구주매출비율', 'pct', 13], ['구주매출 회사(곳)', 'int', 16], ['신주·구주 미확인(곳)', 'int', 18]],
       rows: years.map(y => { const g = all.filter(x => x.listing.startsWith(y)), t = splitSum(g); return [y, g.length, t.amount / 1e8, t.fresh / 1e8, t.old / 1e8, t.median, t.freshPct, t.freshPct == null ? null : 1 - t.freshPct, t.sellers, t.unknown]; }) }];
 }

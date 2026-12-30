@@ -214,7 +214,7 @@ describe('통계 전체 스팩·리츠·이전상장 제외', () => {
       rec({ id: 'tr', listingType: 'transfer', dates: { preReviewFiled: '2026-03-03', listing: '2026-06-01' } })];
     render(<StatsBoard records={more} today={T} asOf={T} />);
     const g = screen.getByRole('group', { name: '통계에 넣을 상장 유형' });
-    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 누른 것만 남는다
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));   // 처음엔 전체, 누른 것만 꺼진다
     const pre = screen.getAllByTestId('y-2026').at(-1)!;      // 예비심사 표의 2026 줄
     expect(pre.querySelectorAll('td')[1].textContent).toBe('1');   // p1만 (스팩·리츠·이전상장 청구 제외)
     expect(rolled('2곳', screen.getAllByTestId('y-2026')[0])).not.toEqual([]);
@@ -259,7 +259,7 @@ describe('테마별 상장', () => {
     const sec = screen.getByTestId('sectors');
     fireEvent.click(within(sec).getByRole('button', { name: '테마별' }));
     expect(within(sec).getByRole('heading', { level: 2 }).textContent).toContain('테마별 상장');
-    const names = () => within(sec).getAllByTestId('sector-row').map(r => r.querySelector('b')!.textContent);
+    const names = () => within(sec).getAllByTestId('sector-row').map(r => r.querySelector('button')!.textContent);
     expect(names()).toEqual(expect.arrayContaining(['로봇', 'ADC·항체']));
     fireEvent.click(within(sec).getByRole('button', { name: '로봇' }));
     expect(names()).toEqual(['로봇']);
@@ -312,7 +312,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
     const pre = () => screen.getAllByTestId('y-2026').at(-1)!.querySelectorAll('td')[1].textContent;
     expect(pre()).toBe('2');
     expect(screen.getByTestId('end-2026').textContent).toBe('2026 6곳');   // 연도 비교 칸도 고른 유형을 따른다
-    for (const t of ['일반', '스팩합병']) fireEvent.click(within(g).getByRole('button', { name: t }));
+    for (const t of ['스팩', '리츠', '이전상장', '재상장']) fireEvent.click(within(g).getByRole('button', { name: t }));
     expect(count()).toBe('2곳'); expect(pre()).toBe('1');      // 스팩 청구가 빠진다
     fireEvent.click(within(g).getByRole('button', { name: '리츠' }));
     expect(count()).toBe('3곳');
@@ -323,7 +323,7 @@ describe('통계 상장 유형 고르기 (모든 탭 공통)', () => {
   });
   it('keeps the choice when moving to another stats tab', () => {
     const { unmount } = render(<StatsBoard records={more} today={T} asOf={T} view="overview" />);
-    fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '스팩' }));
+    fireEvent.click(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }));
     unmount();
     render(<StatsBoard records={more} today={T} asOf={T} view="review" />);
     expect(within(screen.getByRole('group', { name: '통계에 넣을 상장 유형' })).getByRole('button', { name: '일반' }).getAttribute('aria-pressed')).toBe('false');
@@ -335,8 +335,9 @@ describe('예비심사: 연도를 누르면 증권사별', () => {
   const rs = [mk('a', ['한국투자증권'], 'approved'), mk('b', ['한국투자증권', '삼성증권'], 'withdrawn'), mk('c', ['삼성증권'], undefined), mk('d', ['한국투자증권'], 'approved', { listingType: 'spac' })];
   const open = () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="review" />); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); };
   const texts = () => screen.getAllByTestId('review-broker').map(r => [...r.querySelectorAll('th, td')].map(c => c.textContent));
-  it('청구가 많은 증권사부터, 공동주관은 각각 세고 승인률까지 보인다', () => {
+  it('청구가 많은 증권사부터, 공동주관은 각각 세고 승인율까지 보인다', () => {
     open(); const t = texts(); expect(t.map(x => [x[0], x[1], x[3]])).toEqual([['한투', '3', '67%'], ['삼성', '2', '0%']]);
+    expect(screen.getByTestId('review').querySelector('thead')!.textContent).toMatch(/승인율청구 기준평균 심사 기간청구 기준/);
     expect(t[0][2]).toContain('승인 2'); expect(t[1][2]).toContain('대기 1'); expect(screen.getByTestId('review').textContent).toContain('공동주관');
   });
   it('이름을 누르면 그 증권사의 심사 이력으로 간다', () => { open(); expect(screen.getByRole('link', { name: '한투' }).getAttribute('href')).toMatch(new RegExp(`^/brokers/?\\?y2=2025&broker=${encodeURIComponent('한투')}$`)); });
@@ -344,7 +345,7 @@ describe('예비심사: 연도를 누르면 증권사별', () => {
     open(); fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
     fireEvent.click(screen.getByRole('button', { name: '2025년 증권사별 보기' })); fireEvent.click(document.body); expect(screen.queryAllByTestId('review-broker')).toHaveLength(0);
   });
-  it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
+  it('위에서 고른 상장 유형을 따른다', () => { open(); fireEvent.click(screen.getByRole('button', { name: '일반' })); expect(texts().map(x => x.slice(0, 2))).toEqual([['한투', '1']]); });
 });
 
 describe('수요예측: 펼친 회사 목록은 메인의 상장 탭과 같은 양식', () => {
@@ -431,5 +432,15 @@ describe('수요예측 통계에서 펼친 회사 목록의 자리 (사용자 �
     const of = (g: string) => [...pc.querySelectorAll(`[data-group=${g}] [data-key]`)].filter(e => !e.closest('[data-testid=q-list]')).map(e => v(e, '--r'));
     expect(of('band')).toEqual(of('first')); expect(of('band')).toEqual(of('comp')); expect(of('band')).toEqual(of('avg')); expect(of('band').slice(0, 3)).toEqual(['3', '4', '6']);
     expect(v(within(pc).getAllByTestId('hp-band')[1].nextElementSibling!, '--r')).toBe('5');
+  });
+});
+
+describe('평균 옆에 중간값 (한두 곳이 평균을 끌어올려 오해하기 쉽다, 2026-12-29)', () => {
+  const co = (id: string, now: number, first: number) => rec({ id, name: id, listingType: 'general', dates: { listing: '2025-03-02' }, offer: { finalPrice: 100 }, prices: { firstDayClose: first, latest: now } } as never);
+  const rs = [co('가', 50, 110), co('나', 60, 120), co('다', 700, 250)];
+  it('상장 후 성과', () => { render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="after" />); const t = screen.getByTestId('y-2025').textContent!; expect(t).toContain('+60.0%중간 +20.0%'); expect(t).toContain('+170.0%중간 -40.0%'); });
+  it('섹터별 상장. 줄은 키보드로도 펼친다', () => {
+    render(<StatsBoard records={rs} today="2026-12-28" asOf="2026-12-28" view="sectors" />); const row = screen.getByTestId('sector-row'); expect(row.textContent).toContain('+170.0%중간 -40.0%');
+    const b = screen.getByRole('button', { name: /회사 목록 보기$/ }); expect(b.getAttribute('aria-expanded')).toBe('false'); fireEvent.click(b); expect(screen.getAllByTestId('sector-co')).toHaveLength(3); expect(screen.getByRole('button', { name: /회사 목록 보기$/ }).getAttribute('aria-expanded')).toBe('true');
   });
 });

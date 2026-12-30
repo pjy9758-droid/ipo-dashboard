@@ -19,7 +19,7 @@
 .qbox::placeholder { color: var(--accent); font-weight: 600; opacity: 1; }
 .qbox:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(200, 40, 62, .18); background: #fff; }
 .two > * { min-width: 0; }
-@media (max-width: 600px) { .two > * { overflow-x: auto; } .h2 small { display: block; margin: 4px 0 0; } }
+@media (max-width: 600px) { .h2 small { display: block; margin: 4px 0 0; } }
 /* 사업 · 테마 칸: 테마 태그, 한 줄 요약, KIND 업종(회색) */
 .dealT td.biz { white-space: normal; min-width: 220px; max-width: 340px; line-height: 1.4; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
@@ -93,3 +93,14 @@
   .qbox.qbox::placeholder { color: var(--g500); font-weight: 500; }
   .amt.amt { width: 44% !important; flex: 1 1 0; }
 }
+/* 좁은 PC(641~1199): 사업 칸과 칸 사이를 줄여 표가 상자 안에 들어오게 */
+@media (min-width: 641px) and (max-width: 1199px) { .dealT.dealT td.biz { min-width: 150px; } .dealT.dealT th, .dealT.dealT td { padding-left: 5px; padding-right: 5px; letter-spacing: -.02em; } }
+@media (min-width: 641px) and (max-width: 1080px) { .dealT.dealT td.biz { min-width: 110px; } .dealT.dealT th, .dealT.dealT td { padding-left: 3px; padding-right: 3px; font-size: 13px; letter-spacing: -.04em; } .dealT.dealT td:first-child { min-width: 0; white-space: normal; word-break: keep-all; } .dealT.dealT td:first-child a { white-space: nowrap; } .dealT.dealT td:first-child a[data-long] { white-space: normal; overflow-wrap: anywhere; } }
+/* 태블릿(641~880): 열두 칸이 다 들어가지 않아, 휴대폰에서도 빼는 밴드·경쟁률·대표주관 칸을 뺀다 (주관사는 회사 이름 아래로) */
+@media (min-width: 641px) and (max-width: 880px) {
+  .dealT th:nth-child(7), .dealT td:nth-child(7), .dealT th:nth-child(8), .dealT td:nth-child(8), .dealT th:nth-child(9), .dealT td:nth-child(9), .dealT th:nth-child(12), .dealT td:nth-child(12) { display: none; }
+  .uw.uw { display: inline; }
+}
+/* 휴대폰: 여섯 숫자를 세 칸 두 줄로 (두 칸 세 줄은 화면의 절반을 차지했다) */
+@media (max-width: 640px) { .six.six { grid-template-columns: repeat(3, auto); justify-content: space-between; } .six.six > div:nth-child(n) { padding-left: 0; border-left: 0; } .six.six span { white-space: nowrap; letter-spacing: -.03em; } }
+@media (max-width: 340px) { .six.six span { font-size: 11px; } }

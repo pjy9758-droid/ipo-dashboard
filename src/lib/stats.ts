@@ -45,7 +45,7 @@ export function monthlyFilingsAndApprovals(records: IpoRecord[]): { month: strin
     if (r.dates.preReviewFiled) row(r.dates.preReviewFiled.slice(0, 7), r.market).filed++;
     if (r.reviewOutcome === 'approved' && r.dates.reviewResult) row(r.dates.reviewResult.slice(0, 7), r.market).approved++;
   }
-  return [...map.values()].sort((a, b) => a.month.localeCompare(b.month) || a.market.localeCompare(b.market));
+  return [...map.values()].sort((a, b) => a.month.localeCompare(b.month, 'ko') || a.market.localeCompare(b.market, 'ko'));
 }
 
 const mean = (xs: number[]): number | null => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);

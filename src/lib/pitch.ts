@@ -32,7 +32,7 @@ export function similarDeals(records: IpoRecord[], f: DealFilter, today: string,
     if (f.themes?.length && !info[r.id]?.t.some(t => f.themes!.includes(t))) return false;
     if (q && ![r.name, r.financials?.industry, r.profile?.mainProducts, info[r.id]?.s, ...(info[r.id]?.t ?? [])].some(t => t?.includes(q))) return false;
     return true;
-  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!));
+  }).sort((a, b) => b.dates.listing!.localeCompare(a.dates.listing!, 'ko'));
 }
 
 /** 검색어가 회사 이름이면 그 회사: 이름이 같거나, 그 말로 시작하는 회사가 하나뿐일 때 (두 글자 이상) */
@@ -41,7 +41,7 @@ export function nameAnchor(records: IpoRecord[], q: string): IpoRecord | undefin
   const key = (r: IpoRecord) => r.name.replace(/\s/g, '').toLowerCase(), pool = records.filter(r => r.listingType === 'general' && key(r).startsWith(k));
   const exact = pool.filter(r => key(r) === k), word = [...KEYWORDS, ...THEMES].some(x => x.replace(/\s/g, '').toLowerCase() === k);   // '아티스트', '영화' 같은 테마 낱말은 회사 이름이 아니다
   const hit = exact.length ? exact : !word && new Set(pool.map(key)).size === 1 ? pool : [];
-  return [...hit].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '') || (b.dates.preReviewFiled ?? '').localeCompare(a.dates.preReviewFiled ?? ''))[0];
+  return [...hit].sort((a, b) => (b.dates.listing ?? '').localeCompare(a.dates.listing ?? '', 'ko') || (b.dates.preReviewFiled ?? '').localeCompare(a.dates.preReviewFiled ?? '', 'ko'))[0];
 }
 
 const ENOUGH = 5;

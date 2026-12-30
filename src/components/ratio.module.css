@@ -32,7 +32,7 @@
 .table .l { text-align: left; } .table b { font-weight: 600; }
 .table th:first-child, .table td:first-child { padding-left: 0; } .table th:last-child, .table td:last-child { padding-right: 0; }
 .table a, .cards a { font-size: var(--t-body); font-weight: 600; color: var(--g900); text-decoration: none; } .table a + span, .who a + span { margin-left: 7px; }
-.table .barTh { text-align: left; padding-left: 36px; } .table .barTd { width: 32%; padding: 10px 0 10px 36px; font-weight: 400; }
+.table .barTh { text-align: left; padding-left: 30px; } .table .barTd { width: 26%; padding: 10px 0 10px 30px; font-weight: 400; }
 .none { color: var(--g500); }
 .cards { display: none; list-style: none; } .cards li { padding: 12px 0; border-bottom: 1px solid var(--g200); font-size: var(--t-help); color: var(--g600); } .cards li:last-child { border-bottom: 0; }
 .cards p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .cards p + p { margin-top: 5px; } .cards b { font-size: var(--t-body); font-weight: 600; color: var(--g900); }
@@ -46,7 +46,7 @@
 /* 휴대폰: 열한 해가 한 줄에 들어가게 소수점과 앞 두 자리는 뺀다 */
 @media (max-width: 640px) { .years [data-full], .years em > i { display: none; } .years [data-round] { display: inline; } .years button > span { height: 88px; } .years button > span > b { font-size: var(--t-note); } .years p { gap: 10px; } }
 @media (max-width: 389px) { .years [data-round] i { display: none; } }
-@media (min-width: 961px) and (max-width: 1100px) { .table th small { display: none; } .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; }  .table a + span { margin-left: 4px; } }
+@media (min-width: 961px) and (max-width: 1100px) { .table th, .table td { padding-left: 4px; padding-right: 4px; } .table .barTh, .table .barTd { padding-left: 14px; }  .table a + span { margin-left: 4px; } }
 
 /* 회사별 막대: 전체가 상장주식 100%. 숫자는 막대 아래 줄에만 */
 .bar { display: flex; width: 100%; height: 14px; border-radius: 4px; overflow: hidden; }
@@ -54,10 +54,19 @@
 .bar .rest { flex: 1 1 0; min-width: 0; background: var(--g200); }
 .nums { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: var(--t-note); font-weight: 600; line-height: 1.3; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .nums em { font-style: normal; color: var(--g600); } .nums em[data-part] { color: #44536d; } .nums em[data-part="신주"] { color: #b01e33; }
-.barHead { display: flex; justify-content: space-between; gap: 12px; padding-right: 12px; }
 .zoom { display: block; } .cards .zoom { margin-top: 8px; } .zoom .bar { height: 11px; } .bar i[data-part="공모"] { background: var(--g500); }
-.fan { display: block; height: 9px; margin-top: 2px; background: var(--g200); opacity: .7; }
+.nums + .bar { margin-top: 9px; }
 .cardLegend { display: none; }
 @media (max-width: 960px) { .cardLegend { display: block; margin-bottom: 6px; font-size: var(--t-help); color: var(--g600); } }
 
 @media (hover: hover) and (min-width: 961px) { .table tbody tr:not([aria-expanded="true"], :has([aria-expanded="true"])):hover { background: var(--g100); } }
+/* 회사명 아래 주관사와 트랙 */
+.deal { display: block; margin-top: 4px; font-size: var(--t-note); font-weight: 400; color: var(--g600); word-break: keep-all; } .deal span + span { margin-left: 7px; padding-left: 7px; border-left: 1px solid var(--g300); white-space: nowrap; }
+/* PC 표의 막대: 신주와 구주를 묶는 선 */
+.tie { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: 3px; font-size: var(--t-note); line-height: 1.3; font-variant-numeric: tabular-nums; } .tie i { box-sizing: border-box; height: 5px; margin-top: 3px; border: 1.5px solid var(--g500); border-bottom: 0; }
+.tied .nums > span { display: flex; gap: 8px; } .onPhone { display: none; } @media (max-width: 960px) { .onPc { display: none; } .onPhone { display: inline; } }
+/* 좁은 PC: 이름과 주관사가 길면 두 줄로, 막대는 조금 짧게 */
+@media (min-width: 961px) and (max-width: 1100px) { .table td:first-child { max-width: 168px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; } .table th, .table td { padding-left: 3px; padding-right: 3px; } .table .barTh, .table .barTd { padding-left: 10px; } .tied .nums { gap: 4px; letter-spacing: -.03em; } .tied .nums > span { gap: 5px; } }
+/* 칸 사이가 좁아 화살표가 옆 글자에 닿는 폭: 고른 칸은 굵은 글씨로 안다 */
+@media (min-width: 961px) and (max-width: 1100px) { .table th button > span[aria-hidden] { display: none; } }
+@media (max-width: 960px) { .cards li { padding: 8px 0; } .cards p + p { margin-top: 1px; } .cards .zoom { margin-top: 4px; } .cards .zoom .bar { height: 8px; } .cards .nums { margin-top: 2px; } .cards .nums + .bar { margin-top: 4px; } }

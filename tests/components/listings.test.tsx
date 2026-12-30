@@ -27,9 +27,9 @@ describe('ListingsBoard', () => {
     fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2025' } });
     expect(names()).toEqual(['작년다']);
     fireEvent.change(screen.getByLabelText('상장 연도'), { target: { value: '2026' } });
-    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    fireEvent.click(screen.getByRole('button', { name: '코스닥' }));
     expect(names()).toEqual(['올해나']);
-    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    fireEvent.click(screen.getByRole('button', { name: '시장 전체' }));
     fireEvent.change(screen.getByLabelText('주관사'), { target: { value: '유진' } });
     expect(names()).toEqual(['올해가']);
   });
@@ -77,7 +77,7 @@ describe('monthly chart', () => {
     expect(within(chart).getByTestId('m-3').textContent).toContain('1');
     expect(within(chart).getByTestId('m-3').getAttribute('title')).toBe('3월 1곳, 500억');
     expect(within(chart).getByTestId('m-7').getAttribute('title')).toBe('7월 1곳, 100억');
-    fireEvent.click(screen.getByRole('button', { name: '코스피' }));
+    for (const n of ['코스닥', '코넥스']) fireEvent.click(screen.getByRole('button', { name: n }));
     expect(within(screen.getByTestId('monthly')).getByTestId('m-3').getAttribute('title')).toBe('3월 0곳');
   });
 });
@@ -189,9 +189,9 @@ describe('유형 처음 값', () => {
     render(<ListingsBoard records={[]} today="2026-12-22" asOf="2026-12-22" />);
     const all = ['일반', '스팩', '리츠', '이전상장', '스팩합병', '재상장'], on = () => all.filter(n => screen.getByRole('button', { name: n }).getAttribute('aria-pressed') === 'true');
     expect(on()).toEqual(all); expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).toEqual(['스팩']);
+    fireEvent.click(screen.getByRole('button', { name: '스팩' })); expect(on()).toEqual(all.filter(x => x !== '스팩'));
     expect(screen.getByRole('button', { name: '코스피' }).getAttribute('aria-pressed')).toBe('true');   // 시장도 같은 규칙: 전체면 모두 켜져 있다
-    fireEvent.click(screen.getByRole('button', { name: '필터 지우기' })); expect(on()).toEqual(all);
+    fireEvent.click(screen.getByRole('button', { name: '유형 전체' })); expect(on()).toEqual(all); expect(screen.queryByRole('button', { name: '필터 지우기' })).toBeNull();
   });
 });
 
@@ -203,4 +203,9 @@ describe('연도별 목록 페이지', () => {
     const nav = screen.getByTestId('year-links'), href = (n: string) => within(nav).getByRole('link', { name: n }).getAttribute('href')!.replace(/\/?$/, '/');
     expect(href('2016년')).toBe('/listings/2016/'); expect(href('2026년')).toBe('/listings/'); expect(within(nav).getByRole('link', { name: '2025년' }).getAttribute('aria-current')).toBe('page');
   });
+});
+
+it('평균 카드에 중간값을 함께 적는다 (2026-12-29)', () => {
+  const co = (id: string, now: number) => rec({ id, name: id, listingType: 'general', dates: { listing: '2026-03-02' }, offer: { finalPrice: 100 }, prices: { firstDayClose: now, latest: now } } as never);
+  render(<ListingsBoard records={[co('가', 50), co('나', 60), co('다', 700)]} today="2026-12-28" asOf="2026-12-28" />); expect(screen.getByTestId('avg-firstDay').textContent).toContain('중간값 -40.0%');
 });

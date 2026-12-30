@@ -1,5 +1,6 @@
 import type { IpoRecord } from './types';
 import { appliedDiscount, returnOf } from './format';
+import { median } from './pricing';
 import { leadBrokers } from './brokers';
 import { sectorOf } from './sector';
 import { longReturn, type LongPrices } from './yearly';
@@ -44,7 +45,6 @@ const BUCKETS: Record<Exclude<Factor, 'broker' | 'sector' | 'theme'>, Bucket[]> 
 };
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
-const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const retOf = (r: IpoRecord, k: MetricKey, long?: LongPrices) => {
   if (k === 'year2' || k === 'year3') {   // 2·3년은 KRX 종가 (상장 후 그만큼 지난 회사만 값이 있다)
     const y = longReturn(r, long?.byId[r.id]?.[k], long?.now[r.id]);
@@ -76,5 +76,5 @@ export function performanceBy(records: IpoRecord[], factor: Factor, o: { from: n
   if (factor !== 'broker') return BUCKETS[factor].map(b => summarize(b.key, b.label, rs.filter(b.test), o.long));
   const by = new Map<string, IpoRecord[]>();
   for (const r of rs) for (const b of leadBrokers(r)) by.set(b, [...(by.get(b) ?? []), r]);
-  return [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).slice(0, 10).map(([b, xs]) => summarize(b, b, xs, o.long));
+  return [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], 'ko')).slice(0, 10).map(([b, xs]) => summarize(b, b, xs, o.long));
 }

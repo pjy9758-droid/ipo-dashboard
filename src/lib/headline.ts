@@ -17,7 +17,7 @@ function events(records: IpoRecord[]): IpoEvent[] {
 }
 
 export function upcomingEvents(records: IpoRecord[], today: string): IpoEvent[] {
-  return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date) || a.name.localeCompare(b.name));
+  return events(records).filter(e => e.date >= today).sort((a, b) => a.date.localeCompare(b.date, 'ko') || a.name.localeCompare(b.name, 'ko'));
 }
 
 /** 그 주 월~금 날짜별 일정. 지난 날도 보이고, 주말에는 끝나는 주를 그대로 둔다 (신규 청구 수와 같은 월~일 기준) */
