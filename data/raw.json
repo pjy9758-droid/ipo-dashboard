@@ -122405,7 +122405,7 @@
     "유진증권",
     "BNK투자증권"
    ],
-   "bandRceptNo": "20261228000244",
+   "bandRceptNo": "20261230000160",
    "v": 15,
    "demandForecastStart": "2027-01-14",
    "demandForecastEnd": "2027-01-20",
@@ -145887,6 +145887,13 @@
    "rceptNo": "20261224000063",
    "filed": "2026-12-24",
    "resFix": 1
+  },
+  {
+   "corpCode": "01182790",
+   "name": "범한메카텍",
+   "rceptNo": "20261230000160",
+   "filed": "2026-12-30",
+   "resFix": 1
   }
  ],
  "holdingsDocs": {
@@ -150492,6 +150499,41 @@
    "firstV": 2
   },
   "20261228000244": {
+   "final": {
+    "obligation": [
+     {
+      "firm": "NH투자증권㈜",
+      "shares": 21930,
+      "amountKrw": 500004000,
+      "lockup": {
+       "months": 3
+      }
+     },
+     {
+      "firm": "유진투자증권㈜",
+      "shares": 21929,
+      "amountKrw": 499981200
+     }
+    ],
+    "conditional": [
+     {
+      "firm": "NH투자증권",
+      "shares": 43500,
+      "amountKrw": 991800000
+     },
+     {
+      "firm": "유진투자증권",
+      "shares": 43500,
+      "amountKrw": 991800000
+     }
+    ],
+    "investment": []
+   },
+   "v": 4,
+   "firstChecked": true,
+   "firstV": 2
+  },
+  "20261230000160": {
    "final": {
     "obligation": [
      {
