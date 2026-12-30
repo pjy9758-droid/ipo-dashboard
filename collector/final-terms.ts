@@ -6,7 +6,7 @@ import { addDays, todayKst } from '../src/lib/dates';
 import { itemsOf } from './final-docs';
 import { loadCorpFill, withCorpFill } from './sources/corp-fill';
 import { fetchDocument } from './sources/dart';
-import { lateFix, oddDemand, updateFinalTerms } from './sources/final-terms';
+import { lateFix, oddDemand, rereadDoc, shortAllotment, updateFinalTerms } from './sources/final-terms';
 import { offeringOf } from './sources/float';
 import type { DartDemandResult, DartOffering } from './sources/types';
 
@@ -17,11 +17,13 @@ const raw = json('data/raw.json') as { dart: DartOffering[]; results: DartDemand
 // 수요예측 결과가 아닌 것이 발행실적보고서다
 const issues = raw.results.filter(x => x.finalPrice === undefined && x.bids === undefined && x.institutionalCompetition === undefined && (x as { resFix?: number }).resFix === undefined);
 const prev: FinalFile = existsSync(file) ? json(file).byId : {};
-const recs = withCorpFill(json('data/ipo.json') as IpoRecord[], loadCorpFill()).filter(r => r.corpCode && r.listingType !== 'spac_merger' && r.dates.listing && r.dates.listing <= today);
+const recs = withCorpFill(json('data/ipo.json') as IpoRecord[], loadCorpFill()).filter(r => r.corpCode && r.listingType !== 'spac_merger' && ((r.dates.listing && r.dates.listing <= today) || shortAllotment(r)));
 const out = await updateFinalTerms(recs, prev, r => {
-  const li = r.dates.listing!, terms = offeringOf(r, raw.dart)?.bandRceptNo;
-  return { issue: issues.find(x => x.corpCode === r.corpCode && x.filed <= addDays(li, 5) && x.filed >= addDays(li, -60))?.rceptNo, late: lateFix(itemsOf(r.id), terms, li), demand: oddDemand(r) ? terms : undefined };
+  const terms = offeringOf(r, raw.dart)?.bandRceptNo, li = r.dates.listing, full = rereadDoc(r, itemsOf(r.id), terms);
+  const allot = shortAllotment(r) ? [...new Set([full, terms])].filter((x): x is string => !!x) : undefined;
+  if (!li || li > today) return { allot };   // 상장 전에는 빠진 배정만
+  return { allot, issue: issues.find(x => x.corpCode === r.corpCode && x.filed <= addDays(li, 5) && x.filed >= addDays(li, -60))?.rceptNo, late: lateFix(itemsOf(r.id), terms, li), demand: oddDemand(r) ? full : undefined };
 }, n => fetchDocument(n, KEY), Number(process.env.FINAL_LIMIT ?? 30));
 writeFileSync(file, `{"byId":{\n${Object.entries(out).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}\n`);
 const n = (k: string) => Object.values(out).filter(x => k in x).length;
-console.log(`최종 조건: 발행실적보고서 ${n('i')}곳(배정 ${n('a')}곳), 확정 뒤 정정 ${n('l')}곳, 수요예측일 재확인 ${n('k')}곳`);
+console.log(`최종 조건: 발행실적보고서 ${n('i')}곳(배정 ${n('a')}곳), 확정 뒤 정정 ${n('l')}곳, 수요예측일 재확인 ${n('k')}곳, 빠진 배정 ${n('g')}곳`);

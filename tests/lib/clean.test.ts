@@ -72,4 +72,9 @@ describe('상장 승인인데 상장일이 빈 회사', () => {
     expect(day(r('relisting', '재상장', '심사 승인'))).toBeUndefined();
     expect(day(r('spac_merger', '스팩 존속합병'))).toBeUndefined();
   });
+  it('연도를 잘못 적은 수요예측일은 청약한 해로 고치고, 수요예측보다 늦은 신고서 제출일은 뺀다', () => {
+    const d = one({ id: 'kr', dates: { registrationFiled: '2022-01-19', demandForecastStart: '2020-02-21', demandForecastEnd: '2020-02-22', subscriptionStart: '2022-03-02', listing: '2022-03-28' } }).dates;
+    expect([d.demandForecastStart, d.demandForecastEnd]).toEqual(['2022-02-21', '2022-02-22']);
+    expect(one({ id: 'og', dates: { registrationFiled: '2016-10-24', demandForecastStart: '2016-10-20', subscriptionStart: '2016-10-26', listing: '2016-11-04' } }).dates.registrationFiled).toBeUndefined();
+  });
 });

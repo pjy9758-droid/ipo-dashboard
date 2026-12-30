@@ -74,9 +74,12 @@ export function correctedBody(doc: string): string {
 
 /** 본문의 '수요예측 일시 A ~ B' */
 export function parseDemandDates(text: string): { start?: string; end?: string } {
-  const m = /수요예측\s*(?:일시|기간|일정)\s*(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)[^~]{0,8}~\s*(\d{4}년\s*\d{1,2}월\s*\d{1,2}일)/.exec(text);
+  const D = '\\d{1,2}\\s*월\\s*\\d{1,2}\\s*일', tight = (x: string) => x.replace(/\s+(?=[년월일])/g, '');
+  const m = new RegExp(`수요예측\\s*(?:일시|기간|일정)\\s*(\\d{4}\\s*년\\s*${D})[^~]{0,8}~\\s*((?:\\d{4}\\s*년\\s*)?${D})`).exec(text);
   if (!m) return {};
-  const [a] = koDates(m[1]); const [b] = koDates(m[2]);
+  const [a] = koDates(tight(m[1])), year = Number(m[1].slice(0, 4)), full = /\d{4}\s*년/.test(m[2]);
+  let [b] = koDates(tight(full ? m[2] : `${year}년 ${m[2]}`));
+  if (!full && a && b && b < a) [b] = koDates(tight(`${year + 1}년 ${m[2]}`));   // 해를 넘긴 일정
   return { start: a, end: b };
 }
 

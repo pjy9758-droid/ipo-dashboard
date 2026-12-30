@@ -1,3 +1,4 @@
+import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
 import { checkValues, crossCheck } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
@@ -41,4 +42,8 @@ describe('값 검사', () => {
     expect(what(r => { r.offer.priceBandLow = 97000; r.offerWithdrawn = true; })).toBe('');
   });
   it('기간 밖의 옛 회사는 보지 않는다', () => expect(checkValues([{ ...good(), offer: { ...good().offer, amountKrw: 1 } }], '2027-01-01')).toEqual([]));
+});
+
+describe('저장된 자료의 앞뒤', () => {
+  it('10년치 모두 배정 합, 날짜 순서, 희망가가 맞는다', () => expect(checkValues(loadRecords(), '2016-01-01')).toEqual([]));
 });
