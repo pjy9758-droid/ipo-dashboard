@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
 import { checkValues, crossCheck } from '../../collector/sources/crosscheck';
@@ -44,6 +45,14 @@ describe('값 검사', () => {
   it('기간 밖의 옛 회사는 보지 않는다', () => expect(checkValues([{ ...good(), offer: { ...good().offer, amountKrw: 1 } }], '2027-01-01')).toEqual([]));
 });
 
-describe('저장된 자료의 앞뒤', () => {
+describe('배포 단계', () => {
+  it('자료 한 곳의 값이 어긋나도 배포는 막지 않는다 (알림은 수집의 교차검증이 보낸다, 2026-12-31 이나인페이로 하루 막힘)', () => {
+    const y = readFileSync('.github/workflows/update.yml', 'utf-8'); expect(y).toMatch(/npx vitest run --retry=2\n\s+env: \{ SKIP_DATA_CHECK: '1' \}/);
+    for (const f of ['tests/collector/crosscheck.test.ts', 'tests/lib/broker-names.test.ts']) expect(readFileSync(f, 'utf-8'), f).toContain('skipIf(process.env.SKIP_DATA_CHECK)');
+  });
+});
+
+// 새로 모은 자료를 보는 시험이라 배포에서는 건너뛴다
+describe.skipIf(process.env.SKIP_DATA_CHECK)('저장된 자료의 앞뒤', () => {
   it('10년치 모두 배정 합, 날짜 순서, 희망가가 맞는다', () => expect(checkValues(loadRecords(), '2016-01-01')).toEqual([]));
 });
