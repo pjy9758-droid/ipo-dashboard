@@ -15,7 +15,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - name: 배정과 일정이 어긋난 회사의 신고서
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', NOS: '20170626000255,20171122000262,20210422000466,20210503000520,20220729000212,20230616000387,20241108000515,20160225000113' }
         run: npx tsx collector/fix-probe.ts
       - name: Save responses to probe-data branch
         run: |
