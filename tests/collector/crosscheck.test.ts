@@ -45,6 +45,7 @@ describe('증권발행실적보고서와 맞대기 (사용자 요청, 2027-01-01
   it('공모가, 공모금액, 청약일, 납입일, 배정 주식수가 다르면 둘 다 적어 알린다', () => {
     expect(what(x => { x.offer.finalPrice = 9000; })).toBe('공모가 사이트 9,000원, 발행실적보고서 8,000원');
     expect(what(x => { x.offer.amountKrw = 20_000_000_000; })).toBe('공모금액 사이트 200억원, 발행실적보고서 140.8억원');
+    expect(what(x => { x.offer.amountKrw = 13_900_000_000; })).toBe('공모금액 사이트 139억원, 발행실적보고서 140.8억원');
     expect(what(x => { x.dates.subscriptionEnd = '2026-12-16'; })).toBe('청약일 사이트 2026-12-14~2026-12-16, 발행실적보고서 2026-12-14~2026-12-15');
     expect(what(x => { x.dates.payment = '2026-12-18'; })).toBe('납입일 사이트 2026-12-18, 발행실적보고서 2026-12-17');
     expect(what(x => { x.offer.allotment!.retail!.shares = [4_400_000, 4_400_000]; })).toBe('배정 주식수가 비율과 다름 (일반 4,400,000주, 25%)');

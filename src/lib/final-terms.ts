@@ -38,6 +38,9 @@ export function applyFinal(records: IpoRecord[], file: FinalFile): IpoRecord[] {
     const f = file[r.id];
     if (!f) return r;
     const dates = { ...r.dates }, offer = { ...r.offer }, results = { ...r.results }, li = dates.listing;
+    // 거래소 자료의 공모금액에는 우리사주 몫이 빠진 곳이 있다. 보고서의 단가가 공모가와 같을 때만 믿는다
+    const sum = (i: 1 | 2) => (f.u ?? []).reduce((t, x) => t + x[i], 0);
+    if (f.u?.length && offer.finalPrice && sum(1) * offer.finalPrice === sum(2)) offer.amountKrw = sum(2);
     if (f.a) offer.allotment = tidy(f.a, [offer.amountKrw && offer.finalPrice ? offer.amountKrw / offer.finalPrice : 0, offer.shares ?? 0].filter(Boolean));
     else if (f.g && shortAllotment(offer.allotment)) offer.allotment = f.g;
     if (f.s && near(li, ...f.s)) [dates.subscriptionStart, dates.subscriptionEnd] = f.s;

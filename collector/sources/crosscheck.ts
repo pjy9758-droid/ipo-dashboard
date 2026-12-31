@@ -49,8 +49,8 @@ export const isIpoFiling = (xml: string): boolean => { const t = xml.replace(/<[
 const REPORT_TYPO: Record<string, string> = {
   '00148364-20170327': '공모가,공모금액',   // 하림지주: 인수금액 표만 21,700원, 조달금액 표는 20,700원
   '01110076-20160120': '공모가',   // 비유테크놀러지: 인수수량을 1,700,000주로 적음, 배정 합계는 1,750,000주
-  '01311055-20200915': '공모가',   // 쿠콘: 인수금액에 10억원이 더해짐, 조달금액 표는 45,000원
-  '01506617-20240426': '공모가',   // 쓰리빌리언: 인수금액 140억원, 배정금액은 주당 4,500원
+  '01311055-20200915': '공모가,공모금액',   // 쿠콘: 인수금액에 10억원이 더해짐, 조달금액 표는 45,000원
+  '01506617-20240426': '공모가,공모금액',   // 쓰리빌리언: 인수금액 140억원, 배정금액은 주당 4,500원
   '01418543-20191122': '청약일',   // 케이비제20호스팩: 2019년으로 적음
   '01652970-20220502': '청약일',   // 하나금융23호스팩: 2002년으로 적음
   '01259418-20180713': '납입일',   // 대보마그네틱: 상장일(11.6) 뒤인 11월 30일로 적음
@@ -69,14 +69,14 @@ export function checkReports(records: IpoRecord[], file: FinalFile): Problem[] {
     if (f.u?.length) {
       const n = f.u.reduce((t, x) => t + x[1], 0), a = f.u.reduce((t, x) => t + x[2], 0), p = a / n;
       if (o.finalPrice && !unit(p / o.finalPrice) && Math.abs(p / o.finalPrice - 1) > .005) pair('공모가', won(o.finalPrice), won(Math.round(p)));
-      if (o.amountKrw && !unit(a / o.amountKrw) && Math.abs(a / o.amountKrw - 1) > .04) pair('공모금액', eok(o.amountKrw), eok(a));
+      if (o.amountKrw && !unit(a / o.amountKrw) && Math.abs(a / o.amountKrw - 1) > .005) pair('공모금액', eok(o.amountKrw), eok(a));
     }
     if (f.s && (f.s[0] !== d.subscriptionStart || f.s[1] !== d.subscriptionEnd)) pair('청약일', `${d.subscriptionStart}~${d.subscriptionEnd}`, f.s.join('~'));
     if (f.p && f.p !== d.payment) pair('납입일', d.payment ?? '없음', f.p);
-    const total = offeredShares(r);
-    if (f.a && total) for (const [k, label] of [['employee', '우리사주'], ['institution', '기관'], ['retail', '일반']] as const) {
+    const totals = [offeredShares(r), o.shares].filter((x): x is number => !!x);
+    if (f.a && totals.length) for (const [k, label] of [['employee', '우리사주'], ['institution', '기관'], ['retail', '일반']] as const) {
       const g = o.allotment?.[k];
-      if (g && Math.abs(g.shares[1] / total * 100 - g.pct[1]) > 1) add('배정', `배정 주식수가 비율과 다름 (${label} ${g.shares[1].toLocaleString('en-US')}주, ${g.pct[1]}%)`);
+      if (g && totals.every(t => Math.abs(g.shares[1] / t * 100 - g.pct[1]) > 1)) add('배정', `배정 주식수가 비율과 다름 (${label} ${g.shares[1].toLocaleString('en-US')}주, ${g.pct[1]}%)`);
     }
   }
   return problems;

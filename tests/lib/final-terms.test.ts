@@ -70,3 +70,10 @@ describe('발행실적보고서의 배정 주식수 오타', () => {
     expect([a.institution, a.retail]).toEqual([{ pct: [69.4, 69.4], shares: [4_337_500, 4_337_500] }, { pct: [25, 25], shares: [1_562_500, 1_562_500] }]);
   });
 });
+
+describe('공모금액', () => {
+  it('보고서의 단가가 공모가와 같으면 인수금액 합계를 쓴다 (이노메트리: 우리사주 몫이 빠져 있었다). 다르면 보고서 오타라 쓰지 않는다', () => {
+    const go = (u: [string, number, number][]) => applyFinal([{ id: 'z', name: '가', listingType: 'general', dates: {}, offer: { finalPrice: 26000, amountKrw: 30_422_000_000 }, results: {} } as never], { z: { u } })[0].offer.amountKrw;
+    expect(go([['가', 1_206_277, 31_363_202_000]])).toBe(31_363_202_000); expect(go([['가', 1_206_277, 31_363_202]])).toBe(30_422_000_000);
+  });
+});
