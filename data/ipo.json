@@ -98647,11 +98647,7 @@
   },
   "prices": {
    "firstDayClose": 10800,
-   "month1": 12950,
-   "month3": 13920,
-   "month6": 14120,
-   "year1": 10800,
-   "latest": 8290,
+   "latest": 10800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -99816,11 +99812,7 @@
   },
   "prices": {
    "firstDayClose": 22500,
-   "month1": 12550,
-   "month3": 10900,
-   "month6": 10510,
-   "year1": 10850,
-   "latest": 3730,
+   "latest": 22500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -100099,13 +100091,8 @@
    "retailCompetition": 459.0668
   },
   "prices": {
-   "firstDayClose": 4736,
-   "adjOfferPrice": 6337,
-   "month1": 3335,
-   "month3": 5043,
-   "month6": 4930,
-   "year1": 2798,
-   "latest": 1727,
+   "firstDayClose": 14200,
+   "latest": 14200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -100613,11 +100600,7 @@
   },
   "prices": {
    "firstDayClose": 4355,
-   "month1": 3245,
-   "month3": 3355,
-   "month6": 2805,
-   "year1": 2025,
-   "latest": 1289,
+   "latest": 4355,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -100805,11 +100788,7 @@
   },
   "prices": {
    "firstDayClose": 7800,
-   "month1": 6810,
-   "month3": 7970,
-   "month6": 6170,
-   "year1": 4520,
-   "latest": 2095,
+   "latest": 7800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -101710,11 +101689,7 @@
   },
   "prices": {
    "firstDayClose": 21800,
-   "month1": 30100,
-   "month3": 18910,
-   "month6": 23100,
-   "year1": 117300,
-   "latest": 20400,
+   "latest": 21800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -101826,11 +101801,7 @@
   },
   "prices": {
    "firstDayClose": 9680,
-   "month1": 10680,
-   "month3": 11200,
-   "month6": 10700,
-   "year1": 7920,
-   "latest": 7250,
+   "latest": 9680,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -101994,11 +101965,7 @@
   },
   "prices": {
    "firstDayClose": 14500,
-   "month1": 16120,
-   "month3": 17050,
-   "month6": 11300,
-   "year1": 7990,
-   "latest": 3315,
+   "latest": 14500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -102301,11 +102268,7 @@
   },
   "prices": {
    "firstDayClose": 34000,
-   "month1": 17690,
-   "month3": 16040,
-   "month6": 12690,
-   "year1": 10530,
-   "latest": 5570,
+   "latest": 34000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -102427,13 +102390,8 @@
    "retailCompetition": 15.17878
   },
   "prices": {
-   "firstDayClose": 6265,
-   "adjOfferPrice": 4500,
-   "month1": 4960,
-   "month3": 4620,
-   "month6": 4485,
-   "year1": 3470,
-   "latest": 1696,
+   "firstDayClose": 12530,
+   "latest": 12530,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -102862,11 +102820,7 @@
   },
   "prices": {
    "firstDayClose": 14750,
-   "month1": 17230,
-   "month3": 15710,
-   "month6": 39750,
-   "year1": 71500,
-   "latest": 27300,
+   "latest": 14750,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -103019,11 +102973,7 @@
   },
   "prices": {
    "firstDayClose": 17610,
-   "month1": 12470,
-   "month3": 10250,
-   "month6": 9270,
-   "year1": 8860,
-   "latest": 2810,
+   "latest": 17610,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -103272,11 +103222,7 @@
   },
   "prices": {
    "firstDayClose": 32000,
-   "month1": 32450,
-   "month3": 30450,
-   "month6": 33900,
-   "year1": 22400,
-   "latest": 12860,
+   "latest": 32000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -103598,13 +103544,8 @@
    "retailCompetition": 222.009664
   },
   "prices": {
-   "firstDayClose": 2696,
-   "adjOfferPrice": 3003,
-   "month1": 2850,
-   "month3": 5280,
-   "month6": 4775,
-   "year1": 3755,
-   "latest": 2980,
+   "firstDayClose": 8080,
+   "latest": 8080,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -103802,13 +103743,8 @@
    "retailCompetition": 1320.6831733333333
   },
   "prices": {
-   "firstDayClose": 6331,
-   "adjOfferPrice": 5062,
-   "month1": 4148,
-   "month3": 3648,
-   "month6": 3409,
-   "year1": 2780,
-   "latest": 1735,
+   "firstDayClose": 18760,
+   "latest": 18760,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -104010,11 +103946,7 @@
   },
   "prices": {
    "firstDayClose": 4365,
-   "month1": 9000,
-   "month3": 8780,
-   "month6": 9130,
-   "year1": 7260,
-   "latest": 5070,
+   "latest": 4365,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -104103,11 +104035,7 @@
   },
   "prices": {
    "firstDayClose": 32000,
-   "month1": 32850,
-   "month3": 41250,
-   "month6": 44750,
-   "year1": 57500,
-   "latest": 36950,
+   "latest": 32000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -104237,13 +104165,8 @@
    "retailCompetition": 1282.304290909091
   },
   "prices": {
-   "firstDayClose": 8980,
-   "adjOfferPrice": 9000,
-   "month1": 9430,
-   "month3": 8360,
-   "month6": 9070,
-   "year1": 13175,
-   "latest": 8590,
+   "firstDayClose": 17960,
+   "latest": 17960,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -104797,11 +104720,7 @@
   },
   "prices": {
    "firstDayClose": 33200,
-   "month1": 39050,
-   "month3": 25600,
-   "month6": 58000,
-   "year1": 30750,
-   "latest": 16800,
+   "latest": 33200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -104996,11 +104915,7 @@
   },
   "prices": {
    "firstDayClose": 11100,
-   "month1": 9120,
-   "month3": 11320,
-   "month6": 10580,
-   "year1": 26850,
-   "latest": 9040,
+   "latest": 11100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105144,11 +105059,7 @@
   },
   "prices": {
    "firstDayClose": 35900,
-   "month1": 24900,
-   "month3": 24900,
-   "month6": 25550,
-   "year1": 18350,
-   "latest": 7360,
+   "latest": 35900,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105252,11 +105163,7 @@
   },
   "prices": {
    "firstDayClose": 6640,
-   "month1": 9310,
-   "month3": 9440,
-   "month6": 10740,
-   "year1": 12280,
-   "latest": 5150,
+   "latest": 6640,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105402,11 +105309,7 @@
   },
   "prices": {
    "firstDayClose": 20700,
-   "month1": 22250,
-   "month3": 16160,
-   "month6": 18210,
-   "year1": 16090,
-   "latest": 10620,
+   "latest": 20700,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105554,11 +105457,7 @@
   },
   "prices": {
    "firstDayClose": 12110,
-   "month1": 17520,
-   "month3": 10460,
-   "month6": 6170,
-   "year1": 3065,
-   "latest": 2825,
+   "latest": 12110,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105677,11 +105576,7 @@
   },
   "prices": {
    "firstDayClose": 15400,
-   "month1": 27550,
-   "month3": 17500,
-   "month6": 24150,
-   "year1": 23500,
-   "latest": 13020,
+   "latest": 15400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -105945,11 +105840,7 @@
   },
   "prices": {
    "firstDayClose": 55800,
-   "month1": 47400,
-   "month3": 52600,
-   "month6": 71800,
-   "year1": 72000,
-   "latest": 106600,
+   "latest": 55800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106082,11 +105973,7 @@
   },
   "prices": {
    "firstDayClose": 1914,
-   "month1": 1979,
-   "month3": 1989,
-   "month6": 2005,
-   "year1": 2005,
-   "latest": 2030,
+   "latest": 1914,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106311,13 +106198,8 @@
    "retailCompetition": 913.237180875761
   },
   "prices": {
-   "firstDayClose": 7216,
-   "adjOfferPrice": 3464,
-   "month1": 5205,
-   "month3": 4916,
-   "month6": 5503,
-   "year1": 5720,
-   "latest": 2910,
+   "firstDayClose": 7500,
+   "latest": 7500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106420,11 +106302,7 @@
   },
   "prices": {
    "firstDayClose": 26400,
-   "month1": 42700,
-   "month3": 37200,
-   "month6": 51300,
-   "year1": 42150,
-   "latest": 18990,
+   "latest": 26400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106568,11 +106446,7 @@
   },
   "prices": {
    "firstDayClose": 58800,
-   "month1": 30200,
-   "month3": 19330,
-   "month6": 16850,
-   "year1": 49500,
-   "latest": 20100,
+   "latest": 58800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106675,11 +106549,7 @@
   },
   "prices": {
    "firstDayClose": 9660,
-   "month1": 6140,
-   "month3": 5280,
-   "month6": 4345,
-   "year1": 5400,
-   "latest": 3855,
+   "latest": 9660,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -106843,11 +106713,7 @@
   },
   "prices": {
    "firstDayClose": 18050,
-   "month1": 12060,
-   "month3": 19100,
-   "month6": 22600,
-   "year1": 17000,
-   "latest": 11530,
+   "latest": 18050,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107235,11 +107101,7 @@
   },
   "prices": {
    "firstDayClose": 30850,
-   "month1": 19020,
-   "month3": 14040,
-   "month6": 19240,
-   "year1": 7080,
-   "latest": 9970,
+   "latest": 30850,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107458,11 +107320,7 @@
   },
   "prices": {
    "firstDayClose": 26250,
-   "month1": 17280,
-   "month3": 23200,
-   "month6": 37600,
-   "year1": 43700,
-   "latest": 18630,
+   "latest": 26250,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107553,11 +107411,7 @@
   },
   "prices": {
    "firstDayClose": 2080,
-   "month1": 2015,
-   "month3": 2005,
-   "month6": 2005,
-   "year1": 2010,
-   "latest": 1994,
+   "latest": 2080,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107669,11 +107523,7 @@
   },
   "prices": {
    "firstDayClose": 18380,
-   "month1": 17950,
-   "month3": 17870,
-   "month6": 12270,
-   "year1": 6840,
-   "latest": 19100,
+   "latest": 18380,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107780,11 +107630,7 @@
   },
   "prices": {
    "firstDayClose": 110100,
-   "month1": 172500,
-   "month3": 172800,
-   "month6": 130000,
-   "year1": 236500,
-   "latest": 123000,
+   "latest": 110100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -107916,11 +107762,7 @@
   },
   "prices": {
    "firstDayClose": 13680,
-   "month1": 12880,
-   "month3": 9120,
-   "month6": 9230,
-   "year1": 14180,
-   "latest": 4130,
+   "latest": 13680,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108073,13 +107915,8 @@
    "retailCompetition": 1384.4804307692307
   },
   "prices": {
-   "firstDayClose": 5373,
-   "adjOfferPrice": 3738,
-   "month1": 4618,
-   "month3": 4735,
-   "month6": 5596,
-   "year1": 35873,
-   "latest": 32300,
+   "firstDayClose": 16100,
+   "latest": 16100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108191,11 +108028,7 @@
   },
   "prices": {
    "firstDayClose": 44350,
-   "month1": 29700,
-   "month3": 29200,
-   "month6": 23200,
-   "year1": 17470,
-   "latest": 16620,
+   "latest": 44350,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108371,11 +108204,7 @@
   },
   "prices": {
    "firstDayClose": 11100,
-   "month1": 8740,
-   "month3": 7750,
-   "month6": 7790,
-   "year1": 5560,
-   "latest": 14910,
+   "latest": 11100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108542,11 +108371,7 @@
   },
   "prices": {
    "firstDayClose": 38400,
-   "month1": 31300,
-   "month3": 26150,
-   "month6": 17200,
-   "year1": 7630,
-   "latest": 5580,
+   "latest": 38400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108613,13 +108438,8 @@
    "retailCompetition": 113.7667452631579
   },
   "prices": {
-   "firstDayClose": 2402,
-   "adjOfferPrice": 2437,
-   "month1": 2420,
-   "month3": 2450,
-   "month6": 2437,
-   "year1": 2474,
-   "latest": 2050,
+   "firstDayClose": 1971,
+   "latest": 1971,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108698,11 +108518,7 @@
   },
   "prices": {
    "firstDayClose": 17550,
-   "month1": 15540,
-   "month3": 53500,
-   "month6": 83300,
-   "year1": 22300,
-   "latest": 110400,
+   "latest": 17550,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108832,11 +108648,7 @@
   },
   "prices": {
    "firstDayClose": 32550,
-   "month1": 18950,
-   "month3": 21050,
-   "month6": 15470,
-   "year1": 5130,
-   "latest": 5020,
+   "latest": 32550,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -108953,10 +108765,7 @@
   },
   "prices": {
    "firstDayClose": 31050,
-   "month1": 19530,
-   "month3": 27250,
-   "month6": 36500,
-   "latest": 21000,
+   "latest": 31050,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -109175,11 +108984,7 @@
   },
   "prices": {
    "firstDayClose": 7960,
-   "month1": 8670,
-   "month3": 9230,
-   "month6": 8850,
-   "year1": 3585,
-   "latest": 2655,
+   "latest": 7960,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -109343,11 +109148,7 @@
   },
   "prices": {
    "firstDayClose": 11260,
-   "month1": 9090,
-   "month3": 11980,
-   "month6": 61000,
-   "year1": 20150,
-   "latest": 11700,
+   "latest": 11260,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -109595,11 +109396,7 @@
   },
   "prices": {
    "firstDayClose": 16660,
-   "month1": 14200,
-   "month3": 11370,
-   "month6": 16670,
-   "year1": 7790,
-   "latest": 6850,
+   "latest": 16660,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -109845,11 +109642,7 @@
   },
   "prices": {
    "firstDayClose": 16640,
-   "month1": 20950,
-   "month3": 14010,
-   "month6": 11910,
-   "year1": 6520,
-   "latest": 5950,
+   "latest": 16640,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110003,13 +109796,8 @@
    "retailCompetition": 470.1112
   },
   "prices": {
-   "firstDayClose": 31284,
-   "adjOfferPrice": 19344,
-   "month1": 55330,
-   "month3": 92200,
-   "month6": 86100,
-   "year1": 42350,
-   "latest": 48550,
+   "firstDayClose": 93800,
+   "latest": 93800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110145,11 +109933,7 @@
   },
   "prices": {
    "firstDayClose": 20300,
-   "month1": 11370,
-   "month3": 20500,
-   "month6": 22100,
-   "year1": 7570,
-   "latest": 8500,
+   "latest": 20300,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110380,11 +110164,7 @@
   },
   "prices": {
    "firstDayClose": 23950,
-   "month1": 20650,
-   "month3": 30350,
-   "month6": 14520,
-   "year1": 15340,
-   "latest": 17080,
+   "latest": 23950,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110672,11 +110452,7 @@
   },
   "prices": {
    "firstDayClose": 92400,
-   "month1": 85900,
-   "month3": 74100,
-   "month6": 71200,
-   "year1": 46350,
-   "latest": 40150,
+   "latest": 92400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110767,11 +110543,7 @@
   },
   "prices": {
    "firstDayClose": 1986,
-   "month1": 2000,
-   "month3": 1999,
-   "month6": 2005,
-   "year1": 1996,
-   "latest": 2000,
+   "latest": 1986,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -110890,11 +110662,7 @@
   },
   "prices": {
    "firstDayClose": 5920,
-   "month1": 7670,
-   "month3": 8810,
-   "month6": 19130,
-   "year1": 10830,
-   "latest": 15400,
+   "latest": 5920,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111019,11 +110787,7 @@
   },
   "prices": {
    "firstDayClose": 45000,
-   "month1": 44750,
-   "month3": 34600,
-   "month6": 32050,
-   "year1": 24150,
-   "latest": 21100,
+   "latest": 45000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111133,11 +110897,7 @@
   },
   "prices": {
    "firstDayClose": 1987,
-   "month1": 1996,
-   "month3": 2005,
-   "month6": 2015,
-   "year1": 2005,
-   "latest": 2000,
+   "latest": 1987,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111294,11 +111054,7 @@
   },
   "prices": {
    "firstDayClose": 2600,
-   "month1": 1998,
-   "month3": 2005,
-   "month6": 2010,
-   "year1": 1990,
-   "latest": 1996,
+   "latest": 2600,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111423,11 +111179,7 @@
   },
   "prices": {
    "firstDayClose": 20500,
-   "month1": 11040,
-   "month3": 10130,
-   "month6": 4540,
-   "year1": 4355,
-   "latest": 4290,
+   "latest": 20500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111589,11 +111341,7 @@
   },
   "prices": {
    "firstDayClose": 19920,
-   "month1": 10440,
-   "month3": 14040,
-   "month6": 6660,
-   "year1": 5540,
-   "latest": 8910,
+   "latest": 19920,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111719,11 +111467,7 @@
   },
   "prices": {
    "firstDayClose": 1984,
-   "month1": 2035,
-   "month3": 2055,
-   "month6": 2105,
-   "year1": 2010,
-   "latest": 2005,
+   "latest": 1984,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111849,11 +111593,7 @@
   },
   "prices": {
    "firstDayClose": 12810,
-   "month1": 10100,
-   "month3": 20750,
-   "month6": 15330,
-   "year1": 7620,
-   "latest": 9740,
+   "latest": 12810,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -111979,11 +111719,7 @@
   },
   "prices": {
    "firstDayClose": 21700,
-   "month1": 19210,
-   "month3": 17380,
-   "month6": 14920,
-   "year1": 8880,
-   "latest": 6400,
+   "latest": 21700,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112124,11 +111860,7 @@
   },
   "prices": {
    "firstDayClose": 1985,
-   "month1": 1995,
-   "month3": 1995,
-   "month6": 2005,
-   "year1": 1993,
-   "latest": 1983,
+   "latest": 1985,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112231,11 +111963,7 @@
   },
   "prices": {
    "firstDayClose": 1977,
-   "month1": 1990,
-   "month3": 1995,
-   "month6": 2060,
-   "year1": 1987,
-   "latest": 1989,
+   "latest": 1977,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112327,11 +112055,7 @@
   },
   "prices": {
    "firstDayClose": 121900,
-   "month1": 74800,
-   "month3": 61600,
-   "month6": 52500,
-   "year1": 42150,
-   "latest": 44400,
+   "latest": 121900,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112465,12 +112189,8 @@
    "retailCompetition": 2203.9742333333334
   },
   "prices": {
-   "firstDayClose": 44017,
-   "month1": 36314,
-   "month3": 31912,
-   "month6": 27111,
-   "year1": 10430,
-   "latest": 31000,
+   "firstDayClose": 88000,
+   "latest": 88000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112613,11 +112333,7 @@
   },
   "prices": {
    "firstDayClose": 49600,
-   "month1": 62200,
-   "month3": 78400,
-   "month6": 36800,
-   "year1": 42700,
-   "latest": 27750,
+   "latest": 49600,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112741,11 +112457,7 @@
   },
   "prices": {
    "firstDayClose": 67000,
-   "month1": 27600,
-   "month3": 41450,
-   "month6": 22400,
-   "year1": 13740,
-   "latest": 19600,
+   "latest": 67000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -112890,11 +112602,7 @@
   },
   "prices": {
    "firstDayClose": 16000,
-   "month1": 10420,
-   "month3": 6650,
-   "month6": 3105,
-   "year1": 2225,
-   "latest": 2005,
+   "latest": 16000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -113068,11 +112776,7 @@
   },
   "prices": {
    "firstDayClose": 31000,
-   "month1": 44200,
-   "month3": 44850,
-   "month6": 35850,
-   "year1": 14620,
-   "latest": 23550,
+   "latest": 31000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -113244,11 +112948,7 @@
   },
   "prices": {
    "firstDayClose": 58800,
-   "month1": 40050,
-   "month3": 24550,
-   "month6": 24200,
-   "year1": 12590,
-   "latest": 12500,
+   "latest": 58800,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -113512,11 +113212,7 @@
   },
   "prices": {
    "firstDayClose": 41550,
-   "month1": 28400,
-   "month3": 22950,
-   "month6": 14410,
-   "year1": 11620,
-   "latest": 12230,
+   "latest": 41550,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -113800,11 +113496,7 @@
   },
   "prices": {
    "firstDayClose": 27100,
-   "month1": 16800,
-   "month3": 17980,
-   "month6": 9190,
-   "year1": 7130,
-   "latest": 15710,
+   "latest": 27100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114057,11 +113749,7 @@
   },
   "prices": {
    "firstDayClose": 80200,
-   "month1": 51600,
-   "month3": 46750,
-   "month6": 49400,
-   "year1": 24750,
-   "latest": 29900,
+   "latest": 80200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114266,11 +113954,7 @@
   },
   "prices": {
    "firstDayClose": 1986,
-   "month1": 1998,
-   "month3": 2070,
-   "month6": 2000,
-   "year1": 2025,
-   "latest": 2037,
+   "latest": 1986,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114409,11 +114093,7 @@
   },
   "prices": {
    "firstDayClose": 2100,
-   "month1": 1994,
-   "month3": 2045,
-   "month6": 2000,
-   "year1": 1996,
-   "latest": 1988,
+   "latest": 2100,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114522,11 +114202,7 @@
   },
   "prices": {
    "firstDayClose": 1976,
-   "month1": 1979,
-   "month3": 1987,
-   "month6": 2005,
-   "year1": 1970,
-   "latest": 1971,
+   "latest": 1976,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114625,11 +114301,7 @@
   },
   "prices": {
    "firstDayClose": 1988,
-   "month1": 2005,
-   "month3": 2000,
-   "month6": 2020,
-   "year1": 1980,
-   "latest": 1992,
+   "latest": 1988,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114748,11 +114420,7 @@
   },
   "prices": {
    "firstDayClose": 19210,
-   "month1": 9330,
-   "month3": 7700,
-   "month6": 5310,
-   "year1": 4445,
-   "latest": 4475,
+   "latest": 19210,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114851,10 +114519,7 @@
   },
   "prices": {
    "firstDayClose": 34000,
-   "month1": 9240,
-   "month3": 5530,
-   "month6": 3410,
-   "latest": 2505,
+   "latest": 34000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -114978,11 +114643,7 @@
   },
   "prices": {
    "firstDayClose": 27150,
-   "month1": 30650,
-   "month3": 42600,
-   "month6": 21200,
-   "year1": 9230,
-   "latest": 10300,
+   "latest": 27150,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -115200,10 +114861,7 @@
   },
   "prices": {
    "firstDayClose": 18450,
-   "month1": 30400,
-   "month3": 15940,
-   "month6": 9530,
-   "latest": 4160,
+   "latest": 18450,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -115353,11 +115011,7 @@
   },
   "prices": {
    "firstDayClose": 22850,
-   "month1": 18110,
-   "month3": 41000,
-   "month6": 28200,
-   "year1": 9080,
-   "latest": 15000,
+   "latest": 22850,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -115617,11 +115271,7 @@
   },
   "prices": {
    "firstDayClose": 17630,
-   "month1": 13330,
-   "month3": 16010,
-   "month6": 7800,
-   "year1": 4200,
-   "latest": 4040,
+   "latest": 17630,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -115743,11 +115393,7 @@
   },
   "prices": {
    "firstDayClose": 16770,
-   "month1": 12670,
-   "month3": 17950,
-   "month6": 18980,
-   "year1": 9630,
-   "latest": 9290,
+   "latest": 16770,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -115878,11 +115524,7 @@
   },
   "prices": {
    "firstDayClose": 27650,
-   "month1": 28400,
-   "month3": 24600,
-   "month6": 20750,
-   "year1": 17900,
-   "latest": 16330,
+   "latest": 27650,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116053,10 +115695,7 @@
   },
   "prices": {
    "firstDayClose": 35250,
-   "month1": 22900,
-   "month3": 8840,
-   "month6": 14380,
-   "latest": 8840,
+   "latest": 35250,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116195,10 +115834,7 @@
   },
   "prices": {
    "firstDayClose": 22550,
-   "month1": 10860,
-   "month3": 4345,
-   "month6": 4110,
-   "latest": 4125,
+   "latest": 22550,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116351,11 +115987,7 @@
   },
   "prices": {
    "firstDayClose": 131600,
-   "month1": 93400,
-   "month3": 143600,
-   "month6": 115700,
-   "year1": 35850,
-   "latest": 40450,
+   "latest": 131600,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116481,11 +116113,7 @@
   },
   "prices": {
    "firstDayClose": 44000,
-   "month1": 56100,
-   "month3": 65300,
-   "month6": 27700,
-   "year1": 18970,
-   "latest": 21600,
+   "latest": 44000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116635,13 +116263,8 @@
    "retailCompetition": 1865.9616116504853
   },
   "prices": {
-   "firstDayClose": 45000,
-   "adjOfferPrice": 11250,
-   "month1": 82500,
-   "month3": 107250,
-   "month6": 45150,
-   "year1": 27000,
-   "latest": 37600,
+   "firstDayClose": 90000,
+   "latest": 90000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -116923,10 +116546,7 @@
   },
   "prices": {
    "firstDayClose": 34850,
-   "month1": 17170,
-   "month3": 19500,
-   "month6": 6860,
-   "latest": 7100,
+   "latest": 34850,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117043,11 +116663,7 @@
   },
   "prices": {
    "firstDayClose": 2005,
-   "month1": 2005,
-   "month3": 2090,
-   "month6": 2065,
-   "year1": 2050,
-   "latest": 2045,
+   "latest": 2005,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117272,11 +116888,7 @@
   },
   "prices": {
    "firstDayClose": 1982,
-   "month1": 1994,
-   "month3": 2020,
-   "month6": 1997,
-   "year1": 1970,
-   "latest": 1989,
+   "latest": 1982,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117423,11 +117035,7 @@
   },
   "prices": {
    "firstDayClose": 3030,
-   "month1": 2005,
-   "month3": 2040,
-   "month6": 1996,
-   "year1": 1983,
-   "latest": 1978,
+   "latest": 3030,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117539,11 +117147,7 @@
   },
   "prices": {
    "firstDayClose": 3335,
-   "month1": 1990,
-   "month3": 2020,
-   "month6": 1998,
-   "year1": 1975,
-   "latest": 1995,
+   "latest": 3335,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117641,11 +117245,7 @@
   },
   "prices": {
    "firstDayClose": 3840,
-   "month1": 2000,
-   "month3": 2035,
-   "month6": 2035,
-   "year1": 2005,
-   "latest": 2005,
+   "latest": 3840,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117737,11 +117337,7 @@
   },
   "prices": {
    "firstDayClose": 2030,
-   "month1": 2025,
-   "month3": 2075,
-   "month6": 2020,
-   "year1": 1980,
-   "latest": 1991,
+   "latest": 2030,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -117973,11 +117569,7 @@
   },
   "prices": {
    "firstDayClose": 2210,
-   "month1": 1968,
-   "month3": 2005,
-   "month6": 1994,
-   "year1": 1969,
-   "latest": 1982,
+   "latest": 2210,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118087,12 +117679,8 @@
    "retailCompetition": 646.622184
   },
   "prices": {
-   "firstDayClose": 2864,
-   "adjOfferPrice": 2110,
-   "month1": 2247,
-   "month3": 2268,
-   "month6": 2231,
-   "latest": 1510,
+   "firstDayClose": 2715,
+   "latest": 2715,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118244,11 +117832,7 @@
   },
   "prices": {
    "firstDayClose": 1977,
-   "month1": 1967,
-   "month3": 2005,
-   "month6": 1999,
-   "year1": 1962,
-   "latest": 1982,
+   "latest": 1977,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118369,10 +117953,7 @@
   },
   "prices": {
    "firstDayClose": 27200,
-   "month1": 16140,
-   "month3": 7180,
-   "month6": 4755,
-   "latest": 4330,
+   "latest": 27200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118522,10 +118103,7 @@
   },
   "prices": {
    "firstDayClose": 24000,
-   "month1": 26300,
-   "month3": 19000,
-   "month6": 4350,
-   "latest": 6020,
+   "latest": 24000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118675,8 +118253,7 @@
   },
   "prices": {
    "firstDayClose": 25000,
-   "month1": 8830,
-   "latest": 13540,
+   "latest": 25000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118834,10 +118411,7 @@
   },
   "prices": {
    "firstDayClose": 46000,
-   "month1": 25250,
-   "month3": 16540,
-   "month6": 8580,
-   "latest": 9860,
+   "latest": 46000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -118938,11 +118512,7 @@
   },
   "prices": {
    "firstDayClose": 1985,
-   "month1": 1997,
-   "month3": 2020,
-   "month6": 1995,
-   "year1": 1984,
-   "latest": 1966,
+   "latest": 1985,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119129,10 +118699,7 @@
   },
   "prices": {
    "firstDayClose": 39000,
-   "month1": 36450,
-   "month3": 16110,
-   "month6": 12090,
-   "latest": 19840,
+   "latest": 39000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119274,11 +118841,7 @@
   },
   "prices": {
    "firstDayClose": 2045,
-   "month1": 2015,
-   "month3": 2220,
-   "month6": 2160,
-   "year1": 2025,
-   "latest": 2000,
+   "latest": 2045,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119427,10 +118990,7 @@
   },
   "prices": {
    "firstDayClose": 50600,
-   "month1": 37300,
-   "month3": 19550,
-   "month6": 14330,
-   "latest": 14010,
+   "latest": 50600,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119551,10 +119111,7 @@
   },
   "prices": {
    "firstDayClose": 104000,
-   "month1": 61200,
-   "month3": 28150,
-   "month6": 15900,
-   "latest": 19450,
+   "latest": 104000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119658,10 +119215,7 @@
   },
   "prices": {
    "firstDayClose": 7200,
-   "month1": 2140,
-   "month3": 2030,
-   "month6": 1987,
-   "latest": 1968,
+   "latest": 7200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119765,10 +119319,7 @@
   },
   "prices": {
    "firstDayClose": 7200,
-   "month1": 2615,
-   "month3": 3080,
-   "month6": 2875,
-   "latest": 3385,
+   "latest": 7200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -119924,11 +119475,7 @@
   },
   "prices": {
    "firstDayClose": 1991,
-   "month1": 1970,
-   "month3": 2000,
-   "month6": 1992,
-   "year1": 1974,
-   "latest": 1988,
+   "latest": 1991,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120212,10 +119759,7 @@
   },
   "prices": {
    "firstDayClose": 17530,
-   "month1": 6920,
-   "month3": 10420,
-   "month6": 7350,
-   "latest": 6850,
+   "latest": 17530,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120333,10 +119877,7 @@
   },
   "prices": {
    "firstDayClose": 8330,
-   "month1": 6080,
-   "month3": 5600,
-   "month6": 5640,
-   "latest": 4745,
+   "latest": 8330,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120500,9 +120041,7 @@
   },
   "prices": {
    "firstDayClose": 17980,
-   "month1": 7760,
-   "month3": 5850,
-   "latest": 6850,
+   "latest": 17980,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120623,9 +120162,7 @@
   },
   "prices": {
    "firstDayClose": 9400,
-   "month1": 5460,
-   "month3": 4120,
-   "latest": 2495,
+   "latest": 9400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120844,10 +120381,7 @@
   },
   "prices": {
    "firstDayClose": 60000,
-   "month1": 19070,
-   "month3": 28550,
-   "month6": 13630,
-   "latest": 19090,
+   "latest": 60000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -120990,10 +120524,7 @@
   },
   "prices": {
    "firstDayClose": 2045,
-   "month1": 1991,
-   "month3": 1993,
-   "month6": 1952,
-   "latest": 1954,
+   "latest": 2045,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121090,10 +120621,7 @@
   },
   "prices": {
    "firstDayClose": 2660,
-   "month1": 2010,
-   "month3": 1996,
-   "month6": 1993,
-   "latest": 1980,
+   "latest": 2660,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121209,10 +120737,7 @@
   },
   "prices": {
    "firstDayClose": 2355,
-   "month1": 1989,
-   "month3": 1972,
-   "month6": 1965,
-   "latest": 1958,
+   "latest": 2355,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121400,10 +120925,7 @@
   },
   "prices": {
    "firstDayClose": 20000,
-   "month1": 3735,
-   "month3": 3675,
-   "month6": 2165,
-   "latest": 2605,
+   "latest": 20000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121531,9 +121053,7 @@
   },
   "prices": {
    "firstDayClose": 10080,
-   "month1": 5920,
-   "month3": 9120,
-   "latest": 15370,
+   "latest": 10080,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121681,10 +121201,7 @@
   },
   "prices": {
    "firstDayClose": 2020,
-   "month1": 2005,
-   "month3": 1992,
-   "month6": 1988,
-   "latest": 1977,
+   "latest": 2020,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121841,10 +121358,7 @@
   },
   "prices": {
    "firstDayClose": 2735,
-   "month1": 1983,
-   "month3": 1973,
-   "month6": 1975,
-   "latest": 1972,
+   "latest": 2735,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -121983,9 +121497,7 @@
   },
   "prices": {
    "firstDayClose": 29900,
-   "month1": 29450,
-   "month3": 26600,
-   "latest": 28900,
+   "latest": 29900,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122137,10 +121649,7 @@
   },
   "prices": {
    "firstDayClose": 13730,
-   "month1": 5350,
-   "month3": 5500,
-   "month6": 4065,
-   "latest": 3830,
+   "latest": 13730,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122368,9 +121877,7 @@
   },
   "prices": {
    "firstDayClose": 15380,
-   "month1": 7540,
-   "month3": 3445,
-   "latest": 5090,
+   "latest": 15380,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122534,10 +122041,7 @@
   },
   "prices": {
    "firstDayClose": 1984,
-   "month1": 1973,
-   "month3": 1981,
-   "month6": 1978,
-   "latest": 1987,
+   "latest": 1984,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122655,9 +122159,7 @@
   },
   "prices": {
    "firstDayClose": 22000,
-   "month1": 11000,
-   "month3": 16170,
-   "latest": 10380,
+   "latest": 22000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122759,9 +122261,7 @@
   },
   "prices": {
    "firstDayClose": 23500,
-   "month1": 17000,
-   "month3": 7620,
-   "latest": 7870,
+   "latest": 23500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -122869,9 +122369,7 @@
   },
   "prices": {
    "firstDayClose": 17990,
-   "month1": 14250,
-   "month3": 20100,
-   "latest": 28450,
+   "latest": 17990,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123009,9 +122507,7 @@
   },
   "prices": {
    "firstDayClose": 5140,
-   "month1": 3055,
-   "month3": 2245,
-   "latest": 2455,
+   "latest": 5140,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123252,10 +122748,7 @@
   },
   "prices": {
    "firstDayClose": 1970,
-   "month1": 1947,
-   "month3": 1949,
-   "month6": 1920,
-   "latest": 1926,
+   "latest": 1970,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123364,9 +122857,6 @@
   },
   "prices": {
    "firstDayClose": 1941,
-   "month1": 1949,
-   "month3": 1945,
-   "month6": 1919,
    "latest": 1941,
    "latestDate": "2026-12-30"
   },
@@ -123485,9 +122975,7 @@
   },
   "prices": {
    "firstDayClose": 28650,
-   "month1": 31250,
-   "month3": 10600,
-   "latest": 10500,
+   "latest": 28650,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123627,9 +123115,7 @@
   },
   "prices": {
    "firstDayClose": 13930,
-   "month1": 13470,
-   "month3": 5080,
-   "latest": 5300,
+   "latest": 13930,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123788,8 +123274,7 @@
   },
   "prices": {
    "firstDayClose": 31000,
-   "month1": 6690,
-   "latest": 10970,
+   "latest": 31000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -123971,9 +123456,7 @@
   },
   "prices": {
    "firstDayClose": 14790,
-   "month1": 9270,
-   "month3": 7370,
-   "latest": 7350,
+   "latest": 14790,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124139,8 +123622,7 @@
   },
   "prices": {
    "firstDayClose": 9360,
-   "month1": 4255,
-   "latest": 5270,
+   "latest": 9360,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124251,8 +123733,7 @@
   },
   "prices": {
    "firstDayClose": 18170,
-   "month1": 7720,
-   "latest": 7630,
+   "latest": 18170,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124373,8 +123854,7 @@
   },
   "prices": {
    "firstDayClose": 4230,
-   "month1": 6160,
-   "latest": 10310,
+   "latest": 4230,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124476,9 +123956,7 @@
   },
   "prices": {
    "firstDayClose": 18220,
-   "month1": 9030,
-   "month3": 4700,
-   "latest": 5080,
+   "latest": 18220,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124602,9 +124080,7 @@
   },
   "prices": {
    "firstDayClose": 46300,
-   "month1": 7740,
-   "month3": 5600,
-   "latest": 5450,
+   "latest": 46300,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124753,8 +124229,7 @@
   },
   "prices": {
    "firstDayClose": 30450,
-   "month1": 15560,
-   "latest": 15560,
+   "latest": 30450,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -124913,8 +124388,7 @@
   },
   "prices": {
    "firstDayClose": 13320,
-   "month1": 4795,
-   "latest": 6240,
+   "latest": 13320,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125057,9 +124531,7 @@
   },
   "prices": {
    "firstDayClose": 18580,
-   "month1": 12580,
-   "month3": 10480,
-   "latest": 10530,
+   "latest": 18580,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125184,9 +124656,7 @@
   },
   "prices": {
    "firstDayClose": 34300,
-   "month1": 7830,
-   "month3": 6430,
-   "latest": 7480,
+   "latest": 34300,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125319,8 +124789,7 @@
   },
   "prices": {
    "firstDayClose": 17470,
-   "month1": 12260,
-   "latest": 10070,
+   "latest": 17470,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125525,8 +124994,7 @@
   },
   "prices": {
    "firstDayClose": 11780,
-   "month1": 5430,
-   "latest": 6470,
+   "latest": 11780,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125821,8 +125289,7 @@
   },
   "prices": {
    "firstDayClose": 61500,
-   "month1": 57500,
-   "latest": 53500,
+   "latest": 61500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -125971,8 +125438,7 @@
   },
   "prices": {
    "firstDayClose": 14220,
-   "month1": 12800,
-   "latest": 23100,
+   "latest": 14220,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -126274,8 +125740,7 @@
   },
   "prices": {
    "firstDayClose": 13320,
-   "month1": 23600,
-   "latest": 30950,
+   "latest": 13320,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -126422,7 +125887,7 @@
   },
   "prices": {
    "firstDayClose": 28000,
-   "latest": 17920,
+   "latest": 28000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -126610,9 +126075,7 @@
   },
   "prices": {
    "firstDayClose": 2075,
-   "month1": 1903,
-   "month3": 1905,
-   "latest": 1902,
+   "latest": 2075,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -126753,8 +126216,7 @@
   },
   "prices": {
    "firstDayClose": 13690,
-   "month1": 7290,
-   "latest": 7640,
+   "latest": 13690,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -126900,7 +126362,7 @@
   },
   "prices": {
    "firstDayClose": 12680,
-   "latest": 18200,
+   "latest": 12680,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127112,8 +126574,7 @@
   },
   "prices": {
    "firstDayClose": 6050,
-   "month1": 7450,
-   "latest": 7800,
+   "latest": 6050,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127374,8 +126835,7 @@
   },
   "prices": {
    "firstDayClose": 1945,
-   "month1": 1868,
-   "latest": 1873,
+   "latest": 1945,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127459,9 +126919,7 @@
   },
   "prices": {
    "firstDayClose": 1914,
-   "month1": 1900,
-   "month3": 1889,
-   "latest": 1889,
+   "latest": 1914,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127546,9 +127004,7 @@
   },
   "prices": {
    "firstDayClose": 2155,
-   "month1": 1902,
-   "month3": 1891,
-   "latest": 1895,
+   "latest": 2155,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127633,8 +127089,7 @@
   },
   "prices": {
    "firstDayClose": 1872,
-   "month1": 1883,
-   "latest": 1883,
+   "latest": 1872,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127755,8 +127210,7 @@
   },
   "prices": {
    "firstDayClose": 21500,
-   "month1": 10960,
-   "latest": 28550,
+   "latest": 21500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -127900,8 +127354,7 @@
   },
   "prices": {
    "firstDayClose": 21500,
-   "month1": 6120,
-   "latest": 7190,
+   "latest": 21500,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -128138,8 +127591,7 @@
   },
   "prices": {
    "firstDayClose": 9890,
-   "month1": 3870,
-   "latest": 3760,
+   "latest": 9890,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -128571,7 +128023,7 @@
   },
   "prices": {
    "firstDayClose": 14700,
-   "latest": 11660,
+   "latest": 14700,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -128682,8 +128134,7 @@
   },
   "prices": {
    "firstDayClose": 14940,
-   "month1": 9200,
-   "latest": 12910,
+   "latest": 14940,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -128951,7 +128402,7 @@
   },
   "prices": {
    "firstDayClose": 56000,
-   "latest": 115400,
+   "latest": 56000,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -129042,8 +128493,7 @@
   },
   "prices": {
    "firstDayClose": 1863,
-   "month1": 1876,
-   "latest": 1875,
+   "latest": 1863,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -129209,8 +128659,7 @@
   },
   "prices": {
    "firstDayClose": 4810,
-   "month1": 3580,
-   "latest": 6480,
+   "latest": 4810,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -129421,7 +128870,7 @@
   },
   "prices": {
    "firstDayClose": 22850,
-   "latest": 50100,
+   "latest": 22850,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -129715,7 +129164,7 @@
   },
   "prices": {
    "firstDayClose": 8670,
-   "latest": 12160,
+   "latest": 8670,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -130083,8 +129532,7 @@
   },
   "prices": {
    "firstDayClose": 9200,
-   "month1": 7160,
-   "latest": 8300,
+   "latest": 9200,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -130294,8 +129742,7 @@
   },
   "prices": {
    "firstDayClose": 29400,
-   "month1": 16050,
-   "latest": 20850,
+   "latest": 29400,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -130387,7 +129834,7 @@
   },
   "prices": {
    "firstDayClose": 1852,
-   "latest": 1867,
+   "latest": 1852,
    "latestDate": "2026-12-30"
   },
   "links": {
@@ -130480,7 +129927,7 @@
   },
   "prices": {
    "firstDayClose": 1872,
-   "latest": 1885,
+   "latest": 1872,
    "latestDate": "2026-12-30"
   },
   "links": {
