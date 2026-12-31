@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -35,6 +35,19 @@ describe('사이트에 없는 회사의 신고서 (사용자 요청, 2027-01-01)
   it('상장을 위한 공모인지는 본문으로 가린다', () => {
     expect(isIpoFiling('<P>코스닥시장 상장예비심사 결과</P><P>수요예측을 실시</P>')).toBe(true); expect(isIpoFiling('<P>주주배정 후 실권주 일반공모</P>')).toBe(false); expect(isIpoFiling('<P>수요예측은 하지 않습니다</P>')).toBe(false);
   });
+});
+
+describe('기관경쟁률과 확약 비율 (사용자 요청, 2027-01-01)', () => {
+  const r = (ic: number | undefined, lock?: number) => rec({ id: 'd', name: '수요사', corpCode: '01', dates: { registrationFiled: '2026-10-07', listing: '2026-12-24' }, offer: { shares: 2_000_000, allotment: { institution: { pct: [75, 75], shares: [1_500_000, 1_500_000] } } }, results: { institutionalCompetition: ic, lockupRatio: lock } } as never);
+  const rows = [{ corpCode: '01', name: '수요사', rceptNo: '20261201000001', filed: '2026-12-01', institutionalCompetition: 1000, lockupRatio: .2 }], a = { 20261201000001: { qty: 1_500_000_000, comp: 1000, lock: .2 } };
+  const what = (x: ReturnType<typeof r>, audits: object = a) => checkDemand([x], rows, {}, audits as never).problems.map(p => p.what).join();
+  it('같으면 지나가고, 다르면 두 값을 다 적는다', () => {
+    expect(what(r(1000, .2))).toBe(''); expect(what(r(100, .2))).toContain('기관경쟁률 사이트 100대 1, 신고서 표 1,000대 1'); expect(what(r(1000, .1187))).toBe('확약 비율 사이트 11.87%, 신고서 표로 다시 세면 20.00%');
+    expect(what(r(undefined, .2))).toBe('기관경쟁률이 신고서 표에는 있는데(1,000대 1) 사이트에는 없음');
+    expect(what(r(1000))).toBe('확약 비율이 신고서 표에는 있는데(20.00%) 사이트에는 없음');
+  });
+  it('신청수량 ÷ 경쟁률이 기관 배정이나 공모주식수와 동떨어지면 알린다', () => expect(what(r(1000, .2), { 20261201000001: { qty: 150_000_000, comp: 1000, lock: .2 } })).toBe('기관 신청수량 150,000,000주 ÷ 경쟁률 1,000이 기관 배정 주식수와 다름'));
+  it('아직 검산하지 않은 신고서를 알려 준다', () => expect(checkDemand([r(1000, .2)], rows, {}, {}).unread).toEqual(['20261201000001']));
 });
 
 describe('증권발행실적보고서와 맞대기 (사용자 요청, 2027-01-01)', () => {
@@ -82,6 +95,7 @@ describe('배포 단계', () => {
 
 // 새로 모은 자료를 보는 시험이라 배포에서는 건너뛴다
 describe.skipIf(process.env.SKIP_DATA_CHECK)('저장된 자료의 앞뒤', () => {
+  it('10년치 모두 기관경쟁률과 확약 비율이 검산과 맞는다', () => { const j = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8')); expect(checkDemand(loadRecords(), j('raw').results, j('final-terms').byId, j('demand-audit')).problems).toEqual([]); });
   it('10년치 모두 발행실적보고서와 맞는다', () => expect(checkReports(loadRecords(), JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId)).toEqual([]));
   it('10년치 모두 배정 합, 날짜 순서, 희망가가 맞는다', () => expect(checkValues(loadRecords(), '2016-01-01')).toEqual([]));
 });

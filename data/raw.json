@@ -123591,7 +123591,8 @@
    "filed": "2017-04-24",
    "finalPrice": 33000,
    "institutionalCompetition": 3.97,
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00125
   },
   {
    "corpCode": "00176792",
@@ -123662,7 +123663,8 @@
    "filed": "2017-05-22",
    "finalPrice": 16700,
    "institutionalCompetition": 33.2,
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.08743
   },
   {
    "corpCode": "00992543",
@@ -124027,7 +124029,8 @@
     "bottom": 0,
     "below": 57
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.06222
   },
   {
    "corpCode": "01152470",
@@ -124056,7 +124059,8 @@
     "bottom": 0,
     "below": 196
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00958
   },
   {
    "corpCode": "00971090",
@@ -124338,7 +124342,7 @@
     "bottom": 0,
     "below": 1
    },
-   "lockupRatio": 0.272,
+   "lockupRatio": 0.32074,
    "resFix": 1
   },
   {
@@ -124362,7 +124366,8 @@
     "bottom": 0,
     "below": 25
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00202
   },
   {
    "corpCode": "00111838",
@@ -124860,7 +124865,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.40191
   },
   {
    "corpCode": "01187148",
@@ -124882,7 +124888,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.24173
   },
   {
    "corpCode": "01041828",
@@ -124947,7 +124954,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.32595
   },
   {
    "corpCode": "00799539",
@@ -124991,7 +124999,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.39755
   },
   {
    "corpCode": "00959229",
@@ -125052,7 +125061,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.27873
   },
   {
    "corpCode": "01182550",
@@ -125326,7 +125336,8 @@
     "bottom": 0,
     "below": 59
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.05037
   },
   {
    "corpCode": "00560982",
@@ -125372,7 +125383,8 @@
     "bottom": 0,
     "below": 47
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.0186
   },
   {
    "corpCode": "01141942",
@@ -125641,7 +125653,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.40496
   },
   {
    "corpCode": "01257872",
@@ -125663,7 +125676,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.17266
   },
   {
    "corpCode": "01181515",
@@ -125750,7 +125764,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.45416
   },
   {
    "corpCode": "01259418",
@@ -125868,7 +125883,8 @@
     "bottom": 0,
     "below": 1
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.01049
   },
   {
    "corpCode": "00966168",
@@ -125976,7 +125992,8 @@
     "bottom": 0,
     "below": 221
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "00870481",
@@ -126056,7 +126073,8 @@
     "bottom": 0,
     "below": 48
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00888
   },
   {
    "corpCode": "01246034",
@@ -126383,7 +126401,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.0345
   },
   {
    "corpCode": "01137903",
@@ -126405,7 +126424,8 @@
     "bottom": 0,
     "below": 17
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.10991
   },
   {
    "corpCode": "01256864",
@@ -126593,7 +126613,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.12416
   },
   {
    "corpCode": "00632845",
@@ -126927,7 +126948,8 @@
     "bottom": 0,
     "below": 133
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.03154
   },
   {
    "corpCode": "01063954",
@@ -127028,7 +127050,8 @@
     "bottom": 0,
     "below": 5
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.03865
   },
   {
    "corpCode": "01181807",
@@ -127223,7 +127246,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.22009
   },
   {
    "corpCode": "01237434",
@@ -127270,7 +127294,8 @@
     "bottom": 0,
     "below": 2
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.15567
   },
   {
    "corpCode": "00450995",
@@ -127317,7 +127342,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.13136
   },
   {
    "corpCode": "01231786",
@@ -127411,7 +127437,8 @@
     "bottom": 0,
     "below": 2
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.10268
   },
   {
    "corpCode": "00828761",
@@ -127434,7 +127461,8 @@
     "bottom": 0,
     "below": 3
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.05851
   },
   {
    "corpCode": "00602279",
@@ -127457,7 +127485,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.1368
   },
   {
    "corpCode": "00624749",
@@ -127570,7 +127599,8 @@
     "bottom": 0,
     "below": 12
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.08769
   },
   {
    "corpCode": "01069736",
@@ -127966,7 +127996,8 @@
     "bottom": 0,
     "below": 7
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.05074
   },
   {
    "corpCode": "00367844",
@@ -128140,7 +128171,8 @@
     "bottom": 0,
     "below": 35
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.04237
   },
   {
    "corpCode": "00339391",
@@ -128186,7 +128218,8 @@
     "bottom": 0,
     "below": 321
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.03071
   },
   {
    "corpCode": "01199550",
@@ -128209,7 +128242,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.04653
   },
   {
    "corpCode": "00765462",
@@ -128279,7 +128313,8 @@
     "bottom": 0,
     "below": 2
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.05328
   },
   {
    "corpCode": "00450010",
@@ -128485,7 +128520,8 @@
     "bottom": 0,
     "below": 517
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.01323
   },
   {
    "corpCode": "01344336",
@@ -129234,7 +129270,8 @@
     "bottom": 0,
     "below": 68
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.08461
   },
   {
    "corpCode": "01214743",
@@ -129304,7 +129341,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.04967
   },
   {
    "corpCode": "01139035",
@@ -129385,7 +129423,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.21359
   },
   {
    "corpCode": "01062177",
@@ -129804,7 +129843,8 @@
     "below": 4
    },
    "lockupRatio": 0.032,
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 406.8
   },
   {
    "corpCode": "00304076",
@@ -130110,7 +130150,8 @@
     "below": 6
    },
    "lockupRatio": 0.016,
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 707.7
   },
   {
    "corpCode": "01368354",
@@ -130205,7 +130246,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.03877
   },
   {
    "corpCode": "01405451",
@@ -130543,7 +130585,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.07618
   },
   {
    "corpCode": "00331016",
@@ -131995,7 +132038,8 @@
     "bottom": 0,
     "below": 2
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.06978
   },
   {
    "corpCode": "00396925",
@@ -132151,7 +132195,8 @@
     "bottom": 0,
     "below": 247
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00016
   },
   {
    "corpCode": "00560849",
@@ -132495,7 +132540,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.14150000000000001,
+   "lockupRatio": 0.22756,
    "resFix": 1
   },
   {
@@ -132728,7 +132773,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.37461
   },
   {
    "corpCode": "01456011",
@@ -132847,7 +132893,7 @@
     "bottom": 0,
     "below": 23
    },
-   "lockupRatio": 0.1291390728476821,
+   "lockupRatio": 0.19742,
    "resFix": 1
   },
   {
@@ -133149,7 +133195,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.08808
   },
   {
    "corpCode": "01591262",
@@ -133220,7 +133267,8 @@
     "bottom": 0,
     "below": 1
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.02945
   },
   {
    "corpCode": "01140837",
@@ -133266,7 +133314,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.07708
   },
   {
    "corpCode": "00922304",
@@ -133289,7 +133338,7 @@
     "bottom": 0,
     "below": 93
    },
-   "lockupRatio": 1,
+   "lockupRatio": 0.11804,
    "resFix": 1
   },
   {
@@ -133336,7 +133385,8 @@
     "bottom": 0,
     "below": 75
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.1994
   },
   {
    "corpCode": "01354740",
@@ -133487,7 +133537,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.22846
   },
   {
    "corpCode": "01301623",
@@ -133558,7 +133609,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.11162
   },
   {
    "corpCode": "01462605",
@@ -133581,7 +133633,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.1592
   },
   {
    "corpCode": "01152586",
@@ -133628,7 +133681,8 @@
     "bottom": 0,
     "below": 1
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.19434
   },
   {
    "corpCode": "01601286",
@@ -133675,7 +133729,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.27105
   },
   {
    "corpCode": "01594764",
@@ -133698,7 +133753,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.10814
   },
   {
    "corpCode": "01601222",
@@ -133815,7 +133871,8 @@
     "bottom": 0,
     "below": 110
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.01178
   },
   {
    "corpCode": "01150515",
@@ -133909,7 +133966,7 @@
     "bottom": 0,
     "below": 98
    },
-   "lockupRatio": 1,
+   "lockupRatio": 0.01395,
    "resFix": 1
   },
   {
@@ -133957,7 +134014,8 @@
     "bottom": 0,
     "below": 17
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.1071
   },
   {
    "corpCode": "01435489",
@@ -133995,7 +134053,7 @@
    "rceptNo": "20220613000264",
    "filed": "2022-06-13",
    "finalPrice": 2000,
-   "institutionalCompetition": 53.34,
+   "institutionalCompetition": 1102.89,
    "bids": {
     "above": 0,
     "top": 0,
@@ -134027,7 +134085,8 @@
     "bottom": 0,
     "below": 10
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01327746",
@@ -134314,7 +134373,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.23324
   },
   {
    "corpCode": "01616482",
@@ -134385,7 +134445,7 @@
     "bottom": 0,
     "below": 1
    },
-   "lockupRatio": 1,
+   "lockupRatio": 0.04569,
    "resFix": 1
   },
   {
@@ -134409,7 +134469,8 @@
     "bottom": 0,
     "below": 290
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00176
   },
   {
    "corpCode": "01026157",
@@ -134818,7 +134879,8 @@
     "below": 0
    },
    "lockupRatio": 0.22517422930711053,
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 1159.39
   },
   {
    "corpCode": "01674538",
@@ -134865,7 +134927,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.01917
   },
   {
    "corpCode": "01575839",
@@ -135025,7 +135088,8 @@
     "bottom": 0,
     "below": 12
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.30957
   },
   {
    "corpCode": "01360875",
@@ -135148,7 +135212,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.13766
   },
   {
    "corpCode": "01383229",
@@ -135551,7 +135616,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.02671
   },
   {
    "corpCode": "01678835",
@@ -135615,7 +135681,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.24951376804176476,
+   "lockupRatio": 0.00763,
    "resFix": 1
   },
   {
@@ -135848,7 +135914,8 @@
     "bottom": 0,
     "below": 44
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.04337
   },
   {
    "corpCode": "00411808",
@@ -136357,7 +136424,8 @@
     "below": 0
    },
    "lockupRatio": 0.06061927471820245,
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 1715.41
   },
   {
    "corpCode": "01583652",
@@ -136754,7 +136822,8 @@
     "bottom": 0,
     "below": 128
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.0132
   },
   {
    "corpCode": "01495180",
@@ -136777,7 +136846,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.29622673449751824,
+   "lockupRatio": 0.59235,
    "resFix": 1
   },
   {
@@ -137064,7 +137133,8 @@
     "bottom": 0,
     "below": 361
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.02631
   },
   {
    "corpCode": "01498974",
@@ -138010,7 +138080,8 @@
     "bottom": 0,
     "below": 871
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.03311
   },
   {
    "corpCode": "01311408",
@@ -138105,7 +138176,8 @@
     "bottom": 0,
     "below": 226
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.14477
   },
   {
    "corpCode": "01226234",
@@ -138508,7 +138580,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.11984
   },
   {
    "corpCode": "00667373",
@@ -138555,7 +138628,8 @@
     "bottom": 0,
     "below": 4
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.05552
   },
   {
    "corpCode": "01540815",
@@ -138770,7 +138844,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00072
   },
   {
    "corpCode": "01787072",
@@ -138841,7 +138916,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01798980",
@@ -138984,7 +139060,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.04499
   },
   {
    "corpCode": "01497373",
@@ -139151,7 +139228,8 @@
     "below": 0
    },
    "lockupRatio": 0,
-   "resFix": 1
+   "resFix": 1,
+   "institutionalCompetition": 1277.22
   },
   {
    "corpCode": "01807729",
@@ -139390,7 +139468,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01814233",
@@ -139437,7 +139516,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01817249",
@@ -139460,7 +139540,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.11804
   },
   {
    "corpCode": "00650771",
@@ -139603,7 +139684,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.07393063892398453,
+   "lockupRatio": 0.09933,
    "resFix": 1
   },
   {
@@ -139699,7 +139780,8 @@
     "bottom": 0,
     "below": 1
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01819867",
@@ -140211,7 +140293,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01841635",
@@ -140378,7 +140461,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.08215967275913821,
+   "lockupRatio": 0.08641,
    "resFix": 1
   },
   {
@@ -140642,7 +140725,8 @@
     "bottom": 0,
     "below": 0
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.00143
   },
   {
    "corpCode": "01854392",
@@ -141033,7 +141117,8 @@
    "filed": "2024-11-15",
    "finalPrice": 2000,
    "institutionalCompetition": 988.12,
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01857991",
@@ -141152,7 +141237,8 @@
     "bottom": 0,
     "below": 26
    },
-   "resFix": 1
+   "resFix": 1,
+   "lockupRatio": 0.09977
   },
   {
    "corpCode": "01590528",
@@ -141570,7 +141656,7 @@
     "bottom": 0,
     "below": 8
    },
-   "lockupRatio": 0.013018322082931534
+   "lockupRatio": 0.01689
   },
   {
    "corpCode": "01208751",
@@ -141616,7 +141702,7 @@
     "bottom": 0,
     "below": 1
    },
-   "lockupRatio": 0.11872705018359853
+   "lockupRatio": 0.19738
   },
   {
    "corpCode": "00404941",
@@ -141916,7 +142002,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.1383622428398548
+   "lockupRatio": 0.13587
   },
   {
    "corpCode": "01594791",
@@ -142014,7 +142100,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.10137875101378752
+   "lockupRatio": 0.12479
   },
   {
    "corpCode": "01657197",
@@ -142254,7 +142340,7 @@
     "bottom": 0,
     "below": 0
    },
-   "lockupRatio": 0.13554463554463556
+   "lockupRatio": 0.13875
   },
   {
    "corpCode": "01221752",
@@ -142409,7 +142495,8 @@
    "rceptNo": "20250709000265",
    "filed": "2025-07-09",
    "finalPrice": 2000,
-   "institutionalCompetition": 1243.67
+   "institutionalCompetition": 1243.67,
+   "lockupRatio": 0
   },
   {
    "corpCode": "01884065",
@@ -144028,7 +144115,7 @@
     "bottom": 8,
     "below": 4
    },
-   "lockupRatio": 0.046447443243635485
+   "lockupRatio": 0.05573
   },
   {
    "corpCode": "01755259",

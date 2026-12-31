@@ -1,6 +1,7 @@
 import type { IpoRecord } from '../../src/lib/types';
 import type { FinalFile } from '../../src/lib/final-terms';
 import type { DartListRow } from './dart';
+import type { DemandAudit } from './demand-audit';
 import { offeredShares } from '../../src/lib/clean';
 import { daysBetween } from '../../src/lib/dates';
 import { normalizeName } from '../normalize';
@@ -100,4 +101,38 @@ export function checkValues(records: IpoRecord[], from: string): Problem[] {
     if (al && (sum(0) > 101 || sum(1) < 95)) add(`배정 비율 합 ${sum(0) === sum(1) ? sum(0).toFixed(1) : `${sum(0).toFixed(1)}~${sum(1).toFixed(1)}`}%`);
   }
   return problems;
+}
+
+/** 신고서 안에서 숫자끼리 안 맞는 것을 원문에서 확인한 곳. 신고서가 스스로 적은 값을 그대로 쓴다 */
+const DEMAND_TYPO: Record<string, string> = {
+  '20171120000162': '배정,확약',   // 체리부로: 신청수량에서 0 하나가 빠짐
+  '20200609000046': '확약',   // 엘이티: 적힌 비율 24.5%, 확약 물량 합으로는 18.7%
+  '20210504000459': '확약',   // 씨앤씨인터내셔널: 신청수량 합계가 표마다 다름 (10.2억 주와 8.8억 주)
+};
+type ResultRow = { corpCode?: string; name: string; rceptNo: string; filed: string; institutionalCompetition?: number; lockupRatio?: number };
+/** 기관경쟁률과 확약 비율을, 같은 신고서의 다른 칸들로 다시 센 값과 맞댄다. unread는 아직 다시 세지 않은 신고서 */
+export function checkDemand(records: IpoRecord[], rows: ResultRow[], file: FinalFile, audits: Record<string, DemandAudit>): { problems: Problem[]; unread: string[] } {
+  const problems: Problem[] = [], unread: string[] = [], pct = (n: number) => `${(n * 100).toFixed(2)}%`, n = (x: number) => x.toLocaleString('en-US');
+  const byCorp = new Map<string, ResultRow[]>();
+  for (const x of rows) if (x.institutionalCompetition !== undefined || x.lockupRatio !== undefined) for (const k of [x.corpCode, normalizeName(x.name)]) if (k) byCorp.set(k, [...(byCorp.get(k) ?? []), x]);
+  for (const r of records) {
+    const { institutionalCompetition: ic, lockupRatio: lock } = r.results;
+    if (ic == null && lock == null) continue;
+    const mine = (byCorp.get(r.corpCode ?? '') ?? byCorp.get(normalizeName(r.name)) ?? []).filter(x => x.filed >= (r.dates.registrationFiled ?? '') && x.filed <= (r.dates.listing ?? '9')).sort((a, b) => a.rceptNo.localeCompare(b.rceptNo));
+    const f = file[r.id], no = f?.l && (f.ic || f.lock !== undefined) ? f.l : mine.at(-1)?.rceptNo;
+    if (!no) continue;
+    const a = audits[no], skip = (k: string) => DEMAND_TYPO[no]?.split(',').includes(k);
+    if (!a) { unread.push(no); continue; }
+    const add = (what: string) => problems.push({ name: r.name, what });
+    if (ic == null && a.comp && a.comp <= 5000) add(`기관경쟁률이 신고서 표에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`);   // 5,000대 1이 넘는 값은 표의 오타로 보고 화면에서 뺀다
+    if (ic != null && a.comp && Math.abs(a.comp / ic - 1) > .01) add(`기관경쟁률 사이트 ${n(ic)}대 1, 신고서 표 ${n(a.comp)}대 1`);
+    if (ic != null && a.qty && !skip('배정')) {
+      const base = a.qty / ic, inst = r.offer.allotment?.institution?.shares ?? [], all = Math.max(offeredShares(r) ?? 0, r.offer.shares ?? 0);
+      if (all && !inst.some(x => Math.abs(base / x - 1) < .03) && !(base > all * .5 && base < all * 1.03)) add(`기관 신청수량 ${n(a.qty)}주 ÷ 경쟁률 ${n(ic)}이 기관 배정 주식수와 다름`);
+    }
+    if (a.lock === undefined || skip('확약')) continue;
+    if (lock == null) add(`확약 비율이 신고서 표에는 있는데(${pct(a.lock)}) 사이트에는 없음`);
+    else if (Math.abs(a.lock - lock) >= .002) add(`확약 비율 사이트 ${pct(lock)}, 신고서 표로 다시 세면 ${pct(a.lock)}`);
+  }
+  return { problems, unread };
 }
