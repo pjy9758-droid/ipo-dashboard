@@ -23,14 +23,22 @@ export const shortAllotment = (a?: Allotment): boolean => !!a && [a.employee, a.
 /** 보고서에도 연도 오타가 있다: 상장일 앞 60일 안의 날짜만 믿는다 */
 const near = (listing: string | undefined, ...ds: string[]) => !!listing && ds.every((d, i) => { const g = daysBetween(d, listing); return g >= 0 && g <= 60 && (!i || d >= ds[i - 1]); });
 
+/** 보고서의 배정 표에도 오타가 있다. 총 공모주식수에 대 보아 기관과 일반의 비율이 바뀌었으면 제자리로, 주식수가 틀렸으면(1,000배, 자리 바뀜) 비율로 다시 센다 */
+function tidy(a: NonNullable<FinalTerms['a']>, totals: number[]): Allotment {
+  const off = (n: number, pct: number, total: number) => Math.abs(n / total * 100 - pct) > 1;
+  const fits = (x: typeof a) => totals.find(t => Object.values(x).every(([n, pct]) => !off(n, pct, t)));
+  const swapped = a.institution && a.retail ? { ...a, institution: [a.institution[0], a.retail[1]] as Share, retail: [a.retail[0], a.institution[1]] as Share } : a;
+  // 확정 금액으로 센 총수(앞)와 신고서의 총수(뒤) 가운데 하나라도 맞으면 손대지 않는다
+  const right = !totals.length || fits(a), use = !right && fits(swapped) ? swapped : a, total = right || use === swapped ? 0 : totals.at(-1)!;
+  return Object.fromEntries(Object.entries(use).map(([k, [n, pct]]) => { const m = total && off(n, pct, total) ? Math.round(total * pct / 100) : n; return [k, { pct: [pct, pct], shares: [m, m] }]; })) as Allotment;
+}
+
 export function applyFinal(records: IpoRecord[], file: FinalFile): IpoRecord[] {
   return records.map(r => {
     const f = file[r.id];
     if (!f) return r;
     const dates = { ...r.dates }, offer = { ...r.offer }, results = { ...r.results }, li = dates.listing;
-    // 보고서의 주식수에 오타가 있으면(1,000배, 자리 바뀜) 비율로 다시 센다
-    const count = (n: number, pct: number) => (offer.shares && Math.abs(n / offer.shares * 100 - pct) > 1 ? Math.round(offer.shares * pct / 100) : n);
-    if (f.a) offer.allotment = Object.fromEntries(Object.entries(f.a).map(([k, [n, pct]]) => [k, { pct: [pct, pct], shares: [count(n, pct), count(n, pct)] }])) as Allotment;
+    if (f.a) offer.allotment = tidy(f.a, [offer.amountKrw && offer.finalPrice ? offer.amountKrw / offer.finalPrice : 0, offer.shares ?? 0].filter(Boolean));
     else if (f.g && shortAllotment(offer.allotment)) offer.allotment = f.g;
     if (f.s && near(li, ...f.s)) [dates.subscriptionStart, dates.subscriptionEnd] = f.s;
     if (f.p && near(li, f.p)) dates.payment = f.p;

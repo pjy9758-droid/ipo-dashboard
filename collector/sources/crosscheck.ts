@@ -1,6 +1,7 @@
 import type { IpoRecord } from '../../src/lib/types';
 import type { FinalFile } from '../../src/lib/final-terms';
 import type { DartListRow } from './dart';
+import { offeredShares } from '../../src/lib/clean';
 import { daysBetween } from '../../src/lib/dates';
 import { normalizeName } from '../normalize';
 
@@ -72,9 +73,10 @@ export function checkReports(records: IpoRecord[], file: FinalFile): Problem[] {
     }
     if (f.s && (f.s[0] !== d.subscriptionStart || f.s[1] !== d.subscriptionEnd)) pair('청약일', `${d.subscriptionStart}~${d.subscriptionEnd}`, f.s.join('~'));
     if (f.p && f.p !== d.payment) pair('납입일', d.payment ?? '없음', f.p);
-    if (f.a && o.shares) for (const [k, label] of [['employee', '우리사주'], ['institution', '기관'], ['retail', '일반']] as const) {
+    const total = offeredShares(r);
+    if (f.a && total) for (const [k, label] of [['employee', '우리사주'], ['institution', '기관'], ['retail', '일반']] as const) {
       const g = o.allotment?.[k];
-      if (g && Math.abs(g.shares[1] / o.shares * 100 - g.pct[1]) > 1) add('배정', `배정 주식수가 비율과 다름 (${label} ${g.shares[1].toLocaleString('en-US')}주, ${g.pct[1]}%)`);
+      if (g && Math.abs(g.shares[1] / total * 100 - g.pct[1]) > 1) add('배정', `배정 주식수가 비율과 다름 (${label} ${g.shares[1].toLocaleString('en-US')}주, ${g.pct[1]}%)`);
     }
   }
   return problems;
