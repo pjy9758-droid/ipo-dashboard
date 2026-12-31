@@ -87,6 +87,8 @@ const groupOf = (s: string) => (s.startsWith('우리사주') ? 'employee' : s.st
 
 /** 2016~2018년 서식의 줄: 일반투자자 300,000주(20.0%) */
 const GROUP_PAREN = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\(?주\s*\d\)\)?\s*)?([\d,]+)\s*주?\s*\(\s*([\d.]+)\s*%\s*\)/g;
+/** 범위로 적은 표의 줄: 일반청약자 1,600,000주~ 1,920,000주 25.0%~ 30.0% */
+const GROUP_RANGE = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\([^)]{0,60}\)\s*)?([\d,]+)\s*주\s*~\s*([\d,]+)\s*주\s*\|?\s*([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/g;
 /** 빠진 몫이 있는 회사를 다시 읽을 때: 문장과 두 가지 표에서, 주식수가 총 공모주식수와 비율대로 맞는 값만 모은다. 합이 100%가 안 되면 쓰지 않는다 */
 export function wholeAllotment(xml: string, total?: number, had: Allotment = {}): Allotment | undefined {
   const t = plain(xml), known = Object.values(had).filter(g => g!.pct[1] > 1).map(g => Math.round(g!.shares[1] / g!.pct[1] * 100));
@@ -100,6 +102,7 @@ export function wholeAllotment(xml: string, total?: number, had: Allotment = {})
     };
     for (const m of t.matchAll(GROUP_PAREN)) add(m[1], [Number(m[3]), Number(m[3])], [num(m[2])!, num(m[2])!]);
     for (const m of t.matchAll(GROUP_ROW)) add(m[1], [Number(m[3]), Number(m[3])], [num(m[2])!, num(m[2])!]);
+    for (const m of t.matchAll(GROUP_RANGE)) add(m[1], [Number(m[4]), Number(m[5])], [num(m[2])!, num(m[3])!]);
     for (const m of t.matchAll(GROUP)) add(m[1], [Number(m[2]), Number(m[3] ?? m[2])], [num(m[4])!, num(m[5] ?? m[4])!], !wordsFirst);
     for (const k of ['employee', 'institution', 'retail'] as const) { const g = had[k]; if (g && !out[k] && fits(g.shares[1], g.pct[1])) out[k] = g; }
     const sum = (i: 0 | 1) => Object.values(out).reduce((x, g) => x + g!.pct[i], 0);
