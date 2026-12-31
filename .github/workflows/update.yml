@@ -298,5 +298,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }   # 방금 커밋한 교차검증 결과를 읽으려고
       - run: node .github/alert.mjs
         env: { GH_TOKEN: '${{ github.token }}', ADMIN_PASSWORD: '${{ secrets.ADMIN_PASSWORD }}', SOFT: '${{ needs.collect.outputs.soft }}' }

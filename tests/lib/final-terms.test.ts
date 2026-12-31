@@ -51,3 +51,29 @@ describe('원문 오타 바로잡기', () => {
     expect(out[0].offer.finalPrice).toBe(5000);
   });
 });
+
+describe('발행실적보고서의 배정 주식수 오타', () => {
+  it('주식수가 비율과 안 맞으면 총 공모주식수와 비율로 다시 센다 (스튜디오드래곤 1,000배, 하이제6호 자리 바뀜)', () => {
+    const r = { id: 'z', name: '드래곤', listingType: 'general', dates: {}, offer: { shares: 6_000_000 }, results: {} } as never;
+    const a = applyFinal([r], { z: { a: { employee: [120_000_000, 2], institution: [4_680_000, 78], retail: [1_200_000_000, 20] } } })[0].offer.allotment!;
+    expect([a.employee!.shares[0], a.institution!.shares[0], a.retail!.shares[0]]).toEqual([120_000, 4_680_000, 1_200_000]);
+  });
+  const go = (offer: object, x: object) => applyFinal([{ id: 'z', name: '가', listingType: 'general', dates: {}, offer, results: {} } as never], { z: { a: x } } as never)[0].offer.allotment!;
+  it('기준은 확정 공모금액 ÷ 공모가: 정정 전 주식수와 달라도 멀쩡한 값은 건드리지 않는다', () => {
+    const a = go({ shares: 2_300_000, finalPrice: 10_000, amountKrw: 18_400_000_000 }, { institution: [1_472_000, 80], retail: [368_000, 20] }); expect([a.institution!.shares[0], a.retail!.shares[0]]).toEqual([1_472_000, 368_000]);
+  });
+  it('공모금액이 천원 단위로 잘못 저장됐어도 주식수에 맞으면 그대로 둔다 (하이제7호스팩)', () => {
+    const a = go({ shares: 5_000_000, finalPrice: 2000, amountKrw: 5_000_000 }, { institution: [3_750_000, 75], retail: [1_250_000, 25] }); expect(a.institution!.shares[0]).toBe(3_750_000);
+  });
+  it('기관과 일반의 비율을 서로 바꿔 적었으면 제자리로 돌리고 주식수는 그대로 둔다 (파두, 엔켐)', () => {
+    const a = go({ shares: 6_250_000 }, { employee: [350_000, 5.6], institution: [4_337_500, 25], retail: [1_562_500, 69.4] });
+    expect([a.institution, a.retail]).toEqual([{ pct: [69.4, 69.4], shares: [4_337_500, 4_337_500] }, { pct: [25, 25], shares: [1_562_500, 1_562_500] }]);
+  });
+});
+
+describe('공모금액', () => {
+  it('보고서의 단가가 공모가와 같으면 인수금액 합계를 쓴다 (이노메트리: 우리사주 몫이 빠져 있었다). 다르면 보고서 오타라 쓰지 않는다', () => {
+    const go = (u: [string, number, number][]) => applyFinal([{ id: 'z', name: '가', listingType: 'general', dates: {}, offer: { finalPrice: 26000, amountKrw: 30_422_000_000 }, results: {} } as never], { z: { u } })[0].offer.amountKrw;
+    expect(go([['가', 1_206_277, 31_363_202_000]])).toBe(31_363_202_000); expect(go([['가', 1_206_277, 31_363_202]])).toBe(30_422_000_000);
+  });
+});
