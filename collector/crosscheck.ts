@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchDartList, fetchDocument } from './sources/dart';
-import { checkReports, checkValues, crossCheck, isIpoFiling } from './sources/crosscheck';
+import { auditDemand, tablesOf, type DemandAudit } from './sources/demand-audit';
+import { checkDemand, checkReports, checkValues, crossCheck, isIpoFiling } from './sources/crosscheck';
 import { loadRecords } from '../src/lib/data';
 import { addDays, todayKst } from '../src/lib/dates';
 
@@ -10,6 +11,12 @@ const today = todayKst(new Date()), from = addDays(today, -730);
 const corps = existsSync('data/corp-list.json') ? JSON.parse(readFileSync('data/corp-list.json', 'utf-8')) : [];
 const { unknown, ...found } = crossCheck(loadRecords(), await fetchDartList(from, today, process.env.DART_API_KEY!), corps, from);
 found.problems.push(...checkValues(loadRecords(), '2016-01-01'), ...checkReports(loadRecords(), JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId));
+// 기관경쟁률과 확약 비율: 새 신고서만 받아 다시 세고, 한 번 센 것은 적어 둔다
+const read = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8')), audits: Record<string, DemandAudit> = read('demand-audit');
+const demand = () => checkDemand(loadRecords(), read('raw').results, read('final-terms').byId, audits);
+for (const no of demand().unread) { const xml = await fetchDocument(no, process.env.DART_API_KEY!); if (xml) audits[no] = auditDemand(tablesOf(xml)); }
+writeFileSync('data/demand-audit.json', `{\n${Object.entries(audits).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+found.problems.push(...demand().problems);
 for (const u of unknown) {
   const ipo = isIpoFiling((await fetchDocument(u.rceptNo, process.env.DART_API_KEY!)) ?? '');
   console.log(`사이트에 없는 신고서 ${u.name} ${u.filed}: ${ipo ? '상장 공모' : '상장 공모 아님'}`);

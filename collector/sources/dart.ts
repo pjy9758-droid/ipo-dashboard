@@ -129,7 +129,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
     const l = (r[0] ?? '').replace(/\s/g, '').replace(/^\d\.(?=\D|\d+(?:일|개월|주))/, '').replace(/(?:\(?주?\d\)|\*\d?)$/, '');
     return l === '계' ? '합계' : l;
   };
-  const isLock = (l: string) => /^\d+(?:개월|일|주)(?:확약)?$/.test(l);
+  const isLock = (l: string) => /^\d+(?:개월|일|주일?)(?:확약)?$/.test(l);
   const lockTables: string[][][] = [];
   let lastLock = -1;   // 바로 앞 표가 확약 표였는지
   const isLockLabel = (l: string) => isLock(l) || l === '미확약' || l === '합계';
@@ -139,7 +139,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
     // 확약 표 바로 뒤에 붙는 '외국 기관 + 합계' 표는 줄 이름 칸이 없다: 앞 표의 줄 이름을 차례대로 붙인다
     if (lastLock >= 0 && lastLock === ti - 1 && !rows.some(r => isLockLabel(label(r)))) {
       const names = lockTables.at(-1)!.map(label).filter(isLockLabel);
-      const data = rows.filter(r => r.length > 1 && r.every(c => /^[-\d,.\s]*$/.test(c)) && r.some(c => /\d/.test(c) || c.trim() === '-'));
+      const data = rows.filter(r => r.length > 1 && r.every(c => /^[-\d,.\s]*$/.test(c)) && (r.some(c => /\d/.test(c) || c.trim() === '-') || r.length > 5));
       const head = rows.slice(0, rows.indexOf(data[0]));
       if (data.length && data.length === names.length && head.some(r => r.some(c => c.replace(/\s/g, '') === '합계'))) {
         rows = [...head.map(r => ['', ...r]), ...data.map((r, i) => [names[i], ...r])];
@@ -149,7 +149,7 @@ export function parseDartDemandResult(xml: string): DemandResult {
     }
     if (before.includes('수요예측참여내역')) {
       const comp = rows.find(r => /^경쟁률\d?$/.test(label(r)));
-      const nums = comp?.slice(1).map(parseNumber).filter((n): n is number => n !== undefined);
+      const nums = comp?.slice(1).map(c => parseNumber(c.replace(/^\s*1\s*:\s*(?=[\d,.]{3,})/, ''))).filter((n): n is number => n !== undefined);
       if (nums?.length) out.institutionalCompetition = nums[nums.length - 1];
       // 2016년 무렵: 머리줄의 '단순경쟁률'(또는 '경쟁률') 열 아래에 "531.1 : 1"
       const col = rows[0]?.findIndex(c => c.replace(/\s/g, '').endsWith('경쟁률')) ?? -1;
@@ -204,8 +204,11 @@ export function parseDartDemandResult(xml: string): DemandResult {
       : (r: string[]) => r.slice(1).filter((_, i) => i % step === 1).reduce((a, v) => a + (parseNumber(v) ?? 0), 0);
     const sum = (pred: (l: string) => boolean) =>
       use.flat().filter(r => pred(label(r))).reduce((a, r) => a + qtyOf(r), 0);
-    const total = sum(l => l === '합계');
-    if (total > 0 && use.flat().some(r => label(r) === '미확약')) out.lockupRatio = sum(isLock) / total;
+    // '합계'가 확약한 것만이고 '총합계'가 따로 있는 표도 있다
+    const total = sum(l => l === (use.flat().some(r => label(r) === '총합계') ? '총합계' : '합계'));
+    // 기간별 칸이 비거나 틀린 문서가 있어 합계에서 미확약을 뺀다. 미확약이 비었거나 합계보다 크면 기간별 합
+    const open = sum(l => l === '미확약');
+    if (total > 0 && use.flat().some(r => label(r) === '미확약')) out.lockupRatio = (open > 0 && open <= total ? total - open : sum(isLock)) / total;
   }
   return out;
 }
