@@ -36,6 +36,8 @@ export interface IpoRecord {
   formerNames?: string[];
   /** 정정신고서로 일정을 미룬 경우 바뀌기 전 일정·밴드 */
   postponed?: Postponed;
+  /** 공모 철회 (철회신고서의 날짜와 제출사유), 새것부터 */
+  withdrawals?: import('./withdrawal').Withdrawal[];
   offer: {
     priceBandLow?: number; priceBandHigh?: number; finalPrice?: number;
     shares?: number; amountKrw?: number; underwriters: string[];

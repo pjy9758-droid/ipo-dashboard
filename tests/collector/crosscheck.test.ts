@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs';
+import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkValues, crossCheck } from '../../collector/sources/crosscheck';
+import { checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -23,6 +25,33 @@ describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
   });
 });
 
+describe('사이트에 없는 회사의 신고서 (사용자 요청, 2027-01-01)', () => {
+  const row = (rceptNo: string, name: string, reportName = '증권신고서(지분증권)', corpCls = 'E') => ({ corpCode: name, name, rceptNo, reportName, corpCls, filed: `${rceptNo.slice(0, 4)}-${rceptNo.slice(4, 6)}-${rceptNo.slice(6, 8)}` });
+  it('비상장 회사가 낸 진행 중인 신고서만 본문을 볼 후보로 고른다: 상장사, 철회, 끝난 공모, 사이트에 있는 회사는 뺀다', () => {
+    const rows = [row('20261231000001', '새회사'), row('20261231000002', '새회사', '[기재정정]증권신고서(지분증권)'), row('20261201000001', '상장사', '증권신고서(지분증권)', 'K'), row('20261201000002', '거둔회사'), row('20261205000002', '거둔회사', '철회신고서'),
+      row('20261101000003', '끝난회사'), row('20261201000003', '끝난회사', '증권발행실적보고서'), row('20261201000004', '(주)있는회사')];
+    expect(crossCheck([rec({ id: 'a', name: '있는회사', dates: { preReviewFiled: '2026-06-01', registrationFiled: '2026-12-01' } } as never)], rows, [], '2025-01-01').unknown).toEqual([{ name: '새회사', filed: '2026-12-31', rceptNo: '20261231000002' }]);
+  });
+  it('상장을 위한 공모인지는 본문으로 가린다', () => {
+    expect(isIpoFiling('<P>코스닥시장 상장예비심사 결과</P><P>수요예측을 실시</P>')).toBe(true); expect(isIpoFiling('<P>주주배정 후 실권주 일반공모</P>')).toBe(false); expect(isIpoFiling('<P>수요예측은 하지 않습니다</P>')).toBe(false);
+  });
+});
+
+describe('증권발행실적보고서와 맞대기 (사용자 요청, 2027-01-01)', () => {
+  const r = () => rec({ id: 'g', name: '좋은회사', dates: { subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', payment: '2026-12-17', listing: '2026-12-24' }, offer: { finalPrice: 8000, amountKrw: 14_080_000_000, shares: 1_760_000, allotment: { institution: { pct: [75, 75], shares: [1_320_000, 1_320_000] }, retail: { pct: [25, 25], shares: [440_000, 440_000] } } } });
+  const f = { i: '1', s: ['2026-12-14', '2026-12-15'], p: '2026-12-17', u: [['가증권', 1_760_000, 14_080_000_000]], a: { institution: [1_320_000, 75], retail: [440_000, 25] } } as never;
+  const what = (g: (x: ReturnType<typeof r>) => void, file: object = f) => { const x = r(); g(x); return checkReports([x], { g: file } as never).map(p => p.what).join(); };
+  it('같으면 지나가고, 보고서가 없는 회사는 보지 않는다', () => { expect(what(() => {})).toBe(''); expect(checkReports([r()], {})).toEqual([]); });
+  it('공모가, 공모금액, 청약일, 납입일, 배정 주식수가 다르면 둘 다 적어 알린다', () => {
+    expect(what(x => { x.offer.finalPrice = 9000; })).toBe('공모가 사이트 9,000원, 발행실적보고서 8,000원');
+    expect(what(x => { x.offer.amountKrw = 20_000_000_000; })).toBe('공모금액 사이트 200억원, 발행실적보고서 140.8억원');
+    expect(what(x => { x.dates.subscriptionEnd = '2026-12-16'; })).toBe('청약일 사이트 2026-12-14~2026-12-16, 발행실적보고서 2026-12-14~2026-12-15');
+    expect(what(x => { x.dates.payment = '2026-12-18'; })).toBe('납입일 사이트 2026-12-18, 발행실적보고서 2026-12-17');
+    expect(what(x => { x.offer.allotment!.retail!.shares = [4_400_000, 4_400_000]; })).toBe('배정 주식수가 비율과 다름 (일반 4,400,000주, 25%)');
+  });
+  it('보고서가 단위를 1,000배나 10배로 잘못 적은 것은 사이트 잘못이 아니다', () => { expect(what(() => {}, { ...(f as object), u: [['가', 1_760_000, 14_080_000]] })).toBe(''); expect(what(() => {}, { ...(f as object), u: [['가', 1_760_000, 140_800_000_000]] })).toBe(''); });
+});
+
 describe('값 검사', () => {
   const good = () => rec({ id: 'g', name: '좋은회사', dates: { registrationFiled: '2026-10-07', demandForecastStart: '2026-12-03', demandForecastEnd: '2026-12-09', subscriptionStart: '2026-12-14', subscriptionEnd: '2026-12-15', listing: '2026-12-24' },
     offer: { finalPrice: 8000, amountKrw: 14_080_000_000, shares: 2_200_000, priceBandLow: 9700, priceBandHigh: 12200, allotment: { institution: { pct: [75, 75], shares: [1_320_000, 1_320_000] }, retail: { pct: [25, 25], shares: [440_000, 440_000] } } } });
@@ -41,4 +70,17 @@ describe('값 검사', () => {
     expect(what(r => { r.offer.priceBandLow = 97000; r.offerWithdrawn = true; })).toBe('');
   });
   it('기간 밖의 옛 회사는 보지 않는다', () => expect(checkValues([{ ...good(), offer: { ...good().offer, amountKrw: 1 } }], '2027-01-01')).toEqual([]));
+});
+
+describe('배포 단계', () => {
+  it('자료 한 곳의 값이 어긋나도 배포는 막지 않는다 (알림은 수집의 교차검증이 보낸다, 2026-12-31 이나인페이로 하루 막힘)', () => {
+    const y = readFileSync('.github/workflows/update.yml', 'utf-8'); expect(y).toMatch(/npx vitest run --retry=2\n\s+env: \{ SKIP_DATA_CHECK: '1' \}/);
+    for (const f of ['tests/collector/crosscheck.test.ts', 'tests/lib/broker-names.test.ts']) expect(readFileSync(f, 'utf-8'), f).toContain('skipIf(process.env.SKIP_DATA_CHECK)');
+  });
+});
+
+// 새로 모은 자료를 보는 시험이라 배포에서는 건너뛴다
+describe.skipIf(process.env.SKIP_DATA_CHECK)('저장된 자료의 앞뒤', () => {
+  it('10년치 모두 발행실적보고서와 맞는다', () => expect(checkReports(loadRecords(), JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId)).toEqual([]));
+  it('10년치 모두 배정 합, 날짜 순서, 희망가가 맞는다', () => expect(checkValues(loadRecords(), '2016-01-01')).toEqual([]));
 });

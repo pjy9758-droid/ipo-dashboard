@@ -25,11 +25,14 @@ const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.ro
 /** KIND는 '신규상장'으로 적지만 공모 없이 상장한 회사. 우리금융지주: 우리은행의 포괄적 주식이전으로 세운 지주회사라 공모가가 없다 */
 const NO_OFFERING = new Set(['ne004285d-20190114']);
 
+/** 화면에 쓰는 회사 이름: 앞뒤의 (주), ㈜, 주식회사를 뗀다 */
+const bareName = (n: string): string => n.replace(/^\s*(?:\(주\)|㈜|주식회사)\s*|\s*(?:\(주\)|㈜|주식회사)\s*$/g, '') || n;
+
 /** 출처 원문의 오타와 잘못 붙은 값을 화면·통계에 쓰기 전에 바로잡는다. 확실한 것만 고치고, 믿을 수 없는 값은 비운다 */
 export function cleanRecords(records: IpoRecord[], corps: { name: string; listed: string }[] = []): IpoRecord[] {
   const listed = new Map(corps.map(c => [key(c.name), c.listed]));
   return joinReits(records).map(src => {
-    let r = { ...src, dates: { ...src.dates }, offer: { ...src.offer }, results: { ...src.results } };
+    let r = { ...src, name: bareName(src.name), dates: { ...src.dates }, offer: { ...src.offer }, results: { ...src.results } };
     const o = r.offer, d = r.dates;
     // KIND는 합병한 스팩의 상장 기록도 지금 회사 이름으로 준다. 공모가 2,000원에 희망가 상단이 없으면 스팩이다
     if ((r.listingType === 'general' || r.listingType === 'transfer') && o.finalPrice === 2000 && o.priceBandHigh == null) r = { ...drop(r, 'track'), listingType: 'spac' };
@@ -70,7 +73,13 @@ export function cleanRecords(records: IpoRecord[], corps: { name: string; listed
       const t = o.syndicate.reduce((a, m) => a + m.amount!, 0);
       if (Math.abs(t / o.amountKrw - 1) > 0.001) o.syndicate = o.syndicate.map(m => ({ ...m, amount: Math.round(m.amount! / t * o.amountKrw!), ...(m.shares ? { shares: Math.round(m.amount! / t * o.amountKrw! / o.finalPrice!) } : {}) }));
     }
+    // 원문의 연도 오타: 청약보다 1년 넘게 앞선 수요예측일이 청약한 해로 고치면 청약 앞 45일 안에 들 때
+    if (d.demandForecastStart && d.subscriptionStart && daysBetween(d.demandForecastStart, d.subscriptionStart) > 300) {
+      const y = d.subscriptionStart.slice(0, 4), a = y + d.demandForecastStart.slice(4), g = daysBetween(a, d.subscriptionStart);
+      if (g >= 0 && g <= 45) { d.demandForecastStart = a; if (d.demandForecastEnd) d.demandForecastEnd = y + d.demandForecastEnd.slice(4); }
+    }
     if (d.demandForecastStart && d.demandForecastEnd && d.demandForecastEnd < d.demandForecastStart) delete d.demandForecastEnd;
+    if (d.registrationFiled && d.demandForecastStart && d.registrationFiled > d.demandForecastStart) delete d.registrationFiled;   // 정정 신고서를 낸 날이다
     if (d.subscriptionStart && d.subscriptionEnd && d.subscriptionEnd < d.subscriptionStart) delete d.subscriptionEnd;
     if (d.listing && d.registrationFiled && d.registrationFiled > d.listing) delete d.registrationFiled;
     // 심사 결과가 상장보다 늦으면 다른 회사(나중에 같은 이름을 쓴 회사)의 심사다

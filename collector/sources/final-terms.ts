@@ -1,6 +1,8 @@
 import * as cheerio from 'cheerio';
 import type { FinalFile, FinalTerms } from '../../src/lib/final-terms';
 import type { IpoRecord } from '../../src/lib/types';
+import { shortAllotment as short } from '../../src/lib/final-terms';
+import { wholeAllotment } from './dart-terms';
 import { daysBetween } from '../../src/lib/dates';
 import { parseNumber } from '../parse';
 import { correctedBody, parseDartDemandResult, parseDemandDates, parsePriceBand } from './dart';
@@ -60,7 +62,14 @@ export function settle<T>(before: Record<string, T>, after: Record<string, T>, r
   return out;
 }
 
-export interface FinalSources { issue?: string; late?: string; demand?: string }
+export interface FinalSources { issue?: string; late?: string; demand?: string; allot?: string[] }
+/** 배정에서 한 몫이 빠진 회사 */
+export const shortAllotment = (r: IpoRecord): boolean => short(r.offer.allotment);
+/** 최종 공모주식수: 확정 공모금액 ÷ 공모가 (신고서의 주식수는 정정 전 값일 수 있다) */
+export const offeredShares = ({ offer: o }: IpoRecord): number | undefined => (o.amountKrw && o.finalPrice ? Math.round(o.amountKrw / o.finalPrice) : o.shares);
+/** 이 공모의 일정과 배정이 다 실린 문서: 마지막 전체 문서. 발행조건확정에는 수요예측 일정이 없다. 공시 목록이 없으면 조건 문서 */
+export const rereadDoc = (r: IpoRecord, items: Item[], terms?: string): string | undefined =>
+  latestFull(items, r.dates.registrationFiled ?? '', r.dates.listing ?? '9999') ?? terms;
 /** 수요예측 날짜가 앞뒤가 안 맞거나 청약과 너무 먼 회사 */
 export function oddDemand(r: IpoRecord): boolean {
   const { demandForecastStart: a, demandForecastEnd: b, subscriptionStart: s } = r.dates;
@@ -68,7 +77,7 @@ export function oddDemand(r: IpoRecord): boolean {
 }
 export async function updateFinalTerms(records: IpoRecord[], prev: FinalFile, of: (r: IpoRecord) => FinalSources, doc: (no: string) => Promise<string | undefined>, limit: number): Promise<FinalFile> {
   const out = { ...prev };
-  const todo = records.flatMap(r => { const s = of(r), e = prev[r.id] ?? {}; return (s.issue && e.i !== s.issue) || (s.late && e.l !== s.late) || (s.demand && e.k !== s.demand) ? [{ r, s }] : []; }).slice(0, limit);
+  const todo = records.flatMap(r => { const s = of(r), e = prev[r.id] ?? {}; return (s.issue && e.i !== s.issue) || (s.late && e.l !== s.late) || (s.demand && e.k !== s.demand) || (s.allot?.length && e.q !== s.allot.join()) ? [{ r, s }] : []; }).slice(0, limit);
   await Promise.all(Array.from({ length: 5 }, async () => {
     for (let x = todo.shift(); x; x = todo.shift()) {
       const { r, s } = x, e: FinalTerms = { ...out[r.id] };
@@ -83,6 +92,15 @@ export async function updateFinalTerms(records: IpoRecord[], prev: FinalFile, of
           }
         }
         if (s.demand && e.k !== s.demand) { const t = await doc(s.demand); if (t) { const d = parseDemandDates(correctedBody(t).replace(/<[^>]+>/g, ' ')); Object.assign(e, { k: s.demand, ...(d.start && d.end && d.start <= d.end ? { d: [d.start, d.end] } : {}) }); } }
+        if (s.allot?.length && e.q !== s.allot.join()) {
+          let got = 0;
+          for (const no of s.allot) {
+            const t = await doc(no); if (!t) continue; got++;
+            const a = wholeAllotment(correctedBody(t), offeredShares(r), r.offer.allotment) ?? wholeAllotment(t, offeredShares(r), r.offer.allotment);
+            if (a) { e.g = a; break; }
+          }
+          if (got) e.q = s.allot.join();
+        }
         if (Object.keys(e).length) out[r.id] = e;
       } catch (err) { console.log(`최종 조건 ${r.name}: ${String(err).slice(0, 100)}`); }
     }

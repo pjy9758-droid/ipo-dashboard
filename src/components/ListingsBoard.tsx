@@ -2,6 +2,7 @@
 import { filterOf, toggle } from '@/lib/pick';
 import { PickAll } from './PickAll';
 import { openYear } from '@/lib/dates';
+import { withdrawWhy } from '@/lib/withdrawal';
 import { MarketTag } from './MarketTag';
 import { useMemo } from 'react';
 import Link from 'next/link';
@@ -73,7 +74,7 @@ export function ListingsBoard({ records, today, asOf, pageYear }: { records: Ipo
           <FitLine as="p" className={s.sub} min={11}>{`상장일 기준, 오늘까지 상장한 회사, ${fmtYMD(asOf)} 수집`}</FitLine>
         </> : <>
           <FitLine>{label} 미승인·철회 {review.length}곳</FitLine>
-          <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length}, 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length}, 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length}, 결과일(공모 철회는 신고서 제출일) 기준`}</FitLine>
+          <FitLine as="p" className={s.sub} min={11}>{`미승인 ${review.filter(x => x.kind === 'rejected').length}, 심사 철회 ${review.filter(x => x.kind === 'withdrawn').length}, 공모 철회 ${review.filter(x => x.kind === 'offerWithdrawn').length}, 결과일(공모 철회는 철회신고서 제출일) 기준`}</FitLine>
         </>}
         <XlsxButton title="상장기업" asOf={asOf} note={[['상장 연도', label], ['시장', markets.length === MARKETS.length ? '전체' : markets.map(x => MARKET_LABEL[x]).join(', ') || '없음'], ['상장 유형', types.map(x => TYPE_LABEL[x]).join(', ') || '없음'], ['대표주관', broker || '전체'], ['검색어', q || '없음']]} sheets={async () => (await import('@/lib/page-sheets')).listingSheets(rows, review)} />
       </header>
@@ -207,6 +208,7 @@ function MonthlyChart({ rows, note }: { rows: IpoRecord[]; note?: string }) {
 
 const KIND_CLASS: Record<ReviewRow['kind'], string> = { rejected: 'kRejected', withdrawn: 'kWithdrawn', offerWithdrawn: 'kWithdrawn' };
 
+const day = (d?: string) => (d ? fmtYMD(d) : DASH);
 /** 미승인·철회 보기의 표 */
 function ReviewTable({ rows }: { rows: ReviewRow[] }) {
   if (rows.length === 0) return <p className={s.empty}>조건에 맞는 미승인·철회 없음</p>;
@@ -221,14 +223,14 @@ function ReviewTable({ rows }: { rows: ReviewRow[] }) {
         </thead>
         <tbody>
           {rows.map(({ r, kind, days }, i) => (
-            <tr key={r.id} data-testid="review-row">
+            <tr key={r.id} data-testid="review-row" className={s.reviewRow}>
               <td className={s.idx}>{i + 1}</td>
               <td className={s.name}><Link href={`/company/${r.id}/`} title={r.name} {...(r.name.length > 9 ? { 'data-long': '' } : {})}>{r.name}</Link></td>
               <td><MarketTag market={r.market} /></td>
               <td className={s.ind}>{r.financials?.industry ?? DASH}</td>
-              <td><span className={`${s.kind} ${s[KIND_CLASS[kind]]}`}>{REVIEW_KIND_LABEL[kind]}</span></td>
-              <td>{r.dates.preReviewFiled ?? DASH}</td>
-              <td>{kind === 'offerWithdrawn' ? DASH : r.dates.reviewResult ?? DASH}</td>
+              <td><span className={`${s.kind} ${s[KIND_CLASS[kind]]}`}>{REVIEW_KIND_LABEL[kind]}</span>{kind === 'offerWithdrawn' && r.withdrawals?.length ? <small className={s.why} data-testid="review-why">{withdrawWhy(r.withdrawals[0].text).why}</small> : null}</td>
+              <td>{day(r.dates.preReviewFiled)}</td>
+              <td>{day(kind === 'offerWithdrawn' ? r.withdrawals?.[0]?.date : r.dates.reviewResult)}</td>
               <td className={s.r}>{days != null && kind !== 'offerWithdrawn' ? `${days}일` : DASH}</td>
               <td>{leadBrokers(r).join(', ') || DASH}</td>
             </tr>

@@ -393,3 +393,15 @@ it('신주·구주는 최종 투자설명서에서 읽은 주식수가 먼저다
   render(<CompanyDetail record={r} today="2026-12-24" />); expect(val()).toBe('—'); cleanup();
   render(<CompanyDetail record={r} today="2026-12-24" sold={{ f: 2_250_000, o: 0, no: '1' }} />); expect(val()).toContain('신주모집 2,250,000주 (100.00%)'); expect(val()).not.toContain('구주매출');
 });
+
+describe('공모 철회 이유', () => {
+  const w = [{ date: '2026-12-04', no: '20261204000043', text: '당사는 수요예측을 실시하였으나, 회사의 가치를 적절히 평가받기 어려운 측면 등을 고려하여 철회신고서를 제출합니다.' }];
+  it('언제, 왜 철회했는지와 철회신고서 링크를 보여 준다', () => {
+    render(<CompanyDetail record={rec({ id: 'wd', name: '철회사', offerWithdrawn: true, withdrawals: w, dates: { registrationFiled: '2026-10-21' } } as never)} today="2026-12-30" />);
+    const n = screen.getByTestId('withdraw-note'); expect(n.textContent).toBe('공모 철회 26.12.4 수요예측 뒤, 기업가치를 적절히 평가받기 어려움철회신고서'); expect(n.querySelector('a')!.href).toContain('rcpNo=20261204000043');
+  });
+  it('다시 공모해 상장한 회사는 첫 공모를 접었던 것으로 적는다', () => {
+    render(<CompanyDetail record={rec({ id: 'wl', name: '상장사', withdrawals: w, dates: { registrationFiled: '2026-12-10', listing: '2026-12-29' } } as never)} today="2026-12-30" />);
+    expect(screen.getByTestId('withdraw-note').textContent).toContain('첫 공모 철회 26.12.4');
+  });
+});

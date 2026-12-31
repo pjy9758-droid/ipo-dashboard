@@ -46,3 +46,6 @@
 @media (max-width: 640px) { .search { width: 100%; font-size: 16px; } }   /* 16px보다 작으면 아이폰이 화면을 확대한다 */
 
 @media (max-width: 640px) { .table th { letter-spacing: -.04em; } }
+.picked { display: flex; align-items: baseline; gap: 14px; margin-top: 20px; font-size: var(--t-body); color: var(--g900); white-space: nowrap; }
+.picked b { font-weight: 700; }
+.picked button { border: 0; background: none; padding: 4px 0; font: inherit; font-size: var(--t-label); color: var(--g600); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

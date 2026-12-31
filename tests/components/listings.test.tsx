@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup, within, fireEvent } from '@testing-library/react';
+import { reviewSheet } from '@/lib/page-sheets';
 import { ListingsBoard } from '@/components/ListingsBoard';
 import { rec } from '../helpers/record';
 
@@ -208,4 +209,18 @@ describe('연도별 목록 페이지', () => {
 it('평균 카드에 중간값을 함께 적는다 (2026-12-29)', () => {
   const co = (id: string, now: number) => rec({ id, name: id, listingType: 'general', dates: { listing: '2026-03-02' }, offer: { finalPrice: 100 }, prices: { firstDayClose: now, latest: now } } as never);
   render(<ListingsBoard records={[co('가', 50), co('나', 60), co('다', 700)]} today="2026-12-28" asOf="2026-12-28" />); expect(screen.getByTestId('avg-firstDay').textContent).toContain('중간값 -40.0%');
+});
+
+describe('미승인·철회 표의 공모 철회 이유', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+  it('공모 철회에는 철회한 날과 이유가 나오고, 이유를 알 수 없는 심사 철회에는 아무 말도 붙이지 않는다', () => {
+    window.history.replaceState(null, '', '/listings/?view=review&year=2026');
+    render(<ListingsBoard today={T} asOf={T} records={[rec({ id: 'o', name: '공모철회사', offerWithdrawn: true, withdrawals: [{ date: '2026-12-04', no: '1', text: '수요예측을 실시하였으나 회사의 가치를 적절히 평가받기 어려운' }], dates: { preReviewFiled: '2026-07-27', registrationFiled: '2026-10-21' } } as never), rec({ id: 'w', name: '심사철회사', reviewOutcome: 'withdrawn', dates: { preReviewFiled: '2025-11-01', reviewResult: '2026-02-01' } })]} />);
+    const [a, b] = screen.getAllByTestId('review-row'); expect(a.textContent).toContain('기업가치를 적절히 평가받기 어려움'); expect(a.textContent).toContain('26.12.4'); expect(b.querySelector('[data-testid=review-why]')).toBeNull(); expect(a.className).toMatch(/reviewRow/);   // 961~1100 너비에서 표가 넘치지 않게 좁히는 줄
+  });
+  it('설명글은 철회신고서를 낸 날 기준이라고 말하고, 엑셀에는 공시 원문을 싣는다', () => {
+    const o = rec({ id: 'o', name: '공모철회사', offerWithdrawn: true, withdrawals: [{ date: '2026-12-04', no: '1', text: '원문 사유입니다.' }], dates: { registrationFiled: '2026-10-21' } } as never);
+    window.history.replaceState(null, '', '/listings/?view=review&year=2026'); render(<ListingsBoard today={T} asOf={T} records={[o]} />); expect(document.body.textContent).toContain('공모 철회는 철회신고서 제출일');
+    const sheet = reviewSheet([{ r: o, kind: 'offerWithdrawn', date: '2026-12-04' }]); expect(sheet.cols.at(-1)![0]).toBe('철회 사유'); expect(sheet.rows[0].at(-1)).toBe('원문 사유입니다.');
+  });
 });

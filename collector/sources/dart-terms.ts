@@ -85,6 +85,33 @@ const GROUP = /(우리사주조합|기관투자자(?:(?!일반(?:청약자|투�
 const GROUP_ROW = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\([^)]{0,60}\)\s*)?([\d,]+)\s*주\s*\|?\s*([\d.]+)\s*%/g;
 const groupOf = (s: string) => (s.startsWith('우리사주') ? 'employee' : s.startsWith('기관') ? 'institution' : 'retail') as keyof Allotment;
 
+/** 2016~2018년 서식의 줄: 일반투자자 300,000주(20.0%) */
+const GROUP_PAREN = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\(?주\s*\d\)\)?\s*)?([\d,]+)\s*주?\s*\(\s*([\d.]+)\s*%\s*\)/g;
+/** 범위로 적은 표의 줄: 일반청약자 1,600,000주~ 1,920,000주 25.0%~ 30.0% */
+const GROUP_RANGE = /(우리사주조합|기관투자자|일반(?:청약자|투자자))\s*(?:\([^)]{0,60}\)\s*)?([\d,]+)\s*주\s*~\s*([\d,]+)\s*주\s*\|?\s*([\d.]+)\s*%\s*~\s*([\d.]+)\s*%/g;
+/** 빠진 몫이 있는 회사를 다시 읽을 때: 문장과 두 가지 표에서, 주식수가 총 공모주식수와 비율대로 맞는 값만 모은다. 합이 100%가 안 되면 쓰지 않는다 */
+export function wholeAllotment(xml: string, total?: number, had: Allotment = {}): Allotment | undefined {
+  const t = plain(xml), known = Object.values(had).filter(g => g!.pct[1] > 1).map(g => Math.round(g!.shares[1] / g!.pct[1] * 100));
+  type Pair = [number, number];
+  const one = (all: number, wordsFirst: boolean): Allotment | undefined => {
+    const out: Allotment = {}, share = (n: number) => n / all * 100, fits = (n: number, pct: number) => Math.abs(share(n) - pct) < 0.6;
+    const add = (label: string, p: Pair, n: Pair, onlyIfMissing = false) => {
+      const k = groupOf(label);
+      if (!fits(n[0], p[0]) || !fits(n[1], p[1]) || (onlyIfMissing && out[k])) return;
+      out[k] = { pct: p.map((x, i) => (Math.abs(share(n[i]) - x) < 0.15 ? x : Math.round(share(n[i]) * 10) / 10)) as Pair, shares: n };
+    };
+    for (const m of t.matchAll(GROUP_PAREN)) add(m[1], [Number(m[3]), Number(m[3])], [num(m[2])!, num(m[2])!]);
+    for (const m of t.matchAll(GROUP_ROW)) add(m[1], [Number(m[3]), Number(m[3])], [num(m[2])!, num(m[2])!]);
+    for (const m of t.matchAll(GROUP_RANGE)) add(m[1], [Number(m[4]), Number(m[5])], [num(m[2])!, num(m[3])!]);
+    for (const m of t.matchAll(GROUP)) add(m[1], [Number(m[2]), Number(m[3] ?? m[2])], [num(m[4])!, num(m[5] ?? m[4])!], !wordsFirst);
+    for (const k of ['employee', 'institution', 'retail'] as const) { const g = had[k]; if (g && !out[k] && fits(g.shares[1], g.pct[1])) out[k] = g; }
+    const sum = (i: 0 | 1) => Object.values(out).reduce((x, g) => x + g!.pct[i], 0);
+    return out.institution && out.retail && sum(0) < 101 && sum(1) > 99 ? out : undefined;
+  };
+  for (const all of [total, ...known]) if (all) { const a = one(all, true) ?? one(all, false); if (a) return a; }
+  return undefined;
+}
+
 /** 증권신고서·투자설명서 본문의 그룹별 배정, 청약증거금률, 환불일. 정정 전·후가 함께 실리면 마지막(정정 후)을 쓴다 */
 export function parseOfferingTerms(xml: string): OfferingTerms {
   const t = plain(xml);

@@ -14,6 +14,7 @@ import { currentStage } from '@/lib/stage';
 import { breakName, DASH, MARKET_LABEL, TYPE_LABEL, trackLabel, STAGE_LABEL, fmtComp, fmtPct, fmtSignedPct, fmtWon, fmtKrwBig, fmtMil, bandPosition, returnOf, offerBase, postponedText, valuationText, reasonWithoutName, fmtYMD, fmtMD } from '@/lib/format';
 import { SiteNav } from './SiteNav';
 import { classifyDisclosure } from '@/lib/disclosures';
+import { withdrawWhy } from '@/lib/withdrawal';
 import { pending, type Step } from '@/lib/pending';
 import s from './company.module.css';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
@@ -234,6 +235,8 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
           <XlsxButton title={r.name} asOf={asOf} note={[]} sheets={companySheets({ r, today, float, disclosures, history, similar: similarRecords.map(x => ({ r: x })), issues: issues?.list })} />
         </header>
 
+        {r.withdrawals?.map((w, i) => { const { after, why } = withdrawWhy(w.text); return (
+          <p key={w.no} className={s.postponedNote} data-testid="withdraw-note"><b>{i > 0 ? '앞선 공모 철회' : r.dates.listing ? '첫 공모 철회' : '공모 철회'} {fmtYMD(w.date)}</b> {after ? `${after}, ` : ''}{why}<a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${w.no}`} target="_blank" rel="noreferrer">철회신고서</a></p>); })}
         {r.postponed && <p className={s.postponedNote} data-testid="postponed-note"><b>일정 연기</b> 정정신고서로 공모 일정을 미룸, {postponedText(r)}</p>}
         <section className={s.timeline} data-testid="timeline" data-n={steps.length}>
           {steps.map(x => (

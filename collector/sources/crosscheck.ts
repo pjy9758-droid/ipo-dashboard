@@ -1,20 +1,28 @@
 import type { IpoRecord } from '../../src/lib/types';
+import type { FinalFile } from '../../src/lib/final-terms';
 import type { DartListRow } from './dart';
 import { daysBetween } from '../../src/lib/dates';
 import { normalizeName } from '../normalize';
 
 export interface Problem { name: string; what: string }
+export interface Unknown { name: string; filed: string; rceptNo: string }
 
 /** 화면의 기록을 다른 두 자료와 맞댄다. 수집 규칙과 따로 만든 검사라, 수집이 놓친 것을 여기서 잡는다 */
-export function crossCheck(records: IpoRecord[], rows: DartListRow[], corps: { name: string; code?: string; listed: string }[], from: string): { filings: number; listings: number; problems: Problem[] } {
+export function crossCheck(records: IpoRecord[], rows: DartListRow[], corps: { name: string; code?: string; listed: string }[], from: string): { filings: number; listings: number; problems: Problem[]; unknown: Unknown[] } {
   const problems: Problem[] = [], same = (a: string, b: string) => normalizeName(a) === normalizeName(b);
   // 1. DART: 심사를 승인받은 회사가 청구 뒤에 낸, 철회하지 않은 신고서가 사이트에도 있는지
   const byCorp = new Map<string, DartListRow[]>();
   for (const r of [...rows].sort((a, b) => a.rceptNo.localeCompare(b.rceptNo))) byCorp.set(r.corpCode, [...(byCorp.get(r.corpCode) ?? []), r]);
+  const unknown: Unknown[] = [];
   let filings = 0;
   for (const list of byCorp.values()) {
     const first = list.filter((r, i) => /^(\[첨부(추가|정정)\])?증권신고서\((지분증권|증권예탁증권)\)$/.test(r.reportName.replace(/\s/g, '')) && !list.slice(i + 1).some(x => x.reportName.includes('철회신고서')));
     if (!first.length) continue;
+    // 사이트에 없는 비상장 회사의 진행 중인 신고서: 상장하려는 공모인지는 본문을 봐야 안다 (이미 상장한 회사는 아래 2번에서 본다)
+    if (first[0].corpCls === 'E' && !list.some(x => /철회신고서|발행실적보고서/.test(x.reportName)) && !records.some(r => r.corpCode === list[0].corpCode || same(r.name, list[0].name))) {
+      const last = list.filter(x => x.reportName.includes('증권신고서')).at(-1)!;
+      unknown.push({ name: last.name, filed: first[0].filed, rceptNo: last.rceptNo });
+    }
     const mine = records.filter(r => r.dates.preReviewFiled && r.listingType !== 'spac_merger' && (r.corpCode === list[0].corpCode || same(r.name, list[0].name)));
     if (!mine.length) continue;
     filings++;
@@ -30,7 +38,46 @@ export function crossCheck(records: IpoRecord[], rows: DartListRow[], corps: { n
     if (!mine.length) problems.push({ name: c.name, what: `${c.listed} 상장(거래소), 사이트에는 없음` });
     else if (!mine.some(r => Math.abs(daysBetween(r.dates.listing!, c.listed)) <= 7)) problems.push({ name: c.name, what: `상장일 거래소 ${c.listed}, 사이트 ${mine.map(r => r.dates.listing).join(', ')}` });
   }
-  return { filings, listings: fresh.length, problems };
+  return { filings, listings: fresh.length, problems, unknown };
+}
+
+/** 상장하려는 공모의 신고서인지: 유상증자 신고서에는 상장예비심사와 수요예측이 함께 나오지 않는다 */
+export const isIpoFiling = (xml: string): boolean => { const t = xml.replace(/<[^>]+>/g, '').replace(/\s/g, ''); return t.includes('상장예비심사') && t.includes('수요예측'); };
+
+/** 보고서 쪽이 틀린 것을 원문에서 확인한 곳 (사이트 값이 맞다): 회사 번호별 항목 */
+const REPORT_TYPO: Record<string, string> = {
+  '00148364-20170327': '공모가,공모금액',   // 하림지주: 인수금액 표만 21,700원, 조달금액 표는 20,700원
+  '01110076-20160120': '공모가',   // 비유테크놀러지: 인수수량을 1,700,000주로 적음, 배정 합계는 1,750,000주
+  '01311055-20200915': '공모가',   // 쿠콘: 인수금액에 10억원이 더해짐, 조달금액 표는 45,000원
+  '01506617-20240426': '공모가',   // 쓰리빌리언: 인수금액 140억원, 배정금액은 주당 4,500원
+  '01418543-20191122': '청약일',   // 케이비제20호스팩: 2019년으로 적음
+  '01652970-20220502': '청약일',   // 하나금융23호스팩: 2002년으로 적음
+  '01259418-20180713': '납입일',   // 대보마그네틱: 상장일(11.6) 뒤인 11월 30일로 적음
+};
+const won = (n: number) => `${n.toLocaleString('en-US')}원`, eok = (n: number) => `${Math.round(n / 1e7) / 10}억원`;
+/** 화면에 나가는 값을 증권발행실적보고서와 맞댄다. 보고서로 채우는 값도, 채우지 못하고 버린 값이 있으면 여기서 드러난다 */
+export function checkReports(records: IpoRecord[], file: FinalFile): Problem[] {
+  const problems: Problem[] = [];
+  for (const r of records) {
+    const f = file[r.id], { dates: d, offer: o } = r;
+    if (!f?.i) continue;
+    const add = (kind: string, what: string) => { if (!REPORT_TYPO[r.id]?.split(',').includes(kind)) problems.push({ name: r.name, what }); };
+    const pair = (kind: string, a: string, b: string) => add(kind, `${kind} 사이트 ${a}, 발행실적보고서 ${b}`);
+    // 천원 단위로 적거나 0을 하나 더 적은 보고서는 10의 거듭제곱만큼 다르다
+    const unit = (x: number) => { const e = Math.log10(x); return Math.abs(e) > .5 && Math.abs(e - Math.round(e)) < .01; };
+    if (f.u?.length) {
+      const n = f.u.reduce((t, x) => t + x[1], 0), a = f.u.reduce((t, x) => t + x[2], 0), p = a / n;
+      if (o.finalPrice && !unit(p / o.finalPrice) && Math.abs(p / o.finalPrice - 1) > .005) pair('공모가', won(o.finalPrice), won(Math.round(p)));
+      if (o.amountKrw && !unit(a / o.amountKrw) && Math.abs(a / o.amountKrw - 1) > .04) pair('공모금액', eok(o.amountKrw), eok(a));
+    }
+    if (f.s && (f.s[0] !== d.subscriptionStart || f.s[1] !== d.subscriptionEnd)) pair('청약일', `${d.subscriptionStart}~${d.subscriptionEnd}`, f.s.join('~'));
+    if (f.p && f.p !== d.payment) pair('납입일', d.payment ?? '없음', f.p);
+    if (f.a && o.shares) for (const [k, label] of [['employee', '우리사주'], ['institution', '기관'], ['retail', '일반']] as const) {
+      const g = o.allotment?.[k];
+      if (g && Math.abs(g.shares[1] / o.shares * 100 - g.pct[1]) > 1) add('배정', `배정 주식수가 비율과 다름 (${label} ${g.shares[1].toLocaleString('en-US')}주, ${g.pct[1]}%)`);
+    }
+  }
+  return problems;
 }
 
 /** 화면에 나가는 값끼리 앞뒤가 맞는지. 출처 원문의 오타나 잘못 읽은 값은 다른 목록과 맞대도 안 보여서 따로 본다 */

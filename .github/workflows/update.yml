@@ -130,6 +130,12 @@ jobs:
         continue-on-error: true
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npm run split
+      - name: Reasons in withdrawal filings (공모 철회 이유)
+        id: withdrawals
+        timeout-minutes: 5
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run withdrawals
       - name: Technology-evaluation grades from prospectuses (기술평가 등급)
         id: grades
         timeout-minutes: 15
@@ -242,6 +248,7 @@ jobs:
       - run: npm ci
       # 가끔 운 나쁘게 틀리는 시험 하나 때문에 새 자료가 막히지 않게, 틀린 시험은 두 번 더 본다 (진짜 잘못이면 세 번 다 틀린다)
       - run: npx vitest run --retry=2
+        env: { SKIP_DATA_CHECK: '1' }   # 자료 한 곳의 값이 어긋나도 사이트 갱신은 막지 않는다 (알림은 교차검증이 보낸다)
       # 사이트 주소의 하위 경로: 개인 도메인(ipoipoipo.com)이 연결되면 '', 아니면 '/ipo-dashboard'
       - id: pagecfg
         uses: actions/configure-pages@v5
@@ -291,5 +298,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }   # 방금 커밋한 교차검증 결과를 읽으려고
       - run: node .github/alert.mjs
         env: { GH_TOKEN: '${{ github.token }}', ADMIN_PASSWORD: '${{ secrets.ADMIN_PASSWORD }}', SOFT: '${{ needs.collect.outputs.soft }}' }

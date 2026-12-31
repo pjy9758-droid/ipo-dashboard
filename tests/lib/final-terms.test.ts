@@ -51,3 +51,11 @@ describe('원문 오타 바로잡기', () => {
     expect(out[0].offer.finalPrice).toBe(5000);
   });
 });
+
+describe('발행실적보고서의 배정 주식수 오타', () => {
+  it('주식수가 비율과 안 맞으면 총 공모주식수와 비율로 다시 센다 (스튜디오드래곤 1,000배, 하이제6호 자리 바뀜)', () => {
+    const r = { id: 'z', name: '드래곤', listingType: 'general', dates: {}, offer: { shares: 6_000_000 }, results: {} } as never;
+    const a = applyFinal([r], { z: { a: { employee: [120_000_000, 2], institution: [4_680_000, 78], retail: [1_200_000_000, 20] } } })[0].offer.allotment!;
+    expect([a.employee!.shares[0], a.institution!.shares[0], a.retail!.shares[0]]).toEqual([120_000, 4_680_000, 1_200_000]);
+  });
+});

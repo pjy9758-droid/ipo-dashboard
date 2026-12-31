@@ -29,13 +29,13 @@ export type ReviewKind = 'rejected' | 'withdrawn' | 'offerWithdrawn';
 export const REVIEW_KIND_LABEL: Record<ReviewKind, string> = { rejected: '미승인', withdrawn: '심사 철회', offerWithdrawn: '공모 철회' };
 export interface ReviewRow { r: IpoRecord; kind: ReviewKind; date: string; days?: number }
 
-/** 미승인·심사 철회(결과일 기준)와 공모 철회(신고서 제출일 기준). 필터는 상장 보기와 같다 */
+/** 미승인·심사 철회(결과일 기준)와 공모 철회(철회신고서를 낸 날 기준). 필터는 상장 보기와 같다 */
 export function reviewRows(records: IpoRecord[], f: ListFilter, today: string): ReviewRow[] {
   const q = f.q.trim();
   const out: ReviewRow[] = [];
   for (const r of records) {
     let kind: ReviewKind | undefined; let date: string | undefined;
-    if (r.offerWithdrawn && r.dates.registrationFiled) { kind = 'offerWithdrawn'; date = r.dates.registrationFiled; }
+    if (r.offerWithdrawn && r.dates.registrationFiled) { kind = 'offerWithdrawn'; date = r.withdrawals?.[0]?.date ?? r.dates.registrationFiled; }
     else if ((r.reviewOutcome === 'rejected' || r.reviewOutcome === 'withdrawn') && r.dates.reviewResult) { kind = r.reviewOutcome; date = r.dates.reviewResult; }
     if (!kind || !date || date > today || !inYear(date, f.year)) continue;
     if (f.markets.length && !f.markets.includes(r.market)) continue;

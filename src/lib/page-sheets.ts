@@ -34,8 +34,10 @@ const RETURN: RC[] = [[['첫날 종가(원)', 'int', 13], r => r.prices.firstDay
 const sheet = (name: string, rows: IpoRecord[], cols: RC[]): Sheet => ({ name, cols: cols.map(c => c[0]), rows: rows.map(r => cols.map(c => c[1](r))) });
 const FULL: RC[] = [...BASE, [['트랙', 'text', 20], r => trackLabel(r)], LEAD, ...DATES, ...DEAL, ...RESULT, ...RETURN, [['업종', 'text', 28], r => r.financials?.industry]];
 
-export const listingSheets = (rows: IpoRecord[], review: ReviewRow[]): Sheet[] => [sheet('상장', rows, FULL),
-  { name: '미승인·철회', cols: [['회사', 'text', 22], ['시장'], ['상장 유형'], ['구분'], ['날짜', 'date'], ['예비심사 청구', 'date'], ['걸린 날(일)', 'int'], ['주관', 'text', 24]], rows: review.map(({ r, kind, date, days }) => [r.name, MARKET_LABEL[r.market], TYPE_LABEL[r.listingType], REVIEW_KIND_LABEL[kind], date, r.dates.preReviewFiled, days, r.offer.underwriters.join(', ')]) }];
+/** 철회 사유는 철회신고서에 적힌 문장 그대로 (화면에는 핵심만) */
+export const reviewSheet = (review: ReviewRow[]): Sheet => (
+  { name: '미승인·철회', cols: [['회사', 'text', 22], ['시장'], ['상장 유형'], ['구분'], ['날짜', 'date'], ['예비심사 청구', 'date'], ['걸린 날(일)', 'int'], ['주관', 'text', 24], ['철회 사유', 'text', 60]], rows: review.map(({ r, kind, date, days }) => [r.name, MARKET_LABEL[r.market], TYPE_LABEL[r.listingType], REVIEW_KIND_LABEL[kind], date, r.dates.preReviewFiled, days, r.offer.underwriters.join(', '), kind === 'offerWithdrawn' ? r.withdrawals?.[0]?.text : undefined]) });
+export const listingSheets = (rows: IpoRecord[], review: ReviewRow[]): Sheet[] => [sheet('상장', rows, FULL), reviewSheet(review)];
 
 const eventSheet = (name: string, es: CalEvent[]): Sheet => ({ name, cols: [['시작', 'date'], ['끝', 'date'], ['일정'], ['회사', 'text', 22], ['시장'], ['주관', 'text', 24], ['비고', 'text', 24]], rows: es.map(e => [e.start, e.end, CAL_KINDS.find(k => k.key === e.kind)!.label, e.name, MARKET_LABEL[e.market], e.brokers.join(', '), e.note]) });
 export const calendarSheets = (month: CalEvent[], all: CalEvent[]): Sheet[] => { const by = (xs: CalEvent[]) => [...xs].sort((a, b) => a.start.localeCompare(b.start, 'ko') || a.name.localeCompare(b.name, 'ko')); return [eventSheet('이번 화면의 달', by(month)), eventSheet('모든 달', by(all))]; };
