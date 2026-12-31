@@ -122363,7 +122363,7 @@
    "underwriters": [
     "한국투자증권"
    ],
-   "bandRceptNo": "20261221000229",
+   "bandRceptNo": "20261231000330",
    "v": 15,
    "demandForecastStart": "2027-01-08",
    "demandForecastEnd": "2027-01-14",
@@ -122393,6 +122393,18 @@
      11.02,
      36.44
     ]
+   },
+   "allotment": {
+    "employee": {
+     "pct": [
+      1.5,
+      1.5
+     ],
+     "shares": [
+      43500,
+      43500
+     ]
+    }
    },
    "refundDate": "2027-01-22"
   },
@@ -145894,6 +145906,13 @@
    "resFix": 1
   },
   {
+   "corpCode": "01044092",
+   "name": "이나인페이",
+   "rceptNo": "20261231000330",
+   "filed": "2026-12-31",
+   "resFix": 1
+  },
+  {
    "corpCode": "01182790",
    "name": "범한메카텍",
    "rceptNo": "20261230000160",
@@ -150565,6 +150584,31 @@
       "firm": "유진투자증권",
       "shares": 43500,
       "amountKrw": 991800000
+     }
+    ],
+    "investment": []
+   },
+   "v": 4,
+   "firstChecked": true,
+   "firstV": 2
+  },
+  "20261231000330": {
+   "final": {
+    "obligation": [
+     {
+      "firm": "한국투자증권㈜",
+      "shares": 133333,
+      "amountKrw": 999997500,
+      "lockup": {
+       "months": 3
+      }
+     }
+    ],
+    "conditional": [
+     {
+      "firm": "한국투자증권㈜",
+      "shares": 64000,
+      "amountKrw": 480000000
      }
     ],
     "investment": []
