@@ -19,6 +19,12 @@ describe('mergeSources', () => {
     expect(records.find(r => r.dates.preReviewFiled === '2024-03-01')!.dates.registrationFiled).toBeUndefined();
   });
 
+  it('상장한 뒤 다른 공모의 수요예측 결과는 넣지 않는다 (삼양패키징)', () => {
+    const res = (filed: string, o: object) => ({ corpCode: '1', name: '에이비씨', rceptNo: filed, filed, ...o }) as DartDemandResult;
+    const r = mergeSources({ ...empty, offerings: [off('에이비씨', '2017-10-20', { listing: '2017-11-29' })], results: [res('2017-11-17', { institutionalCompetition: 16.73 }), res('2018-09-06', { institutionalCompetition: 5.48, lockupRatio: 0.1 })] }).records[0];
+    expect(r.results.institutionalCompetition).toBe(16.73); expect(r.results.lockupRatio).toBeUndefined();
+  });
+
   it('matches across name spellings', () => {
     const { records } = mergeSources({ ...empty,
       preReviews: [pr('㈜에이비씨', '2025-06-01', 'approved')],

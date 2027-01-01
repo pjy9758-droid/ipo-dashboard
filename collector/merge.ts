@@ -119,10 +119,12 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}, bandFil
   for (const x of input.results) {
     const r = findRecord(byName, x.name, x.filed);
     if (!r) { unmatched.push({ source: 'dart-result', name: x.name, date: x.filed }); continue; }
-    if (x.institutionalCompetition !== undefined) r.results.institutionalCompetition = x.institutionalCompetition;
-    if (x.lockupRatio !== undefined) r.results.lockupRatio = x.lockupRatio;
+    // 상장한 뒤에 나온 수요예측은 다른 공모(유상증자, 구주매출)의 것이다 (삼양패키징: 이듬해 공모의 경쟁률이 들어감). 일반경쟁률은 상장 뒤 정정된 실적보고서에서도 온다
+    const late = !!r.dates.listing && x.filed > r.dates.listing;
+    if (!late && x.institutionalCompetition !== undefined) r.results.institutionalCompetition = x.institutionalCompetition;
+    if (!late && x.lockupRatio !== undefined) r.results.lockupRatio = x.lockupRatio;
     if (x.retailCompetition !== undefined) r.results.retailCompetition = x.retailCompetition;
-    if (x.bids) r.results.bids = x.bids;
+    if (!late && x.bids) r.results.bids = x.bids;
     if (x.finalPrice !== undefined && r.offer.finalPrice === undefined) r.offer.finalPrice = x.finalPrice;   // KIND에 아직 없을 때
   }
 

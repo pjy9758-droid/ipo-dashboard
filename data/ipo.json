@@ -17382,7 +17382,8 @@
    }
   },
   "results": {
-   "institutionalCompetition": 5.48
+   "institutionalCompetition": 16.73,
+   "lockupRatio": 0.0002
   },
   "prices": {
    "firstDayClose": 23800,
@@ -34507,7 +34508,8 @@
     "bottom": 0,
     "below": 0
    },
-   "retailCompetition": 309.60117484450586
+   "retailCompetition": 309.60117484450586,
+   "lockupRatio": 0.148
   },
   "prices": {
    "firstDayClose": 34915,
