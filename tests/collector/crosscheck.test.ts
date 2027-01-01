@@ -153,3 +153,9 @@ describe('checkPrices (KIND 주가와 거래소 공식 종가)', () => {
   });
 });
 it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 현재가가 모두 거래소 종가와 같다', () => { expect(checkPrices(loadRecords({ held: false }), JSON.parse(readFileSync('data/long-prices.json', 'utf-8')))).toEqual([]); });
+
+it('거둔 첫 신고서의 기록은, 같은 회사가 다시 낸 신고서의 일반경쟁률을 빠진 값으로 알리지 않는다 (츌립앤사이언스)', () => {
+  const r = (id: string, filed: string, more: object) => rec({ id, name: '가', corpCode: '1', dates: { registrationFiled: filed }, ...more } as never), rows = [{ corpCode: '1', name: '가', rceptNo: '20200914000368', filed: '2020-09-14', retailCompetition: 1251.29 }], audits = { '20200914000368': { comp: 1251.29 } } as never;
+  const old = r('a', '2020-02-21', {}), done = r('b', '2020-08-10', { dates: { registrationFiled: '2020-08-10', listing: '2020-09-16' }, results: { retailCompetition: 1251.29 } });
+  expect(checkRetail([old, done], rows, {}, audits).problems).toEqual([]); expect(checkRetail([old], rows, {}, audits).problems).toHaveLength(1);
+});

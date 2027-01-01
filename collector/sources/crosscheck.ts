@@ -124,7 +124,8 @@ export function checkRetail(records: IpoRecord[], rows: { corpCode?: string; nam
     if (!no) { if (v != null) problems.push({ name: r.name, what: `일반경쟁률 ${n(v)}대 1의 발행실적보고서를 찾을 수 없음` }); continue; }
     const a = audits[no], add = (what: string, hide?: GuardField) => problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) });
     if (!a) { unread.push(no); continue; }
-    if (v == null) { if (a.comp !== undefined) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
+    // 거둔 첫 신고서의 기록이면, 이 보고서는 같은 회사가 다시 낸 신고서의 것이다
+    if (v == null) { if (a.comp !== undefined && !(r.corpCode && records.some(x => x !== r && x.corpCode === r.corpCode && x.results.retailCompetition != null && (x.dates.registrationFiled ?? '') > (filed ?? '')))) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
     if (a.comp === undefined) add(`일반경쟁률 ${n(v)}대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(${a.why})`, 'retail');
     else if (Math.abs(a.comp - v) > Math.max(.006, v * .001)) add(`일반경쟁률 사이트 ${n(v)}대 1, 발행실적보고서로 다시 세면 ${n(a.comp)}대 1`, 'retail');
     else if (a.weak && !RETAIL_SEEN.has(no)) add(`일반경쟁률 ${n(v)}대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음`, 'retail');

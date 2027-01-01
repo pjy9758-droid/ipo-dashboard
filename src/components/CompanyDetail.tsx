@@ -189,7 +189,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
               {([['year2', '2년 후', 24], ['year3', '3년 후', 36]] as const).filter(([, , m]) => r.dates.listing && addMonths(r.dates.listing, m) <= today).map(([k, label]) => {
                 const p = long?.byId[r.id]?.[k], lr = longReturn(r, p, long?.now[r.id]);
                 return <Fragment key={k}><dt>{label}</dt><dd data-testid={`price-${k}`} title="KRX 일별 종가 (그날이 휴장이면 앞 거래일)">{p && !('missing' in p)
-                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)})</small></> : DASH}</dd></Fragment>;
+                  ? <>{fmtWon(p.close)}{lr != null && <span className={lr >= 0 ? s.up : s.down}> {fmtSignedPct(lr)}</span>} <small>({dot(p.date)}{lr == null && r.prices.adjOfferPrice != null ? ', 분할·병합 반영 전' : ''})</small></> : DASH}</dd></Fragment>;
               })}
               <PriceRow id="price-latest" label={r.prices.latestDate ? `현재 (${dot(r.prices.latestDate)} 기준)` : '현재'} price={r.prices.latest} offer={offerBase(r)} none={wait('list')} />
               {idxRet != null && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && <><dt>같은 기간 지수</dt>
