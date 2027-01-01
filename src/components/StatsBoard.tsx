@@ -232,6 +232,7 @@ function SectorSection({ records, industry, themes, today, years }: { records: I
         <table className={`${s.table} ${s.secT}`}>
           <thead><tr><th>{by === 'sector' ? '섹터' : '테마'}</th><th className={s.r}>상장</th><th className={s.wideCol} />{head('상장일', 'date')}{head('공모금액', 'amount')}<th className={s.r}>기관경쟁률 중간값</th><th className={s.r}>첫날 평균</th>{head('현재 평균', 'ret')}</tr></thead>
           <tbody>
+            {!rows.length && <tr><td colSpan={8} data-testid="sector-none">{year ? `${year}년에 상장한 회사 없음` : '조건에 맞는 회사 없음'}</td></tr>}
             {rows.map(r => (
               <Fragment key={r.key}>
                 <Roll><tr data-testid="sector-row" className={s.clickRow} onClick={() => { setOpen(open === r.key ? null : r.key); setAll(false); }} aria-expanded={open === r.key}>

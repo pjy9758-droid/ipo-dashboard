@@ -453,3 +453,13 @@ describe('새해 첫 석 달의 연도 비교', () => {
     expect(within(cmp).getByTestId('cmp-listed').textContent).toMatch(/1곳.*1곳/);
   });
 });
+
+describe('섹터·테마: 아직 상장이 없는 해', () => {
+  it('빈 표 대신 상장한 회사가 없다고 적는다', () => {
+    render(<StatsBoard records={[L('a26', '2026-11-20')]} today="2027-01-01" asOf="2027-01-01" view="sectors" />);
+    fireEvent.change(screen.getByLabelText('섹터 통계 연도'), { target: { value: '2027' } });
+    expect(screen.getByTestId('sector-none').textContent).toBe('2027년에 상장한 회사 없음');
+    fireEvent.change(screen.getByLabelText('섹터 통계 연도'), { target: { value: '2026' } });
+    expect(screen.queryByTestId('sector-none')).toBeNull();
+  });
+});
