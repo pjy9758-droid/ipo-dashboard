@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkDemand, checkFees, checkFloat, checkPrices, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkFees, checkFloat, checkPrices, checkValuation, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -159,3 +159,13 @@ it('거둔 첫 신고서의 기록은, 같은 회사가 다시 낸 신고서의 
   const old = r('a', '2020-02-21', {}), done = r('b', '2020-08-10', { dates: { registrationFiled: '2020-08-10', listing: '2020-09-16' }, results: { retailCompetition: 1251.29 } });
   expect(checkRetail([old, done], rows, {}, audits).problems).toEqual([]); expect(checkRetail([old], rows, {}, audits).problems).toHaveLength(1);
 });
+
+describe('checkValuation (평가가액, 할인율, 희망가)', () => {
+  const r = (o: object, d: object = { listing: '2026-12-10' }) => rec({ id: 'a', name: '가', dates: d, offer: { underwriters: [], priceBandLow: 5400, priceBandHigh: 6600, ...o } } as never);
+  it('할인율이 평가가액과 희망가로 셈한 값과 크게 다르면 막고, 신고서의 반올림만큼은 둔다', () => {
+    expect(checkValuation([r({ valuation: { model: 'PER', perShare: 12069, discount: [25.4, 37.9] } })], '2026-01-01')[0]).toMatchObject({ id: 'a', hide: 'valuation', what: '할인율 25.4~37.9%, 평가가액 12,069원과 희망가로는 45.3~55.3%' });
+    expect(checkValuation([r({ valuation: { model: 'PER', perShare: 7797, discount: [15.4, 30.7] } }), r({ valuation: { model: 'PER', perShare: 7797, discount: [17, 32] } }), r({ valuation: { model: 'PER' } })], '2026-01-01')).toEqual([]);
+  });
+  it('희망가 하단만 있으면 알린다', () => expect(checkValuation([r({ priceBandHigh: undefined })], '2026-01-01')[0]).toEqual({ name: '가', what: '희망공모가 상단이 없음 (하단 5,400원)' }));
+});
+it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 할인율이 모두 평가가액, 희망가와 맞고 희망가가 짝이 맞는다', () => expect(checkValuation(loadRecords({ held: false }), '2016-01-01')).toEqual([]));

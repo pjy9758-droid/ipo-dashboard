@@ -10,6 +10,7 @@ import { filingsFor, offeringOf } from './sources/float';
 import { fetchText } from './http';
 import { fillFirstDay, updateSplits } from './sources/offer-split';
 import { updateFees } from './sources/offer-fee';
+import { updateValuations } from './sources/valuation-final';
 import type { FeeFile } from '../src/lib/offer-fee';
 
 const KEY = process.env.DART_API_KEY;
@@ -36,3 +37,8 @@ const feeRecs = cleanRecords(applyFinal(recs, existsSync('data/final-terms.json'
 const fees = await updateFees(feeRecs, feePrev, filings, n => fetchDocument(n, KEY), todayKst(), Number(process.env.FEE_LIMIT ?? 10));
 writeFileSync(feeFile, JSON.stringify({ v: 1, byId: Object.fromEntries(Object.entries(fees).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
 console.log(`인수수수료: ${Object.values(fees).filter(x => 'list' in x).length}곳 (읽지 못한 곳 ${Object.values(fees).filter(x => 'none' in x).length}곳)`);
+
+// 평가가액, 할인율, 적용 배수: 정정으로 바뀔 수 있어 공모 중인 회사는 새 신고서마다 다시 읽는다
+const valFile = 'data/valuations.json', vals = await updateValuations(feeRecs, existsSync(valFile) ? json(valFile).byId : {}, filings, n => fetchDocument(n, KEY), todayKst());
+writeFileSync(valFile, JSON.stringify({ v: 1, byId: Object.fromEntries(Object.entries(vals).sort(([a], [b]) => a.localeCompare(b))) }) + '\n');
+console.log(`평가 내용: ${Object.values(vals).filter(x => x.p).length}곳`);
