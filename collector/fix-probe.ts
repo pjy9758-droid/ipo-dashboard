@@ -12,7 +12,7 @@ const go = async (u: typeof list[number]) => {
   const a = new Date(Date.parse(u.listing) - 400 * 864e5).toISOString().slice(0, 10).replace(/-/g, ''), e = u.listing.replace(/-/g, '');
   const l = await api('list', `corp_code=${cc}&bgn_de=${a}&end_de=${e}&page_count=100`); o.list = (l.list ?? []).map((x: any) => [x.rcept_dt, x.rcept_no, x.report_nm.trim()]);
   const nos = [...new Set([...u.docs, ...o.list.filter((x: any) => /증권신고서|투자설명서/.test(x[2])).map((x: any) => x[1]).reverse()])].slice(0, 3);
-  for (const no of nos) { const d = await fetchDocument(no, K).catch(() => undefined); if (!d) { o.doc[no] = null; continue; }
+  for (const no of [] as string[]) { const d = await fetchDocument(no, K).catch(() => undefined); if (!d) { o.doc[no] = null; continue; }
     const T = [...d.matchAll(/<TITLE\b[^>]*>([\s\S]*?)<\/TITLE>/gi)], i = T.findIndex(m => /요약(?:연결|별도)?재무(?:정보|제표|사항)/.test(m[1].replace(/<[^>]+>|&nbsp;|\s/g, ''))); const sec = i < 0 ? '' : d.slice(T[i].index!, T[i + 1]?.index ?? T[i].index! + 400000);
     const all = d.replace(/<[^>]+>|&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' ');
     o.doc[no] = { sec: slim(sec).slice(0, 120000), titles: i < 0 ? T.map(m => m[1].replace(/<[^>]+>|\s+/g, ' ')).filter(x => /재무/.test(x)).slice(0, 15) : undefined, ki: [...new Set([...all.matchAll(/제\s?\d{1,2}\s?(?:\([^)]{1,4}\)\s?)?기[^제]{0,45}20\d\d[^제]{0,30}/g)].map(m => m[0].trim()))].slice(0, 40) }; if (sec) break; }
