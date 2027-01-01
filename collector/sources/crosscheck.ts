@@ -201,3 +201,15 @@ export function checkPrices(records: IpoRecord[], long: LongPrices): Problem[] {
     return out;
   });
 }
+
+/** 평가가액과 희망가로 할인율을 다시 셈해 맞댄다. 신고서가 스스로 반올림하거나 조금 틀리게 적기도 해 4%p까지는 둔다 */
+export function checkValuation(records: IpoRecord[], since: string): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const { priceBandLow: lo, priceBandHigh: hi, valuation: v } = r.offer, at = r.dates.listing ?? r.dates.registrationFiled, d = v?.discount && [v.discount].flat().slice().sort((a, b) => a - b), p = v?.perShare;
+    if ((r.listingType !== 'general' && r.listingType !== 'transfer') || !at || at < since || (!lo && !hi)) return [];
+    if (!lo || !hi) return [{ name: r.name, what: lo ? `희망공모가 상단이 없음 (하단 ${lo.toLocaleString('en-US')}원)` : `희망공모가 하단이 없음 (상단 ${hi!.toLocaleString('en-US')}원)` }];
+    if (!p || !d?.length) return [];
+    const a = (1 - hi / p) * 100, b = (1 - lo / p) * 100;
+    return Math.abs(d[0] - a) > 4 || Math.abs(d.at(-1)! - b) > 4 ? [{ name: r.name, id: r.id, hide: 'valuation', what: `할인율 ${d[0]}~${d.at(-1)}%, 평가가액 ${p.toLocaleString('en-US')}원과 희망가로는 ${a.toFixed(1)}~${b.toFixed(1)}%` }] : [];
+  });
+}

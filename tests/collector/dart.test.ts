@@ -372,3 +372,7 @@ describe('KIND 공모기업 목록에 없는 새 신고서 (심사 명단으로 
     expect(groupDartFilings(k, [], review, new Set(['20261215000498'])).map(g => g.initial!.rceptNo)).toEqual(['20261215000498']);
   });
 });
+
+it('희망가 사이에 공백 기호가 끼어 있어도 상단까지 읽는다 (진코스텍, 듀켐바이오: 하단만 남았던 곳)', () => {
+  expect(parsePriceBand('주당 희망공모가액&nbsp;19,500원&nbsp;~&nbsp;23,500원')).toEqual({ low: 19500, high: 23500 });
+});

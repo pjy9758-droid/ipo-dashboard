@@ -1,4 +1,5 @@
 import type { SplitFile } from './offer-split';
+import { applyValuations, type ValuationFile } from './valuation-final';
 import { lastTraded } from './market-cap';
 import { applyFinal, type FinalFile } from './final-terms';
 import { applyHeld, type HeldFile } from './guard';
@@ -47,8 +48,8 @@ const loadHeld = (): HeldFile => existsSync(join(process.cwd(), 'data', 'held.js
 export const loadRecords = ({ held = true }: { held?: boolean } = {}): IpoRecord[] => (held ? applyHeld(allRecords(), loadHeld()) : allRecords());
 const allRecords = (): IpoRecord[] =>
   applyMergers(applyRiskTracks(
-    cleanRecords(applyFees(applySyndicates(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), read<{ byId: SyndicateFile }>('syndicates.json').byId), loadFees()),
-      existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
+    applyValuations(cleanRecords(applyFees(applySyndicates(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), read<{ byId: SyndicateFile }>('syndicates.json').byId), loadFees()),
+      existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []), existsSync(join(process.cwd(), 'data', 'valuations.json')) ? read<{ byId: ValuationFile }>('valuations.json').byId : {}),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),
   ), loadMergers().list, todayKst(), loadMergers().kind).map(withReason).map((long => (r: IpoRecord) => lastTraded(r, long))(loadLongPrices()));

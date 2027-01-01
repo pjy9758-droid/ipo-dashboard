@@ -105,7 +105,7 @@ export function parsePostponement(doc: string): import('../../src/lib/types').Po
 }
 
 export function parsePriceBand(text: string): { low?: number; high?: number } {
-  const m = /(?:희망\s*공모\s*(?:가액|가격|가)|공모\s*희망\s*(?:가액|가격|가))\s*(?:밴드)?\s*(?:인|은|:|：|\()?\s*([\d,]{3,})\s*원?\s*[~∼～〜]\s*([\d,]{3,})\s*원/.exec(text);
+  const m = /(?:희망\s*공모\s*(?:가액|가격|가)|공모\s*희망\s*(?:가액|가격|가))\s*(?:밴드)?\s*(?:인|은|:|：|\()?\s*([\d,]{3,})\s*원?\s*[~∼～〜]\s*([\d,]{3,})\s*원/.exec(text.replace(/&nbsp;|&#160;|&cr;/g, ' '));
   return m ? { low: parseNumber(m[1]), high: parseNumber(m[2]) } : {};
 }
 

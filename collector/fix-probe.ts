@@ -1,12 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fetchDocument } from './sources/dart';
 const K = process.env.DART_API_KEY!; mkdirSync('out', { recursive: true }); const nos: string[] = JSON.parse(readFileSync('collector/fixlist.json', 'utf-8')), out: Record<string, unknown> = {}, fail: string[] = [];
-const slim = (t: string) => t.replace(/<(\/?)(\w[\w-]*)([^>]*)>/g, (_, c, n, a) => (/^(TABLE|TR|T[DHUE])$/i.test(n) ? `<${c}${n.toUpperCase()}${(a.match(/\b(?:ROWSPAN|COLSPAN)\s*=\s*"?\d+"?/gi) ?? []).filter((x: string) => !/=\s*"?1"?$/.test(x)).map((x: string) => ' ' + x).join('')}>` : ' ')).replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' ');
+const slim = (t: string) => t.replace(/<(\/?)(\w[\w-]*)([^>]*)>/g, (_, c, n, a) => (/^(TABLE|TR|T[DHUE])$/i.test(n) ? `<${c}${n.toUpperCase()}${(a.match(/\b(?:ROWSPAN|COLSPAN)\s*=\s*"?\d+"?/gi) ?? []).filter((x: string) => !/=\s*"?1"?$/.test(x)).map((x: string) => ' ' + x).join('')}>` : /^(P|BR)$/i.test(n) ? '<BR>' : '')).replace(/\s+/g, ' ');
 const go = async (no: string) => {
-  const xml = (await fetchDocument(no, K)) ?? ''; if (!xml) throw new Error('empty'); const val: string[] = [], bid: string[] = [];
-  for (const m of xml.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) { const t = m[0]; if (t.length > 400000) continue; const p = t.replace(/<[^>]+>|&cr;|\s/g, '');
-    if (/할인율|평가가액|평가가치|희망공모가|적용배수|적용PER|적용EV|적용PSR|적용PBR/i.test(p) && /\d,\d{3}/.test(p) && p.length < 2600) val.push(slim(t)); else if (/밴드|신청가격|희망공모가액?상단|상위25|이상~|미만~|초과/.test(p) && /참여|건수|수량/.test(p) && p.length < 6000) bid.push(slim(t)); }
-  const all = xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' '), pick = (re: RegExp, k: number) => [...new Set([...all.matchAll(re)].map(m => m[0].trim()))].slice(-k);
-  out[no] = { val: [...new Set(val)].slice(-24), bid: [...new Set(bid)].slice(-8), bs: pick(/.{0,90}희망\s?공모\s?(?:가액|가격|가).{0,120}/g, 16), ds: pick(/.{0,150}할인율.{0,150}/g, 16), ps: pick(/.{0,110}(?:주당\s?평가\s?(?:가액|가치|가격)|평가\s?가액).{0,110}/g, 12), ts: pick(/.{0,160}(?:평가\s?등급|[""'']?(?:AAA?|BBB?)[""'']?\s?등급).{0,160}/g, 10) };
+  const xml = (await fetchDocument(no, K)) ?? ''; if (!xml) throw new Error('empty'); const t: [string, string][] = [];
+  for (const m of xml.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) { if (t.length >= 4) break; if (m[0].length > 200000) continue; const p = m[0].replace(/<[^>]+>|&cr;|&nbsp;|\s/g, '');
+    if (/자산총계/.test(p) && /매출액|영업수익|수익|순이익|순손익|순손실/.test(p)) t.push([xml.slice(Math.max(0, m.index! - 2500), m.index!).replace(/<[^>]+>|&cr;|&nbsp;/g, ' ').replace(/\s+/g, ' ').slice(-300), slim(m[0]).slice(0, 24000)]); }
+  out[no] = t;
 };
-const t0 = Date.now(); await Promise.all(Array.from({ length: 5 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 2) { fail.push(n); break; } await new Promise(r => setTimeout(r, 4000 * (k + 1))); } } } }));
-const e = Object.entries(out); for (let i = 0; i * 250 < e.length; i++) writeFileSync(`out/p${i}.json.gz`, gzipSync(JSON.stringify(Object.fromEntries(e.slice(i * 250, i * 250 + 250))))); writeFileSync('out/log.txt', `${e.length}건 ${Math.round((Date.now() - t0) / 1000)}초 fail ${fail.join()}`);
+const t0 = Date.now(); await Promise.all(Array.from({ length: 5 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 2) { fail.push(n); break; } await new Promise(r => setTimeout(r, 1500)); } } } }));
+const e = Object.entries(out); for (let i = 0; i * 250 < e.length; i++) writeFileSync(`out/p${i}.json.gz`, gzipSync(JSON.stringify(Object.fromEntries(e.slice(i * 250, i * 250 + 250))))); writeFileSync('out/log.txt', `${e.length}건 ${Math.round((Date.now() - t0) / 1000)}초 실패 ${fail.join(',')}`);
