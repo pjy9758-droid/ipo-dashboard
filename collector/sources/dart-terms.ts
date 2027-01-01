@@ -138,8 +138,8 @@ export function parseOfferingTerms(xml: string): OfferingTerms {
 }
 
 const ROWS: [keyof AnnualStatement, RegExp][] = [
-  ['currentAssets', /^유동자산/], ['assets', /^자산(?:총계|합계)/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채(?:총계|합계)/],
-  ['capital', /^자본금/], ['equity', /^자본(?:총계|합계)/], ['revenue', /^(매출액|영업수익|수익\(매출액\)|매출$|매출및지분법)/],
+  ['currentAssets', /^유동자산/], ['assets', /^자산(?:총계|합계|계$)/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채(?:총계|합계|계$)/],
+  ['capital', /^자본금/], ['equity', /^자본(?:총계|합계|계$)/], ['revenue', /^(매출액|영업수익|수익\(매출액\)|매출$|매출및지분법)/],
   ['operatingIncome', /^영업(?:이익|손실|손익)/], ['netIncome', /^(?:연결)?총?[당분반전기및()]*기\)?순(?:이익|손실|손익)/],
 ];
 const UNIT: Record<string, number> = { 원: 1e6, 천원: 1e3, 백만원: 1 };
@@ -149,7 +149,8 @@ function amount(s: string, div: number): number | undefined {
   const neg = /^\(.*\)$|^△|^-\s*\d/.test(s);
   const v = s.replace(/[(),△\s-]/g, '');
   if (!/^\d+(\.\d+)?$/.test(v)) return undefined;
-  return Math.round((neg ? -1 : 1) * Number(v) / div);
+  const out = Math.round((neg ? -1 : 1) * Number(v) / div);
+  return Math.abs(out) > 1e15 ? undefined : out;   // 여러 수가 한 칸에 붙어 온 것 (원으로 적은 표도 이보다 작다)
 }
 
 /** 회사 자신의 '요약재무정보' 항목. 신고서 앞쪽(투자위험, 인수인의 의견)에는 비교회사와 거래처의 재무표가 먼저 나온다 */
@@ -163,7 +164,7 @@ const lines = (html: string): string[] => html.replace(/<BR\s*\/?>|<\/P>|&cr;/gi
 
 /** 회사의 요약재무정보 (연결이 먼저 나오면 연결). 사업연도 열만, 최근 연도부터, 백만원. 자산이 부채와 자본의 합과 다른 해는 버린다.
  *  interim: true 이면 맨 앞에 분기·반기 열도 넣는다 (최근 주식수 계산용) */
-export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } = {}): AnnualStatement[] | undefined {
+export function parseSummaryFinancials(xml: string, opts: { interim?: boolean; /** 사업보고서에서 안 기수별 결산 연월 (표에 연도 없이 '제19기'만 적은 회사) */ terms?: Record<number, string> } = {}): AnnualStatement[] | undefined {
   const sec = summarySection(xml);
   if (!sec) return undefined;
   let unit: string | undefined, out: AnnualStatement[] | undefined, width = 0, wonAll = false, outEnds: (number | undefined)[] = [];
@@ -171,8 +172,8 @@ export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } 
   for (const m of sec.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) {
     const flat = (t: string) => t.replace(/<[^>]+>|&nbsp;|&cr;/gi, ' ');
     const raw = [...m[0].matchAll(/<TR\b[^>]*>([\s\S]*?)<\/TR>/gi)].map(r => [...r[1].matchAll(/<T[DHEU]\b[^>]*>([\s\S]*?)<\/T[DHEU]>/gi)].map(c => lines(c[1])));
-    const u = [...`${flat(sec.slice(Math.max(0, m.index! - 1500), m.index!)).slice(-260)} ${raw.slice(0, 3).flat(2).join(' ')}`.matchAll(/단위\s*[:：]?\s*([^\s),\]]+)|\((백만원|천원|원)\)/g)].at(-1);
-    if (u) unit = u[1] ?? u[2];
+    const u = [...`${flat(sec.slice(Math.max(0, m.index! - 1500), m.index!)).slice(-260)} ${raw.slice(0, 3).flat(2).join(' ')}`.matchAll(/단위\s*[:：]?\s*(백\s*만\s*원|천\s*원|[^\s),\]]+)|\((백만원|천원|원)\)/g)].at(-1);
+    if (u) unit = (u[1] ?? u[2]).replace(/\s/g, '').replace(/KRW$/, '원').replace(/^원원$/, '원');
     // 여러 줄을 한 칸에 적은 줄은 나눈다. 이름과 값의 줄 수가 다르면 첫 줄만 믿는다
     const rows = raw.flatMap((r): string[][] => {
       const n = r[0]?.length ?? 0;
@@ -181,7 +182,7 @@ export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } 
       return same ? r[0].map((l, k) => [l, ...r.slice(1).map(c => c[k])]) : [[r[0][0], ...r.slice(1).map(c => c[0] ?? '')]];
     });
     const label = (r: string[]) => (r[0] ?? '').replace(/[\s[\]ㆍ·・\-Ⅰ-Ⅻ]|<|>|&lt;|&gt;/g, '').replace(/^(?:[IVXl]+|\d+)?[.)]?(?=[가-힣])/, '');
-    const bs = rows.findIndex(r => /^자산(총계|합계)|^자산의?총계/.test(label(r)));
+    const bs = rows.findIndex(r => /^자산(총계|합계|계$)|^자산의?총계/.test(label(r)));
     if (bs >= 0) out = undefined;
     if (bs < 0 && !out) continue;
     const div = unit ? UNIT[unit] : undefined;
@@ -194,6 +195,9 @@ export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } 
       // 1월에 시작하지 않은 기간은 한 해가 아니다 (분할로 12월에 세운 회사)
       const part = span && months.length > 1 && months.at(-1) === 12 && months.at(-2) !== 1;
       ends[k] = part ? undefined : months.at(-1);
+      // 연도가 없으면 기수로: 사업보고서에 적힌 결산일을 아는 기수만
+      const nth = y ? undefined : opts.terms?.[Number(/제?\s*(\d{1,3})\s*(?:\([^)]*\)\s*)?기/.exec(h)?.[1])];
+      if (nth) { const mid = /분기|반기/.test(h); if (!mid) ends[k] = Number(nth.slice(5)); return { year: Number(nth.slice(0, 4)), ...(mid ? { interim: true } : {}) }; }
       return { year: y ? Number(y[0]) : 0, ...(/분기|반기/.test(h) || part || (months.length && months.at(-1) !== 12) ? { interim: true } : {}) };
     });
     if (!out) { out = cols; width = own; outEnds = ends; }

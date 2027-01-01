@@ -2975,7 +2975,46 @@
    "type": "신규상장"
   },
   "corpCode": "00225706",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 36187,
+    "assets": 181531,
+    "currentLiabilities": 75707,
+    "liabilities": 96700,
+    "capital": 39586,
+    "equity": 84831,
+    "revenue": 67092,
+    "operatingIncome": 11854,
+    "netIncome": 8399
+   },
+   {
+    "year": 2015,
+    "currentAssets": 38821,
+    "assets": 179881,
+    "currentLiabilities": 82282,
+    "liabilities": 97049,
+    "capital": 39586,
+    "equity": 82832,
+    "revenue": 125950,
+    "operatingIncome": 18656,
+    "netIncome": 12864
+   },
+   {
+    "year": 2014,
+    "currentAssets": 36704,
+    "assets": 163842,
+    "currentLiabilities": 77206,
+    "liabilities": 86901,
+    "capital": 39586,
+    "equity": 76941,
+    "revenue": 111121,
+    "operatingIncome": 14611,
+    "netIncome": 9357
+   }
+  ]
  },
  {
   "id": "n680f78b3-20160426",
@@ -7694,7 +7733,46 @@
    "type": "신규상장"
   },
   "corpCode": "00136448",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 36960,
+    "assets": 71224,
+    "currentLiabilities": 20679,
+    "liabilities": 38139,
+    "capital": 5912,
+    "equity": 33085,
+    "revenue": 44344,
+    "operatingIncome": 4571,
+    "netIncome": 3401
+   },
+   {
+    "year": 2015,
+    "currentAssets": 31635,
+    "assets": 61103,
+    "currentLiabilities": 22779,
+    "liabilities": 32884,
+    "capital": 1210,
+    "equity": 28219,
+    "revenue": 51614,
+    "operatingIncome": 5395,
+    "netIncome": 3886
+   },
+   {
+    "year": 2014,
+    "currentAssets": 29655,
+    "assets": 55116,
+    "currentLiabilities": 18544,
+    "liabilities": 30729,
+    "capital": 1210,
+    "equity": 24387,
+    "revenue": 46690,
+    "operatingIncome": 1688,
+    "netIncome": 1121
+   }
+  ]
  },
  {
   "id": "n925caf3c-20160908",
@@ -8005,7 +8083,37 @@
    "type": "신규상장"
   },
   "corpCode": "00919966",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 58741,
+    "assets": 139131,
+    "currentLiabilities": 46336,
+    "liabilities": 76782,
+    "capital": 25775,
+    "equity": 62349
+   },
+   {
+    "year": 2015,
+    "currentAssets": 62888,
+    "assets": 153028,
+    "currentLiabilities": 29833,
+    "liabilities": 66092,
+    "capital": 24492,
+    "equity": 86935
+   },
+   {
+    "year": 2014,
+    "currentAssets": 89467,
+    "assets": 171683,
+    "currentLiabilities": 53178,
+    "liabilities": 124327,
+    "capital": 11451,
+    "equity": 47357
+   }
+  ]
  },
  {
   "id": "01157235-20160912",
@@ -11535,7 +11643,54 @@
    "type": "신규상장"
   },
   "corpCode": "01236286",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2017,
+    "interim": true,
+    "currentAssets": 44744,
+    "assets": 58546,
+    "currentLiabilities": 11576,
+    "liabilities": 11587,
+    "equity": 46959,
+    "revenue": 11463,
+    "operatingIncome": 6944,
+    "netIncome": 5833
+   },
+   {
+    "year": 2016,
+    "currentAssets": 38301,
+    "assets": 51383,
+    "currentLiabilities": 10257,
+    "liabilities": 10257,
+    "equity": 41126,
+    "revenue": 38768,
+    "operatingIncome": 22407,
+    "netIncome": 19145
+   },
+   {
+    "year": 2015,
+    "currentAssets": 18788,
+    "assets": 32092,
+    "currentLiabilities": 11889,
+    "liabilities": 16066,
+    "equity": 16027,
+    "revenue": 28168,
+    "operatingIncome": 14271,
+    "netIncome": 11173
+   },
+   {
+    "year": 2014,
+    "currentAssets": 12562,
+    "assets": 25675,
+    "currentLiabilities": 14410,
+    "liabilities": 18569,
+    "equity": 7106,
+    "revenue": 19411,
+    "operatingIncome": 8040,
+    "netIncome": 6029
+   }
+  ]
  },
  {
   "id": "01197428-20170213",
@@ -12543,7 +12698,46 @@
    "type": "신규상장"
   },
   "corpCode": "00877819",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2017,
+    "interim": true,
+    "currentAssets": 17748,
+    "assets": 23233,
+    "currentLiabilities": 13715,
+    "liabilities": 14715,
+    "capital": 3500,
+    "equity": 8518,
+    "revenue": 11548,
+    "operatingIncome": -1122,
+    "netIncome": -902
+   },
+   {
+    "year": 2016,
+    "currentAssets": 28999,
+    "assets": 39623,
+    "currentLiabilities": 19572,
+    "liabilities": 21906,
+    "capital": 6000,
+    "equity": 17717,
+    "revenue": 100820,
+    "operatingIncome": 3939,
+    "netIncome": 3054
+   },
+   {
+    "year": 2015,
+    "currentAssets": 16476,
+    "assets": 21947,
+    "currentLiabilities": 11533,
+    "liabilities": 12533,
+    "capital": 3500,
+    "equity": 9414,
+    "revenue": 54074,
+    "operatingIncome": 526,
+    "netIncome": 653
+   }
+  ]
  },
  {
   "id": "n0d367ad9-20170403",
@@ -15960,7 +16154,45 @@
   "formerNames": [
    "티슈진"
   ],
-  "corpCode": "01245062"
+  "corpCode": "01245062",
+  "statements": [
+   {
+    "year": 2017,
+    "interim": true,
+    "currentAssets": 9429,
+    "assets": 36435,
+    "currentLiabilities": 2996,
+    "liabilities": 19694,
+    "capital": 3,
+    "equity": 16740,
+    "operatingIncome": -3284,
+    "netIncome": -3753
+   },
+   {
+    "year": 2016,
+    "currentAssets": 24144,
+    "assets": 42224,
+    "currentLiabilities": 3078,
+    "liabilities": 20606,
+    "capital": 88,
+    "equity": 21619,
+    "revenue": 13295,
+    "operatingIncome": 6005,
+    "netIncome": 7310
+   },
+   {
+    "year": 2015,
+    "currentAssets": 6841,
+    "assets": 10591,
+    "currentLiabilities": 432,
+    "liabilities": 8803,
+    "capital": 84,
+    "equity": 1789,
+    "revenue": 310,
+    "operatingIncome": -6091,
+    "netIncome": -6251
+   }
+  ]
  },
  {
   "id": "00961774-20170615",
@@ -22103,7 +22335,46 @@
    "type": "신규상장"
   },
   "corpCode": "00554352",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 17944,
+    "assets": 55756,
+    "currentLiabilities": 12619,
+    "liabilities": 36468,
+    "capital": 2454,
+    "equity": 19288,
+    "revenue": 8882,
+    "operatingIncome": 988,
+    "netIncome": 2042
+   },
+   {
+    "year": 2017,
+    "currentAssets": 21904,
+    "assets": 53900,
+    "currentLiabilities": 12771,
+    "liabilities": 36624,
+    "capital": 2454,
+    "equity": 17276,
+    "revenue": 39796,
+    "operatingIncome": -321,
+    "netIncome": 336
+   },
+   {
+    "year": 2016,
+    "currentAssets": 13072,
+    "assets": 31526,
+    "currentLiabilities": 11512,
+    "liabilities": 14580,
+    "capital": 2454,
+    "equity": 16945,
+    "revenue": 27279,
+    "operatingIncome": -3093,
+    "netIncome": -3242
+   }
+  ]
  },
  {
   "id": "01277928-20180309",
@@ -22453,7 +22724,33 @@
    "type": "신규상장"
   },
   "corpCode": "00599151",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "currentAssets": 17449,
+    "assets": 33887,
+    "currentLiabilities": 8280,
+    "liabilities": 10596,
+    "capital": 11300,
+    "equity": 23291,
+    "revenue": 17961,
+    "operatingIncome": 7562,
+    "netIncome": 6149
+   },
+   {
+    "year": 2017,
+    "currentAssets": 8595,
+    "assets": 28930,
+    "currentLiabilities": 6866,
+    "liabilities": 10005,
+    "capital": 11300,
+    "equity": 18925,
+    "revenue": 10781,
+    "operatingIncome": 2586,
+    "netIncome": 2113
+   }
+  ]
  },
  {
   "id": "01113718-20180326",
@@ -23423,7 +23720,46 @@
    "type": "신규상장"
   },
   "corpCode": "00532855",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 43327,
+    "assets": 62897,
+    "currentLiabilities": 32300,
+    "liabilities": 37274,
+    "capital": 2100,
+    "equity": 25623,
+    "revenue": 12638,
+    "operatingIncome": 3008,
+    "netIncome": 2410
+   },
+   {
+    "year": 2017,
+    "currentAssets": 40865,
+    "assets": 60016,
+    "currentLiabilities": 32664,
+    "liabilities": 36747,
+    "capital": 2100,
+    "equity": 23270,
+    "revenue": 50846,
+    "operatingIncome": 7858,
+    "netIncome": 3091
+   },
+   {
+    "year": 2016,
+    "currentAssets": 40253,
+    "assets": 55183,
+    "currentLiabilities": 28251,
+    "liabilities": 34923,
+    "capital": 2100,
+    "equity": 20260,
+    "revenue": 47470,
+    "operatingIncome": 6334,
+    "netIncome": 4420
+   }
+  ]
  },
  {
   "id": "na7466b78-20180405",
@@ -23760,7 +24096,46 @@
    "type": "신규상장"
   },
   "corpCode": "00560982",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 4484,
+    "assets": 7460,
+    "currentLiabilities": 1639,
+    "liabilities": 3103,
+    "capital": 3063,
+    "equity": 4357,
+    "revenue": 2076,
+    "operatingIncome": -67,
+    "netIncome": -64
+   },
+   {
+    "year": 2017,
+    "currentAssets": 4297,
+    "assets": 7378,
+    "currentLiabilities": 1526,
+    "liabilities": 2961,
+    "capital": 3063,
+    "equity": 4417,
+    "revenue": 5011,
+    "operatingIncome": -1815,
+    "netIncome": -1806
+   },
+   {
+    "year": 2016,
+    "currentAssets": 5342,
+    "assets": 8821,
+    "currentLiabilities": 1528,
+    "liabilities": 2698,
+    "capital": 3063,
+    "equity": 6122,
+    "revenue": 3204,
+    "operatingIncome": -3128,
+    "netIncome": -3088
+   }
+  ]
  },
  {
   "id": "ne7a899d2-20180412",
@@ -24619,7 +24994,46 @@
    "type": "신규상장"
   },
   "corpCode": "01141942",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 46795,
+    "assets": 74178,
+    "currentLiabilities": 35203,
+    "liabilities": 38042,
+    "capital": 1882,
+    "equity": 36136,
+    "revenue": 46359,
+    "operatingIncome": 12014,
+    "netIncome": 9270
+   },
+   {
+    "year": 2017,
+    "currentAssets": 26213,
+    "assets": 53622,
+    "currentLiabilities": 23666,
+    "liabilities": 26526,
+    "capital": 1882,
+    "equity": 27096,
+    "revenue": 91030,
+    "operatingIncome": 14252,
+    "netIncome": 7084
+   },
+   {
+    "year": 2016,
+    "currentAssets": 18068,
+    "assets": 31418,
+    "currentLiabilities": 13981,
+    "liabilities": 25569,
+    "capital": 1200,
+    "equity": 5849,
+    "revenue": 33665,
+    "operatingIncome": 2531,
+    "netIncome": 851
+   }
+  ]
  },
  {
   "id": "nd1013c99-20180430",
@@ -26583,7 +26997,46 @@
    "type": "신규상장"
   },
   "corpCode": "00248974",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 73414,
+    "assets": 141982,
+    "currentLiabilities": 41448,
+    "liabilities": 52608,
+    "capital": 6059,
+    "equity": 89374,
+    "revenue": 74310,
+    "operatingIncome": 15761,
+    "netIncome": 11439
+   },
+   {
+    "year": 2017,
+    "currentAssets": 78205,
+    "assets": 141198,
+    "currentLiabilities": 48713,
+    "liabilities": 60253,
+    "capital": 6059,
+    "equity": 80945,
+    "revenue": 139331,
+    "operatingIncome": 31937,
+    "netIncome": 24310
+   },
+   {
+    "year": 2016,
+    "currentAssets": 60476,
+    "assets": 114592,
+    "currentLiabilities": 34095,
+    "liabilities": 59108,
+    "capital": 4872,
+    "equity": 55485,
+    "revenue": 124535,
+    "operatingIncome": 23671,
+    "netIncome": 17431
+   }
+  ]
  },
  {
   "id": "n95d5c315-20180614",
@@ -28098,7 +28551,46 @@
    "type": "신규상장"
   },
   "corpCode": "00323868",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 16964,
+    "assets": 39858,
+    "currentLiabilities": 14650,
+    "liabilities": 18611,
+    "capital": 2816,
+    "equity": 21247,
+    "revenue": 59045,
+    "operatingIncome": 4636,
+    "netIncome": 4892
+   },
+   {
+    "year": 2017,
+    "currentAssets": 16034,
+    "assets": 35716,
+    "currentLiabilities": 14909,
+    "liabilities": 19179,
+    "capital": 2816,
+    "equity": 16537,
+    "revenue": 77433,
+    "operatingIncome": 3804,
+    "netIncome": 3621
+   },
+   {
+    "year": 2016,
+    "currentAssets": 20144,
+    "assets": 40435,
+    "currentLiabilities": 20480,
+    "liabilities": 26968,
+    "capital": 2816,
+    "equity": 13467,
+    "revenue": 91824,
+    "operatingIncome": 3537,
+    "netIncome": -500
+   }
+  ]
  },
  {
   "id": "00867098-20180717",
@@ -29197,7 +29689,46 @@
    "type": "신규상장"
   },
   "corpCode": "00972293",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 22321,
+    "assets": 24921,
+    "currentLiabilities": 1464,
+    "liabilities": 3889,
+    "capital": 2994,
+    "equity": 21031,
+    "revenue": 2,
+    "operatingIncome": -2284,
+    "netIncome": -2565
+   },
+   {
+    "year": 2017,
+    "currentAssets": 5072,
+    "assets": 7526,
+    "currentLiabilities": 2982,
+    "liabilities": 5246,
+    "capital": 2655,
+    "equity": 2281,
+    "revenue": 208,
+    "operatingIncome": -3835,
+    "netIncome": -6483
+   },
+   {
+    "year": 2016,
+    "currentAssets": 1597,
+    "assets": 7271,
+    "currentLiabilities": 655,
+    "liabilities": 2467,
+    "capital": 2481,
+    "equity": 4804,
+    "revenue": 784,
+    "operatingIncome": -3923,
+    "netIncome": -3559
+   }
+  ]
  },
  {
   "id": "00156895-20180806",
@@ -29287,7 +29818,40 @@
    "type": "신규상장"
   },
   "corpCode": "00156895",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "assets": 321641,
+    "liabilities": 182732,
+    "capital": 53962,
+    "equity": 138909,
+    "revenue": 51649,
+    "operatingIncome": 13961,
+    "netIncome": 10831
+   },
+   {
+    "year": 2017,
+    "assets": 319984,
+    "liabilities": 188708,
+    "capital": 53962,
+    "equity": 131276,
+    "revenue": 69732,
+    "operatingIncome": 16272,
+    "netIncome": 13044
+   },
+   {
+    "year": 2016,
+    "assets": 293324,
+    "liabilities": 172455,
+    "capital": 53962,
+    "equity": 120869,
+    "revenue": 94691,
+    "operatingIncome": 15213,
+    "netIncome": 12529
+   }
+  ]
  },
  {
   "id": "n084ae490-20180808",
@@ -35548,7 +36112,46 @@
    "type": "신규상장"
   },
   "corpCode": "00975290",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2019,
+    "interim": true,
+    "currentAssets": 10803,
+    "assets": 19523,
+    "currentLiabilities": 4114,
+    "liabilities": 5421,
+    "capital": 3696,
+    "equity": 14102,
+    "revenue": 12756,
+    "operatingIncome": 987,
+    "netIncome": 1367
+   },
+   {
+    "year": 2018,
+    "currentAssets": 11463,
+    "assets": 19457,
+    "currentLiabilities": 5448,
+    "liabilities": 6671,
+    "capital": 3696,
+    "equity": 12785,
+    "revenue": 46446,
+    "operatingIncome": 1185,
+    "netIncome": 2320
+   },
+   {
+    "year": 2017,
+    "currentAssets": 8277,
+    "assets": 14340,
+    "currentLiabilities": 3674,
+    "liabilities": 3806,
+    "capital": 3696,
+    "equity": 10534,
+    "revenue": 20124,
+    "operatingIncome": -2726,
+    "netIncome": -2448
+   }
+  ]
  },
  {
   "id": "00450995-20190405",
@@ -36775,7 +37378,46 @@
    "type": "이전상장"
   },
   "corpCode": "00602279",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2019,
+    "interim": true,
+    "currentAssets": 34612,
+    "assets": 69222,
+    "currentLiabilities": 23586,
+    "liabilities": 41033,
+    "capital": 1935,
+    "equity": 28188,
+    "revenue": 11313,
+    "operatingIncome": 1397,
+    "netIncome": 1014
+   },
+   {
+    "year": 2018,
+    "currentAssets": 28102,
+    "assets": 63717,
+    "currentLiabilities": 17990,
+    "liabilities": 39722,
+    "capital": 1740,
+    "equity": 23995,
+    "revenue": 46357,
+    "operatingIncome": 5106,
+    "netIncome": 2270
+   },
+   {
+    "year": 2017,
+    "currentAssets": 22054,
+    "assets": 54690,
+    "currentLiabilities": 25895,
+    "liabilities": 40582,
+    "capital": 1291,
+    "equity": 14108,
+    "revenue": 43783,
+    "operatingIncome": 3254,
+    "netIncome": 1646
+   }
+  ]
  },
  {
   "id": "00624749-20190417",
@@ -42142,7 +42784,46 @@
    "type": "신규상장"
   },
   "corpCode": "00562245",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2019,
+    "interim": true,
+    "currentAssets": 67835,
+    "assets": 80469,
+    "currentLiabilities": 53070,
+    "liabilities": 53482,
+    "capital": 1500,
+    "equity": 26987,
+    "revenue": 155888,
+    "operatingIncome": 10033,
+    "netIncome": 6782
+   },
+   {
+    "year": 2018,
+    "currentAssets": 54911,
+    "assets": 66300,
+    "currentLiabilities": 44477,
+    "liabilities": 44818,
+    "capital": 1500,
+    "equity": 21482,
+    "revenue": 243947,
+    "operatingIncome": 11688,
+    "netIncome": 7318
+   },
+   {
+    "year": 2017,
+    "currentAssets": 47563,
+    "assets": 58559,
+    "currentLiabilities": 41660,
+    "liabilities": 43027,
+    "capital": 1500,
+    "equity": 15532,
+    "revenue": 254757,
+    "operatingIncome": 6815,
+    "netIncome": 178
+   }
+  ]
  },
  {
   "id": "01336373-20190813",
@@ -43738,6 +44419,36 @@
   "track": "general",
   "formerNames": [
    "메탈라이프"
+  ],
+  "statements": [
+   {
+    "year": 2019,
+    "interim": true,
+    "assets": 21145,
+    "liabilities": 4354,
+    "equity": 16790,
+    "revenue": 13046,
+    "operatingIncome": 1865,
+    "netIncome": 1678
+   },
+   {
+    "year": 2018,
+    "assets": 17793,
+    "liabilities": 4683,
+    "equity": 13110,
+    "revenue": 19270,
+    "operatingIncome": 4604,
+    "netIncome": 3742
+   },
+   {
+    "year": 2017,
+    "assets": 11698,
+    "liabilities": 4776,
+    "equity": 6923,
+    "revenue": 11427,
+    "operatingIncome": 1147,
+    "netIncome": 896
+   }
   ]
  },
  {
@@ -46667,7 +47378,34 @@
    "type": "신규상장"
   },
   "corpCode": "00765851",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 59571,
+    "assets": 86434,
+    "currentLiabilities": 22630,
+    "liabilities": 28595,
+    "capital": 1550,
+    "equity": 57839,
+    "revenue": 38208,
+    "operatingIncome": 6735,
+    "netIncome": 5282
+   },
+   {
+    "year": 2019,
+    "currentAssets": 55132,
+    "assets": 76283,
+    "currentLiabilities": 18167,
+    "liabilities": 23854,
+    "capital": 1550,
+    "equity": 52429,
+    "revenue": 51732,
+    "operatingIncome": 10935,
+    "netIncome": 8661
+   }
+  ]
  },
  {
   "id": "n3b320e0a-20191220",
@@ -47384,6 +48122,42 @@
   "track": "general",
   "formerNames": [
    "원방테크"
+  ],
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "assets": 238674,
+    "currentLiabilities": 74946,
+    "liabilities": 125443,
+    "capital": 1945,
+    "equity": 113231,
+    "revenue": 186442,
+    "operatingIncome": 16292,
+    "netIncome": 11321
+   },
+   {
+    "year": 2019,
+    "assets": 196686,
+    "currentLiabilities": 43356,
+    "liabilities": 96548,
+    "capital": 1945,
+    "equity": 100137,
+    "revenue": 228383,
+    "operatingIncome": 19320,
+    "netIncome": 14267
+   },
+   {
+    "year": 2018,
+    "assets": 153393,
+    "currentLiabilities": 31154,
+    "liabilities": 37997,
+    "capital": 2512,
+    "equity": 115396,
+    "revenue": 160275,
+    "operatingIncome": 19116,
+    "netIncome": 16197
+   }
   ]
  },
  {
@@ -48254,7 +49028,46 @@
    "type": "이전상장"
   },
   "corpCode": "01139035",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 42854,
+    "assets": 60294,
+    "currentLiabilities": 28402,
+    "liabilities": 34999,
+    "capital": 3895,
+    "equity": 25295,
+    "revenue": 8064,
+    "operatingIncome": 490,
+    "netIncome": 816
+   },
+   {
+    "year": 2019,
+    "currentAssets": 37819,
+    "assets": 54810,
+    "currentLiabilities": 23722,
+    "liabilities": 30323,
+    "capital": 3895,
+    "equity": 24487,
+    "revenue": 61001,
+    "operatingIncome": 5846,
+    "netIncome": -12109
+   },
+   {
+    "year": 2018,
+    "currentAssets": 24372,
+    "assets": 35384,
+    "currentLiabilities": 22756,
+    "liabilities": 28317,
+    "capital": 2921,
+    "equity": 7067,
+    "revenue": 66052,
+    "operatingIncome": 5087,
+    "netIncome": 2135
+   }
+  ]
  },
  {
   "id": "01214743-20200331",
@@ -50406,7 +51219,46 @@
    "type": "신규상장"
   },
   "corpCode": "00608440",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 14315,
+    "assets": 44995,
+    "currentLiabilities": 3979,
+    "liabilities": 7992,
+    "capital": 2020,
+    "equity": 37003,
+    "revenue": 18333,
+    "operatingIncome": 4391,
+    "netIncome": 3904
+   },
+   {
+    "year": 2019,
+    "currentAssets": 14956,
+    "assets": 43317,
+    "currentLiabilities": 5522,
+    "liabilities": 10086,
+    "capital": 2000,
+    "equity": 33231,
+    "revenue": 32655,
+    "operatingIncome": 7724,
+    "netIncome": 7286
+   },
+   {
+    "year": 2018,
+    "currentAssets": 11263,
+    "assets": 36529,
+    "currentLiabilities": 4520,
+    "liabilities": 9291,
+    "capital": 2000,
+    "equity": 27238,
+    "revenue": 26331,
+    "operatingIncome": 5273,
+    "netIncome": 4658
+   }
+  ]
  },
  {
   "id": "01290381-20200428",
@@ -50763,6 +51615,45 @@
   "track": "general",
   "formerNames": [
    "(주)미코바이오메드"
+  ],
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 33970,
+    "assets": 44094,
+    "currentLiabilities": 45499,
+    "liabilities": 51896,
+    "capital": 7075,
+    "equity": -7802,
+    "revenue": 21685,
+    "operatingIncome": 2366,
+    "netIncome": -15295
+   },
+   {
+    "year": 2019,
+    "currentAssets": 16682,
+    "assets": 25031,
+    "currentLiabilities": 18377,
+    "liabilities": 24030,
+    "capital": 6487,
+    "equity": 1000,
+    "revenue": 4098,
+    "operatingIncome": -11657,
+    "netIncome": -14639
+   },
+   {
+    "year": 2018,
+    "currentAssets": 13975,
+    "assets": 24159,
+    "currentLiabilities": 2643,
+    "liabilities": 18459,
+    "capital": 5732,
+    "equity": 5700,
+    "revenue": 3585,
+    "operatingIncome": -8383,
+    "netIncome": -8757
+   }
   ]
  },
  {
@@ -55744,7 +56635,46 @@
    "type": "신규상장"
   },
   "corpCode": "00367871",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 45592,
+    "assets": 62481,
+    "currentLiabilities": 27590,
+    "liabilities": 28550,
+    "capital": 4203,
+    "equity": 33931,
+    "revenue": 26775,
+    "operatingIncome": 3265,
+    "netIncome": 1980
+   },
+   {
+    "year": 2019,
+    "currentAssets": 44661,
+    "assets": 62132,
+    "currentLiabilities": 32624,
+    "liabilities": 33862,
+    "capital": 3859,
+    "equity": 28270,
+    "revenue": 33736,
+    "operatingIncome": 4449,
+    "netIncome": 1020
+   },
+   {
+    "year": 2018,
+    "currentAssets": 38306,
+    "assets": 56548,
+    "currentLiabilities": 48541,
+    "liabilities": 59405,
+    "capital": 1114,
+    "equity": -2857,
+    "revenue": 30328,
+    "operatingIncome": 1441,
+    "netIncome": -8094
+   }
+  ]
  },
  {
   "id": "n71d9b28f-20200814",
@@ -57339,7 +58269,33 @@
    "type": "신규상장"
   },
   "corpCode": "01311055",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "currentAssets": 69623,
+    "assets": 141998,
+    "currentLiabilities": 64762,
+    "liabilities": 75491,
+    "capital": 3312,
+    "equity": 66507,
+    "revenue": 51374,
+    "operatingIncome": 11239,
+    "netIncome": 18897
+   },
+   {
+    "year": 2019,
+    "currentAssets": 69254,
+    "assets": 97455,
+    "currentLiabilities": 52586,
+    "liabilities": 60494,
+    "capital": 3312,
+    "equity": 36962,
+    "revenue": 41244,
+    "operatingIncome": 6238,
+    "netIncome": 9156
+   }
+  ]
  },
  {
   "id": "01146822-20200916",
@@ -60271,7 +61227,46 @@
    "type": "신규상장"
   },
   "corpCode": "01319899",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 293144,
+    "assets": 525852,
+    "currentLiabilities": 147237,
+    "liabilities": 272396,
+    "capital": 10200,
+    "equity": 253456,
+    "revenue": 158602,
+    "operatingIncome": 26799,
+    "netIncome": 23011
+   },
+   {
+    "year": 2019,
+    "currentAssets": 170741,
+    "assets": 403980,
+    "currentLiabilities": 45509,
+    "liabilities": 171246,
+    "capital": 10200,
+    "equity": 232734,
+    "revenue": 183938,
+    "operatingIncome": 22797,
+    "netIncome": 14677
+   },
+   {
+    "year": 2018,
+    "currentAssets": 180729,
+    "assets": 399997,
+    "currentLiabilities": 50609,
+    "liabilities": 180751,
+    "capital": 10200,
+    "equity": 219246,
+    "revenue": 99403,
+    "operatingIncome": 26436,
+    "netIncome": 8933
+   }
+  ]
  },
  {
   "id": "01513404-20201201",
@@ -63212,7 +64207,46 @@
    "type": "신규상장"
   },
   "corpCode": "00972503",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2021,
+    "interim": true,
+    "currentAssets": 45876,
+    "assets": 78315,
+    "currentLiabilities": 20161,
+    "liabilities": 24042,
+    "capital": 14525,
+    "equity": 54273,
+    "revenue": 18029,
+    "operatingIncome": 1147,
+    "netIncome": 1054
+   },
+   {
+    "year": 2020,
+    "currentAssets": 50170,
+    "assets": 81302,
+    "currentLiabilities": 24432,
+    "liabilities": 28083,
+    "capital": 14525,
+    "equity": 53218,
+    "revenue": 113525,
+    "operatingIncome": 15075,
+    "netIncome": 15579
+   },
+   {
+    "year": 2019,
+    "currentAssets": 55121,
+    "assets": 76973,
+    "currentLiabilities": 36881,
+    "liabilities": 39675,
+    "capital": 4842,
+    "equity": 37298,
+    "revenue": 88513,
+    "operatingIncome": 12012,
+    "netIncome": 8968
+   }
+  ]
  },
  {
   "id": "00760971-20210408",
@@ -65703,7 +66737,46 @@
    "type": "이전상장"
   },
   "corpCode": "00560849",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2021,
+    "interim": true,
+    "currentAssets": 34695,
+    "assets": 45960,
+    "currentLiabilities": 10092,
+    "liabilities": 10648,
+    "capital": 1518,
+    "equity": 35312,
+    "revenue": 13369,
+    "operatingIncome": 2276,
+    "netIncome": 1808
+   },
+   {
+    "year": 2020,
+    "currentAssets": 33701,
+    "assets": 45257,
+    "currentLiabilities": 10915,
+    "liabilities": 11449,
+    "capital": 1518,
+    "equity": 33808,
+    "revenue": 56537,
+    "operatingIncome": 9124,
+    "netIncome": 7359
+   },
+   {
+    "year": 2019,
+    "currentAssets": 25022,
+    "assets": 38111,
+    "currentLiabilities": 10637,
+    "liabilities": 11286,
+    "capital": 1518,
+    "equity": 26825,
+    "revenue": 46305,
+    "operatingIncome": 6419,
+    "netIncome": 4958
+   }
+  ]
  },
  {
   "id": "n25561e08-20210430",
@@ -78549,7 +79622,46 @@
    "type": "신규상장"
   },
   "corpCode": "01026157",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "currentAssets": 107462,
+    "assets": 462314,
+    "currentLiabilities": 155728,
+    "liabilities": 313862,
+    "capital": 2909,
+    "equity": 148452,
+    "revenue": 68088,
+    "operatingIncome": -8499,
+    "netIncome": -14042
+   },
+   {
+    "year": 2021,
+    "currentAssets": 98014,
+    "assets": 433189,
+    "currentLiabilities": 147896,
+    "liabilities": 282279,
+    "capital": 2879,
+    "equity": 150910,
+    "revenue": 289001,
+    "operatingIncome": -20973,
+    "netIncome": 6277
+   },
+   {
+    "year": 2020,
+    "currentAssets": 102177,
+    "assets": 271578,
+    "currentLiabilities": 141994,
+    "liabilities": 239874,
+    "capital": 2552,
+    "equity": 31703,
+    "revenue": 220552,
+    "operatingIncome": -14655,
+    "netIncome": -67408
+   }
+  ]
  },
  {
   "id": "01387164-20220106",
@@ -82707,7 +83819,46 @@
    "type": "신규상장"
   },
   "corpCode": "01491607",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "currentAssets": 14755,
+    "assets": 21848,
+    "currentLiabilities": 3645,
+    "liabilities": 3806,
+    "capital": 3614,
+    "equity": 18042,
+    "revenue": 10511,
+    "operatingIncome": 1769,
+    "netIncome": 1557
+   },
+   {
+    "year": 2021,
+    "currentAssets": 12874,
+    "assets": 18496,
+    "currentLiabilities": 3461,
+    "liabilities": 3601,
+    "capital": 3459,
+    "equity": 14895,
+    "revenue": 15695,
+    "operatingIncome": 2804,
+    "netIncome": 2876
+   },
+   {
+    "year": 2020,
+    "currentAssets": 11119,
+    "assets": 15781,
+    "currentLiabilities": 3347,
+    "liabilities": 3791,
+    "capital": 3459,
+    "equity": 11990,
+    "revenue": 15567,
+    "operatingIncome": 3935,
+    "netIncome": 3313
+   }
+  ]
  },
  {
   "id": "01350911-20220428",
@@ -84399,7 +85550,33 @@
    "type": "신규상장"
   },
   "corpCode": "01258020",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "currentAssets": 13285,
+    "assets": 17368,
+    "currentLiabilities": 9701,
+    "liabilities": 16517,
+    "capital": 5110,
+    "equity": 850,
+    "revenue": 8933,
+    "operatingIncome": -2203,
+    "netIncome": -3382
+   },
+   {
+    "year": 2021,
+    "currentAssets": 14342,
+    "currentLiabilities": 4175,
+    "liabilities": 13964,
+    "capital": 5110,
+    "equity": 3832,
+    "revenue": 8868,
+    "operatingIncome": -4626,
+    "netIncome": -5242
+   }
+  ]
  },
  {
   "id": "00957373-20220525",
@@ -86738,7 +87915,46 @@
    "type": "신규상장"
   },
   "corpCode": "00925374",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2022,
+    "interim": true,
+    "currentAssets": 142920,
+    "assets": 201778,
+    "currentLiabilities": 136554,
+    "liabilities": 155592,
+    "capital": 628,
+    "equity": 46186,
+    "revenue": 107962,
+    "operatingIncome": 14675,
+    "netIncome": 13773
+   },
+   {
+    "year": 2021,
+    "currentAssets": 94001,
+    "assets": 148234,
+    "currentLiabilities": 98732,
+    "liabilities": 115822,
+    "capital": 628,
+    "equity": 32412,
+    "revenue": 75894,
+    "operatingIncome": -4609,
+    "netIncome": -2915
+   },
+   {
+    "year": 2020,
+    "currentAssets": 32845,
+    "assets": 85071,
+    "currentLiabilities": 35324,
+    "liabilities": 55830,
+    "capital": 300,
+    "equity": 29241,
+    "revenue": 128882,
+    "operatingIncome": 18974,
+    "netIncome": 13462
+   }
+  ]
  },
  {
   "id": "01672053-20220701",
@@ -92201,7 +93417,33 @@
    "type": "신규상장"
   },
   "corpCode": "01021639",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2022,
+    "currentAssets": 74436,
+    "assets": 121563,
+    "currentLiabilities": 37605,
+    "liabilities": 72300,
+    "capital": 25815,
+    "equity": 49263,
+    "revenue": 107163,
+    "operatingIncome": 11958,
+    "netIncome": 8944
+   },
+   {
+    "year": 2021,
+    "currentAssets": 65894,
+    "assets": 91846,
+    "currentLiabilities": 39989,
+    "liabilities": 71676,
+    "capital": 18487,
+    "equity": 20169,
+    "revenue": 88394,
+    "operatingIncome": 12812,
+    "netIncome": 9030
+   }
+  ]
  },
  {
   "id": "01690235-20221014",
@@ -99824,7 +101066,33 @@
    "type": "신규상장"
   },
   "corpCode": "01370863",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2022,
+    "currentAssets": 8645,
+    "assets": 34719,
+    "currentLiabilities": 11188,
+    "liabilities": 13748,
+    "capital": 3247,
+    "equity": 20971,
+    "revenue": 25085,
+    "operatingIncome": 3731,
+    "netIncome": 3465
+   },
+   {
+    "year": 2021,
+    "currentAssets": 6279,
+    "assets": 30099,
+    "currentLiabilities": 11189,
+    "liabilities": 14367,
+    "capital": 3167,
+    "equity": 15733,
+    "revenue": 13660,
+    "operatingIncome": 3108,
+    "netIncome": 1157
+   }
+  ]
  },
  {
   "id": "n21bf948f-20230420",
@@ -107771,7 +109039,33 @@
    "type": "신규상장"
   },
   "corpCode": "00528791",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2023,
+    "currentAssets": 175708,
+    "assets": 221399,
+    "currentLiabilities": 155522,
+    "liabilities": 171717,
+    "capital": 9078,
+    "equity": 49682,
+    "revenue": 143173,
+    "operatingIncome": 1763,
+    "netIncome": -4363
+   },
+   {
+    "year": 2022,
+    "currentAssets": 69710,
+    "assets": 108755,
+    "currentLiabilities": 63494,
+    "liabilities": 80289,
+    "capital": 2713,
+    "equity": 28466,
+    "revenue": 61862,
+    "operatingIncome": 1999,
+    "netIncome": -18571
+   }
+  ]
  },
  {
   "id": "00108612-20230906",
@@ -109089,7 +110383,58 @@
    "type": "신규상장"
   },
   "corpCode": "01592049",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2023,
+    "interim": true,
+    "currentAssets": 18409,
+    "assets": 22466,
+    "currentLiabilities": 11300,
+    "liabilities": 12941,
+    "capital": 6183,
+    "equity": 9525,
+    "revenue": 3744,
+    "operatingIncome": -4926,
+    "netIncome": -7818
+   },
+   {
+    "year": 2022,
+    "currentAssets": 12462,
+    "assets": 16455,
+    "currentLiabilities": 34709,
+    "liabilities": 36241,
+    "capital": 4419,
+    "equity": -19785,
+    "revenue": 2184,
+    "operatingIncome": -7101,
+    "netIncome": -6797
+   },
+   {
+    "year": 2021,
+    "currentAssets": 18131,
+    "assets": 22203,
+    "currentLiabilities": 34579,
+    "liabilities": 36066,
+    "capital": 4413,
+    "equity": -13863,
+    "revenue": 814,
+    "operatingIncome": -4829,
+    "netIncome": -24094
+   },
+   {
+    "year": 2020,
+    "currentAssets": 5606,
+    "assets": 7848,
+    "currentLiabilities": 14947,
+    "liabilities": 15922,
+    "capital": 208,
+    "equity": -8074,
+    "revenue": 104,
+    "operatingIncome": -2394,
+    "netIncome": -7434
+   }
+  ]
  },
  {
   "id": "01678312-20230926",
@@ -109733,7 +111078,33 @@
    "type": "신규상장"
   },
   "corpCode": "01373709",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2023,
+    "currentAssets": 7978,
+    "assets": 10413,
+    "currentLiabilities": 791,
+    "liabilities": 1005,
+    "capital": 5552,
+    "equity": 9408,
+    "revenue": 6188,
+    "operatingIncome": -2365,
+    "netIncome": -9031
+   },
+   {
+    "year": 2022,
+    "currentAssets": 7968,
+    "assets": 9841,
+    "currentLiabilities": 40720,
+    "liabilities": 40969,
+    "capital": 3042,
+    "equity": -31128,
+    "revenue": 2567,
+    "operatingIncome": -3335,
+    "netIncome": -10772
+   }
+  ]
  },
  {
   "id": "01011368-20231020",
@@ -118608,7 +119979,20 @@
    "type": "신규상장"
   },
   "corpCode": "01016309",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2023,
+    "currentAssets": 19981,
+    "assets": 30916,
+    "currentLiabilities": 6181,
+    "liabilities": 10212,
+    "capital": 3190,
+    "equity": 20704,
+    "revenue": 26941,
+    "operatingIncome": 5021
+   }
+  ]
  },
  {
   "id": "01605282-20240502",
@@ -124392,7 +125776,34 @@
    "type": "신규상장"
   },
   "corpCode": "01429220",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2024,
+    "interim": true,
+    "currentAssets": 74135,
+    "assets": 101975,
+    "currentLiabilities": 51241,
+    "liabilities": 57940,
+    "capital": 3212,
+    "equity": 44034,
+    "revenue": 81745,
+    "operatingIncome": 3090,
+    "netIncome": 3148
+   },
+   {
+    "year": 2023,
+    "currentAssets": 71446,
+    "assets": 93146,
+    "currentLiabilities": 48680,
+    "liabilities": 52607,
+    "capital": 3212,
+    "equity": 40539,
+    "revenue": 85838,
+    "operatingIncome": 3994,
+    "netIncome": 5511
+   }
+  ]
  },
  {
   "id": "00112998-20240813",
@@ -157926,7 +159337,58 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160105000511"
   },
   "corpCode": "00631837",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2015,
+    "interim": true,
+    "currentAssets": 13989,
+    "assets": 18110,
+    "currentLiabilities": 962,
+    "liabilities": 1496,
+    "capital": 3371,
+    "equity": 16614,
+    "revenue": 2740,
+    "operatingIncome": -116,
+    "netIncome": -41
+   },
+   {
+    "year": 2014,
+    "currentAssets": 10206,
+    "assets": 14466,
+    "currentLiabilities": 1054,
+    "liabilities": 1505,
+    "capital": 3239,
+    "equity": 12961,
+    "revenue": 1834,
+    "operatingIncome": -1586,
+    "netIncome": -1416
+   },
+   {
+    "year": 2013,
+    "currentAssets": 11070,
+    "assets": 14809,
+    "currentLiabilities": 356,
+    "liabilities": 691,
+    "capital": 3239,
+    "equity": 14118,
+    "revenue": 916,
+    "operatingIncome": -1906,
+    "netIncome": -1810
+   },
+   {
+    "year": 2012,
+    "currentAssets": 5162,
+    "assets": 8676,
+    "currentLiabilities": 407,
+    "liabilities": 557,
+    "capital": 2840,
+    "equity": 8119,
+    "revenue": 2220,
+    "operatingIncome": 564,
+    "netIncome": 701
+   }
+  ]
  },
  {
   "id": "01111020-20160115",
@@ -158972,7 +160434,36 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160428000551"
   },
   "corpCode": "01139266",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2015,
+    "currentAssets": 94063,
+    "assets": 105599,
+    "currentLiabilities": 40411,
+    "liabilities": 40411,
+    "capital": 25984,
+    "equity": 65188
+   },
+   {
+    "year": 2014,
+    "currentAssets": 72213,
+    "assets": 84534,
+    "currentLiabilities": 37939,
+    "liabilities": 37939,
+    "capital": 14,
+    "equity": 46594
+   },
+   {
+    "year": 2013,
+    "currentAssets": 54282,
+    "assets": 67662,
+    "currentLiabilities": 36145,
+    "liabilities": 36145,
+    "capital": 0,
+    "equity": 31516
+   }
+  ]
  },
  {
   "id": "01160512-20160601",
@@ -159028,7 +160519,54 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160601000436"
   },
   "corpCode": "01160512",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 138258,
+    "assets": 188235,
+    "currentLiabilities": 77698,
+    "liabilities": 80002,
+    "equity": 108233,
+    "revenue": 36628,
+    "operatingIncome": 6818,
+    "netIncome": 5039
+   },
+   {
+    "year": 2015,
+    "currentAssets": 120524,
+    "assets": 170697,
+    "currentLiabilities": 64577,
+    "liabilities": 67471,
+    "equity": 103227,
+    "revenue": 201300,
+    "operatingIncome": 39249,
+    "netIncome": 28569
+   },
+   {
+    "year": 2014,
+    "currentAssets": 104199,
+    "assets": 143007,
+    "currentLiabilities": 59136,
+    "liabilities": 62072,
+    "equity": 80935,
+    "revenue": 197241,
+    "operatingIncome": 38049,
+    "netIncome": 26450
+   },
+   {
+    "year": 2013,
+    "currentAssets": 82586,
+    "assets": 117539,
+    "currentLiabilities": 67992,
+    "liabilities": 69597,
+    "equity": 47942,
+    "revenue": 178982,
+    "operatingIncome": 34542,
+    "netIncome": 22253
+   }
+  ]
  },
  {
   "id": "n92ee429d-20160603",
@@ -159625,7 +161163,33 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160912000534"
   },
   "corpCode": "01170962",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "currentAssets": 138541,
+    "assets": 264916,
+    "currentLiabilities": 62964,
+    "liabilities": 96001,
+    "capital": 50027,
+    "equity": 168915,
+    "revenue": 164475,
+    "operatingIncome": 48843,
+    "netIncome": 35047
+   },
+   {
+    "year": 2015,
+    "currentAssets": 120265,
+    "assets": 172030,
+    "currentLiabilities": 102252,
+    "liabilities": 102955,
+    "capital": 0,
+    "equity": 69075,
+    "revenue": 147973,
+    "operatingIncome": 46690,
+    "netIncome": 34522
+   }
+  ]
  },
  {
   "id": "n5fec322a-20160921",

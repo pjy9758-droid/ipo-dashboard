@@ -9,4 +9,13 @@ describe('재무 요약', () => {
   it('없으면 증권신고서의 최근 사업연도로 채우고 연도와 출처를 적는다', () => expect(financialSummary(r({ financials: { industry: '제조업' }, statements: [mid, y] }))).toEqual({ when: '2023년', note: '증권신고서의 최근 사업연도', rows: [['매출액', 100], ['영업이익', 20], ['순이익', -5], ['자기자본', 300]] }));
   it('사업연도 실적이 없고 분기나 반기뿐이면 한 해 실적이 아님을 밝힌다', () => expect(financialSummary(r({ statements: [mid] }))).toEqual({ when: '2024년', note: '증권신고서의 분기 또는 반기 누적', rows: [['매출액', 60], ['영업이익', undefined], ['순이익', 3], ['자기자본', undefined]] }));
   it('둘 다 없으면 연도와 출처를 적지 않고 미확인으로 둔다', () => { const f = financialSummary(r({})); expect(f.rows.every(([, v]) => v === undefined)).toBe(true); expect([f.when, f.note]).toEqual([undefined, '미확인']); });
+  const A = { end: '2018-12', src: 'report' as const, revenue: 10, operatingIncome: 2, netIncome: 1, equity: 5 };
+  it('신고서에 없으면 사업보고서의 값과 출처로 채운다 (시장만 옮긴 카카오)', () => expect(financialSummary(r({}), A)).toEqual({ when: '2018년', note: '사업보고서의 최근 사업연도', rows: [['매출액', 10], ['영업이익', 2], ['순이익', 1], ['자기자본', 5]] }));
+  it('신고서 값에 빈칸이 있거나 분기뿐이면 사업보고서, 모두 있으면 신고서', () => {
+    expect(financialSummary(r({ statements: [{ year: 2018, revenue: 10, equity: 5 }] }), A).note).toBe('사업보고서의 최근 사업연도');
+    expect(financialSummary(r({ statements: [{ year: 2019, interim: true, revenue: 3, operatingIncome: 1, netIncome: 1, equity: 5 }] }), A).note).toBe('사업보고서의 최근 사업연도');
+    expect(financialSummary(r({ statements: [{ year: 2018, revenue: 11, operatingIncome: 2, netIncome: 1, equity: 5 }] }), A).rows[0][1]).toBe(11);
+    expect(financialSummary(r({ statements: [{ year: 2018, operatingIncome: 2, netIncome: 1, equity: 5 }] }), { end: '2018-12', src: 'report', equity: 5 }).note).toBe('증권신고서의 최근 사업연도');
+  });
+  it('12월 결산이 아니면 결산한 달을 적고, 신고서에서 읽은 값은 신고서라고 적는다', () => expect(financialSummary(r({}), { ...A, end: '2017-09', src: 'filing' })).toMatchObject({ when: '2017년 9월 결산', note: '증권신고서의 최근 사업연도' }));
 });

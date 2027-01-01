@@ -19,11 +19,18 @@ export function latestFinancials(r: IpoRecord): LatestFinancials | undefined {
 }
 
 export interface FinancialSummary { when?: string; note: string; rows: [label: string, value: number | undefined][] }
-/** 기업 상세의 재무 요약 (백만원). 거래소에 낸 값이 먼저, 없으면 증권신고서의 최근 사업연도, 그것도 없으면 분기·반기 */
-export function financialSummary(r: IpoRecord): FinancialSummary {
-  const k = r.financials, s = r.statements?.find(x => !x.interim) ?? r.statements?.[0];
-  if (s && k?.revenue == null && k?.netIncome == null) return { when: `${s.year}년`, note: s.interim ? '증권신고서의 분기 또는 반기 누적' : '증권신고서의 최근 사업연도',
-    rows: [['매출액', s.revenue], ['영업이익', s.operatingIncome], ['순이익', s.netIncome], ['자기자본', s.equity]] };
+/** 상장 직전 사업연도의 실적 (백만원, data/annual-fin.json). 신고서가 없거나 다 읽지 못한 회사용. src는 읽은 문서 */
+export interface AnnualFin { /** 결산 연월 YYYY-MM */ end: string; src: 'report' | 'filing'; revenue?: number; operatingIncome?: number; netIncome?: number; equity?: number }
+const KEYS = ['revenue', 'operatingIncome', 'netIncome', 'equity'] as const, count = (x?: Partial<Record<typeof KEYS[number], number>>) => KEYS.filter(k => x?.[k] != null).length;
+/** 기업 상세의 재무 요약 (백만원). 거래소에 낸 값이 먼저, 없으면 증권신고서의 최근 사업연도, 거기 빈칸이 있으면 사업보고서, 그것도 없으면 분기·반기 */
+export function financialSummary(r: IpoRecord, annual?: AnnualFin): FinancialSummary {
+  const k = r.financials, full = r.statements?.find(x => !x.interim), s = full ?? r.statements?.[0], bare = k?.revenue == null && k?.netIncome == null;
+  const four = (x: Partial<Record<typeof KEYS[number], number>>): FinancialSummary['rows'] => [['매출액', x.revenue], ['영업이익', x.operatingIncome], ['순이익', x.netIncome], ['자기자본', x.equity]];
+  if (bare && annual && count(annual) > count(full)) {
+    const [y, m] = annual.end.split('-').map(Number);
+    return { when: m === 12 ? `${y}년` : `${y}년 ${m}월 결산`, note: `${annual.src === 'report' ? '사업보고서' : '증권신고서'}의 최근 사업연도`, rows: four(annual) };
+  }
+  if (s && bare) return { when: `${s.year}년`, note: s.interim ? '증권신고서의 분기 또는 반기 누적' : '증권신고서의 최근 사업연도', rows: four(s) };
   const rows: FinancialSummary['rows'] = [['매출액', k?.revenue], ['세전이익', k?.pretaxIncome], ['순이익', k?.netIncome], ['자기자본', k?.equity]];
   if (rows.every(([, v]) => v == null)) return { note: '미확인', rows };
   return { ...(r.dates.preReviewFiled ? { when: `${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년` } : {}), note: '예비심사 청구 때 낸 최근 사업연도 (연도는 추정)', rows };
