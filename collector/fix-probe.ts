@@ -7,5 +7,5 @@ const go = async (no: string) => {
     if (/자산총계/.test(p) && /매출액|영업수익|수익|순이익|순손익|순손실/.test(p)) t.push([xml.slice(Math.max(0, m.index! - 2500), m.index!).replace(/<[^>]+>|&cr;|&nbsp;/g, ' ').replace(/\s+/g, ' ').slice(-300), slim(m[0]).slice(0, 24000)]); }
   out[no] = t;
 };
-const t0 = Date.now(); await Promise.all(Array.from({ length: 5 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 2) { fail.push(n); break; } await new Promise(r => setTimeout(r, 1500)); } } } }));
+const t0 = Date.now(); await Promise.all(Array.from({ length: 3 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 4) { fail.push(n); break; } await new Promise(r => setTimeout(r, 4000)); } } } }));
 const e = Object.entries(out); for (let i = 0; i * 250 < e.length; i++) writeFileSync(`out/p${i}.json.gz`, gzipSync(JSON.stringify(Object.fromEntries(e.slice(i * 250, i * 250 + 250))))); writeFileSync('out/log.txt', `${e.length}건 ${Math.round((Date.now() - t0) / 1000)}초 실패 ${fail.join(',')}`);
