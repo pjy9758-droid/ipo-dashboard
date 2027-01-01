@@ -138,9 +138,9 @@ export function parseOfferingTerms(xml: string): OfferingTerms {
 }
 
 const ROWS: [keyof AnnualStatement, RegExp][] = [
-  ['currentAssets', /^유동자산/], ['assets', /^자산총계/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채총계/],
-  ['capital', /^자본금/], ['equity', /^자본총계/], ['revenue', /^(매출액|영업수익|수익\(매출액\))/],
-  ['operatingIncome', /^영업(이익|손실)/], ['netIncome', /^당기순(이익|손실)/],
+  ['currentAssets', /^유동자산/], ['assets', /^자산(?:총계|합계)/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채(?:총계|합계)/],
+  ['capital', /^자본금/], ['equity', /^자본(?:총계|합계)/], ['revenue', /^(매출액|영업수익|수익\(매출액\)|매출$|매출및지분법)/],
+  ['operatingIncome', /^영업(?:이익|손실|손익)/], ['netIncome', /^(?:연결)?(?:당기|분기|반기)(?:\(?(?:당기|분기|반기)\)?)?순(?:이익|손실|손익)/],
 ];
 const UNIT: Record<string, number> = { 원: 1e6, 천원: 1e3, 백만원: 1 };
 
@@ -152,31 +152,56 @@ function amount(s: string, div: number): number | undefined {
   return Math.round((neg ? -1 : 1) * Number(v) / div);
 }
 
-/** 요약재무정보 표 (자산총계·매출액이 있는 첫 표). 사업연도 열만, 최근 연도부터, 백만원.
+/** 회사 자신의 '요약재무정보' 항목. 신고서 앞쪽(투자위험, 인수인의 의견)에는 비교회사와 거래처의 재무표가 먼저 나온다 */
+function summarySection(xml: string): string | undefined {
+  const heads = [...xml.matchAll(/<TITLE\b[^>]*>([\s\S]*?)<\/TITLE>/gi)];
+  if (!heads.length) return xml;
+  const i = heads.findIndex(m => /요약(?:연결|별도)?재무(?:정보|제표|사항)/.test(m[1].replace(/<[^>]+>|&nbsp;|\s/g, '')));
+  return i < 0 ? undefined : xml.slice(heads[i].index!, heads[i + 1]?.index ?? undefined);
+}
+const lines = (html: string): string[] => html.replace(/<BR\s*\/?>|<\/P>|&cr;/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+/** 회사의 요약재무정보 (연결이 먼저 나오면 연결). 사업연도 열만, 최근 연도부터, 백만원. 자산이 부채와 자본의 합과 다른 해는 버린다.
  *  interim: true 이면 맨 앞에 분기·반기 열도 넣는다 (최근 주식수 계산용) */
 export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } = {}): AnnualStatement[] | undefined {
-  const $ = cheerio.load(xml, { xml: { xmlMode: true, lowerCaseTags: true } });
-  for (const tb of $('table').toArray()) {
-    const rows = $(tb).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(c => $(c).text().replace(/\s+/g, ' ').trim()));
-    const labels = rows.map(r => (r[0] ?? '').replace(/\s/g, ''));
-    if (!labels.some(l => /^자산총계/.test(l)) || !labels.some(l => /^(매출액|영업수익|수익\(매출액\))/.test(l))) continue;
-    const before = $(tb).prevAll().slice(0, 4).text();
-    const unit = /단위\s*:\s*(백만원|천원|원)/.exec(before + ' ' + rows.slice(0, 1).flat().join(' '))?.[1] ?? '원';
-    const head = rows[0];
-    const cols = head.map((h, i) => ({ i, year: Number(/(\d{4})/.exec(h)?.[1]), interim: /분기|반기/.test(h) }))
-      .filter(c => c.i > 0 && c.year && (opts.interim || !c.interim));
-    const out = cols.map(c => {
-      const st: AnnualStatement = { year: c.year, ...(c.interim ? { interim: true } : {}) };
-      for (const [key, re] of ROWS) {
-        const row = rows.find((r, k) => re.test(labels[k]));
-        const v = row?.[c.i] !== undefined ? amount(row[c.i], UNIT[unit]) : undefined;
-        if (v !== undefined) (st as unknown as Record<string, number>)[key] = v;
-      }
-      return st;
+  const sec = summarySection(xml);
+  if (!sec) return undefined;
+  let unit: string | undefined, out: AnnualStatement[] | undefined, width = 0;
+  for (const m of sec.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) {
+    const flat = (t: string) => t.replace(/<[^>]+>|&nbsp;|&cr;/gi, ' ');
+    const raw = [...m[0].matchAll(/<TR\b[^>]*>([\s\S]*?)<\/TR>/gi)].map(r => [...r[1].matchAll(/<T[DHEU]\b[^>]*>([\s\S]*?)<\/T[DHEU]>/gi)].map(c => lines(c[1])));
+    const u = [...`${flat(sec.slice(Math.max(0, m.index! - 1500), m.index!)).slice(-260)} ${raw.slice(0, 3).flat(2).join(' ')}`.matchAll(/단위\s*[:：]?\s*([^\s),\]]+)|\((백만원|천원|원)\)/g)].at(-1);
+    if (u) unit = u[1] ?? u[2];
+    // 여러 줄을 한 칸에 적은 줄은 나눈다. 이름과 값의 줄 수가 다르면 첫 줄만 믿는다
+    const rows = raw.flatMap((r): string[][] => {
+      const n = r[0]?.length ?? 0;
+      if (n < 2 || !r.slice(1).some(c => c.length > 1 && /\d/.test(c[1]))) return [[(r[0] ?? []).join(''), ...r.slice(1).map(c => c.join(' '))]];
+      const same = r.slice(1).every(c => c.length === n);
+      return same ? r[0].map((l, k) => [l, ...r.slice(1).map(c => c[k])]) : [[r[0][0], ...r.slice(1).map(c => c[0] ?? '')]];
     });
-    return out.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim));
+    const label = (r: string[]) => (r[0] ?? '').replace(/[\s[\]ㆍ·・\-Ⅰ-Ⅻ]|^[IVX]+\.|^\d+\.|<|>|&lt;|&gt;/g, '');
+    const bs = rows.findIndex(r => /^자산(총계|합계)|^자산의?총계/.test(label(r)));
+    if (out && bs >= 0) break;   // 두 번째 재무상태표(별도)부터는 보지 않는다
+    if (bs < 0 && !out) continue;
+    const div = unit ? UNIT[unit] : undefined;
+    if (!div) return undefined;
+    if (!out) {
+      width = rows[bs].length - 1;
+      const heads = rows.slice(0, bs).filter(r => r.length >= width && !/\d,\d{3}/.test(r.join(' ')));
+      const cols = Array.from({ length: width }, (_, k) => heads.map(r => r[r.length - width + k] ?? '').join(' '));
+      out = cols.map((h): AnnualStatement => {
+        const y = /(20\d\d)/.exec(h), months = [...h.matchAll(/20\d\d\s*[년.\-/]\s*(\d{1,2})/g)].map(x => Number(x[1]));
+        return { year: y ? Number(y[1]) : 0, ...(/분기|반기/.test(h) || (months.length && months.at(-1) !== 12) ? { interim: true } : {}) };
+      });
+    }
+    for (const [key, re] of ROWS) {
+      const row = rows.find(r => r.length === width + 1 && re.test(label(r)));
+      if (row) out.forEach((st, k) => { if (st[key as 'assets'] === undefined) { const v = amount(row[k + 1].split(' ')[0] === row[k + 1] ? row[k + 1] : row[k + 1].replace(/\s/g, ''), div); if (v !== undefined) (st as unknown as Record<string, number>)[key] = v; } });
+    }
+    if (out.some(st => st.revenue !== undefined || st.netIncome !== undefined)) break;
   }
-  return undefined;
+  const good = out?.filter(st => st.year && (opts.interim || !st.interim) && !(st.assets !== undefined && st.liabilities !== undefined && st.equity !== undefined && Math.abs(st.assets - st.liabilities - st.equity) > Math.max(3, st.assets * .005)));
+  return good?.length ? good.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim)) : undefined;
 }
 
 /** 정정 문서(발행조건확정 등)에 공모가 산정 요약표가 없어 배수·주당 평가가액이 빠지면 처음 신고서 값으로 채운다 (같은 평가모형일 때만) */
