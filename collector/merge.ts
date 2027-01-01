@@ -140,6 +140,11 @@ export function mergeSources(input: MergeInput, corpFill: CorpFill = {}, bandFil
   for (const r of records) r.id = makeRecordId(r.corpCode ?? nameKey(r.name), anchorDate(r)!);
   // id를 정한 뒤에 붙인다 (보충한 고유번호로 id가 바뀌지 않게)
   for (const r of records) if (!r.corpCode && corpFill[r.id]) r.corpCode = corpFill[r.id].corpCode;
+  // 신고서의 이름이 거래소 이름과 달라 위에서 못 이은 회사(AP위성통신과 AP위성): 고유번호와 제출 시기가 같으면 재무를 붙인다
+  for (const r of records) if (r.corpCode && !r.statements && r.dates.registrationFiled) {
+    const d = input.dart.find(x => x.corpCode === r.corpCode && x.statements?.length && Math.abs(daysBetween(x.registrationFiled, r.dates.registrationFiled!)) <= 60);
+    if (d) r.statements = d.statements;
+  }
   const { kept, moves } = joinRenamed(records);
   // KIND 공모기업 목록에 없는 신고서: 제출일과 수요예측일도 신고서에서 (이름 바뀐 회사를 합친 뒤에 본다)
   for (const d of input.dart) {

@@ -17,6 +17,12 @@ describe('parseStockRows', () => {
 });
 
 describe('updateLongPrices', () => {
+  it('최근 거래일 표가 잠깐 비어 와도 받아 둔 날보다 앞으로 돌아가지 않는다 (27.01.02 새벽: 12.30 표가 비어 12.29 종가로 되돌아감)', async () => {
+    const r = [{ id: 'z', name: 'z', market: 'KOSDAQ', listingType: 'general', dates: { listing: '2020-01-02' }, offer: { underwriters: [] }, results: {}, prices: {}, links: {} }] as never, asked: string[] = [];
+    const prev = { latest: '2026-12-30', now: { z: 10 }, close: { z: 8870 }, traded: { z: '2026-12-30' }, first: {}, byId: { z: { year2: { missing: true }, year3: { missing: true } } } } as never;
+    const out = await updateLongPrices(r, () => '111111', prev, '2027-01-02', async (_m, d) => { asked.push(d); return new Map(d === '2026-12-29' ? [['111111', { close: 8640, shares: 10, vol: 5 }]] : []) as never; }, 200);
+    expect([out.latest, out.close!.z, out.traded!.z]).toEqual(['2026-12-30', 8870, '2026-12-30']); expect(asked.some(d => d <= '2026-12-30')).toBe(false);
+  });
   const T = '2026-12-16';
   // a: 2023-03-10 상장 → 2년 2025-03-10(월), 3년 2026-03-10(화). b: 2025-06-02 상장 → 2년 아직
   const recs = [

@@ -147,6 +147,10 @@ describe('checkPrices (KIND 주가와 거래소 공식 종가)', () => {
     expect(checkPrices([r({ latest: 302, latestDate: T })], long({}))[0]).toMatchObject({ id: 'a', hide: 'latest', what: '현재가 302원, 거래소 종가 31,000원 (26.12.30)' });
     expect(checkPrices([r({ latest: 31000, latestDate: T })], long({}))).toEqual([]); expect(checkPrices([r({ latest: 302, latestDate: '2025-03-21' })], long({ traded: { a: '2025-03-21' } }))).toEqual([]);
   });
+  it('수십 곳이 한꺼번에 어긋나면 값이 아니라 종가표의 탈이다: 비우지 않고 한 줄로 알린다', () => {
+    const many = Array.from({ length: 60 }, (_, i) => ({ ...r({ latest: 302, latestDate: T }), id: `m${i}`, name: `회사${i}` })), l = long({ close: Object.fromEntries(many.map(x => [x.id, 31000])), traded: Object.fromEntries(many.map(x => [x.id, T])) });
+    const p = checkPrices(many, l); expect(p).toHaveLength(1); expect(p[0].hide).toBeUndefined(); expect(p[0].id).toBeUndefined(); expect(p[0]).toMatchObject({ name: '현재가', what: '60곳이 한꺼번에 거래소 종가표와 다름: 종가표 확인 필요 (값은 그대로 둠)' });
+  });
   it('첫날 수익률이 거래소 첫날 종가로 셈한 것과 다르면 막는다 (분할로 함께 조정된 값은 둔다)', () => {
     expect(checkPrices([r({ firstDayClose: 44017 })], long({ first: { a: 88000 } }))[0]).toMatchObject({ hide: 'first', what: '첫날 수익률 +100%, 거래소 종가로는 +300%' });
     expect(checkPrices([r({ firstDayClose: 44017, adjOfferPrice: 11004 })], long({ first: { a: 88000 } }))).toEqual([]);

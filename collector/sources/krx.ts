@@ -94,7 +94,8 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
     && (r.market === 'KOSPI' || r.market === 'KOSDAQ') && codeOf(r.id)), gen = all.filter(r => r.listingType === 'general');
   // 최근 거래일 상장주식수 (분할·무상증자 보정, 현재 시가총액)
   if (out.latest !== today) {
-    for (let d = today, i = 0; i < 10; i++, d = addDays(d, -1)) {
+    // 거래소가 최근 거래일 표를 잠깐 비워 줄 때가 있다: 받아 둔 날까지만 보고, 그보다 앞으로 돌아가지 않는다
+    for (let d = today, i = 0; i < 10 && (!prev.latest || d > prev.latest); i++, d = addDays(d, -1)) {
       const p = await table('KOSPI', d);
       if (p === undefined) break;
       if (!p?.size) continue;                     // 휴장이거나 아직 안 나온 날

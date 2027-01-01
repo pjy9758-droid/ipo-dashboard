@@ -321,3 +321,11 @@ describe('옛 이름 심사 기록과 새 이름 공모 기록이 따로 남던 
     for (const n of ['프레스티지바이오파마', '코오롱티슈진', '고스트스튜디오', '오렌지라이프', 'LB루셈', 'NPX', 'IBKS제19호스팩']) expect(records.filter(r => r.name === n), n).toHaveLength(1);
   }, 30_000);
 });
+
+describe('신고서의 이름이 거래소 이름과 다른 회사', () => {
+  const o = { name: '새이름', market: 'KOSDAQ', registrationFiled: '2016-01-18', subscriptionStart: '2016-02-23', subscriptionEnd: '2016-02-24', listing: '2016-03-04', underwriters: [] } as unknown as KindOffering;
+  const d = (x: object) => ({ corpCode: '00874803', name: '옛이름통신', rceptNo: '20160118000190', registrationFiled: '2016-01-18', underwriters: [], statements: [{ year: 2014, revenue: 5 }], ...x }) as unknown as DartOffering;
+  const id = mergeSources({ ...empty, offerings: [o] }).records[0].id, run = (x: object) => mergeSources({ ...empty, offerings: [o], dart: [d(x)] }, { [id]: { corpCode: '00874803' } } as never).records[0];
+  it('고유번호로 이어 재무를 붙인다 (AP위성통신 → AP위성)', () => expect(run({}).statements).toEqual([{ year: 2014, revenue: 5 }]));
+  it('다른 때의 공모에는 붙이지 않는다', () => expect(run({ registrationFiled: '2019-01-18' }).statements).toBeUndefined());
+});
