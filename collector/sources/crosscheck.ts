@@ -1,9 +1,10 @@
 import type { IpoRecord } from '../../src/lib/types';
+import type { RetailAudit } from './retail-audit';
 import type { FinalFile } from '../../src/lib/final-terms';
 import type { DartListRow } from './dart';
 import type { DemandAudit } from './demand-audit';
 import { offeredShares } from '../../src/lib/clean';
-import { daysBetween } from '../../src/lib/dates';
+import { addDays, daysBetween } from '../../src/lib/dates';
 import { normalizeName } from '../normalize';
 
 export interface Problem { name: string; what: string }
@@ -101,6 +102,28 @@ export function checkValues(records: IpoRecord[], from: string): Problem[] {
     if (al && (sum(0) > 101 || sum(1) < 95)) add(`배정 비율 합 ${sum(0) === sum(1) ? sum(0).toFixed(1) : `${sum(0).toFixed(1)}~${sum(1).toFixed(1)}`}%`);
   }
   return problems;
+}
+
+/** 청약수량이 청약금액과도 합계와도 안 맞지만, 원문에서 수량을 확인한 보고서 */
+const RETAIL_SEEN = new Set(['20190426000090' /* 한화에스비아이스팩: 합계 칸이 기관을 빠뜨리고 일반 수량만 적음 */, '20230217001632' /* 미래에셋비전스팩2호: 합계에서 기관 물량만 다르고 일반 수량은 합계와 이어짐 */]);
+/** 일반경쟁률을 증권발행실적보고서에서 다시 센 값과 맞댄다. unread는 아직 다시 세지 않은 보고서 */
+export function checkRetail(records: IpoRecord[], rows: { corpCode?: string; name: string; rceptNo: string; filed: string; retailCompetition?: number }[], file: FinalFile, audits: Record<string, RetailAudit>): { problems: Problem[]; unread: string[] } {
+  const problems: Problem[] = [], unread: string[] = [], n = (x: number) => x.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  for (const r of records) {
+    const v = r.results.retailCompetition, filed = r.dates.registrationFiled;
+    if (r.listingType === 'spac_merger' || (!filed && v == null)) continue;   // 일반 청약이 없음
+    // 정정 보고서는 상장 뒤에도 나온다. 같은 회사의 다른 공모와 섞이지 않게 여덟 달 안의 것만 본다
+    const own = rows.filter(x => x.retailCompetition !== undefined && (x.corpCode ? x.corpCode === r.corpCode : normalizeName(x.name) === normalizeName(r.name)) && x.filed >= (filed ?? '') && x.filed <= addDays(r.dates.listing ?? filed ?? x.filed, 240));
+    const no = own.map(x => x.rceptNo).sort().at(-1) ?? file[r.id]?.i;
+    if (!no) { if (v != null) problems.push({ name: r.name, what: `일반경쟁률 ${n(v)}대 1의 발행실적보고서를 찾을 수 없음` }); continue; }
+    const a = audits[no], add = (what: string) => problems.push({ name: r.name, what });
+    if (!a) { unread.push(no); continue; }
+    if (v == null) { if (a.comp !== undefined) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
+    if (a.comp === undefined) add(`일반경쟁률 ${n(v)}대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(${a.why})`);
+    else if (Math.abs(a.comp - v) > Math.max(.006, v * .001)) add(`일반경쟁률 사이트 ${n(v)}대 1, 발행실적보고서로 다시 세면 ${n(a.comp)}대 1`);
+    else if (a.weak && !RETAIL_SEEN.has(no)) add(`일반경쟁률 ${n(v)}대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음`);
+  }
+  return { problems, unread };
 }
 
 /** 신고서 안에서 숫자끼리 안 맞는 것을 원문에서 확인한 곳. 신고서가 스스로 적은 값을 그대로 쓴다 */

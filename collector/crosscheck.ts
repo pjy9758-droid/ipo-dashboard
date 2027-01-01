@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchDartList, fetchDocument } from './sources/dart';
 import { auditDemand, tablesOf, type DemandAudit } from './sources/demand-audit';
-import { checkDemand, checkReports, checkValues, crossCheck, isIpoFiling } from './sources/crosscheck';
+import { auditRetail, type RetailAudit } from './sources/retail-audit';
+import { checkDemand, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from './sources/crosscheck';
 import { loadRecords } from '../src/lib/data';
 import { addDays, todayKst } from '../src/lib/dates';
 
@@ -17,6 +18,11 @@ const demand = () => checkDemand(loadRecords(), read('raw').results, read('final
 for (const no of demand().unread) { const xml = await fetchDocument(no, process.env.DART_API_KEY!); if (xml) audits[no] = auditDemand(tablesOf(xml)); }
 writeFileSync('data/demand-audit.json', `{\n${Object.entries(audits).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 found.problems.push(...demand().problems);
+// 일반경쟁률: 새 발행실적보고서만 받아 다시 센다
+const retails: Record<string, RetailAudit> = read('retail-audit'), retail = () => checkRetail(loadRecords(), read('raw').results, read('final-terms').byId, retails);
+for (const no of retail().unread) { const xml = await fetchDocument(no, process.env.DART_API_KEY!); if (xml) retails[no] = auditRetail(tablesOf(xml), xml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')); }
+writeFileSync('data/retail-audit.json', `{\n${Object.entries(retails).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `"${k}":${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+found.problems.push(...retail().problems);
 for (const u of unknown) {
   const ipo = isIpoFiling((await fetchDocument(u.rceptNo, process.env.DART_API_KEY!)) ?? '');
   console.log(`사이트에 없는 신고서 ${u.name} ${u.filed}: ${ipo ? '상장 공모' : '상장 공모 아님'}`);
