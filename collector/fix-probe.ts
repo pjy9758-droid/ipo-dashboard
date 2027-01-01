@@ -6,5 +6,5 @@ const go = async (n: string) => {
     ts.push({ b, s: txt($(t).closest('section-1,section-2,section-3').children('title').first()), r: $(t).find('tr').toArray().slice(0, 60).map(tr => $(tr).find('td,th,te,tu').toArray().map(td => [txt(td).slice(0, 60), Number($(td).attr('colspan') ?? 1), Number($(td).attr('rowspan') ?? 1)])) }); }
   const all = $.root().text().replace(/\s+/g, ' '); out[n] = { h: all.slice(0, 120), t: ts, p: [...all.matchAll(/.{0,100}경쟁률.{0,80}/g)].map(m => m[0]).slice(0, 8) };
 };
-await Promise.all(Array.from({ length: 6 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { try { await go(n); } catch { try { await new Promise(r => setTimeout(r, 1500)); await go(n); } catch { fail.push(n); } } } }));
+await Promise.all(Array.from({ length: 3 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { try { await go(n); } catch { try { await new Promise(r => setTimeout(r, 8000)); await go(n); } catch { fail.push(n); } } } }));
 writeFileSync('out/tables.json.gz', gzipSync(JSON.stringify(out))); writeFileSync('out/log.txt', `${Object.keys(out).length} fail ${fail.join()}`);
