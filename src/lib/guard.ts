@@ -5,7 +5,7 @@ import { feeTotal } from './offer-fee';
 
 /** 올리기 전에 막는 장치. 이상한 값만 그 칸을 비우고(data/held.json), 이미 확인한 값이 갑자기 바뀌거나 사라지면 앞 값을 지킨다(data/confirmed.json).
  *  한 곳에서만 읽었다는 까닭만으로는 비우지 않는다 */
-export const GUARDED = { finalPrice: '공모가', amount: '공모금액', band: '희망가', allotment: '배정', ic: '기관경쟁률', lock: '확약 비율', retail: '일반경쟁률', fee: '인수수수료', first: '첫날 수익률', month1: '1개월 수익률', month3: '3개월 수익률', month6: '6개월 수익률', year1: '1년 수익률', latest: '현재가', float: '유통물량', valuation: '평가 내용' } as const;
+export const GUARDED = { finalPrice: '공모가', amount: '공모금액', band: '희망가', allotment: '배정', ic: '기관경쟁률', lock: '확약 비율', retail: '일반경쟁률', fee: '인수수수료', first: '첫날 수익률', month1: '1개월 수익률', month3: '3개월 수익률', month6: '6개월 수익률', year1: '1년 수익률', latest: '현재가', float: '유통물량', valuation: '평가 내용', bids: '신청가격 분포' } as const;
 export type GuardField = keyof typeof GUARDED;
 export interface Held { why: string; keep?: number[] }
 export type HeldFile = Record<string, Partial<Record<GuardField, Held>>>;
@@ -77,7 +77,7 @@ export function applyHeld(records: IpoRecord[], held: HeldFile): IpoRecord[] {
       // 인수인이 여럿이면 앞 값의 몫을 나눌 수 없으니 합계만 되살린다
       else if (f === 'fee') { offer.syndicate = offer.syndicate?.map(({ fee: _, ...m }) => m); if (keep && offer.syndicate?.length === 1) offer.syndicate = [{ ...offer.syndicate[0], fee: keep[0] }]; else set(offer, 'feeKrw', keep && !offer.syndicate?.length ? keep[0] : undefined); }
       else if (f === 'ic') set(results, 'institutionalCompetition', keep?.[0]); else if (f === 'lock') set(results, 'lockupRatio', keep?.[0]); else if (f === 'retail') set(results, 'retailCompetition', keep?.[0]);
-      else if (f === 'valuation') { if (offer.valuation) { const { perShare: _, discount: __, multiple: ___, ...v } = offer.valuation; offer.valuation = v; } }
+      else if (f === 'bids') delete results.bids; else if (f === 'valuation') { if (offer.valuation) { const { perShare: _, discount: __, multiple: ___, ...v } = offer.valuation; offer.valuation = v; } }
       else if (f === 'latest') { delete prices.latest; delete prices.latestDate; }
       else if (isPrice(f)) { const b = offerBase(r); set(prices, PRICE[f], keep && b ? Math.round(b * (1 + keep[0])) : undefined); }
     }

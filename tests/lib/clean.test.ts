@@ -79,3 +79,13 @@ describe('상장 승인인데 상장일이 빈 회사', () => {
   });
   it('회사 이름의 (주), ㈜, 주식회사는 뗀다', () => { expect(['(주)태석광학', '(주) 이녹스에코엠', '호전실업㈜', '에스지이주식회사', '주식회사 가나', '주성엔지니어링'].map(name => one({ id: name, name }).name)).toEqual(['태석광학', '이녹스에코엠', '호전실업', '에스지이', '가나', '주성엔지니어링']); });
 });
+
+describe('요약 재무제표의 이상한 값', () => {
+  const r = (statements: object[], results = {}) => cleanRecords([{ id: 'a', name: '가', listingType: 'general', dates: { listing: '2024-01-02' }, offer: {}, prices: {}, results, statements } as never])[0];
+  it('단위를 잘못 읽었거나 여러 칸이 붙어 자산이 부채와 자본의 합과 다르면 그 해를 비운다 (에코프로비엠, 애경산업)', () => {
+    expect(r([{ year: 2018, assets: 220771, liabilities: 102930, equity: 117780, revenue: 6289795012438291 }]).statements).toBeUndefined();
+    expect(r([{ year: 2015, assets: 1, liabilities: 1, equity: 0, revenue: 1 }]).statements).toBeUndefined();
+    expect(r([{ year: 2023, assets: 50000, liabilities: 20000, equity: 30001, revenue: 41000 }, { year: 2022, assets: 5, liabilities: 534, equity: 529 }]).statements).toEqual([{ year: 2023, assets: 50000, liabilities: 20000, equity: 30001, revenue: 41000 }]);
+  });
+  it('신청가격 분포가 모두 0이면 비운다 (엔에이치스팩25호)', () => expect(r([], { bids: { above: 0, top: 0, within: 0, bottom: 0, below: 0 } }).results.bids).toBeUndefined());
+});

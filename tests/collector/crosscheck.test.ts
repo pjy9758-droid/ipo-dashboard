@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkDemand, checkFees, checkFloat, checkPrices, checkValuation, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkFees, checkFloat, checkPrices, checkValuation, checkBids, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -169,3 +169,12 @@ describe('checkValuation (평가가액, 할인율, 희망가)', () => {
   it('희망가 하단만 있으면 알린다', () => expect(checkValuation([r({ priceBandHigh: undefined })], '2026-01-01')[0]).toEqual({ name: '가', what: '희망공모가 상단이 없음 (하단 5,400원)' }));
 });
 it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 할인율이 모두 평가가액, 희망가와 맞고 희망가가 짝이 맞는다', () => expect(checkValuation(loadRecords({ held: false }), '2016-01-01')).toEqual([]));
+
+describe('checkBids (신청가격 분포)', () => {
+  const r = (b: object) => rec({ id: 'a', name: '가', dates: { listing: '2026-12-10' }, results: { bids: { above: 0, top: 0, within: 0, bottom: 0, below: 0, ...b } } } as never);
+  it('모두 0이거나 기관 수보다 클 수 없는 수(수량을 건수로 읽음)면 막는다', () => {
+    expect(checkBids([r({})], '2026-01-01')).toEqual([{ name: '가', id: 'a', hide: 'bids', what: '신청가격 분포가 모두 0건' }]);
+    expect(checkBids([r({ within: 4102000 })], '2026-01-01')[0]).toMatchObject({ hide: 'bids', what: '신청가격 분포 합이 4,102,000건' }); expect(checkBids([r({ above: 2100, top: 57 })], '2026-01-01')).toEqual([]);
+  });
+});
+it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 신청가격 분포에 이상한 수가 없다', () => expect(checkBids(loadRecords({ held: false }), '2016-01-01')).toEqual([]));

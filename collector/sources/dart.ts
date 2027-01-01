@@ -1,3 +1,4 @@
+import { readBids } from './bid-mix';
 import type { Syndicate } from '../../src/lib/types';
 import { normalizeName } from '../normalize';
 import * as cheerio from 'cheerio';
@@ -175,20 +176,9 @@ export function parseDartDemandResult(xml: string): DemandResult {
         if (p !== undefined) out.lockupRatio = p / 100;
       } else if (rows.some(r => r.some(c => /외국|해외|기관투자자/.test(c))) && rows.some(r => label(r) === '합계')) { lockTables.push(rows); lastLock = ti; }
     }
-    // 신청가격 분포: 각 줄의 마지막 두 칸이 합계 건수·수량. 정정 문서면 마지막 표가 남는다
+    // 신청가격 분포: 정정 문서면 마지막 표가 남는다
     if (before.includes('신청가격분포')) {
-      const bids: BidMix = { above: 0, top: 0, within: 0, bottom: 0, below: 0 };
-      let seen = false;
-      for (const r of rows) {
-        const l = label(r);
-        if (!l.startsWith('밴드')) continue;
-        const k: keyof BidMix = l.includes('상단초과') ? 'above' : l === '밴드상단' ? 'top' : l.includes('하단미만') ? 'below' : l === '밴드하단' ? 'bottom' : 'within';
-        // 합계 건수 칸이 비어 있는('-') 문서도 있다: 그때는 투자자 구분별 건수(1, 3, 5…번째 칸)를 더한다
-        const total = parseNumber(r[r.length - 2]);
-        bids[k] += total ?? r.slice(1, -2).filter((_, i) => i % 2 === 0).reduce((n, c) => n + (parseNumber(c) ?? 0), 0);
-        seen = true;
-      }
-      if (seen) out.bids = bids;
+      const bids = readBids(rows); if (bids) out.bids = bids;
     }
   }
   // 확약 표는 '국내 기관'과 '외국 기관 + 합계'로 나뉘어 실리기도 한다.

@@ -1,4 +1,4 @@
-import type { IpoRecord } from './types';
+import type { AnnualStatement, IpoRecord } from './types';
 import type { Holding } from './holdings';
 import { daysBetween } from './dates';
 
@@ -28,6 +28,12 @@ const NO_OFFERING = new Set(['ne004285d-20190114']);
 /** 화면에 쓰는 회사 이름: 앞뒤의 (주), ㈜, 주식회사를 뗀다 */
 const bareName = (n: string): string => n.replace(/^\s*(?:\(주\)|㈜|주식회사)\s*|\s*(?:\(주\)|㈜|주식회사)\s*$/g, '') || n;
 
+/** 요약 재무제표의 한 해(백만원): 단위를 잘못 읽었거나 여러 칸이 붙은 값이면 자산이 부채와 자본의 합과 다르거나 크기가 터무니없다 */
+const saneStatement = (s: AnnualStatement): boolean => {
+  const { assets: a, liabilities: l, equity: e } = s;
+  return a != null && l != null && e != null && a >= 300 && Math.abs(a - l - e) <= Math.max(3, a * .01) && [s.revenue, s.operatingIncome, s.netIncome, s.capital, s.currentAssets, s.currentLiabilities].every(v => v == null || Math.abs(v) <= a * 50);
+};
+
 /** 출처 원문의 오타와 잘못 붙은 값을 화면·통계에 쓰기 전에 바로잡는다. 확실한 것만 고치고, 믿을 수 없는 값은 비운다 */
 export function cleanRecords(records: IpoRecord[], corps: { name: string; listed: string }[] = []): IpoRecord[] {
   const listed = new Map(corps.map(c => [key(c.name), c.listed]));
@@ -53,6 +59,8 @@ export function cleanRecords(records: IpoRecord[], corps: { name: string; listed
     if (r.listingType === 'spac_merger' && (r.reviewOutcome === 'withdrawn' || r.reviewOutcome === 'rejected') && d.listing) { delete d.listing; r = { ...r, prices: {} }; }
     const ic = r.results.institutionalCompetition;
     if (ic != null && (ic <= 0 || ic > 5000)) delete r.results.institutionalCompetition;   // 소수점이 빠지거나 0으로 읽힌 값
+    if (r.results.bids && !Object.values(r.results.bids).some(Boolean)) delete r.results.bids;
+    if (r.statements) { const ok = r.statements.filter(saneStatement); if (ok.length < r.statements.length) { r = { ...r, statements: ok }; if (!ok.length) delete r.statements; } }
     if (r.results.lockupRatio === 1) delete r.results.lockupRatio;   // 모든 기관이 확약하는 일은 없다: 표의 합계 줄을 잘못 읽은 값
     const { priceBandLow: lo, priceBandHigh: hi, finalPrice: p } = o;
     if (lo != null && hi != null) {

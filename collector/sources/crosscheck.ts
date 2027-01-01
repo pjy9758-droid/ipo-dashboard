@@ -213,3 +213,11 @@ export function checkValuation(records: IpoRecord[], since: string): Problem[] {
     return Math.abs(d[0] - a) > 4 || Math.abs(d.at(-1)! - b) > 4 ? [{ name: r.name, id: r.id, hide: 'valuation', what: `할인율 ${d[0]}~${d.at(-1)}%, 평가가액 ${p.toLocaleString('en-US')}원과 희망가로는 ${a.toFixed(1)}~${b.toFixed(1)}%` }] : [];
   });
 }
+
+/** 신청가격 분포: 참여 기관은 많아야 2천여 곳이다. 만 건을 넘으면 수량을 건수로 읽은 것이다 */
+export function checkBids(records: IpoRecord[], since: string): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const b = r.results.bids, n = b ? Object.values(b).reduce((x, y) => x + y, 0) : 1;
+    return b && (r.dates.listing ?? r.dates.registrationFiled ?? '') >= since && (!n || n > 10_000) ? [{ name: r.name, id: r.id, hide: 'bids', what: n ? `신청가격 분포 합이 ${n.toLocaleString('en-US')}건` : '신청가격 분포가 모두 0건' }] : [];
+  });
+}
