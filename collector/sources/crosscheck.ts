@@ -1,5 +1,6 @@
 import type { IpoRecord } from '../../src/lib/types';
 import { feeTotal, type FeeFile } from '../../src/lib/offer-fee';
+import type { LongPrices } from '../../src/lib/yearly';
 import type { FloatFile } from './float';
 import type { SplitFile } from '../../src/lib/offer-split';
 import type { GuardField } from '../../src/lib/guard';
@@ -123,7 +124,8 @@ export function checkRetail(records: IpoRecord[], rows: { corpCode?: string; nam
     if (!no) { if (v != null) problems.push({ name: r.name, what: `일반경쟁률 ${n(v)}대 1의 발행실적보고서를 찾을 수 없음` }); continue; }
     const a = audits[no], add = (what: string, hide?: GuardField) => problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) });
     if (!a) { unread.push(no); continue; }
-    if (v == null) { if (a.comp !== undefined) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
+    // 거둔 첫 신고서의 기록이면, 이 보고서는 같은 회사가 다시 낸 신고서의 것이다
+    if (v == null) { if (a.comp !== undefined && !(r.corpCode && records.some(x => x !== r && x.corpCode === r.corpCode && x.results.retailCompetition != null && (x.dates.registrationFiled ?? '') > (filed ?? '')))) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
     if (a.comp === undefined) add(`일반경쟁률 ${n(v)}대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(${a.why})`, 'retail');
     else if (Math.abs(a.comp - v) > Math.max(.006, v * .001)) add(`일반경쟁률 사이트 ${n(v)}대 1, 발행실적보고서로 다시 세면 ${n(a.comp)}대 1`, 'retail');
     else if (a.weak && !RETAIL_SEEN.has(no)) add(`일반경쟁률 ${n(v)}대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음`, 'retail');
@@ -185,5 +187,17 @@ export function checkFloat(records: IpoRecord[], float: FloatFile, split: SplitF
     if (n.some((x, i) => i > 0 && x < n[i - 1]) || n.at(-1)! > e.total) return bad('의 누적 주식 수가 앞뒤가 안 맞음');
     if (t && (e.total < t * .97 || e.total > t * 1.7 || n[0] > t)) return bad(`의 총 ${num(e.total)}주, 거래소 상장주식 ${num(t)}주`);
     return [];
+  });
+}
+
+/** 주가: KIND의 현재가와 첫날 수익률을 거래소 공식 종가와 맞댄다. 거래가 멈춘 회사의 기준가격은 거래된 값이 아니라 보지 않는다 */
+export function checkPrices(records: IpoRecord[], long: LongPrices): Problem[] {
+  const won = (x: number) => `${x.toLocaleString('en-US')}원`, pct = (x: number) => `${x >= 1 ? '+' : ''}${Math.round((x - 1) * 100)}%`;
+  return records.flatMap((r): Problem[] => {
+    const p = r.prices, c = long.close?.[r.id], first = long.first?.[r.id], offer = r.offer.finalPrice, out: Problem[] = [];
+    if (p.latest && c && p.latestDate === long.latest && long.traded?.[r.id] === long.latest && p.latest !== c)
+      out.push({ name: r.name, id: r.id, hide: 'latest', what: `현재가 ${won(p.latest)}, 거래소 종가 ${won(c)} (${long.latest!.slice(2).replace(/-/g, '.')})` });
+    if (p.firstDayClose && first && offer) { const a = p.firstDayClose / (p.adjOfferPrice ?? offer), b = first / offer; if (Math.abs(a / b - 1) > .005) out.push({ name: r.name, id: r.id, hide: 'first', what: `첫날 수익률 ${pct(a)}, 거래소 종가로는 ${pct(b)}` }); }
+    return out;
   });
 }

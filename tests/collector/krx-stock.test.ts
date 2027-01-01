@@ -8,7 +8,7 @@ const fx = (f: string) => JSON.parse(readFileSync(`tests/fixtures/krx/${f}`, 'ut
 describe('parseStockRows', () => {
   it('reads close and listed shares by short code', () => {
     const m = parseStockRows(fx('sto_ksq_bydd_trd.json'));
-    expect(m.get('060310')).toEqual({ close: 1242, shares: 53059040 });
+    expect(m.get('060310')).toMatchObject({ close: 1242, shares: 53059040, vol: expect.any(Number) });
     expect(m.size).toBe(3);
   });
   it('a holiday gives an empty table', () => {
@@ -54,6 +54,17 @@ describe('updateLongPrices', () => {
   it('keeps the listed shares of SPACs, REITs and transfers too, without their long-run prices', async () => {
     const out = await updateLongPrices([rec({ id: 'a', listingType: 'spac', market: 'KOSDAQ', dates: { listing: '2023-03-10' } })], id => codes[id], { byId: {}, now: {} }, T, fetchTable, 200);
     expect(out.now).toEqual({ a: 300 }); expect(out.byId).toEqual({});
+  });
+  it('최근 종가와 마지막 거래일을 함께 적는다. 거래가 멈춘 날과 시세가 없는 날은 앞의 거래일을 지킨다', async () => {
+    const day = { '111110': { close: 302, shares: 300, vol: 9 }, '222220': { close: 6040, shares: 1, vol: 0 } };
+    const out = await updateLongPrices(recs, id => codes[id], { byId: {}, now: {}, traded: { b: '2025-03-21', gone: '2024-01-11' } }, T, async (m, d) => new Map(Object.entries(d === T ? (m === 'KOSDAQ' ? day : { '333330': { close: 70, shares: 10, vol: 1 } }) : {})), 200);
+    expect(out.close).toEqual({ a: 302, b: 6040, moved: 70 }); expect(out.traded).toEqual({ a: T, b: '2025-03-21', gone: '2024-01-11', moved: T });
+  });
+  it('최근 30일 안에 상장한 회사는 첫날 종가를 한 번만 적는다', async () => {
+    const r = [rec({ id: 'a', market: 'KOSDAQ', dates: { listing: '2026-12-10' } })], days: string[] = [];
+    const get = async (m: string, d: string) => { days.push(`${m} ${d}`); return new Map(Object.entries({ '111110': { close: d === '2026-12-10' ? 88000 : 90000, shares: 5, vol: 1 } })); };
+    const out = await updateLongPrices(r, id => codes[id], { byId: {}, now: {} }, T, get, 200); expect(out.first).toEqual({ a: 88000 });
+    days.length = 0; await updateLongPrices(r, id => codes[id], out, T, get, 200); expect(days).toEqual([]);
   });
   it('does not fetch dates it already has, and stops at the call limit', async () => {
     const prev: LongPrices = { latest: T, now: { a: 300 }, byId: { a: { year2: { date: '2025-03-10', close: 2000, shares: 100 } } } };

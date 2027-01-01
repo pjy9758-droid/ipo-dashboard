@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkDemand, checkFees, checkFloat, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkFees, checkFloat, checkPrices, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -139,4 +139,23 @@ describe('checkFloat (유통물량과 거래소 상장주식 수)', () => {
 });
 it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 유통물량이 모두 거래소 상장주식 수와 맞는다', () => {
   const j = (x: string) => JSON.parse(readFileSync(`data/${x}.json`, 'utf-8')).byId; expect(checkFloat(loadRecords({ held: false }), j('float'), j('offer-split'))).toEqual([]);
+});
+
+describe('checkPrices (KIND 주가와 거래소 공식 종가)', () => {
+  const T = '2026-12-30', r = (prices: object, listing = '2026-12-10') => rec({ id: 'a', name: '가', dates: { listing }, offer: { underwriters: [], finalPrice: 22000 }, prices } as never), long = (x: object) => ({ latest: T, now: { a: 1 }, byId: {}, close: { a: 31000 }, traded: { a: T }, ...x });
+  it('같은 날 현재가가 거래소 종가와 다르면 막고, 같거나 거래가 멈춘 회사면 둔다', () => {
+    expect(checkPrices([r({ latest: 302, latestDate: T })], long({}))[0]).toMatchObject({ id: 'a', hide: 'latest', what: '현재가 302원, 거래소 종가 31,000원 (26.12.30)' });
+    expect(checkPrices([r({ latest: 31000, latestDate: T })], long({}))).toEqual([]); expect(checkPrices([r({ latest: 302, latestDate: '2025-03-21' })], long({ traded: { a: '2025-03-21' } }))).toEqual([]);
+  });
+  it('첫날 수익률이 거래소 첫날 종가로 셈한 것과 다르면 막는다 (분할로 함께 조정된 값은 둔다)', () => {
+    expect(checkPrices([r({ firstDayClose: 44017 })], long({ first: { a: 88000 } }))[0]).toMatchObject({ hide: 'first', what: '첫날 수익률 +100%, 거래소 종가로는 +300%' });
+    expect(checkPrices([r({ firstDayClose: 44017, adjOfferPrice: 11004 })], long({ first: { a: 88000 } }))).toEqual([]);
+  });
+});
+it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 현재가가 모두 거래소 종가와 같다', () => { expect(checkPrices(loadRecords({ held: false }), JSON.parse(readFileSync('data/long-prices.json', 'utf-8')))).toEqual([]); });
+
+it('거둔 첫 신고서의 기록은, 같은 회사가 다시 낸 신고서의 일반경쟁률을 빠진 값으로 알리지 않는다 (츌립앤사이언스)', () => {
+  const r = (id: string, filed: string, more: object) => rec({ id, name: '가', corpCode: '1', dates: { registrationFiled: filed }, ...more } as never), rows = [{ corpCode: '1', name: '가', rceptNo: '20200914000368', filed: '2020-09-14', retailCompetition: 1251.29 }], audits = { '20200914000368': { comp: 1251.29 } } as never;
+  const old = r('a', '2020-02-21', {}), done = r('b', '2020-08-10', { dates: { registrationFiled: '2020-08-10', listing: '2020-09-16' }, results: { retailCompetition: 1251.29 } });
+  expect(checkRetail([old, done], rows, {}, audits).problems).toEqual([]); expect(checkRetail([old], rows, {}, audits).problems).toHaveLength(1);
 });

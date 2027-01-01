@@ -1,14 +1,18 @@
 import type { IpoRecord } from './types';
+import { addDays } from './dates';
 import { returnOf } from './format';
 
 /** KRX 지수 종가: 시장 → 날짜(YYYY-MM-DD) → 종가. latest 는 가장 최근 거래일 */
 export interface IndexData { latest?: string; KOSPI: Record<string, number>; KOSDAQ: Record<string, number> }
 export const INDEX_LABEL = { KOSPI: '코스피', KOSDAQ: '코스닥' } as const;
 
-/** 상장일 종가 대비 최근 거래일 종가로 본 같은 시장 지수 수익률 */
+/** 상장폐지되거나 거래가 멈춘 지 2주가 넘은 회사의 마지막 거래일. 거래 중이면 undefined */
+export const stoppedOn = (r: IpoRecord, latest?: string): string | undefined => { const d = r.prices.latestDate; return d && latest && d < addDays(latest, -14) ? d : undefined; };
+
+/** 상장일 종가 대비 최근 거래일(거래가 멈춘 회사는 마지막 거래일) 종가로 본 같은 시장 지수 수익률 */
 export function indexReturn(r: IpoRecord, idx?: IndexData): number | undefined {
   if (!idx?.latest || !r.dates.listing || (r.market !== 'KOSPI' && r.market !== 'KOSDAQ')) return undefined;
-  const base = idx[r.market][r.dates.listing], end = idx[r.market][idx.latest];
+  const base = idx[r.market][r.dates.listing], end = idx[r.market][stoppedOn(r, idx.latest) ?? idx.latest];
   return base && end ? end / base - 1 : undefined;
 }
 

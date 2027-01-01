@@ -1,24 +1,12 @@
-/** KIND의 기간별 주가를 거래소 종가와 맞댄다. 종가는 메모리에서만 쓰고, 어긋난 회사의 비교 결과만 남긴다 */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { IpoRecord } from '../src/lib/types'; import { addDays, addMonths } from '../src/lib/dates'; import { normalizeName } from './normalize'; import { parseStockRows } from './sources/krx';
-mkdirSync('out', { recursive: true }); const KEY = process.env.KRX_API_KEY!, t0 = Date.now(), log: string[] = [];
-const R = (JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[]).filter(r => r.dates.listing && r.dates.listing >= '2016-01-01' && r.prices.firstDayClose), raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')).prices as { name: string; stockCode?: string; listing?: string }[];
-const code = new Map(raw.filter(p => p.stockCode).map(p => [normalizeName(p.name), p.stockCode!]));
-const want = new Set([...code.values()]); const days: string[] = []; for (let d = '2016-01-04'; d <= '2026-12-30'; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
-const px = new Map<string, Map<string, number>>(), nm = new Map<string, string>(), tr = new Map<string, [string, number]>(), se = new Map<string, string>(); const bad: string[] = []; let rows = 0, sample = '';
-const jobs = days.flatMap(d => ['stk', 'ksq'].map(m => [d, m] as const)); let i = 0;
-await Promise.all(Array.from({ length: 6 }, async () => { while (i < jobs.length) { const [d, m] = jobs[i++]; for (let k = 0; ; k++) try {
-  const res = await fetch(`https://data-dbg.krx.co.kr/svc/apis/sto/${m}_bydd_trd?basDd=${d.replace(/-/g, '')}`, { headers: { AUTH_KEY: KEY }, signal: AbortSignal.timeout(30000) }); if (!res.ok) throw new Error('HTTP ' + res.status);
-  const j = await res.json(); const list = (j.OutBlock_1 ?? []) as Record<string, string>[]; rows += list.length; if (!sample && list[0]) sample = Object.keys(list[0]).join();
-  for (const x of list) { const c = x.ISU_CD.length === 12 ? x.ISU_CD.slice(3, 9) : x.ISU_CD; const v = Number(x.TDD_CLSPRC.replace(/,/g, '')); if (v) { if (!px.has(c)) px.set(c, new Map()); px.get(c)!.set(d, v); nm.set(c, x.ISU_NM); if (x.ACC_TRDVOL !== '0' && d > (tr.get(c)?.[0] ?? '')) tr.set(c, [d, v]); if (d > (se.get(c) ?? '')) se.set(c, d); } } break;
-} catch (e) { if (k > 3) { bad.push(`${d}${m} ${String(e).slice(0, 60)}`); break; } await new Promise(r => setTimeout(r, 1500 * (k + 1))); } } }));
-
-const first = new Map<string, string[]>(); for (const [c, p] of px) { const d = [...p.keys()].sort()[0]; if (d > '2016-01-04') first.set(d, [...(first.get(d) ?? []), c]); }
-const corp = new Map((JSON.parse(readFileSync('data/corp-list.json', 'utf-8')) as { name: string; code: string }[]).map(c => [normalizeName(c.name), c.code]));
-const out: Record<string, unknown> = {}, missing: unknown[] = [];
-for (const r of R) { const L = r.dates.listing!, v0 = r.prices.firstDayClose!, f = (r.prices.adjOfferPrice ?? r.offer.finalPrice ?? 1) / (r.offer.finalPrice ?? 1), n = normalizeName(r.name);
-  let how = 'name', c = [code.get(n), corp.get(n)].find(x => x && px.get(x)?.has(L));
-  if (!c) { const m = (first.get(L) ?? []).filter(x => Math.abs(px.get(x)!.get(L)! * f / v0 - 1) < .003); if (m.length === 1) { c = m[0]; how = 'price'; } }
-  if (!c) { missing.push([r.id, r.name, L]); continue; } out[r.id] = { c, how, n: r.name, k: nm.get(c), t: tr.get(c), s: se.get(c), l: r.prices.latest, first: [...px.get(c)!.keys()].sort()[0], L }; }
-writeFileSync('out/px.json', JSON.stringify({ out, missing }));
-writeFileSync('out/log.txt', `줄 ${rows} ${Math.round((Date.now() - t0) / 1000)}초 실패 ${bad.length}\n찾음 ${Object.keys(out).length} 못 찾음 ${missing.length}\n`);
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fetchDocument } from './sources/dart';
+const K = process.env.DART_API_KEY!; mkdirSync('out', { recursive: true }); const nos: string[] = JSON.parse(readFileSync('collector/fixlist.json', 'utf-8')), out: Record<string, unknown> = {}, fail: string[] = [];
+const slim = (t: string) => t.replace(/<(\/?)(\w[\w-]*)([^>]*)>/g, (_, c, n, a) => (/^(TABLE|TR|T[DHUE])$/i.test(n) ? `<${c}${n.toUpperCase()}${(a.match(/\b(?:ROWSPAN|COLSPAN)\s*=\s*"?\d+"?/gi) ?? []).filter((x: string) => !/=\s*"?1"?$/.test(x)).map((x: string) => ' ' + x).join('')}>` : ' ')).replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' ');
+const go = async (no: string) => {
+  const xml = (await fetchDocument(no, K)) ?? ''; if (!xml) throw new Error('empty'); const val: string[] = [], bid: string[] = [];
+  for (const m of xml.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) { const t = m[0]; if (t.length > 400000) continue; const p = t.replace(/<[^>]+>|&cr;|\s/g, '');
+    if (/할인율|평가가액|평가가치|희망공모가|적용배수|적용PER|적용EV|적용PSR|적용PBR/i.test(p) && /\d,\d{3}/.test(p) && p.length < 2600) val.push(slim(t)); else if (/밴드|신청가격|희망공모가액?상단|상위25|이상~|미만~|초과/.test(p) && /참여|건수|수량/.test(p) && p.length < 6000) bid.push(slim(t)); }
+  const all = xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' '), pick = (re: RegExp, k: number) => [...new Set([...all.matchAll(re)].map(m => m[0].trim()))].slice(-k);
+  out[no] = { val: [...new Set(val)].slice(-24), bid: [...new Set(bid)].slice(-8), bs: pick(/.{0,90}희망\s?공모\s?(?:가액|가격|가).{0,120}/g, 16), ds: pick(/.{0,150}할인율.{0,150}/g, 16), ps: pick(/.{0,110}(?:주당\s?평가\s?(?:가액|가치|가격)|평가\s?가액).{0,110}/g, 12), ts: pick(/.{0,160}(?:평가\s?등급|[""'']?(?:AAA?|BBB?)[""'']?\s?등급).{0,160}/g, 10) };
+};
+const t0 = Date.now(); await Promise.all(Array.from({ length: 5 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 2) { fail.push(n); break; } await new Promise(r => setTimeout(r, 4000 * (k + 1))); } } } }));
+const e = Object.entries(out); for (let i = 0; i * 250 < e.length; i++) writeFileSync(`out/p${i}.json.gz`, gzipSync(JSON.stringify(Object.fromEntries(e.slice(i * 250, i * 250 + 250))))); writeFileSync('out/log.txt', `${e.length}건 ${Math.round((Date.now() - t0) / 1000)}초 fail ${fail.join()}`);

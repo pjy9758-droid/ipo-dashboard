@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 종목번호와 마지막 거래일 찾기
-        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
+      - name: 평가와 희망가, 신청가격 대목
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
         run: npx tsx collector/fix-probe.ts
       - name: Save responses to probe-data branch
         run: |
@@ -25,4 +25,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
 # 1798755438
 # 1798755744
-# 1798787882
+# 1798791462

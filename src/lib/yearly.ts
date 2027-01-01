@@ -116,7 +116,8 @@ export const HORIZONS: { key: Horizon | LongKey; label: string; months: number }
 ];
 export type LongKey = 'year2' | 'year3';
 export type LongPoint = { date: string; close: number; shares: number } | { missing: true };
-export interface LongPrices { latest?: string; now: Record<string, number>; byId: Record<string, { year2?: LongPoint; year3?: LongPoint }> }
+/** now·close: 최근 거래일의 상장주식수와 종가. traded: 마지막으로 거래된 날. first: 상장 첫날 종가. 모두 거래소 공식 값 */
+export interface LongPrices { latest?: string; now: Record<string, number>; close?: Record<string, number>; traded?: Record<string, string>; first?: Record<string, number>; byId: Record<string, { year2?: LongPoint; year3?: LongPoint }> }
 
 /**
  * KRX 종가(수정 전)로 본 확정공모가 대비 수익률. 분할·무상증자가 있으면(수정 공모가 ≠ 확정공모가)

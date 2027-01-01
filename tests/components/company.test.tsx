@@ -177,6 +177,11 @@ describe('2년·3년 후 주가', () => {
     expect(screen.getByTestId('price-year2').textContent).toBe('15,000원 +50.0% (25.3.10)');
     expect(screen.getByTestId('price-year3').textContent).toBe('—');
   });
+  it('분할이 그날 전인지 뒤인지 몰라 수익률을 못 셈하면, 조정 전 가격이라고 밝힌다', () => {
+    const r = rec({ id: 'a', dates: { listing: '2023-03-10' }, offer: { finalPrice: 8_000 }, prices: { adjOfferPrice: 2_383, firstDayClose: 2_728 } } as never);
+    render(<CompanyDetail record={r} today="2026-12-15" long={{ now: { a: 300 }, byId: { a: { year2: { date: '2025-03-10', close: 8_100, shares: 900 } } } }} />);
+    expect(screen.getByTestId('price-year2').textContent).toBe('8,100원 (25.3.10, 분할·병합 반영 전)');
+  });
   it('leaves the rows out before the company is 2 years listed', () => {
     render(<CompanyDetail record={rec({ id: 'b', dates: { listing: '2026-03-10' }, offer: { finalPrice: 10_000 } })} today="2026-12-15" />);
     expect(screen.queryByTestId('price-year2')).toBeNull();

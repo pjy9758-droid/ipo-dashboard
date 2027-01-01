@@ -19,3 +19,9 @@ export function currentMarketCap(r: IpoRecord, long?: LongPrices): number | unde
   const { latest, latestDate } = r.prices, shares = long?.now[r.id];
   return latest && latestDate && shares && long.latest && latestDate >= addDays(long.latest, -14) ? latest * shares : undefined;
 }
+
+/** KIND는 상장폐지되거나 거래가 멈춘 회사의 마지막 가격에도 최근 거래일을 붙인다. 거래소에서 마지막으로 거래된 날로 바로잡는다 */
+export function lastTraded(r: IpoRecord, long?: LongPrices): IpoRecord {
+  const t = long?.traded?.[r.id], d = r.prices.latestDate;
+  return t && d && t < d ? { ...r, prices: { ...r.prices, latestDate: t } } : r;
+}

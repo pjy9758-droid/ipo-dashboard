@@ -53,7 +53,7 @@ export function statsRecords(records: IpoRecord[], view: 'overview' | 'pricing' 
     ...(view === 'after' || view === 'sectors' || lists(r) ? { name: r.name } : {}), ...(lists(r) ? { track: r.track } : {}),
     offer: { ...pick(r.offer, PRICED), ...(view === 'after' ? pick(r.offer, ['syndicate', 'valuation']) : {}), underwriters: view === 'after' ? r.offer.underwriters : lists(r) ? leadBrokers(r) : [] },
     results: pick(r.results, view === 'pricing' ? ['institutionalCompetition', 'lockupRatio', 'retailCompetition'] : ['institutionalCompetition', 'lockupRatio']),
-    prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'month1', 'month3', 'month6', 'year1', 'latest']),
+    prices: pick(r.prices, ['firstDayClose', 'adjOfferPrice', 'month1', 'month3', 'month6', 'year1', 'latest', 'latestDate']),
   }));
 }
 

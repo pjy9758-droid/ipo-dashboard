@@ -12,6 +12,10 @@ describe('indexReturn', () => {
     expect(indexReturn(R('b', 'KOSDAQ', '2025-05-02', 9_000), idx)).toBeCloseTo(-0.1);
     expect(indexReturn(R('c', 'KOSDAQ', '2025-06-01', 9_000), idx)).toBeUndefined();   // 그날 지수 없음
   });
+  it('상장폐지되거나 거래가 멈춘 회사는 마지막으로 거래된 날의 지수와 견준다. 그날 지수가 아직 없으면 비운다', () => {
+    const gone = (latestDate: string) => R('g', 'KOSDAQ', '2025-05-02', 9_000, { prices: { latest: 9_000, latestDate } });
+    expect(indexReturn(gone('2026-03-02'), idx)).toBeCloseTo(0.25); expect(indexReturn(gone('2026-04-01'), idx)).toBeUndefined(); expect(indexReturn(gone('2026-12-15'), idx)).toBeCloseTo(-0.1);
+  });
 });
 
 describe('benchmarkByYear', () => {
