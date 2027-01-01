@@ -1,6 +1,6 @@
 import type { IpoRecord } from '../../src/lib/types';
 import { addDays } from '../../src/lib/dates';
-import type { IndexData } from '../../src/lib/benchmark';
+import { stoppedOn, type IndexData } from '../../src/lib/benchmark';
 import type { LongPoint, LongPrices } from '../../src/lib/yearly';
 export type { LongPoint, LongPrices };
 export type { IndexData };
@@ -38,6 +38,8 @@ export async function updateIndex(records: IpoRecord[], prev: IndexData, today: 
     const d = r.dates.listing;
     if (r.listingType !== 'general' || !d || d > today || (r.market !== 'KOSPI' && r.market !== 'KOSDAQ')) continue;
     if (out[r.market][d] == null) need.add(`${r.market} ${d}`);
+    const end = stoppedOn(r, out.latest);
+    if (end && out[r.market][end] == null) need.add(`${r.market} ${end}`);
   }
   for (const k of [...need].sort()) {
     if (calls >= limit) break;
@@ -48,15 +50,15 @@ export async function updateIndex(records: IpoRecord[], prev: IndexData, today: 
   return out;
 }
 
-export interface StockRow { close: number; shares: number }
+export interface StockRow { close: number; shares: number; vol?: number }
 
 /** KRX 유가증권·코스닥 일별매매정보 응답: 단축코드 → 종가, 상장주식수. 휴장일은 빈 표 */
 export function parseStockRows(json: unknown): Map<string, StockRow> {
-  const rows = (json as { OutBlock_1?: { ISU_CD: string; TDD_CLSPRC: string; LIST_SHRS: string }[] }).OutBlock_1 ?? [];
+  const rows = (json as { OutBlock_1?: { ISU_CD: string; TDD_CLSPRC: string; LIST_SHRS: string; ACC_TRDVOL?: string }[] }).OutBlock_1 ?? [];
   const out = new Map<string, StockRow>();
   for (const x of rows) {
     const close = Number(x.TDD_CLSPRC?.replace(/,/g, '')), shares = Number(x.LIST_SHRS?.replace(/,/g, ''));
-    if (x.ISU_CD && close > 0 && shares > 0) out.set(x.ISU_CD, { close, shares });
+    if (x.ISU_CD && close > 0 && shares > 0) out.set(x.ISU_CD, { close, shares, vol: Number((x.ACC_TRDVOL ?? '0').replace(/,/g, '')) });
   }
   return out;
 }
@@ -74,7 +76,7 @@ const addMonthsIso = (d: string, n: number) => {
  */
 export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string) => string | undefined, prev: LongPrices, today: string,
   fetchTable: (m: IndexMarket, date: string) => Promise<Map<string, StockRow>>, limit: number): Promise<LongPrices> {
-  const out: LongPrices = { latest: prev.latest, now: { ...prev.now }, byId: Object.fromEntries(Object.entries(prev.byId).map(([k, v]) => [k, { ...v }])) };
+  const out: LongPrices = { latest: prev.latest, now: { ...prev.now }, close: { ...prev.close }, traded: { ...prev.traded }, first: { ...prev.first }, byId: Object.fromEntries(Object.entries(prev.byId).map(([k, v]) => [k, { ...v }])) };
   // 받은 표. null = 응답이 깨짐 (빈 본문 등)
   const memo = new Map<string, Map<string, StockRow> | null>();
   let calls = 0;
@@ -99,10 +101,17 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
       const q = await table('KOSDAQ', d);
       if (q === undefined) break;
       if (!q?.size) continue;
-      for (const r of all) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) out.now[r.id] = x.shares; }
+      for (const r of all) { const x = p.get(codeOf(r.id)!) ?? q.get(codeOf(r.id)!); if (x) { out.now[r.id] = x.shares; out.close![r.id] = x.close; if (x.vol) out.traded![r.id] = d; } else delete out.close![r.id]; }
       out.latest = d;
       break;
     }
+  }
+  // 최근 상장한 회사의 첫날 종가: KIND 값과 맞대는 데 쓴다
+  for (const r of all) {
+    const d = r.dates.listing!, c = codeOf(r.id)!;
+    if (out.first![r.id] || d < addDays(today, -30) || calls >= limit) continue;
+    const x = (await table(r.market as IndexMarket, d))?.get(c) ?? (await table(other(r.market as IndexMarket), d))?.get(c);
+    if (x) out.first![r.id] = x.close;
   }
   const need: { r: IpoRecord; key: 'year2' | 'year3'; target: string }[] = [];
   for (const r of gen) for (const [key, months] of [['year2', 24], ['year3', 36]] as const) {
@@ -120,7 +129,7 @@ export async function updateLongPrices(records: IpoRecord[], codeOf: (id: string
       const o = t.has(code) ? undefined : await table(other(m), d);
       if (!t.has(code) && !o) { stopped = true; break; }
       const hit = t.get(code) ?? o?.get(code);
-      point = hit ? { date: d, ...hit } : { missing: true };
+      point = hit ? { date: d, close: hit.close, shares: hit.shares } : { missing: true };
       break;
     }
     if (stopped) break;

@@ -1,5 +1,6 @@
 import type { IpoRecord } from '../../src/lib/types';
 import { feeTotal, type FeeFile } from '../../src/lib/offer-fee';
+import type { LongPrices } from '../../src/lib/yearly';
 import type { FloatFile } from './float';
 import type { SplitFile } from '../../src/lib/offer-split';
 import type { GuardField } from '../../src/lib/guard';
@@ -185,5 +186,17 @@ export function checkFloat(records: IpoRecord[], float: FloatFile, split: SplitF
     if (n.some((x, i) => i > 0 && x < n[i - 1]) || n.at(-1)! > e.total) return bad('의 누적 주식 수가 앞뒤가 안 맞음');
     if (t && (e.total < t * .97 || e.total > t * 1.7 || n[0] > t)) return bad(`의 총 ${num(e.total)}주, 거래소 상장주식 ${num(t)}주`);
     return [];
+  });
+}
+
+/** 주가: KIND의 현재가와 첫날 수익률을 거래소 공식 종가와 맞댄다. 거래가 멈춘 회사의 기준가격은 거래된 값이 아니라 보지 않는다 */
+export function checkPrices(records: IpoRecord[], long: LongPrices): Problem[] {
+  const won = (x: number) => `${x.toLocaleString('en-US')}원`, pct = (x: number) => `${x >= 1 ? '+' : ''}${Math.round((x - 1) * 100)}%`;
+  return records.flatMap((r): Problem[] => {
+    const p = r.prices, c = long.close?.[r.id], first = long.first?.[r.id], offer = r.offer.finalPrice, out: Problem[] = [];
+    if (p.latest && c && p.latestDate === long.latest && long.traded?.[r.id] === long.latest && p.latest !== c)
+      out.push({ name: r.name, id: r.id, hide: 'latest', what: `현재가 ${won(p.latest)}, 거래소 종가 ${won(c)} (${long.latest!.slice(2).replace(/-/g, '.')})` });
+    if (p.firstDayClose && first && offer) { const a = p.firstDayClose / (p.adjOfferPrice ?? offer), b = first / offer; if (Math.abs(a / b - 1) > .005) out.push({ name: r.name, id: r.id, hide: 'first', what: `첫날 수익률 ${pct(a)}, 거래소 종가로는 ${pct(b)}` }); }
+    return out;
   });
 }

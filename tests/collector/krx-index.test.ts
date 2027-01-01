@@ -30,6 +30,10 @@ describe('updateIndex', () => {
     expect(out).toEqual({ latest: '2026-12-16', KOSPI: { '2024-06-03': 2600, '2026-12-16': 5039.69 }, KOSDAQ: { '2025-03-10': 700, '2026-12-16': 732.52 } });
     expect(calls).toContain('KOSPI 2026-12-17');           // 오늘 자료가 아직 없어서 하루 전으로
   });
+  it('거래가 멈춘 회사는 마지막으로 거래된 날의 지수도 받는다', async () => {
+    const r = rec({ id: 'g', market: 'KOSDAQ', dates: { listing: '2025-03-10' }, prices: { latest: 10, latestDate: '2025-12-15' } } as never);
+    const out = await updateIndex([r], { KOSPI: {}, KOSDAQ: {} }, '2026-12-16', async (m, d) => closes[`${m} ${d}`] ?? (d === '2025-12-15' ? 900 : undefined), 100); expect(out.KOSDAQ['2025-12-15']).toBe(900);
+  });
   it('does not fetch dates already saved, and stops at the call limit', async () => {
     calls.length = 0;
     const cache: IndexData = { latest: '2026-12-16', KOSPI: { '2024-06-03': 2600, '2026-12-16': 5039.69 }, KOSDAQ: { '2026-12-16': 732.52 } };

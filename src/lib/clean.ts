@@ -19,8 +19,8 @@ function joinReits(records: IpoRecord[]): IpoRecord[] {
   return gone.size ? records.filter(r => !gone.has(r.id)).map(r => joined.get(r.id) ?? r) : records;
 }
 
-/** 거래소 원자료로 확인한 수정 공모가 (KIND 주가는 무상증자를 반영했는데 공모가는 그대로인 곳). 큐리오시스 첫날 종가: KRX 88,000원, KIND 44,017원 */
-const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.round(22000 * 44017 / 88000) };
+/** 거래소 원자료로 확인한 수정 공모가 (KIND 주가는 무상증자를 반영했는데 공모가는 그대로인 곳). 큐리오시스 첫날 종가: KRX 88,000원, KIND 44,017원. 신영스팩6호: KRX 2,005원, KIND 1,834원 */
+const ADJUSTED: Record<string, number> = { '큐리오시스|2025-11-13': Math.round(22000 * 44017 / 88000), '신영스팩6호|2020-02-12': Math.round(2000 * 1834 / 2005) };
 
 /** KIND는 '신규상장'으로 적지만 공모 없이 상장한 회사. 우리금융지주: 우리은행의 포괄적 주식이전으로 세운 지주회사라 공모가가 없다 */
 const NO_OFFERING = new Set(['ne004285d-20190114']);

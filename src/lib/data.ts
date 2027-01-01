@@ -1,4 +1,5 @@
 import type { SplitFile } from './offer-split';
+import { lastTraded } from './market-cap';
 import { applyFinal, type FinalFile } from './final-terms';
 import { applyHeld, type HeldFile } from './guard';
 import type { FloatEntry } from './float';
@@ -50,7 +51,7 @@ const allRecords = (): IpoRecord[] =>
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
     existsSync(join(process.cwd(), 'data', 'risks.json')) ? (read<{ byId: Record<string, RiskEntry> }>('risks.json').byId ?? {}) : {},
     loadTrackBases(),
-  ), loadMergers().list, todayKst(), loadMergers().kind).map(withReason);
+  ), loadMergers().list, todayKst(), loadMergers().kind).map(withReason).map((long => (r: IpoRecord) => lastTraded(r, long))(loadLongPrices()));
 export const loadMeta = (): Meta => read<Meta>('meta.json');
 /** 주관사 물량. 첫 수집 전에는 파일이 없다 */
 export const loadHoldings = (): Holding[] =>

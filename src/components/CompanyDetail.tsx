@@ -182,7 +182,7 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
               ? <dl className={s.dl}><dt>공모가 대비 주가</dt><dd>{wait('list')}</dd></dl>
               : <dl className={s.dl}>
               {r.prices.adjOfferPrice != null && <><dt>수정 공모가</dt><dd data-testid="adj-offer">{fmtWon(r.prices.adjOfferPrice)} <small>상장 뒤 분할·병합 반영, 수익률 기준</small></dd></>}
-              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
+              <dt>{r.prices.liveAt ? '현재가' : '첫날 종가'}</dt><dd>{r.prices.firstDayClose != null ? fmtWon(r.prices.firstDayClose) : wait('list')}{r.prices.firstDayClose != null && r.listingType === 'transfer' && !r.offer.finalPrice && <small> 상장 뒤 분할·배당 반영</small>}{r.prices.liveAt && <small> 장중 {r.prices.liveAt} 기준</small>}</dd>
               {LATER.map(([k, label]) => (
                 <PriceRow key={k} id={`price-${k}`} label={label} price={r.prices[k]} offer={offerBase(r)} none={wait('list')} />
               ))}
