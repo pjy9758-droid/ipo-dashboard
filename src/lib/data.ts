@@ -1,5 +1,6 @@
 import type { SplitFile } from './offer-split';
 import { applyFinal, type FinalFile } from './final-terms';
+import { applyHeld, type HeldFile } from './guard';
 import type { FloatEntry } from './float';
 import { applyMergers, type KindMerger, type Merger } from './spac-merger';
 import { todayKst } from './dates';
@@ -40,7 +41,10 @@ const withReason = (r: IpoRecord): IpoRecord => {
   reasons ??= existsSync(join(process.cwd(), 'data', 'withdrawals.json')) ? read<{ byId: WithdrawalFile }>('withdrawals.json').byId : {};
   return reasons[r.id] ? { ...r, withdrawals: reasons[r.id] } : r;
 };
-export const loadRecords = (): IpoRecord[] =>
+const loadHeld = (): HeldFile => existsSync(join(process.cwd(), 'data', 'held.json')) ? read<HeldFile>('held.json') : {};
+/** held: false면 막아 둔 값까지 그대로 준다 (교차검증이 다시 살펴볼 때) */
+export const loadRecords = ({ held = true }: { held?: boolean } = {}): IpoRecord[] => (held ? applyHeld(allRecords(), loadHeld()) : allRecords());
+const allRecords = (): IpoRecord[] =>
   applyMergers(applyRiskTracks(
     cleanRecords(applyFees(applySyndicates(applyFinal(applyLive(read<IpoRecord[]>('ipo.json'), existsSync(join(process.cwd(), 'data', 'live-prices.json')) ? read<LivePrices>('live-prices.json') : null), loadFinal()), read<{ byId: SyndicateFile }>('syndicates.json').byId), loadFees()),
       existsSync(join(process.cwd(), 'data', 'corp-list.json')) ? read<{ name: string; listed: string }[]>('corp-list.json') : []),
@@ -134,7 +138,8 @@ export function loadTrackBases(): TrackBases {
 export function loadFloat(): Record<string, FloatEntry> {
   if (!existsSync(join(process.cwd(), 'data', 'float.json'))) return {};
   const all = (read('float.json') as { byId: Record<string, FloatEntry | { none: true }> }).byId;
-  return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1])));
+  const held = loadHeld();
+  return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1]) && !held[x[0]]?.float));
 }
 
 /** 투자설명서에서 읽은 신주·구주 주식수 (data/offer-split.json) */

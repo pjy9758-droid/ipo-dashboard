@@ -1,4 +1,8 @@
 import type { IpoRecord } from '../../src/lib/types';
+import { feeTotal, type FeeFile } from '../../src/lib/offer-fee';
+import type { FloatFile } from './float';
+import type { SplitFile } from '../../src/lib/offer-split';
+import type { GuardField } from '../../src/lib/guard';
 import type { RetailAudit } from './retail-audit';
 import type { FinalFile } from '../../src/lib/final-terms';
 import type { DartListRow } from './dart';
@@ -7,7 +11,8 @@ import { offeredShares } from '../../src/lib/clean';
 import { addDays, daysBetween } from '../../src/lib/dates';
 import { normalizeName } from '../normalize';
 
-export interface Problem { name: string; what: string }
+/** hide: 확인될 때까지 화면에서 비울 칸. 없으면 알리기만 한다 (날짜는 비우면 단계가 어긋나므로 알리기만) */
+export interface Problem { name: string; what: string; id?: string; hide?: GuardField }
 export interface Unknown { name: string; filed: string; rceptNo: string }
 
 /** 화면의 기록을 다른 두 자료와 맞댄다. 수집 규칙과 따로 만든 검사라, 수집이 놓친 것을 여기서 잡는다 */
@@ -64,7 +69,7 @@ export function checkReports(records: IpoRecord[], file: FinalFile): Problem[] {
   for (const r of records) {
     const f = file[r.id], { dates: d, offer: o } = r;
     if (!f?.i) continue;
-    const add = (kind: string, what: string) => { if (!REPORT_TYPO[r.id]?.split(',').includes(kind)) problems.push({ name: r.name, what }); };
+    const add = (kind: string, what: string) => { if (!REPORT_TYPO[r.id]?.split(',').includes(kind)) { const hide = ({ 공모가: 'finalPrice', 공모금액: 'amount', 배정: 'allotment' } as Record<string, GuardField>)[kind]; problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) }); } };
     const pair = (kind: string, a: string, b: string) => add(kind, `${kind} 사이트 ${a}, 발행실적보고서 ${b}`);
     // 천원 단위로 적거나 0을 하나 더 적은 보고서는 10의 거듭제곱만큼 다르다
     const unit = (x: number) => { const e = Math.log10(x); return Math.abs(e) > .5 && Math.abs(e - Math.round(e)) < .01; };
@@ -88,7 +93,7 @@ export function checkReports(records: IpoRecord[], file: FinalFile): Problem[] {
 export function checkValues(records: IpoRecord[], from: string): Problem[] {
   const problems: Problem[] = [], seen = new Map<string, string>();
   for (const r of records) {
-    const { dates: d, offer: o } = r, add = (what: string) => problems.push({ name: r.name, what });
+    const { dates: d, offer: o } = r, add = (what: string, hide?: GuardField) => problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) });
     if ((d.listing ?? d.registrationFiled ?? '') < from || r.listingType === 'spac_merger' || r.offerWithdrawn) continue;
     if (d.listing) { const k = `${normalizeName(r.name)}|${d.listing}`; if (seen.has(k)) add(`${d.listing} 상장이 두 번 실림`); seen.set(k, r.id); }
     const line = [d.registrationFiled, d.demandForecastStart, d.demandForecastEnd, d.subscriptionStart, d.subscriptionEnd, d.payment, d.listing].filter((x): x is string => !!x);
@@ -96,10 +101,10 @@ export function checkValues(records: IpoRecord[], from: string): Problem[] {
     if (at > 0) add(`날짜 순서가 어긋남 (${line[at - 1]} 다음에 ${line[at]})`);
     if (d.demandForecastStart && d.subscriptionStart && daysBetween(d.demandForecastStart, d.subscriptionStart) > 45) add(`수요예측 날짜가 청약과 ${daysBetween(d.demandForecastStart, d.subscriptionStart)}일 떨어짐`);
     const { finalPrice: p, amountKrw: a, shares: n, priceBandLow: lo, priceBandHigh: hi } = o;
-    if (p && a && n && (a / p / n > 1.5 || a / p / n < 0.5)) add(`공모금액 ${a}원이 주식수 ${n} × 공모가 ${p}와 다름`);
-    if (lo && hi && (lo > hi || hi > lo * 2)) add(`희망가 ${lo}~${hi}원`);
+    if (p && a && n && (a / p / n > 1.5 || a / p / n < 0.5)) add(`공모금액 ${a}원이 주식수 ${n} × 공모가 ${p}와 다름`, 'amount');
+    if (lo && hi && (lo > hi || hi > lo * 2)) add(`희망가 ${lo}~${hi}원`, 'band');
     const al = o.allotment, sum = (i: 0 | 1) => [al?.employee, al?.institution, al?.retail].reduce((t, g) => t + (g?.pct[i] ?? 0), 0);
-    if (al && (sum(0) > 101 || sum(1) < 95)) add(`배정 비율 합 ${sum(0) === sum(1) ? sum(0).toFixed(1) : `${sum(0).toFixed(1)}~${sum(1).toFixed(1)}`}%`);
+    if (al && (sum(0) > 101 || sum(1) < 95)) add(`배정 비율 합 ${sum(0) === sum(1) ? sum(0).toFixed(1) : `${sum(0).toFixed(1)}~${sum(1).toFixed(1)}`}%`, 'allotment');
   }
   return problems;
 }
@@ -116,12 +121,12 @@ export function checkRetail(records: IpoRecord[], rows: { corpCode?: string; nam
     const own = rows.filter(x => x.retailCompetition !== undefined && (x.corpCode ? x.corpCode === r.corpCode : normalizeName(x.name) === normalizeName(r.name)) && x.filed >= (filed ?? '') && x.filed <= addDays(r.dates.listing ?? filed ?? x.filed, 240));
     const no = own.map(x => x.rceptNo).sort().at(-1) ?? file[r.id]?.i;
     if (!no) { if (v != null) problems.push({ name: r.name, what: `일반경쟁률 ${n(v)}대 1의 발행실적보고서를 찾을 수 없음` }); continue; }
-    const a = audits[no], add = (what: string) => problems.push({ name: r.name, what });
+    const a = audits[no], add = (what: string, hide?: GuardField) => problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) });
     if (!a) { unread.push(no); continue; }
     if (v == null) { if (a.comp !== undefined) add(`일반경쟁률이 발행실적보고서에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`); continue; }
-    if (a.comp === undefined) add(`일반경쟁률 ${n(v)}대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(${a.why})`);
-    else if (Math.abs(a.comp - v) > Math.max(.006, v * .001)) add(`일반경쟁률 사이트 ${n(v)}대 1, 발행실적보고서로 다시 세면 ${n(a.comp)}대 1`);
-    else if (a.weak && !RETAIL_SEEN.has(no)) add(`일반경쟁률 ${n(v)}대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음`);
+    if (a.comp === undefined) add(`일반경쟁률 ${n(v)}대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(${a.why})`, 'retail');
+    else if (Math.abs(a.comp - v) > Math.max(.006, v * .001)) add(`일반경쟁률 사이트 ${n(v)}대 1, 발행실적보고서로 다시 세면 ${n(a.comp)}대 1`, 'retail');
+    else if (a.weak && !RETAIL_SEEN.has(no)) add(`일반경쟁률 ${n(v)}대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음`, 'retail');
   }
   return { problems, unread };
 }
@@ -146,16 +151,39 @@ export function checkDemand(records: IpoRecord[], rows: ResultRow[], file: Final
     if (!no) continue;
     const a = audits[no], skip = (k: string) => DEMAND_TYPO[no]?.split(',').includes(k);
     if (!a) { unread.push(no); continue; }
-    const add = (what: string) => problems.push({ name: r.name, what });
+    const add = (what: string, hide?: GuardField) => problems.push({ name: r.name, what, ...(hide ? { id: r.id, hide } : {}) });
     if (ic == null && a.comp && a.comp <= 5000) add(`기관경쟁률이 신고서 표에는 있는데(${n(a.comp)}대 1) 사이트에는 없음`);   // 5,000대 1이 넘는 값은 표의 오타로 보고 화면에서 뺀다
-    if (ic != null && a.comp && Math.abs(a.comp / ic - 1) > .01) add(`기관경쟁률 사이트 ${n(ic)}대 1, 신고서 표 ${n(a.comp)}대 1`);
+    if (ic != null && a.comp && Math.abs(a.comp / ic - 1) > .01) add(`기관경쟁률 사이트 ${n(ic)}대 1, 신고서 표 ${n(a.comp)}대 1`, 'ic');
     if (ic != null && a.qty && !skip('배정')) {
       const base = a.qty / ic, inst = r.offer.allotment?.institution?.shares ?? [], all = Math.max(offeredShares(r) ?? 0, r.offer.shares ?? 0);
-      if (all && !inst.some(x => Math.abs(base / x - 1) < .03) && !(base > all * .5 && base < all * 1.03)) add(`기관 신청수량 ${n(a.qty)}주 ÷ 경쟁률 ${n(ic)}이 기관 배정 주식수와 다름`);
+      if (all && !inst.some(x => Math.abs(base / x - 1) < .03) && !(base > all * .5 && base < all * 1.03)) add(`기관 신청수량 ${n(a.qty)}주 ÷ 경쟁률 ${n(ic)}이 기관 배정 주식수와 다름`, 'ic');
     }
     if (a.lock === undefined || skip('확약')) continue;
     if (lock == null) add(`확약 비율이 신고서 표에는 있는데(${pct(a.lock)}) 사이트에는 없음`);
-    else if (Math.abs(a.lock - lock) >= .002) add(`확약 비율 사이트 ${pct(lock)}, 신고서 표로 다시 세면 ${pct(a.lock)}`);
+    else if (Math.abs(a.lock - lock) >= .002) add(`확약 비율 사이트 ${pct(lock)}, 신고서 표로 다시 세면 ${pct(a.lock)}`, 'lock');
   }
   return { problems, unread };
+}
+
+/** 인수수수료: 확정 신고서의 표에서만 가져온다. 요율이 있을 수 없는 값이면 비우고, 못 읽었거나 한 자리에서만 본 곳은 알린다 (최근 상장만, 지난 것은 2027-01-01에 모두 대조했다) */
+export function checkFees(records: IpoRecord[], fees: FeeFile, since = ''): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const f = fees[r.id], A = r.offer.amountKrw, v = feeTotal(r);
+    if (!f || !A || (r.listingType !== 'general' && r.listingType !== 'transfer')) return [];
+    if (v && (v / A < .003 || v / A > .105)) return [{ name: r.name, id: r.id, hide: 'fee', what: `인수수수료 ${eok(v)}이 공모금액의 ${(v / A * 100).toFixed(1)}%` }];
+    if ((r.dates.listing ?? '9') < since) return [];
+    return !v ? [{ name: r.name, what: '인수수수료를 확정 신고서에서 읽지 못함' }] : 'once' in f && f.once ? [{ name: r.name, what: `인수수수료 ${eok(v)}을 신고서의 한 자리에서만 확인` }] : [];
+  });
+}
+
+/** 유통물량: 신고서 표의 총 주식 수를 거래소의 상장 첫날 주식 수와 맞댄다. 전환우선주나 스톡옵션까지 더한 표는 조금 클 수 있지만, 작으면 일부 주주만 적은 표다 */
+export function checkFloat(records: IpoRecord[], float: FloatFile, split: SplitFile): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const e = float[r.id], s = split[r.id], t = s && 't' in s ? s.t : undefined;
+    if (!e || 'none' in e) return [];
+    const bad = (why: string): Problem[] => [{ name: r.name, id: r.id, hide: 'float', what: `유통물량 표${why}` }], n = e.steps.map(x => x.n), num = (x: number) => x.toLocaleString('en-US');
+    if (n.some((x, i) => i > 0 && x < n[i - 1]) || n.at(-1)! > e.total) return bad('의 누적 주식 수가 앞뒤가 안 맞음');
+    if (t && (e.total < t * .97 || e.total > t * 1.7 || n[0] > t)) return bad(`의 총 ${num(e.total)}주, 거래소 상장주식 ${num(t)}주`);
+    return [];
+  });
 }

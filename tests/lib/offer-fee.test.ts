@@ -11,8 +11,20 @@ const hd = ['대표', 'NH투자증권', '보통주', '975,000', '15,112,500,000'
 describe('최종 투자설명서의 인수인 표에서 인수대가 읽기', () => {
   it('정정 전 표가 함께 있어도 확정 공모금액과 맞는 표를 쓴다 (페스카로)', () => {
     const old = table(['대표', 'NH투자증권', '보통주', '975,000', '12,187,500,000', '564,890,625', '총액인수']);
-    expect(readFees(old + table(hd, co), 20_150_000_000)).toEqual({ list: [[975000, 15112500000, 856123125], [325000, 5037500000, 285374375]], final: true });
+    expect(readFees(old + table(hd, co), 20_150_000_000)).toEqual({ list: [[975000, 15112500000, 856123125], [325000, 5037500000, 285374375]], final: true, once: true });
     expect(readFees(old, 20_150_000_000)).toEqual({ list: [[975000, 12187500000, 564890625]], final: false }); expect(readFees('<P>표 없음</P>', 1e9)).toBeUndefined();
+  });
+  it('끝에 쉼표가 붙거나 마침표로 끊거나 숫자가 벌어진 금액도 읽는다 (오에스피, 아이언디바이스, 엠플러스)', () => {
+    const one = (amt: string, fee: string, a: number) => readFees(table(['대표', '대신증권', '보통주', '2,000,000', amt, fee, '총액인수']), a, a / 2e6)!.list[0].slice(1);
+    expect(one('17,270,400,000', '800,483,040 ,', 17_270_400_000)).toEqual([17270400000, 800483040]); expect(one('21,000,000,000', '1,189.650,000', 21_000_000_000)).toEqual([21000000000, 1189650000]); expect(one('22,500,000,000', '9 27,000,000', 22_500_000_000)).toEqual([22500000000, 927000000]);
+  });
+  it('금액 칸만 옛 값이고 확정공모가 기준이라고 적혀 있으면 확정 표다 (원티드랩)', () => {
+    const t = (note: string) => table(['대표', '한국투자증권', '보통주', '730,000', '20,440.000.000', '2,105,320,000', '총액인수']) + `<P>주2) 인수금액 및 인수대가는 ${note} 기준입니다.</P>`;
+    expect(readFees(t('확정공모가액인 35,000원'), 25_550_000_000, 35000)).toEqual({ list: [[730000, 25550000000, 2105320000]], final: true, once: true });
+    expect(readFees(t('희망공모가액 28,000원 ~ 35,000원 중 최저가액인 28,000원'), 25_550_000_000, 35000)!.final).toBe(false);
+  });
+  it('같은 금액이 문서의 다른 자리(인수수수료 표, 발행제비용)에 없으면 표시해 둔다', () => {
+    const t = table(hd, co); expect(readFees(t, 20_150_000_000)!.once).toBe(true); expect(readFees(t + '<P>인수수수료 1,141,497,500</P>', 20_150_000_000)!.once).toBeUndefined(); expect(readFees(t + '<P>인수수수료 1,141,498 천원</P>', 20_150_000_000)!.once).toBeUndefined();
   });
   it('새 공시부터 읽어 확정 표가 나오면 멈추고, 읽은 곳은 다시 읽지 않는다', async () => {
     const asked: string[] = [], r = rec({ id: 'a', name: 'a', dates: { listing: '2025-12-10' }, offer: { amountKrw: 20_150_000_000, finalPrice: 15500, underwriters: [] } as never });
@@ -27,8 +39,11 @@ describe('인수단 금액과 수수료는 확정 공모가 기준', () => {
   it('투자설명서의 확정 표가 있으면 그 값', () => {
     const r = one(syn, { no: '1', list: [[1_000_000, 21_000_000_000, 1_000_000_000]] }); expect(r.offer.syndicate).toEqual([{ name: '신영증권', role: '대표', shares: 1_000_000, amount: 21_000_000_000, fee: 1_000_000_000 }]); expect(feeTotal(r)).toBe(1_000_000_000);
   });
-  it('희망가 표만 있으면 수수료율을 확정 공모금액에 곱하고, 딱 떨어지는 최소 수수료는 그대로', () => {
-    expect(feeTotal(one(syn))).toBe(865_200_000); expect(feeTotal(one([{ ...syn[0], fee: 300_000_000 }]))).toBe(300_000_000);
+  it('희망가 기준 표만 있으면 어림잡지 않고 비운다: 확정 때 성과수수료가 더해지는 곳이 많다 (2027-01-01, 어림잡은 29곳 중 17곳이 틀렸다)', () => {
+    expect(feeTotal(one(syn))).toBeNull(); expect(feeTotal(one(syn, { no: '1', list: [[1_000_000, 18_000_000_000, 741_600_000]] }))).toBeNull();
+  });
+  it('원문에서 확정 금액으로 확인한 표(final)는 공모금액과 조금 달라도 그대로 쓴다', () => {
+    expect(feeTotal(one(syn, { no: '1', final: true, list: [[1_000_000, 20_000_000_000, 900_000_000]] }))).toBe(900_000_000);
   });
   it('인수단 자료가 비어 있어도 투자설명서 표가 있으면 합계는 안다', () => { const r = one(undefined as never, { no: '1', list: [[1, 21_000_000_000, 630_000_000]] }); expect(r.offer.syndicate).toBeUndefined(); expect(feeTotal(r)).toBe(630_000_000); });
   it('원문 숫자가 틀려 말이 안 되는 수수료율은 비우고, 한 곳이라도 모르면 합계도 비운다', () => {

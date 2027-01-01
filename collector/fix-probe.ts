@@ -1,12 +1,24 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { fetchDocument } from './sources/dart';
-const K = process.env.DART_API_KEY!; mkdirSync('out', { recursive: true }); const nos: string[] = JSON.parse(readFileSync('collector/fixlist.json', 'utf-8')), out: Record<string, unknown> = {}, fail: string[] = [];
-const slim = (t: string) => t.replace(/<(\/?)(\w[\w-]*)([^>]*)>/g, (_, c, n, a) => (/^(TABLE|TR|T[DHUE])$/i.test(n) ? `<${c}${n.toUpperCase()}${(a.match(/\b(?:ROWSPAN|COLSPAN)\s*=\s*"?\d+"?/gi) ?? []).filter((x: string) => !/=\s*"?1"?$/.test(x)).map((x: string) => ' ' + x).join('')}>` : ' ')).replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' ');
-const go = async (no: string) => {
-  const xml = (await fetchDocument(no, K)) ?? ''; if (!xml) throw new Error('empty'); const fee: string[] = [], flo: string[] = [];
-  for (const m of xml.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) { const t = m[0]; if (t.length > 400000) continue; const p = t.replace(/<[^>]+>|&cr;|\s/g, '');
-    if (/인수수수료|인수대가|발행제비용|인수금액/.test(p) && p.length < 6000) fee.push(slim(t)); else if (/유통|매각제한|보호예수|의무보유|매도금지/.test(p) && /\d,\d{3}/.test(p) && p.length < 20000) flo.push(slim(t)); }
-  const all = xml.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;|&cr;/g, ' ').replace(/\s+/g, ' '), pick = (re: RegExp, k: number) => [...new Set([...all.matchAll(re)].map(m => m[0].trim()))].slice(0, k);
-  out[no] = { fee: [...new Set(fee)].slice(0, 30), flo: [...new Set(flo)].slice(0, 30), fs: pick(/.{0,140}(?:인수\s?수수료|인수\s?대가).{0,160}/g, 14), ls: pick(/.{0,200}유통\s?가능.{0,200}/g, 24), ps: pick(/.{0,60}상장\s?예정\s?주식\s?(?:총)?수.{0,90}/g, 6) };
-};
-const t0 = Date.now(); await Promise.all(Array.from({ length: 5 }, async () => { for (let n = nos.shift(); n; n = nos.shift()) { for (let k = 0; ; k++) { try { await go(n); break; } catch { if (k >= 2) { fail.push(n); break; } await new Promise(r => setTimeout(r, 4000 * (k + 1))); } } } }));
-const e = Object.entries(out); for (let i = 0; i * 250 < e.length; i++) writeFileSync(`out/p${i}.json.gz`, gzipSync(JSON.stringify(Object.fromEntries(e.slice(i * 250, i * 250 + 250))))); writeFileSync('out/log.txt', `${e.length}건 ${Math.round((Date.now() - t0) / 1000)}초 fail ${fail.join()}`);
+/** KIND의 기간별 주가를 거래소 종가와 맞댄다. 종가는 메모리에서만 쓰고, 어긋난 회사의 비교 결과만 남긴다 */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import type { IpoRecord } from '../src/lib/types'; import { addDays, addMonths } from '../src/lib/dates'; import { normalizeName } from './normalize'; import { parseStockRows } from './sources/krx';
+mkdirSync('out', { recursive: true }); const KEY = process.env.KRX_API_KEY!, t0 = Date.now(), log: string[] = [];
+const R = (JSON.parse(readFileSync('data/ipo.json', 'utf-8')) as IpoRecord[]).filter(r => r.dates.listing && r.dates.listing >= '2016-01-01' && r.prices.firstDayClose), raw = JSON.parse(readFileSync('data/raw.json', 'utf-8')).prices as { name: string; stockCode?: string; listing?: string }[];
+const code = new Map(raw.filter(p => p.stockCode).map(p => [normalizeName(p.name), p.stockCode!]));
+const want = new Set([...code.values()]); const days: string[] = []; for (let d = '2016-01-04'; d <= '2026-12-30'; d = addDays(d, 1)) { const w = new Date(d + 'T00:00:00Z').getUTCDay(); if (w && w < 6) days.push(d); }
+const px = new Map<string, Map<string, number>>(); const bad: string[] = []; let rows = 0, sample = '';
+const jobs = days.flatMap(d => ['stk', 'ksq'].map(m => [d, m] as const)); let i = 0;
+await Promise.all(Array.from({ length: 6 }, async () => { while (i < jobs.length) { const [d, m] = jobs[i++]; for (let k = 0; ; k++) try {
+  const res = await fetch(`https://data-dbg.krx.co.kr/svc/apis/sto/${m}_bydd_trd?basDd=${d.replace(/-/g, '')}`, { headers: { AUTH_KEY: KEY }, signal: AbortSignal.timeout(30000) }); if (!res.ok) throw new Error('HTTP ' + res.status);
+  const j = await res.json(); const list = (j.OutBlock_1 ?? []) as Record<string, string>[]; rows += list.length; if (!sample && list[0]) sample = Object.keys(list[0]).join();
+  for (const x of list) { const c = x.ISU_CD.length === 12 ? x.ISU_CD.slice(3, 9) : x.ISU_CD; if (!want.has(c)) continue; const v = Number(x.TDD_CLSPRC.replace(/,/g, '')); if (v) { if (!px.has(c)) px.set(c, new Map()); px.get(c)!.set(d, v); } } break;
+} catch (e) { if (k > 3) { bad.push(`${d}${m} ${String(e).slice(0, 60)}`); break; } await new Promise(r => setTimeout(r, 1500 * (k + 1))); } } }));
+const F = { firstDayClose: 0, month1: 1, month3: 3, month6: 6, year1: 12 } as const, off: Record<string, Record<string, number>> = {}, out: unknown[] = [], missing: unknown[] = [], absent: unknown[] = [];
+for (const r of R) { const c = code.get(normalizeName(r.name)), p = c ? px.get(c) : undefined, L = r.dates.listing!; if (!p) { missing.push([r.name, L, c]); continue; }
+  const first = [...p.keys()].sort()[0], f = (r.prices.adjOfferPrice ?? r.offer.finalPrice ?? 1) / (r.offer.finalPrice ?? 1);
+  for (const [k, m] of Object.entries(F)) { const v = r.prices[k as keyof typeof F], T = m ? addMonths(L, m) : L, near: [number, number][] = []; for (let o = -12; o <= 12; o++) { const q = p.get(addDays(T, o)); if (q) near.push([o, q]); }
+    if (v == null) { if (T <= '2026-12-20' && near.length) absent.push([r.name, L, k, near.filter(x => Math.abs(x[0]) < 4)]); continue; }
+    const hit = near.filter(([, q]) => Math.abs(q * f / v - 1) < .003).sort((a, b) => Math.abs(a[0]) - Math.abs(b[0]))[0]; (off[k] ??= {})[hit ? hit[0] : '없음'] = ((off[k] ??= {})[hit ? hit[0] : '없음'] ?? 0) + 1;
+    if (!hit || Math.abs(hit[0]) > 5) out.push([r.id, r.name, L, c, k, 'KIND', v, '조정', +f.toFixed(4), '첫 시세일', first, 'KRX', near.filter(x => x[0] >= -4 && x[0] <= 4)]); }
+  const l = r.prices.latest, ld = r.prices.latestDate, q = ld && p.get(ld); if (l && q && q !== l) out.push([r.id, r.name, L, c, 'latest', l, ld, q]); else (off.latest ??= {})[l && q ? '같음' : '시세 없음'] = (off.latest[l && q ? '같음' : '시세 없음'] ?? 0) + 1; }
+writeFileSync('out/px.json', JSON.stringify({ off, out, missing, absent }));
+writeFileSync('out/log.txt', `거래일 ${days.length} 줄 ${rows} ${Math.round((Date.now() - t0) / 1000)}초 실패 ${bad.length} ${bad.slice(0, 5).join(' | ')}\n${sample}\n어긋남 ${out.length} 없음 ${missing.length}\n`); console.log(readFileSync('out/log.txt', 'utf-8'));

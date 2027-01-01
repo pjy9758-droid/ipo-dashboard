@@ -1,7 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { tableGrid, parseLockAllotment } from '../../collector/sources/float';
+import { tableGrid, parseLockAllotment, statedShares } from '../../collector/sources/float';
 const fx = (f: string) => readFileSync(`tests/fixtures/dart/${f}`, 'utf-8');
+
+describe('일부 주주만 적은 표를 전체로 읽지 않는다 (2027-01-01: 위지윅스튜디오, 티엘비, 스마트레이더시스템, 배럴)', () => {
+  const t = (rows: string[][]) => `<TABLE>${rows.map(r => `<TR>${r.map(c => `<TD>${c}</TD>`).join('')}</TR>`).join('')}</TABLE>`;
+  const part = t([['구분', '주주명', '보유주식수', '매각제한물량', '매각제한기간', '유통가능물량'], ['벤처금융', 'A', '1,687,320', '879,806', '상장 후 1개월', '807,514'], ['합계', '', '1,687,320', '879,806', '', '807,514']]);
+  it('본문의 상장예정주식수보다 훨씬 작은 표는 버린다', () => { expect(floatInfo([part])?.total).toBe(1687320); expect(floatInfo([part], 8798060)).toBeUndefined(); });
+  it('본문에서 가장 자주 적힌 상장예정주식수를 읽는다', () => {
+    expect(statedShares('<P>당사의 상장예정주식수 8,798,060주 중 47.71%</P><P>상장예정주식수는 8,798,060주</P><P>상장예정주식수 7,000,000주</P>')).toBe(8798060); expect(statedShares('<P>없음</P>')).toBeUndefined();
+  });
+});
 
 describe('tableGrid', () => {
   it('spreads merged cells so every row has every column', () => {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkDemand, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkFees, checkFloat, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -118,4 +118,25 @@ describe('checkRetail (발행실적보고서와 일반경쟁률)', () => {
     const j = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8'));
     expect(checkRetail(loadRecords(), j('raw').results, j('final-terms').byId, j('retail-audit'))).toEqual({ problems: [], unread: [] });
   });
+});
+
+describe('checkFees (인수수수료)', () => {
+  const r = (fee?: number) => rec({ id: 'a', name: '가', listingType: 'general', dates: { listing: '2026-10-01' }, offer: { underwriters: [], finalPrice: 10000, amountKrw: 2e10, syndicate: [{ name: 'A', shares: 2e6, amount: 2e10, fee }] } } as never);
+  it('요율이 말이 안 되면 비우고, 못 읽었으면 알린다', () => {
+    expect(checkFees([r(8e8)], { a: { list: [[2e6, 2e10, 8e8]], no: '1' } })).toEqual([]);
+    expect(checkFees([r(3e9)], { a: { list: [[2e6, 2e10, 3e9]], no: '1' } })[0]).toMatchObject({ id: 'a', hide: 'fee' });
+    expect(checkFees([r()], { a: { none: true, no: '1' } })[0].what).toBe('인수수수료를 확정 신고서에서 읽지 못함');
+  });
+  it('문서의 다른 자리에서 같은 금액을 못 찾으면 알리기만 한다', () => { const x = checkFees([r(8e8)], { a: { list: [[2e6, 2e10, 8e8]], no: '1', once: true } }); expect(x).toHaveLength(1); expect(x[0].hide).toBeUndefined(); });
+});
+
+describe('checkFloat (유통물량과 거래소 상장주식 수)', () => {
+  const r = rec({ id: 'a', name: '가' } as never), f = (total: number, ...n: number[]) => ({ a: { no: '1', total, steps: n.map((x, i) => ({ m: i, n: x })), src: 'holders' as const } }), s = { a: { f: 1, o: 0, t: 8798060, no: '1' } };
+  it('거래소 주식 수보다 작은 표는 막고, 우선주를 더한 조금 큰 표는 둔다', () => {
+    expect(checkFloat([r], f(1687320, 807514, 1687320), s)[0]).toMatchObject({ id: 'a', hide: 'float', what: '유통물량 표의 총 1,687,320주, 거래소 상장주식 8,798,060주' }); expect(checkFloat([r], f(9400000, 4197189, 9400000), s)).toEqual([]);
+  });
+  it('누적이 줄어들면 막는다', () => expect(checkFloat([r], f(8798060, 5e6, 4e6), s)).toHaveLength(1));
+});
+it.skipIf(process.env.SKIP_DATA_CHECK)('저장된 유통물량이 모두 거래소 상장주식 수와 맞는다', () => {
+  const j = (x: string) => JSON.parse(readFileSync(`data/${x}.json`, 'utf-8')).byId; expect(checkFloat(loadRecords({ held: false }), j('float'), j('offer-split'))).toEqual([]);
 });

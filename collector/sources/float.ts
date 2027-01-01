@@ -197,11 +197,19 @@ export function readFloatSchedule(xml: string): FloatSchedule | undefined {
 export interface FloatInfo { total: number; steps: { m: number; n: number }[]; who?: Record<string, Record<string, number>>; src: 'period' | 'holders'; left?: number }
 
 /** 신고서 한 건의 표들에서 유통가능물량 일정을 만든다. 기간별 표가 먼저, 없으면 주주별 표를 기간으로 더한다 (뒤에 나온 표가 정정 후 값) */
-export function floatInfo(tables: string[]): FloatInfo | undefined {
+/** 본문에 적힌 상장예정주식수 가운데 가장 자주 나오는 수 */
+export function statedShares(doc: string): number | undefined {
+  const n = new Map<number, number>();
+  for (const m of plain(doc).matchAll(/상장\s?예정\s?주식\s?(?:총\s?)?수[^0-9]{0,25}(\d{1,3}(?:\s?,\s?\d{3}){2,})\s?주/g)) { const v = Number(m[1].replace(/\D/g, '')); n.set(v, (n.get(v) ?? 0) + 1); }
+  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+/** stated: 본문의 상장예정주식수. 이보다 훨씬 작은 표는 일부 주주나 공모 전만 적은 것이라 쓰지 않는다 */
+export function floatInfo(tables: string[], stated?: number): FloatInfo | undefined {
   const last = <T,>(f: (x: string) => T | undefined) => { for (let i = tables.length - 1; i >= 0; i--) { const v = f(tables[i]); if (v) return v; } return undefined; };
-  const s = last(readFloatSchedule);
+  const whole = (x: { total: number }) => !stated || x.total >= stated * .9;
+  const s = last(x => { const v = readFloatSchedule(x); return v && whole(v) ? v : undefined; });
   // 정정 전 표가 앞에 실린 신고서가 있어 마지막 표를 쓴다. 일부 주주만 적은 작은 표는 거른다
-  const hs = tables.map(readFloatTable).filter((x): x is FloatTable => !!x), top = Math.max(0, ...hs.map(x => x.total));
+  const hs = tables.map(readFloatTable).filter((x): x is FloatTable => !!x && whole(x)), top = Math.max(0, ...hs.map(x => x.total));
   const fit = hs.filter(x => x.total >= top * 0.7 && (!s || Math.abs(x.total - s.total) <= s.total * 0.02)), agree = (x: FloatTable) => !!s && Math.abs(s.steps[0].n - x.free) <= x.total * 0.02;
   const h = fit.filter(agree).at(-1) ?? fit.at(-1), same = h && agree(h);
   const who = h && (!s || same) ? Object.fromEntries(h.lock.map(x => [String(x.m), x.who])) : undefined;
@@ -251,7 +259,7 @@ export async function updateFloat(records: IpoRecord[], prev: FloatFile, disc: R
           const x = await doc(no);
           if (!x) continue;
           read = true;
-          const v = floatInfo(docTables(x));
+          const v = floatInfo(docTables(x), statedShares(x));
           if (v) { got = { no, seen: filings[0], ...v }; break; }
         }
         if (got) out[r.id] = e = { ...got, ...(e && !('none' in e) && e.inst ? { inst: e.inst } : {}) };
