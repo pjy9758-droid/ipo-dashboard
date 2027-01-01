@@ -17,6 +17,10 @@ describe('applyHeld: 이상한 값만 비우기', () => {
     const r = applyHeld([one()], { a: { ic: { why: '바뀜', keep: [900] }, first: { why: '바뀜', keep: [1] } } })[0];
     expect(r.results.institutionalCompetition).toBe(900); expect(r.prices.firstDayClose).toBe(20000);   // 수익률 +100%로 적어 둔다
   });
+  it('수수료가 걸리면 인수인별 금액은 두고 수수료만 비운다', () => {
+    const r = applyHeld([one({ offer: { underwriters: [], finalPrice: 10000, amountKrw: 1e10, syndicate: [{ name: 'A', shares: 1e6, amount: 1e10, fee: 3e8 }] } })], { a: { fee: { why: 'x' } } })[0];
+    expect(r.offer.syndicate).toEqual([{ name: 'A', shares: 1e6, amount: 1e10 }]);
+  });
   it('걸린 것이 없으면 같은 기록을 돌려준다', () => { const r = one(); expect(applyHeld([r], {})[0]).toBe(r); });
 });
 

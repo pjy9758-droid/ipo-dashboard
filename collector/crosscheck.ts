@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fetchDartList, fetchDocument } from './sources/dart';
 import { auditDemand, tablesOf, type DemandAudit } from './sources/demand-audit';
 import { auditRetail, type RetailAudit } from './sources/retail-audit';
-import { checkDemand, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling, type Problem } from './sources/crosscheck';
+import { checkDemand, checkFees, checkFloat, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling, type Problem } from './sources/crosscheck';
 import { loadRecords } from '../src/lib/data';
 import { byLine, judge, type Confirmed } from '../src/lib/guard';
 import { addDays, todayKst } from '../src/lib/dates';
@@ -16,9 +16,9 @@ const read = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8')),
 /** 올라가기 전에 막는다: 어긋난 칸은 비우고, 갑자기 바뀐 값은 앞 값을 지킨다 */
 const settle = (found: Problem[]) => { const v = judge(records, found, seen, today); writeFileSync('data/held.json', byLine(v.held)); return v; };
 // 인터넷 없이 할 수 있는 검사로 먼저 막아 둔다. DART가 응답하지 않아 아래에서 멈춰도 이상한 값은 나가지 않는다
-settle([...checkValues(records, '2016-01-01'), ...checkReports(records, read('final-terms').byId), ...checkDemand(records, read('raw').results, read('final-terms').byId, read('demand-audit')).problems, ...checkRetail(records, read('raw').results, read('final-terms').byId, read('retail-audit')).problems]);
+settle([...checkFees(records, read('offer-fees').byId, '2026-12-01'), ...checkFloat(records, read('float').byId, read('offer-split').byId), ...checkValues(records, '2016-01-01'), ...checkReports(records, read('final-terms').byId), ...checkDemand(records, read('raw').results, read('final-terms').byId, read('demand-audit')).problems, ...checkRetail(records, read('raw').results, read('final-terms').byId, read('retail-audit')).problems]);
 const { unknown, ...found } = crossCheck(records, await fetchDartList(from, today, process.env.DART_API_KEY!), corps, from);
-found.problems.push(...checkValues(records, '2016-01-01'), ...checkReports(records, JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId));
+found.problems.push(...checkFees(records, read('offer-fees').byId, '2026-12-01'), ...checkFloat(records, read('float').byId, read('offer-split').byId), ...checkValues(records, '2016-01-01'), ...checkReports(records, JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId));
 // 기관경쟁률과 확약 비율: 새 신고서만 받아 다시 세고, 한 번 센 것은 적어 둔다
 const audits: Record<string, DemandAudit> = read('demand-audit');
 const demand = () => checkDemand(records, read('raw').results, read('final-terms').byId, audits);

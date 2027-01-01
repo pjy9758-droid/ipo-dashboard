@@ -1,10 +1,11 @@
 import type { IpoRecord } from './types';
 import { addDays } from './dates';
 import { offerBase, returnOf } from './format';
+import { feeTotal } from './offer-fee';
 
 /** 올리기 전에 막는 장치. 이상한 값만 그 칸을 비우고(data/held.json), 이미 확인한 값이 갑자기 바뀌거나 사라지면 앞 값을 지킨다(data/confirmed.json).
  *  한 곳에서만 읽었다는 까닭만으로는 비우지 않는다 */
-export const GUARDED = { finalPrice: '공모가', amount: '공모금액', band: '희망가', allotment: '배정', ic: '기관경쟁률', lock: '확약 비율', retail: '일반경쟁률', first: '첫날 수익률', month1: '1개월 수익률', month3: '3개월 수익률', month6: '6개월 수익률', year1: '1년 수익률', latest: '현재가' } as const;
+export const GUARDED = { finalPrice: '공모가', amount: '공모금액', band: '희망가', allotment: '배정', ic: '기관경쟁률', lock: '확약 비율', retail: '일반경쟁률', fee: '인수수수료', first: '첫날 수익률', month1: '1개월 수익률', month3: '3개월 수익률', month6: '6개월 수익률', year1: '1년 수익률', latest: '현재가', float: '유통물량' } as const;
 export type GuardField = keyof typeof GUARDED;
 export interface Held { why: string; keep?: number[] }
 export type HeldFile = Record<string, Partial<Record<GuardField, Held>>>;
@@ -16,7 +17,7 @@ type PriceField = keyof typeof PRICE;
 const isPrice = (f: string): f is PriceField => f in PRICE;
 
 export function guardValues(r: IpoRecord): Partial<Record<GuardField, number[]>> {
-  const { offer: o, results: q } = r, v: [GuardField, (number | undefined)[]][] = [['finalPrice', [o.finalPrice]], ['amount', [o.amountKrw]], ['band', [o.priceBandLow, o.priceBandHigh]], ['ic', [q.institutionalCompetition]], ['lock', [q.lockupRatio]], ['retail', [q.retailCompetition]],
+  const { offer: o, results: q } = r, v: [GuardField, (number | undefined)[]][] = [['finalPrice', [o.finalPrice]], ['amount', [o.amountKrw]], ['band', [o.priceBandLow, o.priceBandHigh]], ['ic', [q.institutionalCompetition]], ['lock', [q.lockupRatio]], ['retail', [q.retailCompetition]], ['fee', [feeTotal(r) ?? undefined]],
     ...(Object.keys(PRICE) as PriceField[]).map((f): [GuardField, (number | undefined)[]] => [f, [returnOf(r, r.prices[PRICE[f]])]])];
   return Object.fromEntries(v.filter(([, x]) => x[0] != null).map(([k, x]) => [k, x.filter((n): n is number => n != null).map(n => Math.round(n * 1e4) / 1e4)]));
 }
@@ -73,6 +74,8 @@ export function applyHeld(records: IpoRecord[], held: HeldFile): IpoRecord[] {
     for (const [f, { keep }] of Object.entries(h) as [GuardField, Held][]) {
       if (f === 'finalPrice') set(offer, 'finalPrice', keep?.[0]); else if (f === 'amount') set(offer, 'amountKrw', keep?.[0]);
       else if (f === 'band') { set(offer, 'priceBandLow', keep?.[0]); set(offer, 'priceBandHigh', keep?.[1]); } else if (f === 'allotment') delete offer.allotment;
+      // 인수인이 여럿이면 앞 값의 몫을 나눌 수 없으니 합계만 되살린다
+      else if (f === 'fee') { offer.syndicate = offer.syndicate?.map(({ fee: _, ...m }) => m); if (keep && offer.syndicate?.length === 1) offer.syndicate = [{ ...offer.syndicate[0], fee: keep[0] }]; else set(offer, 'feeKrw', keep && !offer.syndicate?.length ? keep[0] : undefined); }
       else if (f === 'ic') set(results, 'institutionalCompetition', keep?.[0]); else if (f === 'lock') set(results, 'lockupRatio', keep?.[0]); else if (f === 'retail') set(results, 'retailCompetition', keep?.[0]);
       else if (f === 'latest') { delete prices.latest; delete prices.latestDate; }
       else if (isPrice(f)) { const b = offerBase(r); set(prices, PRICE[f], keep && b ? Math.round(b * (1 + keep[0])) : undefined); }

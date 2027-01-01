@@ -1,4 +1,7 @@
 import type { IpoRecord } from '../../src/lib/types';
+import { feeTotal, type FeeFile } from '../../src/lib/offer-fee';
+import type { FloatFile } from './float';
+import type { SplitFile } from '../../src/lib/offer-split';
 import type { GuardField } from '../../src/lib/guard';
 import type { RetailAudit } from './retail-audit';
 import type { FinalFile } from '../../src/lib/final-terms';
@@ -160,4 +163,27 @@ export function checkDemand(records: IpoRecord[], rows: ResultRow[], file: Final
     else if (Math.abs(a.lock - lock) >= .002) add(`확약 비율 사이트 ${pct(lock)}, 신고서 표로 다시 세면 ${pct(a.lock)}`, 'lock');
   }
   return { problems, unread };
+}
+
+/** 인수수수료: 확정 신고서의 표에서만 가져온다. 요율이 있을 수 없는 값이면 비우고, 못 읽었거나 한 자리에서만 본 곳은 알린다 (최근 상장만, 지난 것은 2027-01-01에 모두 대조했다) */
+export function checkFees(records: IpoRecord[], fees: FeeFile, since = ''): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const f = fees[r.id], A = r.offer.amountKrw, v = feeTotal(r);
+    if (!f || !A || (r.listingType !== 'general' && r.listingType !== 'transfer')) return [];
+    if (v && (v / A < .003 || v / A > .105)) return [{ name: r.name, id: r.id, hide: 'fee', what: `인수수수료 ${eok(v)}이 공모금액의 ${(v / A * 100).toFixed(1)}%` }];
+    if ((r.dates.listing ?? '9') < since) return [];
+    return !v ? [{ name: r.name, what: '인수수수료를 확정 신고서에서 읽지 못함' }] : 'once' in f && f.once ? [{ name: r.name, what: `인수수수료 ${eok(v)}을 신고서의 한 자리에서만 확인` }] : [];
+  });
+}
+
+/** 유통물량: 신고서 표의 총 주식 수를 거래소의 상장 첫날 주식 수와 맞댄다. 전환우선주나 스톡옵션까지 더한 표는 조금 클 수 있지만, 작으면 일부 주주만 적은 표다 */
+export function checkFloat(records: IpoRecord[], float: FloatFile, split: SplitFile): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const e = float[r.id], s = split[r.id], t = s && 't' in s ? s.t : undefined;
+    if (!e || 'none' in e) return [];
+    const bad = (why: string): Problem[] => [{ name: r.name, id: r.id, hide: 'float', what: `유통물량 표${why}` }], n = e.steps.map(x => x.n), num = (x: number) => x.toLocaleString('en-US');
+    if (n.some((x, i) => i > 0 && x < n[i - 1]) || n.at(-1)! > e.total) return bad('의 누적 주식 수가 앞뒤가 안 맞음');
+    if (t && (e.total < t * .97 || e.total > t * 1.7 || n[0] > t)) return bad(`의 총 ${num(e.total)}주, 거래소 상장주식 ${num(t)}주`);
+    return [];
+  });
 }

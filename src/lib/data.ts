@@ -138,7 +138,8 @@ export function loadTrackBases(): TrackBases {
 export function loadFloat(): Record<string, FloatEntry> {
   if (!existsSync(join(process.cwd(), 'data', 'float.json'))) return {};
   const all = (read('float.json') as { byId: Record<string, FloatEntry | { none: true }> }).byId;
-  return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1])));
+  const held = loadHeld();
+  return Object.fromEntries(Object.entries(all).filter((x): x is [string, FloatEntry] => !('none' in x[1]) && !held[x[0]]?.float));
 }
 
 /** 투자설명서에서 읽은 신주·구주 주식수 (data/offer-split.json) */
