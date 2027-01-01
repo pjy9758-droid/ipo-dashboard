@@ -235,3 +235,23 @@ describe('심사 명단으로 신고서 찾기', () => {
     await runCollect(d); expect(got).toEqual([{ name: '승인사', filed: '2026-08-01' }]);
   });
 });
+
+describe('오래된 상장사의 현재가', () => {
+  const old = { name: '옛상장', listing: '2017-05-12', firstDayClose: 9000, month1: 8000, latest: 7000, latestDate: '2026-12-21' };
+  const gone = { ...old, name: '상장폐지' };
+  const prev = () => ({ ...emptyRaw(), prices: [old, gone] as never[] });
+  it('수집 기간보다 오래된 상장사도 현재가를 새로 받고, 이번에 안 온 회사의 값은 남긴다', async () => {
+    const { d, written } = deps({ pricesFrom: '2016-01-01' }, prev());
+    const asked: string[] = [];
+    d.fetch.kindPrices = async f => { asked.push(f.slice(0, 4)); return f.startsWith('2017') ? [{ ...old, latest: 7500, latestDate: '2026-12-15' }] as never : []; };
+    await runCollect(d);
+    expect(asked).toEqual(['2025', '2026', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025']);   // 최근 구간 먼저
+    expect(written[0].raw.prices).toEqual([{ ...old, latest: 7500, latestDate: '2026-12-15' }, gone]);
+  });
+  it('오래된 상장사의 주가를 못 받아도 수집은 끝까지 간다', async () => {
+    const { d, written } = deps({ pricesFrom: '2016-01-01' }, prev());
+    d.fetch.kindPrices = async f => { if (f < '2025') throw new Error('KIND 응답 없음'); return []; };
+    expect(await runCollect(d)).toBe(0);
+    expect(written[0].raw.prices).toEqual([old, gone]);
+  });
+});
