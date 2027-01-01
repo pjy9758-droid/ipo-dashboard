@@ -50,6 +50,8 @@ export interface CollectDeps {
   now(): Date;
   /** 다시 받을 구간의 시작일. 정기 수집은 최근 2년, 일괄 수집은 2016-01-01 */
   from: string;
+  /** 현재가를 새로 받을 상장일의 시작. from보다 이르면 그 사이 상장사의 주가도 함께 받는다 */
+  pricesFrom?: string;
 }
 
 /** from~to 를 달력 연도 단위 구간으로 나눈다 (KIND 한 번 조회를 작게 유지) */
@@ -123,6 +125,11 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
       await inWindows(deps.from, today, deps.fetch.kindOfferings),
       await inWindows(deps.from, today, deps.fetch.kindPrices).then(p => keepPrices(prev.prices, dropUnclosed(p, now))),
     ];
+    if (deps.pricesFrom && deps.pricesFrom < deps.from) {
+      // 수집 기간보다 오래된 상장사. 현재가만 바뀌므로 못 받으면 이전 값을 쓰고 넘어간다
+      try { prices.unshift(...keepPrices(prev.prices, await inWindows(deps.pricesFrom, addDays(deps.from, -1), deps.fetch.kindPrices))); }
+      catch (e) { console.error(`오래된 상장사 주가 건너뜀: ${(e as Error).message}`); }
+    }
     // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
     // KIND 공모기업 목록에 빠진 상장사(예: 2016년 녹십자랩셀)는 상장일 45일 전을 신고서 제출일로 보고 맞춰 본다
     let corpCodes: Record<string, string> = {};
@@ -270,6 +277,7 @@ export function fileDeps(from: string): CollectDeps {
     },
     now: () => new Date(),
     from,
+    pricesFrom: '2016-01-01',
   };
 }
 
