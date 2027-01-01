@@ -1,12 +1,7 @@
 {
- "checkedAt": "2026-12-31T22:09:20.046Z",
+ "checkedAt": "2027-01-01T02:25:17.109Z",
  "from": "2025-01-01",
  "filings": 220,
  "listings": 160,
- "problems": [
-  {
-   "name": "이나인페이",
-   "what": "배정 비율 합 1.5%"
-  }
- ]
+ "problems": []
 }
