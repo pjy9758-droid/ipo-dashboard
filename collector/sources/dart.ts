@@ -219,19 +219,25 @@ export function decodeDartXml(bytes: Uint8Array): string {
   catch { return new TextDecoder('euc-kr').decode(bytes); }
 }
 
-/** 증권발행실적보고서 '청약 및 배정현황'에서 일반청약 경쟁률 = 일반투자자 청약수량 / 최초 배정수량.
- *  기관과 일반을 합친 '일반공모' 행만 있는 옛 서식은 일반청약 경쟁률을 알 수 없으므로 비워 둔다 */
+/** 증권발행실적보고서 '청약 및 배정현황'에서 일반청약 경쟁률 = 일반투자자 청약수량 / 최초 배정수량. 정정 보고서는 정정 후(마지막) 표를 쓴다.
+ *  기관과 일반을 한 줄에 합친 보고서, 청약수량 칸에 배정된 수량을 적은 보고서는 일반청약 경쟁률을 알 수 없으므로 비워 둔다 */
 export function parseDartIssuanceResult(xml: string): { retailCompetition?: number } {
   const $ = cheerio.load(xml, { xml: { xmlMode: true, lowerCaseTags: true, decodeEntities: true } });
   const sections = $('title').toArray().filter(t => $(t).text().replace(/\s/g, '').includes('청약및배정현황')).map(t => $(t).parent());
-  for (const t of sections.flatMap(sec => sec.find('table').toArray())) {
-    for (const tr of $(t).find('tr').toArray()) {
-      const c = $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td));
-      const label = (c[0] ?? '').replace(/\s/g, '');
-      if (label !== '일반투자자' && label !== '일반청약자') continue;
-      const initial = parseNumber(c[1]), subscribed = parseNumber(c[4]);
-      if (initial && subscribed !== undefined) return { retailCompetition: subscribed / initial };
-    }
+  const name = (c: string[]) => (c[0] ?? '').replace(/&cr;|\s/g, '');
+  const tables = sections.flatMap(sec => sec.find('table').toArray()).map(t => $(t).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(td => cellText($, td))));
+  for (const rows of tables.reverse()) {
+    const c = rows.find(r => /^(일반|개인)(투자자|청약자|청약|공모|합계)?$/.test(name(r)) && parseNumber(r[1]) && parseNumber(r[4]) !== undefined);
+    if (!c) continue;
+    const [initial, orders, bids, money, given, paid] = [1, 3, 4, 5, 8, 9].map(i => parseNumber(c[i]) ?? 0);
+    if (!rows.some(r => name(r).startsWith('기관')) && !((parseNumber(c[2]) ?? 100) <= 50)) return {};   // 기관과 합친 줄
+    if (given && initial === given * 1000) return { retailCompetition: bids / given };   // 최초 배정에만 0을 세 개 더 적음
+    if (!given || bids !== given || bids < initial) return { retailCompetition: bids / initial };
+    // 여기부터 청약수량이 배정수량과 같음: 배정된 수량을 적은 것. 금액으로 뒷받침될 때만 센다
+    const shares = paid ? money / (paid / given) : 0, is = (x: number, y: number, tol: number) => !!y && Math.abs(x / y - 1) < tol;
+    if (orders > initial && is(shares, orders, .001)) return { retailCompetition: orders / initial };   // 건수와 수량을 바꿔 적음
+    const said = [...$.root().text().matchAll(/비례[^.]{0,20}경쟁률\s*([\d,]+\.\d+)/g)].map(m => parseNumber(m[1]) ?? 0);
+    return said.some(x => is(shares / (initial / 2), x, .001)) ? { retailCompetition: shares / initial } : {};
   }
   return {};
 }

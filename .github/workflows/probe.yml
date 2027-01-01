@@ -14,9 +14,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 발행실적보고서의 청약 표
+      - name: 배정과 일정이 어긋난 회사의 신고서
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
-        run: npx tsx collector/fix-probe.ts
+        run: mkdir -p out; { npx tsx collector/fix-probe.ts; npm run crosscheck; echo exit $?; } > out/log.txt 2>&1; cp data/crosscheck.json out/
       - name: Save responses to probe-data branch
         run: |
           grep -rl -e "${{ secrets.DART_API_KEY }}" -e "${{ secrets.KRX_API_KEY }}" out && { echo "key leaked into output"; exit 1; } || true
@@ -25,5 +25,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
 # 1798755438
 # 1798755744
-# 1798777320
-# 1798777674
+# 1798778072

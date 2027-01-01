@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { loadRecords } from '@/lib/data';
 import { describe, it, expect } from 'vitest';
-import { checkDemand, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
+import { checkDemand, checkRetail, checkReports, checkValues, crossCheck, isIpoFiling } from '../../collector/sources/crosscheck';
 import { rec } from '../helpers/record';
 
 describe('crossCheck (DART, 거래소 목록과 맞대기)', () => {
@@ -98,4 +98,24 @@ describe.skipIf(process.env.SKIP_DATA_CHECK)('저장된 자료의 앞뒤', () =>
   it('10년치 모두 기관경쟁률과 확약 비율이 검산과 맞는다', () => { const j = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8')); expect(checkDemand(loadRecords(), j('raw').results, j('final-terms').byId, j('demand-audit')).problems).toEqual([]); });
   it('10년치 모두 발행실적보고서와 맞는다', () => expect(checkReports(loadRecords(), JSON.parse(readFileSync('data/final-terms.json', 'utf-8')).byId)).toEqual([]));
   it('10년치 모두 배정 합, 날짜 순서, 희망가가 맞는다', () => expect(checkValues(loadRecords(), '2016-01-01')).toEqual([]));
+});
+
+describe('checkRetail (발행실적보고서와 일반경쟁률)', () => {
+  const one = (retail?: number) => rec({ id: 'a', name: '가', corpCode: '1', listingType: 'general', dates: { registrationFiled: '2026-01-02', listing: '2026-02-10' }, results: retail === undefined ? {} : { retailCompetition: retail } });
+  const no = '20260205000001', run = (v: number | undefined, a: object) => checkRetail([one(v)], [], { a: { i: no } }, { [no]: a }).problems.map(p => p.what);
+  it('보고서를 다시 센 값과 같으면 조용하다', () => expect(run(546.14, { comp: 546.136 })).toEqual([]));
+  it('다르면 두 값을 함께 알린다', () => expect(run(1, { comp: 546.14 })).toEqual(['일반경쟁률 사이트 1대 1, 발행실적보고서로 다시 세면 546.14대 1']));
+  it('보고서로는 알 수 없는데 사이트에 값이 있으면 알린다', () => expect(run(1, { why: '깎임' })).toEqual(['일반경쟁률 1대 1이 사이트에 있는데 발행실적보고서로는 알 수 없음(깎임)']));
+  it('보고서에는 있는데 사이트에 없으면 알린다', () => expect(run(undefined, { comp: 20.36 })).toEqual(['일반경쟁률이 발행실적보고서에는 있는데(20.36대 1) 사이트에는 없음']));
+  it('보고서 안에서 숫자끼리 안 맞으면 알린다', () => expect(run(10, { comp: 10, weak: true })).toEqual(['일반경쟁률 10대 1: 발행실적보고서의 청약수량이 청약금액, 합계와 모두 안 맞음']));
+  it('상장 뒤에 낸 정정 보고서도 찾고, 다른 공모의 보고서와 스팩합병은 섞지 않는다', () => {
+    const late = { corpCode: '1', name: '가', rceptNo: '20260720000001', filed: '2026-07-20', retailCompetition: 20 }, far = { ...late, rceptNo: '20280101000001', filed: '2028-01-01' };
+    expect(checkRetail([one(20)], [late, far], {}, { [late.rceptNo]: { comp: 20 }, [far.rceptNo]: { comp: 99 } })).toEqual({ problems: [], unread: [] });
+    expect(checkRetail([{ ...one(), listingType: 'spac_merger' }], [late], {}, { [late.rceptNo]: { comp: 20 } }).problems).toEqual([]);
+  });
+  it('아직 세지 않은 보고서는 번호를 돌려준다', () => expect(checkRetail([one(5)], [], { a: { i: no } }, {}).unread).toEqual([no]));
+  it.skipIf(process.env.SKIP_DATA_CHECK)('10년치 모두 일반경쟁률이 검산과 맞는다', () => {
+    const j = (f: string) => JSON.parse(readFileSync(`data/${f}.json`, 'utf-8'));
+    expect(checkRetail(loadRecords(), j('raw').results, j('final-terms').byId, j('retail-audit'))).toEqual({ problems: [], unread: [] });
+  });
 });
