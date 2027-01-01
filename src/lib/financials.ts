@@ -17,3 +17,14 @@ export function latestFinancials(r: IpoRecord): LatestFinancials | undefined {
   const y = r.statements?.find(s => !s.interim && (s.revenue != null || s.netIncome != null));
   return y ? { revenue: y.revenue, netIncome: y.netIncome, source: 'DART', year: y.year } : undefined;
 }
+
+export interface FinancialSummary { when?: string; note: string; rows: [label: string, value: number | undefined][] }
+/** 기업 상세의 재무 요약 (백만원). 거래소에 낸 값이 먼저, 없으면 증권신고서의 최근 사업연도, 그것도 없으면 분기·반기 */
+export function financialSummary(r: IpoRecord): FinancialSummary {
+  const k = r.financials, s = r.statements?.find(x => !x.interim) ?? r.statements?.[0];
+  if (s && k?.revenue == null && k?.netIncome == null) return { when: `${s.year}년`, note: s.interim ? '증권신고서의 분기 또는 반기 누적' : '증권신고서의 최근 사업연도',
+    rows: [['매출액', s.revenue], ['영업이익', s.operatingIncome], ['순이익', s.netIncome], ['자기자본', s.equity]] };
+  const rows: FinancialSummary['rows'] = [['매출액', k?.revenue], ['세전이익', k?.pretaxIncome], ['순이익', k?.netIncome], ['자기자본', k?.equity]];
+  if (rows.every(([, v]) => v == null)) return { note: '미확인', rows };
+  return { ...(r.dates.preReviewFiled ? { when: `${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년` } : {}), note: '예비심사 청구 때 낸 최근 사업연도 (연도는 추정)', rows };
+}

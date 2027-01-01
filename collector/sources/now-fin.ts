@@ -2,7 +2,7 @@
 export { nowMultiples } from '../../src/lib/now-multiples';
 import type { NowFin } from '../../src/lib/now-multiples';
 
-interface Row { sj_div?: string; account_id?: string; account_nm?: string; thstrm_amount?: string }
+interface Row { sj_div?: string; account_id?: string; account_nm?: string; thstrm_amount?: string; currency?: string }
 const won = (s?: string) => { const v = (s ?? '').replace(/,/g, '').trim(); return /^-?\d+$/.test(v) ? Number(v) : undefined; };
 const mil = (v?: number) => (v == null ? undefined : Math.round(v / 1e6));
 
@@ -34,6 +34,8 @@ export function parseAccounts(rows: Row[]): Omit<NowFin, 'year' | 'shares'> {
   if (operatingIncome != null) out.operatingIncome = mil(operatingIncome);
   if (da != null) out.da = mil(Math.abs(da));
   if (cash != null) out.netDebt = mil((debt ?? 0) - cash);
+  const currency = rows.find(r => r.currency && r.currency !== 'KRW')?.currency;
+  if (currency) out.currency = currency;
   return out;
 }
 

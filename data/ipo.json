@@ -384,8 +384,11 @@
    {
     "year": 2016,
     "interim": true,
+    "currentAssets": 8177,
     "assets": 17334,
+    "currentLiabilities": 4291,
     "liabilities": 7715,
+    "capital": 4250,
     "equity": 9619,
     "revenue": 9040,
     "operatingIncome": 821,
@@ -393,8 +396,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 7793,
     "assets": 16863,
+    "currentLiabilities": 4963,
     "liabilities": 7903,
+    "capital": 4250,
     "equity": 8960,
     "revenue": 34489,
     "operatingIncome": 3220,
@@ -402,8 +408,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 7664,
     "assets": 14183,
+    "currentLiabilities": 5014,
     "liabilities": 7815,
+    "capital": 4000,
     "equity": 6368,
     "revenue": 30901,
     "operatingIncome": 2872,
@@ -3432,8 +3441,11 @@
    {
     "year": 2016,
     "interim": true,
+    "currentAssets": 44856,
     "assets": 87881,
+    "currentLiabilities": 24603,
     "liabilities": 28043,
+    "capital": 3076,
     "equity": 59839,
     "revenue": 24419,
     "operatingIncome": 4452,
@@ -3441,8 +3453,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 41755,
     "assets": 81524,
+    "currentLiabilities": 18650,
     "liabilities": 27636,
+    "capital": 3076,
     "equity": 53888,
     "revenue": 50265,
     "operatingIncome": 8574,
@@ -3450,8 +3465,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 28671,
     "assets": 66834,
+    "currentLiabilities": 18711,
     "liabilities": 22026,
+    "capital": 3041,
     "equity": 44808,
     "revenue": 35083,
     "operatingIncome": 5936,
@@ -3560,7 +3578,58 @@
    "type": "신규상장"
   },
   "corpCode": "01165739",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 33660,
+    "assets": 56698,
+    "currentLiabilities": 12337,
+    "liabilities": 28161,
+    "capital": 3773,
+    "equity": 28537,
+    "revenue": 36301,
+    "operatingIncome": 3374,
+    "netIncome": 1927
+   },
+   {
+    "year": 2015,
+    "currentAssets": 24751,
+    "assets": 46212,
+    "currentLiabilities": 9047,
+    "liabilities": 19558,
+    "capital": 3782,
+    "equity": 26654,
+    "revenue": 59640,
+    "operatingIncome": 6180,
+    "netIncome": 5528
+   },
+   {
+    "year": 2014,
+    "currentAssets": 14340,
+    "assets": 16574,
+    "currentLiabilities": 5986,
+    "liabilities": 10118,
+    "capital": 2746,
+    "equity": 6456,
+    "revenue": 38995,
+    "operatingIncome": 4629,
+    "netIncome": 4395
+   },
+   {
+    "year": 2013,
+    "currentAssets": 15397,
+    "assets": 17738,
+    "currentLiabilities": 6093,
+    "liabilities": 10899,
+    "capital": 2639,
+    "equity": 6839,
+    "revenue": 40907,
+    "operatingIncome": 5135,
+    "netIncome": 4909
+   }
+  ]
  },
  {
   "id": "00226316-20160509",
@@ -3803,8 +3872,11 @@
    {
     "year": 2016,
     "interim": true,
+    "currentAssets": 17162,
     "assets": 47214,
+    "currentLiabilities": 11071,
     "liabilities": 21092,
+    "capital": 2232,
     "equity": 26122,
     "revenue": 30448,
     "operatingIncome": 6600,
@@ -3812,8 +3884,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 16396,
     "assets": 46773,
+    "currentLiabilities": 15508,
     "liabilities": 25958,
+    "capital": 2232,
     "equity": 20815,
     "revenue": 55309,
     "operatingIncome": 5127,
@@ -3821,8 +3896,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 9757,
     "assets": 31005,
+    "currentLiabilities": 10744,
     "liabilities": 16190,
+    "capital": 2000,
     "equity": 14814,
     "revenue": 34498,
     "operatingIncome": 2934,
@@ -4356,7 +4434,8 @@
     "capital": 10365,
     "equity": 75842,
     "revenue": 301963,
-    "operatingIncome": 17712
+    "operatingIncome": 17712,
+    "netIncome": 13200
    },
    {
     "year": 2015,
@@ -4366,7 +4445,8 @@
     "liabilities": 197472,
     "capital": 10365,
     "equity": 63046,
-    "operatingIncome": -1
+    "operatingIncome": -1,
+    "netIncome": -1
    }
   ]
  },
@@ -5201,7 +5281,46 @@
   },
   "corpCode": "01032486",
   "track": "general",
-  "offerWithdrawn": true
+  "offerWithdrawn": true,
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 1703061,
+    "assets": 6403837,
+    "currentLiabilities": 860018,
+    "liabilities": 3119685,
+    "capital": 50110,
+    "equity": 3284152,
+    "revenue": 2150142,
+    "operatingIncome": 234819,
+    "netIncome": 124975
+   },
+   {
+    "year": 2015,
+    "currentAssets": 1642130,
+    "assets": 6364931,
+    "currentLiabilities": 835801,
+    "liabilities": 3239472,
+    "capital": 55,
+    "equity": 3125460,
+    "revenue": 4040752,
+    "operatingIncome": 385573,
+    "netIncome": 148133
+   },
+   {
+    "year": 2014,
+    "currentAssets": 1387261,
+    "assets": 6256340,
+    "currentLiabilities": 932838,
+    "liabilities": 3204475,
+    "capital": 51,
+    "equity": 3051865,
+    "revenue": 2930345,
+    "operatingIncome": 280247,
+    "netIncome": 55970
+   }
+  ]
  },
  {
   "id": "00793155-20160707",
@@ -7979,15 +8098,51 @@
    {
     "year": 2016,
     "interim": true,
-    "currentAssets": 6946,
-    "assets": 7575,
-    "currentLiabilities": 468,
-    "liabilities": 1541,
+    "currentAssets": 1929,
+    "assets": 8448,
+    "currentLiabilities": 409,
+    "liabilities": 1455,
     "capital": 3800,
-    "equity": 6034,
+    "equity": 6993,
     "revenue": 156,
-    "operatingIncome": -3025,
-    "netIncome": -3041
+    "operatingIncome": -2334,
+    "netIncome": -2364
+   },
+   {
+    "year": 2015,
+    "currentAssets": 6509,
+    "assets": 6802,
+    "currentLiabilities": 322,
+    "liabilities": 1496,
+    "capital": 3099,
+    "equity": 5307,
+    "revenue": 364,
+    "operatingIncome": -2279,
+    "netIncome": -1924
+   },
+   {
+    "year": 2014,
+    "currentAssets": 1985,
+    "assets": 2801,
+    "currentLiabilities": 5544,
+    "liabilities": 7413,
+    "capital": 2199,
+    "equity": -4612,
+    "revenue": 256,
+    "operatingIncome": -2324,
+    "netIncome": -3257
+   },
+   {
+    "year": 2013,
+    "currentAssets": 1082,
+    "assets": 2015,
+    "currentLiabilities": 1969,
+    "liabilities": 2085,
+    "capital": 2448,
+    "equity": -71,
+    "revenue": 331,
+    "operatingIncome": -620,
+    "netIncome": -5414
    }
   ]
  },
@@ -9617,26 +9772,54 @@
   "track": "general",
   "statements": [
    {
-    "year": 2014,
-    "currentAssets": 42833,
-    "assets": 61694,
-    "currentLiabilities": 12253,
-    "liabilities": 13527,
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 36549,
+    "assets": 59938,
+    "currentLiabilities": 10342,
+    "liabilities": 11615,
     "capital": 4716,
-    "equity": 48167,
-    "operatingIncome": 21286,
-    "netIncome": 16538
+    "equity": 48322,
+    "revenue": 75988,
+    "operatingIncome": 22223,
+    "netIncome": 17424
+   },
+   {
+    "year": 2015,
+    "currentAssets": 27443,
+    "assets": 42192,
+    "currentLiabilities": 10174,
+    "liabilities": 11711,
+    "capital": 2358,
+    "equity": 30481,
+    "revenue": 74656,
+    "operatingIncome": 26600,
+    "netIncome": 18361
+   },
+   {
+    "year": 2014,
+    "currentAssets": 4628,
+    "assets": 4965,
+    "currentLiabilities": 2528,
+    "liabilities": 2593,
+    "capital": 400,
+    "equity": 2371,
+    "revenue": 9695,
+    "operatingIncome": 3067,
+    "netIncome": 2588
    },
    {
     "year": 2013,
-    "currentAssets": 28464,
-    "assets": 42160,
-    "currentLiabilities": 10214,
-    "liabilities": 11751,
-    "capital": 2358,
-    "equity": 30409,
-    "operatingIncome": 26516,
-    "netIncome": 18287
+    "interim": true,
+    "currentAssets": 948,
+    "assets": 1000,
+    "currentLiabilities": 1177,
+    "liabilities": 1213,
+    "capital": 400,
+    "equity": -213,
+    "revenue": 1036,
+    "operatingIncome": 1,
+    "netIncome": -29
    }
   ]
  },
@@ -10123,6 +10306,7 @@
     "capital": 1543,
     "equity": 43216,
     "revenue": 49940,
+    "operatingIncome": 11080,
     "netIncome": 7743
    },
    {
@@ -10134,6 +10318,7 @@
     "capital": 1143,
     "equity": 27565,
     "revenue": 45864,
+    "operatingIncome": 7979,
     "netIncome": 4750
    },
    {
@@ -10145,6 +10330,7 @@
     "capital": 1143,
     "equity": 20235,
     "revenue": 35839,
+    "operatingIncome": 4045,
     "netIncome": 2944
    }
   ]
@@ -11057,27 +11243,33 @@
   "statements": [
    {
     "year": 2016,
-    "currentAssets": 25359,
     "assets": 42647,
-    "currentLiabilities": 7462,
     "liabilities": 8699,
-    "equity": 33948
+    "capital": 5000,
+    "equity": 33948,
+    "revenue": 62786,
+    "operatingIncome": 19559,
+    "netIncome": 15966
    },
    {
     "year": 2015,
-    "currentAssets": 20508,
     "assets": 33991,
-    "currentLiabilities": 4772,
     "liabilities": 6285,
-    "equity": 27706
+    "capital": 5000,
+    "equity": 27706,
+    "revenue": 57222,
+    "operatingIncome": 17605,
+    "netIncome": 13099
    },
    {
     "year": 2014,
-    "currentAssets": 19475,
     "assets": 29779,
-    "currentLiabilities": 7219,
     "liabilities": 8887,
-    "equity": 20892
+    "capital": 420,
+    "equity": 20892,
+    "revenue": 51555,
+    "operatingIncome": 14814,
+    "netIncome": 12488
    }
   ],
   "track": "general",
@@ -11249,20 +11441,14 @@
     "assets": 23339170,
     "liabilities": 20809008,
     "capital": 82000,
-    "equity": 2530162,
-    "revenue": 3853774,
-    "operatingIncome": 272284,
-    "netIncome": 198743
+    "equity": 2530162
    },
    {
     "year": 2013,
     "assets": 23892887,
     "liabilities": 21705433,
     "capital": 82000,
-    "equity": 2187454,
-    "revenue": 2783345,
-    "operatingIncome": 253704,
-    "netIncome": 187801
+    "equity": 2187454
    }
   ],
   "track": "general",
@@ -14108,7 +14294,8 @@
     "capital": 1600,
     "equity": 19471,
     "revenue": 41437,
-    "operatingIncome": 3619
+    "operatingIncome": 3619,
+    "netIncome": 2714
    },
    {
     "year": 2016,
@@ -14119,7 +14306,8 @@
     "capital": 320,
     "equity": 18021,
     "revenue": 72066,
-    "operatingIncome": 6648
+    "operatingIncome": 6648,
+    "netIncome": 5212
    },
    {
     "year": 2015,
@@ -14140,7 +14328,8 @@
     "capital": 320,
     "equity": 15993,
     "revenue": 67049,
-    "operatingIncome": 5340
+    "operatingIncome": 5340,
+    "netIncome": 3244
    }
   ]
  },
@@ -14541,17 +14730,17 @@
   "corpCode": "01152470",
   "statements": [
    {
-    "year": 2016,
+    "year": 2017,
     "interim": true,
-    "currentAssets": 76838,
-    "assets": 82846,
-    "currentLiabilities": 21191,
-    "liabilities": 25294,
+    "currentAssets": 64154,
+    "assets": 69673,
+    "currentLiabilities": 9912,
+    "liabilities": 14015,
     "capital": 5133,
-    "equity": 57552,
-    "revenue": 59700,
-    "operatingIncome": 37379,
-    "netIncome": 31246
+    "equity": 55658,
+    "revenue": 53075,
+    "operatingIncome": 35187,
+    "netIncome": 29316
    },
    {
     "year": 2016,
@@ -14565,6 +14754,30 @@
     "revenue": 33690,
     "operatingIncome": 28121,
     "netIncome": 24425
+   },
+   {
+    "year": 2015,
+    "currentAssets": 14663,
+    "assets": 19296,
+    "currentLiabilities": 3955,
+    "liabilities": 23417,
+    "capital": 350,
+    "equity": -4121,
+    "revenue": 21703,
+    "operatingIncome": 11984,
+    "netIncome": 10226
+   },
+   {
+    "year": 2014,
+    "currentAssets": 1420,
+    "assets": 6381,
+    "currentLiabilities": 3248,
+    "liabilities": 20268,
+    "capital": 350,
+    "equity": -13887,
+    "revenue": 1132,
+    "operatingIncome": -5276,
+    "netIncome": -5681
    }
   ],
   "track": "general"
@@ -15084,8 +15297,11 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 11020,
     "assets": 19320,
+    "currentLiabilities": 5555,
     "liabilities": 7307,
+    "capital": 2908,
     "equity": 12013,
     "revenue": 13087,
     "operatingIncome": 1538,
@@ -15093,8 +15309,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 10174,
     "assets": 15559,
+    "currentLiabilities": 4659,
     "liabilities": 4882,
+    "capital": 883,
     "equity": 10677,
     "revenue": 27164,
     "operatingIncome": 4731,
@@ -15102,8 +15321,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 6073,
     "assets": 10803,
+    "currentLiabilities": 3877,
     "liabilities": 4469,
+    "capital": 383,
     "equity": 6334,
     "revenue": 20524,
     "operatingIncome": 1160,
@@ -15111,8 +15333,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 4383,
     "assets": 9255,
+    "currentLiabilities": 2501,
     "liabilities": 3917,
+    "capital": 383,
     "equity": 5338,
     "revenue": 13965,
     "operatingIncome": 865,
@@ -17102,8 +17327,11 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 40813,
     "assets": 63941,
+    "currentLiabilities": 17572,
     "liabilities": 29370,
+    "capital": 3917,
     "equity": 34571,
     "revenue": 45343,
     "operatingIncome": 14178,
@@ -17111,8 +17339,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 23232,
     "assets": 46394,
+    "currentLiabilities": 10676,
     "liabilities": 22626,
+    "capital": 3917,
     "equity": 23768,
     "revenue": 48134,
     "operatingIncome": 3099,
@@ -17120,8 +17351,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 20222,
     "assets": 40960,
+    "currentLiabilities": 10395,
     "liabilities": 20067,
+    "capital": 3917,
     "equity": 20894,
     "revenue": 35194,
     "operatingIncome": 5594,
@@ -17129,8 +17363,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 17783,
     "assets": 33451,
+    "currentLiabilities": 9589,
     "liabilities": 21944,
+    "capital": 3392,
     "equity": 11507,
     "revenue": 23489,
     "operatingIncome": 614,
@@ -17298,8 +17535,11 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 16924,
     "assets": 19339,
+    "currentLiabilities": 2541,
     "liabilities": 5996,
+    "capital": 2727,
     "equity": 13343,
     "revenue": 30536,
     "operatingIncome": 5859,
@@ -17307,8 +17547,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 11800,
     "assets": 13958,
+    "currentLiabilities": 2034,
     "liabilities": 5423,
+    "capital": 2727,
     "equity": 8535,
     "revenue": 24247,
     "operatingIncome": 4552,
@@ -17316,8 +17559,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 6836,
     "assets": 7668,
+    "currentLiabilities": 1832,
     "liabilities": 2832,
+    "capital": 102,
     "equity": 4836,
     "revenue": 15777,
     "operatingIncome": 5195,
@@ -17325,8 +17571,11 @@
    },
    {
     "year": 2014,
+    "currentAssets": 1088,
     "assets": 1411,
+    "currentLiabilities": 465,
     "liabilities": 516,
+    "capital": 102,
     "equity": 894,
     "revenue": 3665,
     "operatingIncome": 792,
@@ -17991,8 +18240,11 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 47965,
     "assets": 76791,
+    "currentLiabilities": 42834,
     "liabilities": 59392,
+    "capital": 4628,
     "equity": 17400,
     "revenue": 32550,
     "operatingIncome": 1654,
@@ -18000,8 +18252,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 36698,
     "assets": 46966,
+    "currentLiabilities": 22490,
     "liabilities": 29806,
+    "capital": 940,
     "equity": 17159,
     "revenue": 88846,
     "operatingIncome": 8756,
@@ -18009,8 +18264,11 @@
    },
    {
     "year": 2015,
+    "currentAssets": 19281,
     "assets": 27991,
+    "currentLiabilities": 13967,
     "liabilities": 16928,
+    "capital": 940,
     "equity": 11062,
     "revenue": 61699,
     "operatingIncome": 5991,
@@ -18113,7 +18371,8 @@
     "capital": 1000,
     "equity": 30391,
     "revenue": 86006,
-    "operatingIncome": 8007
+    "operatingIncome": 8007,
+    "netIncome": 5469
    },
    {
     "year": 2016,
@@ -18124,7 +18383,8 @@
     "capital": 1000,
     "equity": 24813,
     "revenue": 93642,
-    "operatingIncome": 11464
+    "operatingIncome": 11464,
+    "netIncome": 9004
    },
    {
     "year": 2015,
@@ -18135,7 +18395,8 @@
     "capital": 1000,
     "equity": 16378,
     "revenue": 64861,
-    "operatingIncome": 7065
+    "operatingIncome": 7065,
+    "netIncome": 8225
    },
    {
     "year": 2014,
@@ -18146,7 +18407,8 @@
     "capital": 1000,
     "equity": 11225,
     "revenue": 51254,
-    "operatingIncome": 4415
+    "operatingIncome": 4415,
+    "netIncome": 2787
    }
   ]
  },
@@ -18257,31 +18519,51 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 17530,
     "assets": 24499,
+    "currentLiabilities": 3857,
     "liabilities": 5254,
     "capital": 1340,
-    "equity": 19245
+    "equity": 19245,
+    "revenue": 25863,
+    "operatingIncome": 5737,
+    "netIncome": 5165
    },
    {
     "year": 2016,
+    "currentAssets": 14143,
     "assets": 20275,
+    "currentLiabilities": 5186,
     "liabilities": 6812,
     "capital": 400,
-    "equity": 13464
+    "equity": 13464,
+    "revenue": 24294,
+    "operatingIncome": 5915,
+    "netIncome": 5214
    },
    {
     "year": 2015,
+    "currentAssets": 6714,
     "assets": 12868,
+    "currentLiabilities": 2507,
     "liabilities": 4294,
     "capital": 400,
-    "equity": 8574
+    "equity": 8574,
+    "revenue": 15603,
+    "operatingIncome": 2712,
+    "netIncome": 2374
    },
    {
     "year": 2014,
+    "currentAssets": 4289,
     "assets": 10168,
+    "currentLiabilities": 2272,
     "liabilities": 3892,
     "capital": 400,
-    "equity": 6276
+    "equity": 6276,
+    "revenue": 13001,
+    "operatingIncome": 525,
+    "netIncome": 719
    }
   ]
  },
@@ -18596,7 +18878,7 @@
    {
     "year": 2017,
     "interim": true,
-    "currentAssets": 70169,
+    "currentAssets": 69046,
     "assets": 86960,
     "currentLiabilities": 25569,
     "liabilities": 27066,
@@ -18614,9 +18896,33 @@
     "liabilities": 38172,
     "capital": 520,
     "equity": 36303,
-    "revenue": 62006,
-    "operatingIncome": 11788,
-    "netIncome": 9337
+    "revenue": 133888,
+    "operatingIncome": 26706,
+    "netIncome": 23325
+   },
+   {
+    "year": 2015,
+    "currentAssets": 25483,
+    "assets": 31085,
+    "currentLiabilities": 19245,
+    "liabilities": 20988,
+    "capital": 500,
+    "equity": 10097,
+    "revenue": 61045,
+    "operatingIncome": 12481,
+    "netIncome": 10308
+   },
+   {
+    "year": 2014,
+    "currentAssets": 7279,
+    "assets": 10774,
+    "currentLiabilities": 8439,
+    "liabilities": 10594,
+    "capital": 150,
+    "equity": 180,
+    "revenue": 41530,
+    "operatingIncome": 3800,
+    "netIncome": 3236
    }
   ],
   "track": "general",
@@ -19627,30 +19933,50 @@
    {
     "year": 2017,
     "interim": true,
+    "currentAssets": 11036,
     "assets": 13890,
+    "currentLiabilities": 1048,
     "liabilities": 1702,
+    "capital": 213,
     "equity": 12188,
+    "revenue": 8169,
+    "operatingIncome": 2076,
     "netIncome": 1558
    },
    {
     "year": 2016,
+    "currentAssets": 9210,
     "assets": 12069,
+    "currentLiabilities": 1646,
     "liabilities": 2392,
+    "capital": 203,
     "equity": 9677,
+    "revenue": 10195,
+    "operatingIncome": 1652,
     "netIncome": 1758
    },
    {
     "year": 2015,
+    "currentAssets": 5714,
     "assets": 8480,
+    "currentLiabilities": 789,
     "liabilities": 1561,
+    "capital": 188,
     "equity": 6919,
+    "revenue": 9023,
+    "operatingIncome": 1049,
     "netIncome": 938
    },
    {
     "year": 2014,
+    "currentAssets": 6196,
     "assets": 8889,
+    "currentLiabilities": 2260,
     "liabilities": 2908,
+    "capital": 188,
     "equity": 5981,
+    "revenue": 6768,
+    "operatingIncome": 766,
     "netIncome": 1189
    }
   ]
@@ -20054,7 +20380,35 @@
    "type": "신규상장"
   },
   "corpCode": "01041828",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2016,
+    "interim": true,
+    "currentAssets": 196137,
+    "assets": 253089,
+    "currentLiabilities": 104483,
+    "liabilities": 133885,
+    "capital": 6856,
+    "equity": 119204,
+    "revenue": 626695,
+    "operatingIncome": 90033,
+    "netIncome": 60159
+   },
+   {
+    "year": 2015,
+    "interim": true,
+    "currentAssets": 106008,
+    "assets": 147791,
+    "currentLiabilities": 79981,
+    "liabilities": 98217,
+    "capital": 5814,
+    "equity": 49574,
+    "revenue": 293111,
+    "operatingIncome": 31019,
+    "netIncome": 9366
+   }
+  ]
  },
  {
   "id": "n87a1f174-20171102",
@@ -20649,10 +21003,7 @@
     "currentLiabilities": 1360,
     "liabilities": 1472,
     "capital": 100,
-    "equity": 528,
-    "revenue": 8026,
-    "operatingIncome": 424,
-    "netIncome": 372
+    "equity": 528
    }
   ],
   "track": "general",
@@ -21964,30 +22315,6 @@
     "netIncome": 4542
    },
    {
-    "year": 2017,
-    "currentAssets": 279647,
-    "assets": 582652,
-    "currentLiabilities": 327038,
-    "liabilities": 365062,
-    "capital": 50000,
-    "equity": 217590,
-    "revenue": 149115,
-    "operatingIncome": 5262,
-    "netIncome": 2449
-   },
-   {
-    "year": 2017,
-    "currentAssets": 279647,
-    "assets": 582652,
-    "currentLiabilities": 327038,
-    "liabilities": 365062,
-    "capital": 50000,
-    "equity": 217590,
-    "revenue": 819670,
-    "operatingIncome": 34175,
-    "netIncome": 20618
-   },
-   {
     "year": 2016,
     "currentAssets": 314793,
     "assets": 592375,
@@ -22522,7 +22849,9 @@
    {
     "year": 2018,
     "interim": true,
+    "currentAssets": 9069,
     "assets": 10593,
+    "currentLiabilities": 1708,
     "liabilities": 1743,
     "capital": 1786,
     "equity": 8850,
@@ -22532,7 +22861,9 @@
    },
    {
     "year": 2017,
+    "currentAssets": 10801,
     "assets": 11523,
+    "currentLiabilities": 1909,
     "liabilities": 1940,
     "capital": 1786,
     "equity": 9583,
@@ -22542,7 +22873,9 @@
    },
    {
     "year": 2016,
+    "currentAssets": 5597,
     "assets": 6517,
+    "currentLiabilities": 2212,
     "liabilities": 2904,
     "capital": 100,
     "equity": 3613,
@@ -26381,7 +26714,58 @@
    "type": "신규상장"
   },
   "corpCode": "01328639",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2018,
+    "interim": true,
+    "currentAssets": 62402,
+    "assets": 82691,
+    "currentLiabilities": 25939,
+    "liabilities": 27631,
+    "capital": 6382,
+    "equity": 55060,
+    "revenue": 47271,
+    "operatingIncome": 15615,
+    "netIncome": 10114
+   },
+   {
+    "year": 2017,
+    "currentAssets": 48537,
+    "assets": 69288,
+    "currentLiabilities": 23613,
+    "liabilities": 24342,
+    "capital": 6382,
+    "equity": 44946,
+    "revenue": 82064,
+    "operatingIncome": 23460,
+    "netIncome": 16389
+   },
+   {
+    "year": 2016,
+    "currentAssets": 37042,
+    "assets": 51109,
+    "currentLiabilities": 10477,
+    "liabilities": 22795,
+    "capital": 6382,
+    "equity": 28314,
+    "revenue": 71252,
+    "operatingIncome": 17823,
+    "netIncome": 13457
+   },
+   {
+    "year": 2015,
+    "currentAssets": 17336,
+    "assets": 25315,
+    "currentLiabilities": 9611,
+    "liabilities": 10920,
+    "capital": 4911,
+    "equity": 14395,
+    "revenue": 51611,
+    "operatingIncome": 12940,
+    "netIncome": 9570
+   }
+  ]
  },
  {
   "id": "nb98cd781-20180622",
@@ -26555,8 +26939,11 @@
    {
     "year": 2018,
     "interim": true,
+    "currentAssets": 23523,
     "assets": 37104,
+    "currentLiabilities": 15187,
     "liabilities": 20742,
+    "capital": 4890,
     "equity": 16362,
     "revenue": 27959,
     "operatingIncome": 2064,
@@ -26564,8 +26951,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 21587,
     "assets": 34409,
+    "currentLiabilities": 14901,
     "liabilities": 18755,
+    "capital": 4890,
     "equity": 15654,
     "revenue": 49324,
     "operatingIncome": 4168,
@@ -26573,8 +26963,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 18918,
     "assets": 27820,
+    "currentLiabilities": 15698,
     "liabilities": 18284,
+    "capital": 4661,
     "equity": 9536,
     "revenue": 35354,
     "operatingIncome": 2690,
@@ -26954,8 +27347,11 @@
    {
     "year": 2018,
     "interim": true,
+    "currentAssets": 31694,
     "assets": 74199,
+    "currentLiabilities": 43196,
     "liabilities": 46308,
+    "capital": 4000,
     "equity": 27891,
     "revenue": 95125,
     "operatingIncome": 4424,
@@ -26963,8 +27359,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 31393,
     "assets": 71176,
+    "currentLiabilities": 45519,
     "liabilities": 46903,
+    "capital": 4000,
     "equity": 24273,
     "revenue": 206580,
     "operatingIncome": 8061,
@@ -26972,8 +27371,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 34490,
     "assets": 73582,
+    "currentLiabilities": 54131,
     "liabilities": 55602,
+    "capital": 4000,
     "equity": 17980,
     "revenue": 54294,
     "operatingIncome": 1822,
@@ -27263,26 +27665,35 @@
    {
     "year": 2018,
     "interim": true,
+    "currentAssets": 11860,
     "assets": 15116,
+    "currentLiabilities": 1237,
     "liabilities": 3110,
+    "capital": 4932,
     "equity": 12006,
     "revenue": 2026,
-    "operatingIncome": 2389,
-    "netIncome": 6254
+    "operatingIncome": -2389,
+    "netIncome": -6254
    },
    {
     "year": 2017,
+    "currentAssets": 8015,
     "assets": 10208,
+    "currentLiabilities": 863,
     "liabilities": 27394,
+    "capital": 424,
     "equity": -17187,
     "revenue": 4454,
-    "operatingIncome": 4222,
-    "netIncome": 4389
+    "operatingIncome": -4222,
+    "netIncome": -4389
    },
    {
     "year": 2016,
+    "currentAssets": 3824,
     "assets": 4885,
+    "currentLiabilities": 1444,
     "liabilities": 13658,
+    "capital": 406,
     "equity": -8773
    }
   ]
@@ -29729,7 +30140,6 @@
    },
    {
     "year": 2017,
-    "interim": true,
     "assets": 275273,
     "liabilities": 180836,
     "capital": 24862,
@@ -29740,7 +30150,6 @@
    },
    {
     "year": 2016,
-    "interim": true,
     "assets": 243401,
     "liabilities": 153591,
     "capital": 24862,
@@ -32797,7 +33206,8 @@
     "capital": 10326,
     "equity": 441561,
     "revenue": 996486,
-    "operatingIncome": 49053
+    "operatingIncome": 49053,
+    "netIncome": 40089
    },
    {
     "year": 2017,
@@ -32808,7 +33218,8 @@
     "capital": 10326,
     "equity": 415758,
     "revenue": 1473376,
-    "operatingIncome": 72913
+    "operatingIncome": 72913,
+    "netIncome": 55180
    },
    {
     "year": 2016,
@@ -32819,7 +33230,8 @@
     "capital": 10326,
     "equity": 373641,
     "revenue": 1335966,
-    "operatingIncome": 80424
+    "operatingIncome": 80424,
+    "netIncome": 64707
    }
   ],
   "track": "general"
@@ -32924,10 +33336,7 @@
     "currentLiabilities": 8060,
     "liabilities": 10424,
     "capital": 2474,
-    "equity": 28791,
-    "revenue": 55374,
-    "operatingIncome": 4492,
-    "netIncome": 3606
+    "equity": 28791
    },
    {
     "year": 2017,
@@ -34400,8 +34809,11 @@
    {
     "year": 2019,
     "interim": true,
+    "currentAssets": 100093,
     "assets": 164403,
+    "currentLiabilities": 58203,
     "liabilities": 60139,
+    "capital": 2400,
     "equity": 104264,
     "revenue": 102486,
     "operatingIncome": 17921,
@@ -34409,8 +34821,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 86579,
     "assets": 148795,
+    "currentLiabilities": 59177,
     "liabilities": 60817,
+    "capital": 2400,
     "equity": 87978,
     "revenue": 256593,
     "operatingIncome": 38597,
@@ -34418,8 +34833,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 36409,
     "assets": 73428,
+    "currentLiabilities": 19667,
     "liabilities": 23703,
+    "capital": 2244,
     "equity": 49725,
     "revenue": 102215,
     "operatingIncome": 439,
@@ -34427,8 +34845,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 40592,
     "assets": 77468,
+    "currentLiabilities": 16980,
     "liabilities": 25646,
+    "capital": 2244,
     "equity": 51821,
     "revenue": 97947,
     "operatingIncome": 3095,
@@ -34975,8 +35396,11 @@
    {
     "year": 2019,
     "interim": true,
+    "currentAssets": 2903,
     "assets": 3354,
+    "currentLiabilities": 778,
     "liabilities": 1150,
+    "capital": 2066,
     "equity": 2204,
     "revenue": 377,
     "operatingIncome": -734,
@@ -34984,8 +35408,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 3628,
     "assets": 3969,
+    "currentLiabilities": 17717,
     "liabilities": 18504,
+    "capital": 1062,
     "equity": -14535,
     "revenue": 3505,
     "operatingIncome": -1669,
@@ -34993,8 +35420,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 4860,
     "assets": 6232,
+    "currentLiabilities": 7825,
     "liabilities": 17333,
+    "capital": 51,
     "equity": -11101,
     "revenue": 2222,
     "operatingIncome": -2650,
@@ -35002,8 +35432,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 6936,
     "assets": 8152,
+    "currentLiabilities": 3524,
     "liabilities": 14539,
+    "capital": 52,
     "equity": -6387,
     "revenue": 1276,
     "operatingIncome": -3177,
@@ -36582,24 +37015,39 @@
    {
     "year": 2019,
     "interim": true,
+    "currentAssets": 8203,
     "assets": 16219,
+    "currentLiabilities": 2923,
     "liabilities": 8547,
     "capital": 1840,
-    "equity": 7672
+    "equity": 7672,
+    "revenue": 5956,
+    "operatingIncome": -1176,
+    "netIncome": -1068
    },
    {
     "year": 2018,
+    "currentAssets": 8241,
     "assets": 15196,
+    "currentLiabilities": 2078,
     "liabilities": 6458,
     "capital": 1840,
-    "equity": 8738
+    "equity": 8738,
+    "revenue": 13383,
+    "operatingIncome": -217,
+    "netIncome": -533
    },
    {
     "year": 2017,
+    "currentAssets": 10030,
     "assets": 15925,
+    "currentLiabilities": 2808,
     "liabilities": 13670,
     "capital": 1450,
-    "equity": 2255
+    "equity": 2255,
+    "revenue": 11221,
+    "operatingIncome": 938,
+    "netIncome": -2685
    }
   ]
  },
@@ -36690,7 +37138,8 @@
     "capital": 3500,
     "equity": 26654,
     "revenue": 19982,
-    "operatingIncome": 6570
+    "operatingIncome": 6570,
+    "netIncome": 5881
    },
    {
     "year": 2018,
@@ -36701,7 +37150,8 @@
     "capital": 3500,
     "equity": 21124,
     "revenue": 76832,
-    "operatingIncome": 10509
+    "operatingIncome": 10509,
+    "netIncome": 10339
    },
    {
     "year": 2017,
@@ -36712,7 +37162,8 @@
     "capital": 700,
     "equity": 10973,
     "revenue": 40129,
-    "operatingIncome": 2263
+    "operatingIncome": 2263,
+    "netIncome": 1763
    }
   ],
   "track": "general",
@@ -38207,21 +38658,39 @@
    {
     "year": 2019,
     "interim": true,
+    "currentAssets": 9199,
     "assets": 11306,
+    "currentLiabilities": 1611,
     "liabilities": 2923,
-    "equity": 8383
+    "capital": 3971,
+    "equity": 8383,
+    "revenue": 4200,
+    "operatingIncome": 303,
+    "netIncome": 273
    },
    {
     "year": 2018,
+    "currentAssets": 8713,
     "assets": 10407,
+    "currentLiabilities": 2932,
     "liabilities": 5898,
-    "equity": 4508
+    "capital": 300,
+    "equity": 4508,
+    "revenue": 9811,
+    "operatingIncome": 796,
+    "netIncome": 661
    },
    {
     "year": 2017,
+    "currentAssets": 7658,
     "assets": 9478,
+    "currentLiabilities": 2968,
     "liabilities": 5567,
-    "equity": 3911
+    "capital": 300,
+    "equity": 3911,
+    "revenue": 9473,
+    "operatingIncome": 1065,
+    "netIncome": 1266
    }
   ]
  },
@@ -39175,30 +39644,6 @@
     "revenue": 259797,
     "operatingIncome": -22790,
     "netIncome": -204702
-   },
-   {
-    "year": 2016,
-    "currentAssets": 194812,
-    "assets": 473517,
-    "currentLiabilities": 43902,
-    "liabilities": 47737,
-    "capital": 40000,
-    "equity": 425780,
-    "revenue": 9255,
-    "operatingIncome": 509,
-    "netIncome": 1490
-   },
-   {
-    "year": 2016,
-    "currentAssets": 158312,
-    "assets": 437544,
-    "currentLiabilities": 9945,
-    "liabilities": 13255,
-    "capital": 40000,
-    "equity": 424289,
-    "revenue": 316200,
-    "operatingIncome": 4844,
-    "netIncome": 1317
    }
   ]
  },
@@ -40440,7 +40885,33 @@
    "type": "신규상장"
   },
   "corpCode": "00304915",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2019,
+    "interim": true,
+    "assets": 1920350,
+    "liabilities": 1868923,
+    "capital": 23700,
+    "equity": 51427
+   },
+   {
+    "year": 2019,
+    "interim": true,
+    "assets": 78638,
+    "liabilities": 29446,
+    "capital": 23700,
+    "equity": 49192
+   },
+   {
+    "year": 2018,
+    "interim": true,
+    "assets": 78690,
+    "liabilities": 30825,
+    "capital": 23700,
+    "equity": 47865
+   }
+  ]
  },
  {
   "id": "00486875-20190716",
@@ -40924,10 +41395,7 @@
     "currentLiabilities": 3249,
     "liabilities": 10153,
     "capital": 3370,
-    "equity": 20349,
-    "revenue": 4139,
-    "operatingIncome": 192,
-    "netIncome": 272
+    "equity": 20349
    },
    {
     "year": 2019,
@@ -40937,10 +41405,7 @@
     "currentLiabilities": 3516,
     "liabilities": 10116,
     "capital": 3437,
-    "equity": 22588,
-    "revenue": 9259,
-    "operatingIncome": 559,
-    "netIncome": 744
+    "equity": 22588
    },
    {
     "year": 2018,
@@ -41042,7 +41507,58 @@
   "formerNames": [
    "미투젠"
   ],
-  "corpCode": "01416235"
+  "corpCode": "01416235",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 62977,
+    "assets": 68219,
+    "currentLiabilities": 31188,
+    "liabilities": 33983,
+    "capital": 6308,
+    "equity": 34236,
+    "revenue": 27733,
+    "operatingIncome": 11810,
+    "netIncome": 9482
+   },
+   {
+    "year": 2019,
+    "currentAssets": 65211,
+    "assets": 70610,
+    "currentLiabilities": 20949,
+    "liabilities": 23868,
+    "capital": 6308,
+    "equity": 46742,
+    "revenue": 102739,
+    "operatingIncome": 46014,
+    "netIncome": 37348
+   },
+   {
+    "year": 2018,
+    "currentAssets": 42143,
+    "assets": 43545,
+    "currentLiabilities": 10729,
+    "liabilities": 11019,
+    "capital": 6308,
+    "equity": 32526,
+    "revenue": 89239,
+    "operatingIncome": 36503,
+    "netIncome": 30263
+   },
+   {
+    "year": 2017,
+    "currentAssets": 11011,
+    "assets": 11011,
+    "currentLiabilities": 9607,
+    "liabilities": 9607,
+    "capital": 6308,
+    "equity": 1404,
+    "revenue": 8250,
+    "operatingIncome": 1560,
+    "netIncome": 1283
+   }
+  ]
  },
  {
   "id": "00450010-20190725",
@@ -42771,24 +43287,33 @@
    {
     "year": 2019,
     "interim": true,
+    "currentAssets": 15391,
     "assets": 17581,
+    "currentLiabilities": 1889,
     "liabilities": 2554,
+    "capital": 1683,
     "revenue": 3507,
     "operatingIncome": -3381,
     "netIncome": -3248
    },
    {
     "year": 2018,
+    "currentAssets": 11467,
     "assets": 12834,
+    "currentLiabilities": 1882,
     "liabilities": 2057,
+    "capital": 1610,
     "revenue": 3924,
     "operatingIncome": -3406,
     "netIncome": -3135
    },
    {
     "year": 2017,
+    "currentAssets": 13358,
     "assets": 14988,
+    "currentLiabilities": 1615,
     "liabilities": 1825,
+    "capital": 1605,
     "revenue": 3673,
     "operatingIncome": -2618,
     "netIncome": -2363
@@ -45195,7 +45720,45 @@
    "type": "신규상장"
   },
   "corpCode": "01442115",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2019,
+    "currentAssets": 10986,
+    "assets": 28274,
+    "currentLiabilities": 43765,
+    "liabilities": 47168,
+    "capital": 1442,
+    "equity": -18894,
+    "revenue": 19952,
+    "operatingIncome": -4825,
+    "netIncome": -22912
+   },
+   {
+    "year": 2018,
+    "currentAssets": 12225,
+    "assets": 21887,
+    "currentLiabilities": 7966,
+    "liabilities": 25447,
+    "capital": 1202,
+    "equity": -3560,
+    "revenue": 21967,
+    "operatingIncome": -3200,
+    "netIncome": -2716
+   },
+   {
+    "year": 2017,
+    "currentAssets": 16582,
+    "assets": 28590,
+    "currentLiabilities": 9120,
+    "liabilities": 29585,
+    "capital": 1202,
+    "equity": -994,
+    "revenue": 26788,
+    "operatingIncome": 499,
+    "netIncome": -2963
+   }
+  ]
  },
  {
   "id": "n27bde53b-20191108",
@@ -45439,8 +46002,11 @@
    {
     "year": 2020,
     "interim": true,
+    "currentAssets": 19200,
     "assets": 36188,
+    "currentLiabilities": 14418,
     "liabilities": 21116,
+    "capital": 4586,
     "equity": 15072,
     "revenue": 11,
     "operatingIncome": -2852,
@@ -45448,8 +46014,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 24834,
     "assets": 41037,
+    "currentLiabilities": 17359,
     "liabilities": 24186,
+    "capital": 4586,
     "equity": 16851,
     "revenue": 168,
     "operatingIncome": -12202,
@@ -45457,8 +46026,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 38900,
     "assets": 43857,
+    "currentLiabilities": 41775,
     "liabilities": 88455,
+    "capital": 905,
     "equity": -44599,
     "revenue": 29,
     "operatingIncome": -8569,
@@ -45466,8 +46038,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 5471,
     "assets": 6440,
+    "currentLiabilities": 6493,
     "liabilities": 15109,
+    "capital": 821,
     "equity": -8670,
     "revenue": 30,
     "operatingIncome": -5320,
@@ -47577,7 +48152,7 @@
   "id": "n1dfd8edf-20200325",
   "name": "IBKS제14호SPAC",
   "market": "KOSDAQ",
-  "listingType": "general",
+  "listingType": "spac",
   "dates": {
    "preReviewFiled": "2020-03-25",
    "reviewResult": "2020-05-11"
@@ -51423,7 +51998,43 @@
   "formerNames": [
    "피비파마"
   ],
-  "corpCode": "01510489"
+  "corpCode": "01510489",
+  "statements": [
+   {
+    "year": 2020,
+    "currentAssets": 49811,
+    "assets": 160098,
+    "currentLiabilities": 8477,
+    "liabilities": 22299,
+    "capital": 152779,
+    "equity": 137799,
+    "operatingIncome": -10873,
+    "netIncome": -14997
+   },
+   {
+    "year": 2019,
+    "currentAssets": 20070,
+    "assets": 103115,
+    "currentLiabilities": 33829,
+    "liabilities": 44819,
+    "capital": 61540,
+    "equity": 58296,
+    "revenue": 2089,
+    "operatingIncome": -4403,
+    "netIncome": -1447
+   },
+   {
+    "year": 2018,
+    "currentAssets": 5136,
+    "assets": 41516,
+    "currentLiabilities": 12174,
+    "liabilities": 13346,
+    "capital": 31630,
+    "equity": 28170,
+    "operatingIncome": -3233,
+    "netIncome": -2227
+   }
+  ]
  },
  {
   "id": "00148470-20200529",
@@ -52633,7 +53244,10 @@
     "currentLiabilities": 60650,
     "liabilities": 138711,
     "capital": 10731,
-    "equity": 92753
+    "equity": 92753,
+    "revenue": 139606,
+    "operatingIncome": 12018,
+    "netIncome": 9927
    },
    {
     "year": 2019,
@@ -52642,7 +53256,10 @@
     "currentLiabilities": 64456,
     "liabilities": 176072,
     "capital": 10000,
-    "equity": 70363
+    "equity": 70363,
+    "revenue": 269373,
+    "operatingIncome": 20880,
+    "netIncome": 15385
    },
    {
     "year": 2018,
@@ -52651,7 +53268,10 @@
     "currentLiabilities": 55849,
     "liabilities": 135255,
     "capital": 10000,
-    "equity": 55826
+    "equity": 55826,
+    "revenue": 232336,
+    "operatingIncome": 16717,
+    "netIncome": 8459
    }
   ],
   "track": "general"
@@ -53857,6 +54477,7 @@
     "capital": 521,
     "equity": 37271,
     "revenue": 28722,
+    "operatingIncome": 3316,
     "netIncome": 2722
    },
    {
@@ -53868,6 +54489,7 @@
     "capital": 521,
     "equity": 34589,
     "revenue": 61657,
+    "operatingIncome": 6836,
     "netIncome": 6789
    },
    {
@@ -53879,6 +54501,7 @@
     "capital": 496,
     "equity": 26060,
     "revenue": 50692,
+    "operatingIncome": 5831,
     "netIncome": 3478
    },
    {
@@ -53890,6 +54513,7 @@
     "capital": 180,
     "equity": 22729,
     "revenue": 42665,
+    "operatingIncome": 1780,
     "netIncome": 7
    }
   ]
@@ -54566,7 +55190,43 @@
    "type": "신규상장"
   },
   "corpCode": "01511558",
-  "track": "tech"
+  "track": "tech",
+  "statements": [
+   {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 94800,
+    "assets": 109703,
+    "currentLiabilities": 6124,
+    "liabilities": 8746,
+    "capital": 2,
+    "equity": 100957,
+    "operatingIncome": -20517,
+    "netIncome": -19720
+   },
+   {
+    "year": 2019,
+    "currentAssets": 109692,
+    "assets": 121268,
+    "currentLiabilities": 3007,
+    "liabilities": 5382,
+    "capital": 2,
+    "equity": 115886,
+    "operatingIncome": -16224,
+    "netIncome": -14198
+   },
+   {
+    "year": 2018,
+    "currentAssets": 47119,
+    "assets": 54849,
+    "currentLiabilities": 728,
+    "liabilities": 803,
+    "capital": 1,
+    "equity": 54046,
+    "operatingIncome": -7677,
+    "netIncome": -7043
+   }
+  ]
  },
  {
   "id": "nc32b9a8e-20200731",
@@ -54687,10 +55347,7 @@
     "currentLiabilities": 7634,
     "liabilities": 8690,
     "capital": 9700,
-    "equity": 9663,
-    "revenue": 1355,
-    "operatingIncome": -4373,
-    "netIncome": -6503
+    "equity": 9663
    },
    {
     "year": 2020,
@@ -54700,10 +55357,7 @@
     "currentLiabilities": 8381,
     "liabilities": 12134,
     "capital": 9102,
-    "equity": 7326,
-    "revenue": 667,
-    "operatingIncome": -2865,
-    "netIncome": -4978
+    "equity": 7326
    },
    {
     "year": 2019,
@@ -56543,7 +57197,9 @@
    {
     "year": 2020,
     "interim": true,
+    "currentAssets": 8101,
     "assets": 19373,
+    "currentLiabilities": 6441,
     "liabilities": 8462,
     "equity": 10910,
     "revenue": 4666,
@@ -56552,7 +57208,9 @@
    },
    {
     "year": 2019,
+    "currentAssets": 6970,
     "assets": 19463,
+    "currentLiabilities": 7402,
     "liabilities": 9412,
     "equity": 10050,
     "revenue": 6403,
@@ -56561,7 +57219,9 @@
    },
    {
     "year": 2018,
+    "currentAssets": 6240,
     "assets": 18484,
+    "currentLiabilities": 6534,
     "liabilities": 9547,
     "equity": 8937,
     "revenue": 5535,
@@ -57056,8 +57716,33 @@
   "track": "general",
   "statements": [
    {
+    "year": 2020,
+    "interim": true,
+    "currentAssets": 22178,
+    "assets": 29721,
+    "currentLiabilities": 5471,
+    "liabilities": 7601,
+    "capital": 3681,
+    "equity": 22120,
+    "revenue": 14542,
+    "operatingIncome": 4012,
+    "netIncome": 3180
+   },
+   {
+    "year": 2019,
+    "currentAssets": 19469,
+    "assets": 26840,
+    "currentLiabilities": 6495,
+    "liabilities": 7966,
+    "capital": 3681,
+    "equity": 18873,
+    "revenue": 26901,
+    "operatingIncome": 9834,
+    "netIncome": 7570
+   },
+   {
     "year": 2018,
-    "currentAssets": 12778,
+    "currentAssets": 10678,
     "assets": 18887,
     "currentLiabilities": 6912,
     "liabilities": 7617,
@@ -57219,8 +57904,11 @@
    {
     "year": 2020,
     "interim": true,
+    "currentAssets": 6370,
     "assets": 9680,
+    "currentLiabilities": 4375,
     "liabilities": 6179,
+    "capital": 4373,
     "equity": 3501,
     "revenue": 1932,
     "operatingIncome": -2244,
@@ -57228,8 +57916,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 2355,
     "assets": 6262,
+    "currentLiabilities": 3854,
     "liabilities": 9790,
+    "capital": 459,
     "equity": -3528,
     "revenue": 1162,
     "operatingIncome": -3579,
@@ -57237,8 +57928,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 7741,
     "assets": 8205,
+    "currentLiabilities": 2183,
     "liabilities": 7598,
+    "capital": 459,
     "equity": 607,
     "revenue": 691,
     "operatingIncome": -2867,
@@ -57246,8 +57940,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 2227,
     "assets": 2857,
+    "currentLiabilities": 2182,
     "liabilities": 4693,
+    "capital": 369,
     "equity": -1836,
     "revenue": 2407,
     "operatingIncome": -3450,
@@ -58453,27 +59150,51 @@
    {
     "year": 2020,
     "interim": true,
+    "currentAssets": 34980,
     "assets": 62826,
+    "currentLiabilities": 31249,
     "liabilities": 45655,
-    "equity": 17171
+    "capital": 4462,
+    "equity": 17171,
+    "revenue": 33493,
+    "operatingIncome": -7129,
+    "netIncome": -12626
    },
    {
     "year": 2019,
+    "currentAssets": 39993,
     "assets": 68736,
+    "currentLiabilities": 31916,
     "liabilities": 47887,
-    "equity": 20849
+    "capital": 4144,
+    "equity": 20849,
+    "revenue": 62028,
+    "operatingIncome": 1666,
+    "netIncome": -1196
    },
    {
     "year": 2018,
+    "currentAssets": 30076,
     "assets": 58871,
+    "currentLiabilities": 23540,
     "liabilities": 36490,
-    "equity": 22382
+    "capital": 4144,
+    "equity": 22382,
+    "revenue": 46546,
+    "operatingIncome": 439,
+    "netIncome": 246
    },
    {
     "year": 2017,
+    "currentAssets": 39533,
     "assets": 64902,
+    "currentLiabilities": 28903,
     "liabilities": 42554,
-    "equity": 22348
+    "capital": 4144,
+    "equity": 22348,
+    "revenue": 57815,
+    "operatingIncome": 11562,
+    "netIncome": 6866
    }
   ],
   "track": "general"
@@ -60470,7 +61191,10 @@
     "currentLiabilities": 272645,
     "liabilities": 783378,
     "capital": 62742,
-    "equity": 1208251
+    "equity": 1208251,
+    "revenue": 469309,
+    "operatingIncome": 125219,
+    "netIncome": 88162
    },
    {
     "year": 2019,
@@ -60479,7 +61203,10 @@
     "currentLiabilities": 35625,
     "liabilities": 386081,
     "capital": 30000,
-    "equity": 394165
+    "equity": 394165,
+    "revenue": 348467,
+    "operatingIncome": 111198,
+    "netIncome": 88221
    }
   ]
  },
@@ -60866,8 +61593,11 @@
   "statements": [
    {
     "year": 2020,
+    "currentAssets": 17108,
     "assets": 46717,
+    "currentLiabilities": 18393,
     "liabilities": 22250,
+    "capital": 20000,
     "equity": 24467,
     "revenue": 35942,
     "operatingIncome": 7806,
@@ -60875,8 +61605,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 10381,
     "assets": 42050,
+    "currentLiabilities": 20220,
     "liabilities": 23712,
+    "capital": 20000,
     "equity": 18338,
     "revenue": 20985,
     "operatingIncome": 1052,
@@ -60884,8 +61617,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 8125,
     "assets": 40324,
+    "currentLiabilities": 19733,
     "liabilities": 22534,
+    "capital": 20000,
     "equity": 17790,
     "revenue": 25053,
     "operatingIncome": 1809,
@@ -61699,8 +62435,8 @@
     "capital": 3752,
     "equity": 3414,
     "revenue": 750,
-    "operatingIncome": 1228,
-    "netIncome": 1236
+    "operatingIncome": -1228,
+    "netIncome": -1236
    },
    {
     "year": 2020,
@@ -61711,8 +62447,8 @@
     "capital": 3642,
     "equity": 4350,
     "revenue": 1983,
-    "operatingIncome": 2515,
-    "netIncome": 8921
+    "operatingIncome": -2515,
+    "netIncome": -8921
    },
    {
     "year": 2019,
@@ -61723,8 +62459,8 @@
     "capital": 457,
     "equity": -11292,
     "revenue": 1217,
-    "operatingIncome": 1713,
-    "netIncome": 9730
+    "operatingIncome": -1713,
+    "netIncome": -9730
    },
    {
     "year": 2018,
@@ -61735,8 +62471,8 @@
     "capital": 382,
     "equity": -4704,
     "revenue": 1285,
-    "operatingIncome": 1100,
-    "netIncome": 1108
+    "operatingIncome": -1100,
+    "netIncome": -1108
    }
   ],
   "track": "general",
@@ -62167,8 +62903,11 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 17918,
     "assets": 29821,
+    "currentLiabilities": 8185,
     "liabilities": 9717,
+    "capital": 3208,
     "equity": 20104,
     "revenue": 8105,
     "operatingIncome": 384,
@@ -62176,8 +62915,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 15971,
     "assets": 27670,
+    "currentLiabilities": 6696,
     "liabilities": 19241,
+    "capital": 2048,
     "equity": 8430,
     "revenue": 39376,
     "operatingIncome": 3637,
@@ -62185,8 +62927,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 11174,
     "assets": 20695,
+    "currentLiabilities": 5805,
     "liabilities": 15564,
+    "capital": 100,
     "equity": 5131,
     "revenue": 23700,
     "operatingIncome": 2006,
@@ -62194,8 +62939,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 3264,
     "assets": 6381,
+    "currentLiabilities": 1518,
     "liabilities": 3348,
+    "capital": 100,
     "equity": 3033,
     "revenue": 13498,
     "operatingIncome": 1019,
@@ -62590,7 +63338,8 @@
     "capital": 4279,
     "equity": 1421055,
     "revenue": 460993,
-    "operatingIncome": 227178
+    "operatingIncome": 227178,
+    "netIncome": 194018
    },
    {
     "year": 2020,
@@ -62601,7 +63350,8 @@
     "capital": 4279,
     "equity": 1214096,
     "revenue": 1670428,
-    "operatingIncome": 773871
+    "operatingIncome": 773871,
+    "netIncome": 556267
    },
    {
     "year": 2019,
@@ -62612,7 +63362,8 @@
     "capital": 4023,
     "equity": 584405,
     "revenue": 1087480,
-    "operatingIncome": 359296
+    "operatingIncome": 359296,
+    "netIncome": 278859
    },
    {
     "year": 2018,
@@ -62623,7 +63374,8 @@
     "capital": 3728,
     "equity": -22245,
     "revenue": 1120034,
-    "operatingIncome": 300251
+    "operatingIncome": 300251,
+    "netIncome": 251007
    }
   ]
  },
@@ -63080,25 +63832,37 @@
     "interim": true,
     "assets": 28616363,
     "liabilities": 25766888,
-    "equity": 2849475
+    "capital": 2048251,
+    "equity": 2849475,
+    "operatingIncome": 53979,
+    "netIncome": 46656
    },
    {
     "year": 2020,
     "assets": 26649990,
     "liabilities": 23853028,
-    "equity": 2796963
+    "capital": 2038265,
+    "equity": 2796963,
+    "operatingIncome": 122551,
+    "netIncome": 113636
    },
    {
     "year": 2019,
     "assets": 22724108,
     "liabilities": 21045387,
-    "equity": 1678721
+    "capital": 1825482,
+    "equity": 1678721,
+    "operatingIncome": 13255,
+    "netIncome": 13733
    },
    {
     "year": 2018,
     "assets": 12126723,
     "liabilities": 10986315,
-    "equity": 1140408
+    "capital": 1300000,
+    "equity": 1140408,
+    "operatingIncome": -21209,
+    "netIncome": -20955
    }
   ]
  },
@@ -64616,31 +65380,51 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 13474,
     "assets": 15099,
+    "currentLiabilities": 3842,
     "liabilities": 4613,
     "capital": 4110,
-    "equity": 10486
+    "equity": 10486,
+    "revenue": 8243,
+    "operatingIncome": 829,
+    "netIncome": 795
    },
    {
     "year": 2020,
+    "currentAssets": 5323,
     "assets": 7102,
+    "currentLiabilities": 10048,
     "liabilities": 11189,
     "capital": 2176,
-    "equity": -4088
+    "equity": -4088,
+    "revenue": 11576,
+    "operatingIncome": -859,
+    "netIncome": -10226
    },
    {
     "year": 2019,
+    "currentAssets": 6305,
     "assets": 8458,
+    "currentLiabilities": 14526,
     "liabilities": 27154,
     "capital": 1125,
-    "equity": -18696
+    "equity": -18696,
+    "revenue": 13660,
+    "operatingIncome": -6539,
+    "netIncome": -9840
    },
    {
     "year": 2018,
+    "currentAssets": 10911,
     "assets": 13629,
+    "currentLiabilities": 7582,
     "liabilities": 22438,
     "capital": 450,
-    "equity": -8809
+    "equity": -8809,
+    "revenue": 13702,
+    "operatingIncome": -5728,
+    "netIncome": -8622
    }
   ]
  },
@@ -65211,7 +65995,8 @@
     "capital": 1188,
     "equity": 53161,
     "revenue": 77739,
-    "operatingIncome": 14899
+    "operatingIncome": 14899,
+    "netIncome": 12242
    },
    {
     "year": 2020,
@@ -65222,7 +66007,8 @@
     "capital": 1156,
     "equity": 23640,
     "revenue": 108045,
-    "operatingIncome": 21053
+    "operatingIncome": 21053,
+    "netIncome": -7813
    },
    {
     "year": 2019,
@@ -65233,7 +66019,8 @@
     "capital": 906,
     "equity": -10210,
     "revenue": 61879,
-    "operatingIncome": 5364
+    "operatingIncome": 5364,
+    "netIncome": -21025
    },
    {
     "year": 2018,
@@ -65244,7 +66031,8 @@
     "capital": 906,
     "equity": 2268,
     "revenue": 43020,
-    "operatingIncome": 1527
+    "operatingIncome": 1527,
+    "netIncome": 933
    }
   ]
  },
@@ -65400,7 +66188,10 @@
     "currentLiabilities": 5733232,
     "liabilities": 8733679,
     "capital": 353866,
-    "equity": 5035677
+    "equity": 5035677,
+    "revenue": 3934923,
+    "operatingIncome": -394296,
+    "netIncome": -345481
    },
    {
     "year": 2020,
@@ -65409,7 +66200,10 @@
     "currentLiabilities": 5976923,
     "liabilities": 8438873,
     "capital": 353866,
-    "equity": 5360785
+    "equity": 5360785,
+    "revenue": 8312010,
+    "operatingIncome": 32509,
+    "netIncome": -431446
    },
    {
     "year": 2019,
@@ -65418,7 +66212,10 @@
     "currentLiabilities": 5914258,
     "liabilities": 8246551,
     "capital": 353866,
-    "equity": 5622907
+    "equity": 5622907,
+    "revenue": 8713147,
+    "operatingIncome": 216414,
+    "netIncome": -50997
    }
   ]
  },
@@ -67187,7 +67984,10 @@
     "currentLiabilities": 8977353,
     "liabilities": 14390128,
     "capital": 100000,
-    "equity": 9222178
+    "equity": 9222178,
+    "revenue": 13412546,
+    "operatingIncome": 692737,
+    "netIncome": 858057
    },
    {
     "year": 2020,
@@ -67215,7 +68015,10 @@
     "currentLiabilities": 5295561,
     "liabilities": 9039423,
     "capital": 100000,
-    "equity": 5690542
+    "equity": 5690542,
+    "revenue": 8396297,
+    "operatingIncome": -529289,
+    "netIncome": -427927
    },
    {
     "year": 2018,
@@ -67224,7 +68027,10 @@
     "currentLiabilities": 3928734,
     "liabilities": 5022506,
     "capital": 100000,
-    "equity": 5624542
+    "equity": 5624542,
+    "revenue": 6504019,
+    "operatingIncome": 156427,
+    "netIncome": 6431
    }
   ]
  },
@@ -67520,8 +68326,11 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 12081,
     "assets": 32634,
+    "currentLiabilities": 4324,
     "liabilities": 10852,
+    "capital": 2900,
     "equity": 21782,
     "revenue": 8380,
     "operatingIncome": 1913,
@@ -67529,8 +68338,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 15042,
     "assets": 33581,
+    "currentLiabilities": 7152,
     "liabilities": 13793,
+    "capital": 2900,
     "equity": 19787,
     "revenue": 17189,
     "operatingIncome": 5289,
@@ -67538,8 +68350,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 8307,
     "assets": 27241,
+    "currentLiabilities": 7134,
     "liabilities": 17198,
+    "capital": 1276,
     "equity": 10043,
     "revenue": 12502,
     "operatingIncome": 1667,
@@ -67547,8 +68362,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 5459,
     "assets": 24607,
+    "currentLiabilities": 4834,
     "liabilities": 15660,
+    "capital": 1276,
     "equity": 8947,
     "revenue": 8802,
     "operatingIncome": 537,
@@ -67628,8 +68446,11 @@
   "statements": [
    {
     "year": 2020,
+    "currentAssets": 5647,
     "assets": 13657,
+    "currentLiabilities": 15497,
     "liabilities": 15926,
+    "capital": 8350,
     "equity": -2268,
     "revenue": 13048,
     "operatingIncome": -454,
@@ -67637,8 +68458,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 2371,
     "assets": 11057,
+    "currentLiabilities": 8686,
     "liabilities": 11617,
+    "capital": 8350,
     "equity": -560,
     "revenue": 1683,
     "operatingIncome": -8129,
@@ -67646,8 +68470,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 3510,
     "assets": 6970,
+    "currentLiabilities": 2096,
     "liabilities": 2778,
+    "capital": 6500,
     "equity": 4192,
     "revenue": 366,
     "operatingIncome": -4747,
@@ -68714,7 +69541,6 @@
     "capital": 4446,
     "equity": -1783,
     "revenue": 4712,
-    "operatingIncome": 15044,
     "netIncome": -8864
    },
    {
@@ -68726,7 +69552,6 @@
     "capital": 1598,
     "equity": -22130,
     "revenue": 7771,
-    "operatingIncome": 21480,
     "netIncome": -9791
    },
    {
@@ -69297,8 +70122,11 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 30947,
     "assets": 87951,
+    "currentLiabilities": 41314,
     "liabilities": 53582,
+    "capital": 3555,
     "equity": 34369,
     "revenue": 24554,
     "operatingIncome": 4564,
@@ -69306,8 +70134,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 54278,
     "assets": 89597,
+    "currentLiabilities": 46866,
     "liabilities": 59463,
+    "capital": 3524,
     "equity": 30133,
     "revenue": 37277,
     "operatingIncome": 7627,
@@ -69315,8 +70146,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 25379,
     "assets": 33546,
+    "currentLiabilities": 29922,
     "liabilities": 30793,
+    "capital": 2034,
     "equity": 2753,
     "revenue": 27885,
     "operatingIncome": 5143,
@@ -69324,8 +70158,11 @@
    },
    {
     "year": 2018,
+    "currentAssets": 24220,
     "assets": 30899,
+    "currentLiabilities": 23829,
     "liabilities": 32147,
+    "capital": 490,
     "equity": -1248,
     "revenue": 18498,
     "operatingIncome": 1068,
@@ -69824,7 +70661,8 @@
     "capital": 2990,
     "equity": 19907,
     "revenue": 12279,
-    "operatingIncome": 342
+    "operatingIncome": 342,
+    "netIncome": 158
    },
    {
     "year": 2020,
@@ -69835,7 +70673,8 @@
     "capital": 2990,
     "equity": 19617,
     "revenue": 15349,
-    "operatingIncome": 2830
+    "operatingIncome": 2830,
+    "netIncome": 3552
    },
    {
     "year": 2019,
@@ -69846,7 +70685,8 @@
     "capital": 400,
     "equity": 6693,
     "revenue": 17991,
-    "operatingIncome": 3736
+    "operatingIncome": 3736,
+    "netIncome": 2413
    },
    {
     "year": 2018,
@@ -69857,7 +70697,8 @@
     "capital": 400,
     "equity": 4323,
     "revenue": 14302,
-    "operatingIncome": 1865
+    "operatingIncome": 1865,
+    "netIncome": 856
    }
   ]
  },
@@ -70590,31 +71431,51 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 45670,
     "assets": 235290,
+    "currentLiabilities": 18782,
     "liabilities": 39451,
     "capital": 40000,
-    "equity": 195839
+    "equity": 195839,
+    "revenue": 104349,
+    "operatingIncome": 77402,
+    "netIncome": 63060
    },
    {
     "year": 2020,
+    "currentAssets": 32930,
     "assets": 185827,
+    "currentLiabilities": 31397,
     "liabilities": 33780,
     "capital": 40000,
-    "equity": 152047
+    "equity": 152047,
+    "revenue": 66974,
+    "operatingIncome": 44647,
+    "netIncome": 35765
    },
    {
     "year": 2019,
+    "currentAssets": 12374,
     "assets": 144485,
+    "currentLiabilities": 27871,
     "liabilities": 28153,
     "capital": 40000,
-    "equity": 116332
+    "equity": 116332,
+    "revenue": 29215,
+    "operatingIncome": 15864,
+    "netIncome": 15132
    },
    {
     "year": 2018,
+    "currentAssets": 6504,
     "assets": 123643,
+    "currentLiabilities": 7353,
     "liabilities": 7447,
     "capital": 40000,
-    "equity": 116195
+    "equity": 116195,
+    "revenue": 25560,
+    "operatingIncome": 10917,
+    "netIncome": 8998
    }
   ]
  },
@@ -70730,27 +71591,51 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 10402,
     "assets": 13646,
+    "currentLiabilities": 2076,
     "liabilities": 2624,
-    "equity": 11022
+    "capital": 3170,
+    "equity": 11022,
+    "revenue": 16143,
+    "operatingIncome": 743,
+    "netIncome": 904
    },
    {
     "year": 2020,
+    "currentAssets": 5623,
     "assets": 8515,
+    "currentLiabilities": 2715,
     "liabilities": 3420,
-    "equity": 5096
+    "capital": 579,
+    "equity": 5096,
+    "revenue": 15082,
+    "operatingIncome": -1502,
+    "netIncome": -2180
    },
    {
     "year": 2019,
+    "currentAssets": 8762,
     "assets": 11538,
+    "currentLiabilities": 4517,
     "liabilities": 4571,
-    "equity": 6967
+    "capital": 579,
+    "equity": 6967,
+    "revenue": 18127,
+    "operatingIncome": -1653,
+    "netIncome": -2479
    },
    {
     "year": 2018,
+    "currentAssets": 10279,
     "assets": 13036,
+    "currentLiabilities": 3593,
     "liabilities": 3605,
-    "equity": 9431
+    "capital": 579,
+    "equity": 9431,
+    "revenue": 14470,
+    "operatingIncome": 393,
+    "netIncome": 590
    }
   ]
  },
@@ -71806,27 +72691,47 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 167882,
     "assets": 190716,
+    "currentLiabilities": 146425,
     "liabilities": 153905,
-    "equity": 36811
+    "equity": 36811,
+    "revenue": 233842,
+    "operatingIncome": 15688,
+    "netIncome": 11726
    },
    {
     "year": 2020,
+    "currentAssets": 158895,
     "assets": 175408,
+    "currentLiabilities": 144356,
     "liabilities": 150323,
-    "equity": 25085
+    "equity": 25085,
+    "revenue": 301025,
+    "operatingIncome": 14665,
+    "netIncome": 11288
    },
    {
     "year": 2019,
+    "currentAssets": 141208,
     "assets": 163679,
+    "currentLiabilities": 141842,
     "liabilities": 149857,
-    "equity": 13822
+    "equity": 13822,
+    "revenue": 244432,
+    "operatingIncome": 2808,
+    "netIncome": 3402
    },
    {
     "year": 2018,
+    "currentAssets": 111194,
     "assets": 128022,
+    "currentLiabilities": 108341,
     "liabilities": 117109,
-    "equity": 10913
+    "equity": 10913,
+    "revenue": 199878,
+    "operatingIncome": 4606,
+    "netIncome": 1246
    }
   ]
  },
@@ -73508,27 +74413,51 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 23750,
     "assets": 72035,
+    "currentLiabilities": 6392,
     "liabilities": 12169,
-    "equity": 59866
+    "capital": 7529,
+    "equity": 59866,
+    "revenue": 31252,
+    "operatingIncome": 22361,
+    "netIncome": 18374
    },
    {
     "year": 2020,
+    "currentAssets": 7349,
     "assets": 48724,
+    "currentLiabilities": 4349,
     "liabilities": 8556,
-    "equity": 40168
+    "capital": 7300,
+    "equity": 40168,
+    "revenue": 24509,
+    "operatingIncome": 14681,
+    "netIncome": 12819
    },
    {
     "year": 2019,
+    "currentAssets": 11063,
     "assets": 39743,
+    "currentLiabilities": 8163,
     "liabilities": 11073,
-    "equity": 28670
+    "capital": 7300,
+    "equity": 28670,
+    "revenue": 18955,
+    "operatingIncome": 8590,
+    "netIncome": 6828
    },
    {
     "year": 2018,
+    "currentAssets": 24583,
     "assets": 38948,
+    "currentLiabilities": 7175,
     "liabilities": 10602,
-    "equity": 28346
+    "capital": 7300,
+    "equity": 28346,
+    "revenue": 29387,
+    "operatingIncome": 11889,
+    "netIncome": 9862
    }
   ]
  },
@@ -75093,27 +76022,51 @@
    {
     "year": 2022,
     "interim": true,
+    "currentAssets": 24689,
     "assets": 28177,
+    "currentLiabilities": 3539,
     "liabilities": 5007,
-    "equity": 23170
+    "capital": 7354,
+    "equity": 23170,
+    "revenue": 2811,
+    "operatingIncome": -9819,
+    "netIncome": -9803
    },
    {
     "year": 2021,
+    "currentAssets": 34906,
     "assets": 38524,
+    "currentLiabilities": 4266,
     "liabilities": 5837,
-    "equity": 32687
+    "capital": 7354,
+    "equity": 32687,
+    "revenue": 24469,
+    "operatingIncome": -13473,
+    "netIncome": -21608
    },
    {
     "year": 2020,
+    "currentAssets": 28388,
     "assets": 30891,
+    "currentLiabilities": 7254,
     "liabilities": 25165,
-    "equity": 5726
+    "capital": 4494,
+    "equity": 5726,
+    "revenue": 10383,
+    "operatingIncome": -13522,
+    "netIncome": -13496
    },
    {
     "year": 2019,
+    "currentAssets": 8873,
     "assets": 11806,
+    "currentLiabilities": 2381,
     "liabilities": 3005,
-    "equity": 8801
+    "capital": 3650,
+    "equity": 8801,
+    "revenue": 3689,
+    "operatingIncome": -13408,
+    "netIncome": -13316
    }
   ]
  },
@@ -75234,27 +76187,51 @@
    {
     "year": 2021,
     "interim": true,
+    "currentAssets": 29541,
     "assets": 55149,
+    "currentLiabilities": 15440,
     "liabilities": 16278,
-    "equity": 38871
+    "capital": 624,
+    "equity": 38871,
+    "revenue": 78848,
+    "operatingIncome": 5069,
+    "netIncome": 5399
    },
    {
     "year": 2020,
+    "currentAssets": 30461,
     "assets": 47368,
+    "currentLiabilities": 13543,
     "liabilities": 13897,
-    "equity": 33472
+    "capital": 624,
+    "equity": 33472,
+    "revenue": 82695,
+    "operatingIncome": 4968,
+    "netIncome": 4254
    },
    {
     "year": 2019,
+    "currentAssets": 31993,
     "assets": 48382,
+    "currentLiabilities": 18194,
     "liabilities": 19165,
-    "equity": 29217
+    "capital": 624,
+    "equity": 29217,
+    "revenue": 88386,
+    "operatingIncome": 5587,
+    "netIncome": 5698
    },
    {
     "year": 2018,
+    "currentAssets": 28849,
     "assets": 44898,
+    "currentLiabilities": 19289,
     "liabilities": 19669,
-    "equity": 25228
+    "capital": 624,
+    "equity": 25228,
+    "revenue": 75206,
+    "operatingIncome": 3727,
+    "netIncome": 4272
    }
   ]
  },
@@ -75823,7 +76800,7 @@
     "liabilities": 801,
     "capital": 91,
     "equity": 986,
-    "netIncome": 8
+    "netIncome": -8
    },
    {
     "year": 2021,
@@ -75992,8 +76969,8 @@
     "capital": 4635,
     "equity": -18548,
     "revenue": 2976,
-    "operatingIncome": 13424,
-    "netIncome": 21760
+    "operatingIncome": -13424,
+    "netIncome": -21760
    },
    {
     "year": 2021,
@@ -76004,8 +76981,8 @@
     "capital": 4635,
     "equity": 2038,
     "revenue": 6639,
-    "operatingIncome": 45700,
-    "netIncome": 73676
+    "operatingIncome": -45700,
+    "netIncome": -73676
    },
    {
     "year": 2020,
@@ -76016,8 +76993,8 @@
     "capital": 401,
     "equity": -130638,
     "revenue": 1430,
-    "operatingIncome": 20951,
-    "netIncome": 83739
+    "operatingIncome": -20951,
+    "netIncome": -83739
    },
    {
     "year": 2019,
@@ -76028,8 +77005,8 @@
     "capital": 331,
     "equity": -58875,
     "revenue": 198,
-    "operatingIncome": 11598,
-    "netIncome": 46972
+    "operatingIncome": -11598,
+    "netIncome": -46972
    }
   ]
  },
@@ -77299,21 +78276,39 @@
   "statements": [
    {
     "year": 2021,
+    "currentAssets": 29916,
     "assets": 36993,
+    "currentLiabilities": 13808,
     "liabilities": 15131,
-    "equity": 21862
+    "capital": 4714,
+    "equity": 21862,
+    "revenue": 32236,
+    "operatingIncome": 6202,
+    "netIncome": 6183
    },
    {
     "year": 2020,
+    "currentAssets": 20212,
     "assets": 25532,
+    "currentLiabilities": 9389,
     "liabilities": 14657,
-    "equity": 10875
+    "capital": 400,
+    "equity": 10875,
+    "revenue": 17098,
+    "operatingIncome": 1974,
+    "netIncome": 1852
    },
    {
     "year": 2019,
+    "currentAssets": 14354,
     "assets": 17660,
+    "currentLiabilities": 7980,
     "liabilities": 8825,
-    "equity": 8835
+    "capital": 200,
+    "equity": 8835,
+    "revenue": 25938,
+    "operatingIncome": 2874,
+    "netIncome": 3263
    }
   ]
  },
@@ -77425,15 +78420,6 @@
     "equity": 344,
     "operatingIncome": -9,
     "netIncome": -8
-   },
-   {
-    "year": 2021,
-    "currentAssets": 230,
-    "assets": 230,
-    "currentLiabilities": 2,
-    "liabilities": 2,
-    "capital": 23,
-    "equity": 228
    }
   ],
   "track": "general"
@@ -77812,8 +78798,8 @@
     "liabilities": 2680,
     "capital": 33,
     "equity": 616,
-    "operatingIncome": 13,
-    "netIncome": 14
+    "operatingIncome": -13,
+    "netIncome": -14
    }
   ]
  },
@@ -77939,15 +78925,6 @@
     "capital": 81,
     "equity": 878,
     "netIncome": -3
-   },
-   {
-    "year": 2021,
-    "currentAssets": 810,
-    "assets": 810,
-    "currentLiabilities": 4,
-    "liabilities": 4,
-    "capital": 81,
-    "equity": 806
    }
   ],
   "track": "general"
@@ -79485,7 +80462,10 @@
     "currentLiabilities": 94606,
     "liabilities": 121863,
     "capital": 1058,
-    "equity": 37478
+    "equity": 37478,
+    "revenue": 25927,
+    "operatingIncome": 2430,
+    "netIncome": 1310
    },
    {
     "year": 2021,
@@ -79494,7 +80474,10 @@
     "currentLiabilities": 96529,
     "liabilities": 119835,
     "capital": 900,
-    "equity": 25041
+    "equity": 25041,
+    "revenue": 112579,
+    "operatingIncome": 12024,
+    "netIncome": 7412
    },
    {
     "year": 2020,
@@ -79503,7 +80486,10 @@
     "currentLiabilities": 82259,
     "liabilities": 114019,
     "capital": 900,
-    "equity": 17165
+    "equity": 17165,
+    "revenue": 71936,
+    "operatingIncome": -9371,
+    "netIncome": -11343
    },
    {
     "year": 2019,
@@ -79512,7 +80498,10 @@
     "currentLiabilities": 79668,
     "liabilities": 108612,
     "capital": 900,
-    "equity": 28263
+    "equity": 28263,
+    "revenue": 79789,
+    "operatingIncome": 4599,
+    "netIncome": 2644
    }
   ]
  },
@@ -81234,15 +82223,51 @@
    {
     "year": 2022,
     "interim": true,
-    "currentAssets": 16110,
-    "assets": 25911,
-    "currentLiabilities": 7072,
-    "liabilities": 19874,
+    "currentAssets": 15026,
+    "assets": 26444,
+    "currentLiabilities": 7347,
+    "liabilities": 20150,
     "capital": 7941,
-    "equity": 6036,
+    "equity": 6294,
     "revenue": 7656,
-    "operatingIncome": -6348,
-    "netIncome": -6637
+    "operatingIncome": -6043,
+    "netIncome": -6271
+   },
+   {
+    "year": 2021,
+    "currentAssets": 17737,
+    "assets": 25379,
+    "currentLiabilities": 6487,
+    "liabilities": 14970,
+    "capital": 3857,
+    "equity": 10408,
+    "revenue": 6349,
+    "operatingIncome": -10644,
+    "netIncome": -21682
+   },
+   {
+    "year": 2020,
+    "currentAssets": 6236,
+    "assets": 11650,
+    "currentLiabilities": 60839,
+    "liabilities": 63317,
+    "capital": 258,
+    "equity": -51667,
+    "revenue": 2956,
+    "operatingIncome": -6687,
+    "netIncome": -16075
+   },
+   {
+    "year": 2019,
+    "currentAssets": 10170,
+    "assets": 15006,
+    "currentLiabilities": 48633,
+    "liabilities": 51377,
+    "capital": 258,
+    "equity": -36371,
+    "revenue": 2526,
+    "operatingIncome": -7643,
+    "netIncome": -30799
    }
   ]
  },
@@ -81746,37 +82771,49 @@
     "interim": true,
     "currentAssets": 4345,
     "assets": 100660,
+    "currentLiabilities": 19442,
     "liabilities": 28532,
     "capital": 5408,
     "equity": 72128,
-    "revenue": 25173
+    "revenue": 25173,
+    "operatingIncome": 12427,
+    "netIncome": 10922
    },
    {
     "year": 2021,
     "currentAssets": 7831,
     "assets": 86360,
+    "currentLiabilities": 16446,
     "liabilities": 25579,
     "capital": 5408,
     "equity": 60780,
-    "revenue": 38537
+    "revenue": 38537,
+    "operatingIncome": 24174,
+    "netIncome": 22466
    },
    {
     "year": 2020,
     "currentAssets": 4271,
     "assets": 57124,
+    "currentLiabilities": 1402,
     "liabilities": 19142,
     "capital": 5408,
     "equity": 37982,
-    "revenue": 18658
+    "revenue": 18658,
+    "operatingIncome": 7231,
+    "netIncome": 6205
    },
    {
     "year": 2019,
     "currentAssets": 9364,
     "assets": 48811,
+    "currentLiabilities": 23090,
     "liabilities": 28636,
     "capital": 1506,
     "equity": 20175,
-    "revenue": 13770
+    "revenue": 13770,
+    "operatingIncome": 7198,
+    "netIncome": 5725
    }
   ]
  },
@@ -84284,7 +85321,10 @@
     "currentLiabilities": 2315,
     "liabilities": 10498,
     "capital": 20000,
-    "equity": 96293
+    "equity": 96293,
+    "revenue": 17314,
+    "operatingIncome": 7487,
+    "netIncome": 5732
    },
    {
     "year": 2021,
@@ -84293,7 +85333,10 @@
     "currentLiabilities": 7837,
     "liabilities": 14882,
     "capital": 20000,
-    "equity": 90582
+    "equity": 90582,
+    "revenue": 49373,
+    "operatingIncome": 31063,
+    "netIncome": 24584
    },
    {
     "year": 2020,
@@ -84302,7 +85345,10 @@
     "currentLiabilities": 3640,
     "liabilities": 7086,
     "capital": 20000,
-    "equity": 66010
+    "equity": 66010,
+    "revenue": 27970,
+    "operatingIncome": 14950,
+    "netIncome": 11749
    },
    {
     "year": 2019,
@@ -84311,7 +85357,10 @@
     "currentLiabilities": 3228,
     "liabilities": 6094,
     "capital": 20000,
-    "equity": 54433
+    "equity": 54433,
+    "revenue": 19555,
+    "operatingIncome": 6257,
+    "netIncome": 4827
    }
   ]
  },
@@ -84557,51 +85606,51 @@
    {
     "year": 2022,
     "interim": true,
-    "currentAssets": 11263053155,
-    "assets": 40320582119,
-    "currentLiabilities": 7579657989,
-    "liabilities": 24583972015,
-    "capital": 8521414000,
-    "equity": 15736610104,
-    "revenue": 26647370578,
-    "operatingIncome": 2462049585,
-    "netIncome": 3765415401
+    "currentAssets": 11263,
+    "assets": 40321,
+    "currentLiabilities": 7580,
+    "liabilities": 24584,
+    "capital": 8521,
+    "equity": 15737,
+    "revenue": 26647,
+    "operatingIncome": 2462,
+    "netIncome": 3765
    },
    {
     "year": 2021,
-    "currentAssets": 12099139691,
-    "assets": 35579597308,
-    "currentLiabilities": 9684275931,
-    "liabilities": 24556769764,
-    "capital": 446896000,
-    "equity": 11022827544,
-    "revenue": 27043759600,
-    "operatingIncome": 4469633073,
-    "netIncome": 4521427923
+    "currentAssets": 12099,
+    "assets": 35580,
+    "currentLiabilities": 9684,
+    "liabilities": 24557,
+    "capital": 447,
+    "equity": 11023,
+    "revenue": 27044,
+    "operatingIncome": 4470,
+    "netIncome": 4521
    },
    {
     "year": 2020,
-    "currentAssets": 6626194339,
-    "assets": 19402649064,
-    "currentLiabilities": 6003588480,
-    "liabilities": 24348567987,
-    "capital": 318000000,
-    "equity": -4945918923,
-    "revenue": 14537331215,
-    "operatingIncome": 2200027544,
-    "netIncome": -1551230571
+    "currentAssets": 6626,
+    "assets": 19403,
+    "currentLiabilities": 6004,
+    "liabilities": 24349,
+    "capital": 318,
+    "equity": -4946,
+    "revenue": 14537,
+    "operatingIncome": 2200,
+    "netIncome": -1551
    },
    {
     "year": 2019,
-    "currentAssets": 5132525127,
-    "assets": 11815036382,
-    "currentLiabilities": 4319647815,
-    "liabilities": 15352931711,
-    "capital": 318000000,
-    "equity": -3537895329,
-    "revenue": 7371310840,
-    "operatingIncome": 429878799,
-    "netIncome": 203086259
+    "currentAssets": 5133,
+    "assets": 11815,
+    "currentLiabilities": 4320,
+    "liabilities": 15353,
+    "capital": 318,
+    "equity": -3538,
+    "revenue": 7371,
+    "operatingIncome": 430,
+    "netIncome": 203
    }
   ]
  },
@@ -85069,20 +86118,35 @@
    {
     "year": 2022,
     "interim": true,
+    "currentAssets": 65610,
     "assets": 101986,
+    "currentLiabilities": 31973,
     "liabilities": 53871,
-    "equity": 48115
+    "capital": 1208,
+    "equity": 48115,
+    "revenue": 80285,
+    "operatingIncome": 7611,
+    "netIncome": 12115
    },
    {
     "year": 2021,
+    "currentAssets": 40504,
     "assets": 74246,
+    "currentLiabilities": 14506,
     "liabilities": 38300,
-    "equity": 35946
+    "capital": 1208,
+    "equity": 35946,
+    "revenue": 116861,
+    "operatingIncome": 7424,
+    "netIncome": -216
    },
    {
     "year": 2020,
+    "currentAssets": 21622,
     "assets": 35974,
+    "currentLiabilities": 7846,
     "liabilities": 22958,
+    "capital": 1000,
     "equity": 13016
    }
   ]
@@ -85858,7 +86922,7 @@
     "liabilities": 840,
     "capital": 102,
     "equity": 1160,
-    "netIncome": 5
+    "netIncome": -5
    },
    {
     "year": 2022,
@@ -88033,8 +89097,11 @@
    {
     "year": 2022,
     "interim": true,
+    "currentAssets": 35518,
     "assets": 67749,
+    "currentLiabilities": 13511,
     "liabilities": 25040,
+    "capital": 1327,
     "equity": 42709,
     "revenue": 31683,
     "operatingIncome": 7290,
@@ -88042,8 +89109,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 31195,
     "assets": 63092,
+    "currentLiabilities": 18105,
     "liabilities": 27981,
+    "capital": 1327,
     "equity": 35111,
     "revenue": 71905,
     "operatingIncome": 16520,
@@ -88051,8 +89121,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 17537,
     "assets": 43665,
+    "currentLiabilities": 14399,
     "liabilities": 22161,
+    "capital": 1327,
     "equity": 21504,
     "revenue": 54657,
     "operatingIncome": 9082,
@@ -88060,8 +89133,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 14087,
     "assets": 52305,
+    "currentLiabilities": 14207,
     "liabilities": 27935,
+    "capital": 1698,
     "equity": 24371,
     "revenue": 47559,
     "operatingIncome": 6696,
@@ -88259,8 +89335,11 @@
   "statements": [
    {
     "year": 2022,
+    "currentAssets": 43372,
     "assets": 55090,
+    "currentLiabilities": 3748,
     "liabilities": 3985,
+    "capital": 842,
     "equity": 51105,
     "revenue": 38832,
     "operatingIncome": 9009,
@@ -88268,8 +89347,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 37448,
     "assets": 48460,
+    "currentLiabilities": 4828,
     "liabilities": 5500,
+    "capital": 842,
     "equity": 42960,
     "revenue": 35980,
     "operatingIncome": 9820,
@@ -88277,8 +89359,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 28574,
     "assets": 39429,
+    "currentLiabilities": 4318,
     "liabilities": 5031,
+    "capital": 842,
     "equity": 34398,
     "revenue": 33011,
     "operatingIncome": 9243,
@@ -88779,8 +89864,11 @@
    {
     "year": 2022,
     "interim": true,
+    "currentAssets": 18734,
     "assets": 24711,
+    "currentLiabilities": 3710,
     "liabilities": 3944,
+    "capital": 432,
     "equity": 20767,
     "revenue": 19625,
     "operatingIncome": 2754,
@@ -88788,8 +89876,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 14712,
     "assets": 20758,
+    "currentLiabilities": 10005,
     "liabilities": 10244,
+    "capital": 400,
     "equity": 10514,
     "revenue": 14390,
     "operatingIncome": -1906,
@@ -88797,8 +89888,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 7647,
     "assets": 18866,
+    "currentLiabilities": 9278,
     "liabilities": 10683,
+    "capital": 400,
     "equity": 8183,
     "revenue": 17015,
     "operatingIncome": 525,
@@ -88806,8 +89900,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 8581,
     "assets": 19295,
+    "currentLiabilities": 7786,
     "liabilities": 12326,
+    "capital": 400,
     "equity": 6969,
     "revenue": 13937,
     "operatingIncome": 633,
@@ -88982,8 +90079,11 @@
    {
     "year": 2022,
     "interim": true,
+    "currentAssets": 13787,
     "assets": 36789,
+    "currentLiabilities": 4243,
     "liabilities": 10383,
+    "capital": 3069,
     "equity": 26405,
     "revenue": 11267,
     "operatingIncome": 6448,
@@ -88991,8 +90091,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 10323,
     "assets": 31580,
+    "currentLiabilities": 6678,
     "liabilities": 12743,
+    "capital": 37,
     "equity": 18837,
     "revenue": 12025,
     "operatingIncome": 4793,
@@ -89000,8 +90103,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 13788,
     "assets": 25002,
+    "currentLiabilities": 4938,
     "liabilities": 17413,
+    "capital": 26,
     "equity": 7589,
     "revenue": 10276,
     "operatingIncome": 3479,
@@ -89009,8 +90115,11 @@
    },
    {
     "year": 2019,
+    "currentAssets": 6208,
     "assets": 7421,
+    "currentLiabilities": 1849,
     "liabilities": 1921,
+    "capital": 26,
     "equity": 5499,
     "revenue": 7204,
     "operatingIncome": 1647,
@@ -90992,8 +92101,8 @@
     "liabilities": 1966,
     "capital": 30,
     "equity": 734,
-    "operatingIncome": 3,
-    "netIncome": 2
+    "operatingIncome": -3,
+    "netIncome": -2
    },
    {
     "year": 2022,
@@ -91736,8 +92845,11 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 124312,
     "assets": 152442,
+    "currentLiabilities": 85150,
     "liabilities": 122070,
+    "capital": 3750,
     "equity": 30372,
     "revenue": 73012,
     "operatingIncome": 7547,
@@ -91745,8 +92857,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 120089,
     "assets": 140195,
+    "currentLiabilities": 79067,
     "liabilities": 115644,
+    "capital": 3750,
     "equity": 24551,
     "revenue": 189710,
     "operatingIncome": 16812,
@@ -91754,8 +92869,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 88134,
     "assets": 96688,
+    "currentLiabilities": 59231,
     "liabilities": 76345,
+    "capital": 1500,
     "equity": 20343,
     "revenue": 165152,
     "operatingIncome": 7361,
@@ -91763,8 +92881,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 106096,
     "assets": 108120,
+    "currentLiabilities": 86493,
     "liabilities": 93493,
+    "capital": 1500,
     "equity": 14627,
     "revenue": 17431,
     "operatingIncome": -3406,
@@ -93977,15 +95098,6 @@
     "equity": 653,
     "operatingIncome": -10,
     "netIncome": -11
-   },
-   {
-    "year": 2022,
-    "currentAssets": 520,
-    "assets": 520,
-    "currentLiabilities": 3,
-    "liabilities": 3,
-    "capital": 52,
-    "equity": 517
    }
   ],
   "track": "general"
@@ -95312,7 +96424,8 @@
     "capital": 1963,
     "equity": -1743,
     "revenue": 19299,
-    "operatingIncome": -3536
+    "operatingIncome": -3536,
+    "netIncome": -4028
    },
    {
     "year": 2022,
@@ -95323,7 +96436,8 @@
     "capital": 1898,
     "equity": 162,
     "revenue": 14150,
-    "operatingIncome": -4651
+    "operatingIncome": -4651,
+    "netIncome": -4677
    },
    {
     "year": 2021,
@@ -95334,7 +96448,8 @@
     "capital": 1723,
     "equity": 67,
     "revenue": 16189,
-    "operatingIncome": 521
+    "operatingIncome": 521,
+    "netIncome": 388
    },
    {
     "year": 2020,
@@ -95345,7 +96460,8 @@
     "capital": 1673,
     "equity": -915,
     "revenue": 9098,
-    "operatingIncome": -2447
+    "operatingIncome": -2447,
+    "netIncome": -3091
    }
   ],
   "track": "tech",
@@ -95453,7 +96569,7 @@
     "liabilities": 4354,
     "capital": 91,
     "equity": 1629,
-    "netIncome": 60
+    "netIncome": -60
    },
    {
     "year": 2023,
@@ -97524,8 +98640,11 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 21470,
     "assets": 31927,
+    "currentLiabilities": 10626,
     "liabilities": 11817,
+    "capital": 1984,
     "equity": 20110,
     "revenue": 7243,
     "operatingIncome": 285,
@@ -97533,8 +98652,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 22111,
     "assets": 32245,
+    "currentLiabilities": 11271,
     "liabilities": 17050,
+    "capital": 1654,
     "equity": 15195,
     "revenue": 43630,
     "operatingIncome": 7039,
@@ -97542,8 +98664,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 18990,
     "assets": 29530,
+    "currentLiabilities": 15817,
     "liabilities": 22797,
+    "capital": 1598,
     "equity": 6733,
     "revenue": 32608,
     "operatingIncome": 4302,
@@ -97551,8 +98676,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 6601,
     "assets": 11618,
+    "currentLiabilities": 9185,
     "liabilities": 9308,
+    "capital": 680,
     "equity": 2310,
     "revenue": 21133,
     "operatingIncome": 2074,
@@ -97672,8 +98800,11 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 38428,
     "assets": 79195,
+    "currentLiabilities": 33533,
     "liabilities": 33675,
+    "capital": 6894,
     "equity": 45520,
     "revenue": 63868,
     "operatingIncome": 7599,
@@ -97681,8 +98812,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 34175,
     "assets": 64690,
+    "currentLiabilities": 25828,
     "liabilities": 25966,
+    "capital": 6894,
     "equity": 38723,
     "revenue": 137373,
     "operatingIncome": 14283,
@@ -97690,8 +98824,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 31887,
     "assets": 56778,
+    "currentLiabilities": 30462,
     "liabilities": 30495,
+    "capital": 6894,
     "equity": 26283,
     "revenue": 106665,
     "operatingIncome": 9994,
@@ -97699,8 +98836,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 19959,
     "assets": 44077,
+    "currentLiabilities": 24207,
     "liabilities": 25158,
+    "capital": 6894,
     "equity": 18919,
     "revenue": 68993,
     "operatingIncome": 5014,
@@ -100011,8 +101151,11 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 36874,
     "assets": 60129,
+    "currentLiabilities": 31777,
     "liabilities": 36313,
+    "capital": 6313,
     "equity": 23816,
     "revenue": 25301,
     "operatingIncome": 4740,
@@ -100020,8 +101163,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 35445,
     "assets": 56176,
+    "currentLiabilities": 32333,
     "liabilities": 35637,
+    "capital": 6313,
     "equity": 20538,
     "revenue": 40971,
     "operatingIncome": 7168,
@@ -100029,8 +101175,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 21304,
     "assets": 39397,
+    "currentLiabilities": 22786,
     "liabilities": 24608,
+    "capital": 6313,
     "equity": 14789,
     "revenue": 27200,
     "operatingIncome": 2887,
@@ -100038,8 +101187,11 @@
    },
    {
     "year": 2020,
+    "currentAssets": 15882,
     "assets": 30286,
+    "currentLiabilities": 15753,
     "liabilities": 17882,
+    "capital": 6313,
     "equity": 12404,
     "revenue": 21226,
     "operatingIncome": 2067,
@@ -101866,7 +103018,9 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 3725,
     "assets": 35369,
+    "currentLiabilities": 5763,
     "liabilities": 10548,
     "capital": 2341,
     "equity": 24820,
@@ -101876,7 +103030,9 @@
    },
    {
     "year": 2022,
+    "currentAssets": 3305,
     "assets": 33750,
+    "currentLiabilities": 5869,
     "liabilities": 12611,
     "capital": 2184,
     "equity": 21138,
@@ -101886,7 +103042,9 @@
    },
    {
     "year": 2021,
+    "currentAssets": 5268,
     "assets": 25309,
+    "currentLiabilities": 5336,
     "liabilities": 10292,
     "capital": 2175,
     "equity": 15017,
@@ -101896,7 +103054,9 @@
    },
    {
     "year": 2020,
+    "currentAssets": 2264,
     "assets": 12107,
+    "currentLiabilities": 2218,
     "liabilities": 2735,
     "capital": 2175,
     "equity": 9373,
@@ -102153,7 +103313,7 @@
     "liabilities": 1899,
     "capital": 23,
     "equity": 585,
-    "netIncome": 21
+    "netIncome": -21
    },
    {
     "year": 2023,
@@ -103509,10 +104669,7 @@
     "currentLiabilities": 111293,
     "liabilities": 113868,
     "capital": 483,
-    "equity": -30942,
-    "revenue": 1915,
-    "operatingIncome": -1454,
-    "netIncome": -7426
+    "equity": -30942
    },
    {
     "year": 2021,
@@ -104073,7 +105230,9 @@
    {
     "year": 2023,
     "interim": true,
+    "currentAssets": 44621,
     "assets": 65490,
+    "currentLiabilities": 20562,
     "liabilities": 24819,
     "capital": 3905,
     "equity": 40672,
@@ -104083,7 +105242,9 @@
    },
    {
     "year": 2022,
+    "currentAssets": 42733,
     "assets": 63891,
+    "currentLiabilities": 18979,
     "liabilities": 31521,
     "capital": 3905,
     "equity": 32370,
@@ -104093,7 +105254,9 @@
    },
    {
     "year": 2021,
+    "currentAssets": 38964,
     "assets": 53119,
+    "currentLiabilities": 25059,
     "liabilities": 36088,
     "capital": 3350,
     "equity": 17031,
@@ -104103,7 +105266,9 @@
    },
    {
     "year": 2020,
+    "currentAssets": 24994,
     "assets": 37683,
+    "currentLiabilities": 23744,
     "liabilities": 29397,
     "capital": 3350,
     "equity": 8285,
@@ -106852,33 +108017,49 @@
     "interim": true,
     "currentAssets": 14443,
     "assets": 65346,
+    "currentLiabilities": 3967,
     "liabilities": 7175,
     "capital": 10000,
-    "equity": 58171
+    "equity": 58171,
+    "revenue": 17712,
+    "operatingIncome": 10934,
+    "netIncome": 8788
    },
    {
     "year": 2022,
     "currentAssets": 6887,
     "assets": 53782,
+    "currentLiabilities": 1325,
     "liabilities": 4901,
     "capital": 10000,
-    "equity": 48881
+    "equity": 48881,
+    "revenue": 15929,
+    "operatingIncome": 9290,
+    "netIncome": 7472
    },
    {
     "year": 2021,
     "currentAssets": 8949,
     "assets": 43773,
+    "currentLiabilities": 1140,
     "liabilities": 3056,
     "capital": 10000,
-    "equity": 40716
+    "equity": 40716,
+    "revenue": 11428,
+    "operatingIncome": 7772,
+    "netIncome": 6080
    },
    {
     "year": 2020,
     "currentAssets": 10071,
     "assets": 35894,
+    "currentLiabilities": 794,
     "liabilities": 1447,
     "capital": 10000,
-    "equity": 34447
+    "equity": 34447,
+    "revenue": 10751,
+    "operatingIncome": 6187,
+    "netIncome": 5207
    }
   ]
  },
@@ -107539,28 +108720,6 @@
     "equity": 17472,
     "revenue": 38750,
     "netIncome": 5702
-   },
-   {
-    "year": 2021,
-    "currentAssets": 19014,
-    "assets": 33066,
-    "currentLiabilities": 16651,
-    "liabilities": 21168,
-    "capital": 3479,
-    "equity": 11898,
-    "revenue": 47285,
-    "netIncome": 6258
-   },
-   {
-    "year": 2021,
-    "currentAssets": 11038,
-    "assets": 20756,
-    "currentLiabilities": 9786,
-    "liabilities": 15082,
-    "capital": 3479,
-    "equity": 5674,
-    "revenue": 36568,
-    "netIncome": 1508
    }
   ]
  },
@@ -110240,8 +111399,11 @@
   "statements": [
    {
     "year": 2023,
+    "currentAssets": 42478,
     "assets": 122603,
+    "currentLiabilities": 64619,
     "liabilities": 109107,
+    "capital": 3559,
     "equity": 13496,
     "revenue": 121551,
     "operatingIncome": -12673,
@@ -110249,8 +111411,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 49304,
     "assets": 117464,
+    "currentLiabilities": 58199,
     "liabilities": 89163,
+    "capital": 3559,
     "equity": 28300,
     "revenue": 88517,
     "operatingIncome": -13925,
@@ -110258,8 +111423,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 44584,
     "assets": 93350,
+    "currentLiabilities": 59978,
     "liabilities": 75341,
+    "capital": 1998,
     "equity": 18008,
     "revenue": 89564,
     "operatingIncome": 1689,
@@ -110946,7 +112114,10 @@
     "currentLiabilities": 10370,
     "liabilities": 11053,
     "capital": 500,
-    "equity": 23745
+    "equity": 23745,
+    "revenue": 7363,
+    "operatingIncome": 938,
+    "netIncome": 809
    },
    {
     "year": 2023,
@@ -110955,7 +112126,10 @@
     "currentLiabilities": 10065,
     "liabilities": 11025,
     "capital": 500,
-    "equity": 22945
+    "equity": 22945,
+    "revenue": 30049,
+    "operatingIncome": 5016,
+    "netIncome": 4688
    },
    {
     "year": 2022,
@@ -110964,7 +112138,10 @@
     "currentLiabilities": 9830,
     "liabilities": 12160,
     "capital": 500,
-    "equity": 18309
+    "equity": 18309,
+    "revenue": 25588,
+    "operatingIncome": 3780,
+    "netIncome": 3456
    },
    {
     "year": 2021,
@@ -110973,7 +112150,10 @@
     "currentLiabilities": 9616,
     "liabilities": 10824,
     "capital": 500,
-    "equity": 16143
+    "equity": 16143,
+    "revenue": 19820,
+    "operatingIncome": 2315,
+    "netIncome": 2063
    }
   ],
   "track": "general"
@@ -112215,15 +113395,6 @@
     "capital": 52,
     "equity": 805,
     "netIncome": 0
-   },
-   {
-    "year": 2023,
-    "currentAssets": 520,
-    "assets": 520,
-    "currentLiabilities": 3,
-    "liabilities": 3,
-    "capital": 52,
-    "equity": 517
    }
   ],
   "track": "general"
@@ -112404,16 +113575,7 @@
     "capital": 36,
     "equity": 643,
     "operatingIncome": -4,
-    "netIncome": 4
-   },
-   {
-    "year": 2023,
-    "currentAssets": 360,
-    "assets": 360,
-    "currentLiabilities": 3,
-    "liabilities": 3,
-    "capital": 36,
-    "equity": 357
+    "netIncome": -4
    }
   ],
   "track": "general"
@@ -112540,15 +113702,6 @@
   },
   "corpCode": "01807747",
   "statements": [
-   {
-    "year": 2023,
-    "currentAssets": 620,
-    "assets": 620,
-    "currentLiabilities": 4,
-    "liabilities": 4,
-    "capital": 62,
-    "equity": 616
-   },
    {
     "year": 2023,
     "currentAssets": 620,
@@ -118881,8 +120034,11 @@
    {
     "year": 2024,
     "interim": true,
+    "currentAssets": 29099,
     "assets": 35748,
+    "currentLiabilities": 2730,
     "liabilities": 2871,
+    "capital": 4604,
     "equity": 32877,
     "revenue": 4015,
     "operatingIncome": -3814,
@@ -118890,8 +120046,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 30759,
     "assets": 37548,
+    "currentLiabilities": 57009,
     "liabilities": 57237,
+    "capital": 2890,
     "equity": -19690,
     "revenue": 21056,
     "operatingIncome": 2231,
@@ -118899,8 +120058,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 28171,
     "assets": 30907,
+    "currentLiabilities": 26590,
     "liabilities": 52844,
+    "capital": 2890,
     "equity": -21937,
     "revenue": 95,
     "operatingIncome": -14838,
@@ -118908,8 +120070,11 @@
    },
    {
     "year": 2021,
+    "currentAssets": 19048,
     "assets": 19427,
+    "currentLiabilities": 528,
     "liabilities": 27405,
+    "capital": 2890,
     "equity": -7978,
     "revenue": 60,
     "operatingIncome": -8342,
@@ -120476,18 +121641,6 @@
     "revenue": 18737,
     "operatingIncome": -827,
     "netIncome": -6472
-   },
-   {
-    "year": 2022,
-    "currentAssets": 25294,
-    "assets": 49697,
-    "currentLiabilities": 35734,
-    "liabilities": 45204,
-    "capital": 993,
-    "equity": 4493,
-    "revenue": 41473,
-    "operatingIncome": 1276,
-    "netIncome": 1128
    }
   ],
   "track": "general"
@@ -120922,7 +122075,9 @@
     "liabilities": 5009,
     "capital": 2594,
     "equity": -955,
-    "revenue": 846
+    "revenue": 846,
+    "operatingIncome": -4041,
+    "netIncome": -4046
    },
    {
     "year": 2023,
@@ -120932,7 +122087,9 @@
     "liabilities": 8131,
     "capital": 521,
     "equity": -1773,
-    "revenue": 4390
+    "revenue": 4390,
+    "operatingIncome": -1540,
+    "netIncome": -1193
    },
    {
     "year": 2022,
@@ -120942,7 +122099,9 @@
     "liabilities": 6455,
     "capital": 521,
     "equity": -1204,
-    "revenue": 3861
+    "revenue": 3861,
+    "operatingIncome": -1167,
+    "netIncome": 3632
    },
    {
     "year": 2021,
@@ -120952,7 +122111,9 @@
     "liabilities": 11680,
     "capital": 508,
     "equity": -6748,
-    "revenue": 2930
+    "revenue": 2930,
+    "operatingIncome": -667,
+    "netIncome": -503
    }
   ],
   "track": "general"
@@ -121261,7 +122422,9 @@
     "liabilities": 8940,
     "capital": 1020,
     "equity": 24112,
-    "revenue": 19720
+    "revenue": 19720,
+    "operatingIncome": 2108,
+    "netIncome": 1677
    },
    {
     "year": 2023,
@@ -121271,7 +122434,9 @@
     "liabilities": 9423,
     "capital": 1020,
     "equity": 25341,
-    "revenue": 27636
+    "revenue": 27636,
+    "operatingIncome": 3457,
+    "netIncome": 3019
    },
    {
     "year": 2022,
@@ -121281,7 +122446,9 @@
     "liabilities": 7953,
     "capital": 1020,
     "equity": 24313,
-    "revenue": 26887
+    "revenue": 26887,
+    "operatingIncome": 2213,
+    "netIncome": 1976
    },
    {
     "year": 2021,
@@ -121291,7 +122458,9 @@
     "liabilities": 7302,
     "capital": 300,
     "equity": 24336,
-    "revenue": 29865
+    "revenue": 29865,
+    "operatingIncome": 4311,
+    "netIncome": 3474
    }
   ]
  },
@@ -121549,27 +122718,51 @@
    {
     "year": 2024,
     "interim": true,
+    "currentAssets": 9893,
     "assets": 29453,
+    "currentLiabilities": 9666,
     "liabilities": 11142,
-    "equity": 18311
+    "capital": 2887,
+    "equity": 18311,
+    "revenue": 16093,
+    "operatingIncome": 1651,
+    "netIncome": 583
    },
    {
     "year": 2023,
+    "currentAssets": 7944,
     "assets": 27418,
+    "currentLiabilities": 28799,
     "liabilities": 31043,
-    "equity": -3624
+    "capital": 1913,
+    "equity": -3624,
+    "revenue": 24408,
+    "operatingIncome": 1924,
+    "netIncome": -862
    },
    {
     "year": 2022,
+    "currentAssets": 7236,
     "assets": 25587,
+    "currentLiabilities": 21608,
     "liabilities": 28350,
-    "equity": -2763
+    "capital": 1913,
+    "equity": -2763,
+    "revenue": 17895,
+    "operatingIncome": -3788,
+    "netIncome": -3591
    },
    {
     "year": 2021,
+    "currentAssets": 4758,
     "assets": 19536,
+    "currentLiabilities": 14316,
     "liabilities": 18161,
-    "equity": 1375
+    "capital": 1889,
+    "equity": 1375,
+    "revenue": 26312,
+    "operatingIncome": 60,
+    "netIncome": 519
    }
   ],
   "track": "general"
@@ -122984,30 +124177,6 @@
     "revenue": 269463,
     "operatingIncome": -2856,
     "netIncome": -3137
-   },
-   {
-    "year": 2021,
-    "currentAssets": 84193,
-    "assets": 103837,
-    "currentLiabilities": 72554,
-    "liabilities": 73876,
-    "capital": 500,
-    "equity": 29961,
-    "revenue": 171560,
-    "operatingIncome": 664,
-    "netIncome": -53
-   },
-   {
-    "year": 2021,
-    "currentAssets": 94251,
-    "assets": 110335,
-    "currentLiabilities": 72189,
-    "liabilities": 72981,
-    "capital": 500,
-    "equity": 37354,
-    "revenue": 193534,
-    "operatingIncome": 7774,
-    "netIncome": 6409
    }
   ]
  },
@@ -123329,21 +124498,30 @@
     "assets": 9222902,
     "liabilities": 4100875,
     "capital": 174554,
-    "equity": 5122027
+    "equity": 5122027,
+    "revenue": 2039678,
+    "operatingIncome": 169129,
+    "netIncome": 130529
    },
    {
     "year": 2023,
     "assets": 9129738,
     "liabilities": 3929351,
     "capital": 174554,
-    "equity": 5200388
+    "equity": 5200388,
+    "revenue": 2610239,
+    "operatingIncome": 524100,
+    "netIncome": 417933
    },
    {
     "year": 2022,
     "assets": 8451990,
     "liabilities": 3623135,
     "capital": 174554,
-    "equity": 4828855
+    "equity": 4828855,
+    "revenue": 2492210,
+    "operatingIncome": 706434,
+    "netIncome": 545215
    }
   ]
  },
@@ -123786,15 +124964,27 @@
    {
     "year": 2024,
     "interim": true,
+    "currentAssets": 183562,
     "assets": 293290,
+    "currentLiabilities": 216651,
     "liabilities": 217818,
-    "equity": 75472
+    "capital": 530,
+    "equity": 75472,
+    "revenue": 188481,
+    "operatingIncome": 16914,
+    "netIncome": 13383
    },
    {
     "year": 2023,
+    "currentAssets": 221870,
     "assets": 328756,
+    "currentLiabilities": 245763,
     "liabilities": 246964,
-    "equity": 81792
+    "capital": 530,
+    "equity": 81792,
+    "revenue": 183450,
+    "operatingIncome": 20306,
+    "netIncome": 14531
    }
   ]
  },
@@ -125784,7 +126974,9 @@
   "statements": [
    {
     "year": 2024,
+    "currentAssets": 1313854,
     "assets": 2078346,
+    "currentLiabilities": 596019,
     "liabilities": 883184,
     "capital": 27780,
     "equity": 1195161,
@@ -125794,7 +126986,9 @@
    },
    {
     "year": 2023,
+    "currentAssets": 1135511,
     "assets": 1824778,
+    "currentLiabilities": 552198,
     "liabilities": 957057,
     "capital": 26884,
     "equity": 867721,
@@ -125804,7 +126998,9 @@
    },
    {
     "year": 2022,
+    "currentAssets": 1110984,
     "assets": 1786335,
+    "currentLiabilities": 583432,
     "liabilities": 1143145,
     "capital": 26884,
     "equity": 643190,
@@ -125901,8 +127097,11 @@
   "statements": [
    {
     "year": 2024,
+    "currentAssets": 19863,
     "assets": 26195,
+    "currentLiabilities": 6493,
     "liabilities": 6771,
+    "capital": 36365,
     "equity": 19424,
     "revenue": 655,
     "operatingIncome": -12599,
@@ -125910,8 +127109,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 26636,
     "assets": 33795,
+    "currentLiabilities": 67650,
     "liabilities": 67987,
+    "capital": 26896,
     "equity": -34192,
     "revenue": 110,
     "operatingIncome": -11797,
@@ -125919,8 +127121,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 28970,
     "assets": 35693,
+    "currentLiabilities": 3850,
     "liabilities": 88100,
+    "capital": 26141,
     "equity": -52407,
     "revenue": 7733,
     "operatingIncome": -15073,
@@ -127583,7 +128788,8 @@
     "capital": 1146,
     "equity": 102069,
     "revenue": 309063,
-    "operatingIncome": 59845
+    "operatingIncome": 59845,
+    "netIncome": 15409
    },
    {
     "year": 2023,
@@ -127594,7 +128800,8 @@
     "capital": 890,
     "equity": 15514,
     "revenue": 200802,
-    "operatingIncome": 32446
+    "operatingIncome": 32446,
+    "netIncome": 13605
    },
    {
     "year": 2022,
@@ -127605,7 +128812,8 @@
     "capital": 866,
     "equity": 1692,
     "revenue": 145205,
-    "operatingIncome": 14616
+    "operatingIncome": 14616,
+    "netIncome": 891
    }
   ],
   "track": "general"
@@ -127722,7 +128930,9 @@
    {
     "year": 2024,
     "interim": true,
+    "currentAssets": 49552,
     "assets": 76895,
+    "currentLiabilities": 74412,
     "liabilities": 90496,
     "capital": 2154,
     "equity": -13601,
@@ -127732,7 +128942,9 @@
    },
    {
     "year": 2023,
+    "currentAssets": 46172,
     "assets": 73880,
+    "currentLiabilities": 70589,
     "liabilities": 87065,
     "capital": 2138,
     "equity": -13185,
@@ -127742,7 +128954,9 @@
    },
    {
     "year": 2022,
+    "currentAssets": 43101,
     "assets": 70500,
+    "currentLiabilities": 70954,
     "liabilities": 76426,
     "capital": 2138,
     "equity": -5926,
@@ -127752,7 +128966,9 @@
    },
    {
     "year": 2021,
+    "currentAssets": 30851,
     "assets": 58792,
+    "currentLiabilities": 46565,
     "liabilities": 57870,
     "capital": 2138,
     "equity": 922
@@ -128446,21 +129662,39 @@
   "statements": [
    {
     "year": 2024,
+    "currentAssets": 19545,
     "assets": 29917,
+    "currentLiabilities": 7705,
     "liabilities": 8691,
-    "equity": 21226
+    "capital": 3304,
+    "equity": 21226,
+    "revenue": 19716,
+    "operatingIncome": 429,
+    "netIncome": -5620
    },
    {
     "year": 2023,
+    "currentAssets": 19936,
     "assets": 30096,
+    "currentLiabilities": 17408,
     "liabilities": 19920,
-    "equity": 10177
+    "capital": 300,
+    "equity": 10177,
+    "revenue": 17880,
+    "operatingIncome": 1476,
+    "netIncome": 1105
    },
    {
     "year": 2022,
+    "currentAssets": 8856,
     "assets": 18994,
+    "currentLiabilities": 4933,
     "liabilities": 10151,
-    "equity": 8843
+    "capital": 300,
+    "equity": 8843,
+    "revenue": 15283,
+    "operatingIncome": 1828,
+    "netIncome": 1506
    }
   ]
  },
@@ -130024,27 +131258,51 @@
    {
     "year": 2025,
     "interim": true,
+    "currentAssets": 73581,
     "assets": 168499,
+    "currentLiabilities": 96813,
     "liabilities": 110969,
-    "equity": 57530
+    "capital": 16000,
+    "equity": 57530,
+    "revenue": 30043,
+    "operatingIncome": 5560,
+    "netIncome": 3885
    },
    {
     "year": 2024,
+    "currentAssets": 65284,
     "assets": 161422,
+    "currentLiabilities": 91862,
     "liabilities": 108013,
-    "equity": 53410
+    "capital": 16000,
+    "equity": 53410,
+    "revenue": 141595,
+    "operatingIncome": 18059,
+    "netIncome": 16492
    },
    {
     "year": 2023,
+    "currentAssets": 72997,
     "assets": 155799,
+    "currentLiabilities": 66598,
     "liabilities": 118713,
-    "equity": 37086
+    "capital": 16000,
+    "equity": 37086,
+    "revenue": 83037,
+    "operatingIncome": 6915,
+    "netIncome": 9226
    },
    {
     "year": 2022,
+    "currentAssets": 48007,
     "assets": 87842,
+    "currentLiabilities": 27240,
     "liabilities": 59503,
-    "equity": 28339
+    "capital": 16000,
+    "equity": 28339,
+    "revenue": 58599,
+    "operatingIncome": 1937,
+    "netIncome": 691
    }
   ],
   "track": "general"
@@ -130999,8 +132257,11 @@
    {
     "year": 2025,
     "interim": true,
+    "currentAssets": 925267,
     "assets": 1354539,
+    "currentLiabilities": 780846,
     "liabilities": 840543,
+    "capital": 152632,
     "equity": 513996,
     "revenue": 307702,
     "operatingIncome": 69738,
@@ -131008,8 +132269,11 @@
    },
    {
     "year": 2024,
+    "currentAssets": 901913,
     "assets": 1349440,
+    "currentLiabilities": 832104,
     "liabilities": 895997,
+    "capital": 152632,
     "equity": 453443,
     "revenue": 1075312,
     "operatingIncome": 158060,
@@ -131017,8 +132281,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 427037,
     "assets": 812859,
+    "currentLiabilities": 468248,
     "liabilities": 641383,
+    "capital": 52632,
     "equity": 171476,
     "revenue": 816373,
     "operatingIncome": 35900,
@@ -131026,8 +132293,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 472897,
     "assets": 843225,
+    "currentLiabilities": 533938,
     "liabilities": 708195,
+    "capital": 52632,
     "equity": 135030,
     "revenue": 693679,
     "operatingIncome": 3257,
@@ -131467,7 +132737,8 @@
     "capital": 4000,
     "equity": 104834,
     "revenue": 31801,
-    "operatingIncome": 3664
+    "operatingIncome": 3664,
+    "netIncome": 3360
    },
    {
     "year": 2024,
@@ -131478,7 +132749,8 @@
     "capital": 4000,
     "equity": 102135,
     "revenue": 138128,
-    "operatingIncome": 15478
+    "operatingIncome": 15478,
+    "netIncome": 22673
    },
    {
     "year": 2023,
@@ -131489,7 +132761,8 @@
     "capital": 4000,
     "equity": 80203,
     "revenue": 106269,
-    "operatingIncome": 12897
+    "operatingIncome": 12897,
+    "netIncome": 11408
    },
    {
     "year": 2022,
@@ -131500,7 +132773,8 @@
     "capital": 4000,
     "equity": 69604,
     "revenue": 120122,
-    "operatingIncome": 17413
+    "operatingIncome": 17413,
+    "netIncome": 13380
    }
   ],
   "track": "general"
@@ -131585,21 +132859,6 @@
    "offerShares": 5000000
   },
   "corpCode": "01884065",
-  "statements": [
-   {
-    "year": 2024,
-    "assets": 2093,
-    "liabilities": 1483,
-    "equity": 610,
-    "revenue": 6.136740613674025e+23
-   },
-   {
-    "year": 2024,
-    "assets": 315,
-    "liabilities": 1,
-    "equity": 314
-   }
-  ],
   "track": "general"
  },
  {
@@ -133728,7 +134987,58 @@
    "offerShares": 5000000
   },
   "corpCode": "01957282",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "currentAssets": 8220,
+    "assets": 9297,
+    "currentLiabilities": 7366,
+    "liabilities": 8031,
+    "capital": 555,
+    "equity": 1266,
+    "revenue": 1885,
+    "operatingIncome": -1556,
+    "netIncome": -1463
+   },
+   {
+    "year": 2025,
+    "currentAssets": 10513,
+    "assets": 11622,
+    "currentLiabilities": 7967,
+    "liabilities": 8856,
+    "capital": 580,
+    "equity": 2767,
+    "revenue": 7581,
+    "operatingIncome": -7127,
+    "netIncome": -6763
+   },
+   {
+    "year": 2024,
+    "currentAssets": 5211,
+    "assets": 6104,
+    "currentLiabilities": 12227,
+    "liabilities": 13554,
+    "capital": 7314,
+    "equity": -7450,
+    "revenue": 6177,
+    "operatingIncome": -8631,
+    "netIncome": -10090
+   },
+   {
+    "year": 2023,
+    "currentAssets": 6183,
+    "assets": 7367,
+    "currentLiabilities": 7708,
+    "liabilities": 9599,
+    "capital": 7024,
+    "equity": -2231,
+    "revenue": 6143,
+    "operatingIncome": -2619,
+    "netIncome": -1958
+   }
+  ]
  },
  {
   "id": "n4176ca6e-20250519",
@@ -137425,32 +138735,44 @@
    {
     "year": 2025,
     "interim": true,
+    "currentAssets": 16504,
     "assets": 17455,
+    "currentLiabilities": 739,
     "liabilities": 1243,
+    "capital": 3325,
     "equity": 16212,
     "operatingIncome": -6257,
     "netIncome": -5791
    },
    {
     "year": 2024,
+    "currentAssets": 21493,
     "assets": 22256,
+    "currentLiabilities": 229,
     "liabilities": 1190,
+    "capital": 151,
     "equity": 21066,
     "operatingIncome": -6369,
     "netIncome": -6043
    },
    {
     "year": 2023,
+    "currentAssets": 7856,
     "assets": 8856,
+    "currentLiabilities": 236,
     "liabilities": 791,
+    "capital": 118,
     "equity": 8065,
     "operatingIncome": -3475,
     "netIncome": -3113
    },
    {
     "year": 2022,
+    "currentAssets": 10483,
     "assets": 10963,
+    "currentLiabilities": 49,
     "liabilities": 226,
+    "capital": 118,
     "equity": 10737,
     "operatingIncome": -2856,
     "netIncome": -2740
@@ -141232,8 +142554,11 @@
    {
     "year": 2025,
     "interim": true,
+    "currentAssets": 12961,
     "assets": 14568,
+    "currentLiabilities": 1882,
     "liabilities": 2530,
+    "capital": 5453,
     "equity": 12038,
     "revenue": 1944,
     "operatingIncome": -4533,
@@ -141241,8 +142566,11 @@
    },
    {
     "year": 2024,
+    "currentAssets": 17834,
     "assets": 20023,
+    "currentLiabilities": 97412,
     "liabilities": 97708,
+    "capital": 2150,
     "equity": -77685,
     "revenue": 4252,
     "operatingIncome": -4723,
@@ -141250,8 +142578,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 17828,
     "assets": 20217,
+    "currentLiabilities": 70146,
     "liabilities": 70353,
+    "capital": 213,
     "equity": -50135,
     "revenue": 348,
     "operatingIncome": -10480,
@@ -141259,8 +142590,11 @@
    },
    {
     "year": 2022,
+    "currentAssets": 4903,
     "assets": 7010,
+    "currentLiabilities": 44750,
     "liabilities": 45035,
+    "capital": 212,
     "equity": -38025,
     "revenue": 5250,
     "operatingIncome": -11834,
@@ -142140,24 +143474,39 @@
   "statements": [
    {
     "year": 2025,
+    "currentAssets": 8304,
     "assets": 20052,
+    "currentLiabilities": 5299,
     "liabilities": 9600,
     "capital": 5201,
-    "equity": 10452
+    "equity": 10452,
+    "revenue": 22156,
+    "operatingIncome": -836,
+    "netIncome": -1520
    },
    {
     "year": 2024,
+    "currentAssets": 15373,
     "assets": 24536,
+    "currentLiabilities": 11584,
     "liabilities": 13583,
     "capital": 1724,
-    "equity": 10953
+    "equity": 10953,
+    "revenue": 19851,
+    "operatingIncome": 941,
+    "netIncome": 444
    },
    {
     "year": 2023,
+    "currentAssets": 8520,
     "assets": 18940,
+    "currentLiabilities": 12930,
     "liabilities": 13684,
     "capital": 1609,
-    "equity": 5256
+    "equity": 5256,
+    "revenue": 18133,
+    "operatingIncome": 976,
+    "netIncome": 480
    }
   ]
  },
@@ -142287,25 +143636,37 @@
     "interim": true,
     "assets": 33269157,
     "liabilities": 31076889,
-    "equity": 2192268
+    "capital": 1878476,
+    "equity": 2192268,
+    "operatingIncome": 106088,
+    "netIncome": 103431
    },
    {
     "year": 2024,
     "assets": 31183399,
     "liabilities": 29187554,
-    "equity": 1995845
+    "capital": 1878476,
+    "equity": 1995845,
+    "operatingIncome": 132967,
+    "netIncome": 128053
    },
    {
     "year": 2023,
     "assets": 21421777,
     "liabilities": 19554896,
-    "equity": 1866881
+    "capital": 1878476,
+    "equity": 1866881,
+    "operatingIncome": 16464,
+    "netIncome": 12812
    },
    {
     "year": 2022,
     "assets": 16631346,
     "liabilities": 14833418,
-    "equity": 1797928
+    "capital": 1878476,
+    "equity": 1797928,
+    "operatingIncome": 91904,
+    "netIncome": 83569
    }
   ],
   "track": "general"
@@ -142436,8 +143797,11 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 36399,
     "assets": 53600,
+    "currentLiabilities": 20973,
     "liabilities": 22614,
+    "capital": 8448,
     "equity": 30986,
     "revenue": 11974,
     "operatingIncome": 227,
@@ -142445,8 +143809,11 @@
    },
    {
     "year": 2025,
+    "currentAssets": 35911,
     "assets": 52878,
+    "currentLiabilities": 20615,
     "liabilities": 22250,
+    "capital": 8448,
     "equity": 30628,
     "revenue": 48504,
     "operatingIncome": 4080,
@@ -142454,8 +143821,11 @@
    },
    {
     "year": 2024,
+    "currentAssets": 36936,
     "assets": 53916,
+    "currentLiabilities": 27125,
     "liabilities": 30015,
+    "capital": 8180,
     "equity": 23901,
     "revenue": 45242,
     "operatingIncome": 2004,
@@ -142463,8 +143833,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 39528,
     "assets": 58217,
+    "currentLiabilities": 33997,
     "liabilities": 36454,
+    "capital": 8180,
     "equity": 21762,
     "revenue": 31400,
     "operatingIncome": -5831,
@@ -145197,7 +146570,56 @@
    "offerShares": 5000000
   },
   "corpCode": "02031369",
-  "track": "general"
+  "track": "general",
+  "statements": [
+   {
+    "year": 2026,
+    "interim": true,
+    "currentAssets": 12240,
+    "assets": 22929,
+    "currentLiabilities": 8506,
+    "liabilities": 9289,
+    "capital": 5,
+    "equity": 13640,
+    "operatingIncome": -7815,
+    "netIncome": -7379
+   },
+   {
+    "year": 2025,
+    "currentAssets": 23061,
+    "assets": 29273,
+    "currentLiabilities": 8707,
+    "liabilities": 9663,
+    "capital": 5,
+    "equity": 19610,
+    "operatingIncome": -33192,
+    "netIncome": -26448
+   },
+   {
+    "year": 2024,
+    "currentAssets": 40062,
+    "assets": 55717,
+    "currentLiabilities": 8634,
+    "liabilities": 10420,
+    "capital": 5,
+    "equity": 45297,
+    "revenue": 3531,
+    "operatingIncome": -10532,
+    "netIncome": 21458
+   },
+   {
+    "year": 2023,
+    "currentAssets": 5104,
+    "assets": 8801,
+    "currentLiabilities": 3624,
+    "liabilities": 3624,
+    "capital": 3,
+    "equity": 5177,
+    "revenue": 5631,
+    "operatingIncome": -2198,
+    "netIncome": -1312
+   }
+  ]
  },
  {
   "id": "n86921d8d-20260212",
@@ -147107,26 +148529,38 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 45628,
     "assets": 60002,
+    "currentLiabilities": 17711,
     "liabilities": 20455,
+    "capital": 7359,
     "equity": 39546
    },
    {
     "year": 2025,
+    "currentAssets": 24535,
     "assets": 38878,
+    "currentLiabilities": 51204,
     "liabilities": 54125,
+    "capital": 6402,
     "equity": -15246
    },
    {
     "year": 2024,
+    "currentAssets": 29569,
     "assets": 36872,
+    "currentLiabilities": 25360,
     "liabilities": 27056,
+    "capital": 6402,
     "equity": 9816
    },
    {
     "year": 2023,
+    "currentAssets": 15241,
     "assets": 19701,
+    "currentLiabilities": 3100,
     "liabilities": 4005,
+    "capital": 20,
     "equity": 15697
    }
   ]
@@ -149303,8 +150737,11 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 18445,
     "assets": 22429,
+    "currentLiabilities": 3197,
     "liabilities": 4741,
+    "capital": 4792,
     "equity": 17688,
     "revenue": 8403,
     "operatingIncome": -619,
@@ -149312,8 +150749,11 @@
    },
    {
     "year": 2025,
+    "currentAssets": 14245,
     "assets": 18351,
+    "currentLiabilities": 30853,
     "liabilities": 33163,
+    "capital": 129,
     "equity": -14812,
     "revenue": 14985,
     "operatingIncome": -1343,
@@ -149321,8 +150761,11 @@
    },
    {
     "year": 2024,
+    "currentAssets": 8793,
     "assets": 11989,
+    "currentLiabilities": 9169,
     "liabilities": 11406,
+    "capital": 115,
     "equity": 583,
     "revenue": 15065,
     "operatingIncome": 1878,
@@ -149330,8 +150773,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 7202,
     "assets": 8297,
+    "currentLiabilities": 7805,
     "liabilities": 8973,
+    "capital": 115,
     "equity": -676,
     "revenue": 8027,
     "operatingIncome": 787,
@@ -150883,31 +152329,51 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 25523,
     "assets": 39939,
+    "currentLiabilities": 20414,
     "liabilities": 24685,
     "capital": 4443,
-    "equity": 15254
+    "equity": 15254,
+    "revenue": 21113,
+    "operatingIncome": 3460,
+    "netIncome": -3019
    },
    {
     "year": 2025,
+    "currentAssets": 19867,
     "assets": 34261,
+    "currentLiabilities": 34436,
     "liabilities": 39394,
     "capital": 481,
-    "equity": -5134
+    "equity": -5134,
+    "revenue": 23448,
+    "operatingIncome": -1807,
+    "netIncome": -6953
    },
    {
     "year": 2024,
+    "currentAssets": 19010,
     "assets": 33354,
+    "currentLiabilities": 27431,
     "liabilities": 35018,
     "capital": 450,
-    "equity": -1664
+    "equity": -1664,
+    "revenue": 16085,
+    "operatingIncome": -1628,
+    "netIncome": -5916
    },
    {
     "year": 2023,
+    "currentAssets": 13336,
     "assets": 26486,
+    "currentLiabilities": 20192,
     "liabilities": 25276,
     "capital": 413,
-    "equity": 1210
+    "equity": 1210,
+    "revenue": 16131,
+    "operatingIncome": 230,
+    "netIncome": -402
    }
   ],
   "track": "tech"
@@ -151018,8 +152484,11 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 62159,
     "assets": 118361,
+    "currentLiabilities": 30529,
     "liabilities": 83771,
+    "capital": 3358,
     "equity": 34590,
     "revenue": 59062,
     "operatingIncome": 5382,
@@ -151027,8 +152496,11 @@
    },
    {
     "year": 2025,
+    "currentAssets": 57875,
     "assets": 116448,
+    "currentLiabilities": 40513,
     "liabilities": 95507,
+    "capital": 3052,
     "equity": 20941,
     "revenue": 113133,
     "operatingIncome": 12297,
@@ -151036,8 +152508,11 @@
    },
    {
     "year": 2024,
+    "currentAssets": 56511,
     "assets": 114958,
+    "currentLiabilities": 46091,
     "liabilities": 104327,
+    "capital": 3052,
     "equity": 10631,
     "revenue": 140324,
     "operatingIncome": 13940,
@@ -151045,8 +152520,11 @@
    },
    {
     "year": 2023,
+    "currentAssets": 58228,
     "assets": 77690,
+    "currentLiabilities": 57756,
     "liabilities": 60930,
+    "capital": 3358,
     "equity": 16760,
     "revenue": 118326,
     "operatingIncome": 3156,
@@ -151933,7 +153411,9 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 22924,
     "assets": 60393,
+    "currentLiabilities": 20602,
     "liabilities": 33972,
     "capital": 1446,
     "equity": 26421,
@@ -151943,7 +153423,9 @@
    },
    {
     "year": 2025,
+    "currentAssets": 14414,
     "assets": 52031,
+    "currentLiabilities": 19106,
     "liabilities": 33236,
     "capital": 1295,
     "equity": 18795,
@@ -151953,7 +153435,9 @@
    },
    {
     "year": 2024,
+    "currentAssets": 8734,
     "assets": 33261,
+    "currentLiabilities": 23768,
     "liabilities": 30894,
     "capital": 1295,
     "equity": 2367,
@@ -152072,27 +153556,51 @@
    {
     "year": 2026,
     "interim": true,
+    "currentAssets": 7904,
     "assets": 61301,
+    "currentLiabilities": 15168,
     "liabilities": 36243,
-    "equity": 25059
+    "capital": 12924,
+    "equity": 25059,
+    "revenue": 9669,
+    "operatingIncome": -3552,
+    "netIncome": -4149
    },
    {
     "year": 2025,
+    "currentAssets": 7198,
     "assets": 60714,
+    "currentLiabilities": 15680,
     "liabilities": 37009,
-    "equity": 23706
+    "capital": 12442,
+    "equity": 23706,
+    "revenue": 15985,
+    "operatingIncome": -10257,
+    "netIncome": -11440
    },
    {
     "year": 2024,
+    "currentAssets": 18977,
     "assets": 57287,
+    "currentLiabilities": 10426,
     "liabilities": 28210,
-    "equity": 29077
+    "capital": 11992,
+    "equity": 29077,
+    "revenue": 19533,
+    "operatingIncome": -11433,
+    "netIncome": -12671
    },
    {
     "year": 2023,
+    "currentAssets": 7965,
     "assets": 44507,
+    "currentLiabilities": 12999,
     "liabilities": 29715,
-    "equity": 14792
+    "capital": 9382,
+    "equity": 14792,
+    "revenue": 14764,
+    "operatingIncome": -1802,
+    "netIncome": -2203
    }
   ],
   "track": "tech"
@@ -157847,7 +159355,7 @@
     "liabilities": 1731,
     "capital": 111,
     "equity": 1246,
-    "operatingIncome": 21,
+    "operatingIncome": -21,
     "netIncome": -23
    },
    {
@@ -158849,8 +160357,8 @@
     "liabilities": 2052,
     "capital": 23,
     "equity": 448,
-    "operatingIncome": 1,
-    "netIncome": 1
+    "operatingIncome": -1,
+    "netIncome": -1
    },
    {
     "year": 2017,
@@ -160470,8 +161978,11 @@
   "statements": [
    {
     "year": 2018,
+    "currentAssets": 1531,
     "assets": 28803,
+    "currentLiabilities": 4434,
     "liabilities": 5578,
+    "capital": 7695,
     "equity": 23226,
     "revenue": 14861,
     "operatingIncome": 8156,
@@ -160479,8 +161990,11 @@
    },
    {
     "year": 2017,
+    "currentAssets": 8168,
     "assets": 31534,
+    "currentLiabilities": 859,
     "liabilities": 6209,
+    "capital": 7345,
     "equity": 25325,
     "revenue": 9866,
     "operatingIncome": 4509,
@@ -160488,8 +162002,11 @@
    },
    {
     "year": 2016,
+    "currentAssets": 8823,
     "assets": 27878,
+    "currentLiabilities": 2086,
     "liabilities": 7443,
+    "capital": 7345,
     "equity": 20434,
     "revenue": 20555,
     "operatingIncome": 15841,
@@ -162826,8 +164343,8 @@
     "liabilities": 515,
     "capital": 62,
     "equity": 671,
-    "operatingIncome": 11,
-    "netIncome": 12
+    "operatingIncome": -11,
+    "netIncome": -12
    }
   ],
   "track": "general"
@@ -162894,15 +164411,6 @@
     "equity": 1144,
     "operatingIncome": -13,
     "netIncome": -13
-   },
-   {
-    "year": 2021,
-    "currentAssets": 920,
-    "assets": 920,
-    "currentLiabilities": 3,
-    "liabilities": 3,
-    "capital": 92,
-    "equity": 917
    }
   ],
   "track": "general"

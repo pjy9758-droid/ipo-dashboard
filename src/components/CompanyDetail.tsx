@@ -17,6 +17,7 @@ import { classifyDisclosure } from '@/lib/disclosures';
 import { withdrawWhy } from '@/lib/withdrawal';
 import { pending, type Step } from '@/lib/pending';
 import s from './company.module.css';
+import { financialSummary } from '@/lib/financials';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
 import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
@@ -90,7 +91,7 @@ const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 's
 
 export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues, sold }: { sold?: SplitFile[string]; asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
-  const idxRet = indexReturn(r, index);
+  const idxRet = indexReturn(r, index), fin = financialSummary(r);
   const curRet = returnOf(r, r.prices.latest);
   const st = currentStage(r, today);
   const ret = returnOf(r, r.prices.firstDayClose) ?? null;
@@ -212,13 +213,8 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
             </dl>
           </section>
           <section>
-            <h2>재무 요약{r.dates.preReviewFiled ? ` (${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년)` : ''} <small className={s.unit}>예비심사 청구 때 낸 최근 사업연도 (연도는 추정)</small></h2>
-            <dl className={s.dl} data-testid="financials">
-              <dt>매출액</dt><dd>{fmtMil(r.financials?.revenue)}</dd>
-              <dt>세전이익</dt><dd className={signCls(r.financials?.pretaxIncome)}>{fmtMil(r.financials?.pretaxIncome)}</dd>
-              <dt>순이익</dt><dd className={signCls(r.financials?.netIncome)}>{fmtMil(r.financials?.netIncome)}</dd>
-              <dt>자기자본</dt><dd className={signCls(r.financials?.equity)}>{fmtMil(r.financials?.equity)}</dd>
-            </dl>
+            <h2>재무 요약{fin.when ? ` (${fin.when})` : ''} <small className={s.unit}>{fin.note}</small></h2>
+            <dl className={s.dl} data-testid="financials">{fin.rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className={signCls(v)}>{fmtMil(v)}</dd></Fragment>)}</dl>
           </section>
         </div>
   );

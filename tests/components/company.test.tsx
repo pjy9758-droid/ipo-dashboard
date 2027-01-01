@@ -41,6 +41,10 @@ describe('CompanyDetail', () => {
     expect(screen.getByText(/27.2.10 기준/)).toBeTruthy();
     expect(screen.getByTestId('price-month1').textContent).toContain('+50.0%');
   });
+  it('거래소 값이 없는 회사의 재무 요약은 신고서 값과 출처로 채운다', () => {
+    render(<CompanyDetail record={rec({ dates: { preReviewFiled: '2017-04-01', listing: '2017-09-27' }, financials: undefined, statements: [{ year: 2016, revenue: 38882, operatingIncome: 12285, netIncome: 12849, equity: 18393 }] } as never)} today="2026-12-15" />);
+    expect(screen.getByRole('heading', { name: '재무 요약 (2016년) 증권신고서의 최근 사업연도' })).toBeTruthy(); expect(screen.getByTestId('financials').textContent).toMatch(/매출액389억영업이익123억/);
+  });
   it('재무 요약 heading names the (estimated) fiscal year', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     expect(screen.getByRole('heading', { name: /재무 요약 \(\d{4}년\)/ })).toBeTruthy();
