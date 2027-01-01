@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      - name: 거래소 종가와 기간별 주가 맞대기
+      - name: 현재가가 어긋난 회사의 종가와 주식 수
         env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}', KRX_API_KEY: '${{ secrets.KRX_API_KEY }}' }
         run: npx tsx collector/fix-probe.ts
       - name: Save responses to probe-data branch
@@ -25,4 +25,4 @@ jobs:
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" probe-data
 # 1798755438
 # 1798755744
-# 1798786586
+# 1798787502
