@@ -57,7 +57,7 @@ export function YearCompare({ records, years, today }: { records: IpoRecord[]; y
   const thisYear = Number(today.slice(0, 4));
   const [a, setA] = useState(openYear(today) - 1);
   const [b, setB] = useState(openYear(today));
-  const [same, setSame] = useState(true);
+  const [same, setSame] = useState(openYear(today) === thisYear);   // 1~3월은 끝난 두 해를 견주므로 연간 전체로 시작한다
   const mmdd = today.slice(5, 10);
   const md = `${Number(today.slice(5, 7))}.${Number(today.slice(8, 10))}`;
   const until = `${md}까지`;

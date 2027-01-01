@@ -444,3 +444,12 @@ describe('평균 옆에 중간값 (한두 곳이 평균을 끌어올려 오해�
     const b = screen.getByRole('button', { name: /회사 목록 보기$/ }); expect(b.getAttribute('aria-expanded')).toBe('false'); fireEvent.click(b); expect(screen.getAllByTestId('sector-co')).toHaveLength(3); expect(screen.getByRole('button', { name: /회사 목록 보기$/ }).getAttribute('aria-expanded')).toBe('true');
   });
 });
+
+describe('새해 첫 석 달의 연도 비교', () => {
+  it('끝난 두 해를 견줄 때는 연간 전체로 시작한다', () => {
+    render(<StatsBoard records={[L('a25', '2025-12-20'), L('a26', '2026-11-20')]} today="2027-01-01" asOf="2027-01-01" />);
+    const cmp = screen.getByTestId('compare');
+    expect(within(cmp).getByRole('button', { name: '연간 전체' }).getAttribute('aria-pressed')).toBe('true');
+    expect(within(cmp).getByTestId('cmp-listed').textContent).toMatch(/1곳.*1곳/);
+  });
+});

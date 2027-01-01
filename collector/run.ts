@@ -78,6 +78,16 @@ function replaceWindow<T extends { name: string }>(prev: T[], next: T[], from: s
   return [...by.values()];
 }
 
+/** 휴장일에는 KIND가 현재가 칸에 첫날 종가를 주고 1개월~1년 뒤 주가를 모두 비워 준다.
+ *  앞서 받은 지난 주가의 절반 넘게 사라졌으면 그 응답의 주가는 버리고 이전 값을 지킨다. 처음 보는 회사는 첫날 종가만 쓴다 */
+export function keepPrices(prev: KindPriceResult[], next: KindPriceResult[]): KindPriceResult[] {
+  const old = new Map(prev.map(x => [`${x.name}|${x.listing}`, x])), before = (x: KindPriceResult) => old.get(`${x.name}|${x.listing}`);
+  const had = next.filter(x => before(x)?.month1 !== undefined);
+  if (!had.length || had.filter(x => x.month1 === undefined).length * 2 <= had.length) return next;
+  console.error(`KIND 주가가 비어 와서(휴장일) 이전 값 유지: ${had.length}곳`);
+  return next.map(x => { const { latest: _l, latestDate: _d, ...first } = x; return before(x) ?? first; });
+}
+
 /** 최근 2년 청구 기업 중 아직 실적이 없는 곳만 상세 화면을 받는다. 한 곳이 실패해도 나머지는 계속 */
 async function collectFinancials(preReviews: KindPreReview[], prev: Record<string, KindFinancials>, since: string,
   fetchDetail?: (url: string) => Promise<KindFinancials>): Promise<Record<string, KindFinancials>> {
@@ -111,7 +121,7 @@ export async function runCollect(deps: CollectDeps): Promise<number> {
     const [preReviews, offerings, prices] = [
       await inWindows(deps.from, today, deps.fetch.kindPreReviews),
       await inWindows(deps.from, today, deps.fetch.kindOfferings),
-      await inWindows(deps.from, today, deps.fetch.kindPrices).then(p => dropUnclosed(p, now)),
+      await inWindows(deps.from, today, deps.fetch.kindPrices).then(p => keepPrices(prev.prices, dropUnclosed(p, now))),
     ];
     // DART의 회사 구분은 현재 기준이라, KIND 공모기업 목록으로 IPO 신고서를 골라낸다
     // KIND 공모기업 목록에 빠진 상장사(예: 2016년 녹십자랩셀)는 상장일 45일 전을 신고서 제출일로 보고 맞춰 본다
