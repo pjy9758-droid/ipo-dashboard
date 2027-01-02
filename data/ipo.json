@@ -2975,7 +2975,6 @@
    "type": "신규상장"
   },
   "corpCode": "00225706",
-  "track": "general",
   "statements": [
    {
     "year": 2016,
@@ -3014,7 +3013,8 @@
     "operatingIncome": 14611,
     "netIncome": 9357
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n680f78b3-20160426",
@@ -7733,7 +7733,6 @@
    "type": "신규상장"
   },
   "corpCode": "00136448",
-  "track": "general",
   "statements": [
    {
     "year": 2016,
@@ -7772,7 +7771,8 @@
     "operatingIncome": 1688,
     "netIncome": 1121
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n925caf3c-20160908",
@@ -8083,7 +8083,6 @@
    "type": "신규상장"
   },
   "corpCode": "00919966",
-  "track": "tech",
   "statements": [
    {
     "year": 2016,
@@ -8113,7 +8112,8 @@
     "capital": 11451,
     "equity": 47357
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "01157235-20160912",
@@ -11643,7 +11643,6 @@
    "type": "신규상장"
   },
   "corpCode": "01236286",
-  "track": "general",
   "statements": [
    {
     "year": 2017,
@@ -11690,7 +11689,8 @@
     "operatingIncome": 8040,
     "netIncome": 6029
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01197428-20170213",
@@ -12698,7 +12698,6 @@
    "type": "신규상장"
   },
   "corpCode": "00877819",
-  "track": "general",
   "statements": [
    {
     "year": 2017,
@@ -12737,7 +12736,8 @@
     "operatingIncome": 526,
     "netIncome": 653
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n0d367ad9-20170403",
@@ -16150,11 +16150,6 @@
    "result": "상장 승인",
    "type": "신규상장"
   },
-  "track": "general",
-  "formerNames": [
-   "티슈진"
-  ],
-  "corpCode": "01245062",
   "statements": [
    {
     "year": 2017,
@@ -16192,7 +16187,12 @@
     "operatingIncome": -6091,
     "netIncome": -6251
    }
-  ]
+  ],
+  "track": "general",
+  "formerNames": [
+   "티슈진"
+  ],
+  "corpCode": "01245062"
  },
  {
   "id": "00961774-20170615",
@@ -22335,7 +22335,6 @@
    "type": "신규상장"
   },
   "corpCode": "00554352",
-  "track": "tech",
   "statements": [
    {
     "year": 2018,
@@ -22374,7 +22373,8 @@
     "operatingIncome": -3093,
     "netIncome": -3242
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "01277928-20180309",
@@ -22724,7 +22724,6 @@
    "type": "신규상장"
   },
   "corpCode": "00599151",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -22750,7 +22749,8 @@
     "operatingIncome": 2586,
     "netIncome": 2113
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01113718-20180326",
@@ -23720,7 +23720,6 @@
    "type": "신규상장"
   },
   "corpCode": "00532855",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -23759,7 +23758,8 @@
     "operatingIncome": 6334,
     "netIncome": 4420
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "na7466b78-20180405",
@@ -24096,7 +24096,6 @@
    "type": "신규상장"
   },
   "corpCode": "00560982",
-  "track": "tech",
   "statements": [
    {
     "year": 2018,
@@ -24135,7 +24134,8 @@
     "operatingIncome": -3128,
     "netIncome": -3088
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "ne7a899d2-20180412",
@@ -24994,7 +24994,6 @@
    "type": "신규상장"
   },
   "corpCode": "01141942",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -25033,7 +25032,8 @@
     "operatingIncome": 2531,
     "netIncome": 851
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "nd1013c99-20180430",
@@ -26997,7 +26997,6 @@
    "type": "신규상장"
   },
   "corpCode": "00248974",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -27036,7 +27035,8 @@
     "operatingIncome": 23671,
     "netIncome": 17431
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n95d5c315-20180614",
@@ -27757,7 +27757,7 @@
   },
   "results": {
    "institutionalCompetition": 299.23,
-   "lockupRatio": 5e-05,
+   "lockupRatio": 0.00005,
    "bids": {
     "above": 27,
     "top": 0,
@@ -28551,7 +28551,6 @@
    "type": "신규상장"
   },
   "corpCode": "00323868",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -28590,7 +28589,8 @@
     "operatingIncome": 3537,
     "netIncome": -500
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00867098-20180717",
@@ -29689,7 +29689,6 @@
    "type": "신규상장"
   },
   "corpCode": "00972293",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -29728,7 +29727,8 @@
     "operatingIncome": -3923,
     "netIncome": -3559
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00156895-20180806",
@@ -29818,7 +29818,6 @@
    "type": "신규상장"
   },
   "corpCode": "00156895",
-  "track": "general",
   "statements": [
    {
     "year": 2018,
@@ -29851,7 +29850,8 @@
     "operatingIncome": 15213,
     "netIncome": 12529
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n084ae490-20180808",
@@ -36112,7 +36112,6 @@
    "type": "신규상장"
   },
   "corpCode": "00975290",
-  "track": "general",
   "statements": [
    {
     "year": 2019,
@@ -36151,7 +36150,8 @@
     "operatingIncome": -2726,
     "netIncome": -2448
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00450995-20190405",
@@ -37378,7 +37378,6 @@
    "type": "이전상장"
   },
   "corpCode": "00602279",
-  "track": "general",
   "statements": [
    {
     "year": 2019,
@@ -37417,7 +37416,8 @@
     "operatingIncome": 3254,
     "netIncome": 1646
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00624749-20190417",
@@ -42784,7 +42784,6 @@
    "type": "신규상장"
   },
   "corpCode": "00562245",
-  "track": "general",
   "statements": [
    {
     "year": 2019,
@@ -42823,7 +42822,8 @@
     "operatingIncome": 6815,
     "netIncome": 178
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01336373-20190813",
@@ -44416,10 +44416,6 @@
    "type": "신규상장"
   },
   "corpCode": "01343665",
-  "track": "general",
-  "formerNames": [
-   "메탈라이프"
-  ],
   "statements": [
    {
     "year": 2019,
@@ -44449,6 +44445,10 @@
     "operatingIncome": 1147,
     "netIncome": 896
    }
+  ],
+  "track": "general",
+  "formerNames": [
+   "메탈라이프"
   ]
  },
  {
@@ -47378,7 +47378,6 @@
    "type": "신규상장"
   },
   "corpCode": "00765851",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -47405,7 +47404,8 @@
     "operatingIncome": 10935,
     "netIncome": 8661
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n3b320e0a-20191220",
@@ -48119,10 +48119,6 @@
    "type": "신규상장"
   },
   "corpCode": "00304076",
-  "track": "general",
-  "formerNames": [
-   "원방테크"
-  ],
   "statements": [
    {
     "year": 2020,
@@ -48158,6 +48154,10 @@
     "operatingIncome": 19116,
     "netIncome": 16197
    }
+  ],
+  "track": "general",
+  "formerNames": [
+   "원방테크"
   ]
  },
  {
@@ -49028,7 +49028,6 @@
    "type": "이전상장"
   },
   "corpCode": "01139035",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -49067,7 +49066,8 @@
     "operatingIncome": 5087,
     "netIncome": 2135
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01214743-20200331",
@@ -51219,7 +51219,6 @@
    "type": "신규상장"
   },
   "corpCode": "00608440",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -51258,7 +51257,8 @@
     "operatingIncome": 5273,
     "netIncome": 4658
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01290381-20200428",
@@ -51612,10 +51612,6 @@
    "type": "이전상장"
   },
   "corpCode": "01049167",
-  "track": "general",
-  "formerNames": [
-   "(주)미코바이오메드"
-  ],
   "statements": [
    {
     "year": 2020,
@@ -51654,6 +51650,10 @@
     "operatingIncome": -8383,
     "netIncome": -8757
    }
+  ],
+  "track": "general",
+  "formerNames": [
+   "(주)미코바이오메드"
   ]
  },
  {
@@ -56635,7 +56635,6 @@
    "type": "신규상장"
   },
   "corpCode": "00367871",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -56674,7 +56673,8 @@
     "operatingIncome": 1441,
     "netIncome": -8094
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n71d9b28f-20200814",
@@ -58269,7 +58269,6 @@
    "type": "신규상장"
   },
   "corpCode": "01311055",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -58295,7 +58294,8 @@
     "operatingIncome": 6238,
     "netIncome": 9156
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01146822-20200916",
@@ -61227,7 +61227,6 @@
    "type": "신규상장"
   },
   "corpCode": "01319899",
-  "track": "general",
   "statements": [
    {
     "year": 2020,
@@ -61266,7 +61265,8 @@
     "operatingIncome": 26436,
     "netIncome": 8933
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01513404-20201201",
@@ -64207,7 +64207,6 @@
    "type": "신규상장"
   },
   "corpCode": "00972503",
-  "track": "general",
   "statements": [
    {
     "year": 2021,
@@ -64246,7 +64245,8 @@
     "operatingIncome": 12012,
     "netIncome": 8968
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00760971-20210408",
@@ -66737,7 +66737,6 @@
    "type": "이전상장"
   },
   "corpCode": "00560849",
-  "track": "general",
   "statements": [
    {
     "year": 2021,
@@ -66776,7 +66775,8 @@
     "operatingIncome": 6419,
     "netIncome": 4958
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n25561e08-20210430",
@@ -79622,7 +79622,6 @@
    "type": "신규상장"
   },
   "corpCode": "01026157",
-  "track": "general",
   "statements": [
    {
     "year": 2022,
@@ -79661,7 +79660,8 @@
     "operatingIncome": -14655,
     "netIncome": -67408
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01387164-20220106",
@@ -83819,7 +83819,6 @@
    "type": "신규상장"
   },
   "corpCode": "01491607",
-  "track": "general",
   "statements": [
    {
     "year": 2022,
@@ -83858,7 +83857,8 @@
     "operatingIncome": 3935,
     "netIncome": 3313
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01350911-20220428",
@@ -85550,7 +85550,6 @@
    "type": "신규상장"
   },
   "corpCode": "01258020",
-  "track": "tech",
   "statements": [
    {
     "year": 2022,
@@ -85576,7 +85575,8 @@
     "operatingIncome": -4626,
     "netIncome": -5242
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "00957373-20220525",
@@ -87915,7 +87915,6 @@
    "type": "신규상장"
   },
   "corpCode": "00925374",
-  "track": "general",
   "statements": [
    {
     "year": 2022,
@@ -87954,7 +87953,8 @@
     "operatingIncome": 18974,
     "netIncome": 13462
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01672053-20220701",
@@ -93417,7 +93417,6 @@
    "type": "신규상장"
   },
   "corpCode": "01021639",
-  "track": "general",
   "statements": [
    {
     "year": 2022,
@@ -93443,7 +93442,8 @@
     "operatingIncome": 12812,
     "netIncome": 9030
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01690235-20221014",
@@ -101066,7 +101066,6 @@
    "type": "신규상장"
   },
   "corpCode": "01370863",
-  "track": "tech",
   "statements": [
    {
     "year": 2022,
@@ -101092,7 +101091,8 @@
     "operatingIncome": 3108,
     "netIncome": 1157
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "n21bf948f-20230420",
@@ -109039,7 +109039,6 @@
    "type": "신규상장"
   },
   "corpCode": "00528791",
-  "track": "general",
   "statements": [
    {
     "year": 2023,
@@ -109065,7 +109064,8 @@
     "operatingIncome": 1999,
     "netIncome": -18571
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00108612-20230906",
@@ -110383,7 +110383,6 @@
    "type": "신규상장"
   },
   "corpCode": "01592049",
-  "track": "general",
   "statements": [
    {
     "year": 2023,
@@ -110434,7 +110433,8 @@
     "operatingIncome": -2394,
     "netIncome": -7434
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01678312-20230926",
@@ -111078,7 +111078,6 @@
    "type": "신규상장"
   },
   "corpCode": "01373709",
-  "track": "tech",
   "statements": [
    {
     "year": 2023,
@@ -111104,7 +111103,8 @@
     "operatingIncome": -3335,
     "netIncome": -10772
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "01011368-20231020",
@@ -113277,7 +113277,7 @@
   },
   "results": {
    "institutionalCompetition": 1159.89,
-   "lockupRatio": 5.1690551044419155e-05,
+   "lockupRatio": 0.000051690551044419155,
    "bids": {
     "above": 2397,
     "top": 0,
@@ -119979,7 +119979,6 @@
    "type": "신규상장"
   },
   "corpCode": "01016309",
-  "track": "general",
   "statements": [
    {
     "year": 2023,
@@ -119992,7 +119991,8 @@
     "revenue": 26941,
     "operatingIncome": 5021
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01605282-20240502",
@@ -121220,7 +121220,7 @@
   },
   "results": {
    "institutionalCompetition": 343.66,
-   "lockupRatio": 9.263946217803927e-05,
+   "lockupRatio": 0.00009263946217803927,
    "bids": {
     "above": 6,
     "top": 0,
@@ -122951,7 +122951,7 @@
   },
   "results": {
    "institutionalCompetition": 129.1,
-   "lockupRatio": 8.151487238846727e-06,
+   "lockupRatio": 0.000008151487238846727,
    "bids": {
     "above": 1,
     "top": 8,
@@ -125776,7 +125776,6 @@
    "type": "신규상장"
   },
   "corpCode": "01429220",
-  "track": "general",
   "statements": [
    {
     "year": 2024,
@@ -125803,7 +125802,8 @@
     "operatingIncome": 3994,
     "netIncome": 5511
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "00112998-20240813",
@@ -137872,7 +137872,7 @@
   },
   "results": {
    "institutionalCompetition": 1181.37,
-   "lockupRatio": 3.787202366023327e-05,
+   "lockupRatio": 0.00003787202366023327,
    "bids": {
     "above": 0,
     "top": 0,
@@ -138129,7 +138129,7 @@
   },
   "results": {
    "institutionalCompetition": 915.92,
-   "lockupRatio": 7.414525754704584e-05,
+   "lockupRatio": 0.00007414525754704584,
    "bids": {
     "above": 0,
     "top": 0,
@@ -143749,7 +143749,7 @@
   },
   "results": {
    "institutionalCompetition": 948.16,
-   "lockupRatio": 3.8607432467674585e-05,
+   "lockupRatio": 0.000038607432467674585,
    "bids": {
     "above": 0,
     "top": 0,
@@ -145825,7 +145825,7 @@
   },
   "results": {
    "institutionalCompetition": 1228.71,
-   "lockupRatio": 4.272240128604681e-05,
+   "lockupRatio": 0.00004272240128604681,
    "bids": {
     "above": 0,
     "top": 0,
@@ -148425,7 +148425,7 @@
   },
   "results": {
    "institutionalCompetition": 1087.58,
-   "lockupRatio": 3.0649048776122184e-05,
+   "lockupRatio": 0.000030649048776122184,
    "bids": {
     "above": 0,
     "top": 0,
@@ -149390,7 +149390,7 @@
   },
   "results": {
    "institutionalCompetition": 240.46,
-   "lockupRatio": 1.9803089720040672e-05,
+   "lockupRatio": 0.000019803089720040672,
    "bids": {
     "above": 2,
     "top": 183,
@@ -150611,7 +150611,7 @@
   },
   "results": {
    "institutionalCompetition": 213.31,
-   "lockupRatio": 2.644265457053729e-05,
+   "lockupRatio": 0.00002644265457053729,
    "bids": {
     "above": 7,
     "top": 442,
@@ -152469,7 +152469,7 @@
   },
   "results": {
    "institutionalCompetition": 1160.7,
-   "lockupRatio": 4.730060194746038e-05,
+   "lockupRatio": 0.00004730060194746038,
    "bids": {
     "above": 0,
     "top": 0,
@@ -153349,7 +153349,7 @@
   },
   "results": {
    "institutionalCompetition": 1232.51,
-   "lockupRatio": 7.804408238858783e-05,
+   "lockupRatio": 0.00007804408238858783,
    "bids": {
     "above": 0,
     "top": 0,
@@ -153459,7 +153459,7 @@
   },
   "results": {
    "institutionalCompetition": 1270.51,
-   "lockupRatio": 7.496058572402631e-07,
+   "lockupRatio": 7.496058572402631e-7,
    "bids": {
     "above": 0,
     "top": 0,
@@ -155493,7 +155493,7 @@
   },
   "results": {
    "institutionalCompetition": 65.52,
-   "lockupRatio": 2.5022019377051804e-05,
+   "lockupRatio": 0.000025022019377051804,
    "bids": {
     "above": 3,
     "top": 31,
@@ -159337,7 +159337,6 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160105000511"
   },
   "corpCode": "00631837",
-  "track": "tech",
   "statements": [
    {
     "year": 2015,
@@ -159388,7 +159387,8 @@
     "operatingIncome": 564,
     "netIncome": 701
    }
-  ]
+  ],
+  "track": "tech"
  },
  {
   "id": "01111020-20160115",
@@ -160434,7 +160434,6 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160428000551"
   },
   "corpCode": "01139266",
-  "track": "general",
   "statements": [
    {
     "year": 2015,
@@ -160463,7 +160462,8 @@
     "capital": 0,
     "equity": 31516
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "01160512-20160601",
@@ -160519,7 +160519,6 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160601000436"
   },
   "corpCode": "01160512",
-  "track": "general",
   "statements": [
    {
     "year": 2016,
@@ -160566,7 +160565,8 @@
     "operatingIncome": 34542,
     "netIncome": 22253
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n92ee429d-20160603",
@@ -161163,7 +161163,6 @@
    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160912000534"
   },
   "corpCode": "01170962",
-  "track": "general",
   "statements": [
    {
     "year": 2016,
@@ -161189,7 +161188,8 @@
     "operatingIncome": 46690,
     "netIncome": 34522
    }
-  ]
+  ],
+  "track": "general"
  },
  {
   "id": "n5fec322a-20160921",
