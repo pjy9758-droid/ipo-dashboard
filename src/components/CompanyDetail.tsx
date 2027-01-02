@@ -17,7 +17,7 @@ import { classifyDisclosure } from '@/lib/disclosures';
 import { withdrawWhy } from '@/lib/withdrawal';
 import { pending, type Step } from '@/lib/pending';
 import s from './company.module.css';
-import { financialSummary, type AnnualFin, type Restated } from '@/lib/financials';
+import { financialSummary, type AnnualFin } from '@/lib/financials';
 import { nowMultiples, type NowFin } from '@/lib/now-multiples';
 import { gradeLines, gradeText, type TechGrade } from '@/lib/tech-grade';
 import { MarketTag } from './MarketTag';
@@ -89,7 +89,7 @@ const dot = fmtYMD;
 const range = (a?: string, b?: string) => (a ? (b && b !== a ? `${dot(a)} – ${a.slice(0, 4) === b.slice(0, 4) ? fmtMD(b) : dot(b)}` : dot(a)) : DASH);
 const ORDER: Stage[] = ['pre_review', 'approved', 'filed', 'demand_forecast', 'subscription', 'listing_scheduled', 'listed'];
 
-export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues, sold, annual, restated }: { annual?: AnnualFin; restated?: Restated; sold?: SplitFile[string]; asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
+export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], disclosures = [], index, long, brief, peers, similarRecords = [], nowFin = {}, grade, trackWhy, history = [], float, issues, sold, annual }: { annual?: AnnualFin; sold?: SplitFile[string]; asOf?: string; biz?: BizEntry; issues?: ListingIssues[string]; float?: FloatEntry; history?: [string, string][]; grade?: TechGrade; trackWhy?: { by: string; q: string }; nowFin?: Record<string, NowFin>; record: IpoRecord; today: string; news?: NewsItem[]; disclosures?: Disclosure[]; index?: IndexData; long?: LongPrices; brief?: AiBrief; peers?: AiPeers; similarRecords?: IpoRecord[] }) {
   const cap = offerMarketCap(r, float?.total), capNow = currentMarketCap(r, long);
   const idxRet = indexReturn(r, index), fin = financialSummary(r, annual);
   const curRet = returnOf(r, r.prices.latest);
@@ -215,7 +215,6 @@ export function CompanyDetail({ record: r, biz, today, asOf = today, news = [], 
           <section>
             <h2>재무 요약{fin.when ? ` (${fin.when})` : ''} <small className={s.unit}>{fin.note}</small></h2>
             <dl className={s.dl} data-testid="financials">{fin.rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd className={signCls(v)}>{fmtMil(v)}</dd></Fragment>)}</dl>
-            {restated && <p className={`${s.note} ${s.even}`} data-testid="restated">상장 뒤 {restated.year}년 매출액 {fmtMil(restated.revenue)}, 영업이익 {fmtMil(restated.operatingIncome)}으로 정정됨 (<a href={`https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${restated.rceptNo}`} target="_blank" rel="noreferrer">{restated.report}년 사업보고서</a>, {fmtYMD(restated.filed)} 제출)</p>}
           </section>
         </div>
   );

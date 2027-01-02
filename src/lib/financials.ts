@@ -21,8 +21,6 @@ export function latestFinancials(r: IpoRecord): LatestFinancials | undefined {
 export interface FinancialSummary { when?: string; note: string; rows: [label: string, value: number | undefined][] }
 /** 상장 직전 사업연도의 실적 (백만원, data/annual-fin.json). 신고서가 없거나 다 읽지 못한 회사용. src는 읽은 문서 */
 export interface AnnualFin { /** 결산 연월 YYYY-MM */ end: string; src: 'report' | 'filing'; revenue?: number; operatingIncome?: number; netIncome?: number; equity?: number }
-/** 신고서에 실린 사업연도의 실적을 상장 뒤 사업보고서에서 크게 고친 회사 (백만원, data/annual-fin.json의 restated) */
-export interface Restated { year: number; revenue: number; operatingIncome: number; /** 고친 값이 실린 사업보고서의 연도와 제출일, 접수번호 */ report: number; filed: string; rceptNo: string }
 const KEYS = ['revenue', 'operatingIncome', 'netIncome', 'equity'] as const, count = (x?: Partial<Record<typeof KEYS[number], number>>) => KEYS.filter(k => x?.[k] != null).length;
 /** 기업 상세의 재무 요약 (백만원). 거래소에 낸 값이 먼저, 없으면 증권신고서의 최근 사업연도, 거기 빈칸이 있으면 사업보고서, 그것도 없으면 분기·반기 */
 export function financialSummary(r: IpoRecord, annual?: AnnualFin): FinancialSummary {

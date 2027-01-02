@@ -99,8 +99,6 @@ export function loadIndustry(): Record<string, string> {
 }
 
 /** 회사 id → 상장 직전 사업연도 실적 (data/annual-fin.json). 신고서가 없거나 다 읽지 못한 회사만 */
-/** 회사 id → 상장 뒤 정정된 실적 */
-export const loadRestated = (): Record<string, import('./financials').Restated> => read<{ restated?: Record<string, import('./financials').Restated> }>('annual-fin.json').restated ?? {};
 let annualCache: Record<string, import('./financials').AnnualFin> | undefined;
 export const loadAnnualFin = () => (annualCache ??= existsSync(join(process.cwd(), 'data', 'annual-fin.json')) ? read<{ byId: Record<string, import('./financials').AnnualFin> }>('annual-fin.json').byId : {});
 

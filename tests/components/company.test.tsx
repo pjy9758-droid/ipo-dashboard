@@ -45,13 +45,6 @@ describe('CompanyDetail', () => {
     render(<CompanyDetail record={rec({ dates: { preReviewFiled: '2017-04-01', listing: '2017-09-27' }, financials: undefined, statements: [{ year: 2016, revenue: 38882, operatingIncome: 12285, netIncome: 12849, equity: 18393 }] } as never)} today="2026-12-15" />);
     expect(screen.getByRole('heading', { name: '재무 요약 (2016년) 증권신고서의 최근 사업연도' })).toBeTruthy(); expect(screen.getByTestId('financials').textContent).toMatch(/매출액389억영업이익123억/);
   });
-  it('상장 뒤 정정된 실적은 재무 요약 아래에 출처와 함께 한 줄로 적고, 없으면 적지 않는다 (제일엠앤에스)', () => {
-    const r = rec({ dates: { listing: '2024-04-30' }, statements: [{ year: 2023, revenue: 143173, operatingIncome: 1763, netIncome: -4363, equity: 49682 }] } as never);
-    const { rerender } = render(<CompanyDetail record={r} today="2026-12-14" restated={{ year: 2023, revenue: 58357, operatingIncome: -7661, report: 2024, filed: '2026-10-29', rceptNo: '20261029000321' }} />);
-    const n = screen.getByTestId('restated'); expect(n.textContent).toBe('상장 뒤 2023년 매출액 584억, 영업이익 -77억으로 정정됨 (2024년 사업보고서, 26.10.29 제출)'); expect(n.querySelector('a')!.getAttribute('href')).toBe('https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261029000321');
-    expect(screen.getByTestId('financials').textContent).toContain('1,432억');
-    rerender(<CompanyDetail record={r} today="2026-12-14" />); expect(screen.queryByTestId('restated')).toBeNull();
-  });
   it('재무 요약 heading names the (estimated) fiscal year', () => {
     render(<CompanyDetail record={full} today="2026-12-24" />);
     expect(screen.getByRole('heading', { name: /재무 요약 \(\d{4}년\)/ })).toBeTruthy();

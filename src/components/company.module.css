@@ -35,7 +35,6 @@
 .links a, .links span { font-size: var(--t-label); font-weight: 600; background: var(--g100); color: var(--g700); border-radius: 8px; padding: 9px 13px; }
 .links span { color: var(--g500); }
 .note { width: 100%; font-size: var(--t-note); color: var(--g500); margin-top: 8px; }
-.even { text-wrap: balance; }
 @media (max-width: 860px) {
   .wrap { padding: 32px 20px 80px; } .nav { padding: 0 20px; }
   .timeline, .timeline[data-n="7"] { grid-template-columns: repeat(3, 1fr); }
