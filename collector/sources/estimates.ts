@@ -75,10 +75,10 @@ export function toEstimate(out: EstimateOutput, source: string, rcept: string, a
   return { rcept, at, statement, used: out.usedYears, est, ok: evidenceFound(out.quote, source), actual: {} };
 }
 
-type KeyAccounts = { status?: string; message?: string; list?: { account_nm: string; fs_div: string; sj_div: string; thstrm_amount: string }[] };
+type KeyAccounts = { status?: string; message?: string; list?: { account_nm: string; fs_div: string; sj_div: string; thstrm_amount: string; currency?: string }[] };
 /** DART 단일회사 주요계정(fnlttSinglAcnt) 응답에서 매출액·영업이익·당기순이익 (백만원). 원하는 재무제표가 없으면 다른 쪽 */
 export function parseKeyAccounts(j: KeyAccounts, want: Statement): (Figures & { fs: Statement }) | undefined {
-  const rows = (j.list ?? []).filter(x => x.sj_div === 'IS');
+  const rows = (j.list ?? []).filter(x => x.sj_div === 'IS' && (!x.currency || x.currency === 'KRW'));   // 달러로 공시하는 회사는 원화 추정과 비교할 수 없다
   const pick = (fs: 'OFS' | 'CFS') => {
     const of = rows.filter(x => x.fs_div === fs);
     if (!of.length) return undefined;
@@ -108,6 +108,17 @@ export function estimateTargets(records: IpoRecord[], prev: EstimatesFile, rcept
 /** 실제 실적을 아직 안 채운 연도: 추정 연도 중 사업보고서가 나왔을 연도 (다음 해 3월 말 이후) */
 export function actualYearsDue(e: EstimateEntry, today: string): string[] {
   return Object.keys(e.est).filter(y => `${Number(y) + 1}-03-31` < today && !e.actual[y]);
+}
+
+type Actual = EstimateEntry['actual'][string];
+/** 이미 받은 실제 실적을 오늘 다시 읽을 회사인가. 회사마다 1~28일 가운데 하루가 정해져 달마다 한 번씩 돌아온다 */
+export const recheckToday = (id: string, today: string): boolean => [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 28 + 1 === Number(today.slice(8, 10));
+/** 다시 읽은 실적이 옛것과 다르면 새 값. 같거나, 못 받았거나, 있던 값이 빈칸이 됐거나, 추정과 다른 재무제표로 바뀌면 undefined (옛 값을 지킨다) */
+export function fresherActual(old: Actual, next: Actual | undefined, want: Statement): Actual | undefined {
+  if (!next || (next.fs !== old.fs && next.fs !== want)) return undefined;
+  const M = ['rev', 'op', 'net'] as const;
+  if (M.some(k => old[k] != null && next[k] == null)) return undefined;
+  return next.fs !== old.fs || M.some(k => old[k] !== next[k]) ? next : undefined;
 }
 
 export type { EstimateEntry, EstimatesFile };

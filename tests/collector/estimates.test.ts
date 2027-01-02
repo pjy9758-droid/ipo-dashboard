@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { estimateExcerpt, toEstimate, parseKeyAccounts, estimateTargets, ESTIMATES_V } from '../../collector/sources/estimates';
+import { estimateExcerpt, toEstimate, parseKeyAccounts, estimateTargets, recheckToday, fresherActual, ESTIMATES_V } from '../../collector/sources/estimates';
 import { rec } from '../helpers/record';
 
 const fx = (n: string) => readFileSync(`tests/fixtures/estimates/${n}`, 'utf-8');
@@ -57,6 +57,12 @@ describe('parseKeyAccounts (DART 단일회사 주요계정)', () => {
     expect(parseKeyAccounts(j, '별도')).toEqual({ rev: 32135, op: -5843, net: -4530, fs: '별도' });
     expect(parseKeyAccounts(j, '연결')).toEqual({ rev: 32221, op: -5841, net: -4529, fs: '연결' });
   });
+  it('달러 같은 외화 실적은 원화로 읽지 않는다 (소마젠: 2,472만 달러가 2,500만 원이 됐다)', () => {
+    const j = JSON.parse(fx('fnltt-istie-2025.json')); j.list = j.list.map((x: object) => ({ ...x, currency: 'USD' }));
+    expect(parseKeyAccounts(j, '연결')).toBeUndefined();
+    const stored = JSON.parse(readFileSync('data/estimates.json', 'utf-8')).byId;
+    for (const id of ['01442115-20191108', '01511558-20200731', 'n34fcfa1e-20170614']) expect(stored[id].actual, id).toEqual({});   // 소마젠, 네오이뮨텍, 코오롱티슈진
+  });
   it('falls back to the other statement when the asked one is missing, and to nothing when there is no data', () => {
     const j = JSON.parse(fx('fnltt-istie-2025.json'));
     j.list = j.list.filter((x: { fs_div: string }) => x.fs_div === 'OFS');
@@ -80,5 +86,29 @@ describe('estimateTargets', () => {
   it('reads a company again when it is in the retry list and was marked 추정 없음', () => {
     const prev = { v: ESTIMATES_V, byId: { a: { none: true as const }, c: { none: true as const } } };
     expect(estimateTargets(rs, prev, c => `r-${c}`, '2026-12-21', 10, new Set(['a'])).map(x => x.r.id)).toEqual(['a']);
+  });
+});
+
+describe('실제 실적을 한 달에 한 번 다시 읽는다 (회사가 나중에 정정한 값을 따라간다)', () => {
+  const old = { rev: 149489, op: -87814, net: -104873, fs: '연결' as const };
+  it('모든 회사가 어느 달이든 28일 안에 꼭 한 번 걸리고, 하루에 몰리지 않는다', () => {
+    const ids = Array.from({ length: 560 }, (_, i) => `${String(10000000 + i * 7919)}-20240101`);
+    for (const m of ['2027-01', '2027-02']) {
+      const perDay = Array.from({ length: 28 }, (_, d) => ids.filter(id => recheckToday(id, `${m}-${String(d + 1).padStart(2, '0')}`)).length);
+      expect(perDay.reduce((a, b) => a + b, 0)).toBe(560); expect(Math.max(...perDay)).toBeLessThan(60);
+    }
+    expect(ids.some(id => recheckToday(id, '2027-01-31'))).toBe(false);
+  });
+  it('값이 바뀌었을 때만 새 값을 준다', () => {
+    expect(fresherActual(old, { ...old }, '연결')).toBeUndefined();
+    expect(fresherActual(old, { ...old, rev: 150000 }, '연결')).toEqual({ ...old, rev: 150000 });
+  });
+  it('못 받았거나, 있던 값이 빈칸이 됐거나, 다른 재무제표로 바뀌면 옛 값을 지킨다', () => {
+    expect(fresherActual(old, undefined, '연결')).toBeUndefined();
+    expect(fresherActual(old, { ...old, rev: 150000, net: null }, '연결')).toBeUndefined();
+    expect(fresherActual(old, { ...old, rev: 150000, fs: '별도' }, '연결')).toBeUndefined();
+  });
+  it('추정과 같은 재무제표의 값이 새로 생기면 그것으로 바꾼다', () => {
+    expect(fresherActual(old, { rev: 148247, op: -87998, net: -102776, fs: '별도' }, '별도')!.fs).toBe('별도');
   });
 });
