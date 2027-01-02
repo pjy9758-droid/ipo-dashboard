@@ -4,6 +4,13 @@ export interface LatestFinancials { revenue?: number; netIncome?: number; source
   /** KIND는 연도를 주지 않아 청구한 해의 전년도로 추정 */
   estimated?: boolean }
 
+/** 거래소에 낸 실적의 사업연도. 신고서의 어느 해 매출이나 순이익과 같으면 그 해, 아니면 청구일로 추정한다 (1, 2월에는 전해 결산이 끝나지 않아 두 해 앞) */
+export function kindYear(r: IpoRecord): number | undefined {
+  const k = r.financials, p = r.dates.preReviewFiled, near = (a?: number, b?: number) => a != null && b != null && Math.abs(a - b) <= Math.max(2, Math.abs(b) * .01);
+  const hit = r.statements?.find(s => !s.interim && (k?.revenue ? near(k.revenue, s.revenue) : near(k?.netIncome, s.netIncome)));
+  return hit?.year ?? (p ? Number(p.slice(0, 4)) - (p.slice(5, 7) < '03' ? 2 : 1) : undefined);
+}
+
 /**
  * 목록에 보여 줄 최근 실적 (백만원). KIND 예비심사 청구 때 제출분이 있으면 그것,
  * 없으면 DART 투자설명서 요약재무정보의 최근 사업연도 (분기·반기 열은 건너뜀)
@@ -11,7 +18,7 @@ export interface LatestFinancials { revenue?: number; netIncome?: number; source
 export function latestFinancials(r: IpoRecord): LatestFinancials | undefined {
   const k = r.financials;
   if (k && (k.revenue != null || k.netIncome != null)) {
-    const fy = r.dates.preReviewFiled ? Number(r.dates.preReviewFiled.slice(0, 4)) - 1 : undefined;
+    const fy = kindYear(r);
     return { revenue: k.revenue, netIncome: k.netIncome, source: 'KIND', ...(fy ? { year: fy, estimated: true } : {}) };
   }
   const y = r.statements?.find(s => !s.interim && (s.revenue != null || s.netIncome != null));
@@ -33,5 +40,6 @@ export function financialSummary(r: IpoRecord, annual?: AnnualFin): FinancialSum
   if (s && bare) return { when: `${s.year}년`, note: s.interim ? '증권신고서의 분기 또는 반기 누적' : '증권신고서의 최근 사업연도', rows: four(s) };
   const rows: FinancialSummary['rows'] = [['매출액', k?.revenue], ['세전이익', k?.pretaxIncome], ['순이익', k?.netIncome], ['자기자본', k?.equity]];
   if (rows.every(([, v]) => v == null)) return { note: '미확인', rows };
-  return { ...(r.dates.preReviewFiled ? { when: `${Number(r.dates.preReviewFiled.slice(0, 4)) - 1}년` } : {}), note: '예비심사 청구 때 낸 최근 사업연도 (연도는 추정)', rows };
+  const y = kindYear(r);
+  return { ...(y ? { when: `${y}년` } : {}), note: '예비심사 청구 때 낸 최근 사업연도 (연도는 추정)', rows };
 }

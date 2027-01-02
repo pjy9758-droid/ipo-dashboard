@@ -31,6 +31,8 @@
     "biz": "tsx collector/business-detail.ts",
     "ai": "tsx collector/ai-briefs.ts",
     "crosscheck": "tsx collector/crosscheck.ts",
+    "bulk": "tsx collector/bulk.ts",
+    "sample": "tsx collector/sample-audit.ts",
     "confirm": "tsx collector/confirm.ts",
     "corp": "tsx collector/corp-list.ts",
     "ai:peers": "tsx collector/ai-peers.ts",

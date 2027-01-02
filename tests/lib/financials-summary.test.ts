@@ -19,3 +19,12 @@ describe('재무 요약', () => {
   });
   it('12월 결산이 아니면 결산한 달을 적고, 신고서에서 읽은 값은 신고서라고 적는다', () => expect(financialSummary(r({}), { ...A, end: '2017-09', src: 'filing' })).toMatchObject({ when: '2017년 9월 결산', note: '증권신고서의 최근 사업연도' }));
 });
+
+describe('거래소에 낸 실적의 연도', () => {
+  const k = (preReviewFiled: string, statements?: object[]) => financialSummary(rec({ dates: { preReviewFiled }, financials: { revenue: 132034, netIncome: 890 }, statements } as never)).when;
+  it('1, 2월에 청구했으면 아직 결산 전이라 두 해 앞의 값이다', () => { expect(k('2025-02-14')).toBe('2023년'); expect(k('2025-05-02')).toBe('2024년'); });
+  it('신고서의 어느 해 매출과 같으면 그 해로 적는다 (싸이닉솔루션, 에스투더블유)', () => {
+    expect(k('2025-03-11', [{ year: 2024, revenue: 162573, netIncome: 5521 }, { year: 2023, revenue: 132034, netIncome: 890 }])).toBe('2023년');
+    expect(k('2025-03-11', [{ year: 2024, revenue: 132034, netIncome: 890 }, { year: 2023, revenue: 99, netIncome: 1 }])).toBe('2024년');
+  });
+});

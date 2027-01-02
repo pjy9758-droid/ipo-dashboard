@@ -75,6 +75,8 @@ try {
   }
 } catch (e) { chat = { error: (e as Error).message.slice(0, 200) }; console.error(`admin: chat stats failed: ${(e as Error).message}`); }
 
-const pack = await encryptJson({ builtAt: new Date().toISOString(), stats, runs, ...(visitors ? { visitors } : {}), ...(chat ? { chat } : {}) }, PW);
+// 매주 무작위 30곳의 원문 대조
+const samples = existsSync('data/sample-audit.json') ? JSON.parse(readFileSync('data/sample-audit.json', 'utf-8')).runs : [];
+const pack = await encryptJson({ builtAt: new Date().toISOString(), stats, runs, samples, ...(visitors ? { visitors } : {}), ...(chat ? { chat } : {}) }, PW);
 writeFileSync('public/admin.enc.json', JSON.stringify(pack));
 console.log(`admin: locked (${stats.listed} listed, ${runs.length} runs, visitors ${visitors ? ('error' in (visitors as object) ? 'error' : `ok, ${(visitors as Visitors).daily.length} days`) : 'off'})`);

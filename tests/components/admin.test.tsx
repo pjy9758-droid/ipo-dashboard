@@ -13,6 +13,7 @@ const payload = {
   stats: { asOf: '2026-12-18', total: 900, listed: 700, byType: { general: 650, spac: 200 },
     coverage: [{ label: '확정공모가', filled: 690, total: 700 }, { label: '테마', filled: 220, total: 700 }],
     gaps: [{ id: 'x', name: '빈칸회사', listing: '2026-11-01', missing: ['밸류에이션', '재무제표'] }] },
+  samples: [{ at: '2026-12-13', companies: 30, values: 250, bad: [{ name: '틀린회사', what: '공모가 1,000원을 원문에서 못 찾음' }], unread: 0 }],
   runs: [{ createdAt: '2026-12-18T03:35:00Z', event: 'schedule', status: 'completed', conclusion: 'success', minutes: 180 }],
   visitors: { daily: [{ date: '2026-12-17', views: 30, visits: 10 }], pages: [{ path: '/', views: 20 }], devices: [{ type: 'desktop', views: 25 }] },
 };
@@ -43,6 +44,10 @@ describe('관리자 페이지', () => {
     expect(screen.getByTestId('cov-테마').textContent).toContain('220 / 700');
     expect(screen.getByTestId('visitors').textContent).toContain('30');
     expect(screen.getByTestId('runs').textContent).toContain('성공');
+  });
+  it('매주 원문 대조에서 확인한 값과 못 찾은 값, 그 비율을 보인다', async () => {
+    await setup(); login('right'); const box = await screen.findByTestId('samples', {}, { timeout: 5000 });
+    expect(box.querySelector('tbody')!.textContent).toBe('26.12.133025010.4%'); expect(box.textContent).toContain('틀린회사: 공모가 1,000원을 원문에서 못 찾음');
   });
   it('says when there is no locked data yet', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })));

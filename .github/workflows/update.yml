@@ -194,6 +194,17 @@ jobs:
         timeout-minutes: 5
         continue-on-error: true
         run: npm run corp
+      - name: Put back data that vanished all at once (한꺼번에 사라진 자료 되돌리기)
+        id: bulk
+        timeout-minutes: 3
+        continue-on-error: true
+        run: npm run bulk
+      - name: Weekly sample against the filings (매주 무작위 30곳 원문 대조)
+        id: sample
+        timeout-minutes: 10
+        continue-on-error: true
+        env: { DART_API_KEY: '${{ secrets.DART_API_KEY }}' }
+        run: npm run sample
       - name: Cross-check against DART filings and the exchange list (교차검증)
         id: crosscheck
         timeout-minutes: 10
