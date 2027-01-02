@@ -1,4 +1,5 @@
 /** Claude로 유사기업을 찾을 때 쓰는 순수 함수들 (네트워크 없음) */
+import { keepSourced } from './number-check';
 import type { IpoRecord } from '../../src/lib/types';
 import type { AiExcerpts } from './ai-brief';
 import { evidenceFound } from './ai-brief';
@@ -91,9 +92,9 @@ export function peersPrompt(r: IpoRecord, ex: AiExcerpts): { user: string; sourc
 }
 
 /** 사이트에 저장할 모양: 원문에서 확인된 비교회사·기준만 남긴다 */
-export function toPeers(c: ReturnType<typeof checkPeers>, rcept: string, at: string, model: string): AiPeers {
-  const d = c.disclosed;
-  return { rcept, at, model, method: tidyText(d.method), multiple: tidyText(d.multiple),
+export function toPeers(c: ReturnType<typeof checkPeers>, rcept: string, at: string, model: string, source?: string): AiPeers {
+  const d = c.disclosed, sure = (t: string) => source ? keepSourced(tidyText(t), source) : tidyText(t);
+  return { rcept, at, model, method: sure(d.method), multiple: sure(d.multiple),
     ...(d.criteriaOk && d.criteria ? { criteria: d.criteria } : {}),
     peers: d.peers.filter(p => p.ok).map(p => tidyName(p.name)), excluded: d.excluded.map(x => ({ ...x, name: tidyName(x.name) })), similar: c.similar, listed: c.listed };
 }
@@ -127,8 +128,9 @@ export const tidyText = (s: string): string => s.replace(/\([^()]*발췌문[^()]
 /** 다시 읽은 평가 내용만 갈아 끼운다. 원문에서 확인되는 비교회사가 없거나 배수가 비면 null (옛 값을 둔다) */
 export function mergeDisclosed(prev: AiPeers, d: PeersOutput['disclosed'], source: string, rcept: string, at: string, model: string): AiPeers | null {
   const peers = d.peers.filter(p => evidenceFound(p.evidence, source)).map(p => tidyName(p.name, prev.peers));
-  if (!peers.length || !d.multiple) return null;
+  const multiple = keepSourced(tidyText(d.multiple), source), method = keepSourced(tidyText(d.method), source);
+  if (!peers.length || !multiple) return null;
   const criteria = d.criteria && evidenceFound(d.criteria_evidence, source) ? tidyText(d.criteria) : undefined;
   const was = prev.excluded.map(x => x.name);
-  return { ...prev, rcept, at, model, method: tidyText(d.method), multiple: tidyText(d.multiple), criteria, peers, excluded: d.excluded.map(x => ({ name: tidyName(x.name, was), reason: tidyText(x.reason) })) };
+  return { ...prev, rcept, at, model, method, multiple, criteria, peers, excluded: d.excluded.map(x => ({ name: tidyName(x.name, was), reason: tidyText(x.reason) })) };
 }

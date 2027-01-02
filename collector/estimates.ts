@@ -10,7 +10,7 @@ import { fetchDocument } from './sources/dart';
 import { fetchText } from './http';
 import { plain } from './sources/dart-terms';
 import { costUsd } from './sources/ai-brief';
-import { estimateExcerpt, estimatePrompt, estimateSchema, ESTIMATE_SYSTEM, toEstimate, estimateTargets, finalTargets, sameFigures, reread, actualYearsDue, parseKeyAccounts, isEstimate, ESTIMATES_V,
+import { estimateExcerpt, estimatePrompt, estimateSchema, ESTIMATE_SYSTEM, toEstimate, estimateTargets, finalTargets, sameFigures, reread, actualYearsDue, recheckToday, fresherActual, parseKeyAccounts, isEstimate, ESTIMATES_V,
   type EstimateOutput, type EstimatesFile } from './sources/estimates';
 
 const MODEL = 'claude-opus-5-5';
@@ -96,22 +96,32 @@ if (process.env.ANTHROPIC_API_KEY) {
   }
 } else console.log('ANTHROPIC_API_KEY 없음: 추정치 읽기 건너뜀');
 
-// 2) 실제 실적: 사업보고서가 나온 추정 연도의 주요 계정 (AI 없음)
-let filled = 0;
+// 2) 실제 실적: 사업보고서가 나온 추정 연도의 주요 계정 (AI 없음). 이미 받은 해도 한 달에 한 번 다시 읽어, 회사가 정정한 값을 따라간다
+let filled = 0, rechecked = 0;
+const fixed: string[] = [];
+const accounts = async (corp: string, y: string) => JSON.parse(await fetchText(`https://opendart.fss.or.kr/api/fnlttSinglAcnt.json?crtfc_key=${KEY}&corp_code=${corp}&bsns_year=${y}&reprt_code=11011`, { minIntervalMs: 300 }));
 const corpOf = new Map(records.map(r => [r.id, r.corpCode]));
 for (const [id, e] of Object.entries(byId)) {
   if (!isEstimate(e) || filled >= ACTUAL_LIMIT) continue;
   const corp = corpOf.get(id);
   if (!corp) continue;
+  const had = Object.keys(e.actual);
   for (const y of actualYearsDue(e, today)) {
     try {
-      const j = JSON.parse(await fetchText(`https://opendart.fss.or.kr/api/fnlttSinglAcnt.json?crtfc_key=${KEY}&corp_code=${corp}&bsns_year=${y}&reprt_code=11011`, { minIntervalMs: 300 }));
-      const a = parseKeyAccounts(j, e.statement);
+      const a = parseKeyAccounts(await accounts(corp, y), e.statement);
       if (a) { e.actual[y] = a; filled++; }
     } catch (err) { console.log(`실적 ${id} ${y}: ${String(err).slice(0, 120)}`); }
   }
+  for (const y of recheckToday(id, today) ? had : []) {
+    try {
+      const next = fresherActual(e.actual[y], parseKeyAccounts(await accounts(corp, y), e.statement), e.statement);
+      rechecked++;
+      if (next) { fixed.push(`${id} ${y}: 매출 ${e.actual[y].rev} → ${next.rev}, 영업이익 ${e.actual[y].op} → ${next.op}, 순이익 ${e.actual[y].net} → ${next.net}`); e.actual[y] = next; }
+    } catch (err) { console.log(`실적 다시 읽기 ${id} ${y}: ${String(err).slice(0, 120)}`); }
+  }
 }
 
+console.log(`실적 다시 읽기: ${rechecked}건 확인, 바뀐 값 ${fixed.length}건${fixed.map(f => `\n  ${f}`).join('')}`);
 const sorted = Object.fromEntries(Object.entries(byId).sort(([a], [b]) => a.localeCompare(b)));
 writeFileSync(file, JSON.stringify({ v: ESTIMATES_V, byId: sorted }) + '\n');
 console.log(`추정 vs 실제: 추정치 새로 ${made}곳, 추정 없음 ${none}곳, 실적 채움 ${filled}건, 전체 ${Object.values(sorted).filter(isEstimate).length}곳, 이번 비용 약 $${cost.toFixed(2)}`);

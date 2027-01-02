@@ -193,13 +193,16 @@ export function checkFloat(records: IpoRecord[], float: FloatFile, split: SplitF
 /** 주가: KIND의 현재가와 첫날 수익률을 거래소 공식 종가와 맞댄다. 거래가 멈춘 회사의 기준가격은 거래된 값이 아니라 보지 않는다 */
 export function checkPrices(records: IpoRecord[], long: LongPrices): Problem[] {
   const won = (x: number) => `${x.toLocaleString('en-US')}원`, pct = (x: number) => `${x >= 1 ? '+' : ''}${Math.round((x - 1) * 100)}%`;
-  return records.flatMap((r): Problem[] => {
+  const found = records.flatMap((r): Problem[] => {
     const p = r.prices, c = long.close?.[r.id], first = long.first?.[r.id], offer = r.offer.finalPrice, out: Problem[] = [];
     if (p.latest && c && p.latestDate === long.latest && long.traded?.[r.id] === long.latest && p.latest !== c)
       out.push({ name: r.name, id: r.id, hide: 'latest', what: `현재가 ${won(p.latest)}, 거래소 종가 ${won(c)} (${long.latest!.slice(2).replace(/-/g, '.')})` });
     if (p.firstDayClose && first && offer) { const a = p.firstDayClose / (p.adjOfferPrice ?? offer), b = first / offer; if (Math.abs(a / b - 1) > .005) out.push({ name: r.name, id: r.id, hide: 'first', what: `첫날 수익률 ${pct(a)}, 거래소 종가로는 ${pct(b)}` }); }
     return out;
   });
+  // 수십 곳이 한꺼번에 다르면 값이 아니라 종가표가 잘못 온 것이다. 그것으로 멀쩡한 현재가를 비우지 않는다
+  const late = found.filter(p => p.hide === 'latest');
+  return late.length < 30 ? found : [...found.filter(p => p.hide !== 'latest'), { name: '현재가', what: `${late.length}곳이 한꺼번에 거래소 종가표와 다름: 종가표 확인 필요 (값은 그대로 둠)` }];
 }
 
 /** 평가가액과 희망가로 할인율을 다시 셈해 맞댄다. 신고서가 스스로 반올림하거나 조금 틀리게 적기도 해 4%p까지는 둔다 */
@@ -211,5 +214,13 @@ export function checkValuation(records: IpoRecord[], since: string): Problem[] {
     if (!p || !d?.length) return [];
     const a = (1 - hi / p) * 100, b = (1 - lo / p) * 100;
     return Math.abs(d[0] - a) > 4 || Math.abs(d.at(-1)! - b) > 4 ? [{ name: r.name, id: r.id, hide: 'valuation', what: `할인율 ${d[0]}~${d.at(-1)}%, 평가가액 ${p.toLocaleString('en-US')}원과 희망가로는 ${a.toFixed(1)}~${b.toFixed(1)}%` }] : [];
+  });
+}
+
+/** 신청가격 분포: 참여 기관은 많아야 2천여 곳이다. 만 건을 넘으면 수량을 건수로 읽은 것이다 */
+export function checkBids(records: IpoRecord[], since: string): Problem[] {
+  return records.flatMap((r): Problem[] => {
+    const b = r.results.bids, n = b ? Object.values(b).reduce((x, y) => x + y, 0) : 1;
+    return b && (r.dates.listing ?? r.dates.registrationFiled ?? '') >= since && (!n || n > 10_000) ? [{ name: r.name, id: r.id, hide: 'bids', what: n ? `신청가격 분포 합이 ${n.toLocaleString('en-US')}건` : '신청가격 분포가 모두 0건' }] : [];
   });
 }

@@ -138,45 +138,101 @@ export function parseOfferingTerms(xml: string): OfferingTerms {
 }
 
 const ROWS: [keyof AnnualStatement, RegExp][] = [
-  ['currentAssets', /^유동자산/], ['assets', /^자산총계/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채총계/],
-  ['capital', /^자본금/], ['equity', /^자본총계/], ['revenue', /^(매출액|영업수익|수익\(매출액\))/],
-  ['operatingIncome', /^영업(이익|손실)/], ['netIncome', /^당기순(이익|손실)/],
+  ['currentAssets', /^유동자산/], ['assets', /^자산(?:총계|합계|계$)/], ['currentLiabilities', /^유동부채/], ['liabilities', /^부채(?:총계|합계|계$)/],
+  ['capital', /^자본금/], ['equity', /^자본(?:총계|합계|계$)/], ['revenue', /^(매출액|영업수익|수익\(매출액\)|매출$|매출및지분법)/],
+  ['operatingIncome', /^영업(?:이익|손실|손익)/], ['netIncome', /^(?:연결)?총?[당분반전기및()]*기\)?순(?:이익|손실|손익)/],
 ];
 const UNIT: Record<string, number> = { 원: 1e6, 천원: 1e3, 백만원: 1 };
 
 /** 금액 칸: "(1,234)"·"△1,234"는 음수, "-"는 없음 */
 function amount(s: string, div: number): number | undefined {
-  const neg = /^\(.*\)$|^△|^-\s*\d/.test(s);
+  const neg = /^\(|^△|^-\s*\d/.test(s);   // '(4,684'처럼 괄호를 닫지 않은 오타도 손실이다
   const v = s.replace(/[(),△\s-]/g, '');
   if (!/^\d+(\.\d+)?$/.test(v)) return undefined;
-  return Math.round((neg ? -1 : 1) * Number(v) / div);
+  const out = Math.round((neg ? -1 : 1) * Number(v) / div);
+  return Math.abs(out) > 1e15 ? undefined : out;   // 여러 수가 한 칸에 붙어 온 것 (원으로 적은 표도 이보다 작다)
 }
 
-/** 요약재무정보 표 (자산총계·매출액이 있는 첫 표). 사업연도 열만, 최근 연도부터, 백만원.
+/** 회사 자신의 '요약재무정보' 항목. 신고서 앞쪽(투자위험, 인수인의 의견)에는 비교회사와 거래처의 재무표가 먼저 나온다 */
+function summarySection(xml: string): string | undefined {
+  const heads = [...xml.matchAll(/<TITLE\b[^>]*>([\s\S]*?)<\/TITLE>/gi)];
+  if (!heads.length) return xml;
+  const i = heads.findIndex(m => /요약(?:연결|별도)?재무(?:정보|제표|사항)/.test(m[1].replace(/<[^>]+>|&nbsp;|\s/g, '')));
+  return i < 0 ? undefined : xml.slice(heads[i].index!, heads[i + 1]?.index ?? undefined);
+}
+const lines = (html: string): string[] => html.replace(/<BR\s*\/?>|<\/P>|&cr;/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').split('\n').map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+
+/** 회사의 요약재무정보 (연결이 먼저 나오면 연결). 사업연도 열만, 최근 연도부터, 백만원. 자산이 부채와 자본의 합과 다른 해는 버린다.
  *  interim: true 이면 맨 앞에 분기·반기 열도 넣는다 (최근 주식수 계산용) */
-export function parseSummaryFinancials(xml: string, opts: { interim?: boolean } = {}): AnnualStatement[] | undefined {
-  const $ = cheerio.load(xml, { xml: { xmlMode: true, lowerCaseTags: true } });
-  for (const tb of $('table').toArray()) {
-    const rows = $(tb).find('tr').toArray().map(tr => $(tr).find('td,th,te,tu').toArray().map(c => $(c).text().replace(/\s+/g, ' ').trim()));
-    const labels = rows.map(r => (r[0] ?? '').replace(/\s/g, ''));
-    if (!labels.some(l => /^자산총계/.test(l)) || !labels.some(l => /^(매출액|영업수익|수익\(매출액\))/.test(l))) continue;
-    const before = $(tb).prevAll().slice(0, 4).text();
-    const unit = /단위\s*:\s*(백만원|천원|원)/.exec(before + ' ' + rows.slice(0, 1).flat().join(' '))?.[1] ?? '원';
-    const head = rows[0];
-    const cols = head.map((h, i) => ({ i, year: Number(/(\d{4})/.exec(h)?.[1]), interim: /분기|반기/.test(h) }))
-      .filter(c => c.i > 0 && c.year && (opts.interim || !c.interim));
-    const out = cols.map(c => {
-      const st: AnnualStatement = { year: c.year, ...(c.interim ? { interim: true } : {}) };
-      for (const [key, re] of ROWS) {
-        const row = rows.find((r, k) => re.test(labels[k]));
-        const v = row?.[c.i] !== undefined ? amount(row[c.i], UNIT[unit]) : undefined;
-        if (v !== undefined) (st as unknown as Record<string, number>)[key] = v;
-      }
-      return st;
+export function parseSummaryFinancials(xml: string, opts: { interim?: boolean; /** 사업보고서에서 안 기수별 결산 연월 (표에 연도 없이 '제19기'만 적은 회사) */ terms?: Record<number, string> } = {}): AnnualStatement[] | undefined {
+  const sec = summarySection(xml);
+  if (!sec) return undefined;
+  let unit: string | undefined, out: AnnualStatement[] | undefined, width = 0, wonAll = false, outEnds: (number | undefined)[] = [];
+  const groups: AnnualStatement[][] = [];   // 연결, 별도 차례
+  for (const m of sec.matchAll(/<TABLE\b[\s\S]*?<\/TABLE>/gi)) {
+    const flat = (t: string) => t.replace(/<[^>]+>|&nbsp;|&cr;/gi, ' ');
+    const raw = [...m[0].matchAll(/<TR\b[^>]*>([\s\S]*?)<\/TR>/gi)].map(r => {
+      const cells = [...r[1].matchAll(/<T[DHEU]\b([^>]*)>([\s\S]*?)<\/T[DHEU]>/gi)].map(c => ({ text: lines(c[2]), span: Number(/COLSPAN\s*=\s*"?(\d+)/i.exec(c[1])?.[1] ?? 1) }));
+      // 머리줄에서 여러 칸에 걸친 연도는 걸친 칸마다 적는다. 그냥 두면 뒤 칸이 한 해씩 밀린다
+      const money = cells.some(c => /\d,\d{3}/.test(c.text.join(' ')));
+      return cells.flatMap((c, k) => (k && !money && c.span > 1 && c.span < 9 ? Array.from({ length: c.span }, () => c.text) : [c.text]));
     });
-    return out.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim));
+    const u = [...`${flat(sec.slice(Math.max(0, m.index! - 1500), m.index!)).slice(-260)} ${raw.slice(0, 3).flat(2).join(' ')}`.matchAll(/단위\s*[:：]?\s*(백\s*만\s*원|천\s*원|[^\s),\]]+)|\((백만원|천원|원)\)/g)].at(-1);
+    if (u) unit = (u[1] ?? u[2]).replace(/\s/g, '').replace(/KRW$/, '원').replace(/^원원$/, '원');
+    // 여러 줄을 한 칸에 적은 줄은 나눈다. 이름과 값의 줄 수가 다르면 첫 줄만 믿는다
+    const rows = raw.flatMap((r): string[][] => {
+      const n = r[0]?.length ?? 0;
+      if (n < 2 || !r.slice(1).some(c => c.length > 1 && /^[(△▲\s-]*[\d,.]+\s*\)?%?$/.test(c[1]))) return [[(r[0] ?? []).join(''), ...r.slice(1).map(c => c.join(' '))]];
+      const same = r.slice(1).every(c => c.length === n);
+      return same ? r[0].map((l, k) => [l, ...r.slice(1).map(c => c[k])]) : [[r[0][0], ...r.slice(1).map(c => c[0] ?? '')]];
+    });
+    const label = (r: string[]) => (r[0] ?? '').replace(/[\s[\]ㆍ·・\-Ⅰ-Ⅻ]|<|>|&lt;|&gt;/g, '').replace(/^(?:[IVXl]+|\d+)?[.)]?(?=[가-힣])/, '');
+    const bs = rows.findIndex(r => /^자산(총계|합계|계$)|^자산의?총계/.test(label(r)));
+    if (bs >= 0) out = undefined;
+    if (bs < 0 && !out) continue;
+    const div = unit ? UNIT[unit] : undefined;
+    if (!div) continue;
+    const first = bs >= 0 ? bs : rows.findIndex(r => ROWS.some(([, re]) => re.test(label(r)))), own = first < 0 ? 0 : rows[first].length - 1;
+    const heads = rows.slice(0, Math.max(0, first)).filter(r => (r.length === own || r.length === own + 1) && !/\d,\d{3}/.test(r.join(' ')) && !/회사수|회사의수/.test(label(r)));
+    const ends: (number | undefined)[] = [], cols = Array.from({ length: own }, (_, k): AnnualStatement => {
+      const h = heads.map(r => r[r.length - own + k] ?? '').join(' ');
+      const span = /[~∼～〜]|부터/.test(h), years = [...h.matchAll(/20\d\d/g)], y = span ? years.at(-1) : years[0], months = [...h.matchAll(/20\d\d\s*(?:년\s*(?=\d{1,2}\s*월)|[.\-/]\s*)(\d{1,2})/g)].map(x => Number(x[1]));
+      // 1월에 시작하지 않은 기간은 한 해가 아니다 (분할로 12월에 세운 회사)
+      const part = span && months.length > 1 && months.at(-1) === 12 && months.at(-2) !== 1;
+      ends[k] = part ? undefined : months.at(-1);
+      // 연도가 없으면 기수로: 사업보고서에 적힌 결산일을 아는 기수만
+      const nth = y ? undefined : opts.terms?.[Number(/제?\s*(\d{1,3})\s*(?:\([^)]*\)\s*)?기/.exec(h)?.[1])];
+      if (nth) { const mid = /분기|반기/.test(h); if (!mid) ends[k] = Number(nth.slice(5)); return { year: Number(nth.slice(0, 4)), ...(mid ? { interim: true } : {}) }; }
+      return { year: y ? Number(y[0]) : 0, ...(/분기|반기/.test(h) || part || (months.length && months.at(-1) !== 12) ? { interim: true } : {}) };
+    });
+    if (!out) { out = cols; width = own; outEnds = ends; }
+    // 따로 나온 손익계산서는 자기 머리의 연도로 맞춘다. 연도가 없으면 칸 수가 같을 때만 같은 차례로 본다
+    const dated = bs < 0 && cols.length > 0 && cols.every(c => c.year), at = (st: AnnualStatement, k: number): number => {
+      if (!dated) return own === width ? k : -1;
+      const hit = cols.flatMap((c, i) => (c.year === st.year && (ends[i] && outEnds[k] ? ends[i] === outEnds[k] : !!c.interim === !!st.interim) ? [i] : []));
+      return hit.length === 1 ? hit[0] : -1;
+    };
+    // 단위는 백만원이라 적고 원으로 쓴 표: 자산이 500조원을 넘을 수는 없다
+    const top = bs >= 0 ? Math.max(0, ...rows[bs].slice(1).map(c => amount(c.replace(/\s/g, ''), div) ?? 0)) : 0;
+    if (bs >= 0) wonAll = top > 5e8 && div < 1e6;
+    const scale = wonAll ? 1e6 : div;
+    for (const [key, re] of ROWS) {
+      const row = rows.find(r => r.length === own + 1 && re.test(label(r)));
+      if (!row) continue;
+      let v = row.slice(1).map(c => amount(c.replace(/\s/g, ''), scale));
+      // '영업손실 45,700'처럼 줄 이름이 손실뿐이면 손실이다. 괄호가 있는 해와 없는 해가 섞였으면 괄호만 손실이라는 뜻이라 그대로 둔다
+      if (/손실/.test(label(row)) && !/이익|손익/.test(label(row))) { const sign = new Set(v.filter(x => x).map(x => x! > 0)); if (sign.size < 2) v = v.map(x => x === undefined ? x : -Math.abs(x) || 0); }
+      out.forEach((st, k) => { const x = v[at(st, k)]; if (st[key as 'assets'] === undefined && x !== undefined) (st as unknown as Record<string, number>)[key] = x; });
+    }
+    if (bs >= 0) groups.push(out);
   }
-  return undefined;
+  const good = groups.map(g => g.filter(st => st.year && (opts.interim || !st.interim) && !(st.assets !== undefined && st.liabilities !== undefined && st.equity !== undefined && Math.abs(st.assets - st.liabilities - st.equity) > Math.max(3, st.assets * .005)))
+    .map(st => { if (st.operatingIncome !== undefined && st.revenue !== undefined && st.operatingIncome > Math.max(st.revenue, 0)) { const { operatingIncome: _, ...rest } = st; return rest; } return st; }))
+    // 같은 해가 두 번 나오면 (분할 앞뒤, 회계기준 앞뒤) 매출이 같을 때만 하나를 쓴다
+    .map(g => g.filter((st, i) => st.interim || g.every((o, k) => k === i || o.interim || o.year !== st.year || (o.revenue === st.revenue && k > i)))).filter(g => g.length);
+  // 연결이 먼저. 연결이 옛 해에만 있으면 더 최근 해가 있는 별도
+  const newest = (g: AnnualStatement[]) => Math.max(0, ...g.filter(x => !x.interim).map(x => x.year)), best = Math.max(0, ...good.map(newest)), fits = good.filter(g => newest(g) === best), pick = fits.find(g => g.some(x => x.year === best && !x.interim && x.revenue !== undefined)) ?? fits[0];
+  return pick?.sort((a, b) => b.year - a.year || Number(!!b.interim) - Number(!!a.interim));
 }
 
 /** 정정 문서(발행조건확정 등)에 공모가 산정 요약표가 없어 배수·주당 평가가액이 빠지면 처음 신고서 값으로 채운다 (같은 평가모형일 때만) */

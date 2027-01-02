@@ -98,6 +98,10 @@ export function loadIndustry(): Record<string, string> {
   return existsSync(join(process.cwd(), 'data', 'industry.json')) ? read('industry.json') : {};
 }
 
+/** 회사 id → 상장 직전 사업연도 실적 (data/annual-fin.json). 신고서가 없거나 다 읽지 못한 회사만 */
+let annualCache: Record<string, import('./financials').AnnualFin> | undefined;
+export const loadAnnualFin = () => (annualCache ??= existsSync(join(process.cwd(), 'data', 'annual-fin.json')) ? read<{ byId: Record<string, import('./financials').AnnualFin> }>('annual-fin.json').byId : {});
+
 /** KRX 종가로 본 상장 2·3년 뒤 주가 (data/long-prices.json). 아직 없으면 undefined */
 /** 회사 id → 최근 사업보고서 실적과 발행주식수 (data/now-fin.json). 현재가 기준 배수 계산용 */
 let nowFinCache: Record<string, import('./now-multiples').NowFin> | undefined;

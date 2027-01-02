@@ -15,7 +15,8 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 interface Run { createdAt: string; event: string; status: string; conclusion: string; minutes?: number }
 interface Visitors { daily: { date: string; views: number; visits: number; exact?: true }[]; pages: { path: string; views: number }[]; devices: { type: string; views: number }[]; since?: string }
 interface ChatUsage { month: string; questions: number; costUsd: number; avgUsd: number; refused: number; refusals: { day: string; kind: string }[] }
-interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; visitors?: Visitors | { error: string }; chat?: ChatUsage | { error: string } }
+interface Sample { at: string; companies: number; values: number; bad: { name: string; what: string }[]; unread: number }
+interface Payload { builtAt: string; stats: AdminStats; runs?: Run[]; samples?: Sample[]; visitors?: Visitors | { error: string }; chat?: ChatUsage | { error: string } }
 const KIND_LABEL: Record<string, string> = { dev: '개발 요청', advice: '투자 권유', offtopic: 'IPO 무관' };
 
 const TYPE: Record<string, string> = { general: '일반', spac: '스팩', spac_merger: '스팩합병', reit: '리츠', transfer: '이전상장', relisting: '재상장' };
@@ -210,6 +211,13 @@ export function AdminBoard() {
         </ul>
         <p className={s.muted}>전체 {stats.total.toLocaleString()}건, {Object.entries(stats.byType).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${TYPE[k] ?? k} ${n}`).join(', ')}</p>
       </section>
+
+      {!!data.samples?.length && <section data-box="" className={s.sec} data-testid="samples">
+        <h2>원문 대조 <small>매주 무작위 30곳의 화면 값이 공시에 그대로 있는지</small></h2>
+        <table className={s.table}><thead><tr><th>날짜</th><th className={s.r}>회사</th><th className={s.r}>확인한 값</th><th className={s.r}>못 찾은 값</th><th className={s.r}>비율</th></tr></thead>
+          <tbody>{data.samples.slice(0, 8).map(x => <tr key={x.at}><td className={s.when}>{fmtYMD(x.at)}</td><td className={s.r}>{x.companies}</td><td className={s.r}>{x.values.toLocaleString()}</td><td className={s.r}>{x.bad.length}</td><td className={s.r}>{(x.bad.length / Math.max(1, x.values) * 100).toFixed(1)}%</td></tr>)}</tbody></table>
+        {data.samples[0].bad.length > 0 && <p className={s.muted}>{data.samples[0].bad.slice(0, 10).map(b => `${b.name}: ${b.what}`).join(', ')}</p>}
+      </section>}
 
       <section data-box="" className={s.sec} data-testid="runs">
         <h2>수집 이력 <small>최근 {runs.length}번</small></h2>

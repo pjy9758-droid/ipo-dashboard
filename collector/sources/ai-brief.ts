@@ -1,4 +1,5 @@
 /** Claude로 기업 한눈 요약·테마·정정 변경점을 만들 때 쓰는 순수 함수들 (네트워크 없음) */
+import { unsourced } from './number-check';
 import { businessText } from './business';
 import type { IpoRecord } from '../../src/lib/types';
 import type { AiBrief } from '../../src/lib/ai-brief';
@@ -104,9 +105,9 @@ export interface BriefOutput {
 }
 /** 모델 답을 저장할 모양으로: 근거 구절은 원문 대조 결과(ok)만 남긴다 */
 export function toBrief(o: BriefOutput, source: string, rcept: string, at: string, model: string): AiBrief {
-  return { rcept, at, model, summary: o.summary, summaryOk: evidenceFound(o.summary_evidence, source),
-    valuation: o.valuation_note, valuationOk: evidenceFound(o.valuation_evidence, source),
-    risks: o.risks.map(x => ({ title: x.title, detail: x.detail, ok: evidenceFound(x.evidence, source) })),
+  return { rcept, at, model, summary: o.summary, summaryOk: evidenceFound(o.summary_evidence, source) && !unsourced(o.summary, source).length,
+    valuation: o.valuation_note, valuationOk: evidenceFound(o.valuation_evidence, source) && !unsourced(o.valuation_note, source).length,
+    risks: o.risks.map(x => ({ title: x.title, detail: x.detail, ok: evidenceFound(x.evidence, source) && !unsourced(`${x.title} ${x.detail}`, source).length })),
     themes: o.themes, amendment: o.amendment };
 }
 

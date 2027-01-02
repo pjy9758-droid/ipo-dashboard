@@ -57,7 +57,7 @@ for (const { r, rcept } of targets) {
     total += costUsd(res.usage);
     if (res.stop_reason !== 'end_turn') { console.log(`${r.name}: 멈춤 (${res.stop_reason})`); continue; }
     const out = JSON.parse(res.content.flatMap(b => (b.type === 'text' ? [b.text] : [])).join('')) as PeersOutput;
-    byId[r.id] = toPeers(checkPeers(out, pool, source, r.id, corps, r.name), rcept, today, res.model);
+    byId[r.id] = toPeers(checkPeers(out, pool, source, r.id, corps, r.name), rcept, today, res.model, source);
     made++;
     console.log(`${r.name}: ${res.usage.input_tokens} in (+${res.usage.cache_read_input_tokens ?? 0} cached) / ${res.usage.output_tokens} out`);
   } catch (e) {
