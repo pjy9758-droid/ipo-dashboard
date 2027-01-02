@@ -19,4 +19,4 @@ const go = async (u: typeof list[number]) => {
 };
 const q = [...list], t0 = Date.now(); const tick = setInterval(() => console.log(`${Math.round((Date.now() - t0) / 1000)}초 ${Object.keys(out).length}/${list.length} 실패 ${fail.length}`), 20000);
 await Promise.race([wait(1200000), Promise.all(Array.from({ length: 3 }, async () => { for (let u = q.shift(); u; u = q.shift()) { try { await go(u); } catch (e) { fail.push(u.name); } } }))]); clearInterval(tick);
-writeFileSync('out/fixb.json.gz', gzipSync(JSON.stringify(out))); writeFileSync('out/log.txt', `${Object.keys(out).length}건 ${Math.round((Date.now() - t0) / 1000)}초 실패 ${fail.join(',')}`); process.exit(0);
+writeFileSync('out/fixc.json.gz', gzipSync(JSON.stringify(out))); writeFileSync('out/log.txt', `${Object.keys(out).length}건 ${Math.round((Date.now() - t0) / 1000)}초 실패 ${fail.join(',')}`); process.exit(0);
